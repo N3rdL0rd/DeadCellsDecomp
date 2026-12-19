@@ -32,12 +32,7 @@ class AlucardNpc extends en.inter.Npc {
         this.richterTrigger = false;
         this.headFlip = false;
         super(lvl, NpcId.AlucardNpc);
-        var var8: Null<Int>;
-        if (lvl.map.id == "RichterCastle") {
-            var8 = 1;
-        } else {
-            var8 = -1;
-        }
+        var var8: Null<Int> = (lvl.map.id == "RichterCastle" ? 1 : -1);
         super.autoPlace(r, "alucardnpc", var8);
         this.radius = 24.0;
         this.hei = 72.0;
@@ -69,12 +64,7 @@ class AlucardNpc extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var3.story.getNpcProgress(NpcId.AlucardNpc), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
@@ -172,12 +162,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -194,12 +179,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -216,12 +196,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -238,12 +213,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -260,12 +230,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -291,12 +256,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -313,12 +273,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -335,12 +290,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -357,12 +307,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -388,12 +333,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -410,12 +350,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -432,12 +367,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -454,12 +384,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -485,12 +410,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -507,12 +427,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -529,12 +444,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -551,12 +461,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -582,12 +487,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -604,12 +504,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -626,12 +521,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -648,12 +538,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -679,12 +564,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -701,12 +581,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -723,12 +598,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -745,12 +615,7 @@ class AlucardNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -765,19 +630,9 @@ class AlucardNpc extends en.inter.Npc {
         if (!cd2.fastCheck.exists(520093696)) {
             cd2._setF(520093696, var42, false);
         }
-        var var18: User;
-        if (this._level == null) {
-            var18 = null;
-        } else {
-            var18 = this._level.game.user;
-        }
+        var var18: User = (this._level == null ? null : this._level.game.user);
         var18.story.incNpcProgress(NpcId.AlucardNpc);
-        var var60: User;
-        if (this._level == null) {
-            var60 = null;
-        } else {
-            var60 = this._level.game.user;
-        }
+        var var60: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var60.story.getNpcProgress(NpcId.AlucardNpc), Int);
         if (popup) {
             var p: ModalPopUp = new ModalPopUp(true, null);
@@ -805,19 +660,9 @@ class AlucardNpc extends en.inter.Npc {
         }
         var var34: Bool;
         if (this.progress == 3 && this._level.map.id == "TopClockTower" && tool.utils.GameUtils.haveVisitedPurpleBiome()) {
-            var var13: User;
-            if (this._level == null) {
-                var13 = null;
-            } else {
-                var13 = this._level.game.user;
-            }
+            var var13: User = (this._level == null ? null : this._level.game.user);
             var story2: tool.StoryManager = var13.story;
-            var var16: Null<Int>;
-            if (story2.counters.exists("alucardInClockTowerWithoutDoor")) {
-                var16 = story2.counters.get("alucardInClockTowerWithoutDoor");
-            } else {
-                var16 = 0;
-            }
+            var var16: Null<Int> = (story2.counters.exists("alucardInClockTowerWithoutDoor") ? story2.counters.get("alucardInClockTowerWithoutDoor") : 0);
             var34 = var16 != 1;
         } else {
             var34 = false;
@@ -850,12 +695,7 @@ class AlucardNpc extends en.inter.Npc {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var var19: Int;
-        if (gameHero == null) {
-            var19 = this.dir;
-        } else {
-            var19 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var19: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.headFlip = var19 != this.dir;
     }
 

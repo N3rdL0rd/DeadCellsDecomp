@@ -12,12 +12,7 @@ class TwitchTools {
         for (field in Reflect.fields(jsonObject.tags)) {
             var field2: Dynamic;
             field2 = Reflect.field(jsonObject.tags, field);
-            var d: String;
-            if (field2 == null) {
-                d = null;
-            } else {
-                d = Std.string(field2);
-            }
+            var d: String = (field2 == null ? null : Std.string(field2));
             if (Std.is(d, String)) {
                 tags.set(field, d);
             }

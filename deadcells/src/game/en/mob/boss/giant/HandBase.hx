@@ -548,12 +548,7 @@ class HandBase extends en.Mob {
     }
 
     public function getIdleMinTime(): Float {
-        var var2: Float;
-        if (this.giant.bossRushModifiers.enabled) {
-            var2 = this.giant.bossRushModifiers.idleTimeMultiplier;
-        } else {
-            var2 = 1.0;
-        }
+        var var2: Float = (this.giant.bossRushModifiers.enabled ? this.giant.bossRushModifiers.idleTimeMultiplier : 1.0);
         return 1.5 * var2;
     }
 
@@ -700,12 +695,7 @@ class HandBase extends en.Mob {
         inf = super.getOldSkillInfos("swipe");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk2.dynOnChargeStart = () -> {
-        var target: Int;
-        if (this.right) {
-            target = (this.giant.combatZoneCXMax + 2) * 24;
-        } else {
-            target = (this.giant.combatZoneCXMin - 2) * 24;
-        }
+        var target: Int = (this.right ? (this.giant.combatZoneCXMax + 2) * 24 : (this.giant.combatZoneCXMin - 2) * 24);
         this.moveTo(target, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, null);
         atk2.playChargeSfx(null, null, false, 0.0, null);
         return;
@@ -728,12 +718,7 @@ class HandBase extends en.Mob {
     };
         atk2.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         var dir: Int = (this.right ? -1 : 1);
-        var shootAng: Float;
-        if (this.right) {
-            shootAng = Math.PI;
-        } else {
-            shootAng = 0.0;
-        }
+        var shootAng: Float = (this.right ? Math.PI : 0.0);
         inf = super.getOldSkillInfos("shootGrid");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk3.dynOnChargeStart = function(): Void { atk3.playChargeSfx(null, null, false, 0.0, null); };
@@ -1349,12 +1334,7 @@ class HandBase extends en.Mob {
                     this.laserViseOnlyOnNextShoot = false;
                     this.resetAction();
                 } else {
-                    var var118: Int;
-                    if (this.right) {
-                        var118 = (this.giant.combatZoneCXMax - 1) * 24;
-                    } else {
-                        var118 = (this.giant.combatZoneCXMin + 1) * 24;
-                    }
+                    var var118: Int = (this.right ? (this.giant.combatZoneCXMax - 1) * 24 : (this.giant.combatZoneCXMin + 1) * 24);
                     this.shootGrid = this.shootGridPatterns.pop();
                     if (this.giant.hasLaserVise()) {
                         this.giant.laserVise();
@@ -1420,12 +1400,7 @@ class HandBase extends en.Mob {
                     cxR = this.cx + d;
                     var var32: Bool;
                     if (keepLeft) {
-                        var var30: LevelMap;
-                        if (this._level == null) {
-                            var30 = null;
-                        } else {
-                            var30 = this._level.map;
-                        }
+                        var var30: LevelMap = (this._level == null ? null : this._level.map);
                         var var163: Int;
                         var163 = this.giant.combatZoneCYMax - 1 + 1;
                         var32 = cxL < 0 || cxL >= var30.wid || var163 < 0 || var163 >= var30.hei || var30.collisions[cxL + var163 * var30.wid] & 1 != 0;
@@ -1434,12 +1409,7 @@ class HandBase extends en.Mob {
                     }
                     var var199: Bool;
                     if (var32) {
-                        var var177: LevelMap;
-                        if (this._level == null) {
-                            var177 = null;
-                        } else {
-                            var177 = this._level.map;
-                        }
+                        var var177: LevelMap = (this._level == null ? null : this._level.map);
                         var var182: Int;
                         var182 = this.giant.combatZoneCYMax - 1;
                         var199 = !(cxL < 0 || cxL >= var177.wid || var182 < 0 || var182 >= var177.hei || var177.collisions[cxL + var182 * var177.wid] & 1 != 0);
@@ -1455,12 +1425,7 @@ class HandBase extends en.Mob {
                     }
                     var var43: Bool;
                     if (keepRight) {
-                        var var221: LevelMap;
-                        if (this._level == null) {
-                            var221 = null;
-                        } else {
-                            var221 = this._level.map;
-                        }
+                        var var221: LevelMap = (this._level == null ? null : this._level.map);
                         var var228: Int;
                         var228 = this.giant.combatZoneCYMax - 1 + 1;
                         var43 = cxR < 0 || cxR >= var221.wid || var228 < 0 || var228 >= var221.hei || var221.collisions[cxR + var228 * var221.wid] & 1 != 0;
@@ -1469,12 +1434,7 @@ class HandBase extends en.Mob {
                     }
                     var var268: Bool;
                     if (var43) {
-                        var var246: LevelMap;
-                        if (this._level == null) {
-                            var246 = null;
-                        } else {
-                            var246 = this._level.map;
-                        }
+                        var var246: LevelMap = (this._level == null ? null : this._level.map);
                         var var251: Int;
                         var251 = this.giant.combatZoneCYMax - 1;
                         var268 = !(cxR < 0 || cxR >= var246.wid || var251 < 0 || var251 >= var246.hei || var246.collisions[cxR + var251 * var246.wid] & 1 != 0);

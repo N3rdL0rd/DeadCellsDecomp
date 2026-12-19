@@ -177,12 +177,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         this.owner.cancelVelocities();
         var owner4: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
-        var var188: Int;
-        if (targetAmmo == null) {
-            var188 = owner2.dir;
-        } else {
-            var188 = ((targetAmmo.cx + targetAmmo.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
+        var var188: Int = (targetAmmo == null ? owner2.dir : ((targetAmmo.cx + targetAmmo.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
         var var202: Int = (var188 >= 0 ? 1 : -1);
         if (owner4.onDirChange != null && owner4.dir != var202) {
             owner4.onDirChange(var202);

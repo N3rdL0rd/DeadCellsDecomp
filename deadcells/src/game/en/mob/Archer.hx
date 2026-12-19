@@ -947,19 +947,9 @@ class Archer extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var55: LevelMap;
-                if (this._level == null) {
-                    var55 = null;
-                } else {
-                    var55 = this._level.map;
-                }
+                var var55: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var57: Int;
@@ -970,12 +960,7 @@ class Archer extends en.Mob {
                 if (cx2 < 0 || cx2 >= var55.wid || var57 < 0 || var57 >= var55.hei || var55.collisions[cx2 + var57 * var55.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1042,12 +1027,7 @@ class Archer extends en.Mob {
                 if (super.lookAtDelayed(this.aTarget)) {
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var var134: Int;
-                    if (aTarget4 == null) {
-                        var134 = this.dir;
-                    } else {
-                        var134 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var134: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var var148: Float;
                     if (super.get_pf() == null) {
                         var148 = 0.0;
@@ -1071,24 +1051,14 @@ class Archer extends en.Mob {
                         aTarget2 = this.aTarget;
                         var dodge2: OldSkill;
                         dodge2 = this.dodge;
-                        var var196: Int;
-                        if (aTarget2 == null) {
-                            var196 = this.dir;
-                        } else {
-                            var196 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var196: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         dodge2.prepare(-var196);
                     } else {
                         var var254: Bool;
                         if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
                             var aTarget5: Entity;
                             aTarget5 = this.aTarget;
-                            var var218: Int;
-                            if (aTarget5 == null) {
-                                var218 = this.dir;
-                            } else {
-                                var218 = ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var218: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             var var233: Float;
                             if (super.get_pf() == null) {
                                 var233 = 0.0;
@@ -1140,12 +1110,7 @@ class Archer extends en.Mob {
                             aTarget7 = this.aTarget;
                             var swap2: OldSkill;
                             swap2 = this.swap;
-                            var var325: Int;
-                            if (aTarget7 == null) {
-                                var325 = this.dir;
-                            } else {
-                                var325 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var325: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             swap2.prepare(var325);
                         } else {
                             this.move.stop();
@@ -1174,12 +1139,7 @@ class Archer extends en.Mob {
                 if ((cast 11) < var342) {
                     var aTarget9: Entity;
                     aTarget9 = this.aTarget;
-                    var var377: Int;
-                    if (aTarget9 == null) {
-                        var377 = this.dir;
-                    } else {
-                        var377 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var377: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var var392: Float;
                     if (super.get_pf() == null) {
                         var392 = 0.0;
@@ -1208,18 +1168,8 @@ class Archer extends en.Mob {
                         pf5 = super.get_pf();
                         var aTarget10: Entity;
                         aTarget10 = this.aTarget;
-                        var var423: Int;
-                        if (aTarget10 == null) {
-                            var423 = this.dir;
-                        } else {
-                            var423 = ((aTarget10.cx + aTarget10.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
-                        var var437: Int;
-                        if (var423 == -1) {
-                            var437 = pf5.left;
-                        } else {
-                            var437 = pf5.left + pf5.wid - 1;
-                        }
+                        var var423: Int = (aTarget10 == null ? this.dir : ((aTarget10.cx + aTarget10.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var var437: Int = (var423 == -1 ? pf5.left : pf5.left + pf5.wid - 1);
                         var pf: Platform;
                         pf = super.get_pf();
                         move2.goto(var437, pf.walkY);
@@ -1258,12 +1208,7 @@ class Archer extends en.Mob {
             b.init();
             var var45: Float;
             var45 = i * 22;
-            var var53: Float;
-            if ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).elite) {
-                var53 = 8.0 * (1.0 + ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).sprScaleY - 1.0) * 4.0);
-            } else {
-                var53 = 0.0;
-            }
+            var var53: Float = ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).elite ? 8.0 * (1.0 + ((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }).sprScaleY - 1.0) * 4.0) : 0.0);
             var diffHeight: Float;
             diffHeight = var45 - var53;
             var bCx: Int;

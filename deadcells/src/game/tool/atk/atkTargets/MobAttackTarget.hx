@@ -92,12 +92,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                                     if (var40 != String) {
                                         var101 = 0.0;
                                     } else {
-                                        var var53: String;
-                                        if (propsPower == null) {
-                                            var53 = null;
-                                        } else {
-                                            var53 = Std.string(propsPower);
-                                        }
+                                        var var53: String = (propsPower == null ? null : Std.string(propsPower));
                                         var101 = cast(Std.parseInt("0x" + var53.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -118,12 +113,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                                             }
                                             var var139: Float;
                                             var139 = var117 * var46;
-                                            var var152: Float;
-                                            if (Type.typeof(var43[0]) == Type.ValueType.TInt) {
-                                                var152 = Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0)));
-                                            } else {
-                                                var152 = var139;
-                                            }
+                                            var var152: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0))) : var139);
                                             var101 = var152;
                                         } else {
                                             var101 = var43[0];
@@ -157,20 +147,10 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                     heroSurvivalTier = hero.survivalTier;
                     var heroTacticTier: Int;
                     heroTacticTier = hero.tacticTier;
-                    var var55: Int;
-                    if (heroTacticTier < heroSurvivalTier) {
-                        var55 = heroSurvivalTier;
-                    } else {
-                        var55 = heroTacticTier;
-                    }
+                    var var55: Int = (heroTacticTier < heroSurvivalTier ? heroSurvivalTier : heroTacticTier);
                     var var222: Dynamic;
                     var222 = var101;
-                    var var56: Int;
-                    if (var55 < heroBrutalityTier) {
-                        var56 = heroBrutalityTier;
-                    } else {
-                        var56 = var55;
-                    }
+                    var var56: Int = (var55 < heroBrutalityTier ? heroBrutalityTier : var55);
                     var dmg: Float;
                     dmg = Const.scaleValueToTier(var222, var56, cast(inf.commonProps.customScaling, Float));
                     var atk2: tool.atk.AttackData;

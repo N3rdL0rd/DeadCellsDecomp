@@ -253,12 +253,7 @@ class BoilerRoom extends en.Mob {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var var17: Int;
         if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
             var17 = var3.collisions[x + y * var3.wid];
@@ -274,21 +269,11 @@ class BoilerRoom extends en.Mob {
         for (i in 0...(this.tentacleCount)) {
             var tentacles2: Array<en.mob.AnimatedPaw>;
             tentacles2 = cast this.tentacles;
-            var var13: SpriteLib;
-            if (this.black) {
-                var13 = Assets.lib.get("atlas/blackboilerroom.atlas");
-            } else {
-                var13 = Assets.lib.get("atlas/boilerroom.atlas");
-            }
+            var var13: SpriteLib = (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas"));
             var animatedPaw: en.mob.AnimatedPaw;
             animatedPaw = new en.mob.AnimatedPaw(this, var13, null, true);
             tentacles2[i] = animatedPaw;
-            var mode: en.mob.PawMode;
-            if (i < this.tentacleCount / 2.0) {
-                mode = en.mob.PawMode.Ground;
-            } else {
-                mode = en.mob.PawMode.Ceiling;
-            }
+            var mode: en.mob.PawMode = (i < this.tentacleCount / 2.0 ? en.mob.PawMode.Ground : en.mob.PawMode.Ceiling);
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -528,12 +513,7 @@ class BoilerRoom extends en.Mob {
     }
 
     public function isCrawling(): Bool {
-        var var1: LevelMap;
-        if (this._level == null) {
-            var1 = null;
-        } else {
-            var1 = this._level.map;
-        }
+        var var1: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var17: Int;
@@ -552,12 +532,7 @@ class BoilerRoom extends en.Mob {
             if (this._level == null) {
                 var3 = null;
             } else {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
+                var var5: LevelMap = (this._level == null ? null : this._level.map);
                 var3 = var5.getRoomAt(this.cx, this.cy);
             }
             if (var3 != null) {
@@ -565,12 +540,7 @@ class BoilerRoom extends en.Mob {
                 if (e._level == null) {
                     var36 = null;
                 } else {
-                    var var38: LevelMap;
-                    if (e._level == null) {
-                        var38 = null;
-                    } else {
-                        var38 = e._level.map;
-                    }
+                    var var38: LevelMap = (e._level == null ? null : e._level.map);
                     var36 = var38.getRoomAt(e.cx, e.cy);
                 }
                 if (var36 != null) {
@@ -578,44 +548,24 @@ class BoilerRoom extends en.Mob {
                     if (this._level == null) {
                         var44 = -1;
                     } else {
-                        var var46: LevelMap;
-                        if (this._level == null) {
-                            var46 = null;
-                        } else {
-                            var46 = this._level.map;
-                        }
+                        var var46: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var cy2: Int;
                         cy2 = this.cy;
-                        var var54: Int;
-                        if (cx2 >= 0 && cx2 < var46.wid && cy2 >= 0 && cy2 < var46.hei) {
-                            var54 = var46.cellToRoom[cx2 + cy2 * var46.wid];
-                        } else {
-                            var54 = -1;
-                        }
+                        var var54: Int = (cx2 >= 0 && cx2 < var46.wid && cy2 >= 0 && cy2 < var46.hei ? var46.cellToRoom[cx2 + cy2 * var46.wid] : -1);
                         var44 = var54;
                     }
                     var var59: Int;
                     if (e._level == null) {
                         var59 = -1;
                     } else {
-                        var var61: LevelMap;
-                        if (e._level == null) {
-                            var61 = null;
-                        } else {
-                            var61 = e._level.map;
-                        }
+                        var var61: LevelMap = (e._level == null ? null : e._level.map);
                         var eCx: Int;
                         eCx = e.cx;
                         var eCy: Int;
                         eCy = e.cy;
-                        var var73: Int;
-                        if (eCx >= 0 && eCx < var61.wid && eCy >= 0 && eCy < var61.hei) {
-                            var73 = var61.cellToRoom[eCx + eCy * var61.wid];
-                        } else {
-                            var73 = -1;
-                        }
+                        var var73: Int = (eCx >= 0 && eCx < var61.wid && eCy >= 0 && eCy < var61.hei ? var61.cellToRoom[eCx + eCy * var61.wid] : -1);
                         var59 = var73;
                     }
                     if (var44 != var59) {
@@ -623,24 +573,14 @@ class BoilerRoom extends en.Mob {
                         if (this._level == null) {
                             var78 = null;
                         } else {
-                            var var80: LevelMap;
-                            if (this._level == null) {
-                                var80 = null;
-                            } else {
-                                var80 = this._level.map;
-                            }
+                            var var80: LevelMap = (this._level == null ? null : this._level.map);
                             var78 = var80.getRoomAt(this.cx, this.cy);
                         }
                         var var16: Room;
                         if (e._level == null) {
                             var16 = null;
                         } else {
-                            var var86: LevelMap;
-                            if (e._level == null) {
-                                var86 = null;
-                            } else {
-                                var86 = e._level.map;
-                            }
+                            var var86: LevelMap = (e._level == null ? null : e._level.map);
                             var16 = var86.getRoomAt(e.cx, e.cy);
                         }
                         var90 = var78.isConnected(var16);
@@ -692,12 +632,7 @@ class BoilerRoom extends en.Mob {
             var aTargetCy: Int = this.aTarget.cy;
             var var93: Int = Std.int(Math.abs(this.cx - this.aTarget.cx));
             var var96: Int = Std.int(Math.abs(cy2 - aTargetCy));
-            var var102: Int;
-            if (var93 != 0 && var96 != 0) {
-                var102 = Std.int(10.0 * Math.sqrt(var93 * var93 + var96 * var96));
-            } else {
-                var102 = 10 * (var93 + var96);
-            }
+            var var102: Int = (var93 != 0 && var96 != 0 ? Std.int(10.0 * Math.sqrt(var93 * var93 + var96 * var96)) : 10 * (var93 + var96));
             if (var102 > 250) {
                 tool.BoilerRoomNavigation.instance.cancelPathRequest(this);
                 var path2: Array<tool.CPoint>;
@@ -738,24 +673,14 @@ class BoilerRoom extends en.Mob {
                     if (this._level == null) {
                         var30 = null;
                     } else {
-                        var var32: LevelMap;
-                        if (this._level == null) {
-                            var32 = null;
-                        } else {
-                            var32 = this._level.map;
-                        }
+                        var var32: LevelMap = (this._level == null ? null : this._level.map);
                         var30 = var32.getRoomAt(this.cx, this.cy);
                     }
                     var var33: Room;
                     if (o1._level == null) {
                         var33 = null;
                     } else {
-                        var var132: LevelMap;
-                        if (o1._level == null) {
-                            var132 = null;
-                        } else {
-                            var132 = o1._level.map;
-                        }
+                        var var132: LevelMap = (o1._level == null ? null : o1._level.map);
                         var33 = var132.getRoomAt(o1.cx, o1.cy);
                     }
                     if (var30 != var33) {
@@ -1455,12 +1380,7 @@ class BoilerRoom extends en.Mob {
                         if (!is2 && !Std.is(o1, en.active.EtheralDoorSocle)) {
                             var796 = false;
                         } else {
-                            var var778: LevelMap;
-                            if (this._level == null) {
-                                var778 = null;
-                            } else {
-                                var778 = this._level.map;
-                            }
+                            var var778: LevelMap = (this._level == null ? null : this._level.map);
                             var o1Cx15: Int;
                             o1Cx15 = o1.cx;
                             var o1Cy15: Int;
@@ -1532,12 +1452,7 @@ class BoilerRoom extends en.Mob {
                                 var856 = var840;
                                 var var17: Int;
                                 var17 = var853;
-                                var var858: LevelMap;
-                                if (this._level == null) {
-                                    var858 = null;
-                                } else {
-                                    var858 = this._level.map;
-                                }
+                                var var858: LevelMap = (this._level == null ? null : this._level.map);
                                 var var51: LevelMap;
                                 var var896: Array<Int>;
                                 var var897: Int;
@@ -1619,12 +1534,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var944: LevelMap;
-                                    if (this._level == null) {
-                                        var944 = null;
-                                    } else {
-                                        var944 = this._level.map;
-                                    }
+                                    var var944: LevelMap = (this._level == null ? null : this._level.map);
                                     var var946: Int;
                                     var946 = cast(null, Int);
                                     var wid6: Int;
@@ -1639,12 +1549,7 @@ class BoilerRoom extends en.Mob {
                                         var var65: SpotFlags;
                                         var65 = var944.fastSpots[var949];
                                         if (var65 != null) {
-                                            var var957: Int;
-                                            if (var946 > 31) {
-                                                var957 = var65.high;
-                                            } else {
-                                                var957 = var65.low;
-                                            }
+                                            var var957: Int = (var946 > 31 ? var65.high : var65.low);
                                             var64 = var957 & 1 << var946 != 0;
                                         } else {
                                             var64 = false;
@@ -1655,12 +1560,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var1073: Bool;
                                 if (var64) {
-                                    var var963: LevelMap;
-                                    if (this._level == null) {
-                                        var963 = null;
-                                    } else {
-                                        var963 = this._level.map;
-                                    }
+                                    var var963: LevelMap = (this._level == null ? null : this._level.map);
                                     var var60: LevelMap;
                                     var var1004: Array<Int>;
                                     var var1005: Int;
@@ -1742,12 +1642,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var var67: Bool;
                                     if (!var66) {
-                                        var var1054: LevelMap;
-                                        if (this._level == null) {
-                                            var1054 = null;
-                                        } else {
-                                            var1054 = this._level.map;
-                                        }
+                                        var var1054: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1056: Int;
                                         var1056 = cast(null, Int);
                                         var wid9: Int;
@@ -1762,12 +1657,7 @@ class BoilerRoom extends en.Mob {
                                             var var1064: SpotFlags;
                                             var1064 = var1054.fastSpots[var1059];
                                             if (var1064 != null) {
-                                                var var1068: Int;
-                                                if (var1056 > 31) {
-                                                    var1068 = var1064.high;
-                                                } else {
-                                                    var1068 = var1064.low;
-                                                }
+                                                var var1068: Int = (var1056 > 31 ? var1064.high : var1064.low);
                                                 var67 = var1068 & 1 << var1056 != 0;
                                             } else {
                                                 var67 = false;
@@ -1827,12 +1717,7 @@ class BoilerRoom extends en.Mob {
                                         var var74: Int;
                                         var74 = var856 + 1;
                                         for (var1094 in var854...var74) {
-                                            var var1096: LevelMap;
-                                            if (this._level == null) {
-                                                var1096 = null;
-                                            } else {
-                                                var1096 = this._level.map;
-                                            }
+                                            var var1096: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1129: LevelMap;
                                             var var1135: Array<Int>;
                                             var var1136: Int;
@@ -1914,12 +1799,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var82: Bool;
                                             if (!var80) {
-                                                var var1183: LevelMap;
-                                                if (this._level == null) {
-                                                    var1183 = null;
-                                                } else {
-                                                    var1183 = this._level.map;
-                                                }
+                                                var var1183: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1185: Int;
                                                 var1185 = cast(null, Int);
                                                 var wid11: Int;
@@ -1934,12 +1814,7 @@ class BoilerRoom extends en.Mob {
                                                     var var1193: SpotFlags;
                                                     var1193 = var1183.fastSpots[var1188];
                                                     if (var1193 != null) {
-                                                        var var1197: Int;
-                                                        if (var1185 > 31) {
-                                                            var1197 = var1193.high;
-                                                        } else {
-                                                            var1197 = var1193.low;
-                                                        }
+                                                        var var1197: Int = (var1185 > 31 ? var1193.high : var1193.low);
                                                         var82 = var1197 & 1 << var1185 != 0;
                                                     } else {
                                                         var82 = false;
@@ -1964,12 +1839,7 @@ class BoilerRoom extends en.Mob {
                                         var var1209: Int;
                                         var1209 = var856 + 1;
                                         for (var1210 in var854...var1209) {
-                                            var var1212: LevelMap;
-                                            if (this._level == null) {
-                                                var1212 = null;
-                                            } else {
-                                                var1212 = this._level.map;
-                                            }
+                                            var var1212: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1248: LevelMap;
                                             var var1254: Array<Int>;
                                             var var1255: Int;
@@ -2051,12 +1921,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var1313: Bool;
                                             if (!var1303) {
-                                                var var1305: LevelMap;
-                                                if (this._level == null) {
-                                                    var1305 = null;
-                                                } else {
-                                                    var1305 = this._level.map;
-                                                }
+                                                var var1305: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1307: Int;
                                                 var1307 = cast(null, Int);
                                                 var wid14: Int;
@@ -2071,12 +1936,7 @@ class BoilerRoom extends en.Mob {
                                                     var var1316: SpotFlags;
                                                     var1316 = var1305.fastSpots[var1310];
                                                     if (var1316 != null) {
-                                                        var var1320: Int;
-                                                        if (var1307 > 31) {
-                                                            var1320 = var1316.high;
-                                                        } else {
-                                                            var1320 = var1316.low;
-                                                        }
+                                                        var var1320: Int = (var1307 > 31 ? var1316.high : var1316.low);
                                                         var1313 = var1320 & 1 << var1307 != 0;
                                                     } else {
                                                         var1313 = false;
@@ -2109,12 +1969,7 @@ class BoilerRoom extends en.Mob {
                                 var1332 = var840;
                                 var var1333: Int;
                                 var1333 = var853;
-                                var var83: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var83 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var83 = this.isPositionEmpty;
-                                }
+                                var var83: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var83(var818, var831) && var83(var840, var853)) {
                                     var var1337: Int;
                                     var1337 = var853 - var831;
@@ -2211,12 +2066,7 @@ class BoilerRoom extends en.Mob {
                         if (!is3 && !Std.is(o1, en.active.EtheralDoorSocle)) {
                             var1409 = false;
                         } else {
-                            var var1389: LevelMap;
-                            if (this._level == null) {
-                                var1389 = null;
-                            } else {
-                                var1389 = this._level.map;
-                            }
+                            var var1389: LevelMap = (this._level == null ? null : this._level.map);
                             var o1Cx19: Int;
                             o1Cx19 = o1.cx;
                             var o1Cy19: Int;
@@ -2287,12 +2137,7 @@ class BoilerRoom extends en.Mob {
                                 var1472 = var1456;
                                 var var1473: Int;
                                 var1473 = var1469;
-                                var var1475: LevelMap;
-                                if (this._level == null) {
-                                    var1475 = null;
-                                } else {
-                                    var1475 = this._level.map;
-                                }
+                                var var1475: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1511: LevelMap;
                                 var var1517: Array<Int>;
                                 var var1518: Int;
@@ -2366,12 +2211,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var1576: Bool;
                                 if (!var1566) {
-                                    var var1568: LevelMap;
-                                    if (this._level == null) {
-                                        var1568 = null;
-                                    } else {
-                                        var1568 = this._level.map;
-                                    }
+                                    var var1568: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1570: Int;
                                     var1570 = cast(null, Int);
                                     var wid18: Int;
@@ -2386,12 +2226,7 @@ class BoilerRoom extends en.Mob {
                                         var var1579: SpotFlags;
                                         var1579 = var1568.fastSpots[var1573];
                                         if (var1579 != null) {
-                                            var var1583: Int;
-                                            if (var1570 > 31) {
-                                                var1583 = var1579.high;
-                                            } else {
-                                                var1583 = var1579.low;
-                                            }
+                                            var var1583: Int = (var1570 > 31 ? var1579.high : var1579.low);
                                             var1576 = var1583 & 1 << var1570 != 0;
                                         } else {
                                             var1576 = false;
@@ -2402,12 +2237,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var1703: Bool;
                                 if (var1576) {
-                                    var var1589: LevelMap;
-                                    if (this._level == null) {
-                                        var1589 = null;
-                                    } else {
-                                        var1589 = this._level.map;
-                                    }
+                                    var var1589: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1625: LevelMap;
                                     var var1631: Array<Int>;
                                     var var1632: Int;
@@ -2481,12 +2311,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var var1690: Bool;
                                     if (!var1680) {
-                                        var var1682: LevelMap;
-                                        if (this._level == null) {
-                                            var1682 = null;
-                                        } else {
-                                            var1682 = this._level.map;
-                                        }
+                                        var var1682: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1684: Int;
                                         var1684 = cast(null, Int);
                                         var wid21: Int;
@@ -2501,12 +2326,7 @@ class BoilerRoom extends en.Mob {
                                             var var1693: SpotFlags;
                                             var1693 = var1682.fastSpots[var1687];
                                             if (var1693 != null) {
-                                                var var1697: Int;
-                                                if (var1684 > 31) {
-                                                    var1697 = var1693.high;
-                                                } else {
-                                                    var1697 = var1693.low;
-                                                }
+                                                var var1697: Int = (var1684 > 31 ? var1693.high : var1693.low);
                                                 var1690 = var1697 & 1 << var1684 != 0;
                                             } else {
                                                 var1690 = false;
@@ -2566,12 +2386,7 @@ class BoilerRoom extends en.Mob {
                                         var var1730: Int;
                                         var1730 = var1472 + 1;
                                         for (var1731 in var1470...var1730) {
-                                            var var1733: LevelMap;
-                                            if (this._level == null) {
-                                                var1733 = null;
-                                            } else {
-                                                var1733 = this._level.map;
-                                            }
+                                            var var1733: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1769: LevelMap;
                                             var var1775: Array<Int>;
                                             var var1776: Int;
@@ -2645,12 +2460,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var1834: Bool;
                                             if (!var1824) {
-                                                var var1826: LevelMap;
-                                                if (this._level == null) {
-                                                    var1826 = null;
-                                                } else {
-                                                    var1826 = this._level.map;
-                                                }
+                                                var var1826: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1828: Int;
                                                 var1828 = cast(null, Int);
                                                 var wid24: Int;
@@ -2665,12 +2475,7 @@ class BoilerRoom extends en.Mob {
                                                     var var1837: SpotFlags;
                                                     var1837 = var1826.fastSpots[var1831];
                                                     if (var1837 != null) {
-                                                        var var1841: Int;
-                                                        if (var1828 > 31) {
-                                                            var1841 = var1837.high;
-                                                        } else {
-                                                            var1841 = var1837.low;
-                                                        }
+                                                        var var1841: Int = (var1828 > 31 ? var1837.high : var1837.low);
                                                         var1834 = var1841 & 1 << var1828 != 0;
                                                     } else {
                                                         var1834 = false;
@@ -2695,12 +2500,7 @@ class BoilerRoom extends en.Mob {
                                         var var1853: Int;
                                         var1853 = var1472 + 1;
                                         for (var1854 in var1470...var1853) {
-                                            var var1856: LevelMap;
-                                            if (this._level == null) {
-                                                var1856 = null;
-                                            } else {
-                                                var1856 = this._level.map;
-                                            }
+                                            var var1856: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1892: LevelMap;
                                             var var1898: Array<Int>;
                                             var var1899: Int;
@@ -2774,12 +2574,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var1957: Bool;
                                             if (!var1947) {
-                                                var var1949: LevelMap;
-                                                if (this._level == null) {
-                                                    var1949 = null;
-                                                } else {
-                                                    var1949 = this._level.map;
-                                                }
+                                                var var1949: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1951: Int;
                                                 var1951 = cast(null, Int);
                                                 var wid27: Int;
@@ -2794,12 +2589,7 @@ class BoilerRoom extends en.Mob {
                                                     var var1960: SpotFlags;
                                                     var1960 = var1949.fastSpots[var1954];
                                                     if (var1960 != null) {
-                                                        var var1964: Int;
-                                                        if (var1951 > 31) {
-                                                            var1964 = var1960.high;
-                                                        } else {
-                                                            var1964 = var1960.low;
-                                                        }
+                                                        var var1964: Int = (var1951 > 31 ? var1960.high : var1960.low);
                                                         var1957 = var1964 & 1 << var1951 != 0;
                                                     } else {
                                                         var1957 = false;
@@ -3613,12 +3403,7 @@ class BoilerRoom extends en.Mob {
                         if (!is4 && !Std.is(o1, en.active.EtheralDoorSocle)) {
                             var2699 = false;
                         } else {
-                            var var2679: LevelMap;
-                            if (this._level == null) {
-                                var2679 = null;
-                            } else {
-                                var2679 = this._level.map;
-                            }
+                            var var2679: LevelMap = (this._level == null ? null : this._level.map);
                             var o1Cx37: Int;
                             o1Cx37 = o1.cx;
                             var o1Cy37: Int;
@@ -3690,12 +3475,7 @@ class BoilerRoom extends en.Mob {
                                 var2762 = var2746;
                                 var var2763: Int;
                                 var2763 = var2759;
-                                var var2765: LevelMap;
-                                if (this._level == null) {
-                                    var2765 = null;
-                                } else {
-                                    var2765 = this._level.map;
-                                }
+                                var var2765: LevelMap = (this._level == null ? null : this._level.map);
                                 var var2801: LevelMap;
                                 var var2807: Array<Int>;
                                 var var2808: Int;
@@ -3777,12 +3557,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var2866: Bool;
                                 if (!var2856) {
-                                    var var2858: LevelMap;
-                                    if (this._level == null) {
-                                        var2858 = null;
-                                    } else {
-                                        var2858 = this._level.map;
-                                    }
+                                    var var2858: LevelMap = (this._level == null ? null : this._level.map);
                                     var var2860: Int;
                                     var2860 = cast(null, Int);
                                     var wid31: Int;
@@ -3797,12 +3572,7 @@ class BoilerRoom extends en.Mob {
                                         var var2869: SpotFlags;
                                         var2869 = var2858.fastSpots[var2863];
                                         if (var2869 != null) {
-                                            var var2873: Int;
-                                            if (var2860 > 31) {
-                                                var2873 = var2869.high;
-                                            } else {
-                                                var2873 = var2869.low;
-                                            }
+                                            var var2873: Int = (var2860 > 31 ? var2869.high : var2869.low);
                                             var2866 = var2873 & 1 << var2860 != 0;
                                         } else {
                                             var2866 = false;
@@ -3813,12 +3583,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var2992: Bool;
                                 if (var2866) {
-                                    var var2879: LevelMap;
-                                    if (this._level == null) {
-                                        var2879 = null;
-                                    } else {
-                                        var2879 = this._level.map;
-                                    }
+                                    var var2879: LevelMap = (this._level == null ? null : this._level.map);
                                     var var2915: LevelMap;
                                     var var2921: Array<Int>;
                                     var var2922: Int;
@@ -3900,12 +3665,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var var2980: Bool;
                                     if (!var2970) {
-                                        var var2972: LevelMap;
-                                        if (this._level == null) {
-                                            var2972 = null;
-                                        } else {
-                                            var2972 = this._level.map;
-                                        }
+                                        var var2972: LevelMap = (this._level == null ? null : this._level.map);
                                         var var2974: Int;
                                         var2974 = cast(null, Int);
                                         var wid34: Int;
@@ -3920,12 +3680,7 @@ class BoilerRoom extends en.Mob {
                                             var var2983: SpotFlags;
                                             var2983 = var2972.fastSpots[var2977];
                                             if (var2983 != null) {
-                                                var var2987: Int;
-                                                if (var2974 > 31) {
-                                                    var2987 = var2983.high;
-                                                } else {
-                                                    var2987 = var2983.low;
-                                                }
+                                                var var2987: Int = (var2974 > 31 ? var2983.high : var2983.low);
                                                 var2980 = var2987 & 1 << var2974 != 0;
                                             } else {
                                                 var2980 = false;
@@ -3985,12 +3740,7 @@ class BoilerRoom extends en.Mob {
                                         var var3019: Int;
                                         var3019 = var2762 + 1;
                                         for (var3020 in var2760...var3019) {
-                                            var var3022: LevelMap;
-                                            if (this._level == null) {
-                                                var3022 = null;
-                                            } else {
-                                                var3022 = this._level.map;
-                                            }
+                                            var var3022: LevelMap = (this._level == null ? null : this._level.map);
                                             var var3058: LevelMap;
                                             var var3064: Array<Int>;
                                             var var3065: Int;
@@ -4072,12 +3822,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var87: Bool;
                                             if (!var86) {
-                                                var var3114: LevelMap;
-                                                if (this._level == null) {
-                                                    var3114 = null;
-                                                } else {
-                                                    var3114 = this._level.map;
-                                                }
+                                                var var3114: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var3116: Int;
                                                 var3116 = cast(null, Int);
                                                 var wid37: Int;
@@ -4092,12 +3837,7 @@ class BoilerRoom extends en.Mob {
                                                     var var3124: SpotFlags;
                                                     var3124 = var3114.fastSpots[var3119];
                                                     if (var3124 != null) {
-                                                        var var3128: Int;
-                                                        if (var3116 > 31) {
-                                                            var3128 = var3124.high;
-                                                        } else {
-                                                            var3128 = var3124.low;
-                                                        }
+                                                        var var3128: Int = (var3116 > 31 ? var3124.high : var3124.low);
                                                         var87 = var3128 & 1 << var3116 != 0;
                                                     } else {
                                                         var87 = false;
@@ -4122,12 +3862,7 @@ class BoilerRoom extends en.Mob {
                                         var var3140: Int;
                                         var3140 = var2762 + 1;
                                         for (var3141 in var2760...var3140) {
-                                            var var3143: LevelMap;
-                                            if (this._level == null) {
-                                                var3143 = null;
-                                            } else {
-                                                var3143 = this._level.map;
-                                            }
+                                            var var3143: LevelMap = (this._level == null ? null : this._level.map);
                                             var var3179: LevelMap;
                                             var var3185: Array<Int>;
                                             var var3186: Int;
@@ -4209,12 +3944,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var3244: Bool;
                                             if (!var3234) {
-                                                var var3236: LevelMap;
-                                                if (this._level == null) {
-                                                    var3236 = null;
-                                                } else {
-                                                    var3236 = this._level.map;
-                                                }
+                                                var var3236: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var3238: Int;
                                                 var3238 = cast(null, Int);
                                                 var wid40: Int;
@@ -4229,12 +3959,7 @@ class BoilerRoom extends en.Mob {
                                                     var var3247: SpotFlags;
                                                     var3247 = var3236.fastSpots[var3241];
                                                     if (var3247 != null) {
-                                                        var var3251: Int;
-                                                        if (var3238 > 31) {
-                                                            var3251 = var3247.high;
-                                                        } else {
-                                                            var3251 = var3247.low;
-                                                        }
+                                                        var var3251: Int = (var3238 > 31 ? var3247.high : var3247.low);
                                                         var3244 = var3251 & 1 << var3238 != 0;
                                                     } else {
                                                         var3244 = false;
@@ -4267,12 +3992,7 @@ class BoilerRoom extends en.Mob {
                                 var3263 = var2746;
                                 var var3264: Int;
                                 var3264 = var2759;
-                                var var3265: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var3265 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var3265 = this.isPositionEmpty;
-                                }
+                                var var3265: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var3265(var2724, var2737) && var3265(var2746, var2759)) {
                                     var var3269: Int;
                                     var3269 = var2759 - var2737;
@@ -4369,12 +4089,7 @@ class BoilerRoom extends en.Mob {
                         if (!is5 && !Std.is(o1, en.active.EtheralDoorSocle)) {
                             var3341 = false;
                         } else {
-                            var var3321: LevelMap;
-                            if (this._level == null) {
-                                var3321 = null;
-                            } else {
-                                var3321 = this._level.map;
-                            }
+                            var var3321: LevelMap = (this._level == null ? null : this._level.map);
                             var o1Cx41: Int;
                             o1Cx41 = o1.cx;
                             var o1Cy41: Int;
@@ -4446,12 +4161,7 @@ class BoilerRoom extends en.Mob {
                                 var3404 = var3388;
                                 var var3405: Int;
                                 var3405 = var3401;
-                                var var3407: LevelMap;
-                                if (this._level == null) {
-                                    var3407 = null;
-                                } else {
-                                    var3407 = this._level.map;
-                                }
+                                var var3407: LevelMap = (this._level == null ? null : this._level.map);
                                 var var3443: LevelMap;
                                 var var3449: Array<Int>;
                                 var var3450: Int;
@@ -4525,12 +4235,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var3508: Bool;
                                 if (!var3498) {
-                                    var var3500: LevelMap;
-                                    if (this._level == null) {
-                                        var3500 = null;
-                                    } else {
-                                        var3500 = this._level.map;
-                                    }
+                                    var var3500: LevelMap = (this._level == null ? null : this._level.map);
                                     var var3502: Int;
                                     var3502 = cast(null, Int);
                                     var wid44: Int;
@@ -4545,12 +4250,7 @@ class BoilerRoom extends en.Mob {
                                         var var3511: SpotFlags;
                                         var3511 = var3500.fastSpots[var3505];
                                         if (var3511 != null) {
-                                            var var3515: Int;
-                                            if (var3502 > 31) {
-                                                var3515 = var3511.high;
-                                            } else {
-                                                var3515 = var3511.low;
-                                            }
+                                            var var3515: Int = (var3502 > 31 ? var3511.high : var3511.low);
                                             var3508 = var3515 & 1 << var3502 != 0;
                                         } else {
                                             var3508 = false;
@@ -4561,12 +4261,7 @@ class BoilerRoom extends en.Mob {
                                 }
                                 var var3635: Bool;
                                 if (var3508) {
-                                    var var3521: LevelMap;
-                                    if (this._level == null) {
-                                        var3521 = null;
-                                    } else {
-                                        var3521 = this._level.map;
-                                    }
+                                    var var3521: LevelMap = (this._level == null ? null : this._level.map);
                                     var var3557: LevelMap;
                                     var var3563: Array<Int>;
                                     var var3564: Int;
@@ -4640,12 +4335,7 @@ class BoilerRoom extends en.Mob {
                                     }
                                     var var3622: Bool;
                                     if (!var3612) {
-                                        var var3614: LevelMap;
-                                        if (this._level == null) {
-                                            var3614 = null;
-                                        } else {
-                                            var3614 = this._level.map;
-                                        }
+                                        var var3614: LevelMap = (this._level == null ? null : this._level.map);
                                         var var3616: Int;
                                         var3616 = cast(null, Int);
                                         var wid47: Int;
@@ -4660,12 +4350,7 @@ class BoilerRoom extends en.Mob {
                                             var var3625: SpotFlags;
                                             var3625 = var3614.fastSpots[var3619];
                                             if (var3625 != null) {
-                                                var var3629: Int;
-                                                if (var3616 > 31) {
-                                                    var3629 = var3625.high;
-                                                } else {
-                                                    var3629 = var3625.low;
-                                                }
+                                                var var3629: Int = (var3616 > 31 ? var3625.high : var3625.low);
                                                 var3622 = var3629 & 1 << var3616 != 0;
                                             } else {
                                                 var3622 = false;
@@ -4725,12 +4410,7 @@ class BoilerRoom extends en.Mob {
                                         var var3662: Int;
                                         var3662 = var3404 + 1;
                                         for (var3663 in var3402...var3662) {
-                                            var var3665: LevelMap;
-                                            if (this._level == null) {
-                                                var3665 = null;
-                                            } else {
-                                                var3665 = this._level.map;
-                                            }
+                                            var var3665: LevelMap = (this._level == null ? null : this._level.map);
                                             var var3701: LevelMap;
                                             var var3707: Array<Int>;
                                             var var3708: Int;
@@ -4804,12 +4484,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var3766: Bool;
                                             if (!var3756) {
-                                                var var3758: LevelMap;
-                                                if (this._level == null) {
-                                                    var3758 = null;
-                                                } else {
-                                                    var3758 = this._level.map;
-                                                }
+                                                var var3758: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var3760: Int;
                                                 var3760 = cast(null, Int);
                                                 var wid50: Int;
@@ -4824,12 +4499,7 @@ class BoilerRoom extends en.Mob {
                                                     var var3769: SpotFlags;
                                                     var3769 = var3758.fastSpots[var3763];
                                                     if (var3769 != null) {
-                                                        var var3773: Int;
-                                                        if (var3760 > 31) {
-                                                            var3773 = var3769.high;
-                                                        } else {
-                                                            var3773 = var3769.low;
-                                                        }
+                                                        var var3773: Int = (var3760 > 31 ? var3769.high : var3769.low);
                                                         var3766 = var3773 & 1 << var3760 != 0;
                                                     } else {
                                                         var3766 = false;
@@ -4854,12 +4524,7 @@ class BoilerRoom extends en.Mob {
                                         var var3785: Int;
                                         var3785 = var3404 + 1;
                                         for (var3786 in var3402...var3785) {
-                                            var var3788: LevelMap;
-                                            if (this._level == null) {
-                                                var3788 = null;
-                                            } else {
-                                                var3788 = this._level.map;
-                                            }
+                                            var var3788: LevelMap = (this._level == null ? null : this._level.map);
                                             var var3824: LevelMap;
                                             var var3830: Array<Int>;
                                             var var3831: Int;
@@ -4933,12 +4598,7 @@ class BoilerRoom extends en.Mob {
                                             }
                                             var var3889: Bool;
                                             if (!var3879) {
-                                                var var3881: LevelMap;
-                                                if (this._level == null) {
-                                                    var3881 = null;
-                                                } else {
-                                                    var3881 = this._level.map;
-                                                }
+                                                var var3881: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var3883: Int;
                                                 var3883 = cast(null, Int);
                                                 var wid53: Int;
@@ -4953,12 +4613,7 @@ class BoilerRoom extends en.Mob {
                                                     var var3892: SpotFlags;
                                                     var3892 = var3881.fastSpots[var3886];
                                                     if (var3892 != null) {
-                                                        var var3896: Int;
-                                                        if (var3883 > 31) {
-                                                            var3896 = var3892.high;
-                                                        } else {
-                                                            var3896 = var3892.low;
-                                                        }
+                                                        var var3896: Int = (var3883 > 31 ? var3892.high : var3892.low);
                                                         var3889 = var3896 & 1 << var3883 != 0;
                                                     } else {
                                                         var3889 = false;
@@ -5159,12 +4814,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             var2 = null;
         } else {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         if (var2 == null) {
@@ -5174,12 +4824,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             var19 = null;
         } else {
-            var var21: LevelMap;
-            if (this._level == null) {
-                var21 = null;
-            } else {
-                var21 = this._level.map;
-            }
+            var var21: LevelMap = (this._level == null ? null : this._level.map);
             var19 = var21.getRoomAt(this.cx, this.cy);
         }
         var x2: Int = var19.x;
@@ -5187,12 +4832,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             var27 = null;
         } else {
-            var var29: LevelMap;
-            if (this._level == null) {
-                var29 = null;
-            } else {
-                var29 = this._level.map;
-            }
+            var var29: LevelMap = (this._level == null ? null : this._level.map);
             var27 = var29.getRoomAt(this.cx, this.cy);
         }
         var cx: Int = x2 + 1 + Std.random(var27.wid - 1 - 1 + 1);
@@ -5200,12 +4840,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             var40 = null;
         } else {
-            var var42: LevelMap;
-            if (this._level == null) {
-                var42 = null;
-            } else {
-                var42 = this._level.map;
-            }
+            var var42: LevelMap = (this._level == null ? null : this._level.map);
             var40 = var42.getRoomAt(this.cx, this.cy);
         }
         var y2: Int = var40.y;
@@ -5213,12 +4848,7 @@ class BoilerRoom extends en.Mob {
         if (this._level == null) {
             var48 = null;
         } else {
-            var var50: LevelMap;
-            if (this._level == null) {
-                var50 = null;
-            } else {
-                var50 = this._level.map;
-            }
+            var var50: LevelMap = (this._level == null ? null : this._level.map);
             var48 = var50.getRoomAt(this.cx, this.cy);
         }
         var cy: Int = y2 + 1 + Std.random(var48.hei - 1 - 1 + 1);
@@ -5234,12 +4864,7 @@ class BoilerRoom extends en.Mob {
             var var18: Int;
             var18 = y + 2;
             for (cy in y - 1...var18) {
-                var var10: LevelMap;
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.map;
-                }
+                var var10: LevelMap = (this._level == null ? null : this._level.map);
                 if (cx < 0 || cx >= var10.wid || cy < 0 || cy >= var10.hei || var10.collisions[cx + cy * var10.wid] & 1 != 0) {
                     return true;
                 }
@@ -5448,12 +5073,7 @@ class BoilerRoom extends en.Mob {
         var var57: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
         var var12: Int = tx;
         var var13: Int = ty;
-        var var14: LevelMap;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var14 = this._level.map;
-        }
+        var var14: LevelMap = (this._level == null ? null : this._level.map);
         var var18: LevelMap;
         var var25: Bool;
         if (var7 >= 0 && var7 < var14.wid && var57 >= 0 && var57 < var14.hei) {
@@ -5510,12 +5130,7 @@ class BoilerRoom extends en.Mob {
         var var28: Bool;
         if (!var25) {
             if (ignoreSpotType != null) {
-                var var140: LevelMap;
-                if (this._level == null) {
-                    var140 = null;
-                } else {
-                    var140 = this._level.map;
-                }
+                var var140: LevelMap = (this._level == null ? null : this._level.map);
                 var var142: Int;
                 var142 = cast(ignoreSpotType, Int);
                 var var145: Int;
@@ -5526,12 +5141,7 @@ class BoilerRoom extends en.Mob {
                     var var29: SpotFlags;
                     var29 = var140.fastSpots[var145];
                     if (var29 != null) {
-                        var var150: Int;
-                        if (var142 > 31) {
-                            var150 = var29.high;
-                        } else {
-                            var150 = var29.low;
-                        }
+                        var var150: Int = (var142 > 31 ? var29.high : var29.low);
                         var28 = var150 & 1 << var142 != 0;
                     } else {
                         var28 = false;
@@ -5545,12 +5155,7 @@ class BoilerRoom extends en.Mob {
         }
         var var266: Bool;
         if (var28) {
-            var var156: LevelMap;
-            if (this._level == null) {
-                var156 = null;
-            } else {
-                var156 = this._level.map;
-            }
+            var var156: LevelMap = (this._level == null ? null : this._level.map);
             var var23: LevelMap;
             var var32: Bool;
             if (tx >= 0 && tx < var156.wid && ty >= 0 && ty < var156.hei) {
@@ -5607,12 +5212,7 @@ class BoilerRoom extends en.Mob {
             var var33: Bool;
             if (!var32) {
                 if (ignoreSpotType != null) {
-                    var var247: LevelMap;
-                    if (this._level == null) {
-                        var247 = null;
-                    } else {
-                        var247 = this._level.map;
-                    }
+                    var var247: LevelMap = (this._level == null ? null : this._level.map);
                     var var249: Int;
                     var249 = cast(ignoreSpotType, Int);
                     var var252: Int;
@@ -5623,12 +5223,7 @@ class BoilerRoom extends en.Mob {
                         var var257: SpotFlags;
                         var257 = var247.fastSpots[var252];
                         if (var257 != null) {
-                            var var261: Int;
-                            if (var249 > 31) {
-                                var261 = var257.high;
-                            } else {
-                                var261 = var257.low;
-                            }
+                            var var261: Int = (var249 > 31 ? var257.high : var257.low);
                             var33 = var261 & 1 << var249 != 0;
                         } else {
                             var33 = false;
@@ -5677,12 +5272,7 @@ class BoilerRoom extends en.Mob {
         if (var275) {
             var var40: Int = var12 + 1;
             for (var288 in var7...var40) {
-                var var290: LevelMap;
-                if (this._level == null) {
-                    var290 = null;
-                } else {
-                    var290 = this._level.map;
-                }
+                var var290: LevelMap = (this._level == null ? null : this._level.map);
                 var var323: LevelMap;
                 var var46: Bool;
                 if (var37 >= 0 && var37 < var290.wid && var288 >= 0 && var288 < var290.hei) {
@@ -5739,12 +5329,7 @@ class BoilerRoom extends en.Mob {
                 var var48: Bool;
                 if (!var46) {
                     if (ignoreSpotType != null) {
-                        var var377: LevelMap;
-                        if (this._level == null) {
-                            var377 = null;
-                        } else {
-                            var377 = this._level.map;
-                        }
+                        var var377: LevelMap = (this._level == null ? null : this._level.map);
                         var var379: Int;
                         var379 = cast(ignoreSpotType, Int);
                         var var382: Int;
@@ -5755,12 +5340,7 @@ class BoilerRoom extends en.Mob {
                             var var387: SpotFlags;
                             var387 = var377.fastSpots[var382];
                             if (var387 != null) {
-                                var var391: Int;
-                                if (var379 > 31) {
-                                    var391 = var387.high;
-                                } else {
-                                    var391 = var387.low;
-                                }
+                                var var391: Int = (var379 > 31 ? var387.high : var387.low);
                                 var48 = var391 & 1 << var379 != 0;
                             } else {
                                 var48 = false;
@@ -5787,12 +5367,7 @@ class BoilerRoom extends en.Mob {
         } else {
             var var403: Int = var12 + 1;
             for (var404 in var7...var403) {
-                var var406: LevelMap;
-                if (this._level == null) {
-                    var406 = null;
-                } else {
-                    var406 = this._level.map;
-                }
+                var var406: LevelMap = (this._level == null ? null : this._level.map);
                 var var442: LevelMap;
                 var var497: Bool;
                 if (var404 >= 0 && var404 < var406.wid && var37 >= 0 && var37 < var406.hei) {
@@ -5849,12 +5424,7 @@ class BoilerRoom extends en.Mob {
                 var var507: Bool;
                 if (!var497) {
                     if (ignoreSpotType != null) {
-                        var var499: LevelMap;
-                        if (this._level == null) {
-                            var499 = null;
-                        } else {
-                            var499 = this._level.map;
-                        }
+                        var var499: LevelMap = (this._level == null ? null : this._level.map);
                         var var501: Int;
                         var501 = cast(ignoreSpotType, Int);
                         var var504: Int;
@@ -5865,12 +5435,7 @@ class BoilerRoom extends en.Mob {
                             var var510: SpotFlags;
                             var510 = var499.fastSpots[var504];
                             if (var510 != null) {
-                                var var514: Int;
-                                if (var501 > 31) {
-                                    var514 = var510.high;
-                                } else {
-                                    var514 = var510.low;
-                                }
+                                var var514: Int = (var501 > 31 ? var510.high : var510.low);
                                 var507 = var514 & 1 << var501 != 0;
                             } else {
                                 var507 = false;
@@ -6292,12 +5857,7 @@ class BoilerRoom extends en.Mob {
         (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = ((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hei * 0.5;
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).tw;
         var var47: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY;
-        var var48: (Void -> Float);
-        if (var47 == null) {
-            var48 = null;
-        } else {
-            var48 = () -> cast(var47(), Float);
-        }
+        var var48: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
         var var49: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float);
         var var50: ((Float) -> Void);
         var50 = var49;
@@ -6310,12 +5870,7 @@ class BoilerRoom extends en.Mob {
         var var6: Bool = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, __param, _): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).chargeF;
-            var var47: Float;
-            if (chargeF2 > 0.0) {
-                var47 = (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).framesToSec((switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).chargeF);
-            } else {
-                var47 = 0.0;
-            }
+            var var47: Float = (chargeF2 > 0.0 ? (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).framesToSec((switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).chargeF) : 0.0);
             if (var47 <= 0.32) {
                 var var49: Array<Dynamic>;
                 var49 = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, __param, _): __param; });
@@ -6325,12 +5880,7 @@ class BoilerRoom extends en.Mob {
         }
         var propsStayDuration: Float = cast((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).props.stayDuration, Float);
         if (propsStayDuration < atk && !(switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hasCCTarget) {
-            var var21: LevelMap;
-            if ((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; })._level == null) {
-                var21 = null;
-            } else {
-                var21 = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; })._level.map;
-            }
+            var var21: LevelMap = ((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; })._level == null ? null : (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; })._level.map);
             var ceilY: Int = var21.getCeilY((switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).cx, (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).cy, null, null);
             var targetSprPosY: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).get_targetSprPosY();
             var var78: en.mob.BoilerRoom = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; });
@@ -6339,12 +5889,7 @@ class BoilerRoom extends en.Mob {
             var cd: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).charge - (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).charge * cast((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).props.stayDuration, Float);
             var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).tw;
             var var28: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY;
-            var var29: (Void -> Float);
-            if (var28 == null) {
-                var29 = null;
-            } else {
-                var29 = () -> cast(var28(), Float);
-            }
+            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
             var var30: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).animPositionY = cast(atk, Float);
             var var31: ((Float) -> Void);
             var31 = var30;
@@ -6368,12 +5913,7 @@ class BoilerRoom extends en.Mob {
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).tw;
         var var19: (Void -> Dynamic) = () -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY;
-        var var20: (Void -> Float);
-        if (var19 == null) {
-            var20 = null;
-        } else {
-            var20 = () -> cast(var19(), Float);
-        }
+        var var20: (Void -> Float) = (var19 == null ? null : () -> cast(var19(), Float));
         var var21: ((Dynamic) -> Void) = (this_) -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).animPositionY = cast(this_, Float);
         var var22: ((Float) -> Void);
         var22 = var21;
@@ -6902,12 +6442,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = ((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hei * 0.5;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).tw;
         var var47: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY;
-        var var48: (Void -> Float);
-        if (var47 == null) {
-            var48 = null;
-        } else {
-            var48 = () -> cast(var47(), Float);
-        }
+        var var48: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
         var var49: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
         var var50: ((Float) -> Void);
         var50 = var49;
@@ -6920,12 +6455,7 @@ class BoilerRoom extends en.Mob {
         var var6: Bool = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, _, __param): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).chargeF;
-            var var46: Float;
-            if (chargeF2 > 0.0) {
-                var46 = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).framesToSec((switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).chargeF);
-            } else {
-                var46 = 0.0;
-            }
+            var var46: Float = (chargeF2 > 0.0 ? (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).framesToSec((switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).chargeF) : 0.0);
             if (var46 <= 0.32) {
                 var var48: Array<Dynamic>;
                 var48 = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, _, __param): __param; });
@@ -6935,12 +6465,7 @@ class BoilerRoom extends en.Mob {
         }
         var propsStayDuration: Float = cast((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).props.stayDuration, Float);
         if (propsStayDuration < inf && !(switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hasCCTarget) {
-            var var21: LevelMap;
-            if ((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; })._level == null) {
-                var21 = null;
-            } else {
-                var21 = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; })._level.map;
-            }
+            var var21: LevelMap = ((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; })._level.map);
             var groundY: Int = var21.getGroundY((switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).cx, (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).cy);
             var targetSprPosY: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).get_targetSprPosY();
             var var75: en.mob.BoilerRoom = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; });
@@ -6949,12 +6474,7 @@ class BoilerRoom extends en.Mob {
             var cd: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).charge - (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).charge * cast((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).props.stayDuration, Float);
             var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).tw;
             var var26: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY;
-            var var27: (Void -> Float);
-            if (var26 == null) {
-                var27 = null;
-            } else {
-                var27 = () -> cast(var26(), Float);
-            }
+            var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
             var var28: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
             var var29: ((Float) -> Void);
             var29 = var28;
@@ -6978,12 +6498,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; })._level.viewport.shakeS(0.5, 0.3, 0.3);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).tw;
         var var19: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).animPositionY;
-        var var20: (Void -> Float);
-        if (var19 == null) {
-            var20 = null;
-        } else {
-            var20 = () -> cast(var19(), Float);
-        }
+        var var20: (Void -> Float) = (var19 == null ? null : () -> cast(var19(), Float));
         var var21: ((Dynamic) -> Void) = (atk) -> (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).animPositionY = cast(atk, Float);
         var var22: ((Float) -> Void);
         var22 = var21;
@@ -7035,12 +6550,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).xr) * 24.0;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
         var var37: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX;
-        var var38: (Void -> Float);
-        if (var37 == null) {
-            var38 = null;
-        } else {
-            var38 = () -> cast(var37(), Float);
-        }
+        var var38: (Void -> Float) = (var37 == null ? null : () -> cast(var37(), Float));
         var var39: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float);
         var var40: ((Float) -> Void);
         var40 = var39;
@@ -7050,12 +6560,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hei * 0.5;
         var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
         var var147: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY;
-        var var148: (Void -> Float);
-        if (var147 == null) {
-            var148 = null;
-        } else {
-            var148 = () -> cast(var147(), Float);
-        }
+        var var148: (Void -> Float) = (var147 == null ? null : () -> cast(var147(), Float));
         var var149: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
         var var150: ((Float) -> Void);
         var150 = var149;
@@ -7068,12 +6573,7 @@ class BoilerRoom extends en.Mob {
         var var6: Bool = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, __param, _): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).chargeF;
-            var var45: Float;
-            if (chargeF2 > 0.0) {
-                var45 = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).framesToSec((switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).chargeF);
-            } else {
-                var45 = 0.0;
-            }
+            var var45: Float = (chargeF2 > 0.0 ? (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).framesToSec((switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).chargeF) : 0.0);
             if (var45 <= 0.32) {
                 var var47: Array<Dynamic>;
                 var47 = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, __param, _): __param; });
@@ -7098,12 +6598,7 @@ class BoilerRoom extends en.Mob {
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionX = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).xr) * 24.0 + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).dir * ((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).radius * 0.75) * 24.0;
             var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
             var var26: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX;
-            var var27: (Void -> Float);
-            if (var26 == null) {
-                var27 = null;
-            } else {
-                var27 = () -> cast(var26(), Float);
-            }
+            var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
             var var28: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionX = cast(inf, Float);
             var var29: ((Float) -> Void);
             var29 = var28;
@@ -7113,12 +6608,7 @@ class BoilerRoom extends en.Mob {
             (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).bodyHitPositionY = ((switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hei * 0.5;
             var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).tw;
             var var134: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY;
-            var var135: (Void -> Float);
-            if (var134 == null) {
-                var135 = null;
-            } else {
-                var135 = () -> cast(var134(), Float);
-            }
+            var var135: (Void -> Float) = (var134 == null ? null : () -> cast(var134(), Float));
             var var136: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).animPositionY = cast(inf, Float);
             var var137: ((Float) -> Void);
             var137 = var136;
@@ -7155,12 +6645,7 @@ class BoilerRoom extends en.Mob {
         }
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).tw;
         var var33: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).animPositionX;
-        var var34: (Void -> Float);
-        if (var33 == null) {
-            var34 = null;
-        } else {
-            var34 = () -> cast(var33(), Float);
-        }
+        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
         var var35: ((Dynamic) -> Void) = (atk) -> (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).animPositionX = cast(atk, Float);
         var var36: ((Float) -> Void);
         var36 = var35;
@@ -7169,12 +6654,7 @@ class BoilerRoom extends en.Mob {
         _tween.onEnd = () -> (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).bodyAnimatedX = false;
         var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).tw;
         var var105: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).animPositionY;
-        var var106: (Void -> Float);
-        if (var105 == null) {
-            var106 = null;
-        } else {
-            var106 = () -> cast(var105(), Float);
-        }
+        var var106: (Void -> Float) = (var105 == null ? null : () -> cast(var105(), Float));
         var var107: ((Dynamic) -> Void) = (atk) -> (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).animPositionY = cast(atk, Float);
         var var108: ((Float) -> Void);
         var108 = var107;

@@ -20,27 +20,17 @@ class RevealedCinem extends KeyframesCinematic {
         Audio.ME.stopMusic(1.0);
         var tw2: Tweenie = this.tw;
         var var18: (Void -> Dynamic) = () -> this.endMask.alpha;
-        var var19: (Void -> Float);
-        if (var18 == null) {
-            var19 = null;
-        } else {
-            var19 = () -> cast(var18(), Float);
-        }
+        var var19: (Void -> Float) = (var18 == null ? null : () -> cast(var18(), Float));
         var var20: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
         var var21: ((Float) -> Void);
         var21 = var20;
         var _tween: Tween = tw2.create_(var19, var21, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.endMask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> this.endMask.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, 500.0);
@@ -61,19 +51,9 @@ class RevealedCinem extends KeyframesCinematic {
             var endMask2: h2d.Graphics = this.endMask;
             var zero0: Float = 0.0;
             var zero1: Float = 0.0;
-            var var19: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var19 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var19 = hxd.Window.getInstance().get_width();
-            }
+            var var19: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var13: Float = var19;
-            var var24: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var24 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var24 = hxd.Window.getInstance().get_height();
-            }
+            var var24: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             endMask2.drawRect(zero0, zero1, var13, var24);
             this.endMask.endFill();
         }
@@ -142,12 +122,7 @@ class RevealedCinem extends KeyframesCinematic {
         var var7: Bool = Math.isNaN(p.data7);
         if (var7 && this.cd.fastCheck.exists(587202560)) {
             p.data7 = 1.0;
-            var var28: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var28 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var28 = hxd.Window.getInstance().get_width();
-            }
+            var var28: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var31: Float = var28 / this.fxSbAdd.scaleX;
             var var37: Int;
             if (var31 > 0.0) {
@@ -163,12 +138,7 @@ class RevealedCinem extends KeyframesCinematic {
                     var37 = 0;
                 }
             }
-            var var50: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var50 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var50 = hxd.Window.getInstance().get_height();
-            }
+            var var50: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var55: Float = var50 / this.fxSbAdd.scaleY;
             var var62: Int;
             if (var55 > 0.0) {
@@ -207,12 +177,7 @@ class RevealedCinem extends KeyframesCinematic {
             var var11: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._rockPart;
             var random2: Int = Std.random(assetsFxTile._rockPart.length);
             var var13: tool.FxTileCache.FxTile = var9[random2];
-            var var51: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var51 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var51 = hxd.Window.getInstance().get_width();
-            }
+            var var51: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var52: Float = var51 / this.fxSbAdd.scaleX;
             var var57: Int;
             if (var52 > 0.0) {
@@ -227,12 +192,7 @@ class RevealedCinem extends KeyframesCinematic {
                     var57 = 0;
                 }
             }
-            var var70: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var70 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var70 = hxd.Window.getInstance().get_width();
-            }
+            var var70: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var75: Float = var70 / this.fxSbAdd.scaleX;
             var var81: Int;
             if (var75 > 0.0) {
@@ -248,12 +208,7 @@ class RevealedCinem extends KeyframesCinematic {
                 }
             }
             var var105: Float = var57 * 0.5 + var81 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            var var110: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var110 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var110 = hxd.Window.getInstance().get_height();
-            }
+            var var110: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var115: Float = var110 / this.fxSbAdd.scaleY;
             var var122: Int;
             if (var115 > 0.0) {
@@ -285,12 +240,7 @@ class RevealedCinem extends KeyframesCinematic {
             var var212: Float = z * (0.15 + Math.random() * 0.35);
             p.scaleX = p.scaleY = 0.1 + var212;
             p.scaleMul = 0.992 + Math.random() * 0.0030000000000000027;
-            var var223: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var223 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var223 = hxd.Window.getInstance().get_width();
-            }
+            var var223: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var228: Float = var223 / this.fxSbAdd.scaleX;
             var var235: Int;
             if (var228 > 0.0) {
@@ -305,12 +255,7 @@ class RevealedCinem extends KeyframesCinematic {
                     var235 = 0;
                 }
             }
-            var var248: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var248 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var248 = hxd.Window.getInstance().get_height();
-            }
+            var var248: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var253: Float = var248 / this.fxSbAdd.scaleY;
             var var260: Int;
             if (var253 > 0.0) {

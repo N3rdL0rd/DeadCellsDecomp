@@ -194,15 +194,10 @@ class StaphyRoomCine extends GameCinematic {
         this.lilStaphy.setAffectS(15, 99999.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var5: Int;
         var arg0LilStaphy: en.mob.S_LilStaphy = this.lilStaphy;
         var arg0Hero: en.Hero = this.hero;
         var arg0LilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
-        if (arg0LilStaphy2 == null) {
-            var5 = arg0Hero.dir;
-        } else {
-            var5 = ((arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 < (arg0Hero.cx + arg0Hero.xr) * 24.0 ? -1 : 1);
-        }
+        var var5: Int = (arg0LilStaphy2 == null ? arg0Hero.dir : ((arg0LilStaphy2.cx + arg0LilStaphy2.xr) * 24.0 < (arg0Hero.cx + arg0Hero.xr) * 24.0 ? -1 : 1));
         var var20: Int = (var5 >= 0 ? 1 : -1);
         if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != var20) {
             arg0LilStaphy.onDirChange(var20);
@@ -321,15 +316,10 @@ class StaphyRoomCine extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> heart.scaleX;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         heart.posChanged = true;
         heart.scaleX = cast(this_, Float);
@@ -340,15 +330,10 @@ class StaphyRoomCine extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> heart.scaleY;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         heart.posChanged = true;
         heart.scaleY = cast(this_, Float);
@@ -359,15 +344,10 @@ class StaphyRoomCine extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> heart.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         heart.posChanged = true;
         heart.y = cast(this_, Float);
@@ -382,15 +362,10 @@ class StaphyRoomCine extends GameCinematic {
         }, 700, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> heart.scaleX;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         heart.posChanged = true;
         heart.scaleX = cast(this_, Float);
@@ -401,15 +376,10 @@ class StaphyRoomCine extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> heart.scaleY;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         heart.posChanged = true;
         heart.scaleY = cast(this_, Float);

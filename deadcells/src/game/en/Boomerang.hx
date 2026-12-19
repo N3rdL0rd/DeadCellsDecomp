@@ -158,29 +158,14 @@ class Boomerang extends Entity {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var61: LibGroup;
-                if (groupName2 == null) {
-                    var61 = lib3.currentGroup;
-                } else {
-                    var61 = lib3.groups.get(groupName2);
-                }
+                var var61: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var61;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var63: LibGroup;
-                if (groupName3 == null) {
-                    var63 = lib2.currentGroup;
-                } else {
-                    var63 = lib2.groups.get(groupName3);
-                }
-                var var66: FrameData;
-                if (var63 == null) {
-                    var66 = null;
-                } else {
-                    var66 = var63.frames[0];
-                }
+                var var63: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var66: FrameData = (var63 == null ? null : var63.frames[0]);
                 spr2.frameData = var66;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -234,29 +219,14 @@ class Boomerang extends Entity {
                 lib4 = spr3.lib;
                 var groupName4: String;
                 groupName4 = spr3.groupName;
-                var var146: LibGroup;
-                if (groupName4 == null) {
-                    var146 = lib4.currentGroup;
-                } else {
-                    var146 = lib4.groups.get(groupName4);
-                }
+                var var146: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 spr3.group = var146;
                 var lib5: SpriteLib;
                 lib5 = spr3.lib;
                 var groupName5: String;
                 groupName5 = spr3.groupName;
-                var var151: LibGroup;
-                if (groupName5 == null) {
-                    var151 = lib5.currentGroup;
-                } else {
-                    var151 = lib5.groups.get(groupName5);
-                }
-                var var154: FrameData;
-                if (var151 == null) {
-                    var154 = null;
-                } else {
-                    var154 = var151.frames[0];
-                }
+                var var151: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var154: FrameData = (var151 == null ? null : var151.frames[0]);
                 spr3.frameData = var154;
                 if (spr3.frameData == null) {
                     throw 'Unknown frame: ${spr3.groupName}(${0})';
@@ -316,12 +286,7 @@ class Boomerang extends Entity {
             this.updateSkin();
             var parent2: Entity = this.parent;
             var var91: Float = this.backHits / cast(this.inf.props.count, Int);
-            var var92: Int;
-            if (parent2 == null) {
-                var92 = this.dir;
-            } else {
-                var92 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var92: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.dx = -var92 * cast(this.inf.props.bump, Float) * (1.0 - (var91 < 0.0 ? 0.0 : (var91 > 1.0 ? 1.0 : var91))) * (0.8 + Math.random() * 0.19999999999999996);
             this.dy = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             if (this.comingBack) {
@@ -504,12 +469,7 @@ class Boomerang extends Entity {
         }
         if (this.comingBack) {
             var parent4: Entity = this.parent;
-            var var8: Float;
-            if (parent4 == null) {
-                var8 = 0.0;
-            } else {
-                var8 = Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var8: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang2: Float = this.ang;
             var var88: Float = var8;
             while (var88 < -3.141592653589793) {
@@ -538,12 +498,7 @@ class Boomerang extends Entity {
             }
             var ang3: Float = this.ang;
             var parent2: Entity = this.parent;
-            var var116: Float;
-            if (parent2 == null) {
-                var116 = 0.0;
-            } else {
-                var116 = Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var116: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang4: Float = this.ang;
             var var149: Float = var116;
             while (var149 < -3.141592653589793) {
@@ -577,12 +532,7 @@ class Boomerang extends Entity {
                 this.comeBack(false);
             }
         }
-        var var29: LevelMap;
-        if (this._level == null) {
-            var29 = null;
-        } else {
-            var29 = this._level.map;
-        }
+        var var29: LevelMap = (this._level == null ? null : this._level.map);
         var var204: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
         var var37: Bool;
@@ -595,12 +545,7 @@ class Boomerang extends Entity {
         if ((var37 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
-        var var33: LevelMap;
-        if (this._level == null) {
-            var33 = null;
-        } else {
-            var33 = this._level.map;
-        }
+        var var33: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy3: Int = this.cy;
         var var283: Bool;

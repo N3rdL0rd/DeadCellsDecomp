@@ -240,12 +240,7 @@ class BankEntrance extends en.Interactive {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
-        var var75: LevelMap;
-        if (this._level == null) {
-            var75 = null;
-        } else {
-            var75 = this._level.map;
-        }
+        var var75: LevelMap = (this._level == null ? null : this._level.map);
         var var285: Float = var75.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = var285 * 24.0;
         this.godRays.a = 1.0;
@@ -279,29 +274,14 @@ class BankEntrance extends en.Interactive {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var83: LibGroup;
-                if (groupName2 == null) {
-                    var83 = lib3.currentGroup;
-                } else {
-                    var83 = lib3.groups.get(groupName2);
-                }
+                var var83: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var83;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var319: LibGroup;
-                if (groupName3 == null) {
-                    var319 = lib2.currentGroup;
-                } else {
-                    var319 = lib2.groups.get(groupName3);
-                }
-                var var88: FrameData;
-                if (var319 == null) {
-                    var88 = null;
-                } else {
-                    var88 = var319.frames[0];
-                }
+                var var319: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var88: FrameData = (var319 == null ? null : var319.frames[0]);
                 spr2.frameData = var88;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -452,12 +432,7 @@ class BankEntrance extends en.Interactive {
                 }
                 var12 = Math.sqrt(var39);
             }
-            var var66: Float;
-            if (d < var12 - 1.0) {
-                var66 = d;
-            } else {
-                var66 = var12 - 1.0;
-            }
+            var var66: Float = (d < var12 - 1.0 ? d : var12 - 1.0);
             d = var66;
         }
         var var70: Float = 1.0 - d / 9.0;
@@ -565,12 +540,7 @@ class BankEntrance extends en.Interactive {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var36 = false;
             } else {
-                var var35: LevelMap;
-                if (this._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = this._level.map;
-                }
+                var var35: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -597,12 +567,7 @@ class BankEntrance extends en.Interactive {
                     var46 = var225;
                     var var47: Int;
                     var47 = var238;
-                    var var241: LevelMap;
-                    if (this._level == null) {
-                        var241 = null;
-                    } else {
-                        var241 = this._level.map;
-                    }
+                    var var241: LevelMap = (this._level == null ? null : this._level.map);
                     var var38: LevelMap;
                     var var53: Bool;
                     if (var203 >= 0 && var203 < var241.wid && var216 >= 0 && var216 < var241.hei) {
@@ -658,12 +623,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var var55: Bool;
                     if (!var53) {
-                        var var327: LevelMap;
-                        if (this._level == null) {
-                            var327 = null;
-                        } else {
-                            var327 = this._level.map;
-                        }
+                        var var327: LevelMap = (this._level == null ? null : this._level.map);
                         var var329: Int;
                         var329 = cast(null, Int);
                         var var332: Int;
@@ -674,12 +634,7 @@ class BankEntrance extends en.Interactive {
                             var var56: SpotFlags;
                             var56 = var327.fastSpots[var332];
                             if (var56 != null) {
-                                var var340: Int;
-                                if (var329 > 31) {
-                                    var340 = var56.high;
-                                } else {
-                                    var340 = var56.low;
-                                }
+                                var var340: Int = (var329 > 31 ? var56.high : var56.low);
                                 var55 = var340 & 1 << var329 != 0;
                             } else {
                                 var55 = false;
@@ -690,12 +645,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var var456: Bool;
                     if (var55) {
-                        var var346: LevelMap;
-                        if (this._level == null) {
-                            var346 = null;
-                        } else {
-                            var346 = this._level.map;
-                        }
+                        var var346: LevelMap = (this._level == null ? null : this._level.map);
                         var var51: LevelMap;
                         var var57: Bool;
                         if (var225 >= 0 && var225 < var346.wid && var238 >= 0 && var238 < var346.hei) {
@@ -751,12 +701,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var var58: Bool;
                         if (!var57) {
-                            var var437: LevelMap;
-                            if (this._level == null) {
-                                var437 = null;
-                            } else {
-                                var437 = this._level.map;
-                            }
+                            var var437: LevelMap = (this._level == null ? null : this._level.map);
                             var var439: Int;
                             var439 = cast(null, Int);
                             var var442: Int;
@@ -767,12 +712,7 @@ class BankEntrance extends en.Interactive {
                                 var var447: SpotFlags;
                                 var447 = var437.fastSpots[var442];
                                 if (var447 != null) {
-                                    var var451: Int;
-                                    if (var439 > 31) {
-                                        var451 = var447.high;
-                                    } else {
-                                        var451 = var447.low;
-                                    }
+                                    var var451: Int = (var439 > 31 ? var447.high : var447.low);
                                     var58 = var451 & 1 << var439 != 0;
                                 } else {
                                     var58 = false;
@@ -832,12 +772,7 @@ class BankEntrance extends en.Interactive {
                             var var65: Int;
                             var65 = var46 + 1;
                             for (var477 in var239...var65) {
-                                var var479: LevelMap;
-                                if (this._level == null) {
-                                    var479 = null;
-                                } else {
-                                    var479 = this._level.map;
-                                }
+                                var var479: LevelMap = (this._level == null ? null : this._level.map);
                                 var var512: LevelMap;
                                 var var518: Array<Int>;
                                 var var519: Int;
@@ -919,12 +854,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var var73: Bool;
                                 if (!var71) {
-                                    var var566: LevelMap;
-                                    if (this._level == null) {
-                                        var566 = null;
-                                    } else {
-                                        var566 = this._level.map;
-                                    }
+                                    var var566: LevelMap = (this._level == null ? null : this._level.map);
                                     var var568: Int;
                                     var568 = cast(null, Int);
                                     var wid4: Int;
@@ -939,12 +869,7 @@ class BankEntrance extends en.Interactive {
                                         var var576: SpotFlags;
                                         var576 = var566.fastSpots[var571];
                                         if (var576 != null) {
-                                            var var580: Int;
-                                            if (var568 > 31) {
-                                                var580 = var576.high;
-                                            } else {
-                                                var580 = var576.low;
-                                            }
+                                            var var580: Int = (var568 > 31 ? var576.high : var576.low);
                                             var73 = var580 & 1 << var568 != 0;
                                         } else {
                                             var73 = false;
@@ -969,12 +894,7 @@ class BankEntrance extends en.Interactive {
                             var var592: Int;
                             var592 = var46 + 1;
                             for (var593 in var239...var592) {
-                                var var595: LevelMap;
-                                if (this._level == null) {
-                                    var595 = null;
-                                } else {
-                                    var595 = this._level.map;
-                                }
+                                var var595: LevelMap = (this._level == null ? null : this._level.map);
                                 var var631: LevelMap;
                                 var var637: Array<Int>;
                                 var var638: Int;
@@ -1056,12 +976,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var var696: Bool;
                                 if (!var686) {
-                                    var var688: LevelMap;
-                                    if (this._level == null) {
-                                        var688 = null;
-                                    } else {
-                                        var688 = this._level.map;
-                                    }
+                                    var var688: LevelMap = (this._level == null ? null : this._level.map);
                                     var var690: Int;
                                     var690 = cast(null, Int);
                                     var wid7: Int;
@@ -1076,12 +991,7 @@ class BankEntrance extends en.Interactive {
                                         var var699: SpotFlags;
                                         var699 = var688.fastSpots[var693];
                                         if (var699 != null) {
-                                            var var703: Int;
-                                            if (var690 > 31) {
-                                                var703 = var699.high;
-                                            } else {
-                                                var703 = var699.low;
-                                            }
+                                            var var703: Int = (var690 > 31 ? var699.high : var699.low);
                                             var696 = var703 & 1 << var690 != 0;
                                         } else {
                                             var696 = false;
@@ -1114,12 +1024,7 @@ class BankEntrance extends en.Interactive {
                     var715 = var225;
                     var var716: Int;
                     var716 = var238;
-                    var var74: ((Int, Int) -> Bool);
-                    if (false) {
-                        var74 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var74 = this.isPositionEmpty;
-                    }
+                    var var74: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var74(var203, var216) && var74(var225, var238)) {
                         var var720: Int;
                         var720 = var238 - var216;
@@ -1230,12 +1135,7 @@ class BankEntrance extends en.Interactive {
             if (!Std.is(gameHero4, en.inter.Door) && !Std.is(gameHero4, en.active.EtheralDoorSocle)) {
                 var853 = false;
             } else {
-                var var833: LevelMap;
-                if (this._level == null) {
-                    var833 = null;
-                } else {
-                    var833 = this._level.map;
-                }
+                var var833: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = gameHero4.cx;
                 var cy3: Int;
@@ -1262,12 +1162,7 @@ class BankEntrance extends en.Interactive {
                     var916 = var900;
                     var var917: Int;
                     var917 = var913;
-                    var var919: LevelMap;
-                    if (this._level == null) {
-                        var919 = null;
-                    } else {
-                        var919 = this._level.map;
-                    }
+                    var var919: LevelMap = (this._level == null ? null : this._level.map);
                     var var955: LevelMap;
                     var var1010: Bool;
                     if (var878 >= 0 && var878 < var919.wid && var891 >= 0 && var891 < var919.hei) {
@@ -1323,12 +1218,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var var1020: Bool;
                     if (!var1010) {
-                        var var1012: LevelMap;
-                        if (this._level == null) {
-                            var1012 = null;
-                        } else {
-                            var1012 = this._level.map;
-                        }
+                        var var1012: LevelMap = (this._level == null ? null : this._level.map);
                         var var1014: Int;
                         var1014 = cast(null, Int);
                         var var1017: Int;
@@ -1339,12 +1229,7 @@ class BankEntrance extends en.Interactive {
                             var var1023: SpotFlags;
                             var1023 = var1012.fastSpots[var1017];
                             if (var1023 != null) {
-                                var var1027: Int;
-                                if (var1014 > 31) {
-                                    var1027 = var1023.high;
-                                } else {
-                                    var1027 = var1023.low;
-                                }
+                                var var1027: Int = (var1014 > 31 ? var1023.high : var1023.low);
                                 var1020 = var1027 & 1 << var1014 != 0;
                             } else {
                                 var1020 = false;
@@ -1355,12 +1240,7 @@ class BankEntrance extends en.Interactive {
                     }
                     var var1147: Bool;
                     if (var1020) {
-                        var var1033: LevelMap;
-                        if (this._level == null) {
-                            var1033 = null;
-                        } else {
-                            var1033 = this._level.map;
-                        }
+                        var var1033: LevelMap = (this._level == null ? null : this._level.map);
                         var var1069: LevelMap;
                         var var1124: Bool;
                         if (var900 >= 0 && var900 < var1033.wid && var913 >= 0 && var913 < var1033.hei) {
@@ -1416,12 +1296,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var var1134: Bool;
                         if (!var1124) {
-                            var var1126: LevelMap;
-                            if (this._level == null) {
-                                var1126 = null;
-                            } else {
-                                var1126 = this._level.map;
-                            }
+                            var var1126: LevelMap = (this._level == null ? null : this._level.map);
                             var var1128: Int;
                             var1128 = cast(null, Int);
                             var var1131: Int;
@@ -1432,12 +1307,7 @@ class BankEntrance extends en.Interactive {
                                 var var1137: SpotFlags;
                                 var1137 = var1126.fastSpots[var1131];
                                 if (var1137 != null) {
-                                    var var1141: Int;
-                                    if (var1128 > 31) {
-                                        var1141 = var1137.high;
-                                    } else {
-                                        var1141 = var1137.low;
-                                    }
+                                    var var1141: Int = (var1128 > 31 ? var1137.high : var1137.low);
                                     var1134 = var1141 & 1 << var1128 != 0;
                                 } else {
                                     var1134 = false;
@@ -1497,12 +1367,7 @@ class BankEntrance extends en.Interactive {
                             var var1174: Int;
                             var1174 = var916 + 1;
                             for (var1175 in var914...var1174) {
-                                var var1177: LevelMap;
-                                if (this._level == null) {
-                                    var1177 = null;
-                                } else {
-                                    var1177 = this._level.map;
-                                }
+                                var var1177: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1213: LevelMap;
                                 var var1219: Array<Int>;
                                 var var1220: Int;
@@ -1584,12 +1449,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var var89: Bool;
                                 if (!var1268) {
-                                    var var1270: LevelMap;
-                                    if (this._level == null) {
-                                        var1270 = null;
-                                    } else {
-                                        var1270 = this._level.map;
-                                    }
+                                    var var1270: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1272: Int;
                                     var1272 = cast(null, Int);
                                     var wid10: Int;
@@ -1604,12 +1464,7 @@ class BankEntrance extends en.Interactive {
                                         var var1280: SpotFlags;
                                         var1280 = var1270.fastSpots[var1275];
                                         if (var1280 != null) {
-                                            var var1284: Int;
-                                            if (var1272 > 31) {
-                                                var1284 = var1280.high;
-                                            } else {
-                                                var1284 = var1280.low;
-                                            }
+                                            var var1284: Int = (var1272 > 31 ? var1280.high : var1280.low);
                                             var89 = var1284 & 1 << var1272 != 0;
                                         } else {
                                             var89 = false;
@@ -1634,12 +1489,7 @@ class BankEntrance extends en.Interactive {
                             var var1296: Int;
                             var1296 = var916 + 1;
                             for (var1297 in var914...var1296) {
-                                var var1299: LevelMap;
-                                if (this._level == null) {
-                                    var1299 = null;
-                                } else {
-                                    var1299 = this._level.map;
-                                }
+                                var var1299: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1335: LevelMap;
                                 var var1341: Array<Int>;
                                 var var1342: Int;
@@ -1721,12 +1571,7 @@ class BankEntrance extends en.Interactive {
                                 }
                                 var var1400: Bool;
                                 if (!var1390) {
-                                    var var1392: LevelMap;
-                                    if (this._level == null) {
-                                        var1392 = null;
-                                    } else {
-                                        var1392 = this._level.map;
-                                    }
+                                    var var1392: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1394: Int;
                                     var1394 = cast(null, Int);
                                     var wid13: Int;
@@ -1741,12 +1586,7 @@ class BankEntrance extends en.Interactive {
                                         var var1403: SpotFlags;
                                         var1403 = var1392.fastSpots[var1397];
                                         if (var1403 != null) {
-                                            var var1407: Int;
-                                            if (var1394 > 31) {
-                                                var1407 = var1403.high;
-                                            } else {
-                                                var1407 = var1403.low;
-                                            }
+                                            var var1407: Int = (var1394 > 31 ? var1403.high : var1403.low);
                                             var1400 = var1407 & 1 << var1394 != 0;
                                         } else {
                                             var1400 = false;
@@ -1779,12 +1619,7 @@ class BankEntrance extends en.Interactive {
                     var1419 = var900;
                     var var1420: Int;
                     var1420 = var913;
-                    var var1421: ((Int, Int) -> Bool);
-                    if (false) {
-                        var1421 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var1421 = this.isPositionEmpty;
-                    }
+                    var var1421: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var1421(var878, var891) && var1421(var900, var913)) {
                         var var1425: Int;
                         var1425 = var913 - var891;
@@ -1876,12 +1711,7 @@ class BankEntrance extends en.Interactive {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var93: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var94: (Void -> Float);
-            if (var93 == null) {
-                var94 = null;
-            } else {
-                var94 = () -> cast(var93(), Float);
-            }
+            var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
             var var95: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
             var var96: ((Float) -> Void);
             var96 = var95;
@@ -1907,12 +1737,7 @@ class BankEntrance extends en.Interactive {
                 if (!Std.is(gameHero6, en.inter.Door) && !Std.is(gameHero6, en.active.EtheralDoorSocle)) {
                     var1538 = false;
                 } else {
-                    var var1518: LevelMap;
-                    if (this._level == null) {
-                        var1518 = null;
-                    } else {
-                        var1518 = this._level.map;
-                    }
+                    var var1518: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = gameHero6.cx;
                     var cy4: Int;
@@ -1940,12 +1765,7 @@ class BankEntrance extends en.Interactive {
                         var1601 = var1585;
                         var var1602: Int;
                         var1602 = var1598;
-                        var var1604: LevelMap;
-                        if (this._level == null) {
-                            var1604 = null;
-                        } else {
-                            var1604 = this._level.map;
-                        }
+                        var var1604: LevelMap = (this._level == null ? null : this._level.map);
                         var var1640: LevelMap;
                         var var1695: Bool;
                         if (var1563 >= 0 && var1563 < var1604.wid && var1576 >= 0 && var1576 < var1604.hei) {
@@ -2001,12 +1821,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var var1705: Bool;
                         if (!var1695) {
-                            var var1697: LevelMap;
-                            if (this._level == null) {
-                                var1697 = null;
-                            } else {
-                                var1697 = this._level.map;
-                            }
+                            var var1697: LevelMap = (this._level == null ? null : this._level.map);
                             var var1699: Int;
                             var1699 = cast(null, Int);
                             var var1702: Int;
@@ -2017,12 +1832,7 @@ class BankEntrance extends en.Interactive {
                                 var var1708: SpotFlags;
                                 var1708 = var1697.fastSpots[var1702];
                                 if (var1708 != null) {
-                                    var var1712: Int;
-                                    if (var1699 > 31) {
-                                        var1712 = var1708.high;
-                                    } else {
-                                        var1712 = var1708.low;
-                                    }
+                                    var var1712: Int = (var1699 > 31 ? var1708.high : var1708.low);
                                     var1705 = var1712 & 1 << var1699 != 0;
                                 } else {
                                     var1705 = false;
@@ -2033,12 +1843,7 @@ class BankEntrance extends en.Interactive {
                         }
                         var var1832: Bool;
                         if (var1705) {
-                            var var1718: LevelMap;
-                            if (this._level == null) {
-                                var1718 = null;
-                            } else {
-                                var1718 = this._level.map;
-                            }
+                            var var1718: LevelMap = (this._level == null ? null : this._level.map);
                             var var1754: LevelMap;
                             var var1809: Bool;
                             if (var1585 >= 0 && var1585 < var1718.wid && var1598 >= 0 && var1598 < var1718.hei) {
@@ -2094,12 +1899,7 @@ class BankEntrance extends en.Interactive {
                             }
                             var var1819: Bool;
                             if (!var1809) {
-                                var var1811: LevelMap;
-                                if (this._level == null) {
-                                    var1811 = null;
-                                } else {
-                                    var1811 = this._level.map;
-                                }
+                                var var1811: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1813: Int;
                                 var1813 = cast(null, Int);
                                 var var1816: Int;
@@ -2110,12 +1910,7 @@ class BankEntrance extends en.Interactive {
                                     var var1822: SpotFlags;
                                     var1822 = var1811.fastSpots[var1816];
                                     if (var1822 != null) {
-                                        var var1826: Int;
-                                        if (var1813 > 31) {
-                                            var1826 = var1822.high;
-                                        } else {
-                                            var1826 = var1822.low;
-                                        }
+                                        var var1826: Int = (var1813 > 31 ? var1822.high : var1822.low);
                                         var1819 = var1826 & 1 << var1813 != 0;
                                     } else {
                                         var1819 = false;
@@ -2175,12 +1970,7 @@ class BankEntrance extends en.Interactive {
                                 var var1859: Int;
                                 var1859 = var1601 + 1;
                                 for (var1860 in var1599...var1859) {
-                                    var var1862: LevelMap;
-                                    if (this._level == null) {
-                                        var1862 = null;
-                                    } else {
-                                        var1862 = this._level.map;
-                                    }
+                                    var var1862: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1898: LevelMap;
                                     var var1904: Array<Int>;
                                     var var1905: Int;
@@ -2262,12 +2052,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     var var103: Bool;
                                     if (!var1953) {
-                                        var var1955: LevelMap;
-                                        if (this._level == null) {
-                                            var1955 = null;
-                                        } else {
-                                            var1955 = this._level.map;
-                                        }
+                                        var var1955: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1957: Int;
                                         var1957 = cast(null, Int);
                                         var wid16: Int;
@@ -2282,12 +2067,7 @@ class BankEntrance extends en.Interactive {
                                             var var1965: SpotFlags;
                                             var1965 = var1955.fastSpots[var1960];
                                             if (var1965 != null) {
-                                                var var1969: Int;
-                                                if (var1957 > 31) {
-                                                    var1969 = var1965.high;
-                                                } else {
-                                                    var1969 = var1965.low;
-                                                }
+                                                var var1969: Int = (var1957 > 31 ? var1965.high : var1965.low);
                                                 var103 = var1969 & 1 << var1957 != 0;
                                             } else {
                                                 var103 = false;
@@ -2312,12 +2092,7 @@ class BankEntrance extends en.Interactive {
                                 var var1981: Int;
                                 var1981 = var1601 + 1;
                                 for (var1982 in var1599...var1981) {
-                                    var var1984: LevelMap;
-                                    if (this._level == null) {
-                                        var1984 = null;
-                                    } else {
-                                        var1984 = this._level.map;
-                                    }
+                                    var var1984: LevelMap = (this._level == null ? null : this._level.map);
                                     var var2020: LevelMap;
                                     var var2026: Array<Int>;
                                     var var2027: Int;
@@ -2399,12 +2174,7 @@ class BankEntrance extends en.Interactive {
                                     }
                                     var var2085: Bool;
                                     if (!var2075) {
-                                        var var2077: LevelMap;
-                                        if (this._level == null) {
-                                            var2077 = null;
-                                        } else {
-                                            var2077 = this._level.map;
-                                        }
+                                        var var2077: LevelMap = (this._level == null ? null : this._level.map);
                                         var var2079: Int;
                                         var2079 = cast(null, Int);
                                         var wid19: Int;
@@ -2419,12 +2189,7 @@ class BankEntrance extends en.Interactive {
                                             var var2088: SpotFlags;
                                             var2088 = var2077.fastSpots[var2082];
                                             if (var2088 != null) {
-                                                var var2092: Int;
-                                                if (var2079 > 31) {
-                                                    var2092 = var2088.high;
-                                                } else {
-                                                    var2092 = var2088.low;
-                                                }
+                                                var var2092: Int = (var2079 > 31 ? var2088.high : var2088.low);
                                                 var2085 = var2092 & 1 << var2079 != 0;
                                             } else {
                                                 var2085 = false;
@@ -2457,12 +2222,7 @@ class BankEntrance extends en.Interactive {
                         var2104 = var1585;
                         var var2105: Int;
                         var2105 = var1598;
-                        var var2106: ((Int, Int) -> Bool);
-                        if (false) {
-                            var2106 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var2106 = this.isPositionEmpty;
-                        }
+                        var var2106: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var2106(var1563, var1576) && var2106(var1585, var1598)) {
                             var var2110: Int;
                             var2110 = var1598 - var1576;
@@ -2558,12 +2318,7 @@ class BankEntrance extends en.Interactive {
                 tw3 = viewport3.tw;
                 var var2159: (Void -> Dynamic);
                 var2159 = () -> viewport3.zoom;
-                var var2160: (Void -> Float);
-                if (var2159 == null) {
-                    var2160 = null;
-                } else {
-                    var2160 = () -> cast(var2159(), Float);
-                }
+                var var2160: (Void -> Float) = (var2159 == null ? null : () -> cast(var2159(), Float));
                 var var2161: ((Dynamic) -> Void);
                 var2161 = (var1) -> viewport3.set_zoom(cast(var1, Float));
                 var var2162: ((Float) -> Void);
@@ -2597,12 +2352,7 @@ class BankEntrance extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var30: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var31: (Void -> Float);
-        if (var30 == null) {
-            var31 = null;
-        } else {
-            var31 = () -> cast(var30(), Float);
-        }
+        var var31: (Void -> Float) = (var30 == null ? null : () -> cast(var30(), Float));
         var var32: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var33: ((Float) -> Void);
         var33 = var32;
@@ -2636,27 +2386,12 @@ class BankEntrance extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var45: LibGroup;
-            if (groupName2 == null) {
-                var45 = lib3.currentGroup;
-            } else {
-                var45 = lib3.groups.get(groupName2);
-            }
+            var var45: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var45;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var134: LibGroup;
-            if (groupName3 == null) {
-                var134 = lib2.currentGroup;
-            } else {
-                var134 = lib2.groups.get(groupName3);
-            }
-            var var50: FrameData;
-            if (var134 == null) {
-                var50 = null;
-            } else {
-                var50 = var134.frames[0];
-            }
+            var var134: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var50: FrameData = (var134 == null ? null : var134.frames[0]);
             spr2.frameData = var50;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';

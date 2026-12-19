@@ -236,28 +236,13 @@ class RorMagmaWorm extends Entity {
                 dirX = this.dx / dNorm;
                 var dirY: Float;
                 dirY = this.dy / dNorm;
-                var var153: Float;
-                if (this.spr != null) {
-                    var153 = this.spr.x;
-                } else {
-                    var153 = (this.cx + this.xr) * 24.0;
-                }
+                var var153: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var posX: Float;
                 posX = var153 - dirX * bodyHeight;
-                var var163: Float;
-                if (this.spr != null) {
-                    var163 = this.spr.y;
-                } else {
-                    var163 = (this.cy + this.yr) * 24.0;
-                }
+                var var163: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var posY: Float;
                 posY = var163 - dirY * bodyHeight;
-                var sBatch: HSpriteBatch;
-                if (this.dy > 0.0) {
-                    sBatch = this._level.fx.midAddSb;
-                } else {
-                    sBatch = this.fxBgBatch;
-                }
+                var sBatch: HSpriteBatch = (this.dy > 0.0 ? this._level.fx.midAddSb : this.fxBgBatch);
                 var var190: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
                     var bodySprFrameData2: FrameData;

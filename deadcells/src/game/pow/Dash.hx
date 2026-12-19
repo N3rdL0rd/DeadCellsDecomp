@@ -184,19 +184,9 @@ class Dash extends Power {
         var var45: Bool;
         if (o.get_pf() != null) {
             if (o._level != null) {
-                var var36: LevelMap;
-                if (o._level == null) {
-                    var36 = null;
-                } else {
-                    var36 = o._level.map;
-                }
+                var var36: LevelMap = (o._level == null ? null : o._level.map);
                 if (var36 != null) {
-                    var var198: LevelMap;
-                    if (o._level == null) {
-                        var198 = null;
-                    } else {
-                        var198 = o._level.map;
-                    }
+                    var var198: LevelMap = (o._level == null ? null : o._level.map);
                     var12 = o.cx;
                     var var202: Int;
                     var202 = o.cy + 1;
@@ -206,12 +196,7 @@ class Dash extends Power {
                     if (var12 < 0 || var12 >= var198.wid || var202 < 0 || var202 >= var198.hei || var198.collisions[var12 + var202 * var198.wid] & 1 != 0) {
                         var oYr: Float;
                         oYr = o.yr;
-                        var var38: LevelMap;
-                        if (o._level == null) {
-                            var38 = null;
-                        } else {
-                            var38 = o._level.map;
-                        }
+                        var var38: LevelMap = (o._level == null ? null : o._level.map);
                         var16 = var38.getGroundYr(o.cx, o.cy, o.xr, o.yr);
                         if (oYr >= var16 && o.dy == 0.0) {
                             var45 = true;
@@ -255,12 +240,7 @@ class Dash extends Power {
         if (var45) {
             var pf: Platform = o.get_pf();
             var12 = o.cx;
-            var rang_plat: Int;
-            if (this.dir == -1) {
-                rang_plat = var12 - pf.left;
-            } else {
-                rang_plat = pf.left + pf.wid - 1 - var12;
-            }
+            var rang_plat: Int = (this.dir == -1 ? var12 - pf.left : pf.left + pf.wid - 1 - var12);
             var var253: Float = rang_plat;
             var range2: Float = this.range;
             var var50: Bool;
@@ -368,12 +348,7 @@ class Dash extends Power {
         for (i1 in 1...var308) {
             var owner5: Entity;
             owner5 = this.owner;
-            var var311: LevelMap;
-            if (owner5._level == null) {
-                var311 = null;
-            } else {
-                var311 = owner5._level.map;
-            }
+            var var311: LevelMap = (owner5._level == null ? null : owner5._level.map);
             var var321: Int;
             var321 = o.cx + this.dir * i1 + o.cy * var311.wid;
             var var324: Bool;
@@ -383,12 +358,7 @@ class Dash extends Power {
                 var var53: SpotFlags;
                 var53 = var311.fastSpots[var321];
                 if (var53 != null) {
-                    var var329: Int;
-                    if (31 < 3) {
-                        var329 = var53.high;
-                    } else {
-                        var329 = var53.low;
-                    }
+                    var var329: Int = (31 < 3 ? var53.high : var53.low);
                     var324 = var329 & 1 << 3 != 0;
                 } else {
                     var324 = false;
@@ -398,12 +368,7 @@ class Dash extends Power {
             if (!var324) {
                 var owner2: Entity;
                 owner2 = this.owner;
-                var var335: LevelMap;
-                if (owner2._level == null) {
-                    var335 = null;
-                } else {
-                    var335 = owner2._level.map;
-                }
+                var var335: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var var340: Int;
                 var340 = o.cx + this.dir * i1;
                 var oCy: Int;
@@ -411,12 +376,7 @@ class Dash extends Power {
                 if (!(var340 < 0 || var340 >= var335.wid || oCy < 0 || oCy >= var335.hei || var335.collisions[var340 + oCy * var335.wid] & 1 != 0)) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var var47: LevelMap;
-                    if (owner3._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = owner3._level.map;
-                    }
+                    var var47: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var361: Int;
                     var361 = o.cx + this.dir * i1;
                     var var364: Int;
@@ -1972,12 +1932,7 @@ class Dash extends Power {
                 this.owner._level.fx.timeKeeperDashSparkDirect(this.owner, this.prevSprX);
                 var owner2: Entity;
                 owner2 = this.owner;
-                var var107: Float;
-                if (owner2.spr != null) {
-                    var107 = owner2.spr.x;
-                } else {
-                    var107 = (owner2.cx + owner2.xr) * 24.0;
-                }
+                var var107: Float = (owner2.spr != null ? owner2.spr.x : (owner2.cx + owner2.xr) * 24.0);
                 this.prevSprX = var107;
             }
         }

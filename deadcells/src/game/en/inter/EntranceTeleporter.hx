@@ -50,12 +50,7 @@ class EntranceTeleporter extends en.Interactive {
         if (this._level == null) {
             tr = null;
         } else {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             tr = var3.getRoomAt(this.cx, this.cy);
         }
         while (tr != null) {
@@ -108,12 +103,7 @@ class EntranceTeleporter extends en.Interactive {
                 hCd2 = h.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = h.cd.fastCheck.get(226492416);
-                var var19: Float;
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
-                }
+                var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);

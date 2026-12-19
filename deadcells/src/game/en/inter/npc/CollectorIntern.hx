@@ -47,12 +47,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
         super.createConfLight("CollectorIntern");
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var49: Null<Int>;
-        if (userStory.counters.exists("kickedBackByBerserk")) {
-            var49 = userStory.counters.get("kickedBackByBerserk");
-        } else {
-            var49 = 0;
-        }
+        var var49: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
         if (var49 == 1) {
             super.setGlitch(true);
         }
@@ -78,12 +73,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float;
-                    if (get2 == null) {
-                        var20 = 0.0;
-                    } else {
-                        var20 = get2.frames;
-                    }
+                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -96,12 +86,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var16: Int;
-            if (gameHero == null) {
-                var16 = this.dir;
-            } else {
-                var16 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var16 != this.dir;
         }
     }
@@ -139,12 +124,7 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function onPanelClose(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 5, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");

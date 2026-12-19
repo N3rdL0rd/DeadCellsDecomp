@@ -218,12 +218,7 @@ class AncientTemple extends BiomeDisp {
                     zXmin = z.xmin;
                     var var72: Int;
                     var72 = z.ymax - thei;
-                    var var78: Int;
-                    if (zXmin >= 0 && zXmin < lmap2.wid && var72 >= 0 && var72 < lmap2.hei) {
-                        var78 = lmap2.decoGrid[zXmin + var72 * lmap2.wid];
-                    } else {
-                        var78 = 0;
-                    }
+                    var var78: Int = (zXmin >= 0 && zXmin < lmap2.wid && var72 >= 0 && var72 < lmap2.hei ? lmap2.decoGrid[zXmin + var72 * lmap2.wid] : 0);
                     var18 = var78 & 65536 != 0;
                 } else {
                     var18 = false;
@@ -236,12 +231,7 @@ class AncientTemple extends BiomeDisp {
                     zXmin2 = z.xmin;
                     var var88: Int;
                     var88 = z.ymax - 1;
-                    var var98: Int;
-                    if (zXmin2 >= 0 && zXmin2 < lmap3.wid && var88 >= 0 && var88 < lmap3.hei) {
-                        var98 = lmap3.decoGrid[zXmin2 + var88 * lmap3.wid];
-                    } else {
-                        var98 = 0;
-                    }
+                    var var98: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && var88 >= 0 && var88 < lmap3.hei ? lmap3.decoGrid[zXmin2 + var88 * lmap3.wid] : 0);
                     var23 = var98 & 65536 != 0;
                 } else {
                     var23 = false;
@@ -265,12 +255,7 @@ class AncientTemple extends BiomeDisp {
                     var144 = z.xmax - 1;
                     var var146: Int;
                     var146 = z.ymax - thei;
-                    var var156: Int;
-                    if (var144 >= 0 && var144 < lmap4.wid && var146 >= 0 && var146 < lmap4.hei) {
-                        var156 = lmap4.decoGrid[var144 + var146 * lmap4.wid];
-                    } else {
-                        var156 = 0;
-                    }
+                    var var156: Int = (var144 >= 0 && var144 < lmap4.wid && var146 >= 0 && var146 < lmap4.hei ? lmap4.decoGrid[var144 + var146 * lmap4.wid] : 0);
                     var163 = var156 & 65536 != 0;
                 } else {
                     var163 = false;
@@ -283,12 +268,7 @@ class AncientTemple extends BiomeDisp {
                     var167 = z.xmax - 1;
                     var var170: Int;
                     var170 = z.ymax - 1;
-                    var var180: Int;
-                    if (var167 >= 0 && var167 < lmap5.wid && var170 >= 0 && var170 < lmap5.hei) {
-                        var180 = lmap5.decoGrid[var167 + var170 * lmap5.wid];
-                    } else {
-                        var180 = 0;
-                    }
+                    var var180: Int = (var167 >= 0 && var167 < lmap5.wid && var170 >= 0 && var170 < lmap5.hei ? lmap5.decoGrid[var167 + var170 * lmap5.wid] : 0);
                     var187 = var180 & 65536 != 0;
                 } else {
                     var187 = false;
@@ -313,12 +293,7 @@ class AncientTemple extends BiomeDisp {
                     var246 = z.xmax - 1;
                     var var248: Int;
                     var248 = z.ymax - thei;
-                    var var258: Int;
-                    if (var246 >= 0 && var246 < lmap6.wid && var248 >= 0 && var248 < lmap6.hei) {
-                        var258 = lmap6.decoGrid[var246 + var248 * lmap6.wid];
-                    } else {
-                        var258 = 0;
-                    }
+                    var var258: Int = (var246 >= 0 && var246 < lmap6.wid && var248 >= 0 && var248 < lmap6.hei ? lmap6.decoGrid[var246 + var248 * lmap6.wid] : 0);
                     var265 = var258 & 65536 != 0;
                 } else {
                     var265 = false;
@@ -331,12 +306,7 @@ class AncientTemple extends BiomeDisp {
                     var269 = z.xmax - 1;
                     var var272: Int;
                     var272 = z.ymax - 1;
-                    var var282: Int;
-                    if (var269 >= 0 && var269 < lmap7.wid && var272 >= 0 && var272 < lmap7.hei) {
-                        var282 = lmap7.decoGrid[var269 + var272 * lmap7.wid];
-                    } else {
-                        var282 = 0;
-                    }
+                    var var282: Int = (var269 >= 0 && var269 < lmap7.wid && var272 >= 0 && var272 < lmap7.hei ? lmap7.decoGrid[var269 + var272 * lmap7.wid] : 0);
                     var289 = var282 & 65536 != 0;
                 } else {
                     var289 = false;
@@ -359,12 +329,7 @@ class AncientTemple extends BiomeDisp {
                     zXmin3 = z.xmin;
                     var var348: Int;
                     var348 = z.ymax - thei;
-                    var var358: Int;
-                    if (zXmin3 >= 0 && zXmin3 < lmap8.wid && var348 >= 0 && var348 < lmap8.hei) {
-                        var358 = lmap8.decoGrid[zXmin3 + var348 * lmap8.wid];
-                    } else {
-                        var358 = 0;
-                    }
+                    var var358: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && var348 >= 0 && var348 < lmap8.hei ? lmap8.decoGrid[zXmin3 + var348 * lmap8.wid] : 0);
                     var365 = var358 & 65536 != 0;
                 } else {
                     var365 = false;
@@ -377,12 +342,7 @@ class AncientTemple extends BiomeDisp {
                     zXmin4 = z.xmin;
                     var var370: Int;
                     var370 = z.ymax - 1;
-                    var var380: Int;
-                    if (zXmin4 >= 0 && zXmin4 < lmap9.wid && var370 >= 0 && var370 < lmap9.hei) {
-                        var380 = lmap9.decoGrid[zXmin4 + var370 * lmap9.wid];
-                    } else {
-                        var380 = 0;
-                    }
+                    var var380: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && var370 >= 0 && var370 < lmap9.hei ? lmap9.decoGrid[zXmin4 + var370 * lmap9.wid] : 0);
                     var387 = var380 & 65536 != 0;
                 } else {
                     var387 = false;
@@ -473,24 +433,14 @@ class AncientTemple extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var var5: Int = Std.int(px / 24.0);
         var var58: Int = Std.int(py / 24.0) - 1;
-        var var65: Int;
-        if (var5 >= 0 && var5 < lmap2.wid && var58 >= 0 && var58 < lmap2.hei) {
-            var65 = lmap2.decoGrid[var5 + var58 * lmap2.wid];
-        } else {
-            var65 = 0;
-        }
+        var var65: Int = (var5 >= 0 && var5 < lmap2.wid && var58 >= 0 && var58 < lmap2.hei ? lmap2.decoGrid[var5 + var58 * lmap2.wid] : 0);
         if (var65 & 262144 != 0) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var var71: Int = Std.int(px / 24.0);
         var var74: Int = Std.int(py / 24.0) - 1;
-        var var82: Int;
-        if (var71 >= 0 && var71 < lmap3.wid && var74 >= 0 && var74 < lmap3.hei) {
-            var82 = lmap3.decoGrid[var71 + var74 * lmap3.wid];
-        } else {
-            var82 = 0;
-        }
+        var var82: Int = (var71 >= 0 && var71 < lmap3.wid && var74 >= 0 && var74 < lmap3.hei ? lmap3.decoGrid[var71 + var74 * lmap3.wid] : 0);
         if (var82 & 64 != 0) {
             return;
         }
@@ -1003,29 +953,14 @@ class AncientTemple extends BiomeDisp {
                 fxLib2 = fx.lib;
                 var fxGroupName: String;
                 fxGroupName = fx.groupName;
-                var var204: LibGroup;
-                if (fxGroupName == null) {
-                    var204 = fxLib2.currentGroup;
-                } else {
-                    var204 = fxLib2.groups.get(fxGroupName);
-                }
+                var var204: LibGroup = (fxGroupName == null ? fxLib2.currentGroup : fxLib2.groups.get(fxGroupName));
                 fx.group = var204;
                 var fxLib: SpriteLib;
                 fxLib = fx.lib;
                 var fxGroupName2: String;
                 fxGroupName2 = fx.groupName;
-                var var207: LibGroup;
-                if (fxGroupName2 == null) {
-                    var207 = fxLib.currentGroup;
-                } else {
-                    var207 = fxLib.groups.get(fxGroupName2);
-                }
-                var var210: FrameData;
-                if (var207 == null) {
-                    var210 = null;
-                } else {
-                    var210 = var207.frames[0];
-                }
+                var var207: LibGroup = (fxGroupName2 == null ? fxLib.currentGroup : fxLib.groups.get(fxGroupName2));
+                var var210: FrameData = (var207 == null ? null : var207.frames[0]);
                 fx.frameData = var210;
                 if (fx.frameData == null) {
                     throw 'Unknown frame: ${fx.groupName}(${0})';

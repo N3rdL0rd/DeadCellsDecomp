@@ -307,12 +307,7 @@ class PirateChief extends en.Mob {
                 cd2 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(1923088384);
-                var var13: Float;
-                if (get2 == null) {
-                    var13 = 0.0;
-                } else {
-                    var13 = get2.frames;
-                }
+                var var13: Float = (get2 == null ? 0.0 : get2.frames);
                 cd3._setF(1923088384, var13 / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
                 var cd4: tool.Cooldown;
@@ -321,12 +316,7 @@ class PirateChief extends en.Mob {
                 cd5 = this.cd;
                 var get4: tool.Cooldown.CdInst;
                 get4 = this.cd.fastCheck.get(1923088384);
-                var var55: Float;
-                if (get4 == null) {
-                    var55 = 0.0;
-                } else {
-                    var55 = get4.frames;
-                }
+                var var55: Float = (get4 == null ? 0.0 : get4.frames);
                 cd4._setF(1923088384, var55 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
         }
@@ -1760,12 +1750,7 @@ class PirateChief extends en.Mob {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var32 = false;
                 } else {
-                    var var31: LevelMap;
-                    if (g._level == null) {
-                        var31 = null;
-                    } else {
-                        var31 = g._level.map;
-                    }
+                    var var31: LevelMap = (g._level == null ? null : g._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -1836,12 +1821,7 @@ class PirateChief extends en.Mob {
                         var42 = var212;
                         var var43: Int;
                         var43 = var225;
-                        var var228: LevelMap;
-                        if (g._level == null) {
-                            var228 = null;
-                        } else {
-                            var228 = g._level.map;
-                        }
+                        var var228: LevelMap = (g._level == null ? null : g._level.map);
                         var var35: LevelMap;
                         var var49: Bool;
                         if (var190 >= 0 && var190 < var228.wid && var203 >= 0 && var203 < var228.hei) {
@@ -1911,12 +1891,7 @@ class PirateChief extends en.Mob {
                         }
                         var var52: Bool;
                         if (!var49) {
-                            var var314: LevelMap;
-                            if (g._level == null) {
-                                var314 = null;
-                            } else {
-                                var314 = g._level.map;
-                            }
+                            var var314: LevelMap = (g._level == null ? null : g._level.map);
                             var var316: Int;
                             var316 = cast(null, Int);
                             var wid6: Int;
@@ -1931,12 +1906,7 @@ class PirateChief extends en.Mob {
                                 var var53: SpotFlags;
                                 var53 = var314.fastSpots[var319];
                                 if (var53 != null) {
-                                    var var324: Int;
-                                    if (var316 > 31) {
-                                        var324 = var53.high;
-                                    } else {
-                                        var324 = var53.low;
-                                    }
+                                    var var324: Int = (var316 > 31 ? var53.high : var53.low);
                                     var52 = var324 & 1 << var316 != 0;
                                 } else {
                                     var52 = false;
@@ -1947,12 +1917,7 @@ class PirateChief extends en.Mob {
                         }
                         var var440: Bool;
                         if (var52) {
-                            var var330: LevelMap;
-                            if (g._level == null) {
-                                var330 = null;
-                            } else {
-                                var330 = g._level.map;
-                            }
+                            var var330: LevelMap = (g._level == null ? null : g._level.map);
                             var var47: LevelMap;
                             var var56: Bool;
                             if (var212 >= 0 && var212 < var330.wid && var225 >= 0 && var225 < var330.hei) {
@@ -2022,12 +1987,7 @@ class PirateChief extends en.Mob {
                             }
                             var var57: Bool;
                             if (!var56) {
-                                var var421: LevelMap;
-                                if (g._level == null) {
-                                    var421 = null;
-                                } else {
-                                    var421 = g._level.map;
-                                }
+                                var var421: LevelMap = (g._level == null ? null : g._level.map);
                                 var var423: Int;
                                 var423 = cast(null, Int);
                                 var wid9: Int;
@@ -2042,12 +2002,7 @@ class PirateChief extends en.Mob {
                                     var var431: SpotFlags;
                                     var431 = var421.fastSpots[var426];
                                     if (var431 != null) {
-                                        var var435: Int;
-                                        if (var423 > 31) {
-                                            var435 = var431.high;
-                                        } else {
-                                            var435 = var431.low;
-                                        }
+                                        var var435: Int = (var423 > 31 ? var431.high : var431.low);
                                         var57 = var435 & 1 << var423 != 0;
                                     } else {
                                         var57 = false;
@@ -2107,12 +2062,7 @@ class PirateChief extends en.Mob {
                                 var var64: Int;
                                 var64 = var42 + 1;
                                 for (var461 in var226...var64) {
-                                    var var463: LevelMap;
-                                    if (g._level == null) {
-                                        var463 = null;
-                                    } else {
-                                        var463 = g._level.map;
-                                    }
+                                    var var463: LevelMap = (g._level == null ? null : g._level.map);
                                     var var496: LevelMap;
                                     var var70: Bool;
                                     if (var61 >= 0 && var61 < var463.wid && var461 >= 0 && var461 < var463.hei) {
@@ -2182,12 +2132,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var72: Bool;
                                     if (!var70) {
-                                        var var550: LevelMap;
-                                        if (g._level == null) {
-                                            var550 = null;
-                                        } else {
-                                            var550 = g._level.map;
-                                        }
+                                        var var550: LevelMap = (g._level == null ? null : g._level.map);
                                         var var552: Int;
                                         var552 = cast(null, Int);
                                         var wid11: Int;
@@ -2202,12 +2147,7 @@ class PirateChief extends en.Mob {
                                             var var560: SpotFlags;
                                             var560 = var550.fastSpots[var555];
                                             if (var560 != null) {
-                                                var var564: Int;
-                                                if (var552 > 31) {
-                                                    var564 = var560.high;
-                                                } else {
-                                                    var564 = var560.low;
-                                                }
+                                                var var564: Int = (var552 > 31 ? var560.high : var560.low);
                                                 var72 = var564 & 1 << var552 != 0;
                                             } else {
                                                 var72 = false;
@@ -2232,12 +2172,7 @@ class PirateChief extends en.Mob {
                                 var var576: Int;
                                 var576 = var42 + 1;
                                 for (var577 in var226...var576) {
-                                    var var579: LevelMap;
-                                    if (g._level == null) {
-                                        var579 = null;
-                                    } else {
-                                        var579 = g._level.map;
-                                    }
+                                    var var579: LevelMap = (g._level == null ? null : g._level.map);
                                     var var615: LevelMap;
                                     var var670: Bool;
                                     if (var577 >= 0 && var577 < var579.wid && var61 >= 0 && var61 < var579.hei) {
@@ -2307,12 +2242,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var680: Bool;
                                     if (!var670) {
-                                        var var672: LevelMap;
-                                        if (g._level == null) {
-                                            var672 = null;
-                                        } else {
-                                            var672 = g._level.map;
-                                        }
+                                        var var672: LevelMap = (g._level == null ? null : g._level.map);
                                         var var674: Int;
                                         var674 = cast(null, Int);
                                         var wid14: Int;
@@ -2327,12 +2257,7 @@ class PirateChief extends en.Mob {
                                             var var683: SpotFlags;
                                             var683 = var672.fastSpots[var677];
                                             if (var683 != null) {
-                                                var var687: Int;
-                                                if (var674 > 31) {
-                                                    var687 = var683.high;
-                                                } else {
-                                                    var687 = var683.low;
-                                                }
+                                                var var687: Int = (var674 > 31 ? var683.high : var683.low);
                                                 var680 = var687 & 1 << var674 != 0;
                                             } else {
                                                 var680 = false;
@@ -2365,12 +2290,7 @@ class PirateChief extends en.Mob {
                         var699 = var212;
                         var var700: Int;
                         var700 = var225;
-                        var var73: ((Int, Int) -> Bool);
-                        if (false) {
-                            var73 = g.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var73 = g.isPositionEmpty;
-                        }
+                        var var73: ((Int, Int) -> Bool) = (false ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
                         if (var73(var190, var203) && var73(var212, var225)) {
                             var var704: Int;
                             var704 = var225 - var203;
@@ -2500,12 +2420,7 @@ class PirateChief extends en.Mob {
                         if (var80 != String) {
                             var772 = 0.0;
                         } else {
-                            var var87: String;
-                            if (infPower2 == null) {
-                                var87 = null;
-                            } else {
-                                var87 = Std.string(infPower2);
-                            }
+                            var var87: String = (infPower2 == null ? null : Std.string(infPower2));
                             var772 = cast(Std.parseInt("0x" + var87.substr(1, 999)), Int);
                         }
                     } else {
@@ -2526,12 +2441,7 @@ class PirateChief extends en.Mob {
                                 }
                                 var var818: Float;
                                 var818 = var791 * var800;
-                                var var831: Float;
-                                if (Type.typeof(var83[0]) == Type.ValueType.TInt) {
-                                    var831 = Std.int((var818 > 0.0 ? var818 + 0.5 : (var818 < 0.0 ? var818 - 0.5 : 0.0)));
-                                } else {
-                                    var831 = var818;
-                                }
+                                var var831: Float = (Type.typeof(var83[0]) == Type.ValueType.TInt ? Std.int((var818 > 0.0 ? var818 + 0.5 : (var818 < 0.0 ? var818 - 0.5 : 0.0))) : var818);
                                 var772 = var831;
                             } else {
                                 var772 = var83[0];
@@ -2645,12 +2555,7 @@ class PirateChief extends en.Mob {
         var var105: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var dir2: Int = this.dir;
         var var13: Null<Float> = 0.75;
-        var var14: Null<Float>;
-        if (this.affects[133].length > 0) {
-            var14 = super.get_slowFactor();
-        } else {
-            var14 = cast 1;
-        }
+        var var14: Null<Float> = (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1);
         fx2.playEnmAnim("trackerAtkFx/fxTrackerAtk", var97, var105, dir2, var13, var14, null);
         this.bashAtk.playReleaseSfx(null, null, false, 0.0, null);
         var dir3: Int = this.dir;
@@ -3370,12 +3275,7 @@ class PirateChief extends en.Mob {
                 if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var801 = false;
                 } else {
-                    var var49: LevelMap;
-                    if (this._level == null) {
-                        var49 = null;
-                    } else {
-                        var49 = this._level.map;
-                    }
+                    var var49: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx15: Int;
                     e1Cx15 = e1.cx;
                     var e1Cy15: Int;
@@ -3446,12 +3346,7 @@ class PirateChief extends en.Mob {
                         var58 = var846;
                         var var59: Int;
                         var59 = var859;
-                        var var862: LevelMap;
-                        if (this._level == null) {
-                            var862 = null;
-                        } else {
-                            var862 = this._level.map;
-                        }
+                        var var862: LevelMap = (this._level == null ? null : this._level.map);
                         var var51: LevelMap;
                         var var900: Array<Int>;
                         var var901: Int;
@@ -3533,12 +3428,7 @@ class PirateChief extends en.Mob {
                         }
                         var var67: Bool;
                         if (!var65) {
-                            var var948: LevelMap;
-                            if (this._level == null) {
-                                var948 = null;
-                            } else {
-                                var948 = this._level.map;
-                            }
+                            var var948: LevelMap = (this._level == null ? null : this._level.map);
                             var var950: Int;
                             var950 = cast(null, Int);
                             var wid6: Int;
@@ -3553,12 +3443,7 @@ class PirateChief extends en.Mob {
                                 var var68: SpotFlags;
                                 var68 = var948.fastSpots[var953];
                                 if (var68 != null) {
-                                    var var961: Int;
-                                    if (var950 > 31) {
-                                        var961 = var68.high;
-                                    } else {
-                                        var961 = var68.low;
-                                    }
+                                    var var961: Int = (var950 > 31 ? var68.high : var68.low);
                                     var67 = var961 & 1 << var950 != 0;
                                 } else {
                                     var67 = false;
@@ -3569,12 +3454,7 @@ class PirateChief extends en.Mob {
                         }
                         var var1077: Bool;
                         if (var67) {
-                            var var967: LevelMap;
-                            if (this._level == null) {
-                                var967 = null;
-                            } else {
-                                var967 = this._level.map;
-                            }
+                            var var967: LevelMap = (this._level == null ? null : this._level.map);
                             var var63: LevelMap;
                             var var1008: Array<Int>;
                             var var1009: Int;
@@ -3656,12 +3536,7 @@ class PirateChief extends en.Mob {
                             }
                             var var70: Bool;
                             if (!var69) {
-                                var var1058: LevelMap;
-                                if (this._level == null) {
-                                    var1058 = null;
-                                } else {
-                                    var1058 = this._level.map;
-                                }
+                                var var1058: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1060: Int;
                                 var1060 = cast(null, Int);
                                 var wid9: Int;
@@ -3676,12 +3551,7 @@ class PirateChief extends en.Mob {
                                     var var1068: SpotFlags;
                                     var1068 = var1058.fastSpots[var1063];
                                     if (var1068 != null) {
-                                        var var1072: Int;
-                                        if (var1060 > 31) {
-                                            var1072 = var1068.high;
-                                        } else {
-                                            var1072 = var1068.low;
-                                        }
+                                        var var1072: Int = (var1060 > 31 ? var1068.high : var1068.low);
                                         var70 = var1072 & 1 << var1060 != 0;
                                     } else {
                                         var70 = false;
@@ -3741,12 +3611,7 @@ class PirateChief extends en.Mob {
                                 var var77: Int;
                                 var77 = var58 + 1;
                                 for (var1098 in var860...var77) {
-                                    var var1100: LevelMap;
-                                    if (this._level == null) {
-                                        var1100 = null;
-                                    } else {
-                                        var1100 = this._level.map;
-                                    }
+                                    var var1100: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1133: LevelMap;
                                     var var1139: Array<Int>;
                                     var var1140: Int;
@@ -3828,12 +3693,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var85: Bool;
                                     if (!var83) {
-                                        var var1187: LevelMap;
-                                        if (this._level == null) {
-                                            var1187 = null;
-                                        } else {
-                                            var1187 = this._level.map;
-                                        }
+                                        var var1187: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1189: Int;
                                         var1189 = cast(null, Int);
                                         var wid11: Int;
@@ -3848,12 +3708,7 @@ class PirateChief extends en.Mob {
                                             var var1197: SpotFlags;
                                             var1197 = var1187.fastSpots[var1192];
                                             if (var1197 != null) {
-                                                var var1201: Int;
-                                                if (var1189 > 31) {
-                                                    var1201 = var1197.high;
-                                                } else {
-                                                    var1201 = var1197.low;
-                                                }
+                                                var var1201: Int = (var1189 > 31 ? var1197.high : var1197.low);
                                                 var85 = var1201 & 1 << var1189 != 0;
                                             } else {
                                                 var85 = false;
@@ -3878,12 +3733,7 @@ class PirateChief extends en.Mob {
                                 var var1213: Int;
                                 var1213 = var58 + 1;
                                 for (var1214 in var860...var1213) {
-                                    var var1216: LevelMap;
-                                    if (this._level == null) {
-                                        var1216 = null;
-                                    } else {
-                                        var1216 = this._level.map;
-                                    }
+                                    var var1216: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1252: LevelMap;
                                     var var1258: Array<Int>;
                                     var var1259: Int;
@@ -3965,12 +3815,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var1317: Bool;
                                     if (!var1307) {
-                                        var var1309: LevelMap;
-                                        if (this._level == null) {
-                                            var1309 = null;
-                                        } else {
-                                            var1309 = this._level.map;
-                                        }
+                                        var var1309: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1311: Int;
                                         var1311 = cast(null, Int);
                                         var wid14: Int;
@@ -3985,12 +3830,7 @@ class PirateChief extends en.Mob {
                                             var var1320: SpotFlags;
                                             var1320 = var1309.fastSpots[var1314];
                                             if (var1320 != null) {
-                                                var var1324: Int;
-                                                if (var1311 > 31) {
-                                                    var1324 = var1320.high;
-                                                } else {
-                                                    var1324 = var1320.low;
-                                                }
+                                                var var1324: Int = (var1311 > 31 ? var1320.high : var1320.low);
                                                 var1317 = var1324 & 1 << var1311 != 0;
                                             } else {
                                                 var1317 = false;
@@ -4023,12 +3863,7 @@ class PirateChief extends en.Mob {
                         var1336 = var846;
                         var var1337: Int;
                         var1337 = var859;
-                        var var86: ((Int, Int) -> Bool);
-                        if (false) {
-                            var86 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var86 = this.isPositionEmpty;
-                        }
+                        var var86: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var86(var824, var837) && var86(var846, var859)) {
                             var var1341: Int;
                             var1341 = var859 - var837;
@@ -4140,19 +3975,9 @@ class PirateChief extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var85: LevelMap;
-                if (this._level == null) {
-                    var85 = null;
-                } else {
-                    var85 = this._level.map;
-                }
+                var var85: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var87: Int;
@@ -4163,12 +3988,7 @@ class PirateChief extends en.Mob {
                 if (cx2 < 0 || cx2 >= var85.wid || var87 < 0 || var87 >= var85.hei || var85.collisions[cx2 + var87 * var85.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -4239,12 +4059,7 @@ class PirateChief extends en.Mob {
                 if (!Std.is(aTarget2, en.inter.Door) && !Std.is(aTarget2, en.active.EtheralDoorSocle)) {
                     var42 = false;
                 } else {
-                    var var159: LevelMap;
-                    if (this._level == null) {
-                        var159 = null;
-                    } else {
-                        var159 = this._level.map;
-                    }
+                    var var159: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = aTarget2.cx;
                     var cy2: Int;
@@ -4272,12 +4087,7 @@ class PirateChief extends en.Mob {
                         var234 = var218;
                         var var46: Int;
                         var46 = var231;
-                        var var236: LevelMap;
-                        if (this._level == null) {
-                            var236 = null;
-                        } else {
-                            var236 = this._level.map;
-                        }
+                        var var236: LevelMap = (this._level == null ? null : this._level.map);
                         var var269: LevelMap;
                         var var51: Bool;
                         if (var196 >= 0 && var196 < var236.wid && var209 >= 0 && var209 < var236.hei) {
@@ -4333,12 +4143,7 @@ class PirateChief extends en.Mob {
                         }
                         var var54: Bool;
                         if (!var51) {
-                            var var323: LevelMap;
-                            if (this._level == null) {
-                                var323 = null;
-                            } else {
-                                var323 = this._level.map;
-                            }
+                            var var323: LevelMap = (this._level == null ? null : this._level.map);
                             var var325: Int;
                             var325 = cast(null, Int);
                             var var328: Int;
@@ -4349,12 +4154,7 @@ class PirateChief extends en.Mob {
                                 var var55: SpotFlags;
                                 var55 = var323.fastSpots[var328];
                                 if (var55 != null) {
-                                    var var333: Int;
-                                    if (var325 > 31) {
-                                        var333 = var55.high;
-                                    } else {
-                                        var333 = var55.low;
-                                    }
+                                    var var333: Int = (var325 > 31 ? var55.high : var55.low);
                                     var54 = var333 & 1 << var325 != 0;
                                 } else {
                                     var54 = false;
@@ -4365,12 +4165,7 @@ class PirateChief extends en.Mob {
                         }
                         var var449: Bool;
                         if (var54) {
-                            var var339: LevelMap;
-                            if (this._level == null) {
-                                var339 = null;
-                            } else {
-                                var339 = this._level.map;
-                            }
+                            var var339: LevelMap = (this._level == null ? null : this._level.map);
                             var var21: LevelMap;
                             var var57: Bool;
                             if (var218 >= 0 && var218 < var339.wid && var231 >= 0 && var231 < var339.hei) {
@@ -4426,12 +4221,7 @@ class PirateChief extends en.Mob {
                             }
                             var var58: Bool;
                             if (!var57) {
-                                var var430: LevelMap;
-                                if (this._level == null) {
-                                    var430 = null;
-                                } else {
-                                    var430 = this._level.map;
-                                }
+                                var var430: LevelMap = (this._level == null ? null : this._level.map);
                                 var var432: Int;
                                 var432 = cast(null, Int);
                                 var var435: Int;
@@ -4442,12 +4232,7 @@ class PirateChief extends en.Mob {
                                     var var440: SpotFlags;
                                     var440 = var430.fastSpots[var435];
                                     if (var440 != null) {
-                                        var var444: Int;
-                                        if (var432 > 31) {
-                                            var444 = var440.high;
-                                        } else {
-                                            var444 = var440.low;
-                                        }
+                                        var var444: Int = (var432 > 31 ? var440.high : var440.low);
                                         var58 = var444 & 1 << var432 != 0;
                                     } else {
                                         var58 = false;
@@ -4507,12 +4292,7 @@ class PirateChief extends en.Mob {
                                 var var65: Int;
                                 var65 = var234 + 1;
                                 for (var470 in var232...var65) {
-                                    var var472: LevelMap;
-                                    if (this._level == null) {
-                                        var472 = null;
-                                    } else {
-                                        var472 = this._level.map;
-                                    }
+                                    var var472: LevelMap = (this._level == null ? null : this._level.map);
                                     var var505: LevelMap;
                                     var var511: Array<Int>;
                                     var var512: Int;
@@ -4594,12 +4374,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var73: Bool;
                                     if (!var71) {
-                                        var var559: LevelMap;
-                                        if (this._level == null) {
-                                            var559 = null;
-                                        } else {
-                                            var559 = this._level.map;
-                                        }
+                                        var var559: LevelMap = (this._level == null ? null : this._level.map);
                                         var var561: Int;
                                         var561 = cast(null, Int);
                                         var wid4: Int;
@@ -4614,12 +4389,7 @@ class PirateChief extends en.Mob {
                                             var var569: SpotFlags;
                                             var569 = var559.fastSpots[var564];
                                             if (var569 != null) {
-                                                var var573: Int;
-                                                if (var561 > 31) {
-                                                    var573 = var569.high;
-                                                } else {
-                                                    var573 = var569.low;
-                                                }
+                                                var var573: Int = (var561 > 31 ? var569.high : var569.low);
                                                 var73 = var573 & 1 << var561 != 0;
                                             } else {
                                                 var73 = false;
@@ -4644,12 +4414,7 @@ class PirateChief extends en.Mob {
                                 var var585: Int;
                                 var585 = var234 + 1;
                                 for (var586 in var232...var585) {
-                                    var var588: LevelMap;
-                                    if (this._level == null) {
-                                        var588 = null;
-                                    } else {
-                                        var588 = this._level.map;
-                                    }
+                                    var var588: LevelMap = (this._level == null ? null : this._level.map);
                                     var var624: LevelMap;
                                     var var630: Array<Int>;
                                     var var631: Int;
@@ -4731,12 +4496,7 @@ class PirateChief extends en.Mob {
                                     }
                                     var var689: Bool;
                                     if (!var679) {
-                                        var var681: LevelMap;
-                                        if (this._level == null) {
-                                            var681 = null;
-                                        } else {
-                                            var681 = this._level.map;
-                                        }
+                                        var var681: LevelMap = (this._level == null ? null : this._level.map);
                                         var var683: Int;
                                         var683 = cast(null, Int);
                                         var wid7: Int;
@@ -4751,12 +4511,7 @@ class PirateChief extends en.Mob {
                                             var var692: SpotFlags;
                                             var692 = var681.fastSpots[var686];
                                             if (var692 != null) {
-                                                var var696: Int;
-                                                if (var683 > 31) {
-                                                    var696 = var692.high;
-                                                } else {
-                                                    var696 = var692.low;
-                                                }
+                                                var var696: Int = (var683 > 31 ? var692.high : var692.low);
                                                 var689 = var696 & 1 << var683 != 0;
                                             } else {
                                                 var689 = false;
@@ -4789,12 +4544,7 @@ class PirateChief extends en.Mob {
                         var708 = var218;
                         var var709: Int;
                         var709 = var231;
-                        var var74: ((Int, Int) -> Bool);
-                        if (false) {
-                            var74 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var74 = this.isPositionEmpty;
-                        }
+                        var var74: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var74(var196, var209) && var74(var218, var231)) {
                             var var713: Int;
                             var713 = var231 - var209;
@@ -4907,12 +4657,7 @@ class PirateChief extends en.Mob {
                 if (cast(range, Float) < var18) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var var792: Int;
-                    if (aTarget5 == null) {
-                        var792 = this.dir;
-                    } else {
-                        var792 = ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var792: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var var806: Float;
                     if (super.get_pf() == null) {
                         var806 = 0.0;
@@ -4941,18 +4686,8 @@ class PirateChief extends en.Mob {
                         pf3 = super.get_pf();
                         var aTarget6: Entity;
                         aTarget6 = this.aTarget;
-                        var var837: Int;
-                        if (aTarget6 == null) {
-                            var837 = this.dir;
-                        } else {
-                            var837 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
-                        var var851: Int;
-                        if (var837 == -1) {
-                            var851 = pf3.left;
-                        } else {
-                            var851 = pf3.left + pf3.wid - 1;
-                        }
+                        var var837: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var var851: Int = (var837 == -1 ? pf3.left : pf3.left + pf3.wid - 1);
                         var pf: Platform;
                         pf = super.get_pf();
                         move2.goto(var851, pf.walkY);
@@ -4963,19 +4698,9 @@ class PirateChief extends en.Mob {
         var var923: Bool;
         if (!super.hasSkillCharging()) {
             if (this._level != null) {
-                var var861: LevelMap;
-                if (this._level == null) {
-                    var861 = null;
-                } else {
-                    var861 = this._level.map;
-                }
+                var var861: LevelMap = (this._level == null ? null : this._level.map);
                 if (var861 != null) {
-                    var var864: LevelMap;
-                    if (this._level == null) {
-                        var864 = null;
-                    } else {
-                        var864 = this._level.map;
-                    }
+                    var var864: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = this.cx;
                     var var869: Int;
@@ -4986,12 +4711,7 @@ class PirateChief extends en.Mob {
                     if (cx4 < 0 || cx4 >= var864.wid || var869 < 0 || var869 >= var864.hei || var864.collisions[cx4 + var869 * var864.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var889: LevelMap;
-                        if (this._level == null) {
-                            var889 = null;
-                        } else {
-                            var889 = this._level.map;
-                        }
+                        var var889: LevelMap = (this._level == null ? null : this._level.map);
                         var18 = var889.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= var18 && this.dy == 0.0) {
                             var923 = true;

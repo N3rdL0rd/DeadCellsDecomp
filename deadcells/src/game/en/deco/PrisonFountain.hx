@@ -24,22 +24,12 @@ class PrisonFountain extends en.Deco {
         if (this._level == null) {
             var14 = null;
         } else {
-            var var15: LevelMap;
-            if (this._level == null) {
-                var15 = null;
-            } else {
-                var15 = this._level.map;
-            }
+            var var15: LevelMap = (this._level == null ? null : this._level.map);
             var14 = var15.getRoomAt(this.cx, this.cy);
         }
         var var35: Int = var14.y + var14.hei;
         for (y in cy...var35) {
-            var var37: LevelMap;
-            if (this._level == null) {
-                var37 = null;
-            } else {
-                var37 = this._level.map;
-            }
+            var var37: LevelMap = (this._level == null ? null : this._level.map);
             var var17: Int;
             var17 = cx + y * var37.wid;
             var var22: Bool;
@@ -49,24 +39,14 @@ class PrisonFountain extends en.Deco {
                 var var23: SpotFlags;
                 var23 = var37.fastSpots[var17];
                 if (var23 != null) {
-                    var var43: Int;
-                    if (31 < 5) {
-                        var43 = var23.high;
-                    } else {
-                        var43 = var23.low;
-                    }
+                    var var43: Int = (31 < 5 ? var23.high : var23.low);
                     var22 = var43 & 1 << 5 != 0;
                 } else {
                     var22 = false;
                 }
             }
             if (var22) {
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 this.waterSurfaceY = var20.getWaterSurfaceY(cx, y);
                 break;
             }
@@ -101,12 +81,7 @@ class PrisonFountain extends en.Deco {
             var72.bmp = bmp;
             var var85: Float;
             var85 = (this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0 ? 1.5 : 1.0);
-            var var88: Float;
-            if (i == 0) {
-                var88 = 1.5 + Math.random();
-            } else {
-                var88 = 1.5 + Math.random() * 0.5;
-            }
+            var var88: Float = (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5);
             var72.spd = var85 * var88;
             var72.off = i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
             waters2[i] = var72;

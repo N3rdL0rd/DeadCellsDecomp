@@ -272,12 +272,7 @@ class Console extends h2d.Console {
     }
 
     public function logError(e: Dynamic): Void {
-        var var3: String;
-        if (e == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(e);
-        }
+        var var3: String = (e == null ? null : Std.string(e));
         this.log(var3, 16711680);
         h2d.Console.HIDE_LOG_TIMEOUT = 9999.0;
     }
@@ -774,12 +769,7 @@ class Console extends h2d.Console {
         if (pr.Game.ME == null) {
             return;
         }
-        var speed: Null<Float>;
-        if (s == null) {
-            speed = 1.0;
-        } else {
-            speed = s;
-        }
+        var speed: Null<Float> = (s == null ? 1.0 : s);
         var play2: AnimManager = pr.Game.ME.hero.spr.get_anim().play(n, dur, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(speed, Float);

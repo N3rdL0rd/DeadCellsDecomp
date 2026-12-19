@@ -53,12 +53,7 @@ class TickWall extends en.inter.ForceField {
                 if (arm.isPlayingAny(["wallAppear1", "wallAppear2", "wallDisappear1", "wallDisappear2"])) {
                     var animState: spine.AnimationState;
                     animState = arm.anim.state;
-                    var var16: spine.AnimationState.TrackEntry;
-                    if (animState.tracks.length <= 0) {
-                        var16 = null;
-                    } else {
-                        var16 = animState.tracks[0];
-                    }
+                    var var16: spine.AnimationState.TrackEntry = (animState.tracks.length <= 0 ? null : animState.tracks[0]);
                     playing = !(var16.trackTime >= var16.animationEnd - var16.animationStart);
                 } else {
                     playing = false;
@@ -85,12 +80,7 @@ class TickWall extends en.inter.ForceField {
             if (this._level == null) {
                 var9 = null;
             } else {
-                var var10: LevelMap;
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.map;
-                }
+                var var10: LevelMap = (this._level == null ? null : this._level.map);
                 var9 = var10.getRoomAt(this.cx, this.cy);
             }
             if (var9.rType == "ScoreDoor") {

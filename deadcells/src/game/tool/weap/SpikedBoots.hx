@@ -15,12 +15,7 @@ class SpikedBoots extends tool.Cooldown.Weapon {
         var lastFx3: HSprite = this.lastFx;
         lastFx3.posChanged = true;
         lastFx2.posChanged = true;
-        var var17: Float;
-        if (cinf.props.scale != null && cinf.props.scale != (cast 0)) {
-            var17 = cast(cinf.props.scale, Float);
-        } else {
-            var17 = 1.0;
-        }
+        var var17: Float = (cinf.props.scale != null && cinf.props.scale != (cast 0) ? cast(cinf.props.scale, Float) : 1.0);
         lastFx3.scaleX = var17;
         lastFx2.scaleY = var17;
     }

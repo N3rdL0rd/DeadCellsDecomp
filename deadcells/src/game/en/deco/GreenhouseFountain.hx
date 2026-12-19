@@ -43,22 +43,12 @@ class GreenhouseFountain extends en.Deco {
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var smallTileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         this.widWater = tileWater.width;
-        var var30: LevelMap;
-        if (this._level == null) {
-            var30 = null;
-        } else {
-            var30 = this._level.map;
-        }
+        var var30: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = var30.biome.water;
         this.cont = new h2d.Object<Dynamic>(null);
         var cont2: h2d.Object<Dynamic> = this.cont;
         cont2.posChanged = true;
-        var var72: Float;
-        if (this.spr != null) {
-            var72 = this.spr.x;
-        } else {
-            var72 = (this.cx + this.xr) * 24.0;
-        }
+        var var72: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cont2.x = var72;
         cont2.posChanged = true;
         cont2.y = this.waterSurfaceY - this.heiWater;

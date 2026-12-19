@@ -363,7 +363,6 @@ class HauntedArmor extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var d: Float;
         var var6: Float;
         var var68: Float;
         var var75: Float;
@@ -470,11 +469,7 @@ class HauntedArmor extends en.Mob {
         var var687: LevelMap;
         var var708: Bool;
         var var719: Float;
-        if (super.isFacing(e)) {
-            d = cast 15;
-        } else {
-            d = cast 7;
-        }
+        var d: Float = (super.isFacing(e) ? cast 15 : cast 7);
         if (e == null) {
             var6 = 99999.0;
         } else {

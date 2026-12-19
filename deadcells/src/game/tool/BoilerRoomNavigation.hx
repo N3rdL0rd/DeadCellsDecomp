@@ -67,12 +67,7 @@ class BoilerRoomNavigation extends Process {
             if (open.length > 0) {
                 var var48: Int = Std.int(Math.abs(currentCX - targetCX));
                 var var51: Int = Std.int(Math.abs(currentCY - targetCY));
-                var var57: Int;
-                if (var48 != 0 && var51 != 0) {
-                    var57 = Std.int(10.0 * Math.sqrt(var48 * var48 + var51 * var51));
-                } else {
-                    var57 = 10 * (var48 + var51);
-                }
+                var var57: Int = (var48 != 0 && var51 != 0 ? Std.int(10.0 * Math.sqrt(var48 * var48 + var51 * var51)) : 10 * (var48 + var51));
                 var28 = var57 > 15;
             } else {
                 var28 = false;
@@ -106,12 +101,7 @@ class BoilerRoomNavigation extends Process {
                             var88 = Std.int(Math.abs(x - targetCX));
                             var var92: Int;
                             var92 = Std.int(Math.abs(y - targetCY));
-                            var var100: Int;
-                            if (var88 != 0 && var92 != 0) {
-                                var100 = Std.int(10.0 * Math.sqrt(var88 * var88 + var92 * var92));
-                            } else {
-                                var100 = 10 * (var88 + var92);
-                            }
+                            var var100: Int = (var88 != 0 && var92 != 0 ? Std.int(10.0 * Math.sqrt(var88 * var88 + var92 * var92)) : 10 * (var88 + var92));
                             neighbour.hCost = var100;
                             neighbour.fCost = neighbour.gCost + neighbour.hCost;
                             neighbour.parent = currentNode;
@@ -128,22 +118,12 @@ class BoilerRoomNavigation extends Process {
                     }
                 }
             }
-            var var39: ((Dynamic, Dynamic) -> Int);
-            if (__anon_34827 == null) {
-                var39 = null;
-            } else {
-                var39 = __anon_34827;
-            }
+            var var39: ((Dynamic, Dynamic) -> Int) = (__anon_34827 == null ? null : __anon_34827);
             open.sort(var39);
         }
         var var116: Int = Std.int(Math.abs(currentCX - targetCX));
         var var120: Int = Std.int(Math.abs(currentCY - targetCY));
-        var var130: Int;
-        if (var116 != 0 && var120 != 0) {
-            var130 = Std.int(10.0 * Math.sqrt(var116 * var116 + var120 * var120));
-        } else {
-            var130 = 10 * (var116 + var120);
-        }
+        var var130: Int = (var116 != 0 && var120 != 0 ? Std.int(10.0 * Math.sqrt(var116 * var116 + var120 * var120)) : 10 * (var116 + var120));
         if (var130 <= 15) {
             while (currentNode.parent != null) {
                 var currentNodeX: Int;

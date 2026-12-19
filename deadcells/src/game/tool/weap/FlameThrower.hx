@@ -128,20 +128,10 @@ class FlameThrower extends tool.Cooldown.Weapon {
             if (ui.Console.ME.flags.exists("area")) {
                 var fx2: Fx;
                 fx2 = this.owner._level.fx;
-                var var34: tool.Area;
-                if (this.areas != null) {
-                    var34 = this.areas[super.get_cycle()];
-                } else {
-                    var34 = null;
-                }
+                var var34: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                 fx2.debugArea(var34, null);
             }
-            var var151: tool.Area;
-            if (this.areas != null) {
-                var151 = this.areas[super.get_cycle()];
-            } else {
-                var151 = null;
-            }
+            var var151: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var var157: Int = Std.int(var151.widPx / 24.0);
             for (d in 2...var157) {
                 var owner2: en.Hero;
@@ -218,12 +208,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 e1CanBeHitBy = e1.canBeHitBy(this.owner);
                 var var833: Bool;
                 if (e1CanBeHitBy) {
-                    var var200: tool.Area;
-                    if (this.areas != null) {
-                        var200 = this.areas[super.get_cycle()];
-                    } else {
-                        var200 = null;
-                    }
+                    var var200: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                     var var206: Bool;
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
@@ -908,12 +893,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var859 = false;
                     } else {
-                        var var62: LevelMap;
-                        if (owner11._level == null) {
-                            var62 = null;
-                        } else {
-                            var62 = owner11._level.map;
-                        }
+                        var var62: LevelMap = (owner11._level == null ? null : owner11._level.map);
                         var e1Cx15: Int;
                         e1Cx15 = e1.cx;
                         var e1Cy15: Int;
@@ -985,12 +965,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             var920 = var904;
                             var var68: Int;
                             var68 = var917;
-                            var var922: LevelMap;
-                            if (owner11._level == null) {
-                                var922 = null;
-                            } else {
-                                var922 = owner11._level.map;
-                            }
+                            var var922: LevelMap = (owner11._level == null ? null : owner11._level.map);
                             var var63: LevelMap;
                             var var960: Array<Int>;
                             var var961: Int;
@@ -1072,12 +1047,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             }
                             var var76: Bool;
                             if (!var74) {
-                                var var1008: LevelMap;
-                                if (owner11._level == null) {
-                                    var1008 = null;
-                                } else {
-                                    var1008 = owner11._level.map;
-                                }
+                                var var1008: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                 var var1010: Int;
                                 var1010 = cast(null, Int);
                                 var wid6: Int;
@@ -1092,12 +1062,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var var77: SpotFlags;
                                     var77 = var1008.fastSpots[var1013];
                                     if (var77 != null) {
-                                        var var1021: Int;
-                                        if (var1010 > 31) {
-                                            var1021 = var77.high;
-                                        } else {
-                                            var1021 = var77.low;
-                                        }
+                                        var var1021: Int = (var1010 > 31 ? var77.high : var77.low);
                                         var76 = var1021 & 1 << var1010 != 0;
                                     } else {
                                         var76 = false;
@@ -1108,12 +1073,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             }
                             var var1137: Bool;
                             if (var76) {
-                                var var1027: LevelMap;
-                                if (owner11._level == null) {
-                                    var1027 = null;
-                                } else {
-                                    var1027 = owner11._level.map;
-                                }
+                                var var1027: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                 var var72: LevelMap;
                                 var var1068: Array<Int>;
                                 var var1069: Int;
@@ -1195,12 +1155,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 }
                                 var var79: Bool;
                                 if (!var78) {
-                                    var var1118: LevelMap;
-                                    if (owner11._level == null) {
-                                        var1118 = null;
-                                    } else {
-                                        var1118 = owner11._level.map;
-                                    }
+                                    var var1118: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                     var var1120: Int;
                                     var1120 = cast(null, Int);
                                     var wid9: Int;
@@ -1215,12 +1170,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         var var1128: SpotFlags;
                                         var1128 = var1118.fastSpots[var1123];
                                         if (var1128 != null) {
-                                            var var1132: Int;
-                                            if (var1120 > 31) {
-                                                var1132 = var1128.high;
-                                            } else {
-                                                var1132 = var1128.low;
-                                            }
+                                            var var1132: Int = (var1120 > 31 ? var1128.high : var1128.low);
                                             var79 = var1132 & 1 << var1120 != 0;
                                         } else {
                                             var79 = false;
@@ -1280,12 +1230,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var var86: Int;
                                     var86 = var920 + 1;
                                     for (var1158 in var918...var86) {
-                                        var var1160: LevelMap;
-                                        if (owner11._level == null) {
-                                            var1160 = null;
-                                        } else {
-                                            var1160 = owner11._level.map;
-                                        }
+                                        var var1160: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var var1193: LevelMap;
                                         var var1199: Array<Int>;
                                         var var1200: Int;
@@ -1367,12 +1312,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                         var var94: Bool;
                                         if (!var92) {
-                                            var var1247: LevelMap;
-                                            if (owner11._level == null) {
-                                                var1247 = null;
-                                            } else {
-                                                var1247 = owner11._level.map;
-                                            }
+                                            var var1247: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var1249: Int;
                                             var1249 = cast(null, Int);
                                             var wid11: Int;
@@ -1387,12 +1327,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var var1257: SpotFlags;
                                                 var1257 = var1247.fastSpots[var1252];
                                                 if (var1257 != null) {
-                                                    var var1261: Int;
-                                                    if (var1249 > 31) {
-                                                        var1261 = var1257.high;
-                                                    } else {
-                                                        var1261 = var1257.low;
-                                                    }
+                                                    var var1261: Int = (var1249 > 31 ? var1257.high : var1257.low);
                                                     var94 = var1261 & 1 << var1249 != 0;
                                                 } else {
                                                     var94 = false;
@@ -1417,12 +1352,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var var1273: Int;
                                     var1273 = var920 + 1;
                                     for (var1274 in var918...var1273) {
-                                        var var1276: LevelMap;
-                                        if (owner11._level == null) {
-                                            var1276 = null;
-                                        } else {
-                                            var1276 = owner11._level.map;
-                                        }
+                                        var var1276: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var var1312: LevelMap;
                                         var var1318: Array<Int>;
                                         var var1319: Int;
@@ -1504,12 +1434,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                         var var1377: Bool;
                                         if (!var1367) {
-                                            var var1369: LevelMap;
-                                            if (owner11._level == null) {
-                                                var1369 = null;
-                                            } else {
-                                                var1369 = owner11._level.map;
-                                            }
+                                            var var1369: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var1371: Int;
                                             var1371 = cast(null, Int);
                                             var wid14: Int;
@@ -1524,12 +1449,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var var1380: SpotFlags;
                                                 var1380 = var1369.fastSpots[var1374];
                                                 if (var1380 != null) {
-                                                    var var1384: Int;
-                                                    if (var1371 > 31) {
-                                                        var1384 = var1380.high;
-                                                    } else {
-                                                        var1384 = var1380.low;
-                                                    }
+                                                    var var1384: Int = (var1371 > 31 ? var1380.high : var1380.low);
                                                     var1377 = var1384 & 1 << var1371 != 0;
                                                 } else {
                                                     var1377 = false;
@@ -1562,12 +1482,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             var1396 = var904;
                             var var1397: Int;
                             var1397 = var917;
-                            var var95: ((Int, Int) -> Bool);
-                            if (false) {
-                                var95 = owner11.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var95 = owner11.isPositionEmpty;
-                            }
+                            var var95: ((Int, Int) -> Bool) = (false ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
                             if (var95(var882, var895) && var95(var904, var917)) {
                                 var var1401: Int;
                                 var1401 = var917 - var895;
@@ -1688,12 +1603,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             while (true) {
                 var var1509: Float;
                 var1509 = dist;
-                var var1514: tool.Area;
-                if (this.areas != null) {
-                    var1514 = this.areas[super.get_cycle()];
-                } else {
-                    var1514 = null;
-                }
+                var var1514: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                 var widPx12: Float;
                 widPx12 = var1514.widPx;
                 var var1550: Bool;

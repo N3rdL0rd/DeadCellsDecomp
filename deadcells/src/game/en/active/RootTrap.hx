@@ -56,12 +56,7 @@ class RootTrap extends en.Active {
         super.postUpdate();
         if (this.victim != null) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
-            var var8: Float;
-            if (get2 == null) {
-                var8 = 0.0;
-            } else {
-                var8 = get2.frames;
-            }
+            var var8: Float = (get2 == null ? 0.0 : get2.frames);
             if (var8 / this.cd.baseFps <= 2.0 && !this.cd._hasSetS(1514143744, 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
@@ -274,12 +269,7 @@ class RootTrap extends en.Active {
                         if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                             var31 = false;
                         } else {
-                            var var29: LevelMap;
-                            if (this._level == null) {
-                                var29 = null;
-                            } else {
-                                var29 = this._level.map;
-                            }
+                            var var29: LevelMap = (this._level == null ? null : this._level.map);
                             var eCx: Int;
                             eCx = e.cx;
                             var eCy: Int;
@@ -349,12 +339,7 @@ class RootTrap extends en.Active {
                                 var41 = var260;
                                 var var42: Int;
                                 var42 = var268;
-                                var var271: LevelMap;
-                                if (this._level == null) {
-                                    var271 = null;
-                                } else {
-                                    var271 = this._level.map;
-                                }
+                                var var271: LevelMap = (this._level == null ? null : this._level.map);
                                 var var33: LevelMap;
                                 var var309: Array<Int>;
                                 var var310: Int;
@@ -436,12 +421,7 @@ class RootTrap extends en.Active {
                                 }
                                 var var50: Bool;
                                 if (!var48) {
-                                    var var357: LevelMap;
-                                    if (this._level == null) {
-                                        var357 = null;
-                                    } else {
-                                        var357 = this._level.map;
-                                    }
+                                    var var357: LevelMap = (this._level == null ? null : this._level.map);
                                     var var359: Int;
                                     var359 = cast(null, Int);
                                     var wid6: Int;
@@ -456,12 +436,7 @@ class RootTrap extends en.Active {
                                         var var51: SpotFlags;
                                         var51 = var357.fastSpots[var362];
                                         if (var51 != null) {
-                                            var var370: Int;
-                                            if (var359 > 31) {
-                                                var370 = var51.high;
-                                            } else {
-                                                var370 = var51.low;
-                                            }
+                                            var var370: Int = (var359 > 31 ? var51.high : var51.low);
                                             var50 = var370 & 1 << var359 != 0;
                                         } else {
                                             var50 = false;
@@ -472,12 +447,7 @@ class RootTrap extends en.Active {
                                 }
                                 var var486: Bool;
                                 if (var50) {
-                                    var var376: LevelMap;
-                                    if (this._level == null) {
-                                        var376 = null;
-                                    } else {
-                                        var376 = this._level.map;
-                                    }
+                                    var var376: LevelMap = (this._level == null ? null : this._level.map);
                                     var var46: LevelMap;
                                     var var417: Array<Int>;
                                     var var418: Int;
@@ -559,12 +529,7 @@ class RootTrap extends en.Active {
                                     }
                                     var var53: Bool;
                                     if (!var52) {
-                                        var var467: LevelMap;
-                                        if (this._level == null) {
-                                            var467 = null;
-                                        } else {
-                                            var467 = this._level.map;
-                                        }
+                                        var var467: LevelMap = (this._level == null ? null : this._level.map);
                                         var var469: Int;
                                         var469 = cast(null, Int);
                                         var wid9: Int;
@@ -579,12 +544,7 @@ class RootTrap extends en.Active {
                                             var var477: SpotFlags;
                                             var477 = var467.fastSpots[var472];
                                             if (var477 != null) {
-                                                var var481: Int;
-                                                if (var469 > 31) {
-                                                    var481 = var477.high;
-                                                } else {
-                                                    var481 = var477.low;
-                                                }
+                                                var var481: Int = (var469 > 31 ? var477.high : var477.low);
                                                 var53 = var481 & 1 << var469 != 0;
                                             } else {
                                                 var53 = false;
@@ -647,12 +607,7 @@ class RootTrap extends en.Active {
                                         var var60: Int;
                                         var60 = var41 + 1;
                                         for (var504 in var269...var60) {
-                                            var var506: LevelMap;
-                                            if (this._level == null) {
-                                                var506 = null;
-                                            } else {
-                                                var506 = this._level.map;
-                                            }
+                                            var var506: LevelMap = (this._level == null ? null : this._level.map);
                                             var var539: LevelMap;
                                             var var545: Array<Int>;
                                             var var546: Int;
@@ -734,12 +689,7 @@ class RootTrap extends en.Active {
                                             }
                                             var var68: Bool;
                                             if (!var66) {
-                                                var var593: LevelMap;
-                                                if (this._level == null) {
-                                                    var593 = null;
-                                                } else {
-                                                    var593 = this._level.map;
-                                                }
+                                                var var593: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var595: Int;
                                                 var595 = cast(null, Int);
                                                 var wid11: Int;
@@ -754,12 +704,7 @@ class RootTrap extends en.Active {
                                                     var var603: SpotFlags;
                                                     var603 = var593.fastSpots[var598];
                                                     if (var603 != null) {
-                                                        var var607: Int;
-                                                        if (var595 > 31) {
-                                                            var607 = var603.high;
-                                                        } else {
-                                                            var607 = var603.low;
-                                                        }
+                                                        var var607: Int = (var595 > 31 ? var603.high : var603.low);
                                                         var68 = var607 & 1 << var595 != 0;
                                                     } else {
                                                         var68 = false;
@@ -784,12 +729,7 @@ class RootTrap extends en.Active {
                                         var var619: Int;
                                         var619 = var41 + 1;
                                         for (var620 in var269...var619) {
-                                            var var622: LevelMap;
-                                            if (this._level == null) {
-                                                var622 = null;
-                                            } else {
-                                                var622 = this._level.map;
-                                            }
+                                            var var622: LevelMap = (this._level == null ? null : this._level.map);
                                             var var658: LevelMap;
                                             var var664: Array<Int>;
                                             var var665: Int;
@@ -871,12 +811,7 @@ class RootTrap extends en.Active {
                                             }
                                             var var723: Bool;
                                             if (!var713) {
-                                                var var715: LevelMap;
-                                                if (this._level == null) {
-                                                    var715 = null;
-                                                } else {
-                                                    var715 = this._level.map;
-                                                }
+                                                var var715: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var717: Int;
                                                 var717 = cast(null, Int);
                                                 var wid14: Int;
@@ -891,12 +826,7 @@ class RootTrap extends en.Active {
                                                     var var726: SpotFlags;
                                                     var726 = var715.fastSpots[var720];
                                                     if (var726 != null) {
-                                                        var var730: Int;
-                                                        if (var717 > 31) {
-                                                            var730 = var726.high;
-                                                        } else {
-                                                            var730 = var726.low;
-                                                        }
+                                                        var var730: Int = (var717 > 31 ? var726.high : var726.low);
                                                         var723 = var730 & 1 << var717 != 0;
                                                     } else {
                                                         var723 = false;
@@ -929,12 +859,7 @@ class RootTrap extends en.Active {
                                 var742 = var260;
                                 var var743: Int;
                                 var743 = var268;
-                                var var69: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var69 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var69 = this.isPositionEmpty;
-                                }
+                                var var69: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var69(var238, var251) && var69(var260, var268)) {
                                     var var747: Int;
                                     var747 = var268 - var251;

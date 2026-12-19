@@ -64,12 +64,7 @@ class StiltVillage extends level.LevelStruct {
         super.createExit("T_Crypt", "SVInteriorExit", null, null).set_parent(n);
         this.addBuildingContent(r, 0, n, ZDoorContentClue.CExit);
         var userStory: tool.StoryManager = this.user.story;
-        var var190: Null<Int>;
-        if (userStory.counters.exists("cliffUnlocked")) {
-            var190 = userStory.counters.get("cliffUnlocked");
-        } else {
-            var190 = 0;
-        }
+        var var190: Null<Int> = (userStory.counters.exists("cliffUnlocked") ? userStory.counters.get("cliffUnlocked") : 0);
         if (var190 == 1) {
             n = super.createCross(null).addBefore(n, null);
             var cliffExit: RoomNode = super.createNode(null, "SVInteriorKeyDoor", null, null);
@@ -143,12 +138,7 @@ class StiltVillage extends level.LevelStruct {
                 goingUp = false;
             }
         }
-        var var21: Null<Int>;
-        if (goingUp) {
-            var21 = 34;
-        } else {
-            var21 = 33;
-        }
+        var var21: Null<Int> = (goingUp ? 34 : 33);
         n = super.createNode("Corridor", null, var21, null);
         n.addGenData({ specificBiome: "StiltVillageInt" });
         bn.addZChild(n, clue);

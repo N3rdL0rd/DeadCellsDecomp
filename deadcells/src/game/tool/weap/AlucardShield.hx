@@ -19,12 +19,7 @@ class AlucardShield extends tool.weap.BaseShield {
         var game: pr.Game = pr.Game.ME;
         if (game != null && game.curLevel != null && game.user != null && this.item.hasAffix("FullSet")) {
             var gameData: tool.GameData = game.data;
-            var var13: Null<Int>;
-            if (gameData.gameFlags.exists("AlucardFullSet")) {
-                var13 = gameData.gameFlags.get("AlucardFullSet");
-            } else {
-                var13 = 0;
-            }
+            var var13: Null<Int> = (gameData.gameFlags.exists("AlucardFullSet") ? gameData.gameFlags.get("AlucardFullSet") : 0);
             if (var13 == 0) {
                 var itemGen: ItemGen;
                 itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
@@ -97,16 +92,11 @@ class AlucardShield extends tool.weap.BaseShield {
     }
 
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var fxId: String;
         var var14: Float;
         var var15: Float;
         var var22: Array<Int>;
         var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
-        if (super.get_cycle() < 3 && hasAlucardSword) {
-            fxId = cinf.props.hitFx;
-        } else {
-            fxId = cinf.fxId;
-        }
+        var fxId: String = (super.get_cycle() < 3 && hasAlucardSword ? cinf.props.hitFx : cinf.fxId);
         if (fxId != null) {
             if (cinf.animSpd == null) {
                 var14 = 1.0;
@@ -250,12 +240,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var210: Float;
-        if (this.item.hasTag("LongerComboWindow")) {
-            var210 = 1.5;
-        } else {
-            var210 = cast 1;
-        }
+        var var210: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
         cd2._setF(1325400064, var210 * cd3.baseFps, false);
         return anyHit;
     }
@@ -336,28 +321,13 @@ class AlucardShield extends tool.weap.BaseShield {
                 curSkill2.chargeF = (var44 > 1.0 ? var44 : 1.0);
             }
             var curSkill3: tool.Weapon.WeaponSkill = super.get_curSkill();
-            var var50: Float;
-            if (curSkill3.chargeF > 0.0) {
-                var50 = curSkill3.framesToSec(curSkill3.chargeF);
-            } else {
-                var50 = 0.0;
-            }
+            var var50: Float = (curSkill3.chargeF > 0.0 ? curSkill3.framesToSec(curSkill3.chargeF) : 0.0);
             this.parryForS(var50);
             var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
-            var animId: String;
-            if (super.get_cycle() < 3 && hasAlucardSword) {
-                animId = super.get_curSkillInf().props.altAnim;
-            } else {
-                animId = super.get_curSkillInf().animId;
-            }
+            var animId: String = (super.get_cycle() < 3 && hasAlucardSword ? super.get_curSkillInf().props.altAnim : super.get_curSkillInf().animId);
             var play2: AnimManager = this.owner.spr.get_anim().play(animId, null, null);
             var sprLib: SpriteLib = this.owner.spr.lib;
-            var var27: LibGroup;
-            if (animId == null) {
-                var27 = sprLib.currentGroup;
-            } else {
-                var27 = sprLib.groups.get(animId);
-            }
+            var var27: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
             var animLength: Int = var27.anim.length;
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -365,12 +335,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 var32 = play2.stack[play2.stack.length - 1];
                 var var68: Float;
                 var68 = animLength;
-                var var71: Float;
-                if (curSkill.chargeF > 0.0) {
-                    var71 = curSkill.chargeF;
-                } else {
-                    var71 = 0.0;
-                }
+                var var71: Float = (curSkill.chargeF > 0.0 ? curSkill.chargeF : 0.0);
                 var32.speed = var68 / (var71 * 0.5);
             }
         }
@@ -380,20 +345,10 @@ class AlucardShield extends tool.weap.BaseShield {
         var var6: Bool = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, __param, _): __param; })[0];
         if (!var6) {
             var hasAlucardSword: Bool = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.weaponsManager.hasInMain(tool.weap.TPSword);
-            var animId: String;
-            if ((switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).get_cycle() < 3 && hasAlucardSword) {
-                animId = (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).props.altAnim;
-            } else {
-                animId = (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).animId;
-            }
+            var animId: String = ((switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).get_cycle() < 3 && hasAlucardSword ? (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).props.altAnim : (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).animId);
             var play2: AnimManager = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.spr.get_anim().play(animId, null, null);
             var sprLib: SpriteLib = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.spr.lib;
-            var var22: LibGroup;
-            if (animId == null) {
-                var22 = sprLib.currentGroup;
-            } else {
-                var22 = sprLib.groups.get(animId);
-            }
+            var var22: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
             if (!play2.destroyed && play2.stack.length > 0) {
                 var var25: AnimInstance;
                 var25 = play2.stack[play2.stack.length - 1];

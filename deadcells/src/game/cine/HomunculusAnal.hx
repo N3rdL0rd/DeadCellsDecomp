@@ -167,15 +167,10 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hom.xr;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hom.xr = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
@@ -183,15 +178,10 @@ class HomunculusAnal extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hom.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hom.rotation = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
@@ -241,15 +231,10 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hom.bodyScale;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hom.bodyScale = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TEaseIn, 1500.0);
@@ -967,21 +952,11 @@ class HomunculusAnal extends GameCinematic {
     public override function onDispose(): Void {
         super.onDispose();
         var userStory: tool.StoryManager = pr.Game.ME.curLevel.game.user.story;
-        var var7: Null<Int>;
-        if (userStory.counters.exists("kingKilled")) {
-            var7 = userStory.counters.get("kingKilled");
-        } else {
-            var7 = 0;
-        }
+        var var7: Null<Int> = (userStory.counters.exists("kingKilled") ? userStory.counters.get("kingKilled") : 0);
         var var46: Bool;
         if (var7 == 1) {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
-            var var42: Null<Int>;
-            if (userStory2.counters.exists("sawGiantDisapeared")) {
-                var42 = userStory2.counters.get("sawGiantDisapeared");
-            } else {
-                var42 = 0;
-            }
+            var var42: Null<Int> = (userStory2.counters.exists("sawGiantDisapeared") ? userStory2.counters.get("sawGiantDisapeared") : 0);
             var46 = var42 != 1;
         } else {
             var46 = false;
@@ -989,12 +964,7 @@ class HomunculusAnal extends GameCinematic {
         var var60: Bool;
         if (var46) {
             var userStory3: tool.StoryManager = pr.Game.ME.user.story;
-            var var56: Null<Int>;
-            if (userStory3.counters.exists("cavernDoorOpened")) {
-                var56 = userStory3.counters.get("cavernDoorOpened");
-            } else {
-                var56 = 0;
-            }
+            var var56: Null<Int> = (userStory3.counters.exists("cavernDoorOpened") ? userStory3.counters.get("cavernDoorOpened") : 0);
             var60 = var56 != 1;
         } else {
             var60 = false;

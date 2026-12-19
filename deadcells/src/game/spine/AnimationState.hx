@@ -312,12 +312,7 @@ class AnimationState {
                 if (current.loop) {
                     var var261: Float;
                     var261 = current.animationEnd - current.animationStart;
-                    var var46: Float;
-                    if (var261 == 0.0) {
-                        var46 = current.animationStart;
-                    } else {
-                        var46 = current.trackTime % var261 + current.animationStart;
-                    }
+                    var var46: Float = (var261 == 0.0 ? current.animationStart : current.trackTime % var261 + current.animationStart);
                     animationTime = var46;
                 } else {
                     animationTime = Math.min(current.trackTime + current.animationStart, current.animationEnd);
@@ -401,12 +396,7 @@ class AnimationState {
                                         var397 = var352 + var392 * curvePercent + var53.data.rotation;
                                         var346 = var397 - (16384 - Std.int(16384.499999999996 - var397 / 360.0)) * 360;
                                     }
-                                    var var411: Float;
-                                    if (pose == 0) {
-                                        var411 = var53.data.rotation;
-                                    } else {
-                                        var411 = var53.rotation;
-                                    }
+                                    var var411: Float = (pose == 0 ? var53.data.rotation : var53.rotation);
                                     var var413: Float;
                                     var413 = var346 - var411;
                                     var var420: Float;
@@ -488,12 +478,7 @@ class AnimationState {
                         var508++;
                     }
                 }
-                var var527: Bool;
-                if (current.loop) {
-                    var527 = var504 == 0.0 || current.trackTime % var504 < var506;
-                } else {
-                    var527 = animationTime >= currentAnimationEnd && current.animationLast < currentAnimationEnd;
-                }
+                var var527: Bool = (current.loop ? var504 == 0.0 || current.trackTime % var504 < var506 : animationTime >= currentAnimationEnd && current.animationLast < currentAnimationEnd);
                 if (var527) {
                     var queue3: spine.AnimationState.EventQueue;
                     queue3 = this.queue;
@@ -645,24 +630,14 @@ class AnimationState {
                 mix = 1.0;
             }
         }
-        var events: Array<spine.Event>;
-        if (mix < from.eventThreshold) {
-            events = cast this.events;
-        } else {
-            events = null;
-        }
+        var events: Array<spine.Event> = (mix < from.eventThreshold ? cast this.events : null);
         var attachments: Bool = mix < from.attachmentThreshold;
         var drawOrder: Bool = mix < from.drawOrderThreshold;
         var animationLast: Float = from.animationLast;
         var animationTime: Float;
         if (from.loop) {
             var var68: Float = from.animationEnd - from.animationStart;
-            var var16: Float;
-            if (var68 == 0.0) {
-                var16 = from.animationStart;
-            } else {
-                var16 = from.trackTime % var68 + from.animationStart;
-            }
+            var var16: Float = (var68 == 0.0 ? from.animationStart : from.trackTime % var68 + from.animationStart);
             animationTime = var16;
         } else {
             animationTime = Math.min(from.trackTime + from.animationStart, from.animationEnd);
@@ -769,12 +744,7 @@ class AnimationState {
                                 var210 = var165 + var205 * curvePercent + var45.data.rotation;
                                 var160 = var210 - (16384 - Std.int(16384.499999999996 - var210 / 360.0)) * 360;
                             }
-                            var var224: Float;
-                            if (pose == 0) {
-                                var224 = var45.data.rotation;
-                            } else {
-                                var224 = var45.rotation;
-                            }
+                            var var224: Float = (pose == 0 ? var45.data.rotation : var45.rotation);
                             var var226: Float;
                             var226 = var160 - var224;
                             var var233: Float;
@@ -857,12 +827,7 @@ class AnimationState {
                     var323++;
                 }
             }
-            var var341: Bool;
-            if (from.loop) {
-                var341 = var319 == 0.0 || from.trackTime % var319 < var321;
-            } else {
-                var341 = animationTime >= fromAnimationEnd && from.animationLast < fromAnimationEnd;
-            }
+            var var341: Bool = (from.loop ? var319 == 0.0 || from.trackTime % var319 < var321 : animationTime >= fromAnimationEnd && from.animationLast < fromAnimationEnd);
             if (var341) {
                 var queue3: spine.AnimationState.EventQueue;
                 queue3 = this.queue;
@@ -967,12 +932,7 @@ class TrackEntry implements spine.support.utils.Poolable {
         if (to != null) {
             mixingToArray.push(to);
         }
-        var lastEntry: spine.AnimationState.TrackEntry;
-        if (this.mixingFrom != null) {
-            lastEntry = this.mixingFrom.setTimelineData(this, mixingToArray, propertyIDs);
-        } else {
-            lastEntry = this;
-        }
+        var lastEntry: spine.AnimationState.TrackEntry = (this.mixingFrom != null ? this.mixingFrom.setTimelineData(this, mixingToArray, propertyIDs) : this);
         if (to != null) {
             mixingToArray.pop();
         }

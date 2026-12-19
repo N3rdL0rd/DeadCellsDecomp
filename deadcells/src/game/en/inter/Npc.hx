@@ -23,12 +23,7 @@ class Npc extends en.Interactive {
         super(lvl, 0, 0);
         this.requireNoMobAround = true;
         this.npcId = id;
-        var var11: User;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.game.user;
-        }
+        var var11: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var11.story.getNpcProgress(this.npcId), Int);
         this.radius = 26.400000000000002;
         this.hei = this.radius * 2.0;
@@ -72,12 +67,7 @@ class Npc extends en.Interactive {
         if (m != null) {
             super.setPosCase(r.x + m.cx, r.y + m.cy, null, null);
             if (m.dir != 0) {
-                var var72: Int;
-                if (r.flags.value & 4 != 0) {
-                    var72 = -m.dir;
-                } else {
-                    var72 = m.dir;
-                }
+                var var72: Int = (r.flags.value & 4 != 0 ? -m.dir : m.dir);
                 var var74: Int;
                 var74 = (var72 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var74) {
@@ -96,33 +86,18 @@ class Npc extends en.Interactive {
                 pfLeft = pf.left;
                 var rX: Int;
                 rX = r.x;
-                var var27: Int;
-                if (rX < pfLeft) {
-                    var27 = pfLeft;
-                } else {
-                    var27 = rX;
-                }
+                var var27: Int = (rX < pfLeft ? pfLeft : rX);
                 var var93: Int;
                 var93 = pf.left + pf.wid - 1;
                 var var95: Int;
                 var95 = r.x + r.wid;
-                var var96: Int;
-                if (var93 < var95) {
-                    var96 = var93;
-                } else {
-                    var96 = var95;
-                }
+                var var96: Int = (var93 < var95 ? var93 : var95);
                 for (cx in var27...var96) {
                     var var32: Int;
                     var32 = cx - pf.left;
                     var var101: Int;
                     var101 = pf.left + pf.wid - 1 - cx;
-                    var var102: Int;
-                    if (var32 < var101) {
-                        var102 = var32;
-                    } else {
-                        var102 = var101;
-                    }
+                    var var102: Int = (var32 < var101 ? var32 : var101);
                     if (var102 == 0 || pf.occupations != null && pf.occupations.exists(cx - pf.left)) {
                         continue;
                     }
@@ -213,12 +188,7 @@ class Npc extends en.Interactive {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
-                var var21: LevelMap;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
+                var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -245,12 +215,7 @@ class Npc extends en.Interactive {
                     var34 = var161;
                     var var35: Int;
                     var35 = var174;
-                    var var177: LevelMap;
-                    if (this._level == null) {
-                        var177 = null;
-                    } else {
-                        var177 = this._level.map;
-                    }
+                    var var177: LevelMap = (this._level == null ? null : this._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
@@ -306,12 +271,7 @@ class Npc extends en.Interactive {
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var263: LevelMap;
-                        if (this._level == null) {
-                            var263 = null;
-                        } else {
-                            var263 = this._level.map;
-                        }
+                        var var263: LevelMap = (this._level == null ? null : this._level.map);
                         var var265: Int;
                         var265 = cast(null, Int);
                         var var268: Int;
@@ -322,12 +282,7 @@ class Npc extends en.Interactive {
                             var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
                             if (var45 != null) {
-                                var var273: Int;
-                                if (var265 > 31) {
-                                    var273 = var45.high;
-                                } else {
-                                    var273 = var45.low;
-                                }
+                                var var273: Int = (var265 > 31 ? var45.high : var45.low);
                                 var44 = var273 & 1 << var265 != 0;
                             } else {
                                 var44 = false;
@@ -338,12 +293,7 @@ class Npc extends en.Interactive {
                     }
                     var var389: Bool;
                     if (var44) {
-                        var var279: LevelMap;
-                        if (this._level == null) {
-                            var279 = null;
-                        } else {
-                            var279 = this._level.map;
-                        }
+                        var var279: LevelMap = (this._level == null ? null : this._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
@@ -399,12 +349,7 @@ class Npc extends en.Interactive {
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var370: LevelMap;
-                            if (this._level == null) {
-                                var370 = null;
-                            } else {
-                                var370 = this._level.map;
-                            }
+                            var var370: LevelMap = (this._level == null ? null : this._level.map);
                             var var372: Int;
                             var372 = cast(null, Int);
                             var var375: Int;
@@ -415,12 +360,7 @@ class Npc extends en.Interactive {
                                 var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
                                 if (var380 != null) {
-                                    var var384: Int;
-                                    if (var372 > 31) {
-                                        var384 = var380.high;
-                                    } else {
-                                        var384 = var380.low;
-                                    }
+                                    var var384: Int = (var372 > 31 ? var380.high : var380.low);
                                     var49 = var384 & 1 << var372 != 0;
                                 } else {
                                     var49 = false;
@@ -480,12 +420,7 @@ class Npc extends en.Interactive {
                             var var56: Int;
                             var56 = var34 + 1;
                             for (var410 in var175...var56) {
-                                var var412: LevelMap;
-                                if (this._level == null) {
-                                    var412 = null;
-                                } else {
-                                    var412 = this._level.map;
-                                }
+                                var var412: LevelMap = (this._level == null ? null : this._level.map);
                                 var var445: LevelMap;
                                 var var62: Bool;
                                 if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
@@ -555,12 +490,7 @@ class Npc extends en.Interactive {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var499: LevelMap;
-                                    if (this._level == null) {
-                                        var499 = null;
-                                    } else {
-                                        var499 = this._level.map;
-                                    }
+                                    var var499: LevelMap = (this._level == null ? null : this._level.map);
                                     var var501: Int;
                                     var501 = cast(null, Int);
                                     var wid4: Int;
@@ -573,12 +503,7 @@ class Npc extends en.Interactive {
                                         var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
                                         if (var509 != null) {
-                                            var var513: Int;
-                                            if (var501 > 31) {
-                                                var513 = var509.high;
-                                            } else {
-                                                var513 = var509.low;
-                                            }
+                                            var var513: Int = (var501 > 31 ? var509.high : var509.low);
                                             var64 = var513 & 1 << var501 != 0;
                                         } else {
                                             var64 = false;
@@ -603,12 +528,7 @@ class Npc extends en.Interactive {
                             var var525: Int;
                             var525 = var34 + 1;
                             for (var526 in var175...var525) {
-                                var var528: LevelMap;
-                                if (this._level == null) {
-                                    var528 = null;
-                                } else {
-                                    var528 = this._level.map;
-                                }
+                                var var528: LevelMap = (this._level == null ? null : this._level.map);
                                 var var564: LevelMap;
                                 var var619: Bool;
                                 if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
@@ -678,12 +598,7 @@ class Npc extends en.Interactive {
                                 }
                                 var var629: Bool;
                                 if (!var619) {
-                                    var var621: LevelMap;
-                                    if (this._level == null) {
-                                        var621 = null;
-                                    } else {
-                                        var621 = this._level.map;
-                                    }
+                                    var var621: LevelMap = (this._level == null ? null : this._level.map);
                                     var var623: Int;
                                     var623 = cast(null, Int);
                                     var wid7: Int;
@@ -696,12 +611,7 @@ class Npc extends en.Interactive {
                                         var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
                                         if (var632 != null) {
-                                            var var636: Int;
-                                            if (var623 > 31) {
-                                                var636 = var632.high;
-                                            } else {
-                                                var636 = var632.low;
-                                            }
+                                            var var636: Int = (var623 > 31 ? var632.high : var632.low);
                                             var629 = var636 & 1 << var623 != 0;
                                         } else {
                                             var629 = false;
@@ -734,12 +644,7 @@ class Npc extends en.Interactive {
                     var648 = var161;
                     var var649: Int;
                     var649 = var174;
-                    var var65: ((Int, Int) -> Bool);
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var65 = this.isPositionEmpty;
-                    }
+                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var65(var139, var152) && var65(var161, var174)) {
                         var var653: Int;
                         var653 = var174 - var152;
@@ -868,12 +773,7 @@ class Npc extends en.Interactive {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
-                var var21: LevelMap;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
+                var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -900,12 +800,7 @@ class Npc extends en.Interactive {
                     var34 = var161;
                     var var35: Int;
                     var35 = var174;
-                    var var177: LevelMap;
-                    if (this._level == null) {
-                        var177 = null;
-                    } else {
-                        var177 = this._level.map;
-                    }
+                    var var177: LevelMap = (this._level == null ? null : this._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
@@ -961,12 +856,7 @@ class Npc extends en.Interactive {
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var263: LevelMap;
-                        if (this._level == null) {
-                            var263 = null;
-                        } else {
-                            var263 = this._level.map;
-                        }
+                        var var263: LevelMap = (this._level == null ? null : this._level.map);
                         var var265: Int;
                         var265 = cast(null, Int);
                         var var268: Int;
@@ -977,12 +867,7 @@ class Npc extends en.Interactive {
                             var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
                             if (var45 != null) {
-                                var var273: Int;
-                                if (var265 > 31) {
-                                    var273 = var45.high;
-                                } else {
-                                    var273 = var45.low;
-                                }
+                                var var273: Int = (var265 > 31 ? var45.high : var45.low);
                                 var44 = var273 & 1 << var265 != 0;
                             } else {
                                 var44 = false;
@@ -993,12 +878,7 @@ class Npc extends en.Interactive {
                     }
                     var var389: Bool;
                     if (var44) {
-                        var var279: LevelMap;
-                        if (this._level == null) {
-                            var279 = null;
-                        } else {
-                            var279 = this._level.map;
-                        }
+                        var var279: LevelMap = (this._level == null ? null : this._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
@@ -1054,12 +934,7 @@ class Npc extends en.Interactive {
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var370: LevelMap;
-                            if (this._level == null) {
-                                var370 = null;
-                            } else {
-                                var370 = this._level.map;
-                            }
+                            var var370: LevelMap = (this._level == null ? null : this._level.map);
                             var var372: Int;
                             var372 = cast(null, Int);
                             var var375: Int;
@@ -1070,12 +945,7 @@ class Npc extends en.Interactive {
                                 var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
                                 if (var380 != null) {
-                                    var var384: Int;
-                                    if (var372 > 31) {
-                                        var384 = var380.high;
-                                    } else {
-                                        var384 = var380.low;
-                                    }
+                                    var var384: Int = (var372 > 31 ? var380.high : var380.low);
                                     var49 = var384 & 1 << var372 != 0;
                                 } else {
                                     var49 = false;
@@ -1135,12 +1005,7 @@ class Npc extends en.Interactive {
                             var var56: Int;
                             var56 = var34 + 1;
                             for (var410 in var175...var56) {
-                                var var412: LevelMap;
-                                if (this._level == null) {
-                                    var412 = null;
-                                } else {
-                                    var412 = this._level.map;
-                                }
+                                var var412: LevelMap = (this._level == null ? null : this._level.map);
                                 var var445: LevelMap;
                                 var var62: Bool;
                                 if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
@@ -1210,12 +1075,7 @@ class Npc extends en.Interactive {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var499: LevelMap;
-                                    if (this._level == null) {
-                                        var499 = null;
-                                    } else {
-                                        var499 = this._level.map;
-                                    }
+                                    var var499: LevelMap = (this._level == null ? null : this._level.map);
                                     var var501: Int;
                                     var501 = cast(null, Int);
                                     var wid4: Int;
@@ -1228,12 +1088,7 @@ class Npc extends en.Interactive {
                                         var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
                                         if (var509 != null) {
-                                            var var513: Int;
-                                            if (var501 > 31) {
-                                                var513 = var509.high;
-                                            } else {
-                                                var513 = var509.low;
-                                            }
+                                            var var513: Int = (var501 > 31 ? var509.high : var509.low);
                                             var64 = var513 & 1 << var501 != 0;
                                         } else {
                                             var64 = false;
@@ -1258,12 +1113,7 @@ class Npc extends en.Interactive {
                             var var525: Int;
                             var525 = var34 + 1;
                             for (var526 in var175...var525) {
-                                var var528: LevelMap;
-                                if (this._level == null) {
-                                    var528 = null;
-                                } else {
-                                    var528 = this._level.map;
-                                }
+                                var var528: LevelMap = (this._level == null ? null : this._level.map);
                                 var var564: LevelMap;
                                 var var619: Bool;
                                 if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
@@ -1333,12 +1183,7 @@ class Npc extends en.Interactive {
                                 }
                                 var var629: Bool;
                                 if (!var619) {
-                                    var var621: LevelMap;
-                                    if (this._level == null) {
-                                        var621 = null;
-                                    } else {
-                                        var621 = this._level.map;
-                                    }
+                                    var var621: LevelMap = (this._level == null ? null : this._level.map);
                                     var var623: Int;
                                     var623 = cast(null, Int);
                                     var wid7: Int;
@@ -1351,12 +1196,7 @@ class Npc extends en.Interactive {
                                         var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
                                         if (var632 != null) {
-                                            var var636: Int;
-                                            if (var623 > 31) {
-                                                var636 = var632.high;
-                                            } else {
-                                                var636 = var632.low;
-                                            }
+                                            var var636: Int = (var623 > 31 ? var632.high : var632.low);
                                             var629 = var636 & 1 << var623 != 0;
                                         } else {
                                             var629 = false;
@@ -1389,12 +1229,7 @@ class Npc extends en.Interactive {
                     var648 = var161;
                     var var649: Int;
                     var649 = var174;
-                    var var65: ((Int, Int) -> Bool);
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var65 = this.isPositionEmpty;
-                    }
+                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var65(var139, var152) && var65(var161, var174)) {
                         var var653: Int;
                         var653 = var174 - var152;

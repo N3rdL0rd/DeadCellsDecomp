@@ -390,19 +390,9 @@ class KillQueenCinem extends KeyframesCinematic {
             var endMask2: h2d.Graphics = this.endMask;
             var zero0: Float = 0.0;
             var zero1: Float = 0.0;
-            var var19: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var19 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var19 = hxd.Window.getInstance().get_width();
-            }
+            var var19: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var13: Float = var19;
-            var var24: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var24 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var24 = hxd.Window.getInstance().get_height();
-            }
+            var var24: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             endMask2.drawRect(zero0, zero1, var13, var24);
             this.endMask.endFill();
         }

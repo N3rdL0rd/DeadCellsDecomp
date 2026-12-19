@@ -230,12 +230,7 @@ class BreakableWall extends en.Interactive {
         super.onDamage(a);
         var var3: Int;
         if (a.carrier != null) {
-            var var6: Entity;
-            if (a.carrier != null) {
-                var6 = a.carrier;
-            } else {
-                var6 = a.source;
-            }
+            var var6: Entity = (a.carrier != null ? a.carrier : a.source);
             var3 = var6.dir;
         } else {
             var3 = a.dirSourceToTarget();

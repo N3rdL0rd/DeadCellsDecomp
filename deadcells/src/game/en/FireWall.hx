@@ -61,12 +61,7 @@ class FireWall extends Entity {
         super.fixedUpdate();
         var var8: Bool;
         if (this.speed != 0.0) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var var25: Int = this.cx + this.dir;
             var cy2: Int = this.cy;
             var8 = var25 < 0 || var25 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[var25 + cy2 * var4.wid] & 1 != 0;
@@ -476,12 +471,7 @@ class FireWall extends Entity {
     }
 
     public dynamic function createTouchAttack(): tool.atk.AttackData {
-        var ad: tool.atk.AttackData;
-        if (Std.is(this.mob, en.mob.boss.Collector)) {
-            ad = tool.atk.AttackUtils.createFromCollector((cast this.mob : en.mob.boss.Collector), this.skillInfos.power, null);
-        } else {
-            ad = tool.atk.AttackUtils.createFromMob(this.mob, this.skillInfos.power, null);
-        }
+        var ad: tool.atk.AttackData = (Std.is(this.mob, en.mob.boss.Collector) ? tool.atk.AttackUtils.createFromCollector((cast this.mob : en.mob.boss.Collector), this.skillInfos.power, null) : tool.atk.AttackUtils.createFromMob(this.mob, this.skillInfos.power, null));
         ad.addTag(14);
         return ad;
     }

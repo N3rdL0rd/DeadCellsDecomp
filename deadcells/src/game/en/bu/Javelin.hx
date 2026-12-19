@@ -187,27 +187,12 @@ class Javelin extends en.Bullet {
         if (!aSpr.destroyed && aSpr.lib != null && aSpr.groupName != null) {
             var lib3: SpriteLib = aSpr.lib;
             var groupName2: String = aSpr.groupName;
-            var var89: LibGroup;
-            if (groupName2 == null) {
-                var89 = lib3.currentGroup;
-            } else {
-                var89 = lib3.groups.get(groupName2);
-            }
+            var var89: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             aSpr.group = var89;
             var lib2: SpriteLib = aSpr.lib;
             var groupName3: String = aSpr.groupName;
-            var var91: LibGroup;
-            if (groupName3 == null) {
-                var91 = lib2.currentGroup;
-            } else {
-                var91 = lib2.groups.get(groupName3);
-            }
-            var var94: FrameData;
-            if (var91 == null) {
-                var94 = null;
-            } else {
-                var94 = var91.frames[sprFrame];
-            }
+            var var91: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var94: FrameData = (var91 == null ? null : var91.frames[sprFrame]);
             aSpr.frameData = var94;
             if (aSpr.frameData == null) {
                 throw 'Unknown frame: ${aSpr.groupName}($sprFrame)';

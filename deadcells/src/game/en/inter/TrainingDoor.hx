@@ -184,12 +184,7 @@ class TrainingDoor extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
-        var var12: User;
-        if (this._level == null) {
-            var12 = null;
-        } else {
-            var12 = this._level.game.user;
-        }
+        var var12: User = (this._level == null ? null : this._level.game.user);
         if (var12.itemMeta.hasPermanentItem("TrainingUnlock") && !this.isOpen) {
             this.open();
         }
@@ -227,15 +222,10 @@ class TrainingDoor extends en.Interactive {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2, TType.TEaseIn, 400.0);
         _tween.end(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
@@ -250,40 +240,20 @@ class TrainingDoor extends en.Interactive {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsFront2.x = var4;
         hsFront2.posChanged = true;
-        var var27: Float;
-        if (this.spr != null) {
-            var27 = this.spr.y;
-        } else {
-            var27 = (this.cy + this.yr) * 24.0;
-        }
+        var var27: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsFront2.y = var27;
         var hsFront3: HSprite = this.hsFront;
         hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
         hsDoor2.posChanged = true;
-        var var41: Float;
-        if (this.spr != null) {
-            var41 = this.spr.x;
-        } else {
-            var41 = (this.cx + this.xr) * 24.0;
-        }
+        var var41: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsDoor2.x = var41 + 27.0;
         hsDoor2.posChanged = true;
-        var var52: Float;
-        if (this.spr != null) {
-            var52 = this.spr.y;
-        } else {
-            var52 = (this.cy + this.yr) * 24.0;
-        }
+        var var52: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsDoor2.y = var52;
         if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);

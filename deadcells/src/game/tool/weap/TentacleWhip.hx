@@ -199,12 +199,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var var37: Bool;
         if (owner2._level != null) {
-            var var26: LevelMap;
-            if (owner2._level == null) {
-                var26 = null;
-            } else {
-                var26 = owner2._level.map;
-            }
+            var var26: LevelMap = (owner2._level == null ? null : owner2._level.map);
             if (var26 != null) {
                 if (owner2._level == null) {
                     var80 = null;
@@ -221,12 +216,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 if (cx2 < 0 || cx2 >= var80.wid || var83 < 0 || var83 >= var80.hei || var80.collisions[cx2 + var83 * var80.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = owner2.yr;
-                    var var30: LevelMap;
-                    if (owner2._level == null) {
-                        var30 = null;
-                    } else {
-                        var30 = owner2._level.map;
-                    }
+                    var var30: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var groundYr: Float;
                     groundYr = var30.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                     if (yr2 >= groundYr && owner2.dy == 0.0) {
@@ -341,12 +331,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function initSprite(lib: SpriteLib, group: String, xr: Null<Float> = 0.5, yr: Null<Float> = 1.0, layer: Null<Int>, lighted: Null<Bool> = false, depth: Null<Float>, nrmTex: h3d.mat.Texture): Void {
-        var curLayer: Null<Int>;
-        if (layer == null) {
-            curLayer = Const.DP_ROOM_MAIN;
-        } else {
-            curLayer = layer;
-        }
+        var curLayer: Null<Int> = (layer == null ? Const.DP_ROOM_MAIN : layer);
         if (this.spr != null) {
             var spr2: HSprite = this.spr;
             if (spr2 != null && spr2.parent != null) {
@@ -1425,19 +1410,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var var29: Bool;
         if (owner2._level != null) {
-            var var16: LevelMap;
-            if (owner2._level == null) {
-                var16 = null;
-            } else {
-                var16 = owner2._level.map;
-            }
+            var var16: LevelMap = (owner2._level == null ? null : owner2._level.map);
             if (var16 != null) {
-                var var67: LevelMap;
-                if (owner2._level == null) {
-                    var67 = null;
-                } else {
-                    var67 = owner2._level.map;
-                }
+                var var67: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var cx2: Int;
                 cx2 = owner2.cx;
                 var var70: Int;
@@ -1448,12 +1423,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 if (cx2 < 0 || cx2 >= var67.wid || var70 < 0 || var70 >= var67.hei || var67.collisions[cx2 + var70 * var67.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = owner2.yr;
-                    var var20: LevelMap;
-                    if (owner2._level == null) {
-                        var20 = null;
-                    } else {
-                        var20 = owner2._level.map;
-                    }
+                    var var20: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var groundYr: Float;
                     groundYr = var20.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                     if (yr2 >= groundYr && owner2.dy == 0.0) {
@@ -1557,19 +1527,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 owner2 = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).owner;
                 var var50: Bool;
                 if (owner2._level != null) {
-                    var var41: LevelMap;
-                    if (owner2._level == null) {
-                        var41 = null;
-                    } else {
-                        var41 = owner2._level.map;
-                    }
+                    var var41: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     if (var41 != null) {
-                        var var109: LevelMap;
-                        if (owner2._level == null) {
-                            var109 = null;
-                        } else {
-                            var109 = owner2._level.map;
-                        }
+                        var var109: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var cx2: Int;
                         cx2 = owner2.cx;
                         var var113: Int;
@@ -1580,12 +1540,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         if (cx2 < 0 || cx2 >= var109.wid || var113 < 0 || var113 >= var109.hei || var109.collisions[cx2 + var113 * var109.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = owner2.yr;
-                            var var44: LevelMap;
-                            if (owner2._level == null) {
-                                var44 = null;
-                            } else {
-                                var44 = owner2._level.map;
-                            }
+                            var var44: LevelMap = (owner2._level == null ? null : owner2._level.map);
                             var33 = var44.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                             if (yr2 >= var33 && owner2.dy == 0.0) {
                                 var50 = true;
@@ -1632,19 +1587,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 owner4 = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).owner;
                 var var224: Bool;
                 if (owner4._level != null) {
-                    var var162: LevelMap;
-                    if (owner4._level == null) {
-                        var162 = null;
-                    } else {
-                        var162 = owner4._level.map;
-                    }
+                    var var162: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     if (var162 != null) {
-                        var var165: LevelMap;
-                        if (owner4._level == null) {
-                            var165 = null;
-                        } else {
-                            var165 = owner4._level.map;
-                        }
+                        var var165: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var cx3: Int;
                         cx3 = owner4.cx;
                         var var170: Int;
@@ -1655,12 +1600,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         if (cx3 < 0 || cx3 >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cx3 + var170 * var165.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = owner4.yr;
-                            var var190: LevelMap;
-                            if (owner4._level == null) {
-                                var190 = null;
-                            } else {
-                                var190 = owner4._level.map;
-                            }
+                            var var190: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var36 = var190.getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr);
                             if (yr3 >= var36 && owner4.dy == 0.0) {
                                 var224 = true;

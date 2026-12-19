@@ -434,12 +434,7 @@ class WeakHomunculusHead extends Entity {
         this.collisionMode = CollisionMode.None;
         super.cancelVelocities();
         var body2: en.mob.BootlegHomunculus = this.body;
-        var var25: Int;
-        if (body2 == null) {
-            var25 = this.dir;
-        } else {
-            var25 = ((body2.cx + body2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var25: Int = (body2 == null ? this.dir : ((body2.cx + body2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.comeBackDir = var25;
         this.victim = null;
         var cd2: tool.Cooldown = this.cd;
@@ -447,12 +442,7 @@ class WeakHomunculusHead extends Entity {
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(1170210816);
         var body3: en.mob.BootlegHomunculus = this.body;
-        var a: Float;
-        if (body3 == null) {
-            a = 0.0;
-        } else {
-            a = Math.atan2(body3.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body3.get_headX() - (this.cx + this.xr) * 24.0);
-        }
+        var a: Float = (body3 == null ? 0.0 : Math.atan2(body3.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body3.get_headX() - (this.cx + this.xr) * 24.0));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
@@ -499,12 +489,7 @@ class WeakHomunculusHead extends Entity {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var var17: Int;
         if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
             var17 = var3.collisions[x + y * var3.wid];
@@ -582,12 +567,7 @@ class WeakHomunculusHead extends Entity {
                         var21 = this._level.map;
                     }
                     if (var21 != null) {
-                        var var180: LevelMap;
-                        if (this._level == null) {
-                            var180 = null;
-                        } else {
-                            var180 = this._level.map;
-                        }
+                        var var180: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var var184: Int;
@@ -598,12 +578,7 @@ class WeakHomunculusHead extends Entity {
                         if (cx2 < 0 || cx2 >= var180.wid || var184 < 0 || var184 >= var180.hei || var180.collisions[cx2 + var184 * var180.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var24: LevelMap;
-                            if (this._level == null) {
-                                var24 = null;
-                            } else {
-                                var24 = this._level.map;
-                            }
+                            var var24: LevelMap = (this._level == null ? null : this._level.map);
                             var5 = var24.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= var5 && this.dy == 0.0) {
                                 var30 = true;
@@ -802,19 +777,9 @@ class WeakHomunculusHead extends Entity {
             var var354: Bool;
             if (this.hasMoveSounds) {
                 if (this._level != null) {
-                    var var295: LevelMap;
-                    if (this._level == null) {
-                        var295 = null;
-                    } else {
-                        var295 = this._level.map;
-                    }
+                    var var295: LevelMap = (this._level == null ? null : this._level.map);
                     if (var295 != null) {
-                        var var298: LevelMap;
-                        if (this._level == null) {
-                            var298 = null;
-                        } else {
-                            var298 = this._level.map;
-                        }
+                        var var298: LevelMap = (this._level == null ? null : this._level.map);
                         var cx3: Int;
                         cx3 = this.cx;
                         var var303: Int;
@@ -825,12 +790,7 @@ class WeakHomunculusHead extends Entity {
                         if (cx3 < 0 || cx3 >= var298.wid || var303 < 0 || var303 >= var298.hei || var298.collisions[cx3 + var303 * var298.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = this.yr;
-                            var var323: LevelMap;
-                            if (this._level == null) {
-                                var323 = null;
-                            } else {
-                                var323 = this._level.map;
-                            }
+                            var var323: LevelMap = (this._level == null ? null : this._level.map);
                             var9 = var323.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr3 >= var9 && this.dy == 0.0) {
                                 var354 = true;
@@ -1029,12 +989,7 @@ class WeakHomunculusHead extends Entity {
                 }
                 fx3.homunculusWalk(this, var409 << 16 | var408 << 8 | var407);
                 lAudio2 = this._level.lAudio;
-                var var73: hxd.res.Sound;
-                if (this.moveSoundToggle) {
-                    var73 = (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound);
-                } else {
-                    var73 = (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound);
-                }
+                var var73: hxd.res.Sound = (this.moveSoundToggle ? (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound) : (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound));
                 lAudio2.playEvent(var73, 0.5, null, null);
                 var moveSoundToggle2: Bool;
                 moveSoundToggle2 = this.moveSoundToggle;
@@ -1057,31 +1012,16 @@ class WeakHomunculusHead extends Entity {
                     fx4 = this._level.fx;
                     var color4: Int;
                     color4 = this.color;
-                    var var505: Null<Float>;
-                    if (this.wallClimbing) {
-                        var505 = (this.dir * 5 : Float);
-                    } else {
-                        var505 = cast 0;
-                    }
+                    var var505: Null<Float> = (this.wallClimbing ? (this.dir * 5 : Float) : cast 0);
                     fx4.tailHomunculus(this, color4, var505, cast 0);
                 }
             }
             var var574: Bool;
             if (this.visible && this.hasMoveSounds) {
                 if (this._level != null) {
-                    var var513: LevelMap;
-                    if (this._level == null) {
-                        var513 = null;
-                    } else {
-                        var513 = this._level.map;
-                    }
+                    var var513: LevelMap = (this._level == null ? null : this._level.map);
                     if (var513 != null) {
-                        var var516: LevelMap;
-                        if (this._level == null) {
-                            var516 = null;
-                        } else {
-                            var516 = this._level.map;
-                        }
+                        var var516: LevelMap = (this._level == null ? null : this._level.map);
                         var cx4: Int;
                         cx4 = this.cx;
                         var var521: Int;
@@ -1092,12 +1032,7 @@ class WeakHomunculusHead extends Entity {
                         if (cx4 < 0 || cx4 >= var516.wid || var521 < 0 || var521 >= var516.hei || var516.collisions[cx4 + var521 * var516.wid] & 1 != 0) {
                             var yr4: Float;
                             yr4 = this.yr;
-                            var var541: LevelMap;
-                            if (this._level == null) {
-                                var541 = null;
-                            } else {
-                                var541 = this._level.map;
-                            }
+                            var var541: LevelMap = (this._level == null ? null : this._level.map);
                             var11 = var541.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr4 >= var11 && this.dy == 0.0) {
                                 var574 = true;
@@ -1240,19 +1175,9 @@ class WeakHomunculusHead extends Entity {
                 var636 = this.dy + this.bdy;
                 var var84: Bool;
                 if (this._level != null) {
-                    var var639: LevelMap;
-                    if (this._level == null) {
-                        var639 = null;
-                    } else {
-                        var639 = this._level.map;
-                    }
+                    var var639: LevelMap = (this._level == null ? null : this._level.map);
                     if (var639 != null) {
-                        var var642: LevelMap;
-                        if (this._level == null) {
-                            var642 = null;
-                        } else {
-                            var642 = this._level.map;
-                        }
+                        var var642: LevelMap = (this._level == null ? null : this._level.map);
                         var cx5: Int;
                         cx5 = this.cx;
                         var var647: Int;
@@ -1262,12 +1187,7 @@ class WeakHomunculusHead extends Entity {
                         var var677: Int;
                         if (cx5 < 0 || cx5 >= var642.wid || var647 < 0 || var647 >= var642.hei || var642.collisions[cx5 + var647 * var642.wid] & 1 != 0) {
                             var44 = this.yr;
-                            var var666: LevelMap;
-                            if (this._level == null) {
-                                var666 = null;
-                            } else {
-                                var666 = this._level.map;
-                            }
+                            var var666: LevelMap = (this._level == null ? null : this._level.map);
                             var45 = var666.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var44 >= var45 && this.dy == 0.0) {
                                 var84 = true;
@@ -1318,19 +1238,9 @@ class WeakHomunculusHead extends Entity {
                 var696 = this.dx + this.bdx;
                 var var754: Bool;
                 if (this._level != null) {
-                    var var699: LevelMap;
-                    if (this._level == null) {
-                        var699 = null;
-                    } else {
-                        var699 = this._level.map;
-                    }
+                    var var699: LevelMap = (this._level == null ? null : this._level.map);
                     if (var699 != null) {
-                        var var702: LevelMap;
-                        if (this._level == null) {
-                            var702 = null;
-                        } else {
-                            var702 = this._level.map;
-                        }
+                        var var702: LevelMap = (this._level == null ? null : this._level.map);
                         var cx6: Int;
                         cx6 = this.cx;
                         var var707: Int;
@@ -1340,12 +1250,7 @@ class WeakHomunculusHead extends Entity {
                         var var737: Int;
                         if (cx6 < 0 || cx6 >= var702.wid || var707 < 0 || var707 >= var702.hei || var702.collisions[cx6 + var707 * var702.wid] & 1 != 0) {
                             var44 = this.yr;
-                            var var726: LevelMap;
-                            if (this._level == null) {
-                                var726 = null;
-                            } else {
-                                var726 = this._level.map;
-                            }
+                            var var726: LevelMap = (this._level == null ? null : this._level.map);
                             var47 = var726.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var44 >= var47 && this.dy == 0.0) {
                                 var754 = true;
@@ -1388,19 +1293,9 @@ class WeakHomunculusHead extends Entity {
                 var44 += var49;
                 var var812: Bool;
                 if (this._level != null) {
-                    var var757: LevelMap;
-                    if (this._level == null) {
-                        var757 = null;
-                    } else {
-                        var757 = this._level.map;
-                    }
+                    var var757: LevelMap = (this._level == null ? null : this._level.map);
                     if (var757 != null) {
-                        var var760: LevelMap;
-                        if (this._level == null) {
-                            var760 = null;
-                        } else {
-                            var760 = this._level.map;
-                        }
+                        var var760: LevelMap = (this._level == null ? null : this._level.map);
                         var cx7: Int;
                         cx7 = this.cx;
                         var var765: Int;
@@ -1410,12 +1305,7 @@ class WeakHomunculusHead extends Entity {
                         var var795: Int;
                         if (cx7 < 0 || cx7 >= var760.wid || var765 < 0 || var765 >= var760.hei || var760.collisions[cx7 + var765 * var760.wid] & 1 != 0) {
                             var49 = this.yr;
-                            var var784: LevelMap;
-                            if (this._level == null) {
-                                var784 = null;
-                            } else {
-                                var784 = this._level.map;
-                            }
+                            var var784: LevelMap = (this._level == null ? null : this._level.map);
                             var50 = var784.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var49 >= var50 && this.dy == 0.0) {
                                 var812 = true;
@@ -1455,19 +1345,9 @@ class WeakHomunculusHead extends Entity {
                 }
                 var var86: Bool;
                 if (this._level != null) {
-                    var var818: LevelMap;
-                    if (this._level == null) {
-                        var818 = null;
-                    } else {
-                        var818 = this._level.map;
-                    }
+                    var var818: LevelMap = (this._level == null ? null : this._level.map);
                     if (var818 != null) {
-                        var var821: LevelMap;
-                        if (this._level == null) {
-                            var821 = null;
-                        } else {
-                            var821 = this._level.map;
-                        }
+                        var var821: LevelMap = (this._level == null ? null : this._level.map);
                         var cx8: Int;
                         cx8 = this.cx;
                         var var826: Int;
@@ -1477,12 +1357,7 @@ class WeakHomunculusHead extends Entity {
                         var var858: Int;
                         if (cx8 < 0 || cx8 >= var821.wid || var826 < 0 || var826 >= var821.hei || var821.collisions[cx8 + var826 * var821.wid] & 1 != 0) {
                             var49 = this.yr;
-                            var var845: LevelMap;
-                            if (this._level == null) {
-                                var845 = null;
-                            } else {
-                                var845 = this._level.map;
-                            }
+                            var var845: LevelMap = (this._level == null ? null : this._level.map);
                             var53 = var845.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var49 >= var53 && this.dy == 0.0) {
                                 var86 = true;
@@ -1547,19 +1422,9 @@ class WeakHomunculusHead extends Entity {
             if (collisionMode2 != var88) {
                 var var957: Bool;
                 if (this._level != null) {
-                    var var898: LevelMap;
-                    if (this._level == null) {
-                        var898 = null;
-                    } else {
-                        var898 = this._level.map;
-                    }
+                    var var898: LevelMap = (this._level == null ? null : this._level.map);
                     if (var898 != null) {
-                        var var901: LevelMap;
-                        if (this._level == null) {
-                            var901 = null;
-                        } else {
-                            var901 = this._level.map;
-                        }
+                        var var901: LevelMap = (this._level == null ? null : this._level.map);
                         var cx9: Int;
                         cx9 = this.cx;
                         var cy2: Int;
@@ -1580,12 +1445,7 @@ class WeakHomunculusHead extends Entity {
                         if (var923) {
                             var yr5: Float;
                             yr5 = this.yr;
-                            var var926: LevelMap;
-                            if (this._level == null) {
-                                var926 = null;
-                            } else {
-                                var926 = this._level.map;
-                            }
+                            var var926: LevelMap = (this._level == null ? null : this._level.map);
                             var44 = this.xr;
                             var49 = this.yr;
                             var44 = var926.getGroundYr(this.cx, this.cy, var44, var49);
@@ -1664,12 +1524,7 @@ class WeakHomunculusHead extends Entity {
             ty = sprY + var981 * this.bodyScale;
             pcx = Std.int(tx / 24.0);
             pcy = Std.int(ty / 24.0);
-            var var991: LevelMap;
-            if (this._level == null) {
-                var991 = null;
-            } else {
-                var991 = this._level.map;
-            }
+            var var991: LevelMap = (this._level == null ? null : this._level.map);
             var var1009: Bool;
             if (pcx >= 0 && pcx < var991.wid && pcy >= 0 && pcy < var991.hei) {
                 var wid3: Int;
@@ -1680,12 +1535,7 @@ class WeakHomunculusHead extends Entity {
             }
             var var1030: Bool;
             if (var1009) {
-                var var1011: LevelMap;
-                if (this._level == null) {
-                    var1011 = null;
-                } else {
-                    var1011 = this._level.map;
-                }
+                var var1011: LevelMap = (this._level == null ? null : this._level.map);
                 var var1029: Bool;
                 if (pcx >= 0 && pcx < var1011.wid && pcy >= 0 && pcy < var1011.hei) {
                     var wid4: Int;
@@ -1700,12 +1550,7 @@ class WeakHomunculusHead extends Entity {
             }
             var var1089: Bool;
             if (var1030) {
-                var var1032: LevelMap;
-                if (this._level == null) {
-                    var1032 = null;
-                } else {
-                    var1032 = this._level.map;
-                }
+                var var1032: LevelMap = (this._level == null ? null : this._level.map);
                 var var1087: Bool;
                 if (pcx >= 0 && pcx < var1032.wid && pcy >= 0 && pcy < var1032.hei) {
                     var wid5: Int;
@@ -1820,12 +1665,7 @@ class WeakHomunculusHead extends Entity {
             ty1 = sprY2 + var1169 * this.bodyScale;
             pcx = Std.int(tx1 / 24.0);
             pcy = Std.int(ty1 / 24.0);
-            var var1179: LevelMap;
-            if (this._level == null) {
-                var1179 = null;
-            } else {
-                var1179 = this._level.map;
-            }
+            var var1179: LevelMap = (this._level == null ? null : this._level.map);
             var var1197: Bool;
             if (pcx >= 0 && pcx < var1179.wid && pcy >= 0 && pcy < var1179.hei) {
                 var wid8: Int;
@@ -1836,12 +1676,7 @@ class WeakHomunculusHead extends Entity {
             }
             var var1217: Bool;
             if (var1197) {
-                var var32: LevelMap;
-                if (this._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = this._level.map;
-                }
+                var var32: LevelMap = (this._level == null ? null : this._level.map);
                 var var1216: Bool;
                 if (pcx >= 0 && pcx < var32.wid && pcy >= 0 && pcy < var32.hei) {
                     var wid9: Int;
@@ -1856,12 +1691,7 @@ class WeakHomunculusHead extends Entity {
             }
             var var1276: Bool;
             if (var1217) {
-                var var1219: LevelMap;
-                if (this._level == null) {
-                    var1219 = null;
-                } else {
-                    var1219 = this._level.map;
-                }
+                var var1219: LevelMap = (this._level == null ? null : this._level.map);
                 var var1274: Bool;
                 if (pcx >= 0 && pcx < var1219.wid && pcy >= 0 && pcy < var1219.hei) {
                     var wid10: Int;
@@ -2141,12 +1971,7 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.cd.fastCheck.exists(1166016512)) {
             var body2: en.mob.BootlegHomunculus = this.body;
-            var a1: Float;
-            if (body2 == null) {
-                a1 = 0.0;
-            } else {
-                a1 = Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0);
-            }
+            var a1: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
             this.dx += Math.cos(a1) * 0.45;
             this.dy += Math.sin(a1) * 0.45;
             var var144: Float = Math.atan2(this.dy, this.dx);
@@ -2290,12 +2115,7 @@ class WeakHomunculusHead extends Entity {
                         if (!is2 && !Std.is(item3, en.active.EtheralDoorSocle)) {
                             var46 = false;
                         } else {
-                            var var45: LevelMap;
-                            if (this._level == null) {
-                                var45 = null;
-                            } else {
-                                var45 = this._level.map;
-                            }
+                            var var45: LevelMap = (this._level == null ? null : this._level.map);
                             var cx6: Int;
                             cx6 = item3.cx;
                             var cy6: Int;
@@ -2367,12 +2187,7 @@ class WeakHomunculusHead extends Entity {
                                 var57 = var345;
                                 var var58: Int;
                                 var58 = var358;
-                                var var361: LevelMap;
-                                if (this._level == null) {
-                                    var361 = null;
-                                } else {
-                                    var361 = this._level.map;
-                                }
+                                var var361: LevelMap = (this._level == null ? null : this._level.map);
                                 var var49: LevelMap;
                                 var var399: Array<Int>;
                                 var var400: Int;
@@ -2454,12 +2269,7 @@ class WeakHomunculusHead extends Entity {
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var447: LevelMap;
-                                    if (this._level == null) {
-                                        var447 = null;
-                                    } else {
-                                        var447 = this._level.map;
-                                    }
+                                    var var447: LevelMap = (this._level == null ? null : this._level.map);
                                     var var449: Int;
                                     var449 = cast(null, Int);
                                     var wid6: Int;
@@ -2474,12 +2284,7 @@ class WeakHomunculusHead extends Entity {
                                         var var67: SpotFlags;
                                         var67 = var447.fastSpots[var452];
                                         if (var67 != null) {
-                                            var var460: Int;
-                                            if (var449 > 31) {
-                                                var460 = var67.high;
-                                            } else {
-                                                var460 = var67.low;
-                                            }
+                                            var var460: Int = (var449 > 31 ? var67.high : var67.low);
                                             var66 = var460 & 1 << var449 != 0;
                                         } else {
                                             var66 = false;
@@ -2490,12 +2295,7 @@ class WeakHomunculusHead extends Entity {
                                 }
                                 var var576: Bool;
                                 if (var66) {
-                                    var var466: LevelMap;
-                                    if (this._level == null) {
-                                        var466 = null;
-                                    } else {
-                                        var466 = this._level.map;
-                                    }
+                                    var var466: LevelMap = (this._level == null ? null : this._level.map);
                                     var var62: LevelMap;
                                     var var507: Array<Int>;
                                     var var508: Int;
@@ -2577,12 +2377,7 @@ class WeakHomunculusHead extends Entity {
                                     }
                                     var var69: Bool;
                                     if (!var68) {
-                                        var var557: LevelMap;
-                                        if (this._level == null) {
-                                            var557 = null;
-                                        } else {
-                                            var557 = this._level.map;
-                                        }
+                                        var var557: LevelMap = (this._level == null ? null : this._level.map);
                                         var var559: Int;
                                         var559 = cast(null, Int);
                                         var wid9: Int;
@@ -2597,12 +2392,7 @@ class WeakHomunculusHead extends Entity {
                                             var var567: SpotFlags;
                                             var567 = var557.fastSpots[var562];
                                             if (var567 != null) {
-                                                var var571: Int;
-                                                if (var559 > 31) {
-                                                    var571 = var567.high;
-                                                } else {
-                                                    var571 = var567.low;
-                                                }
+                                                var var571: Int = (var559 > 31 ? var567.high : var567.low);
                                                 var69 = var571 & 1 << var559 != 0;
                                             } else {
                                                 var69 = false;
@@ -2662,12 +2452,7 @@ class WeakHomunculusHead extends Entity {
                                         var var76: Int;
                                         var76 = var57 + 1;
                                         for (var597 in var359...var76) {
-                                            var var599: LevelMap;
-                                            if (this._level == null) {
-                                                var599 = null;
-                                            } else {
-                                                var599 = this._level.map;
-                                            }
+                                            var var599: LevelMap = (this._level == null ? null : this._level.map);
                                             var var632: LevelMap;
                                             var var638: Array<Int>;
                                             var var639: Int;
@@ -2749,12 +2534,7 @@ class WeakHomunculusHead extends Entity {
                                             }
                                             var var84: Bool;
                                             if (!var82) {
-                                                var var686: LevelMap;
-                                                if (this._level == null) {
-                                                    var686 = null;
-                                                } else {
-                                                    var686 = this._level.map;
-                                                }
+                                                var var686: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var688: Int;
                                                 var688 = cast(null, Int);
                                                 var wid11: Int;
@@ -2769,12 +2549,7 @@ class WeakHomunculusHead extends Entity {
                                                     var var696: SpotFlags;
                                                     var696 = var686.fastSpots[var691];
                                                     if (var696 != null) {
-                                                        var var700: Int;
-                                                        if (var688 > 31) {
-                                                            var700 = var696.high;
-                                                        } else {
-                                                            var700 = var696.low;
-                                                        }
+                                                        var var700: Int = (var688 > 31 ? var696.high : var696.low);
                                                         var84 = var700 & 1 << var688 != 0;
                                                     } else {
                                                         var84 = false;
@@ -2799,12 +2574,7 @@ class WeakHomunculusHead extends Entity {
                                         var var712: Int;
                                         var712 = var57 + 1;
                                         for (var713 in var359...var712) {
-                                            var var715: LevelMap;
-                                            if (this._level == null) {
-                                                var715 = null;
-                                            } else {
-                                                var715 = this._level.map;
-                                            }
+                                            var var715: LevelMap = (this._level == null ? null : this._level.map);
                                             var var751: LevelMap;
                                             var var757: Array<Int>;
                                             var var758: Int;
@@ -2886,12 +2656,7 @@ class WeakHomunculusHead extends Entity {
                                             }
                                             var var816: Bool;
                                             if (!var806) {
-                                                var var808: LevelMap;
-                                                if (this._level == null) {
-                                                    var808 = null;
-                                                } else {
-                                                    var808 = this._level.map;
-                                                }
+                                                var var808: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var810: Int;
                                                 var810 = cast(null, Int);
                                                 var wid14: Int;
@@ -2906,12 +2671,7 @@ class WeakHomunculusHead extends Entity {
                                                     var var819: SpotFlags;
                                                     var819 = var808.fastSpots[var813];
                                                     if (var819 != null) {
-                                                        var var823: Int;
-                                                        if (var810 > 31) {
-                                                            var823 = var819.high;
-                                                        } else {
-                                                            var823 = var819.low;
-                                                        }
+                                                        var var823: Int = (var810 > 31 ? var819.high : var819.low);
                                                         var816 = var823 & 1 << var810 != 0;
                                                     } else {
                                                         var816 = false;
@@ -2944,12 +2704,7 @@ class WeakHomunculusHead extends Entity {
                                 var835 = var345;
                                 var var836: Int;
                                 var836 = var358;
-                                var var85: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var85 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var85 = this.isPositionEmpty;
-                                }
+                                var var85: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var85(var323, var336) && var85(var345, var358)) {
                                     var var840: Int;
                                     var840 = var358 - var336;

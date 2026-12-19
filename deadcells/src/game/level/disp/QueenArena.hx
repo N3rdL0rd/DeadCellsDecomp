@@ -202,21 +202,11 @@ class QueenArena extends BiomeDisp {
                 fx1.updateTile();
                 var scalingScaleX: Float;
                 scalingScaleX = cast(inf.scaling.scaleX, Float);
-                var var55: Float;
-                if (last) {
-                    var55 = 1.0;
-                } else {
-                    var55 = 0.5 + Math.random();
-                }
+                var var55: Float = (last ? 1.0 : 0.5 + Math.random());
                 fx1.scaleX = scalingScaleX * var55;
                 var scalingScaleY: Float;
                 scalingScaleY = cast(inf.scaling.scaleY, Float);
-                var var171: Float;
-                if (last) {
-                    var171 = 1.0;
-                } else {
-                    var171 = 0.5 + Math.random();
-                }
+                var var171: Float = (last ? 1.0 : 0.5 + Math.random());
                 fx1.scaleY = scalingScaleY * var171;
                 fx1.x = posX;
                 fx1.y = 0.0;
@@ -284,21 +274,11 @@ class QueenArena extends BiomeDisp {
                 fx2.updateTile();
                 var scalingScaleX2: Float;
                 scalingScaleX2 = cast(inf.scaling.scaleX, Float);
-                var var241: Float;
-                if (last) {
-                    var241 = 1.0;
-                } else {
-                    var241 = 0.5 + Math.random();
-                }
+                var var241: Float = (last ? 1.0 : 0.5 + Math.random());
                 fx2.scaleX = scalingScaleX2 * var241;
                 var scalingScaleY2: Float;
                 scalingScaleY2 = cast(inf.scaling.scaleY, Float);
-                var var248: Float;
-                if (last) {
-                    var248 = 1.0;
-                } else {
-                    var248 = 0.5 + Math.random();
-                }
+                var var248: Float = (last ? 1.0 : 0.5 + Math.random());
                 fx2.scaleY = scalingScaleY2 * var248;
                 fx2.x = -posX;
                 fx2.y = 0.0;

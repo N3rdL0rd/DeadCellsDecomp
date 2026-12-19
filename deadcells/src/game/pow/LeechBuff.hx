@@ -516,12 +516,7 @@ class LeechBuff extends PassivePower {
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var get2: tool.Cooldown.CdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
-            var var59: Float;
-            if (get2 == null) {
-                var59 = 0.0;
-            } else {
-                var59 = get2.frames;
-            }
+            var var59: Float = (get2 == null ? 0.0 : get2.frames);
             var var74: Float = Math.ffloor((var59 / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(245366784);
             if (get3 != null && var74 < get3.frames && false) {
@@ -546,12 +541,7 @@ class LeechBuff extends PassivePower {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(243269632);
-            var var98: Float;
-            if (get4 == null) {
-                var98 = 0.0;
-            } else {
-                var98 = get4.frames;
-            }
+            var var98: Float = (get4 == null ? 0.0 : get4.frames);
             var var112: Float = Math.ffloor((var98 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps * 1000.0) / 1000.0;
             var get5: tool.Cooldown.CdInst = cd4.fastCheck.get(243269632);
             if (get5 != null && var112 < get5.frames && false) {

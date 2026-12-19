@@ -117,19 +117,9 @@ class Examinable extends en.Interactive {
         var var19: Bool;
         if (super.canBeActivated(by) && this.visible) {
             if (by._level != null) {
-                var var4: LevelMap;
-                if (by._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = by._level.map;
-                }
+                var var4: LevelMap = (by._level == null ? null : by._level.map);
                 if (var4 != null) {
-                    var var71: LevelMap;
-                    if (by._level == null) {
-                        var71 = null;
-                    } else {
-                        var71 = by._level.map;
-                    }
+                    var var71: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
                     var var73: Int;
@@ -140,12 +130,7 @@ class Examinable extends en.Interactive {
                     if (byCx < 0 || byCx >= var71.wid || var73 < 0 || var73 >= var71.hei || var71.collisions[byCx + var73 * var71.wid] & 1 != 0) {
                         var byYr: Float;
                         byYr = by.yr;
-                        var var9: LevelMap;
-                        if (by._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = by._level.map;
-                        }
+                        var var9: LevelMap = (by._level == null ? null : by._level.map);
                         var groundYr: Float;
                         groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                         if (byYr >= groundYr && by.dy == 0.0) {
@@ -198,12 +183,7 @@ class Examinable extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var30 = false;
             } else {
-                var var120: LevelMap;
-                if (by._level == null) {
-                    var120 = null;
-                } else {
-                    var120 = by._level.map;
-                }
+                var var120: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
@@ -228,12 +208,7 @@ class Examinable extends en.Interactive {
             var var194: Int = var172;
             var var195: Int = var181;
             var var38: Int = var192;
-            var var197: LevelMap;
-            if (by._level == null) {
-                var197 = null;
-            } else {
-                var197 = by._level.map;
-            }
+            var var197: LevelMap = (by._level == null ? null : by._level.map);
             var var230: LevelMap;
             var var43: Bool;
             if (var161 >= 0 && var161 < var197.wid && var172 >= 0 && var172 < var197.hei) {
@@ -289,12 +264,7 @@ class Examinable extends en.Interactive {
             }
             var var46: Bool;
             if (!var43) {
-                var var284: LevelMap;
-                if (by._level == null) {
-                    var284 = null;
-                } else {
-                    var284 = by._level.map;
-                }
+                var var284: LevelMap = (by._level == null ? null : by._level.map);
                 var var286: Int;
                 var286 = cast(var25, Int);
                 var var289: Int;
@@ -305,12 +275,7 @@ class Examinable extends en.Interactive {
                     var var47: SpotFlags;
                     var47 = var284.fastSpots[var289];
                     if (var47 != null) {
-                        var var294: Int;
-                        if (var286 > 31) {
-                            var294 = var47.high;
-                        } else {
-                            var294 = var47.low;
-                        }
+                        var var294: Int = (var286 > 31 ? var47.high : var47.low);
                         var46 = var294 & 1 << var286 != 0;
                     } else {
                         var46 = false;
@@ -321,12 +286,7 @@ class Examinable extends en.Interactive {
             }
             var var410: Bool;
             if (var46) {
-                var var300: LevelMap;
-                if (by._level == null) {
-                    var300 = null;
-                } else {
-                    var300 = by._level.map;
-                }
+                var var300: LevelMap = (by._level == null ? null : by._level.map);
                 var var21: LevelMap;
                 var var49: Bool;
                 if (var181 >= 0 && var181 < var300.wid && var192 >= 0 && var192 < var300.hei) {
@@ -382,12 +342,7 @@ class Examinable extends en.Interactive {
                 }
                 var var50: Bool;
                 if (!var49) {
-                    var var391: LevelMap;
-                    if (by._level == null) {
-                        var391 = null;
-                    } else {
-                        var391 = by._level.map;
-                    }
+                    var var391: LevelMap = (by._level == null ? null : by._level.map);
                     var var393: Int;
                     var393 = cast(var25, Int);
                     var var396: Int;
@@ -398,12 +353,7 @@ class Examinable extends en.Interactive {
                         var var401: SpotFlags;
                         var401 = var391.fastSpots[var396];
                         if (var401 != null) {
-                            var var405: Int;
-                            if (var393 > 31) {
-                                var405 = var401.high;
-                            } else {
-                                var405 = var401.low;
-                            }
+                            var var405: Int = (var393 > 31 ? var401.high : var401.low);
                             var50 = var405 & 1 << var393 != 0;
                         } else {
                             var50 = false;
@@ -451,12 +401,7 @@ class Examinable extends en.Interactive {
                 var var57: Int;
                 var57 = var195 + 1;
                 for (var431 in var193...var57) {
-                    var var433: LevelMap;
-                    if (var26._level == null) {
-                        var433 = null;
-                    } else {
-                        var433 = var26._level.map;
-                    }
+                    var var433: LevelMap = (var26._level == null ? null : var26._level.map);
                     var var466: LevelMap;
                     var var63: Bool;
                     if (var54 >= 0 && var54 < var433.wid && var431 >= 0 && var431 < var433.hei) {
@@ -526,12 +471,7 @@ class Examinable extends en.Interactive {
                     }
                     var var65: Bool;
                     if (!var63) {
-                        var var520: LevelMap;
-                        if (var26._level == null) {
-                            var520 = null;
-                        } else {
-                            var520 = var26._level.map;
-                        }
+                        var var520: LevelMap = (var26._level == null ? null : var26._level.map);
                         var var522: Int;
                         var522 = cast(var25, Int);
                         var wid4: Int;
@@ -544,12 +484,7 @@ class Examinable extends en.Interactive {
                             var var530: SpotFlags;
                             var530 = var520.fastSpots[var525];
                             if (var530 != null) {
-                                var var534: Int;
-                                if (var522 > 31) {
-                                    var534 = var530.high;
-                                } else {
-                                    var534 = var530.low;
-                                }
+                                var var534: Int = (var522 > 31 ? var530.high : var530.low);
                                 var65 = var534 & 1 << var522 != 0;
                             } else {
                                 var65 = false;
@@ -574,12 +509,7 @@ class Examinable extends en.Interactive {
                 var var546: Int;
                 var546 = var195 + 1;
                 for (var547 in var193...var546) {
-                    var var549: LevelMap;
-                    if (var26._level == null) {
-                        var549 = null;
-                    } else {
-                        var549 = var26._level.map;
-                    }
+                    var var549: LevelMap = (var26._level == null ? null : var26._level.map);
                     var var585: LevelMap;
                     var var640: Bool;
                     if (var547 >= 0 && var547 < var549.wid && var54 >= 0 && var54 < var549.hei) {
@@ -649,12 +579,7 @@ class Examinable extends en.Interactive {
                     }
                     var var650: Bool;
                     if (!var640) {
-                        var var642: LevelMap;
-                        if (var26._level == null) {
-                            var642 = null;
-                        } else {
-                            var642 = var26._level.map;
-                        }
+                        var var642: LevelMap = (var26._level == null ? null : var26._level.map);
                         var var644: Int;
                         var644 = cast(var25, Int);
                         var wid7: Int;
@@ -667,12 +592,7 @@ class Examinable extends en.Interactive {
                             var var653: SpotFlags;
                             var653 = var642.fastSpots[var647];
                             if (var653 != null) {
-                                var var657: Int;
-                                if (var644 > 31) {
-                                    var657 = var653.high;
-                                } else {
-                                    var657 = var653.low;
-                                }
+                                var var657: Int = (var644 > 31 ? var653.high : var653.low);
                                 var650 = var657 & 1 << var644 != 0;
                             } else {
                                 var650 = false;
@@ -700,12 +620,7 @@ class Examinable extends en.Interactive {
         var var668: Int = var172;
         var var669: Int = var181;
         var var670: Int = var192;
-        var var66: ((Int, Int) -> Bool);
-        if (var117) {
-            var66 = by.isPositionEmptyWithoutOneWay;
-        } else {
-            var66 = by.isPositionEmpty;
-        }
+        var var66: ((Int, Int) -> Bool) = (var117 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var675: Int;
         var var677: Int;
         if (var66(var161, var172) && var66(var181, var192)) {
@@ -887,12 +802,7 @@ class Examinable extends en.Interactive {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var30 = false;
                     } else {
-                        var var29: LevelMap;
-                        if (this._level == null) {
-                            var29 = null;
-                        } else {
-                            var29 = this._level.map;
-                        }
+                        var var29: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -963,12 +873,7 @@ class Examinable extends en.Interactive {
                             var41 = var162;
                             var var42: Int;
                             var42 = var175;
-                            var var178: LevelMap;
-                            if (this._level == null) {
-                                var178 = null;
-                            } else {
-                                var178 = this._level.map;
-                            }
+                            var var178: LevelMap = (this._level == null ? null : this._level.map);
                             var var33: LevelMap;
                             var var48: Bool;
                             if (var140 >= 0 && var140 < var178.wid && var153 >= 0 && var153 < var178.hei) {
@@ -1038,12 +943,7 @@ class Examinable extends en.Interactive {
                             }
                             var var50: Bool;
                             if (!var48) {
-                                var var264: LevelMap;
-                                if (this._level == null) {
-                                    var264 = null;
-                                } else {
-                                    var264 = this._level.map;
-                                }
+                                var var264: LevelMap = (this._level == null ? null : this._level.map);
                                 var var266: Int;
                                 var266 = cast(null, Int);
                                 var wid6: Int;
@@ -1056,12 +956,7 @@ class Examinable extends en.Interactive {
                                     var var51: SpotFlags;
                                     var51 = var264.fastSpots[var269];
                                     if (var51 != null) {
-                                        var var276: Int;
-                                        if (var266 > 31) {
-                                            var276 = var51.high;
-                                        } else {
-                                            var276 = var51.low;
-                                        }
+                                        var var276: Int = (var266 > 31 ? var51.high : var51.low);
                                         var50 = var276 & 1 << var266 != 0;
                                     } else {
                                         var50 = false;
@@ -1072,12 +967,7 @@ class Examinable extends en.Interactive {
                             }
                             var var392: Bool;
                             if (var50) {
-                                var var282: LevelMap;
-                                if (this._level == null) {
-                                    var282 = null;
-                                } else {
-                                    var282 = this._level.map;
-                                }
+                                var var282: LevelMap = (this._level == null ? null : this._level.map);
                                 var var46: LevelMap;
                                 var var52: Bool;
                                 if (var162 >= 0 && var162 < var282.wid && var175 >= 0 && var175 < var282.hei) {
@@ -1147,12 +1037,7 @@ class Examinable extends en.Interactive {
                                 }
                                 var var53: Bool;
                                 if (!var52) {
-                                    var var373: LevelMap;
-                                    if (this._level == null) {
-                                        var373 = null;
-                                    } else {
-                                        var373 = this._level.map;
-                                    }
+                                    var var373: LevelMap = (this._level == null ? null : this._level.map);
                                     var var375: Int;
                                     var375 = cast(null, Int);
                                     var wid9: Int;
@@ -1165,12 +1050,7 @@ class Examinable extends en.Interactive {
                                         var var383: SpotFlags;
                                         var383 = var373.fastSpots[var378];
                                         if (var383 != null) {
-                                            var var387: Int;
-                                            if (var375 > 31) {
-                                                var387 = var383.high;
-                                            } else {
-                                                var387 = var383.low;
-                                            }
+                                            var var387: Int = (var375 > 31 ? var383.high : var383.low);
                                             var53 = var387 & 1 << var375 != 0;
                                         } else {
                                             var53 = false;
@@ -1230,12 +1110,7 @@ class Examinable extends en.Interactive {
                                     var var60: Int;
                                     var60 = var41 + 1;
                                     for (var413 in var176...var60) {
-                                        var var415: LevelMap;
-                                        if (this._level == null) {
-                                            var415 = null;
-                                        } else {
-                                            var415 = this._level.map;
-                                        }
+                                        var var415: LevelMap = (this._level == null ? null : this._level.map);
                                         var var448: LevelMap;
                                         var var66: Bool;
                                         if (var57 >= 0 && var57 < var415.wid && var413 >= 0 && var413 < var415.hei) {
@@ -1305,12 +1180,7 @@ class Examinable extends en.Interactive {
                                         }
                                         var var68: Bool;
                                         if (!var66) {
-                                            var var502: LevelMap;
-                                            if (this._level == null) {
-                                                var502 = null;
-                                            } else {
-                                                var502 = this._level.map;
-                                            }
+                                            var var502: LevelMap = (this._level == null ? null : this._level.map);
                                             var var504: Int;
                                             var504 = cast(null, Int);
                                             var wid11: Int;
@@ -1323,12 +1193,7 @@ class Examinable extends en.Interactive {
                                                 var var512: SpotFlags;
                                                 var512 = var502.fastSpots[var507];
                                                 if (var512 != null) {
-                                                    var var516: Int;
-                                                    if (var504 > 31) {
-                                                        var516 = var512.high;
-                                                    } else {
-                                                        var516 = var512.low;
-                                                    }
+                                                    var var516: Int = (var504 > 31 ? var512.high : var512.low);
                                                     var68 = var516 & 1 << var504 != 0;
                                                 } else {
                                                     var68 = false;
@@ -1353,12 +1218,7 @@ class Examinable extends en.Interactive {
                                     var var528: Int;
                                     var528 = var41 + 1;
                                     for (var529 in var176...var528) {
-                                        var var531: LevelMap;
-                                        if (this._level == null) {
-                                            var531 = null;
-                                        } else {
-                                            var531 = this._level.map;
-                                        }
+                                        var var531: LevelMap = (this._level == null ? null : this._level.map);
                                         var var567: LevelMap;
                                         var var622: Bool;
                                         if (var529 >= 0 && var529 < var531.wid && var57 >= 0 && var57 < var531.hei) {
@@ -1428,12 +1288,7 @@ class Examinable extends en.Interactive {
                                         }
                                         var var632: Bool;
                                         if (!var622) {
-                                            var var624: LevelMap;
-                                            if (this._level == null) {
-                                                var624 = null;
-                                            } else {
-                                                var624 = this._level.map;
-                                            }
+                                            var var624: LevelMap = (this._level == null ? null : this._level.map);
                                             var var626: Int;
                                             var626 = cast(null, Int);
                                             var wid14: Int;
@@ -1446,12 +1301,7 @@ class Examinable extends en.Interactive {
                                                 var var635: SpotFlags;
                                                 var635 = var624.fastSpots[var629];
                                                 if (var635 != null) {
-                                                    var var639: Int;
-                                                    if (var626 > 31) {
-                                                        var639 = var635.high;
-                                                    } else {
-                                                        var639 = var635.low;
-                                                    }
+                                                    var var639: Int = (var626 > 31 ? var635.high : var635.low);
                                                     var632 = var639 & 1 << var626 != 0;
                                                 } else {
                                                     var632 = false;
@@ -1484,12 +1334,7 @@ class Examinable extends en.Interactive {
                             var651 = var162;
                             var var652: Int;
                             var652 = var175;
-                            var var69: ((Int, Int) -> Bool);
-                            if (false) {
-                                var69 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var69 = this.isPositionEmpty;
-                            }
+                            var var69: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var69(var140, var153) && var69(var162, var175)) {
                                 var var656: Int;
                                 var656 = var175 - var153;

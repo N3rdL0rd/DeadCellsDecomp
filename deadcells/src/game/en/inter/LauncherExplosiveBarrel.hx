@@ -37,12 +37,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                         if (var14 != String) {
                             var7 = 0.0;
                         } else {
-                            var var29: String;
-                            if (attackDataBaseDmg == null) {
-                                var29 = null;
-                            } else {
-                                var29 = Std.string(attackDataBaseDmg);
-                            }
+                            var var29: String = (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg));
                             var7 = cast(Std.parseInt("0x" + var29.substr(1, 999)), Int);
                         }
                     } else {
@@ -63,12 +58,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                                 }
                                 var var65: Float;
                                 var65 = var43 * var21;
-                                var var78: Float;
-                                if (Type.typeof(var17[0]) == Type.ValueType.TInt) {
-                                    var78 = Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0)));
-                                } else {
-                                    var78 = var65;
-                                }
+                                var var78: Float = (Type.typeof(var17[0]) == Type.ValueType.TInt ? Std.int((var65 > 0.0 ? var65 + 0.5 : (var65 < 0.0 ? var65 - 0.5 : 0.0))) : var65);
                                 var7 = var78;
                             } else {
                                 var7 = var17[0];
@@ -107,12 +97,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
     }
 
     public override function createAttack(target: Entity, dmg: Float): tool.atk.AttackData {
-        var atk: tool.atk.AttackData;
-        if (this.activatedByHero) {
-            atk = this.attackData;
-        } else {
-            atk = super.createAttack(target, dmg);
-        }
+        var atk: tool.atk.AttackData = (this.activatedByHero ? this.attackData : super.createAttack(target, dmg));
         atk.setTag(2, this.activatedByHero && this.shouldCrit);
         return atk;
     }
@@ -137,12 +122,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                             if (var15 != String) {
                                 var8 = 0.0;
                             } else {
-                                var var30: String;
-                                if (attackDataBaseDmg == null) {
-                                    var30 = null;
-                                } else {
-                                    var30 = Std.string(attackDataBaseDmg);
-                                }
+                                var var30: String = (attackDataBaseDmg == null ? null : Std.string(attackDataBaseDmg));
                                 var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
                             }
                         } else {
@@ -163,12 +143,7 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                                     }
                                     var var66: Float;
                                     var66 = var44 * var22;
-                                    var var79: Float;
-                                    if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                        var79 = Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0)));
-                                    } else {
-                                        var79 = var66;
-                                    }
+                                    var var79: Float = (Type.typeof(var18[0]) == Type.ValueType.TInt ? Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) : var66);
                                     var8 = var79;
                                 } else {
                                     var8 = var18[0];

@@ -327,16 +327,11 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a.fxStartFrame = 10;
         a.dynOnFxFrame = () -> {
-        var var8: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
         var sbFx2: HSpriteBatch = this.sbFx;
         var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        if (this.spr != null) {
-            var8 = this.spr.x;
-        } else {
-            var8 = (this.cx + this.xr) * 24.0;
-        }
+        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         if (this.spr != null) {
             var36 = this.spr.y;
         } else {
@@ -370,16 +365,11 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a1.fxStartFrame = 12;
         a1.dynOnFxFrame = () -> {
-        var var8: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
         var sbFx2: HSpriteBatch = this.sbFx;
         var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        if (this.spr != null) {
-            var8 = this.spr.x;
-        } else {
-            var8 = (this.cx + this.xr) * 24.0;
-        }
+        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         if (this.spr != null) {
             var36 = this.spr.y;
         } else {
@@ -425,16 +415,11 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a2.fxStartFrame = 12;
         a2.dynOnFxFrame = () -> {
-        var var8: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
         var sbFx2: HSpriteBatch = this.sbFx;
         var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        if (this.spr != null) {
-            var8 = this.spr.x;
-        } else {
-            var8 = (this.cx + this.xr) * 24.0;
-        }
+        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         if (this.spr != null) {
             var36 = this.spr.y;
         } else {
@@ -678,12 +663,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (gameHero._level == null) {
             var8 = null;
         } else {
-            var var10: LevelMap;
-            if (gameHero._level == null) {
-                var10 = null;
-            } else {
-                var10 = gameHero._level.map;
-            }
+            var var10: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
             var8 = var10.getRoomAt(gameHero.cx, gameHero.cy);
         }
         if (var8 == null) {
@@ -695,12 +675,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (gameHero2._level == null) {
             var40 = null;
         } else {
-            var var42: LevelMap;
-            if (gameHero2._level == null) {
-                var42 = null;
-            } else {
-                var42 = gameHero2._level.map;
-            }
+            var var42: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
             var40 = var42.getRoomAt(gameHero2.cx, gameHero2.cy);
         }
         var markerDashMode: Marker = var40.getMarker("CustomEntity", "dashMode", false);
@@ -710,12 +685,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (gameHero3._level == null) {
             var54 = null;
         } else {
-            var var56: LevelMap;
-            if (gameHero3._level == null) {
-                var56 = null;
-            } else {
-                var56 = gameHero3._level.map;
-            }
+            var var56: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
             var54 = var56.getRoomAt(gameHero3.cx, gameHero3.cy);
         }
         if (heroCy < var54.y + markerDashMode.cy + markerDashMode.height - 4) {
@@ -724,12 +694,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (gameHero5._level == null) {
                 var70 = null;
             } else {
-                var var72: LevelMap;
-                if (gameHero5._level == null) {
-                    var72 = null;
-                } else {
-                    var72 = gameHero5._level.map;
-                }
+                var var72: LevelMap = (gameHero5._level == null ? null : gameHero5._level.map);
                 var70 = var72.getRoomAt(gameHero5.cx, gameHero5.cy);
             }
             var var80: Int = var70.y + markerDashMode.cy + markerDashMode.height;
@@ -741,12 +706,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (gameHero6._level == null) {
                 var91 = null;
             } else {
-                var var93: LevelMap;
-                if (gameHero6._level == null) {
-                    var93 = null;
-                } else {
-                    var93 = gameHero6._level.map;
-                }
+                var var93: LevelMap = (gameHero6._level == null ? null : gameHero6._level.map);
                 var91 = var93.getRoomAt(gameHero6.cx, gameHero6.cy);
             }
             var var101: Int = var91.y + markerDashMode.cy + markerDashMode.height;
@@ -759,12 +719,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (gameHero7._level == null) {
             var113 = null;
         } else {
-            var var115: LevelMap;
-            if (gameHero7._level == null) {
-                var115 = null;
-            } else {
-                var115 = gameHero7._level.map;
-            }
+            var var115: LevelMap = (gameHero7._level == null ? null : gameHero7._level.map);
             var113 = var115.getRoomAt(gameHero7.cx, gameHero7.cy);
         }
         var var23: Float = var113.x + markerDashMode.cx;
@@ -774,12 +729,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (gameHero4._level == null) {
                 var128 = null;
             } else {
-                var var130: LevelMap;
-                if (gameHero4._level == null) {
-                    var130 = null;
-                } else {
-                    var130 = gameHero4._level.map;
-                }
+                var var130: LevelMap = (gameHero4._level == null ? null : gameHero4._level.map);
                 var128 = var130.getRoomAt(gameHero4.cx, gameHero4.cy);
             }
             this.spotInBossRoom.cx = var128.x + markerDashMode.cx + 1;
@@ -789,12 +739,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (gameHero8._level == null) {
                 var144 = null;
             } else {
-                var var146: LevelMap;
-                if (gameHero8._level == null) {
-                    var146 = null;
-                } else {
-                    var146 = gameHero8._level.map;
-                }
+                var var146: LevelMap = (gameHero8._level == null ? null : gameHero8._level.map);
                 var144 = var146.getRoomAt(gameHero8.cx, gameHero8.cy);
             }
             var spotInBossRoom2: tool.CPoint = this.spotInBossRoom;
@@ -1050,12 +995,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public function getDashSpeed(): Float {
         var propsSpeed: Float = cast(super.getOldSkillInfos("dashAtk").props.speed, Float);
-        var var6: Float;
-        if (this.bossRushModifiers.modifiersEnabled) {
-            var6 = this.brutalBossRushModifiers.dashSpeedMultiplier;
-        } else {
-            var6 = 1.0;
-        }
+        var var6: Float = (this.bossRushModifiers.modifiersEnabled ? this.brutalBossRushModifiers.dashSpeedMultiplier : 1.0);
         return propsSpeed * var6;
     }
 
@@ -1303,19 +1243,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 } else {
                     var var22: Bool;
                     if (this._level != null) {
-                        var var29: LevelMap;
-                        if (this._level == null) {
-                            var29 = null;
-                        } else {
-                            var29 = this._level.map;
-                        }
+                        var var29: LevelMap = (this._level == null ? null : this._level.map);
                         if (var29 != null) {
-                            var var141: LevelMap;
-                            if (this._level == null) {
-                                var141 = null;
-                            } else {
-                                var141 = this._level.map;
-                            }
+                            var var141: LevelMap = (this._level == null ? null : this._level.map);
                             var cx2: Int;
                             cx2 = this.cx;
                             var var145: Int;
@@ -1326,12 +1256,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                             if (cx2 < 0 || cx2 >= var141.wid || var145 < 0 || var145 >= var141.hei || var141.collisions[cx2 + var145 * var141.wid] & 1 != 0) {
                                 var yr2: Float;
                                 yr2 = this.yr;
-                                var var32: LevelMap;
-                                if (this._level == null) {
-                                    var32 = null;
-                                } else {
-                                    var32 = this._level.map;
-                                }
+                                var var32: LevelMap = (this._level == null ? null : this._level.map);
                                 var groundYr: Float;
                                 groundYr = var32.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1386,12 +1311,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.dy = 0.0;
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var var253: Int;
-                if (aTarget2 == null) {
-                    var253 = this.dir;
-                } else {
-                    var253 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var253: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var267: Int;
                 var267 = (var253 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var267) {
@@ -1419,12 +1339,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     } else {
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
-                        var var306: Int;
-                        if (aTarget3 == null) {
-                            var306 = this.dir;
-                        } else {
-                            var306 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var306: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var321: Float;
                         if (super.get_pf() == null) {
                             var321 = 0.0;
@@ -1454,18 +1369,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                                 pf2 = super.get_pf();
                                 var aTarget4: Entity;
                                 aTarget4 = this.aTarget;
-                                var var351: Int;
-                                if (aTarget4 == null) {
-                                    var351 = this.dir;
-                                } else {
-                                    var351 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
-                                var var365: Int;
-                                if (var351 == -1) {
-                                    var365 = pf2.left;
-                                } else {
-                                    var365 = pf2.left + pf2.wid - 1;
-                                }
+                                var var351: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                                var var365: Int = (var351 == -1 ? pf2.left : pf2.left + pf2.wid - 1);
                                 var pf3: Platform;
                                 pf3 = super.get_pf();
                                 move2.goto(var365, pf3.walkY);
@@ -1691,12 +1596,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.startClimbing();
         } else {
             var anim: AnimManager = this.spr.get_anim();
-            var var75: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var75 = anim.stack[0].group;
-            } else {
-                var75 = null;
-            }
+            var var75: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (var75 != "spinAtk") {
                 this.spr.get_anim().play("spinAtk", null, null).loop(null);
             }
@@ -1728,12 +1628,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.cineTargetWallPos = null;
         } else {
             var anim: AnimManager = this.spr.get_anim();
-            var var85: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var85 = anim.stack[0].group;
-            } else {
-                var85 = null;
-            }
+            var var85: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (var85 != "spinAtk") {
                 this.spr.get_anim().play("spinAtk", null, null).loop(null);
             }

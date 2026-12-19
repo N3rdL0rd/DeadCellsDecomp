@@ -19,12 +19,7 @@ class ScoringLimit extends en.Interactive {
         this.cHei = 1;
         this.cWid = 1;
         while (true) {
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
+            var var10: LevelMap = (this._level == null ? null : this._level.map);
             var var20: Int;
             var20 = this.cx + this.cWid;
             var cy2: Int;

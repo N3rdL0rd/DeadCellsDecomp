@@ -700,12 +700,7 @@ class ShopReroll extends en.Interactive {
         }
         if (!this.cd._hasSetF(624951296, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
-            var var84: Int;
-            if (this._level.game.data.money >= Std.int(cast 0)) {
-                var84 = cast(Text.COLORS.get("GO"), Int);
-            } else {
-                var84 = cast(Text.COLORS.get("LO"), Int);
-            }
+            var var84: Int = (this._level.game.data.money >= Std.int(cast 0) ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
             pText2.set_textColor(var84);
         }
     }
@@ -750,44 +745,24 @@ class ShopReroll extends en.Interactive {
             if (e._level == null) {
                 var106 = -1;
             } else {
-                var var36: LevelMap;
-                if (e._level == null) {
-                    var36 = null;
-                } else {
-                    var36 = e._level.map;
-                }
+                var var36: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var115: Int;
-                if (eCx >= 0 && eCx < var36.wid && eCy >= 0 && eCy < var36.hei) {
-                    var115 = var36.cellToRoom[eCx + eCy * var36.wid];
-                } else {
-                    var115 = -1;
-                }
+                var var115: Int = (eCx >= 0 && eCx < var36.wid && eCy >= 0 && eCy < var36.hei ? var36.cellToRoom[eCx + eCy * var36.wid] : -1);
                 var106 = var115;
             }
             var var120: Int;
             if (this._level == null) {
                 var120 = -1;
             } else {
-                var var122: LevelMap;
-                if (this._level == null) {
-                    var122 = null;
-                } else {
-                    var122 = this._level.map;
-                }
+                var var122: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var134: Int;
-                if (cx2 >= 0 && cx2 < var122.wid && cy2 >= 0 && cy2 < var122.hei) {
-                    var134 = var122.cellToRoom[cx2 + cy2 * var122.wid];
-                } else {
-                    var134 = -1;
-                }
+                var var134: Int = (cx2 >= 0 && cx2 < var122.wid && cy2 >= 0 && cy2 < var122.hei ? var122.cellToRoom[cx2 + cy2 * var122.wid] : -1);
                 var120 = var134;
             }
             if (var106 == var120) {
@@ -804,12 +779,7 @@ class ShopReroll extends en.Interactive {
             if (this._level == null) {
                 var45 = null;
             } else {
-                var var149: LevelMap;
-                if (this._level == null) {
-                    var149 = null;
-                } else {
-                    var149 = this._level.map;
-                }
+                var var149: LevelMap = (this._level == null ? null : this._level.map);
                 var45 = var149.getRoomAt(this.cx, this.cy);
             }
             if (i >= var45.merchant.items.length) {
@@ -819,12 +789,7 @@ class ShopReroll extends en.Interactive {
             if (this._level == null) {
                 var156 = null;
             } else {
-                var var158: LevelMap;
-                if (this._level == null) {
-                    var158 = null;
-                } else {
-                    var158 = this._level.map;
-                }
+                var var158: LevelMap = (this._level == null ? null : this._level.map);
                 var156 = var158.getRoomAt(this.cx, this.cy);
             }
             mi = var156.merchant.items[i];
@@ -858,12 +823,7 @@ class ShopReroll extends en.Interactive {
                 if (this._level == null) {
                     var208 = null;
                 } else {
-                    var var210: LevelMap;
-                    if (this._level == null) {
-                        var210 = null;
-                    } else {
-                        var210 = this._level.map;
-                    }
+                    var var210: LevelMap = (this._level == null ? null : this._level.map);
                     var208 = var210.getRoomAt(this.cx, this.cy);
                 }
                 var208.merchant.items.splice(i, 1);
@@ -877,12 +837,7 @@ class ShopReroll extends en.Interactive {
         if (this._level == null) {
             var222 = null;
         } else {
-            var var224: LevelMap;
-            if (this._level == null) {
-                var224 = null;
-            } else {
-                var224 = this._level.map;
-            }
+            var var224: LevelMap = (this._level == null ? null : this._level.map);
             var222 = var224.getRoomAt(this.cx, this.cy);
         }
         for (mi in var222.merchant.items) {

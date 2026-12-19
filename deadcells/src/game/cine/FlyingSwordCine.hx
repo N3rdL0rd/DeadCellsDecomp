@@ -67,16 +67,11 @@ class FlyingSwordCine extends GameCinematic {
     
         }, 2000, null);
         this.cm.__add(() -> {
-        var var7: Null<Int>;
         var hero2: en.Hero = this.hero;
         var var14: cine.FlyingSwordCine = this;
         var hero3: en.Hero = this.hero;
         var var6: Float = doorPosX;
-        if (doorPosX - (hero2.cx + hero2.xr) * 24.0 > 0.0) {
-            var7 = 1;
-        } else {
-            var7 = -1;
-        }
+        var var7: Null<Int> = (doorPosX - (hero2.cx + hero2.xr) * 24.0 > 0.0 ? 1 : -1);
         var14.heroWalkUntil(hero3, var6, var7, 2.0, null);
         return;
     }, 0, null);

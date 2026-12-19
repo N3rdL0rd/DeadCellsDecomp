@@ -61,12 +61,7 @@ class CGWidget extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var var38: Float = cast(v02, Float) * 0.01;
-        var var41: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var41 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var41 = hxd.Window.getInstance().get_width();
-        }
+        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         super.set_paddingLeft(Std.int(var38 * var41 * 1.5));
         super.set_verticalAlign(h2d.FlowAlign.Top);
         super.set_enableInteractive(true);
@@ -175,12 +170,7 @@ class CGWidget extends h2d.Flow {
         }
         if (this.interactive != null) {
             var cg2: Pkg_libs_Cooldown_CustomGame = this.cg;
-            var var37: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var37 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var37 = hxd.Window.getInstance().get_width();
-            }
+            var var37: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             this.interactive.width = var37;
         }
     }
@@ -475,19 +465,9 @@ class CustomGame extends Process {
         this.achievWarning.set_text(t);
         this.achievWarning.set_visible(!this.cgData.allowAchievements(this.user) && this.curPage == CGPage.CGMain);
         var achievWarning2: Text = this.achievWarning;
-        var var364: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var364 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var364 = hxd.Window.getInstance().get_width();
-        }
+        var var364: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var368: Float = var364 - Std.int(this.get_pixelScale() * 10.0);
-        var var373: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var373 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var373 = hxd.Window.getInstance().get_height();
-        }
+        var var373: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var var376: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v02: Null<Float> = (cast Data.gui.byId.get(var376) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -495,12 +475,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + var376;
         }
         var process2: Process = bg2.process;
-        var var383: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var383 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var383 = hxd.Window.getInstance().get_height();
-        }
+        var var383: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var386: Float = this.get_pixelScale() * 10.0;
         var var397: Float = var373 - cast(v02, Float) * 0.01 * var383 - Std.int(var386) - this.achievWarning.get_textHeight();
         achievWarning2.posChanged = true;
@@ -564,12 +539,7 @@ class CustomGame extends Process {
             this.mainFlow.addSpacing(25);
             var preset: CGPreset = this.cgData.getPreset();
             var var114: String = GetText.inlineL113(Lang.t, "Lancer la partie personnalisée", null);
-            var var118: String;
-            if (preset != null) {
-                var118 = GetText.inlineL113(Lang.t, "(Présélection : {::name::@ST})", { _name: Lang.getCustomPresetName(preset) });
-            } else {
-                var118 = null;
-            }
+            var var118: String = (preset != null ? GetText.inlineL113(Lang.t, "(Présélection : {::name::@ST})", { _name: Lang.getCustomPresetName(preset) }) : null);
             this.createButtonWidget(var114, var118, () -> this.close(true));
         }
         if (this.curPage == CGPage.CGPresets) {
@@ -1632,13 +1602,8 @@ class CustomGame extends Process {
                     var45 = Std.int(cgDataPrctOfInfectedFood) * 100;
                     var var1645: ((Int) -> Float);
                     var1645 = function(v: Int): Float {
-        var var3: Float;
         var arg0CgData: CustomGameData = this.cgData;
-        if (v == -1) {
-            var3 = v;
-        } else {
-            var3 = v / 100.0;
-        }
+        var var3: Float = (v == -1 ? v : v / 100.0);
         arg0CgData.prctOfInfectedFood = var3;
         return var3;
     };
@@ -1682,21 +1647,11 @@ class CustomGame extends Process {
                         this.createToggleWidget(get20, null, cgDataUseCustomBindings, var1713).disableAchievement();
                         var get21: String;
                         get21 = Lang.t.get("Manette", null);
-                        var var1721: (Void -> Void);
-                        if ((() -> new Options(null, OptionsSection.S_Gamepad, true)) == null) {
-                            var1721 = null;
-                        } else {
-                            var1721 = () -> new Options(null, OptionsSection.S_Gamepad, true);
-                        }
+                        var var1721: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Gamepad, true)) == null ? null : () -> new Options(null, OptionsSection.S_Gamepad, true));
                         this.createButtonWidget(get21, null, var1721);
                         var var1727: String;
                         var1727 = GetText.inlineL113(Lang.t, "Clavier - Souris", null);
-                        var var1730: (Void -> Void);
-                        if ((() -> new Options(null, OptionsSection.S_Keyboard, true)) == null) {
-                            var1730 = null;
-                        } else {
-                            var1730 = () -> new Options(null, OptionsSection.S_Keyboard, true);
-                        }
+                        var var1730: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Keyboard, true)) == null ? null : () -> new Options(null, OptionsSection.S_Keyboard, true));
                         this.createButtonWidget(var1727, null, var1730);
                     }
                 }
@@ -1706,12 +1661,7 @@ class CustomGame extends Process {
         var var1734: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(9);
         var var81: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
         var81.acts = [11, 13];
-        var var1753: String;
-        if (this.waitingForSeed) {
-            var1753 = Lang.t.get("Choisir", null);
-        } else {
-            var1753 = Lang.t.get("Modifier", null);
-        }
+        var var1753: String = (this.waitingForSeed ? Lang.t.get("Choisir", null) : Lang.t.get("Modifier", null));
         var81.label = var1753;
         var81.cond = function(): Bool {
         if (!this.waitingForSeed) {
@@ -1767,12 +1717,7 @@ class CustomGame extends Process {
         var1734[5] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curPage == CGPage.CGMain };
         var var1889: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
         var1889.acts = [20];
-        var var1905: String;
-        if (this.curPage == CGPage.CGPresets) {
-            var1905 = Lang.t.get("Enregistrer", null);
-        } else {
-            var1905 = Lang.t.get("Modifier", null);
-        }
+        var var1905: String = (this.curPage == CGPage.CGPresets ? Lang.t.get("Enregistrer", null) : Lang.t.get("Modifier", null));
         var1889.label = var1905;
         var1889.cond = function(): Bool {
         if (!this.waitingForSeed) {
@@ -1848,20 +1793,10 @@ class CustomGame extends Process {
         text.set_textColor(16777215);
         var subText: Text = Assets.makeText(subStr, null, false, subFlow);
         subText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        var var69: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var69 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var69 = hxd.Window.getInstance().get_width();
-        }
+        var var69: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         text.maxWidthWanted = Std.int(var69 * 0.6);
         text.onResize();
-        var var79: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var79 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var79 = hxd.Window.getInstance().get_width();
-        }
+        var var79: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         subText.maxWidthWanted = Std.int(var79 * 0.6);
         subText.onResize();
         cgw.onValidate = () -> {
@@ -1889,12 +1824,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var var41: Float = cast(v02, Float) * 0.01;
-        var var44: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var44 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var44 = hxd.Window.getInstance().get_width();
-        }
+        var var44: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var45: Float = var44;
         var var47: Int = Std.int(var41 * var45);
         this.mainFlow.getProperties(flow).paddingLeft = var47;
@@ -1907,12 +1837,7 @@ class CustomGame extends Process {
             bmp.scaleY = pixelScale;
         }
         var text: Text = new Text(flow, true, null);
-        var var56: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var56 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var56 = hxd.Window.getInstance().get_width();
-        }
+        var var56: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         text.maxWidthWanted = Std.int(var56 * 0.75);
         text.onResize();
         if (textColor != -1) {
@@ -1929,12 +1854,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
         }
         var var34: Float = cast(v02, Float) * 0.01;
-        var var36: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var36 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var36 = hxd.Window.getInstance().get_width();
-        }
+        var var36: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         cgw.set_paddingLeft(Std.int(var34 * var36));
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
         subFlow.set_isVertical(true);
@@ -1942,22 +1862,12 @@ class CustomGame extends Process {
         subFlow.set_paddingLeft(Std.int(this.get_pixelScale() * 24.0));
         var text: Text = Assets.makeText(str, null, true, subFlow);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        var var60: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var60 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var60 = hxd.Window.getInstance().get_width();
-        }
+        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         text.maxWidthWanted = Std.int(var60 * 0.75);
         text.onResize();
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var var75: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var75 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var75 = hxd.Window.getInstance().get_width();
-            }
+            var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             st.maxWidthWanted = Std.int(var75 * 0.75);
             st.onResize();
         }
@@ -1967,12 +1877,7 @@ class CustomGame extends Process {
     }
 
     public function createCustomSlider(str: String, tiles: Array<h2d.Tile>, isEnable: Bool, value: Int, userMetaValue: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var var9: Int;
-        if (value == -1 && userMetaValue != -1) {
-            var9 = userMetaValue;
-        } else {
-            var9 = value;
-        }
+        var var9: Int = (value == -1 && userMetaValue != -1 ? userMetaValue : value);
         value = var9;
         tiles.unshift(Assets.gameElements.getTile("forbidden", 0, (null : libs.heaps.slib.TileFlipMode)));
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
@@ -2446,22 +2351,12 @@ class CustomGame extends Process {
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         var text: Text = Assets.makeText(str, null, true, subFlow);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        var var55: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var55 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var55 = hxd.Window.getInstance().get_width();
-        }
+        var var55: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         text.maxWidthWanted = Std.int(var55 * 0.75);
         text.onResize();
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var var67: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var67 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var67 = hxd.Window.getInstance().get_width();
-            }
+            var var67: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             st.maxWidthWanted = Std.int(var67 * 0.75);
             st.onResize();
         }
@@ -2633,23 +2528,13 @@ class CustomGame extends Process {
         subFlow.set_isVertical(true);
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         var text: Text = Assets.makeText(str, null, true, subFlow);
-        var var89: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var89 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var89 = hxd.Window.getInstance().get_width();
-        }
+        var var89: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var91: Float = var89 * 0.4;
         var var92: Int = Std.int(var91);
         subFlow.getProperties(text).minWidth = var92;
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var var100: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var100 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var100 = hxd.Window.getInstance().get_width();
-            }
+            var var100: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var103: Float = var100 * 0.4;
             var var104: Int = Std.int(var103);
             subFlow.getProperties(st).minWidth = var104;
@@ -3191,21 +3076,11 @@ class CustomGame extends Process {
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         wrapper.set_multiline(true);
         wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var var34: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var34 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var34 = hxd.Window.getInstance().get_width();
-        }
+        var var34: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         wrapper.set_maxWidth(var34);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
-        var ii: tool.InventItem;
-        if (this.cgData.forcedLeftWeapon != null) {
-            ii = tool.InventItem.fromItem(this.cgData.forcedLeftWeapon.id, null);
-        } else {
-            ii = null;
-        }
+        var ii: tool.InventItem = (this.cgData.forcedLeftWeapon != null ? tool.InventItem.fromItem(this.cgData.forcedLeftWeapon.id, null) : null);
         var i: Int;
         if (ii != null) {
             i = 0;
@@ -3268,23 +3143,13 @@ class CustomGame extends Process {
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         wrapper.set_multiline(true);
         wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var var37: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var37 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var37 = hxd.Window.getInstance().get_width();
-        }
+        var var37: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         wrapper.set_maxWidth(var37);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var metas: Array<String> = ["RandomCC", "RandomBow", "RandomShield", "ShopRerolls", "ShopCategories", "PokebombUnlock", "ArmoryUnlock", "ExploKey"];
         var var20: ((String, String) -> Int) = (a, b) -> (this.user.itemMeta.hasUnlockedItem(a) && !this.user.itemMeta.hasUnlockedItem(b) ? -1 : 1);
-        var var21: ((Dynamic, Dynamic) -> Int);
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = (__anon_6724).bind(var20, _, _);
-        }
+        var var21: ((Dynamic, Dynamic) -> Int) = (var20 == null ? null : (__anon_6724).bind(var20, _, _));
         metas.sort(var21);
         for (s in metas) {
             if (!this.user.itemMeta.hasUnlockedItem(s) && this.cgData.itemIsLocked(s)) {
@@ -3303,12 +3168,7 @@ class CustomGame extends Process {
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         wrapper.set_multiline(true);
         wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var var50: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var50 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var50 = hxd.Window.getInstance().get_width();
-        }
+        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         wrapper.set_maxWidth(var50);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
@@ -3365,12 +3225,7 @@ class CustomGame extends Process {
         var wrapper: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         wrapper.set_multiline(true);
         wrapper.set_horizontalSpacing(wrapper.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)));
-        var var49: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var49 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var49 = hxd.Window.getInstance().get_width();
-        }
+        var var49: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         wrapper.set_maxWidth(var49);
         wrapper.isItem = true;
         this.widgets.push(wrapper);
@@ -3463,12 +3318,7 @@ class CustomGame extends Process {
         var mainFlow: h2d.Flow = new h2d.Flow(cgw);
         mainFlow.set_isVertical(true);
         mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        var var114: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var114 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var114 = hxd.Window.getInstance().get_width();
-        }
+        var var114: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         mainFlow.set_minWidth(mainFlow.set_maxWidth(Std.int(var114 * 0.33)));
         var text: Text = Assets.makeText(str, null, true, mainFlow);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
@@ -3581,12 +3431,7 @@ class CustomGame extends Process {
         }
         return cast(Std.parseInt(out), Int);
     };
-        var var250: String;
-        if (isEnable) {
-            var250 = (str : LocaleString).add(Lang.t.untranslated(" : "));
-        } else {
-            var250 = str;
-        }
+        var var250: String = (isEnable ? (str : LocaleString).add(Lang.t.untranslated(" : ")) : str);
         text.set_text(var250);
         cgw.onToggleEnable = () -> {
         var libDefaultCenterY: Float;
@@ -4564,32 +4409,17 @@ class CustomGame extends Process {
         if (zzSmooth16 != null) {
             fl.smooth = zzSmooth16;
         }
-        var var34: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var34 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var34 = hxd.Window.getInstance().get_width();
-        }
+        var var34: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fl.posChanged = true;
         fl.scaleX = var34;
-        var var41: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var41 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var41 = hxd.Window.getInstance().get_height();
-        }
+        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fl.posChanged = true;
         fl.scaleY = var41;
         this.root.addChildAt(fl, 999);
         fl.alpha = 0.1;
         var tw2: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> fl.alpha;
-        var var23: (Void -> Float);
-        if (var22 == null) {
-            var23 = null;
-        } else {
-            var23 = () -> cast(var22(), Float);
-        }
+        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
         var var24: ((Dynamic) -> Void) = (_setV) -> fl.alpha = cast(_setV, Float);
         var var25: ((Float) -> Void);
         var25 = var24;
@@ -4652,12 +4482,7 @@ class CustomGame extends Process {
                     var var167: Float;
                     var167 = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y + this.widgets[this.curWidgetId].get_outerHeight() - this.mask.height * 0.75);
                     mainFlow2.posChanged = true;
-                    var var169: Float;
-                    if (var167 < var141) {
-                        var169 = var141;
-                    } else {
-                        var169 = var167;
-                    }
+                    var var169: Float = (var167 < var141 ? var141 : var167);
                     mainFlow2.y = var169;
                 } else {
                     if (curY < this.mask.height * 0.25) {
@@ -4668,12 +4493,7 @@ class CustomGame extends Process {
                         var var199: Float;
                         var199 = -(this.mainFlow.globalToLocal(this.widgets[this.curWidgetId].localToGlobal(null)).y - this.mask.height * 0.25);
                         mainFlow3.posChanged = true;
-                        var var201: Float;
-                        if (var181 < var199) {
-                            var201 = var181;
-                        } else {
-                            var201 = var199;
-                        }
+                        var var201: Float = (var181 < var199 ? var181 : var199);
                         mainFlow3.y = var201;
                     }
                 }
@@ -4717,12 +4537,7 @@ class CustomGame extends Process {
         var wid2: Int = boxScroller2.wid;
         var var88: Float = boxScroller2.padH * boxScroller2.get_pixelScale();
         var var22: (Void -> Dynamic) = () -> this.sliderScroller.x;
-        var var89: (Void -> Float);
-        if (var22 == null) {
-            var89 = null;
-        } else {
-            var89 = () -> cast(var22(), Float);
-        }
+        var var89: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
         var var23: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -4737,12 +4552,7 @@ class CustomGame extends Process {
         var var110: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
         var var118: Float = -(this.mainFlow.y / (this.mainFlow.get_outerHeight() - this.mask.height));
         var var119: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var120: (Void -> Float);
-        if (var119 == null) {
-            var120 = null;
-        } else {
-            var120 = () -> cast(var119(), Float);
-        }
+        var var120: (Void -> Float) = (var119 == null ? null : () -> cast(var119(), Float));
         var var121: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -4772,19 +4582,9 @@ class CustomGame extends Process {
     public override function onResize(): Void {
         super.onResize();
         this.bg.onResize();
-        var var70: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var70 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var70 = hxd.Window.getInstance().get_width();
-        }
+        var var70: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         this.mask.width = var70;
-        var var74: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var74 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var74 = hxd.Window.getInstance().get_height();
-        }
+        var var74: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg4: BG = this.bg;
         var var9: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v02: Null<Float> = (cast Data.gui.byId.get(var9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -4792,12 +4592,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + var9;
         }
         var process2: Process = bg4.process;
-        var var81: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var81 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var81 = hxd.Window.getInstance().get_height();
-        }
+        var var81: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var var84: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v03: Null<Float> = (cast Data.gui.byId.get(var84) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -4807,12 +4602,7 @@ class CustomGame extends Process {
         var process3: Process = bg2.process;
         var var94: Float = var74 - cast(v02, Float) * 0.01 * var81;
         var var97: Float = cast(v03, Float) * 0.01;
-        var var101: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var101 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var101 = hxd.Window.getInstance().get_height();
-        }
+        var var101: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var105: Float = var94 - var97 * var101;
         var var106: Int = Std.int(var105);
         var var110: Int = Std.int(this.get_pixelScale() * 10.0);
@@ -4825,12 +4615,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + var114;
         }
         var process4: Process = bg3.process;
-        var var124: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var124 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var124 = hxd.Window.getInstance().get_height();
-        }
+        var var124: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var128: Float = this.get_pixelScale() * 5.0;
         var var135: Float = cast(v04, Float) * 0.01 * var124 + Std.int(var128);
         mask2.posChanged = true;
@@ -4855,12 +4640,7 @@ class CustomGame extends Process {
         selectionSG2.scaleY = pixelScale2;
         this.title.onResize();
         var title3: Text = this.title;
-        var var157: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var157 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var157 = hxd.Window.getInstance().get_width();
-        }
+        var var157: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var167: Int = Std.int(var157 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
@@ -4873,12 +4653,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + var173;
         }
         var process5: Process = bg5.process;
-        var var187: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var187 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var187 = hxd.Window.getInstance().get_height();
-        }
+        var var187: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
         var var193: Float = title5.get_textHeight() * title5.scaleY;
         var var201: Float = cast(v05, Float) * 0.01 * var187 - Std.int(var193);
@@ -4894,12 +4669,7 @@ class CustomGame extends Process {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
         var var231: Float = cast(v06, Float) * 0.01;
-        var var236: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var236 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var236 = hxd.Window.getInstance().get_width();
-        }
+        var var236: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var238: Float = var236;
         var var240: Int = Std.int(var231 * var238);
         var boxScroller3: UIBox = this.boxScroller;
@@ -4927,12 +4697,7 @@ class CustomGame extends Process {
         var var58: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(9);
         var var60: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
         var60.acts = [11, 13];
-        var var303: String;
-        if (this.waitingForSeed) {
-            var303 = Lang.t.get("Choisir", null);
-        } else {
-            var303 = Lang.t.get("Modifier", null);
-        }
+        var var303: String = (this.waitingForSeed ? Lang.t.get("Choisir", null) : Lang.t.get("Modifier", null));
         var60.label = var303;
         var60.cond = function(): Bool {
         if (!this.waitingForSeed) {
@@ -4988,12 +4753,7 @@ class CustomGame extends Process {
         var58[5] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curPage == CGPage.CGMain };
         var var437: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
         var437.acts = [20];
-        var var453: String;
-        if (this.curPage == CGPage.CGPresets) {
-            var453 = Lang.t.get("Enregistrer", null);
-        } else {
-            var453 = Lang.t.get("Modifier", null);
-        }
+        var var453: String = (this.curPage == CGPage.CGPresets ? Lang.t.get("Enregistrer", null) : Lang.t.get("Modifier", null));
         var437.label = var453;
         var437.cond = function(): Bool {
         if (!this.waitingForSeed) {
@@ -5057,12 +4817,7 @@ class CustomGame extends Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
                         var var96: Int;
                         var96 = parent2.get_bindings().primary[12];
-                        var var104: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0) {
-                            var104 = hxd.Key.isDown(var96);
-                        } else {
-                            var104 = false;
-                        }
+                        var var104: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0 ? hxd.Key.isDown(var96) : false);
                         var var19: Bool;
                         if (!var104) {
                             var var108: Int;
@@ -5078,12 +4833,7 @@ class CustomGame extends Process {
                         if (!var19) {
                             var var120: Int;
                             var120 = parent2.get_bindings().third[12];
-                            var var21: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var120 >= 0) {
-                                var21 = hxd.Key.isDown(var120);
-                            } else {
-                                var21 = false;
-                            }
+                            var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var120 >= 0 ? hxd.Key.isDown(var120) : false);
                             var130 = var21;
                         } else {
                             var130 = true;
@@ -5106,12 +4856,7 @@ class CustomGame extends Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
                         var var197: Int;
                         var197 = parent3.get_bindings().primary[12];
-                        var var207: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var197 >= 0) {
-                            var207 = hxd.Key.isPressed(var197);
-                        } else {
-                            var207 = false;
-                        }
+                        var var207: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var197 >= 0 ? hxd.Key.isPressed(var197) : false);
                         var var221: Bool;
                         if (!var207) {
                             var var211: Int;
@@ -5127,12 +4872,7 @@ class CustomGame extends Process {
                         if (!var221) {
                             var var225: Int;
                             var225 = parent3.get_bindings().third[12];
-                            var var24: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var225 >= 0) {
-                                var24 = hxd.Key.isPressed(var225);
-                            } else {
-                                var24 = false;
-                            }
+                            var var24: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var225 >= 0 ? hxd.Key.isPressed(var225) : false);
                             var235 = var24;
                         } else {
                             var235 = true;
@@ -5167,12 +4907,7 @@ class CustomGame extends Process {
                     if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
                         var var399: Int;
                         var399 = parent4.get_bindings().primary[10];
-                        var var409: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0) {
-                            var409 = hxd.Key.isDown(var399);
-                        } else {
-                            var409 = false;
-                        }
+                        var var409: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0 ? hxd.Key.isDown(var399) : false);
                         var var423: Bool;
                         if (!var409) {
                             var var413: Int;
@@ -5188,12 +4923,7 @@ class CustomGame extends Process {
                         if (!var423) {
                             var var427: Int;
                             var427 = parent4.get_bindings().third[10];
-                            var var437: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var427 >= 0) {
-                                var437 = hxd.Key.isDown(var427);
-                            } else {
-                                var437 = false;
-                            }
+                            var var437: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var427 >= 0 ? hxd.Key.isDown(var427) : false);
                             var438 = var437;
                         } else {
                             var438 = true;
@@ -5216,12 +4946,7 @@ class CustomGame extends Process {
                     if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
                         var var507: Int;
                         var507 = parent5.get_bindings().primary[10];
-                        var var517: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0) {
-                            var517 = hxd.Key.isPressed(var507);
-                        } else {
-                            var517 = false;
-                        }
+                        var var517: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0 ? hxd.Key.isPressed(var507) : false);
                         var var531: Bool;
                         if (!var517) {
                             var var521: Int;
@@ -5237,12 +4962,7 @@ class CustomGame extends Process {
                         if (!var531) {
                             var var535: Int;
                             var535 = parent5.get_bindings().third[10];
-                            var var43: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var535 >= 0) {
-                                var43 = hxd.Key.isPressed(var535);
-                            } else {
-                                var43 = false;
-                            }
+                            var var43: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var535 >= 0 ? hxd.Key.isPressed(var535) : false);
                             var545 = var43;
                         } else {
                             var545 = true;
@@ -5274,12 +4994,7 @@ class CustomGame extends Process {
                 if (!parent6.padIsDown(parent6.get_bindings().padA[12]) && !parent6.padIsDown(parent6.get_bindings().padB[12]) && !parent6.padIsDown(parent6.get_bindings().padC[12])) {
                     var var725: Int;
                     var725 = parent6.get_bindings().primary[12];
-                    var var735: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var725 >= 0) {
-                        var735 = hxd.Key.isDown(var725);
-                    } else {
-                        var735 = false;
-                    }
+                    var var735: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var725 >= 0 ? hxd.Key.isDown(var725) : false);
                     var var749: Bool;
                     if (!var735) {
                         var var739: Int;
@@ -5295,12 +5010,7 @@ class CustomGame extends Process {
                     if (!var749) {
                         var var753: Int;
                         var753 = parent6.get_bindings().third[12];
-                        var var763: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var753 >= 0) {
-                            var763 = hxd.Key.isDown(var753);
-                        } else {
-                            var763 = false;
-                        }
+                        var var763: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var753 >= 0 ? hxd.Key.isDown(var753) : false);
                         var764 = var763;
                     } else {
                         var764 = true;
@@ -5324,12 +5034,7 @@ class CustomGame extends Process {
                     if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
                         var var826: Int;
                         var826 = parent7.get_bindings().primary[10];
-                        var var836: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var826 >= 0) {
-                            var836 = hxd.Key.isDown(var826);
-                        } else {
-                            var836 = false;
-                        }
+                        var var836: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var826 >= 0 ? hxd.Key.isDown(var826) : false);
                         var var849: Bool;
                         if (!var836) {
                             var var840: Int;
@@ -5345,12 +5050,7 @@ class CustomGame extends Process {
                         if (!var849) {
                             var var853: Int;
                             var853 = parent7.get_bindings().third[10];
-                            var var46: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0) {
-                                var46 = hxd.Key.isDown(var853);
-                            } else {
-                                var46 = false;
-                            }
+                            var var46: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0 ? hxd.Key.isDown(var853) : false);
                             var863 = var46;
                         } else {
                             var863 = true;
@@ -5391,12 +5091,7 @@ class CustomGame extends Process {
                 if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
                     var var944: Int;
                     var944 = parent8.get_bindings().primary[14];
-                    var var954: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var944 >= 0) {
-                        var954 = hxd.Key.isPressed(var944);
-                    } else {
-                        var954 = false;
-                    }
+                    var var954: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var944 >= 0 ? hxd.Key.isPressed(var944) : false);
                     var var968: Bool;
                     if (!var954) {
                         var var958: Int;
@@ -5412,12 +5107,7 @@ class CustomGame extends Process {
                     if (!var968) {
                         var var972: Int;
                         var972 = parent8.get_bindings().third[14];
-                        var var49: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var972 >= 0) {
-                            var49 = hxd.Key.isPressed(var972);
-                        } else {
-                            var49 = false;
-                        }
+                        var var49: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var972 >= 0 ? hxd.Key.isPressed(var972) : false);
                         var982 = var49;
                     } else {
                         var982 = true;
@@ -5445,12 +5135,7 @@ class CustomGame extends Process {
                     if (!parent9.padIsPressed(parent9.get_bindings().padA[23]) && !parent9.padIsPressed(parent9.get_bindings().padB[23]) && !parent9.padIsPressed(parent9.get_bindings().padC[23])) {
                         var var1054: Int;
                         var1054 = parent9.get_bindings().primary[23];
-                        var var1064: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1054 >= 0) {
-                            var1064 = hxd.Key.isPressed(var1054);
-                        } else {
-                            var1064 = false;
-                        }
+                        var var1064: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1054 >= 0 ? hxd.Key.isPressed(var1054) : false);
                         var var1077: Bool;
                         if (!var1064) {
                             var var1068: Int;
@@ -5466,12 +5151,7 @@ class CustomGame extends Process {
                         if (!var1077) {
                             var var1081: Int;
                             var1081 = parent9.get_bindings().third[23];
-                            var var55: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1081 >= 0) {
-                                var55 = hxd.Key.isPressed(var1081);
-                            } else {
-                                var55 = false;
-                            }
+                            var var55: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1081 >= 0 ? hxd.Key.isPressed(var1081) : false);
                             var1091 = var55;
                         } else {
                             var1091 = true;
@@ -5548,12 +5228,7 @@ class CustomGame extends Process {
                         if (!parent10.padIsPressed(parent10.get_bindings().padA[22]) && !parent10.padIsPressed(parent10.get_bindings().padB[22]) && !parent10.padIsPressed(parent10.get_bindings().padC[22])) {
                             var var1151: Int;
                             var1151 = parent10.get_bindings().primary[22];
-                            var var1161: Bool;
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1151 >= 0) {
-                                var1161 = hxd.Key.isPressed(var1151);
-                            } else {
-                                var1161 = false;
-                            }
+                            var var1161: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1151 >= 0 ? hxd.Key.isPressed(var1151) : false);
                             var var1174: Bool;
                             if (!var1161) {
                                 var var1165: Int;
@@ -5569,12 +5244,7 @@ class CustomGame extends Process {
                             if (!var1174) {
                                 var var1178: Int;
                                 var1178 = parent10.get_bindings().third[22];
-                                var var59: Bool;
-                                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1178 >= 0) {
-                                    var59 = hxd.Key.isPressed(var1178);
-                                } else {
-                                    var59 = false;
-                                }
+                                var var59: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1178 >= 0 ? hxd.Key.isPressed(var1178) : false);
                                 var1188 = var59;
                             } else {
                                 var1188 = true;
@@ -5651,12 +5321,7 @@ class CustomGame extends Process {
                             if (!parent11.padIsPressed(parent11.get_bindings().padA[16]) && !parent11.padIsPressed(parent11.get_bindings().padB[16]) && !parent11.padIsPressed(parent11.get_bindings().padC[16])) {
                                 var var1249: Int;
                                 var1249 = parent11.get_bindings().primary[16];
-                                var var1259: Bool;
-                                if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1249 >= 0) {
-                                    var1259 = hxd.Key.isPressed(var1249);
-                                } else {
-                                    var1259 = false;
-                                }
+                                var var1259: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1249 >= 0 ? hxd.Key.isPressed(var1249) : false);
                                 var var1272: Bool;
                                 if (!var1259) {
                                     var var1263: Int;
@@ -5672,12 +5337,7 @@ class CustomGame extends Process {
                                 if (!var1272) {
                                     var var1276: Int;
                                     var1276 = parent11.get_bindings().third[16];
-                                    var var61: Bool;
-                                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1276 >= 0) {
-                                        var61 = hxd.Key.isPressed(var1276);
-                                    } else {
-                                        var61 = false;
-                                    }
+                                    var var61: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1276 >= 0 ? hxd.Key.isPressed(var1276) : false);
                                     var1286 = var61;
                                 } else {
                                     var1286 = true;
@@ -5698,12 +5358,7 @@ class CustomGame extends Process {
                                 var var1303: CGPage;
                                 var1303 = CGPage.CGMain;
                                 this.curPage = var1303;
-                                var var1305: Int;
-                                if (var1303 == CGPage.CGMain) {
-                                    var1305 = this.curWidgetIdMain;
-                                } else {
-                                    var1305 = 0;
-                                }
+                                var var1305: Int = (var1303 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.curWidgetId = var1305;
                                 this.onResize();
                             }
@@ -5733,18 +5388,8 @@ class CustomGame extends Process {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 
@@ -5809,12 +5454,7 @@ class CustomGame extends Process {
     public static function __anon_36636(arg0: __ClosureCtx_23812, i: Int): Float {
         var cgDataPrctForge: Array<Float> = (switch (arg0) { case __ClosureCtx_23812.Ctx(__param, _): __param; }).cgData.prctForge;
         var var12: Int = (switch (arg0) { case __ClosureCtx_23812.Ctx(_, __param): __param; }) - 1;
-        var var7: Float;
-        if (i == -1) {
-            var7 = i;
-        } else {
-            var7 = i / 100.0;
-        }
+        var var7: Float = (i == -1 ? i : i / 100.0);
         cgDataPrctForge[var12] = var7;
         return var7;
     }
@@ -5865,12 +5505,7 @@ class CustomGame extends Process {
             if (!parent2.padIsPressed(parent2.get_bindings().padA[20]) && !parent2.padIsPressed(parent2.get_bindings().padB[20]) && !parent2.padIsPressed(parent2.get_bindings().padC[20])) {
                 var var67: Int;
                 var67 = parent2.get_bindings().primary[20];
-                var var75: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0) {
-                    var75 = hxd.Key.isPressed(var67);
-                } else {
-                    var75 = false;
-                }
+                var var75: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0 ? hxd.Key.isPressed(var67) : false);
                 var var19: Bool;
                 if (!var75) {
                     var var79: Int;
@@ -5886,12 +5521,7 @@ class CustomGame extends Process {
                 if (!var19) {
                     var var91: Int;
                     var91 = parent2.get_bindings().third[20];
-                    var var21: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var91 >= 0) {
-                        var21 = hxd.Key.isPressed(var91);
-                    } else {
-                        var21 = false;
-                    }
+                    var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var91 >= 0 ? hxd.Key.isPressed(var91) : false);
                     var101 = var21;
                 } else {
                     var101 = true;
@@ -5920,12 +5550,7 @@ class CustomGame extends Process {
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[21]) && !parent3.padIsPressed(parent3.get_bindings().padB[21]) && !parent3.padIsPressed(parent3.get_bindings().padC[21])) {
                     var var160: Int;
                     var160 = parent3.get_bindings().primary[21];
-                    var var170: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var160 >= 0) {
-                        var170 = hxd.Key.isPressed(var160);
-                    } else {
-                        var170 = false;
-                    }
+                    var var170: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var160 >= 0 ? hxd.Key.isPressed(var160) : false);
                     var var183: Bool;
                     if (!var170) {
                         var var174: Int;
@@ -5941,12 +5566,7 @@ class CustomGame extends Process {
                     if (!var183) {
                         var var187: Int;
                         var187 = parent3.get_bindings().third[21];
-                        var var28: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0) {
-                            var28 = hxd.Key.isPressed(var187);
-                        } else {
-                            var28 = false;
-                        }
+                        var var28: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0 ? hxd.Key.isPressed(var187) : false);
                         var197 = var28;
                     } else {
                         var197 = true;

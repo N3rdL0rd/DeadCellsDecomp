@@ -91,12 +91,7 @@ class TrainingKnight extends en.inter.Npc {
     }
 
     public function onCompleteProgress(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.incNpcProgress(this.npcId);
         this.onComplete();
     }
@@ -311,12 +306,7 @@ class TrainingKnight extends en.inter.Npc {
         var h: en.Hero = this._level.game.hero;
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var20: Int;
-            if (gameHero == null) {
-                var20 = this.dir;
-            } else {
-                var20 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var20: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var14: Bool;
             if (var20 != this.dir) {
                 var var36: Float;

@@ -182,12 +182,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 pt2.cx += this.dir;
                 var owner6: en.Hero;
                 owner6 = this.owner;
-                var var35: LevelMap;
-                if (owner6._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = owner6._level.map;
-                }
+                var var35: LevelMap = (owner6._level == null ? null : owner6._level.map);
                 var ptCx: Int;
                 ptCx = this.pt.cx;
                 var ptCy: Int;
@@ -195,12 +190,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 if (ptCx < 0 || ptCx >= var35.wid || ptCy < 0 || ptCy >= var35.hei || var35.collisions[ptCx + ptCy * var35.wid] & 1 != 0) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var var39: LevelMap;
-                    if (owner3._level == null) {
-                        var39 = null;
-                    } else {
-                        var39 = owner3._level.map;
-                    }
+                    var var39: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var ptCx2: Int;
                     ptCx2 = this.pt.cx;
                     var var135: Int;
@@ -212,12 +202,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     } else {
                         var owner4: en.Hero;
                         owner4 = this.owner;
-                        var var45: LevelMap;
-                        if (owner4._level == null) {
-                            var45 = null;
-                        } else {
-                            var45 = owner4._level.map;
-                        }
+                        var var45: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var ptCx3: Int;
                         ptCx3 = this.pt.cx;
                         var var162: Int;
@@ -234,12 +219,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 }
                 var owner7: en.Hero;
                 owner7 = this.owner;
-                var var185: LevelMap;
-                if (owner7._level == null) {
-                    var185 = null;
-                } else {
-                    var185 = owner7._level.map;
-                }
+                var var185: LevelMap = (owner7._level == null ? null : owner7._level.map);
                 var ptCx4: Int;
                 ptCx4 = this.pt.cx;
                 var var192: Int;
@@ -247,12 +227,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 if (!(ptCx4 < 0 || ptCx4 >= var185.wid || var192 < 0 || var192 >= var185.hei || var185.collisions[ptCx4 + var192 * var185.wid] & 1 != 0)) {
                     var owner8: en.Hero;
                     owner8 = this.owner;
-                    var var212: LevelMap;
-                    if (owner8._level == null) {
-                        var212 = null;
-                    } else {
-                        var212 = owner8._level.map;
-                    }
+                    var var212: LevelMap = (owner8._level == null ? null : owner8._level.map);
                     var ptCx5: Int;
                     ptCx5 = this.pt.cx;
                     var var219: Int;
@@ -264,12 +239,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     } else {
                         var owner5: en.Hero;
                         owner5 = this.owner;
-                        var var49: LevelMap;
-                        if (owner5._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = owner5._level.map;
-                        }
+                        var var49: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var ptCx6: Int;
                         ptCx6 = this.pt.cx;
                         var var248: Int;

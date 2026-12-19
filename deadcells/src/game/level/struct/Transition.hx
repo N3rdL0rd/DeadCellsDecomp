@@ -122,12 +122,7 @@ class Transition extends level.LevelStruct {
             super.createNode("Blacksmith", null, null, null).addBefore(super.getId("Collector"), null);
         } else {
             var userStory: tool.StoryManager = this.user.story;
-            var var66: Null<Int>;
-            if (userStory.counters.exists("sawForge")) {
-                var66 = userStory.counters.get("sawForge");
-            } else {
-                var66 = 0;
-            }
+            var var66: Null<Int> = (userStory.counters.exists("sawForge") ? userStory.counters.get("sawForge") : 0);
             if (var66 == 1) {
                 super.createNode("SmallBlacksmith", null, null, null).addAfter(super.getId("Collector"), null);
             }

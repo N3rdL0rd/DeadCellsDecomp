@@ -87,12 +87,7 @@ class HookChainSurvival extends Process {
             if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + k;
             }
-            var var93: LibGroup;
-            if (k == null) {
-                var93 = assetsGameElements.currentGroup;
-            } else {
-                var93 = assetsGameElements.groups.get(k);
-            }
+            var var93: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
             var var35: ((Int) -> Int) = (null == null ? Std.random : null);
             var var29: Int = var93.frames.length;
             var29 = var35(var93.frames.length);
@@ -549,29 +544,14 @@ class HookChainSurvival extends Process {
                 spLib2 = sp.lib;
                 var spGroupName: String;
                 spGroupName = sp.groupName;
-                var var491: LibGroup;
-                if (spGroupName == null) {
-                    var491 = spLib2.currentGroup;
-                } else {
-                    var491 = spLib2.groups.get(spGroupName);
-                }
+                var var491: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
                 sp.group = var491;
                 var spLib: SpriteLib;
                 spLib = sp.lib;
                 var spGroupName2: String;
                 spGroupName2 = sp.groupName;
-                var var494: LibGroup;
-                if (spGroupName2 == null) {
-                    var494 = spLib.currentGroup;
-                } else {
-                    var494 = spLib.groups.get(spGroupName2);
-                }
-                var var497: FrameData;
-                if (var494 == null) {
-                    var497 = null;
-                } else {
-                    var497 = var494.frames[grapplingFrame];
-                }
+                var var494: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
+                var var497: FrameData = (var494 == null ? null : var494.frames[grapplingFrame]);
                 sp.frameData = var497;
                 if (sp.frameData == null) {
                     throw 'Unknown frame: ${sp.groupName}($grapplingFrame)';

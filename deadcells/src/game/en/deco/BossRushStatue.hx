@@ -169,12 +169,7 @@ class BossRushStatue extends Entity {
     }
 
     public function updateSprites(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var statueState: tool.bossRush.BossRushData = var3.userStats.bossRushData;
         this.basement.setFrame(statueState.basement);
         this.basementFireLeft.set_visible(statueState.basement == 3);
@@ -217,27 +212,12 @@ class BossRushStatue extends Entity {
         if (!pant2.destroyed && pant2.lib != null && pant2.groupName != null) {
             var lib3: SpriteLib = pant2.lib;
             var groupName2: String = pant2.groupName;
-            var var92: LibGroup;
-            if (groupName2 == null) {
-                var92 = lib3.currentGroup;
-            } else {
-                var92 = lib3.groups.get(groupName2);
-            }
+            var var92: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             pant2.group = var92;
             var lib2: SpriteLib = pant2.lib;
             var groupName3: String = pant2.groupName;
-            var var95: LibGroup;
-            if (groupName3 == null) {
-                var95 = lib2.currentGroup;
-            } else {
-                var95 = lib2.groups.get(groupName3);
-            }
-            var var98: FrameData;
-            if (var95 == null) {
-                var98 = null;
-            } else {
-                var98 = var95.frames[0];
-            }
+            var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var98: FrameData = (var95 == null ? null : var95.frames[0]);
             pant2.frameData = var98;
             if (pant2.frameData == null) {
                 throw 'Unknown frame: ${pant2.groupName}(${0})';
@@ -303,27 +283,12 @@ class BossRushStatue extends Entity {
         if (!top2.destroyed && top2.lib != null && top2.groupName != null) {
             var lib4: SpriteLib = top2.lib;
             var groupName4: String = top2.groupName;
-            var var215: LibGroup;
-            if (groupName4 == null) {
-                var215 = lib4.currentGroup;
-            } else {
-                var215 = lib4.groups.get(groupName4);
-            }
+            var var215: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             top2.group = var215;
             var lib5: SpriteLib = top2.lib;
             var groupName5: String = top2.groupName;
-            var var220: LibGroup;
-            if (groupName5 == null) {
-                var220 = lib5.currentGroup;
-            } else {
-                var220 = lib5.groups.get(groupName5);
-            }
-            var var223: FrameData;
-            if (var220 == null) {
-                var223 = null;
-            } else {
-                var223 = var220.frames[0];
-            }
+            var var220: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+            var var223: FrameData = (var220 == null ? null : var220.frames[0]);
             top2.frameData = var223;
             if (top2.frameData == null) {
                 throw 'Unknown frame: ${top2.groupName}(${0})';

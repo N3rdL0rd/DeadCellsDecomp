@@ -43,52 +43,27 @@ class StoryManager implements hxbit.Serializable {
     public function onNewGame(gameSeed: Int): Void {
         var rseed: Rand = new Rand(gameSeed);
         this.plannedLores = [0, 1, 2, 4, 5, 7, 9];
-        var var11: User;
-        if (Main.ME != null) {
-            var11 = Main.ME.user;
-        } else {
-            var11 = null;
-        }
+        var var11: User = (Main.ME != null ? Main.ME.user : null);
         if (var11.itemMeta.hasUnlockedItem("KingDefault")) {
             this.counters.set("kingKilled", 1);
             this.counters.set("collectorKilled", 0);
         } else {
-            var var62: Null<Int>;
-            if (this.counters.exists("kickedBackByBerserk")) {
-                var62 = this.counters.get("kickedBackByBerserk");
-            } else {
-                var62 = 0;
-            }
+            var var62: Null<Int> = (this.counters.exists("kickedBackByBerserk") ? this.counters.get("kickedBackByBerserk") : 0);
             if (var62 == 1) {
                 this.counters.set("kingKilled", 0);
-                var var75: Null<Int>;
-                if (this.counters.exists("collectorKilled")) {
-                    var75 = this.counters.get("collectorKilled");
-                } else {
-                    var75 = 0;
-                }
+                var var75: Null<Int> = (this.counters.exists("collectorKilled") ? this.counters.get("collectorKilled") : 0);
                 if (var75 == 1) {
                     this.counters.set("collectorKilled", 0);
                     this.counters.set("collectorMet", 0);
                 }
             }
         }
-        var var93: Null<Int>;
-        if (this.counters.exists("kingKilled")) {
-            var93 = this.counters.get("kingKilled");
-        } else {
-            var93 = 0;
-        }
+        var var93: Null<Int> = (this.counters.exists("kingKilled") ? this.counters.get("kingKilled") : 0);
         var var111: User;
         var var113: Int;
         var var119: User;
         if (var93 != 1) {
-            var var103: Null<Int>;
-            if (this.counters.exists("kickedBackByBerserk")) {
-                var103 = this.counters.get("kickedBackByBerserk");
-            } else {
-                var103 = 0;
-            }
+            var var103: Null<Int> = (this.counters.exists("kickedBackByBerserk") ? this.counters.get("kickedBackByBerserk") : 0);
             if (var103 == 1) {
                 if (Main.ME != null) {
                     var111 = Main.ME.user;
@@ -124,12 +99,7 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function onLoadMainLevel(game: pr.Game, k: String): Void {
-        var var4: Null<Int>;
-        if (this.counters.exists("newGame")) {
-            var4 = this.counters.get("newGame");
-        } else {
-            var4 = 0;
-        }
+        var var4: Null<Int> = (this.counters.exists("newGame") ? this.counters.get("newGame") : 0);
         if (cast(var4, Int) >= 4 && cast(this.getNpcProgress(NpcId.Knight), Int) < 2) {
             this.setNpcProgress(NpcId.Knight, 2);
         }
@@ -163,12 +133,7 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function setBitFlag(id: String, slot: Int, value: Bool): Void {
-        var curValue: Null<Int>;
-        if (this.counters.exists(id)) {
-            curValue = this.counters.get(id);
-        } else {
-            curValue = 0;
-        }
+        var curValue: Null<Int> = (this.counters.exists(id) ? this.counters.get(id) : 0);
         var offsetValue: Int = (value ? 1 << slot : 0);
         var mask: Int = 16777215 - offsetValue;
         var newValue: Int = cast(curValue, Int) & mask | offsetValue;
@@ -298,20 +263,10 @@ class StoryManager implements hxbit.Serializable {
 
     public function cleanStoryData(): Void {
         if (this.storyDataVersion < 1) {
-            var var6: User;
-            if (Main.ME != null) {
-                var6 = Main.ME.user;
-            } else {
-                var6 = null;
-            }
+            var var6: User = (Main.ME != null ? Main.ME.user : null);
             var hasSeenLevel2: Bool = var6.userStats.hasSeenLevel("Throne");
             if (!hasSeenLevel2) {
-                var var21: User;
-                if (Main.ME != null) {
-                    var21 = Main.ME.user;
-                } else {
-                    var21 = null;
-                }
+                var var21: User = (Main.ME != null ? Main.ME.user : null);
                 if (!var21.userStats.hasSeenLevel("QueenArena")) {
                     this.counters.set("BankUnlockPopUp", 0);
                     this.counters.set("BRUnlockPopUp", 0);
@@ -320,12 +275,7 @@ class StoryManager implements hxbit.Serializable {
             this.storyDataVersion = 1;
         } else {
             if (this.storyDataVersion < 2) {
-                var var39: Null<Int>;
-                if (this.counters.exists("killedDookuBeast")) {
-                    var39 = this.counters.get("killedDookuBeast");
-                } else {
-                    var39 = 0;
-                }
+                var var39: Null<Int> = (this.counters.exists("killedDookuBeast") ? this.counters.get("killedDookuBeast") : 0);
                 if (var39 == 1 && cast(this.getNpcProgress(NpcId.AlucardNpc), Int) <= 2) {
                     this.counters.set("killedDookuBeast", 0);
                 }

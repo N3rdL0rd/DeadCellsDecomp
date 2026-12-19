@@ -64,20 +64,10 @@ class ItemSelector extends GridSelector {
         }
         return score;
     };
-        var var18: ((Dynamic, Dynamic) -> Int);
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = (__anon_6724).bind(var17, _, _);
-        }
+        var var18: ((Dynamic, Dynamic) -> Int) = (var17 == null ? null : (__anon_6724).bind(var17, _, _));
         items2.sort(var18);
         var items3: Array<String> = cast this.items;
-        var var27: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b) ? -1 : 1)) == null) {
-            var27 = null;
-        } else {
-            var27 = (__anon_6724).bind((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b) ? -1 : 1), _, _);
-        }
+        var var27: ((Dynamic, Dynamic) -> Int) = (((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b) ? -1 : 1)) == null ? null : (__anon_6724).bind((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b) ? -1 : 1), _, _));
         items3.sort(var27);
         super.initEntries(this.items.length);
         super.selectEntryAt(0, 0);
@@ -113,34 +103,19 @@ class ItemSelector extends GridSelector {
 
     public override function updateRightFlow(): Void {
         var rightFlow2: h2d.Flow = this.rightFlow;
-        var var16: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var16 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var16 = hxd.Window.getInstance().get_width();
-        }
+        var var16: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var17: Float = this.get_pixelScale() * 20.0;
         var var23: Int = Std.int(var16 * 0.5 + Std.int(var17));
         rightFlow2.posChanged = true;
         rightFlow2.x = var23;
         var rightFlow3: h2d.Flow = this.rightFlow;
-        var var30: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var30 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var30 = hxd.Window.getInstance().get_height();
-        }
+        var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var30 - this.itemDesc.hei;
         var var37: Int = Std.int(var34) >> 1;
         rightFlow3.posChanged = true;
         rightFlow3.y = var37;
         var itemDesc2: NewItemDesc = this.itemDesc;
-        var var13: tool.InventItem;
-        if (super.getEntryAt(this.curX, this.curY).isLocked) {
-            var13 = null;
-        } else {
-            var13 = this.getInventItem();
-        }
+        var var13: tool.InventItem = (super.getEntryAt(this.curX, this.curY).isLocked ? null : this.getInventItem());
         itemDesc2.setItem(var13);
     }
 
@@ -170,18 +145,8 @@ class ItemSelector extends GridSelector {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

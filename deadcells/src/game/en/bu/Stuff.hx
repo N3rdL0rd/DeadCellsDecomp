@@ -816,12 +816,7 @@ class Stuff extends en.Bullet {
             eSpr.rawTile.dy = var21.y;
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
             var parent2: Entity = this.parent;
-            var var100: Int;
-            if (e == null) {
-                var100 = parent2.dir;
-            } else {
-                var100 = ((e.cx + e.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
-            }
+            var var100: Int = (e == null ? parent2.dir : ((e.cx + e.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1));
             o.dx = var100;
             o.posChanged = true;
             o.x = ox + (oDir == 1 ? travDist : -travDist);

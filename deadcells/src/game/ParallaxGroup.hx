@@ -315,12 +315,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var addParallax: ((Int, Int, Int) -> Float) = (__lam0: Int, __lam1: Int, __lam2: Int) -> __anon_8445(__ClosureCtx_5692.Ctx(tiles, y, onAdd, randomAdditionalTile, scale, curWid, randomAdditionalTileIndex, dx, curX, this), __lam0, __lam1, __lam2);
         var fakeCurX: Null<Float> = curX[0];
         while (true) {
-            var var39: Bool;
-            if (dx > 0) {
-                var39 = cast(fakeCurX, Float) < cast(to, Float);
-            } else {
-                var39 = cast(fakeCurX, Float) < cast(to, Float);
-            }
+            var var39: Bool = (dx > 0 ? cast(fakeCurX, Float) < cast(to, Float) : cast(fakeCurX, Float) < cast(to, Float));
             if (!var39) {
                 break;
             }
@@ -449,12 +444,7 @@ class ParallaxGroup extends h2d.TileGroup {
 
     public static function __anon_8445(tiles: __ClosureCtx_5692, y: Int, onAdd: Int, randomAdditionalTile: Int): Float {
         var var25: Int = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, __param, _, _, _): __param; })[0];
-        var tile: h2d.Tile;
-        if (y == var25) {
-            tile = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, __param, _, _, _, _, _, _): __param; });
-        } else {
-            tile = (switch (tiles) { case __ClosureCtx_5692.Ctx(__param, _, _, _, _, _, _, _, _, _): __param; })[onAdd];
-        }
+        var tile: h2d.Tile = (y == var25 ? (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, __param, _, _, _, _, _, _): __param; }) : (switch (tiles) { case __ClosureCtx_5692.Ctx(__param, _, _, _, _, _, _, _, _, _): __param; })[onAdd]);
         (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, _, __param): __param; }).parallaxAdd(cast((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5692.Ctx(_, __param, _, _, _, _, _, _, _, _): __param; }), tile);
         if ((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, __param, _, _, _, _, _, _, _): __param; }) != null) {
             (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, __param, _, _, _, _, _, _, _): __param; })(cast((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5692.Ctx(_, __param, _, _, _, _, _, _, _, _): __param; }), onAdd);

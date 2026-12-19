@@ -41,12 +41,7 @@ class HomingSoul extends en.Bullet {
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target2: Entity = this.target;
-        var targetAng: Float;
-        if (target2 == null) {
-            targetAng = 0.0;
-        } else {
-            targetAng = Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var targetAng: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var var57: Float = -2.0 * Math.PI / 3.0;
         var var62: Float = 2.0 * Math.PI / 3.0;

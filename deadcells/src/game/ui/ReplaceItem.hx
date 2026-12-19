@@ -325,14 +325,9 @@ class ReplaceItem extends Process {
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var var100: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
-        var var2: Bool;
         var var8: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
-        if (arg0LiDesc.scrollableMask == null) {
-            var2 = false;
-        } else {
-            var2 = arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height;
-        }
+        var var2: Bool = (arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height);
         if (!var2) {
             var arg0RiDesc: NewItemDesc = this.riDesc;
             if (arg0RiDesc.scrollableMask == null) {
@@ -465,15 +460,10 @@ class ReplaceItem extends Process {
         }
         var _tween: Tween = tw2.create_(var121, var123, null, fbY + var493, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -495,24 +485,14 @@ class ReplaceItem extends Process {
         cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var39: (Void -> Float);
-        if (var38 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var38(), Float);
-        }
+        var var39: (Void -> Float) = (var38 == null ? null : () -> cast(var38(), Float));
         var var40: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
         var var41: ((Float) -> Void);
         var41 = var40;
         tw2.create_(var39, var41, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var148: (Void -> Dynamic) = () -> this.fb.y;
-        var var149: (Void -> Float);
-        if (var148 == null) {
-            var149 = null;
-        } else {
-            var149 = () -> cast(var148(), Float);
-        }
+        var var149: (Void -> Float) = (var148 == null ? null : () -> cast(var148(), Float));
         var var150: ((Dynamic) -> Void) = function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -521,12 +501,7 @@ class ReplaceItem extends Process {
         var var151: ((Float) -> Void);
         var151 = var150;
         var fbY: Float = this.fb.y;
-        var var157: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var157 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var157 = hxd.Window.getInstance().get_height();
-        }
+        var var157: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         tw3.create_(var149, var151, null, fbY - var157, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
@@ -750,12 +725,7 @@ class ReplaceItem extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var50: (Void -> Dynamic) = () -> this.niDesc.x;
-            var var214: (Void -> Float);
-            if (var50 == null) {
-                var214 = null;
-            } else {
-                var214 = () -> cast(var50(), Float);
-            }
+            var var214: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
             var var51: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         arg0NiDesc.posChanged = true;
@@ -771,12 +741,7 @@ class ReplaceItem extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var229: (Void -> Dynamic) = () -> this.liDesc.alpha;
-            var var230: (Void -> Float);
-            if (var229 == null) {
-                var230 = null;
-            } else {
-                var230 = () -> cast(var229(), Float);
-            }
+            var var230: (Void -> Float) = (var229 == null ? null : () -> cast(var229(), Float));
             var var231: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
             var var232: ((Float) -> Void);
             var232 = var231;
@@ -870,12 +835,7 @@ class ReplaceItem extends Process {
         var var89: Int = this.fb.get_innerHeight() >> 1;
         var var93: Float = this.get_pixelScale() * m;
         var var31: (Void -> Dynamic) = () -> this.arrowDown.y;
-        var var94: (Void -> Float);
-        if (var31 == null) {
-            var94 = null;
-        } else {
-            var94 = () -> cast(var31(), Float);
-        }
+        var var94: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
         var var32: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.posChanged = true;
@@ -889,12 +849,7 @@ class ReplaceItem extends Process {
         var _tween: Tween = tw2.create_(var94, var33, var34, var89 + var35, var36, ReplaceItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
         var var101: (Void -> Dynamic) = () -> this.arrowDown.alpha;
-        var var102: (Void -> Float);
-        if (var101 == null) {
-            var102 = null;
-        } else {
-            var102 = () -> cast(var101(), Float);
-        }
+        var var102: (Void -> Float) = (var101 == null ? null : () -> cast(var101(), Float));
         var var103: ((Dynamic) -> Void) = (_setV) -> this.arrowDown.alpha = cast(_setV, Float);
         var var104: ((Float) -> Void);
         var104 = var103;
@@ -1151,12 +1106,7 @@ class ReplaceItem extends Process {
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var338: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var338 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var338 = hxd.Window.getInstance().get_width();
-        }
+        var var338: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var344: Float = Std.int(var338 - wid) >> 1;
         var var351: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.posChanged = true;
@@ -1657,12 +1607,7 @@ class ReplaceItem extends Process {
             if (var452) {
                 var niDesc2: NewItemDesc;
                 niDesc2 = this.niDesc;
-                var var453: Bool;
-                if (niDesc2.scrollableMask == null) {
-                    var453 = false;
-                } else {
-                    var453 = niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
-                }
+                var var453: Bool = (niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height);
                 if (var453) {
                     var scrollableContent2: h2d.Layers;
                     scrollableContent2 = niDesc2.scrollableContent;
@@ -1689,12 +1634,7 @@ class ReplaceItem extends Process {
                 }
                 var liDesc2: NewItemDesc;
                 liDesc2 = this.liDesc;
-                var var488: Bool;
-                if (liDesc2.scrollableMask == null) {
-                    var488 = false;
-                } else {
-                    var488 = liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height;
-                }
+                var var488: Bool = (liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height);
                 if (var488) {
                     var scrollableContent5: h2d.Layers;
                     scrollableContent5 = liDesc2.scrollableContent;
@@ -1721,12 +1661,7 @@ class ReplaceItem extends Process {
                 }
                 var riDesc2: NewItemDesc;
                 riDesc2 = this.riDesc;
-                var var524: Bool;
-                if (riDesc2.scrollableMask == null) {
-                    var524 = false;
-                } else {
-                    var524 = riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height;
-                }
+                var var524: Bool = (riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height);
                 if (var524) {
                     var scrollableContent8: h2d.Layers;
                     scrollableContent8 = riDesc2.scrollableContent;
@@ -2184,12 +2119,7 @@ class ReplaceItem extends Process {
             if (var932) {
                 var niDesc3: NewItemDesc;
                 niDesc3 = this.niDesc;
-                var var935: Bool;
-                if (niDesc3.scrollableMask == null) {
-                    var935 = false;
-                } else {
-                    var935 = niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
-                }
+                var var935: Bool = (niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height);
                 if (var935) {
                     var scrollableContent11: h2d.Layers;
                     scrollableContent11 = niDesc3.scrollableContent;
@@ -2216,12 +2146,7 @@ class ReplaceItem extends Process {
                 }
                 var liDesc3: NewItemDesc;
                 liDesc3 = this.liDesc;
-                var var971: Bool;
-                if (liDesc3.scrollableMask == null) {
-                    var971 = false;
-                } else {
-                    var971 = liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height;
-                }
+                var var971: Bool = (liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height);
                 if (var971) {
                     var scrollableContent14: h2d.Layers;
                     scrollableContent14 = liDesc3.scrollableContent;
@@ -2248,12 +2173,7 @@ class ReplaceItem extends Process {
                 }
                 var riDesc3: NewItemDesc;
                 riDesc3 = this.riDesc;
-                var var1007: Bool;
-                if (riDesc3.scrollableMask == null) {
-                    var1007 = false;
-                } else {
-                    var1007 = riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height;
-                }
+                var var1007: Bool = (riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height);
                 if (var1007) {
                     var scrollableContent17: h2d.Layers;
                     scrollableContent17 = riDesc3.scrollableContent;
@@ -2521,12 +2441,7 @@ class ReplaceItem extends Process {
                                     if (!var1297) {
                                         var var1301: Int;
                                         var1301 = parent2.get_bindings().third[11];
-                                        var var70: Bool;
-                                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1301 >= 0) {
-                                            var70 = hxd.Key.isPressed(var1301);
-                                        } else {
-                                            var70 = false;
-                                        }
+                                        var var70: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1301 >= 0 ? hxd.Key.isPressed(var1301) : false);
                                         var1311 = var70;
                                     } else {
                                         var1311 = true;
@@ -2544,12 +2459,7 @@ class ReplaceItem extends Process {
                     } else {
                         var59 = false;
                     }
-                    var var1331: NewItemDesc;
-                    if (var59) {
-                        var1331 = this.liDesc;
-                    } else {
-                        var1331 = this.riDesc;
-                    }
+                    var var1331: NewItemDesc = (var59 ? this.liDesc : this.riDesc);
                     this.select(var1331, false);
                 } else {
                     if (this.curDesc == this.liDesc) {
@@ -2588,12 +2498,7 @@ class ReplaceItem extends Process {
                                         if (!var1393) {
                                             var var1397: Int;
                                             var1397 = parent3.get_bindings().third[13];
-                                            var var1407: Bool;
-                                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1397 >= 0) {
-                                                var1407 = hxd.Key.isPressed(var1397);
-                                            } else {
-                                                var1407 = false;
-                                            }
+                                            var var1407: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1397 >= 0 ? hxd.Key.isPressed(var1397) : false);
                                             var1408 = var1407;
                                         } else {
                                             var1408 = true;
@@ -2628,12 +2533,7 @@ class ReplaceItem extends Process {
                                 if (!parent4.padIsPressed(parent4.get_bindings().padA[11]) && !parent4.padIsPressed(parent4.get_bindings().padB[11]) && !parent4.padIsPressed(parent4.get_bindings().padC[11])) {
                                     var var1474: Int;
                                     var1474 = parent4.get_bindings().primary[11];
-                                    var var1484: Bool;
-                                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1474 >= 0) {
-                                        var1484 = hxd.Key.isPressed(var1474);
-                                    } else {
-                                        var1484 = false;
-                                    }
+                                    var var1484: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1474 >= 0 ? hxd.Key.isPressed(var1474) : false);
                                     var var1498: Bool;
                                     if (!var1484) {
                                         var var1488: Int;
@@ -2649,12 +2549,7 @@ class ReplaceItem extends Process {
                                     if (!var1498) {
                                         var var1502: Int;
                                         var1502 = parent4.get_bindings().third[11];
-                                        var var71: Bool;
-                                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1502 >= 0) {
-                                            var71 = hxd.Key.isPressed(var1502);
-                                        } else {
-                                            var71 = false;
-                                        }
+                                        var var71: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1502 >= 0 ? hxd.Key.isPressed(var1502) : false);
                                         var1512 = var71;
                                     } else {
                                         var1512 = true;

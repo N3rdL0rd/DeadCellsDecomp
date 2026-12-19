@@ -338,12 +338,7 @@ class IceArmor extends Power {
                                     if (var40 != String) {
                                         var141 = 0.0;
                                     } else {
-                                        var var52: String;
-                                        if (propsPower == null) {
-                                            var52 = null;
-                                        } else {
-                                            var52 = Std.string(propsPower);
-                                        }
+                                        var var52: String = (propsPower == null ? null : Std.string(propsPower));
                                         var141 = cast(Std.parseInt("0x" + var52.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -364,12 +359,7 @@ class IceArmor extends Power {
                                             }
                                             var var180: Float;
                                             var180 = var157 * var163;
-                                            var var193: Float;
-                                            if (Type.typeof(var43[0]) == Type.ValueType.TInt) {
-                                                var193 = Std.int((var180 > 0.0 ? var180 + 0.5 : (var180 < 0.0 ? var180 - 0.5 : 0.0)));
-                                            } else {
-                                                var193 = var180;
-                                            }
+                                            var var193: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var180 > 0.0 ? var180 + 0.5 : (var180 < 0.0 ? var180 - 0.5 : 0.0))) : var180);
                                             var141 = var193;
                                         } else {
                                             var141 = var43[0];

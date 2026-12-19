@@ -43,36 +43,16 @@ class LavaGiant extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "lavaBg", cast 0, cast 0, Const.DP_FOREGROUND, null, null, null);
-        var var14: LevelMap;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var14 = this._level.map;
-        }
+        var var14: LevelMap = (this._level == null ? null : this._level.map);
         var var41: Null<Int>;
         if (var14 != null) {
-            var var34: LevelMap;
-            if (this._level == null) {
-                var34 = null;
-            } else {
-                var34 = this._level.map;
-            }
+            var var34: LevelMap = (this._level == null ? null : this._level.map);
             if (var34.biome != null) {
-                var var37: LevelMap;
-                if (this._level == null) {
-                    var37 = null;
-                } else {
-                    var37 = this._level.map;
-                }
+                var var37: LevelMap = (this._level == null ? null : this._level.map);
                 if (var37.biome.lavaBg == null) {
                     var41 = 9115141;
                 } else {
-                    var var43: LevelMap;
-                    if (this._level == null) {
-                        var43 = null;
-                    } else {
-                        var43 = this._level.map;
-                    }
+                    var var43: LevelMap = (this._level == null ? null : this._level.map);
                     var41 = var43.biome.lavaBg;
                 }
             } else {
@@ -105,36 +85,16 @@ class LavaGiant extends en.LevelTrap {
         }
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_FOREGROUND);
-        var var88: LevelMap;
-        if (this._level == null) {
-            var88 = null;
-        } else {
-            var88 = this._level.map;
-        }
+        var var88: LevelMap = (this._level == null ? null : this._level.map);
         var var100: Null<Int>;
         if (var88 != null) {
-            var var91: LevelMap;
-            if (this._level == null) {
-                var91 = null;
-            } else {
-                var91 = this._level.map;
-            }
+            var var91: LevelMap = (this._level == null ? null : this._level.map);
             if (var91.biome != null) {
-                var var95: LevelMap;
-                if (this._level == null) {
-                    var95 = null;
-                } else {
-                    var95 = this._level.map;
-                }
+                var var95: LevelMap = (this._level == null ? null : this._level.map);
                 if (var95.biome.lavaBg == null) {
                     var100 = 16567075;
                 } else {
-                    var var102: LevelMap;
-                    if (this._level == null) {
-                        var102 = null;
-                    } else {
-                        var102 = this._level.map;
-                    }
+                    var var102: LevelMap = (this._level == null ? null : this._level.map);
                     var100 = var102.biome.lavaSurface;
                 }
             } else {
@@ -257,20 +217,10 @@ class LavaGiant extends en.LevelTrap {
         spr6.y = (this.cy - this.overflowTarget * this.overflowCoeff) * 24.0;
         var surface2: HSprite = this.surface;
         surface2.posChanged = true;
-        var var231: Float;
-        if (this.spr != null) {
-            var231 = this.spr.x;
-        } else {
-            var231 = (this.cx + this.xr) * 24.0;
-        }
+        var var231: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         surface2.x = var231;
         surface2.posChanged = true;
-        var var240: Float;
-        if (this.spr != null) {
-            var240 = this.spr.y;
-        } else {
-            var240 = (this.cy + this.yr) * 24.0;
-        }
+        var var240: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         surface2.y = var240;
         var surface3: HSprite = this.surface;
         var var249: Int = this.cwid * 24;
@@ -314,18 +264,8 @@ class LavaGiant extends en.LevelTrap {
         surface3.scaleX = var249 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
-            var var370: Float;
-            if (this.spr != null) {
-                var370 = this.spr.x;
-            } else {
-                var370 = (this.cx + this.xr) * 24.0;
-            }
-            var var378: Float;
-            if (this.spr != null) {
-                var378 = this.spr.y;
-            } else {
-                var378 = (this.cy + this.yr) * 24.0;
-            }
+            var var370: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var378: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fx2.lavaGiant(var370, var378, this.cwid * 24, this.chei * 24);
         }
     }

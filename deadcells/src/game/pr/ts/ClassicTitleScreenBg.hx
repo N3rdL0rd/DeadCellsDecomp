@@ -846,12 +846,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         i = 0;
         while (i < 9) {
             i++;
-            var var201: Float;
-            if (Std.random(2) == 0) {
-                var201 = Math.random() * 0.6;
-            } else {
-                var201 = 0.8 + Math.random() * 0.19999999999999996;
-            }
+            var var201: Float = (Std.random(2) == 0 ? Math.random() * 0.6 : 0.8 + Math.random() * 0.19999999999999996);
             z = Math.random();
             p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", 0.0, 0.0, null, null)), var201 * 800.0, 431.0 + (1.0 - z) * 66.0, false, null, null);
             var pT2: h2d.Tile = p.t;

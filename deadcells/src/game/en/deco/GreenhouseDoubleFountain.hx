@@ -65,12 +65,7 @@ class GreenhouseDoubleFountain extends en.Deco {
             hSprite.smooth = null;
         }
         var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: xmin, y: ymin, speed: speed, cont: cont, water: bitmap, spec: hSprite };
-        var var87: Float;
-        if (this.spr != null) {
-            var87 = this.spr.x;
-        } else {
-            var87 = (this.cx + this.xr) * 24.0;
-        }
+        var var87: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var pivotCenterFactorX: Float = this.spr.pivot.centerFactorX;
         var spr2: HSprite = this.spr;
         var var45: h2d.col.IPoint;
@@ -111,12 +106,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         spr2.rawTile.dx = var45.x;
         spr2.rawTile.dy = var45.y;
         var baseX: Float = var87 - pivotCenterFactorX * spr2.rawTile.width;
-        var var163: Float;
-        if (this.spr != null) {
-            var163 = this.spr.y;
-        } else {
-            var163 = (this.cy + this.yr) * 24.0;
-        }
+        var var163: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: HSprite = this.spr;
         var var191: h2d.col.IPoint;
@@ -157,12 +147,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         spr3.rawTile.dx = var191.x;
         spr3.rawTile.dy = var191.y;
         var baseY: Float = var163 - pivotCenterFactorY * spr3.rawTile.height;
-        var var56: LevelMap;
-        if (this._level == null) {
-            var56 = null;
-        } else {
-            var56 = this._level.map;
-        }
+        var var56: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = var56.biome.water;
         var posX: Float = baseX + w.x;
         var posY: Float = baseY + w.y;
@@ -265,13 +250,8 @@ class GreenhouseDoubleFountain extends en.Deco {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Float;
         var x: Float;
-        if (this.spr != null) {
-            var2 = this.spr.x;
-        } else {
-            var2 = (this.cx + this.xr) * 24.0;
-        }
+        var var2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var pivotCenterFactorX: Float = this.spr.pivot.centerFactorX;
         var spr2: HSprite = this.spr;
         var var18: h2d.col.IPoint;
@@ -310,12 +290,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         spr2.rawTile.dx = var18.x;
         spr2.rawTile.dy = var18.y;
         var baseX: Float = var2 - pivotCenterFactorX * spr2.rawTile.width;
-        var var132: Float;
-        if (this.spr != null) {
-            var132 = this.spr.y;
-        } else {
-            var132 = (this.cy + this.yr) * 24.0;
-        }
+        var var132: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: HSprite = this.spr;
         var var161: h2d.col.IPoint;

@@ -133,16 +133,11 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
@@ -301,15 +296,10 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> (this).rayOfLight.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (_setV) -> (this).rayOfLight.alpha = cast(_setV, Float);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.75, cast 1000);
@@ -319,15 +309,10 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> (this).blackBg.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (_setV) -> (this).blackBg.alpha = cast(_setV, Float);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 1.0, cast 1000);
@@ -434,29 +419,19 @@ class EndCollectorPostSmash extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hom, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> this.rayOfLight.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (_setV) -> this.rayOfLight.alpha = cast(_setV, Float);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.0, 300.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> this.blackBg.alpha;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (_setV) -> this.blackBg.alpha = cast(_setV, Float);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(curLevelTw, var7, var9, null, 0.0, 300.0);
@@ -481,15 +456,10 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = (this).tw;
         var var3: (Void -> Dynamic) = () -> (this).endMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> (this).endMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, cast 3000);
@@ -599,19 +569,9 @@ class EndCollectorPostSmash extends GameCinematic {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             var endMask2: h2d.Graphics = this.endMask;
-            var var19: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var19 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var19 = hxd.Window.getInstance().get_width();
-            }
+            var var19: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var13: Float = var19;
-            var var24: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var24 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var24 = hxd.Window.getInstance().get_height();
-            }
+            var var24: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             endMask2.drawRect(0.0, 0.0, var13, var24);
             this.endMask.endFill();
         }

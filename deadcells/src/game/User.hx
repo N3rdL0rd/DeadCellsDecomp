@@ -164,12 +164,7 @@ class User implements hxbit.Serializable {
     public function getDailyRewards(): Array<String> {
         var out: Array<String> = ([] : Array<String>);
         var copy2: Array<{ var item: String; var step: Int; }> = cast (cast (Data.dailyReward.all)).copy();
-        var var12: ((Dynamic, Dynamic) -> Int);
-        if (((var0, var1) -> var0.step - var1.step) == null) {
-            var12 = null;
-        } else {
-            var12 = (var0, var1) -> var0.step - var1.step;
-        }
+        var var12: ((Dynamic, Dynamic) -> Int) = (((var0, var1) -> var0.step - var1.step) == null ? null : (var0, var1) -> var0.step - var1.step);
         copy2.sort(var12);
         for (dr in copy2) {
             if (this.itemMeta.hasUnlockedItem(dr.item) || this.userStats.dailyRunWon + 1 < dr.step) {
@@ -182,12 +177,7 @@ class User implements hxbit.Serializable {
 
     public function getNextStepDailyReward(): Null<Int> {
         var copy2: Array<{ var item: String; var step: Int; }> = cast (cast (Data.dailyReward.all)).copy();
-        var var9: ((Dynamic, Dynamic) -> Int);
-        if (((var0, var1) -> var0.step - var1.step) == null) {
-            var9 = null;
-        } else {
-            var9 = (var0, var1) -> var0.step - var1.step;
-        }
+        var var9: ((Dynamic, Dynamic) -> Int) = (((var0, var1) -> var0.step - var1.step) == null ? null : (var0, var1) -> var0.step - var1.step);
         copy2.sort(var9);
         for (dr in copy2) {
             if (this.itemMeta.hasRevealedItem(dr.item)) {
@@ -377,12 +367,7 @@ class User implements hxbit.Serializable {
         if (all.length == 0) {
             return null;
         }
-        var var23: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance)) == null) {
-            var23 = null;
-        } else {
-            var23 = (a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance);
-        }
+        var var23: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance)) == null ? null : (a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance));
         all.sort(var23);
         return all[0].item;
     }
@@ -650,24 +635,14 @@ class User implements hxbit.Serializable {
                 var4 = this.itemMeta.getDeathMoneyRetrieval(this.mainGame.data.cgData.numSaveMoney);
                 var dataMoney: Int;
                 dataMoney = this.mainGame.data.money;
-                var var11: Int;
-                if (var4 < dataMoney) {
-                    var11 = var4;
-                } else {
-                    var11 = dataMoney;
-                }
+                var var11: Int = (var4 < dataMoney ? var4 : dataMoney);
                 this.deathMoney = var11;
             } else {
                 var deathMoneyRetrieval: Int;
                 deathMoneyRetrieval = this.itemMeta.getDeathMoneyRetrieval();
                 var dataMoney2: Int;
                 dataMoney2 = this.mainGame.data.money;
-                var var36: Int;
-                if (deathMoneyRetrieval < dataMoney2) {
-                    var36 = deathMoneyRetrieval;
-                } else {
-                    var36 = dataMoney2;
-                }
+                var var36: Int = (deathMoneyRetrieval < dataMoney2 ? deathMoneyRetrieval : dataMoney2);
                 this.deathMoney = var36;
             }
         }

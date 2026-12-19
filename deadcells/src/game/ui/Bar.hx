@@ -253,27 +253,12 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
             var lib3: SpriteLib = icon2.lib;
             var groupName2: String = icon2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             icon2.group = var17;
             var lib2: SpriteLib = icon2.lib;
             var groupName3: String = icon2.groupName;
-            var var56: LibGroup;
-            if (groupName3 == null) {
-                var56 = lib2.currentGroup;
-            } else {
-                var56 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var56 == null) {
-                var22 = null;
-            } else {
-                var22 = var56.frames[0];
-            }
+            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var56 == null ? null : var56.frames[0]);
             icon2.frameData = var22;
             if (icon2.frameData == null) {
                 throw 'Unknown frame: ${icon2.groupName}(${0})';
@@ -330,27 +315,12 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
             var lib3: SpriteLib = icon2.lib;
             var groupName2: String = icon2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             icon2.group = var17;
             var lib2: SpriteLib = icon2.lib;
             var groupName3: String = icon2.groupName;
-            var var56: LibGroup;
-            if (groupName3 == null) {
-                var56 = lib2.currentGroup;
-            } else {
-                var56 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var56 == null) {
-                var22 = null;
-            } else {
-                var22 = var56.frames[0];
-            }
+            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var56 == null ? null : var56.frames[0]);
             icon2.frameData = var22;
             if (icon2.frameData == null) {
                 throw 'Unknown frame: ${icon2.groupName}(${0})';

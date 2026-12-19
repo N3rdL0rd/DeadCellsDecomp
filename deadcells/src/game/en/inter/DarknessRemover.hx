@@ -37,12 +37,7 @@ class DarknessRemover extends en.Interactive {
         this.baseWeight = 0.0;
         this.active = this.permanent;
         this.depleted = false;
-        var var26: Float;
-        if (r == null) {
-            var26 = (cast 8) * 24.0 * (0.9 + Math.random() * 0.20000000000000007);
-        } else {
-            var26 = cast(r, Float) * 24.0;
-        }
+        var var26: Float = (r == null ? (cast 8) * 24.0 * (0.9 + Math.random() * 0.20000000000000007) : cast(r, Float) * 24.0);
         this.maxRadius = var26;
         this.onScreenPadding = 300;
     }
@@ -255,27 +250,12 @@ class DarknessRemover extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var59: LibGroup;
-            if (groupName2 == null) {
-                var59 = lib3.currentGroup;
-            } else {
-                var59 = lib3.groups.get(groupName2);
-            }
+            var var59: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var59;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var61: LibGroup;
-            if (groupName3 == null) {
-                var61 = lib2.currentGroup;
-            } else {
-                var61 = lib2.groups.get(groupName3);
-            }
-            var var64: FrameData;
-            if (var61 == null) {
-                var64 = null;
-            } else {
-                var64 = var61.frames[0];
-            }
+            var var61: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var64: FrameData = (var61 == null ? null : var61.frames[0]);
             spr2.frameData = var64;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -711,12 +691,7 @@ class DarknessRemover extends en.Interactive {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var29 = false;
                     } else {
-                        var var28: LevelMap;
-                        if (this._level == null) {
-                            var28 = null;
-                        } else {
-                            var28 = this._level.map;
-                        }
+                        var var28: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -787,12 +762,7 @@ class DarknessRemover extends en.Interactive {
                             var40 = var193;
                             var var41: Int;
                             var41 = var206;
-                            var var209: LevelMap;
-                            if (this._level == null) {
-                                var209 = null;
-                            } else {
-                                var209 = this._level.map;
-                            }
+                            var var209: LevelMap = (this._level == null ? null : this._level.map);
                             var var32: LevelMap;
                             var var47: Bool;
                             if (var171 >= 0 && var171 < var209.wid && var184 >= 0 && var184 < var209.hei) {
@@ -862,12 +832,7 @@ class DarknessRemover extends en.Interactive {
                             }
                             var var49: Bool;
                             if (!var47) {
-                                var var295: LevelMap;
-                                if (this._level == null) {
-                                    var295 = null;
-                                } else {
-                                    var295 = this._level.map;
-                                }
+                                var var295: LevelMap = (this._level == null ? null : this._level.map);
                                 var var297: Int;
                                 var297 = cast(null, Int);
                                 var wid6: Int;
@@ -882,12 +847,7 @@ class DarknessRemover extends en.Interactive {
                                     var var50: SpotFlags;
                                     var50 = var295.fastSpots[var300];
                                     if (var50 != null) {
-                                        var var307: Int;
-                                        if (var297 > 31) {
-                                            var307 = var50.high;
-                                        } else {
-                                            var307 = var50.low;
-                                        }
+                                        var var307: Int = (var297 > 31 ? var50.high : var50.low);
                                         var49 = var307 & 1 << var297 != 0;
                                     } else {
                                         var49 = false;
@@ -898,12 +858,7 @@ class DarknessRemover extends en.Interactive {
                             }
                             var var423: Bool;
                             if (var49) {
-                                var var313: LevelMap;
-                                if (this._level == null) {
-                                    var313 = null;
-                                } else {
-                                    var313 = this._level.map;
-                                }
+                                var var313: LevelMap = (this._level == null ? null : this._level.map);
                                 var var45: LevelMap;
                                 var var51: Bool;
                                 if (var193 >= 0 && var193 < var313.wid && var206 >= 0 && var206 < var313.hei) {
@@ -973,12 +928,7 @@ class DarknessRemover extends en.Interactive {
                                 }
                                 var var52: Bool;
                                 if (!var51) {
-                                    var var404: LevelMap;
-                                    if (this._level == null) {
-                                        var404 = null;
-                                    } else {
-                                        var404 = this._level.map;
-                                    }
+                                    var var404: LevelMap = (this._level == null ? null : this._level.map);
                                     var var406: Int;
                                     var406 = cast(null, Int);
                                     var wid9: Int;
@@ -993,12 +943,7 @@ class DarknessRemover extends en.Interactive {
                                         var var414: SpotFlags;
                                         var414 = var404.fastSpots[var409];
                                         if (var414 != null) {
-                                            var var418: Int;
-                                            if (var406 > 31) {
-                                                var418 = var414.high;
-                                            } else {
-                                                var418 = var414.low;
-                                            }
+                                            var var418: Int = (var406 > 31 ? var414.high : var414.low);
                                             var52 = var418 & 1 << var406 != 0;
                                         } else {
                                             var52 = false;
@@ -1058,12 +1003,7 @@ class DarknessRemover extends en.Interactive {
                                     var var59: Int;
                                     var59 = var40 + 1;
                                     for (var444 in var207...var59) {
-                                        var var446: LevelMap;
-                                        if (this._level == null) {
-                                            var446 = null;
-                                        } else {
-                                            var446 = this._level.map;
-                                        }
+                                        var var446: LevelMap = (this._level == null ? null : this._level.map);
                                         var var479: LevelMap;
                                         var var65: Bool;
                                         if (var56 >= 0 && var56 < var446.wid && var444 >= 0 && var444 < var446.hei) {
@@ -1133,12 +1073,7 @@ class DarknessRemover extends en.Interactive {
                                         }
                                         var var67: Bool;
                                         if (!var65) {
-                                            var var533: LevelMap;
-                                            if (this._level == null) {
-                                                var533 = null;
-                                            } else {
-                                                var533 = this._level.map;
-                                            }
+                                            var var533: LevelMap = (this._level == null ? null : this._level.map);
                                             var var535: Int;
                                             var535 = cast(null, Int);
                                             var wid11: Int;
@@ -1153,12 +1088,7 @@ class DarknessRemover extends en.Interactive {
                                                 var var543: SpotFlags;
                                                 var543 = var533.fastSpots[var538];
                                                 if (var543 != null) {
-                                                    var var547: Int;
-                                                    if (var535 > 31) {
-                                                        var547 = var543.high;
-                                                    } else {
-                                                        var547 = var543.low;
-                                                    }
+                                                    var var547: Int = (var535 > 31 ? var543.high : var543.low);
                                                     var67 = var547 & 1 << var535 != 0;
                                                 } else {
                                                     var67 = false;
@@ -1183,12 +1113,7 @@ class DarknessRemover extends en.Interactive {
                                     var var559: Int;
                                     var559 = var40 + 1;
                                     for (var560 in var207...var559) {
-                                        var var562: LevelMap;
-                                        if (this._level == null) {
-                                            var562 = null;
-                                        } else {
-                                            var562 = this._level.map;
-                                        }
+                                        var var562: LevelMap = (this._level == null ? null : this._level.map);
                                         var var598: LevelMap;
                                         var var653: Bool;
                                         if (var560 >= 0 && var560 < var562.wid && var56 >= 0 && var56 < var562.hei) {
@@ -1258,12 +1183,7 @@ class DarknessRemover extends en.Interactive {
                                         }
                                         var var663: Bool;
                                         if (!var653) {
-                                            var var655: LevelMap;
-                                            if (this._level == null) {
-                                                var655 = null;
-                                            } else {
-                                                var655 = this._level.map;
-                                            }
+                                            var var655: LevelMap = (this._level == null ? null : this._level.map);
                                             var var657: Int;
                                             var657 = cast(null, Int);
                                             var wid14: Int;
@@ -1278,12 +1198,7 @@ class DarknessRemover extends en.Interactive {
                                                 var var666: SpotFlags;
                                                 var666 = var655.fastSpots[var660];
                                                 if (var666 != null) {
-                                                    var var670: Int;
-                                                    if (var657 > 31) {
-                                                        var670 = var666.high;
-                                                    } else {
-                                                        var670 = var666.low;
-                                                    }
+                                                    var var670: Int = (var657 > 31 ? var666.high : var666.low);
                                                     var663 = var670 & 1 << var657 != 0;
                                                 } else {
                                                     var663 = false;
@@ -1316,12 +1231,7 @@ class DarknessRemover extends en.Interactive {
                             var682 = var193;
                             var var683: Int;
                             var683 = var206;
-                            var var68: ((Int, Int) -> Bool);
-                            if (false) {
-                                var68 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var68 = this.isPositionEmpty;
-                            }
+                            var var68: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var68(var171, var184) && var68(var193, var206)) {
                                 var var687: Int;
                                 var687 = var206 - var184;
@@ -1530,12 +1440,7 @@ class DarknessRemover extends en.Interactive {
                     e.reduceDarkness(0.2);
                 }
             }
-            var var845: LevelMap;
-            if (this._level == null) {
-                var845 = null;
-            } else {
-                var845 = this._level.map;
-            }
+            var var845: LevelMap = (this._level == null ? null : this._level.map);
             var var71: Null<Int> = 3;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var845.infos.flagsProps;
             var var856: Bool;
@@ -1575,12 +1480,7 @@ class DarknessRemover extends en.Interactive {
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
-                var var938: LevelMap;
-                if (this._level == null) {
-                    var938 = null;
-                } else {
-                    var938 = this._level.map;
-                }
+                var var938: LevelMap = (this._level == null ? null : this._level.map);
                 var var95: Null<Int>;
                 var95 = 3;
                 var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };

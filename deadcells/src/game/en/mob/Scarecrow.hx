@@ -306,19 +306,9 @@ class Scarecrow extends en.Mob {
             }
         }
         var t: Float = var46 / 60.0;
-        var dps: Float;
-        if (t < 1.0) {
-            dps = this.totalDmg;
-        } else {
-            dps = this.totalDmg / t;
-        }
+        var dps: Float = (t < 1.0 ? this.totalDmg : this.totalDmg / t);
         var highest2: Float = this.highest;
-        var var13: Float;
-        if (highest2 < dps) {
-            var13 = dps;
-        } else {
-            var13 = highest2;
-        }
+        var var13: Float = (highest2 < dps ? dps : highest2);
         this.highest = var13;
         if (this.avg < 0.0) {
             this.avg = dps;
@@ -327,33 +317,18 @@ class Scarecrow extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(2095054848, 2.1 * this.cd.baseFps, false);
-        var var81: Entity;
-        if (a.carrier != null) {
-            var81 = a.carrier;
-        } else {
-            var81 = a.source;
-        }
+        var var81: Entity = (a.carrier != null ? a.carrier : a.source);
         if (var81 != null && !a.hasTag(29)) {
             var aRawFinalDmg: Float = a.rawFinalDmg;
             var var93: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (var93 < 0.0 ? 0.0 : (var93 > 1.0 ? 1.0 : var93));
             var spr2: HSprite = this.spr;
-            var var96: Entity;
-            if (a.carrier != null) {
-                var96 = a.carrier;
-            } else {
-                var96 = a.source;
-            }
+            var var96: Entity = (a.carrier != null ? a.carrier : a.source);
             spr2.posChanged = true;
             spr2.rotation += -((this.cx + this.xr) * 24.0 < (var96.cx + var96.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.sourceWeapon != null || a.sourceItem != null) {
-            var var119: tool.InventItem;
-            if (a.sourceWeapon != null) {
-                var119 = a.sourceWeapon.item;
-            } else {
-                var119 = a.sourceItem;
-            }
+            var var119: tool.InventItem = (a.sourceWeapon != null ? a.sourceWeapon.item : a.sourceItem);
             this.lastWeaponHit = var119;
         }
     }

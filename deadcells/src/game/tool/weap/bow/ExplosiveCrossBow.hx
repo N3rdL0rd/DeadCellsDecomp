@@ -46,12 +46,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             a.addTag(2);
             tool.atk.AttackUtils.hit(a, te);
             if (Std.is(te, en.Mob)) {
-                var var110: Int;
-                if (te == null) {
-                    var110 = b.dir;
-                } else {
-                    var110 = ((te.cx + te.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1);
-                }
+                var var110: Int = (te == null ? b.dir : ((te.cx + te.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1));
                 var var127: Float;
                 var127 = Math.random() * 0.19999999999999996;
                 var var134: Float;
@@ -142,12 +137,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var46 = false;
                 } else {
-                    var var45: LevelMap;
-                    if (b._level == null) {
-                        var45 = null;
-                    } else {
-                        var45 = b._level.map;
-                    }
+                    var var45: LevelMap = (b._level == null ? null : b._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -218,12 +208,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         var54 = var263;
                         var var55: Int;
                         var55 = var276;
-                        var var279: LevelMap;
-                        if (b._level == null) {
-                            var279 = null;
-                        } else {
-                            var279 = b._level.map;
-                        }
+                        var var279: LevelMap = (b._level == null ? null : b._level.map);
                         var var47: LevelMap;
                         var var61: Bool;
                         if (var241 >= 0 && var241 < var279.wid && var254 >= 0 && var254 < var279.hei) {
@@ -293,12 +278,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         }
                         var var64: Bool;
                         if (!var61) {
-                            var var365: LevelMap;
-                            if (b._level == null) {
-                                var365 = null;
-                            } else {
-                                var365 = b._level.map;
-                            }
+                            var var365: LevelMap = (b._level == null ? null : b._level.map);
                             var var367: Int;
                             var367 = cast(null, Int);
                             var wid6: Int;
@@ -313,12 +293,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 var var65: SpotFlags;
                                 var65 = var365.fastSpots[var370];
                                 if (var65 != null) {
-                                    var var375: Int;
-                                    if (var367 > 31) {
-                                        var375 = var65.high;
-                                    } else {
-                                        var375 = var65.low;
-                                    }
+                                    var var375: Int = (var367 > 31 ? var65.high : var65.low);
                                     var64 = var375 & 1 << var367 != 0;
                                 } else {
                                     var64 = false;
@@ -329,12 +304,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         }
                         var var491: Bool;
                         if (var64) {
-                            var var381: LevelMap;
-                            if (b._level == null) {
-                                var381 = null;
-                            } else {
-                                var381 = b._level.map;
-                            }
+                            var var381: LevelMap = (b._level == null ? null : b._level.map);
                             var var59: LevelMap;
                             var var67: Bool;
                             if (var263 >= 0 && var263 < var381.wid && var276 >= 0 && var276 < var381.hei) {
@@ -404,12 +374,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             }
                             var var68: Bool;
                             if (!var67) {
-                                var var472: LevelMap;
-                                if (b._level == null) {
-                                    var472 = null;
-                                } else {
-                                    var472 = b._level.map;
-                                }
+                                var var472: LevelMap = (b._level == null ? null : b._level.map);
                                 var var474: Int;
                                 var474 = cast(null, Int);
                                 var wid9: Int;
@@ -424,12 +389,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     var var482: SpotFlags;
                                     var482 = var472.fastSpots[var477];
                                     if (var482 != null) {
-                                        var var486: Int;
-                                        if (var474 > 31) {
-                                            var486 = var482.high;
-                                        } else {
-                                            var486 = var482.low;
-                                        }
+                                        var var486: Int = (var474 > 31 ? var482.high : var482.low);
                                         var68 = var486 & 1 << var474 != 0;
                                     } else {
                                         var68 = false;
@@ -489,12 +449,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 var var75: Int;
                                 var75 = var54 + 1;
                                 for (var512 in var277...var75) {
-                                    var var514: LevelMap;
-                                    if (b._level == null) {
-                                        var514 = null;
-                                    } else {
-                                        var514 = b._level.map;
-                                    }
+                                    var var514: LevelMap = (b._level == null ? null : b._level.map);
                                     var var547: LevelMap;
                                     var var81: Bool;
                                     if (var72 >= 0 && var72 < var514.wid && var512 >= 0 && var512 < var514.hei) {
@@ -564,12 +519,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     }
                                     var var83: Bool;
                                     if (!var81) {
-                                        var var601: LevelMap;
-                                        if (b._level == null) {
-                                            var601 = null;
-                                        } else {
-                                            var601 = b._level.map;
-                                        }
+                                        var var601: LevelMap = (b._level == null ? null : b._level.map);
                                         var var603: Int;
                                         var603 = cast(null, Int);
                                         var wid11: Int;
@@ -584,12 +534,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             var var611: SpotFlags;
                                             var611 = var601.fastSpots[var606];
                                             if (var611 != null) {
-                                                var var615: Int;
-                                                if (var603 > 31) {
-                                                    var615 = var611.high;
-                                                } else {
-                                                    var615 = var611.low;
-                                                }
+                                                var var615: Int = (var603 > 31 ? var611.high : var611.low);
                                                 var83 = var615 & 1 << var603 != 0;
                                             } else {
                                                 var83 = false;
@@ -614,12 +559,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 var var627: Int;
                                 var627 = var54 + 1;
                                 for (var628 in var277...var627) {
-                                    var var630: LevelMap;
-                                    if (b._level == null) {
-                                        var630 = null;
-                                    } else {
-                                        var630 = b._level.map;
-                                    }
+                                    var var630: LevelMap = (b._level == null ? null : b._level.map);
                                     var var666: LevelMap;
                                     var var721: Bool;
                                     if (var628 >= 0 && var628 < var630.wid && var72 >= 0 && var72 < var630.hei) {
@@ -689,12 +629,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                     }
                                     var var731: Bool;
                                     if (!var721) {
-                                        var var723: LevelMap;
-                                        if (b._level == null) {
-                                            var723 = null;
-                                        } else {
-                                            var723 = b._level.map;
-                                        }
+                                        var var723: LevelMap = (b._level == null ? null : b._level.map);
                                         var var725: Int;
                                         var725 = cast(null, Int);
                                         var wid14: Int;
@@ -709,12 +644,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                             var var734: SpotFlags;
                                             var734 = var723.fastSpots[var728];
                                             if (var734 != null) {
-                                                var var738: Int;
-                                                if (var725 > 31) {
-                                                    var738 = var734.high;
-                                                } else {
-                                                    var738 = var734.low;
-                                                }
+                                                var var738: Int = (var725 > 31 ? var734.high : var734.low);
                                                 var731 = var738 & 1 << var725 != 0;
                                             } else {
                                                 var731 = false;
@@ -747,12 +677,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         var750 = var263;
                         var var751: Int;
                         var751 = var276;
-                        var var84: ((Int, Int) -> Bool);
-                        if (false) {
-                            var84 = b.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var84 = b.isPositionEmpty;
-                        }
+                        var var84: ((Int, Int) -> Bool) = (false ? b.isPositionEmptyWithoutOneWay : b.isPositionEmpty);
                         if (var84(var241, var254) && var84(var263, var276)) {
                             var var755: Int;
                             var755 = var276 - var254;
@@ -933,27 +858,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var32: LibGroup;
-            if (groupName2 == null) {
-                var32 = lib3.currentGroup;
-            } else {
-                var32 = lib3.groups.get(groupName2);
-            }
+            var var32: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var32;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var95: LibGroup;
-            if (groupName3 == null) {
-                var95 = lib2.currentGroup;
-            } else {
-                var95 = lib2.groups.get(groupName3);
-            }
-            var var37: FrameData;
-            if (var95 == null) {
-                var37 = null;
-            } else {
-                var37 = var95.frames[0];
-            }
+            var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var37: FrameData = (var95 == null ? null : var95.frames[0]);
             bSpr.frameData = var37;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

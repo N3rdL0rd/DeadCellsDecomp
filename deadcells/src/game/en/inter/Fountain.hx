@@ -25,12 +25,7 @@ class Fountain extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
         super(lvl, x, y);
-        var var9: Null<Float>;
-        if (this.get_isADlcPLevel()) {
-            var9 = 0.6;
-        } else {
-            var9 = null;
-        }
+        var var9: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
         super.setPosCase(x, y, var9, cast 1);
         this.broken = broken;
         this.radius = 24.0;
@@ -40,12 +35,7 @@ class Fountain extends en.Interactive {
         if (this._level == null) {
             var15 = null;
         } else {
-            var var16: LevelMap;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.map;
-            }
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
             var15 = var16.getRoomAt(this.cx, this.cy);
         }
         if (var15.genData != null) {
@@ -53,12 +43,7 @@ class Fountain extends en.Interactive {
             if (this._level == null) {
                 var32 = null;
             } else {
-                var var34: LevelMap;
-                if (this._level == null) {
-                    var34 = null;
-                } else {
-                    var34 = this._level.map;
-                }
+                var var34: LevelMap = (this._level == null ? null : this._level.map);
                 var32 = var34.getRoomAt(this.cx, this.cy);
             }
             if (cast(var32.genData.flaskRefill, Bool)) {
@@ -299,29 +284,14 @@ class Fountain extends en.Interactive {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var306: LibGroup;
-                if (groupName2 == null) {
-                    var306 = lib3.currentGroup;
-                } else {
-                    var306 = lib3.groups.get(groupName2);
-                }
+                var var306: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var306;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var310: LibGroup;
-                if (groupName3 == null) {
-                    var310 = lib2.currentGroup;
-                } else {
-                    var310 = lib2.groups.get(groupName3);
-                }
-                var var90: FrameData;
-                if (var310 == null) {
-                    var90 = null;
-                } else {
-                    var90 = var310.frames[0];
-                }
+                var var310: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var90: FrameData = (var310 == null ? null : var310.frames[0]);
                 spr2.frameData = var90;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -398,12 +368,7 @@ class Fountain extends en.Interactive {
                     byCd2 = by.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = by.cd.fastCheck.get(226492416);
-                    var var48: Float;
-                    if (get2 == null) {
-                        var48 = 0.0;
-                    } else {
-                        var48 = get2.frames;
-                    }
+                    var var48: Float = (get2 == null ? 0.0 : get2.frames);
                     byCd._setF(226492416, var48 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);

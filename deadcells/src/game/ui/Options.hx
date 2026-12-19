@@ -274,21 +274,11 @@ class Options extends OptionsBase {
     public function showGamepadRebind(): Void {
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
-        var var45: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var45 = hxd.Window.getInstance().get_width();
-        }
+        var var45: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         scrollerFlow2.set_paddingLeft(Std.int(var45 * 0.1) + Std.int(this.get_pixelScale() * 40.0));
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
-        var var57: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var57 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var57 = hxd.Window.getInstance().get_width();
-        }
+        var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         scrollerFlow3.set_minWidth(scrollerFlow4.set_maxWidth(Std.int(var57 * 0.8)));
         var padTxt: String = this.getPadTxt();
         this.title.set_text(padTxt.toUpperCase());
@@ -343,21 +333,11 @@ class Options extends OptionsBase {
     public function showKeyboardRebind(): Void {
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
-        var var30: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var30 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var30 = hxd.Window.getInstance().get_width();
-        }
+        var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         scrollerFlow2.set_paddingLeft(Std.int(var30 * 0.1) + Std.int(this.get_pixelScale() * 40.0));
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
-        var var42: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var42 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var42 = hxd.Window.getInstance().get_width();
-        }
+        var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         scrollerFlow3.set_minWidth(scrollerFlow4.set_maxWidth(Std.int(var42 * 0.8)));
         this.title.set_text(GetText.inlineL113(Lang.t, "CLAVIER - SOURIS", null));
         super.addKeyboardWidget(this.scrollerFlow, this.cbmpScroller, GetText.inlineL113(Lang.t, "Haut", null), 10);
@@ -697,12 +677,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var var139: Float = cast(v02, Float) * 0.01;
-            var var142: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var142 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var142 = hxd.Window.getInstance().get_width();
-            }
+            var var142: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var43: Float = var142;
             var var144: Int = Std.int(var139 * var43);
             this.scrollerFlow.getProperties(text).paddingLeft = var144;
@@ -947,12 +922,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var var186: Float = cast(v02, Float) * 0.01;
-            var var189: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var189 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var189 = hxd.Window.getInstance().get_width();
-            }
+            var var189: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var190: Float = var189;
             var var192: Int = Std.int(var186 * var190);
             this.scrollerFlow.getProperties(text).paddingLeft = var192;
@@ -1185,12 +1155,7 @@ class Options extends OptionsBase {
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
         this.title.set_text(GetText.inlineL113(Lang.t, "MODS", null));
         var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici.", null), Text.COLORS.get("ST"), true, this.mainFlow);
-        var var64: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var64 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var64 = hxd.Window.getInstance().get_width();
-        }
+        var var64: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         text.set_maxWidth((var64 : Float));
         text.set_textAlign(h2d.Align.Center);
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Aucun", null), null, () -> this.activatedMods = ([] : Array<haxe.Int64>), this.activatedMods.length == 0, this.scrollerFlow);
@@ -1291,23 +1256,13 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + var146;
         }
         var process2: Process = bg2.process;
-        var var150: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var150 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var150 = hxd.Window.getInstance().get_height();
-        }
+        var var150: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var pixelScale: Float = this.get_pixelScale();
         var var155: Float = cast(v02, Float) * 0.01 * var150 + Std.int(pixelScale);
         mainFlow2.posChanged = true;
         mainFlow2.y = var155;
         this.mainFlow.set_verticalSpacing(0);
-        var var163: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var163 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var163 = hxd.Window.getInstance().get_width();
-        }
+        var var163: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var21: Int = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         if (var21 > 0) {
             var21 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
@@ -1473,12 +1428,7 @@ class Options extends OptionsBase {
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 5.0));
         f = new h2d.Flow(this.mainFlow);
         f.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
-        var var785: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var785 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var785 = hxd.Window.getInstance().get_width();
-        }
+        var var785: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         f.set_minWidth(var785);
         f.set_horizontalAlign(h2d.FlowAlign.Middle);
         f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
@@ -1627,12 +1577,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
         var var34: Float = cast(v02, Float) * 0.01;
-        var var37: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var37 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var37 = hxd.Window.getInstance().get_width();
-        }
+        var var37: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var39: Float = var34 * var37;
         var var43: Int = Std.int(var39 + 10.0 * this.get_pixelScale());
         this.scrollerFlow.getProperties(text2).paddingLeft = var43;
@@ -1659,12 +1604,7 @@ class Options extends OptionsBase {
             this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
             var mainFlow3: h2d.Flow = this.mainFlow;
             var mainFlow2: h2d.Flow = this.mainFlow;
-            var var86: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var86 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var86 = hxd.Window.getInstance().get_width();
-            }
+            var var86: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             mainFlow3.set_minWidth(mainFlow2.set_maxWidth(var86));
             Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.mainFlow);
             if (!this.cd.fastCheck.exists(310378496)) {
@@ -1726,12 +1666,7 @@ class Options extends OptionsBase {
     };
                     super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer l'intégration streaming", null), null, toggleTwitch, Main.ME.options.useTwitch, null).needResize = true;
                     if (Main.ME.options.useTwitch) {
-                        var subText: String;
-                        if (d.nick == null) {
-                            subText = GetText.inlineL113(Lang.t, "Aucun compte actuellement associé", null);
-                        } else {
-                            subText = GetText.inlineL113(Lang.t, "Compte ::service:: associé : ::nickname::", { _service: d.serviceName, _nickname: d.nick });
-                        }
+                        var subText: String = (d.nick == null ? GetText.inlineL113(Lang.t, "Aucun compte actuellement associé", null) : GetText.inlineL113(Lang.t, "Compte ::service:: associé : ::nickname::", { _service: d.serviceName, _nickname: d.nick }));
                         if (d.url != null) {
                             super.addSimpleWidget(GetText.inlineL113(Lang.t, "Configurer", null), subText, () -> {
         this.refreshStreamStatus();
@@ -1913,12 +1848,7 @@ class Options extends OptionsBase {
                         if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
                             var var77: Int;
                             var77 = parent2.get_bindings().primary[12];
-                            var var85: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
-                                var85 = hxd.Key.isDown(var77);
-                            } else {
-                                var85 = false;
-                            }
+                            var var85: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0 ? hxd.Key.isDown(var77) : false);
                             var var24: Bool;
                             if (!var85) {
                                 var var89: Int;
@@ -1934,12 +1864,7 @@ class Options extends OptionsBase {
                             if (!var24) {
                                 var var101: Int;
                                 var101 = parent2.get_bindings().third[12];
-                                var var26: Bool;
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
-                                    var26 = hxd.Key.isDown(var101);
-                                } else {
-                                    var26 = false;
-                                }
+                                var var26: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0 ? hxd.Key.isDown(var101) : false);
                                 var111 = var26;
                             } else {
                                 var111 = true;
@@ -1959,12 +1884,7 @@ class Options extends OptionsBase {
                         var var144: Float;
                         var144 = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
                         creditsFlow2.posChanged = true;
-                        var var31: Float;
-                        if (var138 < var144) {
-                            var31 = var144;
-                        } else {
-                            var31 = var138;
-                        }
+                        var var31: Float = (var138 < var144 ? var144 : var138);
                         creditsFlow2.y = var31;
                     }
                     var controller3: tool.Controller.ControllerAccess;
@@ -1977,12 +1897,7 @@ class Options extends OptionsBase {
                         if (!parent3.padIsDown(parent3.get_bindings().padA[10]) && !parent3.padIsDown(parent3.get_bindings().padB[10]) && !parent3.padIsDown(parent3.get_bindings().padC[10])) {
                             var var186: Int;
                             var186 = parent3.get_bindings().primary[10];
-                            var var196: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
-                                var196 = hxd.Key.isDown(var186);
-                            } else {
-                                var196 = false;
-                            }
+                            var var196: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0 ? hxd.Key.isDown(var186) : false);
                             var var209: Bool;
                             if (!var196) {
                                 var var200: Int;
@@ -1998,12 +1913,7 @@ class Options extends OptionsBase {
                             if (!var209) {
                                 var var213: Int;
                                 var213 = parent3.get_bindings().third[10];
-                                var var34: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
-                                    var34 = hxd.Key.isDown(var213);
-                                } else {
-                                    var34 = false;
-                                }
+                                var var34: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0 ? hxd.Key.isDown(var213) : false);
                                 var223 = var34;
                             } else {
                                 var223 = true;
@@ -2045,12 +1955,7 @@ class Options extends OptionsBase {
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[9]) && !parent4.padIsPressed(parent4.get_bindings().padB[9]) && !parent4.padIsPressed(parent4.get_bindings().padC[9])) {
                     var var324: Int;
                     var324 = parent4.get_bindings().primary[9];
-                    var var334: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var324 >= 0) {
-                        var334 = hxd.Key.isPressed(var324);
-                    } else {
-                        var334 = false;
-                    }
+                    var var334: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var324 >= 0 ? hxd.Key.isPressed(var324) : false);
                     var var348: Bool;
                     if (!var334) {
                         var var338: Int;
@@ -2066,12 +1971,7 @@ class Options extends OptionsBase {
                     if (!var348) {
                         var var352: Int;
                         var352 = parent4.get_bindings().third[9];
-                        var var362: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var352 >= 0) {
-                            var362 = hxd.Key.isPressed(var352);
-                        } else {
-                            var362 = false;
-                        }
+                        var var362: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var352 >= 0 ? hxd.Key.isPressed(var352) : false);
                         var363 = var362;
                     } else {
                         var363 = true;
@@ -2697,20 +2597,10 @@ class Options extends OptionsBase {
 
     public static function __anon_37293(): Void {
         var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-        var u: String;
-        if (current == null) {
-            u = null;
-        } else {
-            u = current.userNick;
-        }
+        var u: String = (current == null ? null : current.userNick);
         var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
         var var18: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet.", { _user: "@" + u });
-        var var20: String;
-        if (twitch2.mainChannel == null) {
-            var20 = "__main";
-        } else {
-            var20 = twitch2.mainChannel;
-        }
+        var var20: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
         twitch2.sendMessage(var20, var18);
         pr.Game.ME.log.twitch(GetText.inlineL113(Lang.t, "::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.", { _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
         pr.Game.ME.banCurrentChicken();

@@ -97,27 +97,12 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             face2.group = var16;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
-            var var53: LibGroup;
-            if (groupName3 == null) {
-                var53 = lib2.currentGroup;
-            } else {
-                var53 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var53 == null) {
-                var21 = null;
-            } else {
-                var21 = var53.frames[0];
-            }
+            var var53: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var53 == null ? null : var53.frames[0]);
             face2.frameData = var21;
             if (face2.frameData == null) {
                 throw 'Unknown frame: ${face2.groupName}(${0})';

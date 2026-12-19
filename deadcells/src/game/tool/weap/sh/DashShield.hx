@@ -33,12 +33,7 @@ class DashShield extends tool.weap.BaseShield {
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);
-        var var36: Float;
-        if (this.owner.moveBlocked()) {
-            var36 = 0.0;
-        } else {
-            var36 = 60.0 * cast(super.get_curSkillInf().props.duration, Float);
-        }
+        var var36: Float = (this.owner.moveBlocked() ? 0.0 : 60.0 * cast(super.get_curSkillInf().props.duration, Float));
         this.dashingF = var36;
         this.owner._level.fx.dash(this.owner, this.owner.dir, this.fxColor);
         this.dashMul = 1.0;
@@ -916,12 +911,7 @@ class DashShield extends tool.weap.BaseShield {
                     if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         var49 = false;
                     } else {
-                        var var48: LevelMap;
-                        if (owner7._level == null) {
-                            var48 = null;
-                        } else {
-                            var48 = owner7._level.map;
-                        }
+                        var var48: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var e2Cx7: Int;
                         e2Cx7 = e2.cx;
                         var e2Cy3: Int;
@@ -992,12 +982,7 @@ class DashShield extends tool.weap.BaseShield {
                             var58 = var916;
                             var var59: Int;
                             var59 = var929;
-                            var var932: LevelMap;
-                            if (owner7._level == null) {
-                                var932 = null;
-                            } else {
-                                var932 = owner7._level.map;
-                            }
+                            var var932: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var51: LevelMap;
                             var var970: Array<Int>;
                             var var971: Int;
@@ -1079,12 +1064,7 @@ class DashShield extends tool.weap.BaseShield {
                             }
                             var var67: Bool;
                             if (!var65) {
-                                var var1018: LevelMap;
-                                if (owner7._level == null) {
-                                    var1018 = null;
-                                } else {
-                                    var1018 = owner7._level.map;
-                                }
+                                var var1018: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                 var var1020: Int;
                                 var1020 = cast(null, Int);
                                 var wid6: Int;
@@ -1099,12 +1079,7 @@ class DashShield extends tool.weap.BaseShield {
                                     var var68: SpotFlags;
                                     var68 = var1018.fastSpots[var1023];
                                     if (var68 != null) {
-                                        var var1031: Int;
-                                        if (var1020 > 31) {
-                                            var1031 = var68.high;
-                                        } else {
-                                            var1031 = var68.low;
-                                        }
+                                        var var1031: Int = (var1020 > 31 ? var68.high : var68.low);
                                         var67 = var1031 & 1 << var1020 != 0;
                                     } else {
                                         var67 = false;
@@ -1115,12 +1090,7 @@ class DashShield extends tool.weap.BaseShield {
                             }
                             var var1147: Bool;
                             if (var67) {
-                                var var1037: LevelMap;
-                                if (owner7._level == null) {
-                                    var1037 = null;
-                                } else {
-                                    var1037 = owner7._level.map;
-                                }
+                                var var1037: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                 var var63: LevelMap;
                                 var var1078: Array<Int>;
                                 var var1079: Int;
@@ -1202,12 +1172,7 @@ class DashShield extends tool.weap.BaseShield {
                                 }
                                 var var70: Bool;
                                 if (!var69) {
-                                    var var1128: LevelMap;
-                                    if (owner7._level == null) {
-                                        var1128 = null;
-                                    } else {
-                                        var1128 = owner7._level.map;
-                                    }
+                                    var var1128: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var1130: Int;
                                     var1130 = cast(null, Int);
                                     var wid9: Int;
@@ -1222,12 +1187,7 @@ class DashShield extends tool.weap.BaseShield {
                                         var var1138: SpotFlags;
                                         var1138 = var1128.fastSpots[var1133];
                                         if (var1138 != null) {
-                                            var var1142: Int;
-                                            if (var1130 > 31) {
-                                                var1142 = var1138.high;
-                                            } else {
-                                                var1142 = var1138.low;
-                                            }
+                                            var var1142: Int = (var1130 > 31 ? var1138.high : var1138.low);
                                             var70 = var1142 & 1 << var1130 != 0;
                                         } else {
                                             var70 = false;
@@ -1287,12 +1247,7 @@ class DashShield extends tool.weap.BaseShield {
                                     var var77: Int;
                                     var77 = var58 + 1;
                                     for (var1168 in var930...var77) {
-                                        var var1170: LevelMap;
-                                        if (owner7._level == null) {
-                                            var1170 = null;
-                                        } else {
-                                            var1170 = owner7._level.map;
-                                        }
+                                        var var1170: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var1203: LevelMap;
                                         var var1209: Array<Int>;
                                         var var1210: Int;
@@ -1374,12 +1329,7 @@ class DashShield extends tool.weap.BaseShield {
                                         }
                                         var var85: Bool;
                                         if (!var83) {
-                                            var var1257: LevelMap;
-                                            if (owner7._level == null) {
-                                                var1257 = null;
-                                            } else {
-                                                var1257 = owner7._level.map;
-                                            }
+                                            var var1257: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                             var var1259: Int;
                                             var1259 = cast(null, Int);
                                             var wid11: Int;
@@ -1394,12 +1344,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 var var1267: SpotFlags;
                                                 var1267 = var1257.fastSpots[var1262];
                                                 if (var1267 != null) {
-                                                    var var1271: Int;
-                                                    if (var1259 > 31) {
-                                                        var1271 = var1267.high;
-                                                    } else {
-                                                        var1271 = var1267.low;
-                                                    }
+                                                    var var1271: Int = (var1259 > 31 ? var1267.high : var1267.low);
                                                     var85 = var1271 & 1 << var1259 != 0;
                                                 } else {
                                                     var85 = false;
@@ -1424,12 +1369,7 @@ class DashShield extends tool.weap.BaseShield {
                                     var var1283: Int;
                                     var1283 = var58 + 1;
                                     for (var1284 in var930...var1283) {
-                                        var var1286: LevelMap;
-                                        if (owner7._level == null) {
-                                            var1286 = null;
-                                        } else {
-                                            var1286 = owner7._level.map;
-                                        }
+                                        var var1286: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var1322: LevelMap;
                                         var var1328: Array<Int>;
                                         var var1329: Int;
@@ -1511,12 +1451,7 @@ class DashShield extends tool.weap.BaseShield {
                                         }
                                         var var1387: Bool;
                                         if (!var1377) {
-                                            var var1379: LevelMap;
-                                            if (owner7._level == null) {
-                                                var1379 = null;
-                                            } else {
-                                                var1379 = owner7._level.map;
-                                            }
+                                            var var1379: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                             var var1381: Int;
                                             var1381 = cast(null, Int);
                                             var wid14: Int;
@@ -1531,12 +1466,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 var var1390: SpotFlags;
                                                 var1390 = var1379.fastSpots[var1384];
                                                 if (var1390 != null) {
-                                                    var var1394: Int;
-                                                    if (var1381 > 31) {
-                                                        var1394 = var1390.high;
-                                                    } else {
-                                                        var1394 = var1390.low;
-                                                    }
+                                                    var var1394: Int = (var1381 > 31 ? var1390.high : var1390.low);
                                                     var1387 = var1394 & 1 << var1381 != 0;
                                                 } else {
                                                     var1387 = false;
@@ -1569,12 +1499,7 @@ class DashShield extends tool.weap.BaseShield {
                             var1406 = var916;
                             var var1407: Int;
                             var1407 = var929;
-                            var var86: ((Int, Int) -> Bool);
-                            if (false) {
-                                var86 = owner7.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var86 = owner7.isPositionEmpty;
-                            }
+                            var var86: ((Int, Int) -> Bool) = (false ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
                             if (var86(var894, var907) && var86(var916, var929)) {
                                 var var1411: Int;
                                 var1411 = var929 - var907;

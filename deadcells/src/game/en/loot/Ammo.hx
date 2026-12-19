@@ -127,12 +127,7 @@ class Ammo extends en.Loot {
             tries--;
             var var13: Bool;
             if (var35 > 0) {
-                var var11: LevelMap;
-                if (this._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = this._level.map;
-                }
+                var var11: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
                 var cy2: Int = this.cy;
                 var13 = cx2 < 0 || cx2 >= var11.wid || cy2 < 0 || cy2 >= var11.hei || var11.collisions[cx2 + cy2 * var11.wid] & 1 != 0;

@@ -75,27 +75,12 @@ class SonicCrossbow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var33: LibGroup;
-            if (groupName2 == null) {
-                var33 = lib3.currentGroup;
-            } else {
-                var33 = lib3.groups.get(groupName2);
-            }
+            var var33: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var33;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var107: LibGroup;
-            if (groupName3 == null) {
-                var107 = lib2.currentGroup;
-            } else {
-                var107 = lib2.groups.get(groupName3);
-            }
-            var var38: FrameData;
-            if (var107 == null) {
-                var38 = null;
-            } else {
-                var38 = var107.frames[0];
-            }
+            var var107: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var38: FrameData = (var107 == null ? null : var107.frames[0]);
             bSpr.frameData = var38;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

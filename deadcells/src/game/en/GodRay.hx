@@ -19,11 +19,6 @@ class GodRay extends en.LoreDeco {
 
     public override function colorizeSprite(): Void {
         var darkColor: String = this.m.color;
-        var lightColor: String;
-        if (this.m.color2 == null) {
-            lightColor = this.m.color;
-        } else {
-            lightColor = this.m.color2;
-        }
+        var lightColor: String = (this.m.color2 == null ? this.m.color : this.m.color2);
     }
 }

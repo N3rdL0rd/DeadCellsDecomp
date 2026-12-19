@@ -95,24 +95,14 @@ class UnstableGround extends en.LevelTrap {
         this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);
         var tw2: Tweenie = this.tw;
         var var8: (Void -> Dynamic) = () -> this.sprOffsetY;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
+        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
         var var10: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
         var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = tw2.create_(var9, var11, null, 0.0, TType.TElasticEnd, 300.0);
         var tw3: Tweenie = this.tw;
         var var39: (Void -> Dynamic) = () -> this.spr.alpha;
-        var var40: (Void -> Float);
-        if (var39 == null) {
-            var40 = null;
-        } else {
-            var40 = () -> cast(var39(), Float);
-        }
+        var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
         var var41: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
         var var42: ((Float) -> Void);
         var42 = var41;
@@ -368,12 +358,7 @@ class UnstableGround extends en.LevelTrap {
         if (this.cd.fastCheck.exists(935329792)) {
             var beforeOpenS2: Float = this.beforeOpenS;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(935329792);
-            var var24: Float;
-            if (get2 == null) {
-                var24 = 0.0;
-            } else {
-                var24 = get2.frames;
-            }
+            var var24: Float = (get2 == null ? 0.0 : get2.frames);
             var q: Float = (beforeOpenS2 - var24 / this.cd.baseFps) / this.beforeOpenS;
             var spr3: HSprite = this.spr;
             var var41: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);

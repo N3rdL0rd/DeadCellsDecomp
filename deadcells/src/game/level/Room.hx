@@ -112,12 +112,7 @@ class Room implements hxbit.Serializable {
         }
         if (required) {
             var var16: String = "No marker found for " + type;
-            var var12: String;
-            if (customId == null) {
-                var12 = "";
-            } else {
-                var12 = "/" + customId;
-            }
+            var var12: String = (customId == null ? "" : "/" + customId);
             throw var16 + var12 + " in " + Std.string(this);
         }
         return null;
@@ -148,12 +143,7 @@ class Room implements hxbit.Serializable {
             }
         }
         var var15: String = "No marker found for " + type;
-        var var10: String;
-        if (customId == null) {
-            var10 = "";
-        } else {
-            var10 = "/" + customId;
-        }
+        var var10: String = (customId == null ? "" : "/" + customId);
         throw var15 + var10 + " in " + Std.string(this);
     }
 

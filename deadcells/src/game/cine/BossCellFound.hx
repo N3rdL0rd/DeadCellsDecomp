@@ -40,15 +40,10 @@ class BossCellFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).sprScaleX + (c).sprScaleY) * 0.5;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (c).sprScaleX = (c).sprScaleY = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.75, null, cast 3000);
@@ -56,15 +51,10 @@ class BossCellFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
@@ -74,12 +64,7 @@ class BossCellFound extends GameCinematic {
         var _tween: Tween = tw2.create_(var5, var7, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 35, null, 1200.0);
         _tween.end(function(): Void {
 
-        var var3: String;
-        if (null == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(null);
-        }
+        var var3: String = (null == null ? null : Std.string(null));
         (this).cm.signal(var3);
     
         });
@@ -87,15 +72,10 @@ class BossCellFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).cy + (c).yr) * 24.0;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cy = Std.int(tw2 / 24.0);
@@ -142,15 +122,10 @@ class BossCellFound extends GameCinematic {
         }, 300, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
@@ -160,12 +135,7 @@ class BossCellFound extends GameCinematic {
         var _tween: Tween = tw2.create_(var5, var7, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, TType.TEaseOut, 200.0);
         _tween.end(function(): Void {
 
-        var var3: String;
-        if (null == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(null);
-        }
+        var var3: String = (null == null ? null : Std.string(null));
         (this).cm.signal(var3);
     
         });
@@ -190,15 +160,10 @@ class BossCellFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).cx + (c).xr) * 24.0;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cx = Std.int(tw2 / 24.0);
@@ -210,15 +175,10 @@ class BossCellFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = (this).tw;
         var var4: (Void -> Dynamic) = () -> ((c).cy + (c).yr) * 24.0;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(c: Dynamic) {
         var tw2: Float = cast(c, Float);
         (c).cy = Std.int(tw2 / 24.0);

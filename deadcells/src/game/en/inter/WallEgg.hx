@@ -41,36 +41,21 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var55].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var55].item;
-                var var23: LevelMap;
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = this._level.map;
-                }
+                var var23: LevelMap = (this._level == null ? null : this._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var y2: Int;
                 y2 = item2.y;
                 var var165: Bool;
                 if (!(x2 < 0 || x2 >= var23.wid || y2 < 0 || y2 >= var23.hei || var23.collisions[x2 + y2 * var23.wid] & 1 != 0)) {
-                    var var27: LevelMap;
-                    if (this._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = this._level.map;
-                    }
+                    var var27: LevelMap = (this._level == null ? null : this._level.map);
                     var var82: Int;
                     var82 = item2.x - 1;
                     var y3: Int;
                     y3 = item2.y;
                     var var34: Bool;
                     if (!(var82 < 0 || var82 >= var27.wid || y3 < 0 || y3 >= var27.hei || var27.collisions[var82 + y3 * var27.wid] & 1 != 0)) {
-                        var var32: LevelMap;
-                        if (this._level == null) {
-                            var32 = null;
-                        } else {
-                            var32 = this._level.map;
-                        }
+                        var var32: LevelMap = (this._level == null ? null : this._level.map);
                         var var103: Int;
                         var103 = item2.x + 1;
                         var y4: Int;
@@ -81,12 +66,7 @@ class WallEgg extends en.Interactive {
                     }
                     var var37: Bool;
                     if (!var34) {
-                        var var120: LevelMap;
-                        if (this._level == null) {
-                            var120 = null;
-                        } else {
-                            var120 = this._level.map;
-                        }
+                        var var120: LevelMap = (this._level == null ? null : this._level.map);
                         var x3: Int;
                         x3 = item2.x;
                         var var125: Int;
@@ -96,12 +76,7 @@ class WallEgg extends en.Interactive {
                         var37 = true;
                     }
                     if (!var37) {
-                        var var143: LevelMap;
-                        if (this._level == null) {
-                            var143 = null;
-                        } else {
-                            var143 = this._level.map;
-                        }
+                        var var143: LevelMap = (this._level == null ? null : this._level.map);
                         var x4: Int;
                         x4 = item2.x;
                         var var148: Int;
@@ -148,12 +123,7 @@ class WallEgg extends en.Interactive {
                 item4 = dh.all[var212].item;
                 var y5: Int;
                 y5 = item4.y;
-                var var228: LevelMap;
-                if (this._level == null) {
-                    var228 = null;
-                } else {
-                    var228 = this._level.map;
-                }
+                var var228: LevelMap = (this._level == null ? null : this._level.map);
                 var234 = var228.getGroundY(item4.x, y5) - y5 > 7;
             } else {
                 var234 = false;
@@ -167,12 +137,7 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var243].out) {
                 var item5: h2d.col.IPoint;
                 item5 = dh.all[var243].item;
-                var var258: LevelMap;
-                if (this._level == null) {
-                    var258 = null;
-                } else {
-                    var258 = this._level.map;
-                }
+                var var258: LevelMap = (this._level == null ? null : this._level.map);
                 var x5: Int;
                 x5 = item5.x;
                 var y6: Int;
@@ -181,34 +146,19 @@ class WallEgg extends en.Interactive {
                 if (this._level == null) {
                     var264 = -1;
                 } else {
-                    var var266: LevelMap;
-                    if (this._level == null) {
-                        var266 = null;
-                    } else {
-                        var266 = this._level.map;
-                    }
+                    var var266: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var279: Int;
-                    if (cx2 >= 0 && cx2 < var266.wid && cy2 >= 0 && cy2 < var266.hei) {
-                        var279 = var266.cellToRoom[cx2 + cy2 * var266.wid];
-                    } else {
-                        var279 = -1;
-                    }
+                    var var279: Int = (cx2 >= 0 && cx2 < var266.wid && cy2 >= 0 && cy2 < var266.hei ? var266.cellToRoom[cx2 + cy2 * var266.wid] : -1);
                     var264 = var279;
                 }
                 var var285: tool.DecisionHelper.DecisionElement;
                 var285 = dh.all[var243];
                 var score2: Float;
                 score2 = var285.score;
-                var var298: Int;
-                if (x5 >= 0 && x5 < var258.wid && y6 >= 0 && y6 < var258.hei) {
-                    var298 = var258.cellToRoom[x5 + y6 * var258.wid];
-                } else {
-                    var298 = -1;
-                }
+                var var298: Int = (x5 >= 0 && x5 < var258.wid && y6 >= 0 && y6 < var258.hei ? var258.cellToRoom[x5 + y6 * var258.wid] : -1);
                 var285.score = score2 + (var298 != var264 ? -10.0 : 0.0);
             }
         }
@@ -227,12 +177,7 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var333].out) {
                 var item7: h2d.col.IPoint;
                 item7 = dh.all[var333].item;
-                var var348: LevelMap;
-                if (this._level == null) {
-                    var348 = null;
-                } else {
-                    var348 = this._level.map;
-                }
+                var var348: LevelMap = (this._level == null ? null : this._level.map);
                 var x6: Int;
                 x6 = item7.x;
                 var var353: Int;
@@ -247,24 +192,14 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var381].out) {
                 var item8: h2d.col.IPoint;
                 item8 = dh.all[var381].item;
-                var var396: LevelMap;
-                if (this._level == null) {
-                    var396 = null;
-                } else {
-                    var396 = this._level.map;
-                }
+                var var396: LevelMap = (this._level == null ? null : this._level.map);
                 var var400: Int;
                 var400 = item8.x - 1;
                 var y7: Int;
                 y7 = item8.y;
                 var var481: Float;
                 if (var400 < 0 || var400 >= var396.wid || y7 < 0 || y7 >= var396.hei || var396.collisions[var400 + y7 * var396.wid] & 1 != 0) {
-                    var var420: LevelMap;
-                    if (this._level == null) {
-                        var420 = null;
-                    } else {
-                        var420 = this._level.map;
-                    }
+                    var var420: LevelMap = (this._level == null ? null : this._level.map);
                     var var424: Int;
                     var424 = item8.x - 1;
                     var y8: Int;
@@ -297,24 +232,14 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var492].out) {
                 var item9: h2d.col.IPoint;
                 item9 = dh.all[var492].item;
-                var var507: LevelMap;
-                if (this._level == null) {
-                    var507 = null;
-                } else {
-                    var507 = this._level.map;
-                }
+                var var507: LevelMap = (this._level == null ? null : this._level.map);
                 var var511: Int;
                 var511 = item9.x + 1;
                 var y9: Int;
                 y9 = item9.y;
                 var var592: Float;
                 if (var511 < 0 || var511 >= var507.wid || y9 < 0 || y9 >= var507.hei || var507.collisions[var511 + y9 * var507.wid] & 1 != 0) {
-                    var var531: LevelMap;
-                    if (this._level == null) {
-                        var531 = null;
-                    } else {
-                        var531 = this._level.map;
-                    }
+                    var var531: LevelMap = (this._level == null ? null : this._level.map);
                     var var535: Int;
                     var535 = item9.x + 1;
                     var y10: Int;
@@ -347,24 +272,14 @@ class WallEgg extends en.Interactive {
             if (!dh.all[var603].out) {
                 var item10: h2d.col.IPoint;
                 item10 = dh.all[var603].item;
-                var var618: LevelMap;
-                if (this._level == null) {
-                    var618 = null;
-                } else {
-                    var618 = this._level.map;
-                }
+                var var618: LevelMap = (this._level == null ? null : this._level.map);
                 var x7: Int;
                 x7 = item10.x;
                 var var623: Int;
                 var623 = item10.y - 1;
                 var var703: Float;
                 if (x7 < 0 || x7 >= var618.wid || var623 < 0 || var623 >= var618.hei || var618.collisions[x7 + var623 * var618.wid] & 1 != 0) {
-                    var var642: LevelMap;
-                    if (this._level == null) {
-                        var642 = null;
-                    } else {
-                        var642 = this._level.map;
-                    }
+                    var var642: LevelMap = (this._level == null ? null : this._level.map);
                     var x8: Int;
                     x8 = item10.x;
                     var var647: Int;
@@ -432,12 +347,7 @@ class WallEgg extends en.Interactive {
         if (var105 == null || 0 < 0 || !assetsGameElements2.groups.exists(var105) || (assetsGameElements2.groups.get(var105) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + var105;
         }
-        var var110: LibGroup;
-        if (var105 == null) {
-            var110 = assetsGameElements2.currentGroup;
-        } else {
-            var110 = assetsGameElements2.groups.get(var105);
-        }
+        var var110: LibGroup = (var105 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(var105));
         var var114: Null<Int> = (null == null ? Std.random : null)(var110.frames.length);
         if (var114 == null) {
             var114 = 0;
@@ -502,12 +412,7 @@ class WallEgg extends en.Interactive {
                 item3 = var185.item;
                 var item2: tool.CPoint;
                 item2 = var185.item;
-                var var64: LevelMap;
-                if (this._level == null) {
-                    var64 = null;
-                } else {
-                    var64 = this._level.map;
-                }
+                var var64: LevelMap = (this._level == null ? null : this._level.map);
                 var60 = item2.cx;
                 var61 = item2.cy;
                 var var72: Bool;
@@ -1238,22 +1143,12 @@ class WallEgg extends en.Interactive {
             core23.scaleY = var89;
             var spr4: HSprite = this.spr;
             var x2: Float = spr4.x;
-            var var108: Float;
-            if (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5) {
-                var108 = Math.random() * (Std.random(2) * 2 - 1);
-            } else {
-                var108 = 0.0;
-            }
+            var var108: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr4.posChanged = true;
             spr4.x = x2 + var108;
             var spr5: HSprite = this.spr;
             var y2: Float = spr5.y;
-            var var129: Float;
-            if (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5) {
-                var129 = Math.random() * (Std.random(2) * 2 - 1);
-            } else {
-                var129 = 0.0;
-            }
+            var var129: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
             spr5.posChanged = true;
             spr5.y = y2 + var129;
         }
@@ -1262,20 +1157,10 @@ class WallEgg extends en.Interactive {
         spr6.y -= this.hei * 0.5;
         var core24: HSprite = this.core2;
         core24.posChanged = true;
-        var var141: Float;
-        if (this.spr != null) {
-            var141 = this.spr.x;
-        } else {
-            var141 = (this.cx + this.xr) * 24.0;
-        }
+        var var141: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         core24.x = var141;
         core24.posChanged = true;
-        var var150: Float;
-        if (this.spr != null) {
-            var150 = this.spr.y;
-        } else {
-            var150 = (this.cy + this.yr) * 24.0;
-        }
+        var var150: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         core24.y = var150;
         var e1: HSprite = null;
         for (e1_it in this.veins) {
@@ -1402,12 +1287,7 @@ class WallEgg extends en.Interactive {
                 if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var30 = false;
                 } else {
-                    var var29: LevelMap;
-                    if (this._level == null) {
-                        var29 = null;
-                    } else {
-                        var29 = this._level.map;
-                    }
+                    var var29: LevelMap = (this._level == null ? null : this._level.map);
                     var eCx3: Int;
                     eCx3 = e.cx;
                     var eCy3: Int;
@@ -1478,12 +1358,7 @@ class WallEgg extends en.Interactive {
                         var41 = var193;
                         var var42: Int;
                         var42 = var206;
-                        var var209: LevelMap;
-                        if (this._level == null) {
-                            var209 = null;
-                        } else {
-                            var209 = this._level.map;
-                        }
+                        var var209: LevelMap = (this._level == null ? null : this._level.map);
                         var var33: LevelMap;
                         var var247: Array<Int>;
                         var var248: Int;
@@ -1565,12 +1440,7 @@ class WallEgg extends en.Interactive {
                         }
                         var var50: Bool;
                         if (!var48) {
-                            var var295: LevelMap;
-                            if (this._level == null) {
-                                var295 = null;
-                            } else {
-                                var295 = this._level.map;
-                            }
+                            var var295: LevelMap = (this._level == null ? null : this._level.map);
                             var var297: Int;
                             var297 = cast(null, Int);
                             var wid6: Int;
@@ -1585,12 +1455,7 @@ class WallEgg extends en.Interactive {
                                 var var51: SpotFlags;
                                 var51 = var295.fastSpots[var300];
                                 if (var51 != null) {
-                                    var var307: Int;
-                                    if (var297 > 31) {
-                                        var307 = var51.high;
-                                    } else {
-                                        var307 = var51.low;
-                                    }
+                                    var var307: Int = (var297 > 31 ? var51.high : var51.low);
                                     var50 = var307 & 1 << var297 != 0;
                                 } else {
                                     var50 = false;
@@ -1601,12 +1466,7 @@ class WallEgg extends en.Interactive {
                         }
                         var var423: Bool;
                         if (var50) {
-                            var var313: LevelMap;
-                            if (this._level == null) {
-                                var313 = null;
-                            } else {
-                                var313 = this._level.map;
-                            }
+                            var var313: LevelMap = (this._level == null ? null : this._level.map);
                             var var46: LevelMap;
                             var var354: Array<Int>;
                             var var355: Int;
@@ -1688,12 +1548,7 @@ class WallEgg extends en.Interactive {
                             }
                             var var53: Bool;
                             if (!var52) {
-                                var var404: LevelMap;
-                                if (this._level == null) {
-                                    var404 = null;
-                                } else {
-                                    var404 = this._level.map;
-                                }
+                                var var404: LevelMap = (this._level == null ? null : this._level.map);
                                 var var406: Int;
                                 var406 = cast(null, Int);
                                 var wid9: Int;
@@ -1708,12 +1563,7 @@ class WallEgg extends en.Interactive {
                                     var var414: SpotFlags;
                                     var414 = var404.fastSpots[var409];
                                     if (var414 != null) {
-                                        var var418: Int;
-                                        if (var406 > 31) {
-                                            var418 = var414.high;
-                                        } else {
-                                            var418 = var414.low;
-                                        }
+                                        var var418: Int = (var406 > 31 ? var414.high : var414.low);
                                         var53 = var418 & 1 << var406 != 0;
                                     } else {
                                         var53 = false;
@@ -1773,12 +1623,7 @@ class WallEgg extends en.Interactive {
                                 var var60: Int;
                                 var60 = var41 + 1;
                                 for (var444 in var207...var60) {
-                                    var var446: LevelMap;
-                                    if (this._level == null) {
-                                        var446 = null;
-                                    } else {
-                                        var446 = this._level.map;
-                                    }
+                                    var var446: LevelMap = (this._level == null ? null : this._level.map);
                                     var var479: LevelMap;
                                     var var485: Array<Int>;
                                     var var486: Int;
@@ -1860,12 +1705,7 @@ class WallEgg extends en.Interactive {
                                     }
                                     var var68: Bool;
                                     if (!var66) {
-                                        var var533: LevelMap;
-                                        if (this._level == null) {
-                                            var533 = null;
-                                        } else {
-                                            var533 = this._level.map;
-                                        }
+                                        var var533: LevelMap = (this._level == null ? null : this._level.map);
                                         var var535: Int;
                                         var535 = cast(null, Int);
                                         var wid11: Int;
@@ -1880,12 +1720,7 @@ class WallEgg extends en.Interactive {
                                             var var543: SpotFlags;
                                             var543 = var533.fastSpots[var538];
                                             if (var543 != null) {
-                                                var var547: Int;
-                                                if (var535 > 31) {
-                                                    var547 = var543.high;
-                                                } else {
-                                                    var547 = var543.low;
-                                                }
+                                                var var547: Int = (var535 > 31 ? var543.high : var543.low);
                                                 var68 = var547 & 1 << var535 != 0;
                                             } else {
                                                 var68 = false;
@@ -1910,12 +1745,7 @@ class WallEgg extends en.Interactive {
                                 var var559: Int;
                                 var559 = var41 + 1;
                                 for (var560 in var207...var559) {
-                                    var var562: LevelMap;
-                                    if (this._level == null) {
-                                        var562 = null;
-                                    } else {
-                                        var562 = this._level.map;
-                                    }
+                                    var var562: LevelMap = (this._level == null ? null : this._level.map);
                                     var var598: LevelMap;
                                     var var604: Array<Int>;
                                     var var605: Int;
@@ -1997,12 +1827,7 @@ class WallEgg extends en.Interactive {
                                     }
                                     var var663: Bool;
                                     if (!var653) {
-                                        var var655: LevelMap;
-                                        if (this._level == null) {
-                                            var655 = null;
-                                        } else {
-                                            var655 = this._level.map;
-                                        }
+                                        var var655: LevelMap = (this._level == null ? null : this._level.map);
                                         var var657: Int;
                                         var657 = cast(null, Int);
                                         var wid14: Int;
@@ -2017,12 +1842,7 @@ class WallEgg extends en.Interactive {
                                             var var666: SpotFlags;
                                             var666 = var655.fastSpots[var660];
                                             if (var666 != null) {
-                                                var var670: Int;
-                                                if (var657 > 31) {
-                                                    var670 = var666.high;
-                                                } else {
-                                                    var670 = var666.low;
-                                                }
+                                                var var670: Int = (var657 > 31 ? var666.high : var666.low);
                                                 var663 = var670 & 1 << var657 != 0;
                                             } else {
                                                 var663 = false;
@@ -2055,12 +1875,7 @@ class WallEgg extends en.Interactive {
                         var682 = var193;
                         var var683: Int;
                         var683 = var206;
-                        var var69: ((Int, Int) -> Bool);
-                        if (false) {
-                            var69 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var69 = this.isPositionEmpty;
-                        }
+                        var var69: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var69(var176, var184) && var69(var193, var206)) {
                             var var687: Int;
                             var687 = var206 - var184;
@@ -2244,27 +2059,12 @@ class WallEgg extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var855: LibGroup;
-            if (groupName2 == null) {
-                var855 = lib4.currentGroup;
-            } else {
-                var855 = lib4.groups.get(groupName2);
-            }
+            var var855: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
             spr2.group = var855;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var859: LibGroup;
-            if (groupName3 == null) {
-                var859 = lib3.currentGroup;
-            } else {
-                var859 = lib3.groups.get(groupName3);
-            }
-            var var104: FrameData;
-            if (var859 == null) {
-                var104 = null;
-            } else {
-                var104 = var859.frames[var828];
-            }
+            var var859: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+            var var104: FrameData = (var859 == null ? null : var859.frames[var828]);
             spr2.frameData = var104;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}($var828)';
@@ -2314,27 +2114,12 @@ class WallEgg extends en.Interactive {
         if (!core22.destroyed && core22.lib != null && core22.groupName != null) {
             var lib6: SpriteLib = core22.lib;
             var groupName4: String = core22.groupName;
-            var var953: LibGroup;
-            if (groupName4 == null) {
-                var953 = lib6.currentGroup;
-            } else {
-                var953 = lib6.groups.get(groupName4);
-            }
+            var var953: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
             core22.group = var953;
             var lib7: SpriteLib = core22.lib;
             var groupName5: String = core22.groupName;
-            var var958: LibGroup;
-            if (groupName5 == null) {
-                var958 = lib7.currentGroup;
-            } else {
-                var958 = lib7.groups.get(groupName5);
-            }
-            var var961: FrameData;
-            if (var958 == null) {
-                var961 = null;
-            } else {
-                var961 = var958.frames[var923];
-            }
+            var var958: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
+            var var961: FrameData = (var958 == null ? null : var958.frames[var923]);
             core22.frameData = var961;
             if (core22.frameData == null) {
                 throw 'Unknown frame: ${core22.groupName}($var923)';
@@ -2424,12 +2209,7 @@ class WallEgg extends en.Interactive {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var29 = false;
                     } else {
-                        var var28: LevelMap;
-                        if (this._level == null) {
-                            var28 = null;
-                        } else {
-                            var28 = this._level.map;
-                        }
+                        var var28: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -2500,12 +2280,7 @@ class WallEgg extends en.Interactive {
                             var40 = var164;
                             var var41: Int;
                             var41 = var177;
-                            var var180: LevelMap;
-                            if (this._level == null) {
-                                var180 = null;
-                            } else {
-                                var180 = this._level.map;
-                            }
+                            var var180: LevelMap = (this._level == null ? null : this._level.map);
                             var var32: LevelMap;
                             var var47: Bool;
                             if (var142 >= 0 && var142 < var180.wid && var155 >= 0 && var155 < var180.hei) {
@@ -2575,12 +2350,7 @@ class WallEgg extends en.Interactive {
                             }
                             var var49: Bool;
                             if (!var47) {
-                                var var266: LevelMap;
-                                if (this._level == null) {
-                                    var266 = null;
-                                } else {
-                                    var266 = this._level.map;
-                                }
+                                var var266: LevelMap = (this._level == null ? null : this._level.map);
                                 var var268: Int;
                                 var268 = cast(null, Int);
                                 var wid6: Int;
@@ -2593,12 +2363,7 @@ class WallEgg extends en.Interactive {
                                     var var50: SpotFlags;
                                     var50 = var266.fastSpots[var271];
                                     if (var50 != null) {
-                                        var var278: Int;
-                                        if (var268 > 31) {
-                                            var278 = var50.high;
-                                        } else {
-                                            var278 = var50.low;
-                                        }
+                                        var var278: Int = (var268 > 31 ? var50.high : var50.low);
                                         var49 = var278 & 1 << var268 != 0;
                                     } else {
                                         var49 = false;
@@ -2609,12 +2374,7 @@ class WallEgg extends en.Interactive {
                             }
                             var var394: Bool;
                             if (var49) {
-                                var var284: LevelMap;
-                                if (this._level == null) {
-                                    var284 = null;
-                                } else {
-                                    var284 = this._level.map;
-                                }
+                                var var284: LevelMap = (this._level == null ? null : this._level.map);
                                 var var45: LevelMap;
                                 var var51: Bool;
                                 if (var164 >= 0 && var164 < var284.wid && var177 >= 0 && var177 < var284.hei) {
@@ -2684,12 +2444,7 @@ class WallEgg extends en.Interactive {
                                 }
                                 var var52: Bool;
                                 if (!var51) {
-                                    var var375: LevelMap;
-                                    if (this._level == null) {
-                                        var375 = null;
-                                    } else {
-                                        var375 = this._level.map;
-                                    }
+                                    var var375: LevelMap = (this._level == null ? null : this._level.map);
                                     var var377: Int;
                                     var377 = cast(null, Int);
                                     var wid9: Int;
@@ -2702,12 +2457,7 @@ class WallEgg extends en.Interactive {
                                         var var385: SpotFlags;
                                         var385 = var375.fastSpots[var380];
                                         if (var385 != null) {
-                                            var var389: Int;
-                                            if (var377 > 31) {
-                                                var389 = var385.high;
-                                            } else {
-                                                var389 = var385.low;
-                                            }
+                                            var var389: Int = (var377 > 31 ? var385.high : var385.low);
                                             var52 = var389 & 1 << var377 != 0;
                                         } else {
                                             var52 = false;
@@ -2767,12 +2517,7 @@ class WallEgg extends en.Interactive {
                                     var var59: Int;
                                     var59 = var40 + 1;
                                     for (var415 in var178...var59) {
-                                        var var417: LevelMap;
-                                        if (this._level == null) {
-                                            var417 = null;
-                                        } else {
-                                            var417 = this._level.map;
-                                        }
+                                        var var417: LevelMap = (this._level == null ? null : this._level.map);
                                         var var450: LevelMap;
                                         var var65: Bool;
                                         if (var56 >= 0 && var56 < var417.wid && var415 >= 0 && var415 < var417.hei) {
@@ -2842,12 +2587,7 @@ class WallEgg extends en.Interactive {
                                         }
                                         var var67: Bool;
                                         if (!var65) {
-                                            var var504: LevelMap;
-                                            if (this._level == null) {
-                                                var504 = null;
-                                            } else {
-                                                var504 = this._level.map;
-                                            }
+                                            var var504: LevelMap = (this._level == null ? null : this._level.map);
                                             var var506: Int;
                                             var506 = cast(null, Int);
                                             var wid11: Int;
@@ -2860,12 +2600,7 @@ class WallEgg extends en.Interactive {
                                                 var var514: SpotFlags;
                                                 var514 = var504.fastSpots[var509];
                                                 if (var514 != null) {
-                                                    var var518: Int;
-                                                    if (var506 > 31) {
-                                                        var518 = var514.high;
-                                                    } else {
-                                                        var518 = var514.low;
-                                                    }
+                                                    var var518: Int = (var506 > 31 ? var514.high : var514.low);
                                                     var67 = var518 & 1 << var506 != 0;
                                                 } else {
                                                     var67 = false;
@@ -2890,12 +2625,7 @@ class WallEgg extends en.Interactive {
                                     var var530: Int;
                                     var530 = var40 + 1;
                                     for (var531 in var178...var530) {
-                                        var var533: LevelMap;
-                                        if (this._level == null) {
-                                            var533 = null;
-                                        } else {
-                                            var533 = this._level.map;
-                                        }
+                                        var var533: LevelMap = (this._level == null ? null : this._level.map);
                                         var var569: LevelMap;
                                         var var624: Bool;
                                         if (var531 >= 0 && var531 < var533.wid && var56 >= 0 && var56 < var533.hei) {
@@ -2965,12 +2695,7 @@ class WallEgg extends en.Interactive {
                                         }
                                         var var634: Bool;
                                         if (!var624) {
-                                            var var626: LevelMap;
-                                            if (this._level == null) {
-                                                var626 = null;
-                                            } else {
-                                                var626 = this._level.map;
-                                            }
+                                            var var626: LevelMap = (this._level == null ? null : this._level.map);
                                             var var628: Int;
                                             var628 = cast(null, Int);
                                             var wid14: Int;
@@ -2983,12 +2708,7 @@ class WallEgg extends en.Interactive {
                                                 var var637: SpotFlags;
                                                 var637 = var626.fastSpots[var631];
                                                 if (var637 != null) {
-                                                    var var641: Int;
-                                                    if (var628 > 31) {
-                                                        var641 = var637.high;
-                                                    } else {
-                                                        var641 = var637.low;
-                                                    }
+                                                    var var641: Int = (var628 > 31 ? var637.high : var637.low);
                                                     var634 = var641 & 1 << var628 != 0;
                                                 } else {
                                                     var634 = false;
@@ -3021,12 +2741,7 @@ class WallEgg extends en.Interactive {
                             var653 = var164;
                             var var654: Int;
                             var654 = var177;
-                            var var68: ((Int, Int) -> Bool);
-                            if (false) {
-                                var68 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var68 = this.isPositionEmpty;
-                            }
+                            var var68: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var68(var142, var155) && var68(var164, var177)) {
                                 var var658: Int;
                                 var658 = var177 - var155;
@@ -3153,12 +2868,7 @@ class WallEgg extends en.Interactive {
     }
 
     public static function __anon_25022(pts: __ClosureCtx_10810, marks: Int, this_: Int): Void {
-        var var4: LevelMap;
-        if ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level == null) {
-            var4 = null;
-        } else {
-            var4 = (switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level.map;
-        }
+        var var4: LevelMap = ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
         if (marks < 0 || marks >= var4.wid || this_ < 0 || this_ >= var4.hei || var4.collisions[marks + this_ * var4.wid] & 1 != 0) {
             if ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level != null) {

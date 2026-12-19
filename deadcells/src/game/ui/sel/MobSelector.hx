@@ -153,64 +153,34 @@ class MobSelector extends GridSelector {
     }
 
     public override function beforeUpdateSelection(): Void {
-        var var3: { var id: String; var spr: HSprite; };
-        if (super.getEntryAt(this.curX, this.curY) == null) {
-            var3 = null;
-        } else {
-            var3 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-        }
+        var var3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
         var var2: HSprite;
         if (var3 != null) {
             var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            var var24: { var id: String; var spr: HSprite; };
-            if (super.getEntryAt(this.curX, this.curY) == null) {
-                var24 = null;
-            } else {
-                var24 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-            }
+            var var24: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             var hasSeenMob2: Bool = userUserStats.hasSeenMob(var24.id);
             if (!hasSeenMob2) {
                 var2 = this.lockedSprite;
             } else {
-                var var36: { var id: String; var spr: HSprite; };
-                if (super.getEntryAt(this.curX, this.curY) == null) {
-                    var36 = null;
-                } else {
-                    var36 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-                }
+                var var36: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
                 var2 = var36.spr;
             }
         } else {
             var2 = this.lockedSprite;
         }
         if (var2 != null) {
-            var var48: { var id: String; var spr: HSprite; };
-            if (super.getEntryAt(this.curX, this.curY) == null) {
-                var48 = null;
-            } else {
-                var48 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-            }
+            var var48: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             var var75: HSprite;
             if (var48 != null) {
                 var userUserStats2: UserStats;
                 userUserStats2 = pr.Game.ME.user.userStats;
-                var var64: { var id: String; var spr: HSprite; };
-                if (super.getEntryAt(this.curX, this.curY) == null) {
-                    var64 = null;
-                } else {
-                    var64 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-                }
+                var var64: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
                 var hasSeenMob3: Bool;
                 hasSeenMob3 = userUserStats2.hasSeenMob(var64.id);
                 if (!hasSeenMob3) {
                     var75 = this.lockedSprite;
                 } else {
-                    var var79: { var id: String; var spr: HSprite; };
-                    if (super.getEntryAt(this.curX, this.curY) == null) {
-                        var79 = null;
-                    } else {
-                        var79 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-                    }
+                    var var79: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
                     var75 = var79.spr;
                 }
             } else {
@@ -221,31 +191,16 @@ class MobSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var var3: { var id: String; var spr: HSprite; };
-        if (super.getEntryAt(this.curX, this.curY) == null) {
-            var3 = null;
-        } else {
-            var3 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-        }
+        var var3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
         var var2: HSprite;
         if (var3 != null) {
             var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            var var33: { var id: String; var spr: HSprite; };
-            if (super.getEntryAt(this.curX, this.curY) == null) {
-                var33 = null;
-            } else {
-                var33 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-            }
+            var var33: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             var hasSeenMob2: Bool = userUserStats.hasSeenMob(var33.id);
             if (!hasSeenMob2) {
                 var2 = this.lockedSprite;
             } else {
-                var var45: { var id: String; var spr: HSprite; };
-                if (super.getEntryAt(this.curX, this.curY) == null) {
-                    var45 = null;
-                } else {
-                    var45 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-                }
+                var var45: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
                 var2 = var45.spr;
             }
         } else {
@@ -259,12 +214,7 @@ class MobSelector extends GridSelector {
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
-            var var68: { var id: String; var spr: HSprite; };
-            if (super.getEntryAt(this.curX, this.curY) == null) {
-                var68 = null;
-            } else {
-                var68 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
-            }
+            var var68: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
             var62 = langT.get((cast dataMob.byId.get(var68.id) : { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).name, null);
         }
         nameText2.set_text(var62);
@@ -288,19 +238,9 @@ class MobSelector extends GridSelector {
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var50: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var50 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var50 = hxd.Window.getInstance().get_width();
-        }
+        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var55: Float = var50 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var60: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var60 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var60 = hxd.Window.getInstance().get_height();
-        }
+        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var69: Float = var60 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
         mainFlow2.posChanged = true;
         mainFlow2.x = var55;

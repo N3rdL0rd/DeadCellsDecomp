@@ -317,12 +317,7 @@ class Starfury extends tool.Cooldown.Weapon {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var36 = false;
                 } else {
-                    var var35: LevelMap;
-                    if (owner3._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = owner3._level.map;
-                    }
+                    var var35: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx3: Int;
                     eCx3 = e.cx;
                     var eCy3: Int;
@@ -394,12 +389,7 @@ class Starfury extends tool.Cooldown.Weapon {
                         var47 = var182;
                         var var48: Int;
                         var48 = var195;
-                        var var198: LevelMap;
-                        if (owner3._level == null) {
-                            var198 = null;
-                        } else {
-                            var198 = owner3._level.map;
-                        }
+                        var var198: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var39: LevelMap;
                         var var55: Bool;
                         if (var160 >= 0 && var160 < var198.wid && var173 >= 0 && var173 < var198.hei) {
@@ -461,12 +451,7 @@ class Starfury extends tool.Cooldown.Weapon {
                         }
                         var var57: Bool;
                         if (!var55) {
-                            var var284: LevelMap;
-                            if (owner3._level == null) {
-                                var284 = null;
-                            } else {
-                                var284 = owner3._level.map;
-                            }
+                            var var284: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var286: Int;
                             var286 = cast(null, Int);
                             var wid6: Int;
@@ -481,12 +466,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                 var var58: SpotFlags;
                                 var58 = var284.fastSpots[var289];
                                 if (var58 != null) {
-                                    var var296: Int;
-                                    if (var286 > 31) {
-                                        var296 = var58.high;
-                                    } else {
-                                        var296 = var58.low;
-                                    }
+                                    var var296: Int = (var286 > 31 ? var58.high : var58.low);
                                     var57 = var296 & 1 << var286 != 0;
                                 } else {
                                     var57 = false;
@@ -497,12 +477,7 @@ class Starfury extends tool.Cooldown.Weapon {
                         }
                         var var412: Bool;
                         if (var57) {
-                            var var302: LevelMap;
-                            if (owner3._level == null) {
-                                var302 = null;
-                            } else {
-                                var302 = owner3._level.map;
-                            }
+                            var var302: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var53: LevelMap;
                             var var59: Bool;
                             if (var182 >= 0 && var182 < var302.wid && var195 >= 0 && var195 < var302.hei) {
@@ -564,12 +539,7 @@ class Starfury extends tool.Cooldown.Weapon {
                             }
                             var var60: Bool;
                             if (!var59) {
-                                var var393: LevelMap;
-                                if (owner3._level == null) {
-                                    var393 = null;
-                                } else {
-                                    var393 = owner3._level.map;
-                                }
+                                var var393: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var395: Int;
                                 var395 = cast(null, Int);
                                 var wid9: Int;
@@ -584,12 +554,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                     var var403: SpotFlags;
                                     var403 = var393.fastSpots[var398];
                                     if (var403 != null) {
-                                        var var407: Int;
-                                        if (var395 > 31) {
-                                            var407 = var403.high;
-                                        } else {
-                                            var407 = var403.low;
-                                        }
+                                        var var407: Int = (var395 > 31 ? var403.high : var403.low);
                                         var60 = var407 & 1 << var395 != 0;
                                     } else {
                                         var60 = false;
@@ -649,12 +614,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                 var var67: Int;
                                 var67 = var47 + 1;
                                 for (var433 in var196...var67) {
-                                    var var435: LevelMap;
-                                    if (owner3._level == null) {
-                                        var435 = null;
-                                    } else {
-                                        var435 = owner3._level.map;
-                                    }
+                                    var var435: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var468: LevelMap;
                                     var var73: Bool;
                                     if (var64 >= 0 && var64 < var435.wid && var433 >= 0 && var433 < var435.hei) {
@@ -716,12 +676,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                     }
                                     var var75: Bool;
                                     if (!var73) {
-                                        var var522: LevelMap;
-                                        if (owner3._level == null) {
-                                            var522 = null;
-                                        } else {
-                                            var522 = owner3._level.map;
-                                        }
+                                        var var522: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var524: Int;
                                         var524 = cast(null, Int);
                                         var wid11: Int;
@@ -736,12 +691,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                             var var532: SpotFlags;
                                             var532 = var522.fastSpots[var527];
                                             if (var532 != null) {
-                                                var var536: Int;
-                                                if (var524 > 31) {
-                                                    var536 = var532.high;
-                                                } else {
-                                                    var536 = var532.low;
-                                                }
+                                                var var536: Int = (var524 > 31 ? var532.high : var532.low);
                                                 var75 = var536 & 1 << var524 != 0;
                                             } else {
                                                 var75 = false;
@@ -766,12 +716,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                 var var548: Int;
                                 var548 = var47 + 1;
                                 for (var549 in var196...var548) {
-                                    var var551: LevelMap;
-                                    if (owner3._level == null) {
-                                        var551 = null;
-                                    } else {
-                                        var551 = owner3._level.map;
-                                    }
+                                    var var551: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var587: LevelMap;
                                     var var642: Bool;
                                     if (var549 >= 0 && var549 < var551.wid && var64 >= 0 && var64 < var551.hei) {
@@ -833,12 +778,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                     }
                                     var var652: Bool;
                                     if (!var642) {
-                                        var var644: LevelMap;
-                                        if (owner3._level == null) {
-                                            var644 = null;
-                                        } else {
-                                            var644 = owner3._level.map;
-                                        }
+                                        var var644: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var646: Int;
                                         var646 = cast(null, Int);
                                         var wid14: Int;
@@ -853,12 +793,7 @@ class Starfury extends tool.Cooldown.Weapon {
                                             var var655: SpotFlags;
                                             var655 = var644.fastSpots[var649];
                                             if (var655 != null) {
-                                                var var659: Int;
-                                                if (var646 > 31) {
-                                                    var659 = var655.high;
-                                                } else {
-                                                    var659 = var655.low;
-                                                }
+                                                var var659: Int = (var646 > 31 ? var655.high : var655.low);
                                                 var652 = var659 & 1 << var646 != 0;
                                             } else {
                                                 var652 = false;

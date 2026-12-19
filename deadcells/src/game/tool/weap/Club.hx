@@ -146,19 +146,9 @@ class Club extends tool.Cooldown.Weapon {
         if (super.get_cycle() != 1) {
             var owner3: en.Hero = this.owner;
             if (owner3._level != null) {
-                var var26: LevelMap;
-                if (owner3._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = owner3._level.map;
-                }
+                var var26: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 if (var26 != null) {
-                    var var133: LevelMap;
-                    if (owner3._level == null) {
-                        var133 = null;
-                    } else {
-                        var133 = owner3._level.map;
-                    }
+                    var var133: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var cx2: Int;
                     cx2 = owner3.cx;
                     var var138: Int;
@@ -169,12 +159,7 @@ class Club extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var133.wid || var138 < 0 || var138 >= var133.hei || var133.collisions[cx2 + var138 * var133.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner3.yr;
-                        var var27: LevelMap;
-                        if (owner3._level == null) {
-                            var27 = null;
-                        } else {
-                            var27 = owner3._level.map;
-                        }
+                        var var27: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var11 = var27.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                         if (yr2 >= var11 && owner3.dy == 0.0) {
                             var33 = true;
@@ -223,19 +208,9 @@ class Club extends tool.Cooldown.Weapon {
         if (props2.offsetX != null) {
             var owner4: en.Hero = this.owner;
             if (owner4._level != null) {
-                var var194: LevelMap;
-                if (owner4._level == null) {
-                    var194 = null;
-                } else {
-                    var194 = owner4._level.map;
-                }
+                var var194: LevelMap = (owner4._level == null ? null : owner4._level.map);
                 if (var194 != null) {
-                    var var197: LevelMap;
-                    if (owner4._level == null) {
-                        var197 = null;
-                    } else {
-                        var197 = owner4._level.map;
-                    }
+                    var var197: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var cx3: Int;
                     cx3 = owner4.cx;
                     var var202: Int;
@@ -246,12 +221,7 @@ class Club extends tool.Cooldown.Weapon {
                     if (cx3 < 0 || cx3 >= var197.wid || var202 < 0 || var202 >= var197.hei || var197.collisions[cx3 + var202 * var197.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = owner4.yr;
-                        var var222: LevelMap;
-                        if (owner4._level == null) {
-                            var222 = null;
-                        } else {
-                            var222 = owner4._level.map;
-                        }
+                        var var222: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var18 = var222.getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr);
                         if (yr3 >= var18 && owner4.dy == 0.0) {
                             var41 = true;
@@ -331,12 +301,7 @@ class Club extends tool.Cooldown.Weapon {
                 var var51: SpotFlags;
                 var51 = map2.fastSpots[var327];
                 if (var51 != null) {
-                    var var332: Int;
-                    if (31 < 11) {
-                        var332 = var51.high;
-                    } else {
-                        var332 = var51.low;
-                    }
+                    var var332: Int = (31 < 11 ? var51.high : var51.low);
                     var50 = var332 & 1 << 11 != 0;
                 } else {
                     var50 = false;
@@ -356,12 +321,7 @@ class Club extends tool.Cooldown.Weapon {
                 var var359: SpotFlags;
                 var359 = map3.fastSpots[var353];
                 if (var359 != null) {
-                    var var363: Int;
-                    if (31 < 11) {
-                        var363 = var359.high;
-                    } else {
-                        var363 = var359.low;
-                    }
+                    var var363: Int = (31 < 11 ? var359.high : var359.low);
                     var356 = var363 & 1 << 11 != 0;
                 } else {
                     var356 = false;
@@ -381,12 +341,7 @@ class Club extends tool.Cooldown.Weapon {
                 var var395: SpotFlags;
                 var395 = map4.fastSpots[var389];
                 if (var395 != null) {
-                    var var399: Int;
-                    if (31 < 11) {
-                        var399 = var395.high;
-                    } else {
-                        var399 = var395.low;
-                    }
+                    var var399: Int = (31 < 11 ? var395.high : var395.low);
                     var392 = var399 & 1 << 11 != 0;
                 } else {
                     var392 = false;

@@ -45,12 +45,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         if (hero._level == null) {
             var134 = null;
         } else {
-            var var136: LevelMap;
-            if (hero._level == null) {
-                var136 = null;
-            } else {
-                var136 = hero._level.map;
-            }
+            var var136: LevelMap = (hero._level == null ? null : hero._level.map);
             var134 = var136.getRoomAt(hero.cx, hero.cy);
         }
         var spotTacEnd: Marker = var134.getMarker("CustomSpot", "airShootLeft");
@@ -58,12 +53,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         if (hero._level == null) {
             var144 = null;
         } else {
-            var var146: LevelMap;
-            if (hero._level == null) {
-                var146 = null;
-            } else {
-                var146 = hero._level.map;
-            }
+            var var146: LevelMap = (hero._level == null ? null : hero._level.map);
             var144 = var146.getRoomAt(hero.cx, hero.cy);
         }
         var spotBrutalStart: Marker = var144.getMarker("CustomSpot", "brutalSpawnPoint");
@@ -71,12 +61,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         if (hero._level == null) {
             var154 = null;
         } else {
-            var var156: LevelMap;
-            if (hero._level == null) {
-                var156 = null;
-            } else {
-                var156 = hero._level.map;
-            }
+            var var156: LevelMap = (hero._level == null ? null : hero._level.map);
             var154 = var156.getRoomAt(hero.cx, hero.cy);
         }
         var spotSurvivalStart: Marker = var154.getMarker("CustomSpot", "SurvivalSpawnPoint");
@@ -120,12 +105,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var210 = null;
             } else {
-                var var212: LevelMap;
-                if (hero._level == null) {
-                    var212 = null;
-                } else {
-                    var212 = hero._level.map;
-                }
+                var var212: LevelMap = (hero._level == null ? null : hero._level.map);
                 var210 = var212.getRoomAt(hero.cx, hero.cy);
             }
             var var218: Int = var210.x + spotSurvivalStart.cx;
@@ -133,12 +113,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var220 = null;
             } else {
-                var var222: LevelMap;
-                if (hero._level == null) {
-                    var222 = null;
-                } else {
-                    var222 = hero._level.map;
-                }
+                var var222: LevelMap = (hero._level == null ? null : hero._level.map);
                 var220 = var222.getRoomAt(hero.cx, hero.cy);
             }
             servanteSurvival6.setPosCase(var218, var220.y + spotSurvivalStart.cy, null, null);
@@ -198,12 +173,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var350 = null;
             } else {
-                var var352: LevelMap;
-                if (hero._level == null) {
-                    var352 = null;
-                } else {
-                    var352 = hero._level.map;
-                }
+                var var352: LevelMap = (hero._level == null ? null : hero._level.map);
                 var350 = var352.getRoomAt(hero.cx, hero.cy);
             }
             var var360: Int = var350.x + spot.cx - 3;
@@ -211,12 +181,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var362 = null;
             } else {
-                var var364: LevelMap;
-                if (hero._level == null) {
-                    var364 = null;
-                } else {
-                    var364 = hero._level.map;
-                }
+                var var364: LevelMap = (hero._level == null ? null : hero._level.map);
                 var362 = var364.getRoomAt(hero.cx, hero.cy);
             }
             servanteTactic4.setPosCase(var360, var362.y + spot.cy, null, null);
@@ -254,12 +219,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var467 = null;
             } else {
-                var var469: LevelMap;
-                if (hero._level == null) {
-                    var469 = null;
-                } else {
-                    var469 = hero._level.map;
-                }
+                var var469: LevelMap = (hero._level == null ? null : hero._level.map);
                 var467 = var469.getRoomAt(hero.cx, hero.cy);
             }
             var var475: Int = var467.x + spotBrutalStart.cx;
@@ -267,12 +227,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (hero._level == null) {
                 var477 = null;
             } else {
-                var var479: LevelMap;
-                if (hero._level == null) {
-                    var479 = null;
-                } else {
-                    var479 = hero._level.map;
-                }
+                var var479: LevelMap = (hero._level == null ? null : hero._level.map);
                 var477 = var479.getRoomAt(hero.cx, hero.cy);
             }
             servante5.setPosCase(var475, var477.y + spotBrutalStart.cy, null, null);
@@ -290,12 +245,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             this.servante.didIntroduce = true;
             var servante7: en.mob.AmazonBase = this.servante;
             var servante3: en.mob.AmazonBase = this.servante;
-            var var553: Int;
-            if (hero == null) {
-                var553 = servante3.dir;
-            } else {
-                var553 = ((hero.cx + hero.xr) * 24.0 < (servante3.cx + servante3.xr) * 24.0 ? -1 : 1);
-            }
+            var var553: Int = (hero == null ? servante3.dir : ((hero.cx + hero.xr) * 24.0 < (servante3.cx + servante3.xr) * 24.0 ? -1 : 1));
             var var567: Int = (var553 >= 0 ? 1 : -1);
             if (servante7.onDirChange != null && servante7.dir != var567) {
                 servante7.onDirChange(var567);
@@ -362,12 +312,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                 if (e1._level == null) {
                     var640 = null;
                 } else {
-                    var var642: LevelMap;
-                    if (e1._level == null) {
-                        var642 = null;
-                    } else {
-                        var642 = e1._level.map;
-                    }
+                    var var642: LevelMap = (e1._level == null ? null : e1._level.map);
                     var640 = var642.getRoomAt(e1.cx, e1.cy);
                 }
                 var servante8: en.mob.AmazonBase;
@@ -376,12 +321,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
                 if (servante8._level == null) {
                     var72 = null;
                 } else {
-                    var var649: LevelMap;
-                    if (servante8._level == null) {
-                        var649 = null;
-                    } else {
-                        var649 = servante8._level.map;
-                    }
+                    var var649: LevelMap = (servante8._level == null ? null : servante8._level.map);
                     var72 = var649.getRoomAt(servante8.cx, servante8.cy);
                 }
                 if (var640 == var72) {
@@ -1062,16 +1002,11 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.manager.resetBossFightData();
     }, 0, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));

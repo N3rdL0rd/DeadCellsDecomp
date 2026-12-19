@@ -12,12 +12,7 @@ class EnterDeathArena extends GameCinematic {
         super();
         var deathChain: DeathChain = new DeathChain(pr.Game.ME.curLevel, (hero.cx + hero.xr) * 24.0, (pr.Game.ME.curLevel.map.hei - 10) * 24, null, hero, this);
         deathChain.init();
-        var heroAngToChain: Float;
-        if (deathChain == null) {
-            heroAngToChain = 0.0;
-        } else {
-            heroAngToChain = Math.atan2((deathChain.cy + deathChain.yr) * 24.0 - deathChain.hei * 0.5 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (deathChain.cx + deathChain.xr) * 24.0 - (hero.cx + hero.xr) * 24.0);
-        }
+        var heroAngToChain: Float = (deathChain == null ? 0.0 : Math.atan2((deathChain.cy + deathChain.yr) * 24.0 - deathChain.hei * 0.5 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (deathChain.cx + deathChain.xr) * 24.0 - (hero.cx + hero.xr) * 24.0));
         var diveAttackData: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.getDiveAttackData();
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(pr.Game.ME.hero, pr.Game.ME, diveAttackData, false);
         var sfxChainLoop: Bool = true;
@@ -74,15 +69,10 @@ class EnterDeathArena extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> deathChain.dy;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> deathChain.dy = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, 0.5, 0.5, null, 500.0);

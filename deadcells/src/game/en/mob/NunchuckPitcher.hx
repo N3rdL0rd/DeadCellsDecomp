@@ -52,12 +52,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer2: Entity = this.revealer;
-            var var5: Int;
-            if (revealer2 == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((revealer2.cx + revealer2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var5: Int = (revealer2 == null ? this.dir : ((revealer2.cx + revealer2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var48: Int = (var5 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var48) {
                 this.onDirChange(var48);

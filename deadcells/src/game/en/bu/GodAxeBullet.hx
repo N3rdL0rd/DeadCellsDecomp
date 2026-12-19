@@ -187,12 +187,7 @@ class GodAxeBullet extends en.Bullet {
         } else {
             var42 = false;
         }
-        var var16: Float;
-        if (var42 && (null == null || a.snappedEnt == null)) {
-            var16 = a.snappedEnt.getDiminishingFactor(15, 3, cast(inf.props.uses, Int), null);
-        } else {
-            var16 = 1.0;
-        }
+        var var16: Float = (var42 && (null == null || a.snappedEnt == null) ? a.snappedEnt.getDiminishingFactor(15, 3, cast(inf.props.uses, Int), null) : 1.0);
         var rootFactor: Float = var16;
         a.sprScaleX = this.sprScaleX;
         var dir2: Float = this.dir;
@@ -327,20 +322,10 @@ class GodAxeBullet extends en.Bullet {
             var var30: HSprite;
             var30 = this.retinas[i];
             var30.posChanged = true;
-            var var33: Float;
-            if (this.spr != null) {
-                var33 = this.spr.x;
-            } else {
-                var33 = (this.cx + this.xr) * 24.0;
-            }
+            var var33: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var30.x = var33;
             var30.posChanged = true;
-            var var41: Float;
-            if (this.spr != null) {
-                var41 = this.spr.y;
-            } else {
-                var41 = (this.cy + this.yr) * 24.0;
-            }
+            var var41: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var30.y = var41;
             var var49: HSprite;
             var49 = this.retinas[i];

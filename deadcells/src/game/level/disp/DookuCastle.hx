@@ -957,31 +957,16 @@ class DookuCastle extends BiomeDisp {
             for (x in 0...lmapWid) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                var var64: Int;
-                if (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei) {
-                    var64 = lmap4.decoGrid[x + y * lmap4.wid];
-                } else {
-                    var64 = 0;
-                }
+                var var64: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
                 var var24: Bool;
                 if (var64 & 8 == 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var79: Int;
-                    if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
-                        var79 = lmap2.decoGrid[x + y * lmap2.wid];
-                    } else {
-                        var79 = 0;
-                    }
+                    var var79: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
                     if (var79 & 64 != 0) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var95: Int;
-                        if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
-                            var95 = lmap3.decoGrid[x + y * lmap3.wid];
-                        } else {
-                            var95 = 0;
-                        }
+                        var var95: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
                         var24 = var95 & 128 != 0;
                     } else {
                         var24 = true;
@@ -1054,13 +1039,8 @@ class DookuCastle extends BiomeDisp {
         var collRight: Bool;
         var collLeft: Bool;
         var canPlaceFrise: ((Int, Int) -> Bool) = function(cx: Int, cy: Int): Bool {
-        var df: Int;
         var arg0Lmap: LevelMap = this.lmap;
-        if (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei) {
-            df = arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid];
-        } else {
-            df = 0;
-        }
+        var df: Int = (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0);
         return df & 512 != 0 || df & 1073741824 != 0;
     };
         var lmapHei: Int = this.lmap.hei;
@@ -1098,18 +1078,13 @@ class DookuCastle extends BiomeDisp {
     public function renderCrenels(): Void {
         var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
         var canPlaceCrenelAt: ((Int, Int) -> { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; }) = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
-        var df: Int;
         var dfBot: Int;
         var dfLeft: Int;
         var dfBotLeft: Int;
         var dfRight: Int;
         var dfBotRight: Int;
         var arg0Lmap: LevelMap = this.lmap;
-        if (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei) {
-            df = arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid];
-        } else {
-            df = 0;
-        }
+        var df: Int = (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0);
         var arg0Lmap2: LevelMap = this.lmap;
         if (cx >= 0 && cx < arg0Lmap2.wid && cy + 1 >= 0 && cy + 1 < arg0Lmap2.hei) {
             dfBot = arg0Lmap2.decoGrid[cx + (cy + 1) * arg0Lmap2.wid];
@@ -1200,12 +1175,7 @@ class DookuCastle extends BiomeDisp {
                 if (!nextToWall && !onSlope) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var61: Int;
-                    if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                        var61 = lmap2.decoGrid[cx - 1 + cy * lmap2.wid];
-                    } else {
-                        var61 = 0;
-                    }
+                    var var61: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
                     if (var61 & 1 == 0) {
                         if (widthLeft < 2) {
                             tile = "crenelSmallLeft";
@@ -1262,12 +1232,7 @@ class DookuCastle extends BiomeDisp {
                     } else {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var110: Int;
-                        if (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                            var110 = lmap3.decoGrid[cx + 1 + cy * lmap3.wid];
-                        } else {
-                            var110 = 0;
-                        }
+                        var var110: Int = (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + 1 + cy * lmap3.wid] : 0);
                         if (var110 & 64 != 0) {
                             tile = "crenelSlopeLeft";
                         } else {
@@ -1462,12 +1427,7 @@ class DookuCastle extends BiomeDisp {
                     x++;
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var48: Int;
-                    if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                        var48 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                    } else {
-                        var48 = 0;
-                    }
+                    var var48: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                     if (var48 & cast(abortFlags, Int) != 0) {
                         return;
                     }
@@ -1491,12 +1451,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function placeColumn(cx: Int, cyTop: Int, cyBot: Int, hei: Int, nameBot: String, nameMid: String, nameBeforeTop: String, nameTop: String, nameLeftCorner: String, nameRightCorner: String, overrideGroup: StaticGeometryGroup): Void {
-        var group: StaticGeometryGroup;
-        if (overrideGroup == null) {
-            group = this.groupBackWallProps;
-        } else {
-            group = overrideGroup;
-        }
+        var group: StaticGeometryGroup = (overrideGroup == null ? this.groupBackWallProps : overrideGroup);
         if (nameLeftCorner != null && nameTop != null) {
             super.addTile(group, nameLeftCorner, cx, cyTop, 0.0, 1.0, 1.0, 0.0, 262144, null, null, null, null, null);
         }
@@ -1618,12 +1573,7 @@ class DookuCastle extends BiomeDisp {
         if (name == null || 0 < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + name;
         }
-        var var34: LibGroup;
-        if (name == null) {
-            var34 = levelSlib.currentGroup;
-        } else {
-            var34 = levelSlib.groups.get(name);
-        }
+        var var34: LibGroup = (name == null ? levelSlib.currentGroup : levelSlib.groups.get(name));
         var var21: Null<Int> = (null == null ? Std.random : null)(var34.frames.length);
         if (var21 == null) {
             var21 = 0;

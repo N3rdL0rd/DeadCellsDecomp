@@ -28,12 +28,7 @@ class HomingBullet extends en.Bullet {
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target2: Entity = this.target;
-        var targetAng: Float;
-        if (target2 == null) {
-            targetAng = 0.0;
-        } else {
-            targetAng = Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var targetAng: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var var54: Float = -Math.PI;
         var var56: Float = Math.PI;
@@ -62,12 +57,7 @@ class HomingBullet extends en.Bullet {
             return;
         }
         var spr2: HSprite = this.spr;
-        var var11: Float;
-        if (this.dir > 0) {
-            var11 = Math.atan2(this.dy, this.dx);
-        } else {
-            var11 = Math.atan2(this.dy, this.dx) + Math.PI;
-        }
+        var var11: Float = (this.dir > 0 ? Math.atan2(this.dy, this.dx) : Math.atan2(this.dy, this.dx) + Math.PI);
         spr2.posChanged = true;
         spr2.rotation = var11 + this.bulletRotation;
     }

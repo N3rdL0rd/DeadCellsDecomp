@@ -46,22 +46,12 @@ class Mimic extends en.Mob {
             dir = (this.cx - barrel.cx > 0 ? 1 : -1);
             var newX: Int;
             newX = barrel.cx + dir * 2;
-            var var21: LevelMap;
-            if (this._level == null) {
-                var21 = null;
-            } else {
-                var21 = this._level.map;
-            }
+            var var21: LevelMap = (this._level == null ? null : this._level.map);
             var var59: Int;
             var59 = this.cy + 1;
             var var91: Bool;
             if (newX < 0 || newX >= var21.wid || var59 < 0 || var59 >= var21.hei || var21.collisions[newX + var59 * var21.wid] & 1 != 0) {
-                var var23: LevelMap;
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = this._level.map;
-                }
+                var var23: LevelMap = (this._level == null ? null : this._level.map);
                 var cy2: Int;
                 cy2 = this.cy;
                 var91 = !(newX < 0 || newX >= var23.wid || cy2 < 0 || cy2 >= var23.hei || var23.collisions[newX + cy2 * var23.wid] & 1 != 0);
@@ -72,22 +62,12 @@ class Mimic extends en.Mob {
                 super.setPosCase(newX, this.cy, null, null);
             } else {
                 newX = barrel.cx - dir * 2;
-                var var98: LevelMap;
-                if (this._level == null) {
-                    var98 = null;
-                } else {
-                    var98 = this._level.map;
-                }
+                var var98: LevelMap = (this._level == null ? null : this._level.map);
                 var var102: Int;
                 var102 = this.cy + 1;
                 var var138: Bool;
                 if (newX < 0 || newX >= var98.wid || var102 < 0 || var102 >= var98.hei || var98.collisions[newX + var102 * var98.wid] & 1 != 0) {
-                    var var28: LevelMap;
-                    if (this._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = this._level.map;
-                    }
+                    var var28: LevelMap = (this._level == null ? null : this._level.map);
                     var cy3: Int;
                     cy3 = this.cy;
                     var138 = !(newX < 0 || newX >= var28.wid || cy3 < 0 || cy3 >= var28.hei || var28.collisions[newX + cy3 * var28.wid] & 1 != 0);
@@ -411,12 +391,7 @@ class Mimic extends en.Mob {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer2: Entity = this.revealer;
-            var var5: Int;
-            if (revealer2 == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((revealer2.cx + revealer2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var5: Int = (revealer2 == null ? this.dir : ((revealer2.cx + revealer2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var57: Int = (var5 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var57) {
                 this.onDirChange(var57);
@@ -430,12 +405,7 @@ class Mimic extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
-        var var66: Float;
-        if (get2 == null) {
-            var66 = 0.0;
-        } else {
-            var66 = get2.frames;
-        }
+        var var66: Float = (get2 == null ? 0.0 : get2.frames);
         cd2._setF(260046848, var66 / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
         this.hideSpr = null;
@@ -1027,12 +997,7 @@ class Mimic extends en.Mob {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var36 = false;
                 } else {
-                    var var34: LevelMap;
-                    if ((switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level == null) {
-                        var34 = null;
-                    } else {
-                        var34 = (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level.map;
-                    }
+                    var var34: LevelMap = ((switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level == null ? null : (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -1131,12 +1096,7 @@ class Mimic extends en.Mob {
                         var46 = var193;
                         var var47: Int;
                         var47 = var206;
-                        var var209: LevelMap;
-                        if (var20._level == null) {
-                            var209 = null;
-                        } else {
-                            var209 = var20._level.map;
-                        }
+                        var var209: LevelMap = (var20._level == null ? null : var20._level.map);
                         var var39: LevelMap;
                         var var53: Bool;
                         if (var168 >= 0 && var168 < var209.wid && var184 >= 0 && var184 < var209.hei) {
@@ -1206,12 +1166,7 @@ class Mimic extends en.Mob {
                         }
                         var var56: Bool;
                         if (!var53) {
-                            var var295: LevelMap;
-                            if (var20._level == null) {
-                                var295 = null;
-                            } else {
-                                var295 = var20._level.map;
-                            }
+                            var var295: LevelMap = (var20._level == null ? null : var20._level.map);
                             var var297: Int;
                             var297 = cast(null, Int);
                             var wid6: Int;
@@ -1226,12 +1181,7 @@ class Mimic extends en.Mob {
                                 var var57: SpotFlags;
                                 var57 = var295.fastSpots[var300];
                                 if (var57 != null) {
-                                    var var305: Int;
-                                    if (var297 > 31) {
-                                        var305 = var57.high;
-                                    } else {
-                                        var305 = var57.low;
-                                    }
+                                    var var305: Int = (var297 > 31 ? var57.high : var57.low);
                                     var56 = var305 & 1 << var297 != 0;
                                 } else {
                                     var56 = false;
@@ -1242,12 +1192,7 @@ class Mimic extends en.Mob {
                         }
                         var var421: Bool;
                         if (var56) {
-                            var var311: LevelMap;
-                            if (var20._level == null) {
-                                var311 = null;
-                            } else {
-                                var311 = var20._level.map;
-                            }
+                            var var311: LevelMap = (var20._level == null ? null : var20._level.map);
                             var var51: LevelMap;
                             var var60: Bool;
                             if (var193 >= 0 && var193 < var311.wid && var206 >= 0 && var206 < var311.hei) {
@@ -1317,12 +1262,7 @@ class Mimic extends en.Mob {
                             }
                             var var61: Bool;
                             if (!var60) {
-                                var var402: LevelMap;
-                                if (var20._level == null) {
-                                    var402 = null;
-                                } else {
-                                    var402 = var20._level.map;
-                                }
+                                var var402: LevelMap = (var20._level == null ? null : var20._level.map);
                                 var var404: Int;
                                 var404 = cast(null, Int);
                                 var wid9: Int;
@@ -1337,12 +1277,7 @@ class Mimic extends en.Mob {
                                     var var412: SpotFlags;
                                     var412 = var402.fastSpots[var407];
                                     if (var412 != null) {
-                                        var var416: Int;
-                                        if (var404 > 31) {
-                                            var416 = var412.high;
-                                        } else {
-                                            var416 = var412.low;
-                                        }
+                                        var var416: Int = (var404 > 31 ? var412.high : var412.low);
                                         var61 = var416 & 1 << var404 != 0;
                                     } else {
                                         var61 = false;
@@ -1402,12 +1337,7 @@ class Mimic extends en.Mob {
                                 var var68: Int;
                                 var68 = var46 + 1;
                                 for (var442 in var207...var68) {
-                                    var var444: LevelMap;
-                                    if (var20._level == null) {
-                                        var444 = null;
-                                    } else {
-                                        var444 = var20._level.map;
-                                    }
+                                    var var444: LevelMap = (var20._level == null ? null : var20._level.map);
                                     var var477: LevelMap;
                                     var var74: Bool;
                                     if (var65 >= 0 && var65 < var444.wid && var442 >= 0 && var442 < var444.hei) {
@@ -1477,12 +1407,7 @@ class Mimic extends en.Mob {
                                     }
                                     var var76: Bool;
                                     if (!var74) {
-                                        var var531: LevelMap;
-                                        if (var20._level == null) {
-                                            var531 = null;
-                                        } else {
-                                            var531 = var20._level.map;
-                                        }
+                                        var var531: LevelMap = (var20._level == null ? null : var20._level.map);
                                         var var533: Int;
                                         var533 = cast(null, Int);
                                         var wid11: Int;
@@ -1497,12 +1422,7 @@ class Mimic extends en.Mob {
                                             var var541: SpotFlags;
                                             var541 = var531.fastSpots[var536];
                                             if (var541 != null) {
-                                                var var545: Int;
-                                                if (var533 > 31) {
-                                                    var545 = var541.high;
-                                                } else {
-                                                    var545 = var541.low;
-                                                }
+                                                var var545: Int = (var533 > 31 ? var541.high : var541.low);
                                                 var76 = var545 & 1 << var533 != 0;
                                             } else {
                                                 var76 = false;
@@ -1527,12 +1447,7 @@ class Mimic extends en.Mob {
                                 var var557: Int;
                                 var557 = var46 + 1;
                                 for (var558 in var207...var557) {
-                                    var var560: LevelMap;
-                                    if (var20._level == null) {
-                                        var560 = null;
-                                    } else {
-                                        var560 = var20._level.map;
-                                    }
+                                    var var560: LevelMap = (var20._level == null ? null : var20._level.map);
                                     var var596: LevelMap;
                                     var var651: Bool;
                                     if (var558 >= 0 && var558 < var560.wid && var65 >= 0 && var65 < var560.hei) {
@@ -1602,12 +1517,7 @@ class Mimic extends en.Mob {
                                     }
                                     var var661: Bool;
                                     if (!var651) {
-                                        var var653: LevelMap;
-                                        if (var20._level == null) {
-                                            var653 = null;
-                                        } else {
-                                            var653 = var20._level.map;
-                                        }
+                                        var var653: LevelMap = (var20._level == null ? null : var20._level.map);
                                         var var655: Int;
                                         var655 = cast(null, Int);
                                         var wid14: Int;
@@ -1622,12 +1532,7 @@ class Mimic extends en.Mob {
                                             var var664: SpotFlags;
                                             var664 = var653.fastSpots[var658];
                                             if (var664 != null) {
-                                                var var668: Int;
-                                                if (var655 > 31) {
-                                                    var668 = var664.high;
-                                                } else {
-                                                    var668 = var664.low;
-                                                }
+                                                var var668: Int = (var655 > 31 ? var664.high : var664.low);
                                                 var661 = var668 & 1 << var655 != 0;
                                             } else {
                                                 var661 = false;
@@ -1660,12 +1565,7 @@ class Mimic extends en.Mob {
                         var680 = var193;
                         var var681: Int;
                         var681 = var206;
-                        var var77: ((Int, Int) -> Bool);
-                        if (false) {
-                            var77 = (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).isPositionEmptyWithoutOneWay;
-                        } else {
-                            var77 = (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).isPositionEmpty;
-                        }
+                        var var77: ((Int, Int) -> Bool) = (false ? (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).isPositionEmptyWithoutOneWay : (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).isPositionEmpty);
                         if (var77(var168, var184) && var77(var193, var206)) {
                             var var687: Int;
                             var687 = var206 - var184;

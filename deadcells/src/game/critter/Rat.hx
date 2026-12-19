@@ -514,12 +514,7 @@ class Rat extends Critter {
                 pf3 = this.pf;
                 var cx12: Int;
                 cx12 = this.cx;
-                var var401: Int;
-                if (this.dir == -1) {
-                    var401 = cx12 - pf3.left;
-                } else {
-                    var401 = pf3.left + pf3.wid - 1 - cx12;
-                }
+                var var401: Int = (this.dir == -1 ? cx12 - pf3.left : pf3.left + pf3.wid - 1 - cx12);
                 var408 = var401 <= 1;
             } else {
                 var408 = false;
@@ -545,12 +540,7 @@ class Rat extends Critter {
                     pf4 = this.pf;
                     var cx13: Int;
                     cx13 = this.cx;
-                    var var421: Int;
-                    if (this.dir == -1) {
-                        var421 = cx13 - pf4.left;
-                    } else {
-                        var421 = pf4.left + pf4.wid - 1 - cx13;
-                    }
+                    var var421: Int = (this.dir == -1 ? cx13 - pf4.left : pf4.left + pf4.wid - 1 - cx13);
                     var43 = var421 == 0;
                 } else {
                     var43 = false;
@@ -682,12 +672,7 @@ class Rat extends Critter {
                 cd13 = this.cd;
                 var var576: CdInst;
                 var576 = this.cd._getCdObject(348127232);
-                var var577: Float;
-                if (var576 == null) {
-                    var577 = 0.0;
-                } else {
-                    var577 = var576.frames;
-                }
+                var var577: Float = (var576 == null ? 0.0 : var576.frames);
                 var var594: Float;
                 var594 = Math.ffloor((var577 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd13.baseFps * 1000.0) / 1000.0;
                 var var597: CdInst;
@@ -766,12 +751,7 @@ class Rat extends Critter {
                 cd16 = this.cd;
                 var var695: CdInst;
                 var695 = this.cd._getCdObject(377487360);
-                var var696: Float;
-                if (var695 == null) {
-                    var696 = 0.0;
-                } else {
-                    var696 = var695.frames;
-                }
+                var var696: Float = (var695 == null ? 0.0 : var695.frames);
                 var var711: Float;
                 var711 = Math.ffloor((var696 / this.cd.baseFps + Math.random() * 0.6) * cd16.baseFps * 1000.0) / 1000.0;
                 var var714: CdInst;
@@ -851,12 +831,7 @@ class Rat extends Critter {
                 cd19 = this.cd;
                 var var818: CdInst;
                 var818 = this.cd._getCdObject(373293056);
-                var var819: Float;
-                if (var818 == null) {
-                    var819 = 0.0;
-                } else {
-                    var819 = var818.frames;
-                }
+                var var819: Float = (var818 == null ? 0.0 : var818.frames);
                 var var836: Float;
                 var836 = Math.ffloor((var819 / this.cd.baseFps + (0.4 + Math.random() * 5.1)) * cd19.baseFps * 1000.0) / 1000.0;
                 var var839: CdInst;
@@ -897,12 +872,7 @@ class Rat extends Critter {
                 cd21 = this.cd;
                 var var880: CdInst;
                 var880 = this.cd._getCdObject(373293056);
-                var var881: Float;
-                if (var880 == null) {
-                    var881 = 0.0;
-                } else {
-                    var881 = var880.frames;
-                }
+                var var881: Float = (var880 == null ? 0.0 : var880.frames);
                 var var896: Float;
                 var896 = Math.ffloor((var881 / this.cd.baseFps + Math.random() * 0.5) * cd21.baseFps * 1000.0) / 1000.0;
                 var var899: CdInst;

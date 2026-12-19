@@ -198,18 +198,13 @@ class RandomWeaponSpawner extends Entity {
             var spawnedItemDelayer: Delayer = spawnedItem.delayer;
             var var14: LevelMap;
             var var8: (Void -> Void) = () -> {
-        var var14: (Void -> Float);
         var var16: ((Float) -> Void);
         var from: Int = spawnedItem.cy * 24;
         var to: Int = this.cy * 24;
         var t: Array<Float> = [0.0];
         var tw2: Tweenie = spawnedItem.tw;
         var var13: (Void -> Dynamic) = () -> t[0];
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> __anon_6276(var13);
-        }
+        var var14: (Void -> Float) = (var13 == null ? null : () -> __anon_6276(var13));
         var var15: ((Dynamic) -> Void) = (_setV) -> t[0] = cast(_setV, Float);
         if (var15 == null) {
             var16 = null;

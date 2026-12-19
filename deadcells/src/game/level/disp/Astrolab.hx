@@ -228,12 +228,7 @@ class Astrolab extends BiomeDisp {
                 lmap2 = this.lmap;
                 var var67: Int;
                 var67 = r.y + r.hei;
-                var var74: Int;
-                if (cx >= 0 && cx < lmap2.wid && var67 >= 0 && var67 < lmap2.hei) {
-                    var74 = lmap2.decoGrid[cx + var67 * lmap2.wid];
-                } else {
-                    var74 = 0;
-                }
+                var var74: Int = (cx >= 0 && cx < lmap2.wid && var67 >= 0 && var67 < lmap2.hei ? lmap2.decoGrid[cx + var67 * lmap2.wid] : 0);
                 if (var74 & 64 == 0) {
                     onGround = false;
                     break;

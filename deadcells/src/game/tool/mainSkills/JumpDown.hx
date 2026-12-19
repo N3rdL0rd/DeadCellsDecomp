@@ -26,19 +26,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             var hero2: en.Hero = this.hero;
             var var29: Bool;
             if (hero2._level != null) {
-                var var63: LevelMap;
-                if (hero2._level == null) {
-                    var63 = null;
-                } else {
-                    var63 = hero2._level.map;
-                }
+                var var63: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var63 != null) {
-                    var var66: LevelMap;
-                    if (hero2._level == null) {
-                        var66 = null;
-                    } else {
-                        var66 = hero2._level.map;
-                    }
+                    var var66: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2: Int;
                     cx2 = hero2.cx;
                     var var68: Int;
@@ -49,12 +39,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     if (cx2 < 0 || cx2 >= var66.wid || var68 < 0 || var68 >= var66.hei || var66.collisions[cx2 + var68 * var66.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = hero2.yr;
-                        var var19: LevelMap;
-                        if (hero2._level == null) {
-                            var19 = null;
-                        } else {
-                            var19 = hero2._level.map;
-                        }
+                        var var19: LevelMap = (hero2._level == null ? null : hero2._level.map);
                         var groundYr: Float;
                         groundYr = var19.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
@@ -143,19 +128,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     hero3 = this.hero;
                     var var46: Bool;
                     if (hero3._level != null) {
-                        var var219: LevelMap;
-                        if (hero3._level == null) {
-                            var219 = null;
-                        } else {
-                            var219 = hero3._level.map;
-                        }
+                        var var219: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         if (var219 != null) {
-                            var var222: LevelMap;
-                            if (hero3._level == null) {
-                                var222 = null;
-                            } else {
-                                var222 = hero3._level.map;
-                            }
+                            var var222: LevelMap = (hero3._level == null ? null : hero3._level.map);
                             var cx3: Int;
                             cx3 = hero3.cx;
                             var var227: Int;
@@ -166,12 +141,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             if (cx3 < 0 || cx3 >= var222.wid || var227 < 0 || var227 >= var222.hei || var222.collisions[cx3 + var227 * var222.wid] & 1 != 0) {
                                 var yr3: Float;
                                 yr3 = hero3.yr;
-                                var var247: LevelMap;
-                                if (hero3._level == null) {
-                                    var247 = null;
-                                } else {
-                                    var247 = hero3._level.map;
-                                }
+                                var var247: LevelMap = (hero3._level == null ? null : hero3._level.map);
                                 var groundYr2: Float;
                                 groundYr2 = var247.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
                                 if (yr3 >= groundYr2 && hero3.dy == 0.0) {
@@ -633,19 +603,9 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             var hero2: en.Hero = this.hero;
             var var24: Bool;
             if (hero2._level != null) {
-                var var10: LevelMap;
-                if (hero2._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = hero2._level.map;
-                }
+                var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var10 != null) {
-                    var var40: LevelMap;
-                    if (hero2._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = hero2._level.map;
-                    }
+                    var var40: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2: Int;
                     cx2 = hero2.cx;
                     var var43: Int;
@@ -656,12 +616,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     if (cx2 < 0 || cx2 >= var40.wid || var43 < 0 || var43 >= var40.hei || var40.collisions[cx2 + var43 * var40.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = hero2.yr;
-                        var var14: LevelMap;
-                        if (hero2._level == null) {
-                            var14 = null;
-                        } else {
-                            var14 = hero2._level.map;
-                        }
+                        var var14: LevelMap = (hero2._level == null ? null : hero2._level.map);
                         var groundYr: Float;
                         groundYr = var14.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {

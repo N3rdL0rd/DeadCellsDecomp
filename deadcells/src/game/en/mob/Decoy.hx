@@ -2315,19 +2315,9 @@ class Decoy extends en.Mob {
         super.updateDeployedBuffs();
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var47: LevelMap;
-                if (this._level == null) {
-                    var47 = null;
-                } else {
-                    var47 = this._level.map;
-                }
+                var var47: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var49: Int;
@@ -2338,12 +2328,7 @@ class Decoy extends en.Mob {
                 if (cx2 < 0 || cx2 >= var47.wid || var49 < 0 || var49 >= var47.hei || var47.collisions[cx2 + var49 * var47.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -2399,12 +2384,7 @@ class Decoy extends en.Mob {
                     cd4 = this.cd;
                     var get3: tool.Cooldown.CdInst;
                     get3 = this.cd.fastCheck.get(226492416);
-                    var var143: Float;
-                    if (get3 == null) {
-                        var143 = 0.0;
-                    } else {
-                        var143 = get3.frames;
-                    }
+                    var var143: Float = (get3 == null ? 0.0 : get3.frames);
                     cd3._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

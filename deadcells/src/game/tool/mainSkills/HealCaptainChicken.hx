@@ -45,12 +45,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             }
             var gameTwitch: tool.TwitchIrc = this.hero._level.game.twitch;
             var var33: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet car il ne répondait pas.", { _user: "@" + u });
-            var var35: String;
-            if (gameTwitch.mainChannel == null) {
-                var35 = "__main";
-            } else {
-                var35 = gameTwitch.mainChannel;
-            }
+            var var35: String = (gameTwitch.mainChannel == null ? "__main" : gameTwitch.mainChannel);
             gameTwitch.sendMessage(var35, var33);
             this.hero._level.game.log.twitch(GetText.inlineL113(Lang.t, "Votre poulet ::user:: ne répond pas, un nouveau vote a été lancé.", { _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
             this.hero._level.game.banCurrentChicken();
@@ -69,12 +64,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
                 gameTwitch2 = this.hero._level.game.twitch;
                 var var97: String;
                 var97 = GetText.inlineL113(Lang.t, "Poulet ::user::, j'ai besoin d'un soin : choisissez \"::cmdYes::\" ou \"::cmdNo::\".", { _user: "@" + u, _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal" });
-                var var99: String;
-                if (gameTwitch2.mainChannel == null) {
-                    var99 = "__main";
-                } else {
-                    var99 = gameTwitch2.mainChannel;
-                }
+                var var99: String = (gameTwitch2.mainChannel == null ? "__main" : gameTwitch2.mainChannel);
                 gameTwitch2.sendMessage(var99, var97);
             }
         }

@@ -822,6 +822,10 @@ class Sickle extends en.Bullet {
         return en.mob.boss.gardener.Sickle.__clid;
     }
 
+    public override dynamic function onBlock(byEntity: Bool): Void {
+        this.destroy();
+    }
+
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
         if (!Std.is(e, en.active.Turret) && !Std.is(e, en.Active)) {
             if (Std.is(e, en.Hero) && atk.isSuccess()) {
@@ -849,9 +853,5 @@ class Sickle extends en.Bullet {
             e.kill();
             return;
         }
-    }
-
-    public override dynamic function onBlock(byEntity: Bool): Void {
-        this.destroy();
     }
 }

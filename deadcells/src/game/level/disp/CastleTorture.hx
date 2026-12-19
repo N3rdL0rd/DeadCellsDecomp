@@ -39,22 +39,12 @@ class CastleTorture extends Castle {
                 for (y in r.y...var75) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var81: Int;
-                    if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
-                        var81 = lmap2.decoGrid[x + y * lmap2.wid];
-                    } else {
-                        var81 = 0;
-                    }
+                    var var81: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
                     var var29: Bool;
                     if (var81 & 4194304 != 0) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var96: Int;
-                        if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
-                            var96 = lmap3.decoGrid[x + y * lmap3.wid];
-                        } else {
-                            var96 = 0;
-                        }
+                        var var96: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
                         var29 = var96 & 4096 == 0;
                     } else {
                         var29 = false;
@@ -63,12 +53,7 @@ class CastleTorture extends Castle {
                     if (var29) {
                         var lmap4: LevelMap;
                         lmap4 = this.lmap;
-                        var var113: Int;
-                        if (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei) {
-                            var113 = lmap4.decoGrid[x + y * lmap4.wid];
-                        } else {
-                            var113 = 0;
-                        }
+                        var var113: Int = (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei ? lmap4.decoGrid[x + y * lmap4.wid] : 0);
                         var30 = var113 & 2 == 0;
                     } else {
                         var30 = false;
@@ -86,12 +71,7 @@ class CastleTorture extends Castle {
                         lmap5 = this.lmap;
                         var var125: Int;
                         var125 = y + (cMaxHei >> 1);
-                        var var134: Int;
-                        if (x >= 0 && x < lmap5.wid && y + (cMaxHei >> 1) >= 0 && y + (cMaxHei >> 1) < lmap5.hei) {
-                            var134 = lmap5.decoGrid[x + var125 * lmap5.wid];
-                        } else {
-                            var134 = 0;
-                        }
+                        var var134: Int = (x >= 0 && x < lmap5.wid && y + (cMaxHei >> 1) >= 0 && y + (cMaxHei >> 1) < lmap5.hei ? lmap5.decoGrid[x + var125 * lmap5.wid] : 0);
                         if (var134 & 2 != 0 || cMaxHei < 5) {
                             continue;
                         }

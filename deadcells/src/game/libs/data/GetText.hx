@@ -75,22 +75,12 @@ class GetText {
         var n: Int = 0;
         if (params != null) {
             for (k in Reflect.fields(params)) {
-                var var44: String;
-                if (k.charAt(0) == "_") {
-                    var44 = k.substr(1, null);
-                } else {
-                    var44 = k;
-                }
+                var var44: String = (k.charAt(0) == "_" ? k.substr(1, null) : k);
                 var var47: String;
                 var47 = "::" + var44 + "::";
                 var field2: Dynamic;
                 field2 = Reflect.field(params, k);
-                var var49: String;
-                if (field2 == null) {
-                    var49 = null;
-                } else {
-                    var49 = Std.string(field2);
-                }
+                var var49: String = (field2 == null ? null : Std.string(field2));
                 str = StringTools.replace(str, var47, var49);
             }
         }

@@ -51,18 +51,8 @@ class DoubleHero extends GameCinematic {
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
         var king4: en.KingSkin = this.king;
-        var var28: Float;
-        if (throne.spr != null) {
-            var28 = throne.spr.x;
-        } else {
-            var28 = (throne.cx + throne.xr) * 24.0;
-        }
-        var var105: Float;
-        if (throne.spr != null) {
-            var105 = throne.spr.y;
-        } else {
-            var105 = (throne.cy + throne.yr) * 24.0;
-        }
+        var var28: Float = (throne.spr != null ? throne.spr.x : (throne.cx + throne.xr) * 24.0);
+        var var105: Float = (throne.spr != null ? throne.spr.y : (throne.cy + throne.yr) * 24.0);
         king4.setPosPixel(var28 - 12.0 + 10.0, var105 - 24.0 - 6.0);
         this.king.spr.get_anim().play("winePose", null, null).loop(null);
         this.hero.applySkin("PrisonerDefault");
@@ -102,15 +92,10 @@ class DoubleHero extends GameCinematic {
         var jumpSkill: tool.mainSkills.Jump = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Jump) : tool.mainSkills.Jump);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.blackMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.blackMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, cast 2000);
@@ -720,15 +705,10 @@ class DoubleHero extends GameCinematic {
     
         }, 300, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.whiteFlash.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.whiteFlash.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 1.0, 40.0);
@@ -769,12 +749,7 @@ class DoubleHero extends GameCinematic {
         this.hero.applySkin(this.previousSkin);
         var tw2: Tweenie = Main.ME.tw;
         var var8: (Void -> Dynamic) = () -> this.whiteFlash.alpha;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
+        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
         var var10: ((Dynamic) -> Void) = (_setV) -> this.whiteFlash.alpha = cast(_setV, Float);
         var var11: ((Float) -> Void);
         var11 = var10;
@@ -811,24 +786,14 @@ class DoubleHero extends GameCinematic {
         this.onResize();
         var tw3: Tweenie = this.tw;
         var var59: (Void -> Dynamic) = () -> this.logo.alpha;
-        var var60: (Void -> Float);
-        if (var59 == null) {
-            var60 = null;
-        } else {
-            var60 = () -> cast(var59(), Float);
-        }
+        var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
         var var61: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
         var var62: ((Float) -> Void);
         var62 = var61;
         _tween = Tweenie.inlineL357(tw3, var60, var62, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
         var var71: (Void -> Dynamic) = () -> this.logo.scaleX;
-        var var72: (Void -> Float);
-        if (var71 == null) {
-            var72 = null;
-        } else {
-            var72 = () -> cast(var71(), Float);
-        }
+        var var72: (Void -> Float) = (var71 == null ? null : () -> cast(var71(), Float));
         var var73: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
@@ -839,12 +804,7 @@ class DoubleHero extends GameCinematic {
         _tween = tw4.create_(var72, var74, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
         var var95: (Void -> Dynamic) = () -> this.logo.scaleY;
-        var var96: (Void -> Float);
-        if (var95 == null) {
-            var96 = null;
-        } else {
-            var96 = () -> cast(var95(), Float);
-        }
+        var var96: (Void -> Float) = (var95 == null ? null : () -> cast(var95(), Float));
         var var97: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
@@ -854,17 +814,12 @@ class DoubleHero extends GameCinematic {
         var98 = var97;
         _tween = tw5.create_(var96, var98, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         this.delayer.addS(null, function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var var21: (Void -> Float);
         var var23: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.logo.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var tw2: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Logo: HSprite = this.logo;
         arg0Logo.posChanged = true;
@@ -888,15 +843,10 @@ class DoubleHero extends GameCinematic {
         _tween = Tweenie.inlineL357(arg0Tw2, var21, var23, null, Main.ME.pixelScale * 0.5, 50.0);
     }, 0.21);
         this.delayer.addS(null, function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.logo.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var tw2: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
         var6 = tw2;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 1300.0);
@@ -939,19 +889,9 @@ class DoubleHero extends GameCinematic {
             this.blackMask.clear();
             this.blackMask.beginFill(0);
             var blackMask2: h2d.Graphics = this.blackMask;
-            var var41: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var41 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var41 = hxd.Window.getInstance().get_width();
-            }
+            var var41: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var43: Float = var41;
-            var var48: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var48 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var48 = hxd.Window.getInstance().get_height();
-            }
+            var var48: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             blackMask2.drawRect(0.0, 0.0, var43, var48);
             this.blackMask.endFill();
         }
@@ -963,18 +903,8 @@ class DoubleHero extends GameCinematic {
             logo2.posChanged = true;
             logo2.scaleY = var55;
             var logo3: HSprite = this.logo;
-            var var62: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var62 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var62 = hxd.Window.getInstance().get_width();
-            }
-            var var67: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var67 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var67 = hxd.Window.getInstance().get_height();
-            }
+            var var62: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var var67: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             logo3.posChanged = true;
             logo3.x = var62 >> 1;
             logo3.posChanged = true;
@@ -1155,30 +1085,15 @@ class DoubleHero extends GameCinematic {
                 random2 = Std.random(assetsFxTile._fxDotLarge.length);
                 var var72: tool.FxTileCache.FxTile;
                 var72 = var373[random2];
-                var var380: Int;
-                if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var380 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var380 = hxd.Window.getInstance().get_width();
-                }
+                var var380: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var random3: Float;
                 random3 = Std.random(var380);
-                var var387: Int;
-                if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                    var387 = Process.CUSTOM_STAGE_HEIGHT;
-                } else {
-                    var387 = hxd.Window.getInstance().get_height();
-                }
+                var var387: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 var var393: Float;
                 var393 = 0.9 + Math.random() * 0.4999999999999999;
                 var p: HParticle;
                 p = this.fxPool.alloc(this.fxSbAdd, var72, random3, var387 * var393, false, null, null);
-                var var402: Int;
-                if (Std.random(2) == 0) {
-                    var402 = c1;
-                } else {
-                    var402 = c2;
-                }
+                var var402: Int = (Std.random(2) == 0 ? c1 : c2);
                 var var406: Float;
                 var406 = 16777215 >>> 16;
                 var var411: Float;

@@ -64,12 +64,7 @@ class GroundPart extends Entity {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var57: LibGroup;
-            if (groupName2 == null) {
-                var57 = lib2.currentGroup;
-            } else {
-                var57 = lib2.groups.get(groupName2);
-            }
+            var var57: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var62: Int = (var17 == null ? Std.random : var17)(var57.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -104,29 +99,14 @@ class GroundPart extends Entity {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var86: LibGroup;
-                if (groupName3 == null) {
-                    var86 = lib4.currentGroup;
-                } else {
-                    var86 = lib4.groups.get(groupName3);
-                }
+                var var86: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var86;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var90: LibGroup;
-                if (groupName4 == null) {
-                    var90 = lib3.currentGroup;
-                } else {
-                    var90 = lib3.groups.get(groupName4);
-                }
-                var var93: FrameData;
-                if (var90 == null) {
-                    var93 = null;
-                } else {
-                    var93 = var90.frames[var62];
-                }
+                var var90: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var93: FrameData = (var90 == null ? null : var90.frames[var62]);
                 spr2.frameData = var93;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var62)';
@@ -189,12 +169,7 @@ class GroundPart extends Entity {
                     }
                     var var108: Float;
                     var108 = var84 * var91;
-                    var var122: Float;
-                    if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
-                        var122 = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0)));
-                    } else {
-                        var122 = var108;
-                    }
+                    var var122: Float = (Type.typeof(var25[0]) == Type.ValueType.TInt ? Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) : var108);
                     var81 = var122;
                 }
             } else {

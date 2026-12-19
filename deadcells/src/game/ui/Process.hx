@@ -76,14 +76,9 @@ class Process extends Pkg_libs_Process {
         return;
     };
         this.fControlLabel.onAfterReflow = function() {
-        var var19: Int;
         var var32: Int;
         var arg0FControlLabel: h2d.Flow = this.fControlLabel;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var19 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var19 = hxd.Window.getInstance().get_width();
-        }
+        var var19: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var27: Float = Std.int(var19 * 0.95) - this.fControlLabel.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var32 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;

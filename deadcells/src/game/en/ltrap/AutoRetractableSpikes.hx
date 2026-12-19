@@ -15,12 +15,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var var15: Float;
-        if (tIn != -1.0) {
-            var15 = tIn;
-        } else {
-            var15 = cast 1;
-        }
+        var var15: Float = (tIn != -1.0 ? tIn : cast 1);
         this.tIn = var15;
         this.tOut = (tOut != -1.0 ? tOut : 0.5);
     }
@@ -29,12 +24,7 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         super.goIn(instant);
         var cd2: tool.Cooldown = this.cd;
         var tIn2: Float = this.tIn;
-        var var19: Float;
-        if (Main.ME.options.assistMode.easyTrap) {
-            var19 = this.tIn / 2.0;
-        } else {
-            var19 = 0.0;
-        }
+        var var19: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
         var var22: Float = (tIn2 + var19) * this.cd.baseFps;
         cd2._setF(167772160, var22, false);
     }

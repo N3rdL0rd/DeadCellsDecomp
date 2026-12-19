@@ -43,12 +43,7 @@ class TeleportZDoor extends en.inter.ZDoor {
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
         var bgLib: SpriteLib;
         if (this.isExit) {
-            var var80: pr.Level;
-            if (this._level.from != null) {
-                var80 = this._level.from;
-            } else {
-                var80 = this._level;
-            }
+            var var80: pr.Level = (this._level.from != null ? this._level.from : this._level);
             bgLib = var80.slib;
         } else {
             bgLib = Assets.common;
@@ -195,12 +190,7 @@ class TeleportZDoor extends en.inter.ZDoor {
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
         var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        var fdMap: FrameData;
-        if (get2 == null) {
-            fdMap = null;
-        } else {
-            fdMap = get2.frames[0];
-        }
+        var fdMap: FrameData = (get2 == null ? null : get2.frames[0]);
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {

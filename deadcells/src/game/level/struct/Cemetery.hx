@@ -108,23 +108,13 @@ class Cemetery extends level.LevelStruct {
         var canAccessCliff: Bool;
         if (var39) {
             var userStory: tool.StoryManager = this.user.story;
-            var var263: Null<Int>;
-            if (userStory.counters.exists("cliffUnlocked")) {
-                var263 = userStory.counters.get("cliffUnlocked");
-            } else {
-                var263 = 0;
-            }
+            var var263: Null<Int> = (userStory.counters.exists("cliffUnlocked") ? userStory.counters.get("cliffUnlocked") : 0);
             canAccessCliff = var263 == 1;
         } else {
             canAccessCliff = false;
         }
         var userStory3: tool.StoryManager = this.user.story;
-        var var276: Null<Int>;
-        if (userStory3.counters.exists("cavernDoorOpened")) {
-            var276 = userStory3.counters.get("cavernDoorOpened");
-        } else {
-            var276 = 0;
-        }
+        var var276: Null<Int> = (userStory3.counters.exists("cavernDoorOpened") ? userStory3.counters.get("cavernDoorOpened") : 0);
         var heroCanGoToCavern: Bool = var276 == 1 || pr.Game.ME != null && pr.Game.ME.hero != null && pr.Game.ME.hero.inventory.hasItem("CavernKey");
         var exit: RoomNode;
         if (!canDoCrypt && !canAccessCliff && !heroCanGoToCavern) {
@@ -142,12 +132,7 @@ class Cemetery extends level.LevelStruct {
         super.createNode("Shop", null, null, null).branchBetween("bigCrypt", (["exit"] : Array<String>), null, null);
         super.createExit("T_Cavern", "CemCavernExit", null, null).branchBetween("bigCrypt", (["exit"] : Array<String>), null, "branchCavern");
         var userStory2: tool.StoryManager = this.user.story;
-        var var374: Null<Int>;
-        if (userStory2.counters.exists("cliffUnlocked")) {
-            var374 = userStory2.counters.get("cliffUnlocked");
-        } else {
-            var374 = 0;
-        }
+        var var374: Null<Int> = (userStory2.counters.exists("cliffUnlocked") ? userStory2.counters.get("cliffUnlocked") : 0);
         if (var374 == 1) {
             super.createExit("T_Cliff", null, null, null).branchBetween("branchCavern", (["exit"] : Array<String>), null, null);
         }
@@ -254,12 +239,7 @@ class Cemetery extends level.LevelStruct {
             var seed2: Float = rng2.seed;
             var var28: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var28;
-            var var37: RoomNode;
-            if (((Std.int(var28) & 1073741823) : Int) % 100 < 90) {
-                var37 = super.createNode("Combat", null, null, null);
-            } else {
-                var37 = super.createNode("Trap_1", null, 13, null);
-            }
+            var var37: RoomNode = (((Std.int(var28) & 1073741823) : Int) % 100 < 90 ? super.createNode("Combat", null, null, null) : super.createNode("Trap_1", null, 13, null));
             var37.set_parent(n);
             n = var37;
         }
@@ -319,12 +299,7 @@ class Cemetery extends level.LevelStruct {
             }
         }
         var nodes: Array<RoomNode> = var1;
-        var var15: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var15 = null;
-        } else {
-            var15 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var15: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         nodes.sort(var15);
         var n: RoomNode = null;
         for (n_it in nodes) {

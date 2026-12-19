@@ -357,19 +357,9 @@ class SoreLooser extends en.Mob {
             var distCx: Float = (var66 < 0.0 ? -var66 : var66);
             var var26: Bool;
             if (this._level != null) {
-                var var13: LevelMap;
-                if (this._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = this._level.map;
-                }
+                var var13: LevelMap = (this._level == null ? null : this._level.map);
                 if (var13 != null) {
-                    var var71: LevelMap;
-                    if (this._level == null) {
-                        var71 = null;
-                    } else {
-                        var71 = this._level.map;
-                    }
+                    var var71: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var74: Int;
@@ -380,12 +370,7 @@ class SoreLooser extends en.Mob {
                     if (cx2 < 0 || cx2 >= var71.wid || var74 < 0 || var74 >= var71.hei || var71.collisions[cx2 + var74 * var71.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var17: LevelMap;
-                        if (this._level == null) {
-                            var17 = null;
-                        } else {
-                            var17 = this._level.map;
-                        }
+                        var var17: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr2: Float;
                         groundYr2 = var17.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr2 && this.dy == 0.0) {
@@ -429,19 +414,9 @@ class SoreLooser extends en.Mob {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 if (aTarget2._level != null) {
-                    var var118: LevelMap;
-                    if (aTarget2._level == null) {
-                        var118 = null;
-                    } else {
-                        var118 = aTarget2._level.map;
-                    }
+                    var var118: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                     if (var118 != null) {
-                        var var121: LevelMap;
-                        if (aTarget2._level == null) {
-                            var121 = null;
-                        } else {
-                            var121 = aTarget2._level.map;
-                        }
+                        var var121: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                         var cx3: Int;
                         cx3 = aTarget2.cx;
                         var var126: Int;
@@ -452,12 +427,7 @@ class SoreLooser extends en.Mob {
                         if (cx3 < 0 || cx3 >= var121.wid || var126 < 0 || var126 >= var121.hei || var121.collisions[cx3 + var126 * var121.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = aTarget2.yr;
-                            var var146: LevelMap;
-                            if (aTarget2._level == null) {
-                                var146 = null;
-                            } else {
-                                var146 = aTarget2._level.map;
-                            }
+                            var var146: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                             var groundYr3: Float;
                             groundYr3 = var146.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                             if (yr3 >= groundYr3 && aTarget2.dy == 0.0) {
@@ -505,12 +475,7 @@ class SoreLooser extends en.Mob {
             if (this.dx == 0.0 && !this.move.hasTarget()) {
                 var aTarget4: Entity;
                 aTarget4 = this.aTarget;
-                var var194: Int;
-                if (aTarget4 == null) {
-                    var194 = this.dir;
-                } else {
-                    var194 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var194: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var202: Int;
                 var202 = (var194 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var202) {
@@ -523,19 +488,9 @@ class SoreLooser extends en.Mob {
         }
         var var267: Bool;
         if (this._level != null) {
-            var var207: LevelMap;
-            if (this._level == null) {
-                var207 = null;
-            } else {
-                var207 = this._level.map;
-            }
+            var var207: LevelMap = (this._level == null ? null : this._level.map);
             if (var207 != null) {
-                var var210: LevelMap;
-                if (this._level == null) {
-                    var210 = null;
-                } else {
-                    var210 = this._level.map;
-                }
+                var var210: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = this.cx;
                 var var215: Int;
@@ -546,12 +501,7 @@ class SoreLooser extends en.Mob {
                 if (cx4 < 0 || cx4 >= var210.wid || var215 < 0 || var215 >= var210.hei || var210.collisions[cx4 + var215 * var210.wid] & 1 != 0) {
                     var yr4: Float;
                     yr4 = this.yr;
-                    var var235: LevelMap;
-                    if (this._level == null) {
-                        var235 = null;
-                    } else {
-                        var235 = this._level.map;
-                    }
+                    var var235: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var235.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr4 >= groundYr && this.dy == 0.0) {
@@ -594,19 +544,9 @@ class SoreLooser extends en.Mob {
         if (var267 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
             var aTarget5: Entity = this.aTarget;
             if (aTarget5._level != null) {
-                var var280: LevelMap;
-                if (aTarget5._level == null) {
-                    var280 = null;
-                } else {
-                    var280 = aTarget5._level.map;
-                }
+                var var280: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                 if (var280 != null) {
-                    var var283: LevelMap;
-                    if (aTarget5._level == null) {
-                        var283 = null;
-                    } else {
-                        var283 = aTarget5._level.map;
-                    }
+                    var var283: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                     var cx5: Int;
                     cx5 = aTarget5.cx;
                     var var288: Int;
@@ -617,12 +557,7 @@ class SoreLooser extends en.Mob {
                     if (cx5 < 0 || cx5 >= var283.wid || var288 < 0 || var288 >= var283.hei || var283.collisions[cx5 + var288 * var283.wid] & 1 != 0) {
                         var yr5: Float;
                         yr5 = aTarget5.yr;
-                        var var308: LevelMap;
-                        if (aTarget5._level == null) {
-                            var308 = null;
-                        } else {
-                            var308 = aTarget5._level.map;
-                        }
+                        var var308: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                         var groundYr4: Float;
                         groundYr4 = var308.getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr);
                         if (yr5 >= groundYr4 && aTarget5.dy == 0.0) {
@@ -749,12 +684,7 @@ class SoreLooser extends en.Mob {
         if (isInGlobalCD) {
             return;
         }
-        var hasRestrictingStatusEffect: Bool;
-        if (!super.isUnconscious()) {
-            hasRestrictingStatusEffect = this.affects[23].length > 0 || this.affects[9].length > 0;
-        } else {
-            hasRestrictingStatusEffect = true;
-        }
+        var hasRestrictingStatusEffect: Bool = (!super.isUnconscious() ? this.affects[23].length > 0 || this.affects[9].length > 0 : true);
         if (hasRestrictingStatusEffect) {
             return;
         }

@@ -50,18 +50,8 @@ class HiddenGroundBlock extends en.Interactive {
         var var2: String = (this.item != null ? "wallSecret" : "wallSecretBroken");
         var slib2: SpriteLib = this._level.slib;
         var var43: String = "override_" + var2;
-        var var8: LibGroup;
-        if (var43 == null) {
-            var8 = slib2.currentGroup;
-        } else {
-            var8 = slib2.groups.get(var43);
-        }
-        var frontSpriteName: String;
-        if (var8 != null) {
-            frontSpriteName = "override_" + var2;
-        } else {
-            frontSpriteName = var2;
-        }
+        var var8: LibGroup = (var43 == null ? slib2.currentGroup : slib2.groups.get(var43));
+        var frontSpriteName: String = (var8 != null ? "override_" + var2 : var2);
         if (frontSpriteName != "wallSecret" && frontSpriteName != "wallSecretBroken") {
             this.initSprite(this._level.slib, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         } else {
@@ -70,18 +60,8 @@ class HiddenGroundBlock extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
         var slib3: SpriteLib = this._level.slib;
         var var62: String = "override_" + "wallSecretBack";
-        var var63: LibGroup;
-        if (var62 == null) {
-            var63 = slib3.currentGroup;
-        } else {
-            var63 = slib3.groups.get(var62);
-        }
-        var backSpriteName: String;
-        if (var63 != null) {
-            backSpriteName = "override_" + "wallSecretBack";
-        } else {
-            backSpriteName = "wallSecretBack";
-        }
+        var var63: LibGroup = (var62 == null ? slib3.currentGroup : slib3.groups.get(var62));
+        var backSpriteName: String = (var63 != null ? "override_" + "wallSecretBack" : "wallSecretBack");
         if (backSpriteName == "wallSecretBack") {
             var var67: Null<Int> = 0;
             var var69: Null<Float> = 0.5;
@@ -529,12 +509,7 @@ class HiddenGroundBlock extends en.Interactive {
                     }
                     var var176: Float;
                     var176 = 1.0 - var143 / max;
-                    var var177: Float;
-                    if (var176 < int) {
-                        var177 = int;
-                    } else {
-                        var177 = var176;
-                    }
+                    var var177: Float = (var176 < int ? int : var176);
                     int = var177;
                 }
             }

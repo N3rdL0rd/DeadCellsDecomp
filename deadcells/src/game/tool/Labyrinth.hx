@@ -20,19 +20,9 @@ class Labyrinth {
             }
         }
         this.nodes = var6;
-        var var21: tool.Labyrinth.LabyrinthNode;
-        if (startCoords == null) {
-            var21 = this.getNode(0, 0);
-        } else {
-            var21 = this.getNode(startCoords[0], startCoords[1]);
-        }
+        var var21: tool.Labyrinth.LabyrinthNode = (startCoords == null ? this.getNode(0, 0) : this.getNode(startCoords[0], startCoords[1]));
         this.startNode = var21;
-        var var36: tool.Labyrinth.LabyrinthNode;
-        if (endCoords == null) {
-            var36 = this.getNode(width - 1, height - 1);
-        } else {
-            var36 = this.getNode(endCoords[0], endCoords[1]);
-        }
+        var var36: tool.Labyrinth.LabyrinthNode = (endCoords == null ? this.getNode(width - 1, height - 1) : this.getNode(endCoords[0], endCoords[1]));
         this.endNode = var36;
         if (this.startNode == null) {
             this.startNode = this.getNode(0, 0);

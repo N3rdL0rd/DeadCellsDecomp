@@ -257,20 +257,10 @@ class MobThrowingAxe extends en.Bullet {
             var var25: HSprite;
             var25 = this.retinas[i];
             var25.posChanged = true;
-            var var28: Float;
-            if (this.spr != null) {
-                var28 = this.spr.x;
-            } else {
-                var28 = (this.cx + this.xr) * 24.0;
-            }
+            var var28: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var25.x = var28;
             var25.posChanged = true;
-            var var36: Float;
-            if (this.spr != null) {
-                var36 = this.spr.y;
-            } else {
-                var36 = (this.cy + this.yr) * 24.0;
-            }
+            var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var25.y = var36;
             var var44: HSprite;
             var44 = this.retinas[i];

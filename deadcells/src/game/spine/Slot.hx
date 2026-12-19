@@ -23,12 +23,7 @@ class Slot {
         }
         this.data = data;
         this.bone = bone;
-        var var30: spine.support.graphics.Color;
-        if (data.darkColor == null) {
-            var30 = null;
-        } else {
-            var30 = new spine.support.graphics.Color();
-        }
+        var var30: spine.support.graphics.Color = (data.darkColor == null ? null : new spine.support.graphics.Color());
         this.darkColor = var30;
         var color2: spine.support.graphics.Color = this.color;
         var dataColor: spine.support.graphics.Color = this.data.color;

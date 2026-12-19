@@ -74,12 +74,7 @@ class Shark extends en.Bullet {
                                 if (var25 != String) {
                                     baseDamage = 0.0;
                                 } else {
-                                    var var38: String;
-                                    if (baseDmg2 == null) {
-                                        var38 = null;
-                                    } else {
-                                        var38 = Std.string(baseDmg2);
-                                    }
+                                    var var38: String = (baseDmg2 == null ? null : Std.string(baseDmg2));
                                     baseDamage = cast(Std.parseInt("0x" + var38.substr(1, 999)), Int);
                                 }
                             } else {
@@ -100,12 +95,7 @@ class Shark extends en.Bullet {
                                         }
                                         var var85: Float;
                                         var85 = var63 * var31;
-                                        var var98: Float;
-                                        if (Type.typeof(var28[0]) == Type.ValueType.TInt) {
-                                            var98 = Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0)));
-                                        } else {
-                                            var98 = var85;
-                                        }
+                                        var var98: Float = (Type.typeof(var28[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
                                         baseDamage = var98;
                                     } else {
                                         baseDamage = var28[0];

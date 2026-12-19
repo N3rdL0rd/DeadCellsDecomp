@@ -66,12 +66,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
             if (parentHero._level == null) {
                 var27 = null;
             } else {
-                var var28: LevelMap;
-                if (parentHero._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = parentHero._level.map;
-                }
+                var var28: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
                 var27 = var28.getRoomAt(parentHero.cx, parentHero.cy);
             }
             var69 = var27 != null;
@@ -86,12 +81,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
         if (parentHero2._level == null) {
             var73 = null;
         } else {
-            var var75: LevelMap;
-            if (parentHero2._level == null) {
-                var75 = null;
-            } else {
-                var75 = parentHero2._level.map;
-            }
+            var var75: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
             var73 = var75.getRoomAt(parentHero2.cx, parentHero2.cy);
         }
         return var73.rType == "Combat";

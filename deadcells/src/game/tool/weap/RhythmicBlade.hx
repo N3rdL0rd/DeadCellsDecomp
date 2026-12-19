@@ -151,12 +151,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     p.scaleY = dyn2;
                 }
                 if (cinf.fxProps.fxInnerColor != null) {
-                    var outerColor: Null<Int>;
-                    if (cinf.fxProps.fxOuterColor != null) {
-                        outerColor = cinf.fxProps.fxOuterColor;
-                    } else {
-                        outerColor = cinf.fxProps.fxInnerColor;
-                    }
+                    var outerColor: Null<Int> = (cinf.fxProps.fxOuterColor != null ? cinf.fxProps.fxOuterColor : cinf.fxProps.fxInnerColor);
                     (cast p.addShader(new GradientHiLo(cast(outerColor, Int), cast(cinf.fxProps.fxInnerColor, Int), null)) : GradientHiLo);
                 }
             } else {
@@ -175,12 +170,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             if (ctrlOk && !this.hasMashedButton) {
                 var chargeF2: Float;
                 chargeF2 = super.get_curSkill().chargeF;
-                var var8: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                if (chargeF2 > 0.0) {
-                    var8 = super.get_curSkillInf();
-                } else {
-                    var8 = this.prevSkillInf;
-                }
+                var var8: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
                 if (var8 == null) {
                     var11 = false;
                 } else {
@@ -218,12 +208,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         var var7: Bool;
         if (!this.hasMashedButton) {
             var chargeF2: Float = super.get_curSkill().chargeF;
-            var var3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-            if (chargeF2 > 0.0) {
-                var3 = super.get_curSkillInf();
-            } else {
-                var3 = this.prevSkillInf;
-            }
+            var var3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
             if (var3 == null) {
                 var7 = false;
             } else {
@@ -292,27 +277,12 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (!beatFx2.destroyed && beatFx2.lib != null && beatFx2.groupName != null) {
             var lib3: SpriteLib = beatFx2.lib;
             var groupName2: String = beatFx2.groupName;
-            var var76: LibGroup;
-            if (groupName2 == null) {
-                var76 = lib3.currentGroup;
-            } else {
-                var76 = lib3.groups.get(groupName2);
-            }
+            var var76: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             beatFx2.group = var76;
             var lib2: SpriteLib = beatFx2.lib;
             var groupName3: String = beatFx2.groupName;
-            var var78: LibGroup;
-            if (groupName3 == null) {
-                var78 = lib2.currentGroup;
-            } else {
-                var78 = lib2.groups.get(groupName3);
-            }
-            var var81: FrameData;
-            if (var78 == null) {
-                var81 = null;
-            } else {
-                var81 = var78.frames[0];
-            }
+            var var78: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var81: FrameData = (var78 == null ? null : var78.frames[0]);
             beatFx2.frameData = var81;
             if (beatFx2.frameData == null) {
                 throw 'Unknown frame: ${beatFx2.groupName}(${0})';
@@ -338,12 +308,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         var target: Float = this.beatFx.y + (cast -24);
         var tw2: Tweenie = this.tw;
         var var40: (Void -> Dynamic) = () -> this.beatFxY;
-        var var41: (Void -> Float);
-        if (var40 == null) {
-            var41 = null;
-        } else {
-            var41 = () -> cast(var40(), Float);
-        }
+        var var41: (Void -> Float) = (var40 == null ? null : () -> cast(var40(), Float));
         var var42: ((Dynamic) -> Void) = (_setV) -> this.beatFxY = cast(_setV, Float);
         var var43: ((Float) -> Void);
         var43 = var42;
@@ -351,12 +316,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         _tween.end(this.resetBeatFx);
         var tw3: Tweenie = this.tw;
         var var123: (Void -> Dynamic) = () -> this.beatFxAlpha;
-        var var124: (Void -> Float);
-        if (var123 == null) {
-            var124 = null;
-        } else {
-            var124 = () -> cast(var123(), Float);
-        }
+        var var124: (Void -> Float) = (var123 == null ? null : () -> cast(var123(), Float));
         var var125: ((Dynamic) -> Void) = (_setV) -> this.beatFxAlpha = cast(_setV, Float);
         var var126: ((Float) -> Void);
         var126 = var125;
@@ -393,27 +353,12 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         if (!beatFx2.destroyed && beatFx2.lib != null && beatFx2.groupName != null) {
             var lib3: SpriteLib = beatFx2.lib;
             var groupName2: String = beatFx2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             beatFx2.group = var16;
             var lib2: SpriteLib = beatFx2.lib;
             var groupName3: String = beatFx2.groupName;
-            var var55: LibGroup;
-            if (groupName3 == null) {
-                var55 = lib2.currentGroup;
-            } else {
-                var55 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var55 == null) {
-                var21 = null;
-            } else {
-                var21 = var55.frames[0];
-            }
+            var var55: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var55 == null ? null : var55.frames[0]);
             beatFx2.frameData = var21;
             if (beatFx2.frameData == null) {
                 throw 'Unknown frame: ${beatFx2.groupName}(${0})';
@@ -489,12 +434,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             }
             var viewport2: Viewport = this.owner._level.viewport;
             var ownerDir2: Int = this.owner.dir;
-            var var80: Null<Float>;
-            if (this.shouldCrit) {
-                var80 = 2.5;
-            } else {
-                var80 = cast 1;
-            }
+            var var80: Null<Float> = (this.shouldCrit ? 2.5 : cast 1);
             viewport2.bumpDir(ownerDir2, var80);
         } else {
             if (super.get_cycle() == 1) {
@@ -537,12 +477,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                 viewport3 = this.owner._level.viewport;
                 var var148: Float;
                 var148 = Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir;
-                var var152: Null<Float>;
-                if (this.shouldCrit) {
-                    var152 = cast 3;
-                } else {
-                    var152 = cast 1;
-                }
+                var var152: Null<Float> = (this.shouldCrit ? cast 3 : cast 1);
                 viewport3.bumpAng(var148, var152);
             } else {
                 if (super.get_cycle() == 2) {
@@ -550,12 +485,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     viewport4 = this.owner._level.viewport;
                     var var173: Float;
                     var173 = Math.PI / 2.0 + Math.PI / 4.0 * -this.owner.dir;
-                    var var177: Null<Float>;
-                    if (this.shouldCrit) {
-                        var177 = cast 2;
-                    } else {
-                        var177 = 0.5;
-                    }
+                    var var177: Null<Float> = (this.shouldCrit ? cast 2 : 0.5);
                     viewport4.bumpAng(var173, var177);
                 }
             }
@@ -587,12 +517,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             }
         }
         this.prevSkillInf = super.get_curSkillInf();
-        var var213: tool.Area;
-        if (this.areas != null) {
-            var213 = this.areas[super.get_cycle()];
-        } else {
-            var213 = null;
-        }
+        var var213: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         if (var213 != null && ui.Console.ME.flags.exists("area")) {
             this.owner._level.fx.debugArea(this.getRealCurArea(), null);
         }
@@ -634,12 +559,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             beatFx3.y = var37;
         }
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var var13: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        if (chargeF2 > 0.0) {
-            var13 = super.get_curSkillInf();
-        } else {
-            var13 = this.prevSkillInf;
-        }
+        var var13: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
         var var15: Bool;
         if (var13 == null) {
             var15 = false;
@@ -678,12 +598,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
 
     public override function setWeaponGlow(): Void {
         var chargeF2: Float = super.get_curSkill().chargeF;
-        var var1: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        if (chargeF2 > 0.0) {
-            var1 = super.get_curSkillInf();
-        } else {
-            var1 = this.prevSkillInf;
-        }
+        var var1: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = (chargeF2 > 0.0 ? super.get_curSkillInf() : this.prevSkillInf);
         var var7: Bool;
         if (var1 == null) {
             var7 = false;

@@ -1005,12 +1005,7 @@ class CastleKnight extends en.Mob {
                         if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                             var759 = false;
                         } else {
-                            var var41: LevelMap;
-                            if (this._level == null) {
-                                var41 = null;
-                            } else {
-                                var41 = this._level.map;
-                            }
+                            var var41: LevelMap = (this._level == null ? null : this._level.map);
                             var e1Cx15: Int;
                             e1Cx15 = e1.cx;
                             var e1Cy15: Int;
@@ -1082,12 +1077,7 @@ class CastleKnight extends en.Mob {
                                 var52 = var803;
                                 var var53: Int;
                                 var53 = var816;
-                                var var819: LevelMap;
-                                if (this._level == null) {
-                                    var819 = null;
-                                } else {
-                                    var819 = this._level.map;
-                                }
+                                var var819: LevelMap = (this._level == null ? null : this._level.map);
                                 var var44: LevelMap;
                                 var var857: Array<Int>;
                                 var var858: Int;
@@ -1169,12 +1159,7 @@ class CastleKnight extends en.Mob {
                                 }
                                 var var61: Bool;
                                 if (!var59) {
-                                    var var905: LevelMap;
-                                    if (this._level == null) {
-                                        var905 = null;
-                                    } else {
-                                        var905 = this._level.map;
-                                    }
+                                    var var905: LevelMap = (this._level == null ? null : this._level.map);
                                     var var907: Int;
                                     var907 = cast(null, Int);
                                     var wid6: Int;
@@ -1189,12 +1174,7 @@ class CastleKnight extends en.Mob {
                                         var var62: SpotFlags;
                                         var62 = var905.fastSpots[var910];
                                         if (var62 != null) {
-                                            var var918: Int;
-                                            if (var907 > 31) {
-                                                var918 = var62.high;
-                                            } else {
-                                                var918 = var62.low;
-                                            }
+                                            var var918: Int = (var907 > 31 ? var62.high : var62.low);
                                             var61 = var918 & 1 << var907 != 0;
                                         } else {
                                             var61 = false;
@@ -1205,12 +1185,7 @@ class CastleKnight extends en.Mob {
                                 }
                                 var var1034: Bool;
                                 if (var61) {
-                                    var var924: LevelMap;
-                                    if (this._level == null) {
-                                        var924 = null;
-                                    } else {
-                                        var924 = this._level.map;
-                                    }
+                                    var var924: LevelMap = (this._level == null ? null : this._level.map);
                                     var var57: LevelMap;
                                     var var965: Array<Int>;
                                     var var966: Int;
@@ -1292,12 +1267,7 @@ class CastleKnight extends en.Mob {
                                     }
                                     var var64: Bool;
                                     if (!var63) {
-                                        var var1015: LevelMap;
-                                        if (this._level == null) {
-                                            var1015 = null;
-                                        } else {
-                                            var1015 = this._level.map;
-                                        }
+                                        var var1015: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1017: Int;
                                         var1017 = cast(null, Int);
                                         var wid9: Int;
@@ -1312,12 +1282,7 @@ class CastleKnight extends en.Mob {
                                             var var1025: SpotFlags;
                                             var1025 = var1015.fastSpots[var1020];
                                             if (var1025 != null) {
-                                                var var1029: Int;
-                                                if (var1017 > 31) {
-                                                    var1029 = var1025.high;
-                                                } else {
-                                                    var1029 = var1025.low;
-                                                }
+                                                var var1029: Int = (var1017 > 31 ? var1025.high : var1025.low);
                                                 var64 = var1029 & 1 << var1017 != 0;
                                             } else {
                                                 var64 = false;
@@ -1377,12 +1342,7 @@ class CastleKnight extends en.Mob {
                                         var var71: Int;
                                         var71 = var52 + 1;
                                         for (var1055 in var817...var71) {
-                                            var var1057: LevelMap;
-                                            if (this._level == null) {
-                                                var1057 = null;
-                                            } else {
-                                                var1057 = this._level.map;
-                                            }
+                                            var var1057: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1090: LevelMap;
                                             var var1096: Array<Int>;
                                             var var1097: Int;
@@ -1464,12 +1424,7 @@ class CastleKnight extends en.Mob {
                                             }
                                             var var79: Bool;
                                             if (!var77) {
-                                                var var1144: LevelMap;
-                                                if (this._level == null) {
-                                                    var1144 = null;
-                                                } else {
-                                                    var1144 = this._level.map;
-                                                }
+                                                var var1144: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1146: Int;
                                                 var1146 = cast(null, Int);
                                                 var wid11: Int;
@@ -1484,12 +1439,7 @@ class CastleKnight extends en.Mob {
                                                     var var1154: SpotFlags;
                                                     var1154 = var1144.fastSpots[var1149];
                                                     if (var1154 != null) {
-                                                        var var1158: Int;
-                                                        if (var1146 > 31) {
-                                                            var1158 = var1154.high;
-                                                        } else {
-                                                            var1158 = var1154.low;
-                                                        }
+                                                        var var1158: Int = (var1146 > 31 ? var1154.high : var1154.low);
                                                         var79 = var1158 & 1 << var1146 != 0;
                                                     } else {
                                                         var79 = false;
@@ -1514,12 +1464,7 @@ class CastleKnight extends en.Mob {
                                         var var1170: Int;
                                         var1170 = var52 + 1;
                                         for (var1171 in var817...var1170) {
-                                            var var1173: LevelMap;
-                                            if (this._level == null) {
-                                                var1173 = null;
-                                            } else {
-                                                var1173 = this._level.map;
-                                            }
+                                            var var1173: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1209: LevelMap;
                                             var var1215: Array<Int>;
                                             var var1216: Int;
@@ -1601,12 +1546,7 @@ class CastleKnight extends en.Mob {
                                             }
                                             var var1274: Bool;
                                             if (!var1264) {
-                                                var var1266: LevelMap;
-                                                if (this._level == null) {
-                                                    var1266 = null;
-                                                } else {
-                                                    var1266 = this._level.map;
-                                                }
+                                                var var1266: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1268: Int;
                                                 var1268 = cast(null, Int);
                                                 var wid14: Int;
@@ -1621,12 +1561,7 @@ class CastleKnight extends en.Mob {
                                                     var var1277: SpotFlags;
                                                     var1277 = var1266.fastSpots[var1271];
                                                     if (var1277 != null) {
-                                                        var var1281: Int;
-                                                        if (var1268 > 31) {
-                                                            var1281 = var1277.high;
-                                                        } else {
-                                                            var1281 = var1277.low;
-                                                        }
+                                                        var var1281: Int = (var1268 > 31 ? var1277.high : var1277.low);
                                                         var1274 = var1281 & 1 << var1268 != 0;
                                                     } else {
                                                         var1274 = false;
@@ -1659,12 +1594,7 @@ class CastleKnight extends en.Mob {
                                 var1293 = var803;
                                 var var1294: Int;
                                 var1294 = var816;
-                                var var80: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var80 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var80 = this.isPositionEmpty;
-                                }
+                                var var80: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var80(var781, var794) && var80(var803, var816)) {
                                     var var1298: Int;
                                     var1298 = var816 - var794;
@@ -1889,12 +1819,7 @@ class CastleKnight extends en.Mob {
                             get2 = var88.cd.fastCheck.get(-1830813696);
                             var var89: tool.Cooldown.CdInst;
                             var89 = get2;
-                            var var1441: Float;
-                            if (var89 == null) {
-                                var1441 = 0.0;
-                            } else {
-                                var1441 = var89.frames;
-                            }
+                            var var1441: Float = (var89 == null ? 0.0 : var89.frames);
                             var cd6: tool.Cooldown;
                             cd6 = var88.cd;
                             var1446 = var1441 / var88.cd.baseFps <= 0.1;
@@ -1912,12 +1837,7 @@ class CastleKnight extends en.Mob {
                             get3 = var88.cd.fastCheck.get(-1830813696);
                             var var1451: tool.Cooldown.CdInst;
                             var1451 = get3;
-                            var var1452: Float;
-                            if (var1451 == null) {
-                                var1452 = 0.0;
-                            } else {
-                                var1452 = var1451.frames;
-                            }
+                            var var1452: Float = (var1451 == null ? 0.0 : var1451.frames);
                             var cd8: tool.Cooldown;
                             cd8 = var88.cd;
                             var var1457: Float;

@@ -342,24 +342,14 @@ class BossRushDoor extends en.Interactive {
         var var80: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
         var tw3: Tweenie = viewport3.tw;
         var var82: (Void -> Dynamic) = () -> viewport3.realX;
-        var var83: (Void -> Float);
-        if (var82 == null) {
-            var83 = null;
-        } else {
-            var83 = () -> cast(var82(), Float);
-        }
+        var var83: (Void -> Float) = (var82 == null ? null : () -> cast(var82(), Float));
         var var84: ((Dynamic) -> Void) = (var1) -> viewport3.realX = cast(var1, Float);
         var var85: ((Float) -> Void);
         var85 = var84;
         tw3.create_(var83, var85, null, var68, null, 500.0);
         var tw4: Tweenie = viewport3.tw;
         var var93: (Void -> Dynamic) = () -> viewport3.realY;
-        var var94: (Void -> Float);
-        if (var93 == null) {
-            var94 = null;
-        } else {
-            var94 = () -> cast(var93(), Float);
-        }
+        var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
         var var95: ((Dynamic) -> Void) = (var1) -> viewport3.realY = cast(var1, Float);
         var var96: ((Float) -> Void);
         var96 = var95;

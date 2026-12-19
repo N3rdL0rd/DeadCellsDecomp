@@ -153,44 +153,24 @@ class PressurePlate extends en.Interactive {
             if (var15._level == null) {
                 var52 = -1;
             } else {
-                var var16: LevelMap;
-                if (var15._level == null) {
-                    var16 = null;
-                } else {
-                    var16 = var15._level.map;
-                }
+                var var16: LevelMap = (var15._level == null ? null : var15._level.map);
                 var cx2: Int;
                 cx2 = var15.cx;
                 var cy2: Int;
                 cy2 = var15.cy;
-                var var61: Int;
-                if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
-                    var61 = var16.cellToRoom[cx2 + cy2 * var16.wid];
-                } else {
-                    var61 = -1;
-                }
+                var var61: Int = (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei ? var16.cellToRoom[cx2 + cy2 * var16.wid] : -1);
                 var52 = var61;
             }
             var var66: Int;
             if (this._level == null) {
                 var66 = -1;
             } else {
-                var var68: LevelMap;
-                if (this._level == null) {
-                    var68 = null;
-                } else {
-                    var68 = this._level.map;
-                }
+                var var68: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var var80: Int;
-                if (cx3 >= 0 && cx3 < var68.wid && cy3 >= 0 && cy3 < var68.hei) {
-                    var80 = var68.cellToRoom[cx3 + cy3 * var68.wid];
-                } else {
-                    var80 = -1;
-                }
+                var var80: Int = (cx3 >= 0 && cx3 < var68.wid && cy3 >= 0 && cy3 < var68.hei ? var68.cellToRoom[cx3 + cy3 * var68.wid] : -1);
                 var66 = var80;
             }
             if (var52 == var66 && (Std.is(var15, en.Interactive) && (cast var15 : en.Interactive).triggerability != Triggerability.Never || Std.is(var15, en.ltrap.TriggeredPF) || Std.is(var15, en.ltrap.TriggeredSpikes))) {
@@ -294,44 +274,24 @@ class PressurePlate extends en.Interactive {
                 if (var14._level == null) {
                     var48 = -1;
                 } else {
-                    var var23: LevelMap;
-                    if (var14._level == null) {
-                        var23 = null;
-                    } else {
-                        var23 = var14._level.map;
-                    }
+                    var var23: LevelMap = (var14._level == null ? null : var14._level.map);
                     var cx2: Int;
                     cx2 = var14.cx;
                     var cy2: Int;
                     cy2 = var14.cy;
-                    var var57: Int;
-                    if (cx2 >= 0 && cx2 < var23.wid && cy2 >= 0 && cy2 < var23.hei) {
-                        var57 = var23.cellToRoom[cx2 + cy2 * var23.wid];
-                    } else {
-                        var57 = -1;
-                    }
+                    var var57: Int = (cx2 >= 0 && cx2 < var23.wid && cy2 >= 0 && cy2 < var23.hei ? var23.cellToRoom[cx2 + cy2 * var23.wid] : -1);
                     var48 = var57;
                 }
                 var var62: Int;
                 if (pe._level == null) {
                     var62 = -1;
                 } else {
-                    var var64: LevelMap;
-                    if (pe._level == null) {
-                        var64 = null;
-                    } else {
-                        var64 = pe._level.map;
-                    }
+                    var var64: LevelMap = (pe._level == null ? null : pe._level.map);
                     var peCx: Int;
                     peCx = pe.cx;
                     var peCy: Int;
                     peCy = pe.cy;
-                    var var76: Int;
-                    if (peCx >= 0 && peCx < var64.wid && peCy >= 0 && peCy < var64.hei) {
-                        var76 = var64.cellToRoom[peCx + peCy * var64.wid];
-                    } else {
-                        var76 = -1;
-                    }
+                    var var76: Int = (peCx >= 0 && peCx < var64.wid && peCy >= 0 && peCy < var64.hei ? var64.cellToRoom[peCx + peCy * var64.wid] : -1);
                     var62 = var76;
                 }
                 if (var48 == var62 && var14.cy == pe.cy) {
@@ -369,44 +329,24 @@ class PressurePlate extends en.Interactive {
                 if (var34._level == null) {
                     var109 = -1;
                 } else {
-                    var var111: LevelMap;
-                    if (var34._level == null) {
-                        var111 = null;
-                    } else {
-                        var111 = var34._level.map;
-                    }
+                    var var111: LevelMap = (var34._level == null ? null : var34._level.map);
                     var cx3: Int;
                     cx3 = var34.cx;
                     var cy3: Int;
                     cy3 = var34.cy;
-                    var var124: Int;
-                    if (cx3 >= 0 && cx3 < var111.wid && cy3 >= 0 && cy3 < var111.hei) {
-                        var124 = var111.cellToRoom[cx3 + cy3 * var111.wid];
-                    } else {
-                        var124 = -1;
-                    }
+                    var var124: Int = (cx3 >= 0 && cx3 < var111.wid && cy3 >= 0 && cy3 < var111.hei ? var111.cellToRoom[cx3 + cy3 * var111.wid] : -1);
                     var109 = var124;
                 }
                 var var130: Int;
                 if (pe1._level == null) {
                     var130 = -1;
                 } else {
-                    var var132: LevelMap;
-                    if (pe1._level == null) {
-                        var132 = null;
-                    } else {
-                        var132 = pe1._level.map;
-                    }
+                    var var132: LevelMap = (pe1._level == null ? null : pe1._level.map);
                     var pe1Cx: Int;
                     pe1Cx = pe1.cx;
                     var pe1Cy: Int;
                     pe1Cy = pe1.cy;
-                    var var145: Int;
-                    if (pe1Cx >= 0 && pe1Cx < var132.wid && pe1Cy >= 0 && pe1Cy < var132.hei) {
-                        var145 = var132.cellToRoom[pe1Cx + pe1Cy * var132.wid];
-                    } else {
-                        var145 = -1;
-                    }
+                    var var145: Int = (pe1Cx >= 0 && pe1Cx < var132.wid && pe1Cy >= 0 && pe1Cy < var132.hei ? var132.cellToRoom[pe1Cx + pe1Cy * var132.wid] : -1);
                     var130 = var145;
                 }
                 if (var109 == var130 && var34.cy == pe1.cy) {
@@ -436,19 +376,9 @@ class PressurePlate extends en.Interactive {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
                 var var28: Bool;
                 if (e._level != null) {
-                    var var15: LevelMap;
-                    if (e._level == null) {
-                        var15 = null;
-                    } else {
-                        var15 = e._level.map;
-                    }
+                    var var15: LevelMap = (e._level == null ? null : e._level.map);
                     if (var15 != null) {
-                        var var87: LevelMap;
-                        if (e._level == null) {
-                            var87 = null;
-                        } else {
-                            var87 = e._level.map;
-                        }
+                        var var87: LevelMap = (e._level == null ? null : e._level.map);
                         var eCx: Int;
                         eCx = e.cx;
                         var eCy: Int;
@@ -469,12 +399,7 @@ class PressurePlate extends en.Interactive {
                         if (var104) {
                             var eYr: Float;
                             eYr = e.yr;
-                            var var18: LevelMap;
-                            if (e._level == null) {
-                                var18 = null;
-                            } else {
-                                var18 = e._level.map;
-                            }
+                            var var18: LevelMap = (e._level == null ? null : e._level.map);
                             var var23: Float;
                             var23 = e.xr;
                             var eYr2: Float;
@@ -547,12 +472,7 @@ class PressurePlate extends en.Interactive {
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var39 = false;
                     } else {
-                        var var146: LevelMap;
-                        if (this._level == null) {
-                            var146 = null;
-                        } else {
-                            var146 = this._level.map;
-                        }
+                        var var146: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx4: Int;
                         eCx4 = e.cx;
                         var eCy2: Int;
@@ -621,12 +541,7 @@ class PressurePlate extends en.Interactive {
                             var206 = var197;
                             var var46: Int;
                             var46 = var203;
-                            var var208: LevelMap;
-                            if (this._level == null) {
-                                var208 = null;
-                            } else {
-                                var208 = this._level.map;
-                            }
+                            var var208: LevelMap = (this._level == null ? null : this._level.map);
                             var var241: LevelMap;
                             var var247: Array<Int>;
                             var var248: Int;
@@ -708,12 +623,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var53: Bool;
                             if (!var51) {
-                                var var295: LevelMap;
-                                if (this._level == null) {
-                                    var295 = null;
-                                } else {
-                                    var295 = this._level.map;
-                                }
+                                var var295: LevelMap = (this._level == null ? null : this._level.map);
                                 var var297: Int;
                                 var297 = cast(null, Int);
                                 var wid7: Int;
@@ -728,12 +638,7 @@ class PressurePlate extends en.Interactive {
                                     var var54: SpotFlags;
                                     var54 = var295.fastSpots[var300];
                                     if (var54 != null) {
-                                        var var307: Int;
-                                        if (var297 > 31) {
-                                            var307 = var54.high;
-                                        } else {
-                                            var307 = var54.low;
-                                        }
+                                        var var307: Int = (var297 > 31 ? var54.high : var54.low);
                                         var53 = var307 & 1 << var297 != 0;
                                     } else {
                                         var53 = false;
@@ -744,12 +649,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var423: Bool;
                             if (var53) {
-                                var var313: LevelMap;
-                                if (this._level == null) {
-                                    var313 = null;
-                                } else {
-                                    var313 = this._level.map;
-                                }
+                                var var313: LevelMap = (this._level == null ? null : this._level.map);
                                 var var30: LevelMap;
                                 var var354: Array<Int>;
                                 var var355: Int;
@@ -831,12 +731,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var var56: Bool;
                                 if (!var55) {
-                                    var var404: LevelMap;
-                                    if (this._level == null) {
-                                        var404 = null;
-                                    } else {
-                                        var404 = this._level.map;
-                                    }
+                                    var var404: LevelMap = (this._level == null ? null : this._level.map);
                                     var var406: Int;
                                     var406 = cast(null, Int);
                                     var wid10: Int;
@@ -851,12 +746,7 @@ class PressurePlate extends en.Interactive {
                                         var var414: SpotFlags;
                                         var414 = var404.fastSpots[var409];
                                         if (var414 != null) {
-                                            var var418: Int;
-                                            if (var406 > 31) {
-                                                var418 = var414.high;
-                                            } else {
-                                                var418 = var414.low;
-                                            }
+                                            var var418: Int = (var406 > 31 ? var414.high : var414.low);
                                             var56 = var418 & 1 << var406 != 0;
                                         } else {
                                             var56 = false;
@@ -916,12 +806,7 @@ class PressurePlate extends en.Interactive {
                                     var var63: Int;
                                     var63 = var206 + 1;
                                     for (var444 in var204...var63) {
-                                        var var446: LevelMap;
-                                        if (this._level == null) {
-                                            var446 = null;
-                                        } else {
-                                            var446 = this._level.map;
-                                        }
+                                        var var446: LevelMap = (this._level == null ? null : this._level.map);
                                         var var479: LevelMap;
                                         var var485: Array<Int>;
                                         var var486: Int;
@@ -1003,12 +888,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var71: Bool;
                                         if (!var69) {
-                                            var var533: LevelMap;
-                                            if (this._level == null) {
-                                                var533 = null;
-                                            } else {
-                                                var533 = this._level.map;
-                                            }
+                                            var var533: LevelMap = (this._level == null ? null : this._level.map);
                                             var var535: Int;
                                             var535 = cast(null, Int);
                                             var wid12: Int;
@@ -1023,12 +903,7 @@ class PressurePlate extends en.Interactive {
                                                 var var543: SpotFlags;
                                                 var543 = var533.fastSpots[var538];
                                                 if (var543 != null) {
-                                                    var var547: Int;
-                                                    if (var535 > 31) {
-                                                        var547 = var543.high;
-                                                    } else {
-                                                        var547 = var543.low;
-                                                    }
+                                                    var var547: Int = (var535 > 31 ? var543.high : var543.low);
                                                     var71 = var547 & 1 << var535 != 0;
                                                 } else {
                                                     var71 = false;
@@ -1053,12 +928,7 @@ class PressurePlate extends en.Interactive {
                                     var var559: Int;
                                     var559 = var206 + 1;
                                     for (var560 in var204...var559) {
-                                        var var562: LevelMap;
-                                        if (this._level == null) {
-                                            var562 = null;
-                                        } else {
-                                            var562 = this._level.map;
-                                        }
+                                        var var562: LevelMap = (this._level == null ? null : this._level.map);
                                         var var598: LevelMap;
                                         var var604: Array<Int>;
                                         var var605: Int;
@@ -1140,12 +1010,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var663: Bool;
                                         if (!var653) {
-                                            var var655: LevelMap;
-                                            if (this._level == null) {
-                                                var655 = null;
-                                            } else {
-                                                var655 = this._level.map;
-                                            }
+                                            var var655: LevelMap = (this._level == null ? null : this._level.map);
                                             var var657: Int;
                                             var657 = cast(null, Int);
                                             var wid15: Int;
@@ -1160,12 +1025,7 @@ class PressurePlate extends en.Interactive {
                                                 var var666: SpotFlags;
                                                 var666 = var655.fastSpots[var660];
                                                 if (var666 != null) {
-                                                    var var670: Int;
-                                                    if (var657 > 31) {
-                                                        var670 = var666.high;
-                                                    } else {
-                                                        var670 = var666.low;
-                                                    }
+                                                    var var670: Int = (var657 > 31 ? var666.high : var666.low);
                                                     var663 = var670 & 1 << var657 != 0;
                                                 } else {
                                                     var663 = false;
@@ -1198,12 +1058,7 @@ class PressurePlate extends en.Interactive {
                             var682 = var197;
                             var var683: Int;
                             var683 = var203;
-                            var var72: ((Int, Int) -> Bool);
-                            if (false) {
-                                var72 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var72 = this.isPositionEmpty;
-                            }
+                            var var72: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var72(var184, var191) && var72(var197, var203)) {
                                 var var687: Int;
                                 var687 = var203 - var191;
@@ -1299,19 +1154,9 @@ class PressurePlate extends en.Interactive {
             for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
                 var var802: Bool;
                 if (e1._level != null) {
-                    var var742: LevelMap;
-                    if (e1._level == null) {
-                        var742 = null;
-                    } else {
-                        var742 = e1._level.map;
-                    }
+                    var var742: LevelMap = (e1._level == null ? null : e1._level.map);
                     if (var742 != null) {
-                        var var745: LevelMap;
-                        if (e1._level == null) {
-                            var745 = null;
-                        } else {
-                            var745 = e1._level.map;
-                        }
+                        var var745: LevelMap = (e1._level == null ? null : e1._level.map);
                         var e1Cx: Int;
                         e1Cx = e1.cx;
                         var e1Cy: Int;
@@ -1332,12 +1177,7 @@ class PressurePlate extends en.Interactive {
                         if (var767) {
                             var e1Yr2: Float;
                             e1Yr2 = e1.yr;
-                            var var770: LevelMap;
-                            if (e1._level == null) {
-                                var770 = null;
-                            } else {
-                                var770 = e1._level.map;
-                            }
+                            var var770: LevelMap = (e1._level == null ? null : e1._level.map);
                             var27 = e1.xr;
                             var e1Yr3: Float;
                             e1Yr3 = e1.yr;
@@ -1409,12 +1249,7 @@ class PressurePlate extends en.Interactive {
                     if (!is3 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var844 = false;
                     } else {
-                        var var824: LevelMap;
-                        if (this._level == null) {
-                            var824 = null;
-                        } else {
-                            var824 = this._level.map;
-                        }
+                        var var824: LevelMap = (this._level == null ? null : this._level.map);
                         var e1Cx4: Int;
                         e1Cx4 = e1.cx;
                         var e1Cy2: Int;
@@ -1485,12 +1320,7 @@ class PressurePlate extends en.Interactive {
                             var897 = var883;
                             var var898: Int;
                             var898 = var894;
-                            var var900: LevelMap;
-                            if (this._level == null) {
-                                var900 = null;
-                            } else {
-                                var900 = this._level.map;
-                            }
+                            var var900: LevelMap = (this._level == null ? null : this._level.map);
                             var var936: LevelMap;
                             var var942: Array<Int>;
                             var var943: Int;
@@ -1572,12 +1402,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var1001: Bool;
                             if (!var991) {
-                                var var993: LevelMap;
-                                if (this._level == null) {
-                                    var993 = null;
-                                } else {
-                                    var993 = this._level.map;
-                                }
+                                var var993: LevelMap = (this._level == null ? null : this._level.map);
                                 var var995: Int;
                                 var995 = cast(null, Int);
                                 var wid20: Int;
@@ -1592,12 +1417,7 @@ class PressurePlate extends en.Interactive {
                                     var var1004: SpotFlags;
                                     var1004 = var993.fastSpots[var998];
                                     if (var1004 != null) {
-                                        var var1008: Int;
-                                        if (var995 > 31) {
-                                            var1008 = var1004.high;
-                                        } else {
-                                            var1008 = var1004.low;
-                                        }
+                                        var var1008: Int = (var995 > 31 ? var1004.high : var1004.low);
                                         var1001 = var1008 & 1 << var995 != 0;
                                     } else {
                                         var1001 = false;
@@ -1608,12 +1428,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var1128: Bool;
                             if (var1001) {
-                                var var1014: LevelMap;
-                                if (this._level == null) {
-                                    var1014 = null;
-                                } else {
-                                    var1014 = this._level.map;
-                                }
+                                var var1014: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1050: LevelMap;
                                 var var1056: Array<Int>;
                                 var var1057: Int;
@@ -1695,12 +1510,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var var1115: Bool;
                                 if (!var1105) {
-                                    var var1107: LevelMap;
-                                    if (this._level == null) {
-                                        var1107 = null;
-                                    } else {
-                                        var1107 = this._level.map;
-                                    }
+                                    var var1107: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1109: Int;
                                     var1109 = cast(null, Int);
                                     var wid23: Int;
@@ -1715,12 +1525,7 @@ class PressurePlate extends en.Interactive {
                                         var var1118: SpotFlags;
                                         var1118 = var1107.fastSpots[var1112];
                                         if (var1118 != null) {
-                                            var var1122: Int;
-                                            if (var1109 > 31) {
-                                                var1122 = var1118.high;
-                                            } else {
-                                                var1122 = var1118.low;
-                                            }
+                                            var var1122: Int = (var1109 > 31 ? var1118.high : var1118.low);
                                             var1115 = var1122 & 1 << var1109 != 0;
                                         } else {
                                             var1115 = false;
@@ -1780,12 +1585,7 @@ class PressurePlate extends en.Interactive {
                                     var var1155: Int;
                                     var1155 = var897 + 1;
                                     for (var1156 in var895...var1155) {
-                                        var var1158: LevelMap;
-                                        if (this._level == null) {
-                                            var1158 = null;
-                                        } else {
-                                            var1158 = this._level.map;
-                                        }
+                                        var var1158: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1194: LevelMap;
                                         var var1200: Array<Int>;
                                         var var1201: Int;
@@ -1867,12 +1667,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var1259: Bool;
                                         if (!var1249) {
-                                            var var1251: LevelMap;
-                                            if (this._level == null) {
-                                                var1251 = null;
-                                            } else {
-                                                var1251 = this._level.map;
-                                            }
+                                            var var1251: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1253: Int;
                                             var1253 = cast(null, Int);
                                             var wid26: Int;
@@ -1887,12 +1682,7 @@ class PressurePlate extends en.Interactive {
                                                 var var1262: SpotFlags;
                                                 var1262 = var1251.fastSpots[var1256];
                                                 if (var1262 != null) {
-                                                    var var1266: Int;
-                                                    if (var1253 > 31) {
-                                                        var1266 = var1262.high;
-                                                    } else {
-                                                        var1266 = var1262.low;
-                                                    }
+                                                    var var1266: Int = (var1253 > 31 ? var1262.high : var1262.low);
                                                     var1259 = var1266 & 1 << var1253 != 0;
                                                 } else {
                                                     var1259 = false;
@@ -1917,12 +1707,7 @@ class PressurePlate extends en.Interactive {
                                     var var1278: Int;
                                     var1278 = var897 + 1;
                                     for (var1279 in var895...var1278) {
-                                        var var1281: LevelMap;
-                                        if (this._level == null) {
-                                            var1281 = null;
-                                        } else {
-                                            var1281 = this._level.map;
-                                        }
+                                        var var1281: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1317: LevelMap;
                                         var var1323: Array<Int>;
                                         var var1324: Int;
@@ -2004,12 +1789,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var1382: Bool;
                                         if (!var1372) {
-                                            var var1374: LevelMap;
-                                            if (this._level == null) {
-                                                var1374 = null;
-                                            } else {
-                                                var1374 = this._level.map;
-                                            }
+                                            var var1374: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1376: Int;
                                             var1376 = cast(null, Int);
                                             var wid29: Int;
@@ -2024,12 +1804,7 @@ class PressurePlate extends en.Interactive {
                                                 var var1385: SpotFlags;
                                                 var1385 = var1374.fastSpots[var1379];
                                                 if (var1385 != null) {
-                                                    var var1389: Int;
-                                                    if (var1376 > 31) {
-                                                        var1389 = var1385.high;
-                                                    } else {
-                                                        var1389 = var1385.low;
-                                                    }
+                                                    var var1389: Int = (var1376 > 31 ? var1385.high : var1385.low);
                                                     var1382 = var1389 & 1 << var1376 != 0;
                                                 } else {
                                                     var1382 = false;
@@ -2062,12 +1837,7 @@ class PressurePlate extends en.Interactive {
                             var1401 = var883;
                             var var1402: Int;
                             var1402 = var894;
-                            var var1403: ((Int, Int) -> Bool);
-                            if (false) {
-                                var1403 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var1403 = this.isPositionEmpty;
-                            }
+                            var var1403: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var1403(var866, var874) && var1403(var883, var894)) {
                                 var var1407: Int;
                                 var1407 = var894 - var874;
@@ -2163,19 +1933,9 @@ class PressurePlate extends en.Interactive {
             for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<pow.PolloPower>)) {
                 var var1524: Bool;
                 if (e2._level != null) {
-                    var var1462: LevelMap;
-                    if (e2._level == null) {
-                        var1462 = null;
-                    } else {
-                        var1462 = e2._level.map;
-                    }
+                    var var1462: LevelMap = (e2._level == null ? null : e2._level.map);
                     if (var1462 != null) {
-                        var var1465: LevelMap;
-                        if (e2._level == null) {
-                            var1465 = null;
-                        } else {
-                            var1465 = e2._level.map;
-                        }
+                        var var1465: LevelMap = (e2._level == null ? null : e2._level.map);
                         var e2Cx: Int;
                         e2Cx = e2.cx;
                         var e2Cy: Int;
@@ -2196,12 +1956,7 @@ class PressurePlate extends en.Interactive {
                         if (var1487) {
                             var e2Yr2: Float;
                             e2Yr2 = e2.yr;
-                            var var1490: LevelMap;
-                            if (e2._level == null) {
-                                var1490 = null;
-                            } else {
-                                var1490 = e2._level.map;
-                            }
+                            var var1490: LevelMap = (e2._level == null ? null : e2._level.map);
                             var43 = e2.xr;
                             var e2Yr3: Float;
                             e2Yr3 = e2.yr;
@@ -2272,12 +2027,7 @@ class PressurePlate extends en.Interactive {
                     if (!is4 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         var1572 = false;
                     } else {
-                        var var1552: LevelMap;
-                        if (this._level == null) {
-                            var1552 = null;
-                        } else {
-                            var1552 = this._level.map;
-                        }
+                        var var1552: LevelMap = (this._level == null ? null : this._level.map);
                         var e2Cx4: Int;
                         e2Cx4 = e2.cx;
                         var e2Cy2: Int;
@@ -2348,12 +2098,7 @@ class PressurePlate extends en.Interactive {
                             var1633 = var1619;
                             var var1634: Int;
                             var1634 = var1630;
-                            var var1636: LevelMap;
-                            if (this._level == null) {
-                                var1636 = null;
-                            } else {
-                                var1636 = this._level.map;
-                            }
+                            var var1636: LevelMap = (this._level == null ? null : this._level.map);
                             var var1672: LevelMap;
                             var var1678: Array<Int>;
                             var var1679: Int;
@@ -2435,12 +2180,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var1737: Bool;
                             if (!var1727) {
-                                var var1729: LevelMap;
-                                if (this._level == null) {
-                                    var1729 = null;
-                                } else {
-                                    var1729 = this._level.map;
-                                }
+                                var var1729: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1731: Int;
                                 var1731 = cast(null, Int);
                                 var wid34: Int;
@@ -2455,12 +2195,7 @@ class PressurePlate extends en.Interactive {
                                     var var1740: SpotFlags;
                                     var1740 = var1729.fastSpots[var1734];
                                     if (var1740 != null) {
-                                        var var1744: Int;
-                                        if (var1731 > 31) {
-                                            var1744 = var1740.high;
-                                        } else {
-                                            var1744 = var1740.low;
-                                        }
+                                        var var1744: Int = (var1731 > 31 ? var1740.high : var1740.low);
                                         var1737 = var1744 & 1 << var1731 != 0;
                                     } else {
                                         var1737 = false;
@@ -2471,12 +2206,7 @@ class PressurePlate extends en.Interactive {
                             }
                             var var1864: Bool;
                             if (var1737) {
-                                var var1750: LevelMap;
-                                if (this._level == null) {
-                                    var1750 = null;
-                                } else {
-                                    var1750 = this._level.map;
-                                }
+                                var var1750: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1786: LevelMap;
                                 var var1792: Array<Int>;
                                 var var1793: Int;
@@ -2558,12 +2288,7 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var var1851: Bool;
                                 if (!var1841) {
-                                    var var1843: LevelMap;
-                                    if (this._level == null) {
-                                        var1843 = null;
-                                    } else {
-                                        var1843 = this._level.map;
-                                    }
+                                    var var1843: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1845: Int;
                                     var1845 = cast(null, Int);
                                     var wid37: Int;
@@ -2578,12 +2303,7 @@ class PressurePlate extends en.Interactive {
                                         var var1854: SpotFlags;
                                         var1854 = var1843.fastSpots[var1848];
                                         if (var1854 != null) {
-                                            var var1858: Int;
-                                            if (var1845 > 31) {
-                                                var1858 = var1854.high;
-                                            } else {
-                                                var1858 = var1854.low;
-                                            }
+                                            var var1858: Int = (var1845 > 31 ? var1854.high : var1854.low);
                                             var1851 = var1858 & 1 << var1845 != 0;
                                         } else {
                                             var1851 = false;
@@ -2643,12 +2363,7 @@ class PressurePlate extends en.Interactive {
                                     var var1891: Int;
                                     var1891 = var1633 + 1;
                                     for (var1892 in var1631...var1891) {
-                                        var var1894: LevelMap;
-                                        if (this._level == null) {
-                                            var1894 = null;
-                                        } else {
-                                            var1894 = this._level.map;
-                                        }
+                                        var var1894: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1930: LevelMap;
                                         var var1936: Array<Int>;
                                         var var1937: Int;
@@ -2730,12 +2445,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var1995: Bool;
                                         if (!var1985) {
-                                            var var1987: LevelMap;
-                                            if (this._level == null) {
-                                                var1987 = null;
-                                            } else {
-                                                var1987 = this._level.map;
-                                            }
+                                            var var1987: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1989: Int;
                                             var1989 = cast(null, Int);
                                             var wid40: Int;
@@ -2750,12 +2460,7 @@ class PressurePlate extends en.Interactive {
                                                 var var1998: SpotFlags;
                                                 var1998 = var1987.fastSpots[var1992];
                                                 if (var1998 != null) {
-                                                    var var2002: Int;
-                                                    if (var1989 > 31) {
-                                                        var2002 = var1998.high;
-                                                    } else {
-                                                        var2002 = var1998.low;
-                                                    }
+                                                    var var2002: Int = (var1989 > 31 ? var1998.high : var1998.low);
                                                     var1995 = var2002 & 1 << var1989 != 0;
                                                 } else {
                                                     var1995 = false;
@@ -2780,12 +2485,7 @@ class PressurePlate extends en.Interactive {
                                     var var2014: Int;
                                     var2014 = var1633 + 1;
                                     for (var2015 in var1631...var2014) {
-                                        var var2017: LevelMap;
-                                        if (this._level == null) {
-                                            var2017 = null;
-                                        } else {
-                                            var2017 = this._level.map;
-                                        }
+                                        var var2017: LevelMap = (this._level == null ? null : this._level.map);
                                         var var2053: LevelMap;
                                         var var2059: Array<Int>;
                                         var var2060: Int;
@@ -2867,12 +2567,7 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var var2118: Bool;
                                         if (!var2108) {
-                                            var var2110: LevelMap;
-                                            if (this._level == null) {
-                                                var2110 = null;
-                                            } else {
-                                                var2110 = this._level.map;
-                                            }
+                                            var var2110: LevelMap = (this._level == null ? null : this._level.map);
                                             var var2112: Int;
                                             var2112 = cast(null, Int);
                                             var wid43: Int;
@@ -2887,12 +2582,7 @@ class PressurePlate extends en.Interactive {
                                                 var var2121: SpotFlags;
                                                 var2121 = var2110.fastSpots[var2115];
                                                 if (var2121 != null) {
-                                                    var var2125: Int;
-                                                    if (var2112 > 31) {
-                                                        var2125 = var2121.high;
-                                                    } else {
-                                                        var2125 = var2121.low;
-                                                    }
+                                                    var var2125: Int = (var2112 > 31 ? var2121.high : var2121.low);
                                                     var2118 = var2125 & 1 << var2112 != 0;
                                                 } else {
                                                     var2118 = false;
@@ -2925,12 +2615,7 @@ class PressurePlate extends en.Interactive {
                             var2137 = var1619;
                             var var2138: Int;
                             var2138 = var1630;
-                            var var2139: ((Int, Int) -> Bool);
-                            if (false) {
-                                var2139 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var2139 = this.isPositionEmpty;
-                            }
+                            var var2139: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var2139(var1597, var1610) && var2139(var1619, var1630)) {
                                 var var2143: Int;
                                 var2143 = var1630 - var1610;

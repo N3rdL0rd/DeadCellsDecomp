@@ -90,12 +90,7 @@ class FloatingPlatform extends en.Interactive {
     public function initCol(): Void {
         var chei2: Int = this.chei;
         for (dy in 0...chei2) {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
+            var var6: LevelMap = (this._level == null ? null : this._level.map);
             var var47: Int;
             var47 = this.get_leftX() - 1 + (this.get_floorY() + dy) * var6.wid;
             var var13: Bool;
@@ -105,32 +100,17 @@ class FloatingPlatform extends en.Interactive {
                 var var14: SpotFlags;
                 var14 = var6.fastSpots[var47];
                 if (var14 != null) {
-                    var var52: Int;
-                    if (31 < 15) {
-                        var52 = var14.high;
-                    } else {
-                        var52 = var14.low;
-                    }
+                    var var52: Int = (31 < 15 ? var14.high : var14.low);
                     var13 = var52 & 1 << 15 != 0;
                 } else {
                     var13 = false;
                 }
             }
             if (!var13) {
-                var var11: LevelMap;
-                if (this._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = this._level.map;
-                }
+                var var11: LevelMap = (this._level == null ? null : this._level.map);
                 var11.addSpot(15, this.get_leftX() - 1, this.get_floorY() + dy);
             }
-            var var65: LevelMap;
-            if (this._level == null) {
-                var65 = null;
-            } else {
-                var65 = this._level.map;
-            }
+            var var65: LevelMap = (this._level == null ? null : this._level.map);
             var var72: Int;
             var72 = this.get_rightX() + (this.get_floorY() + dy) * var65.wid;
             var var22: Bool;
@@ -140,32 +120,17 @@ class FloatingPlatform extends en.Interactive {
                 var var77: SpotFlags;
                 var77 = var65.fastSpots[var72];
                 if (var77 != null) {
-                    var var81: Int;
-                    if (31 < 14) {
-                        var81 = var77.high;
-                    } else {
-                        var81 = var77.low;
-                    }
+                    var var81: Int = (31 < 14 ? var77.high : var77.low);
                     var22 = var81 & 1 << 14 != 0;
                 } else {
                     var22 = false;
                 }
             }
             if (!var22) {
-                var var21: LevelMap;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
+                var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var21.addSpot(14, this.get_rightX(), this.get_floorY() + dy);
             }
-            var var95: LevelMap;
-            if (this._level == null) {
-                var95 = null;
-            } else {
-                var95 = this._level.map;
-            }
+            var var95: LevelMap = (this._level == null ? null : this._level.map);
             var var103: Int;
             var103 = this.get_leftX() - 1 + (this.get_floorY() + dy) * var95.wid;
             var var26: Bool;
@@ -175,32 +140,17 @@ class FloatingPlatform extends en.Interactive {
                 var var108: SpotFlags;
                 var108 = var95.fastSpots[var103];
                 if (var108 != null) {
-                    var var112: Int;
-                    if (31 < 20) {
-                        var112 = var108.high;
-                    } else {
-                        var112 = var108.low;
-                    }
+                    var var112: Int = (31 < 20 ? var108.high : var108.low);
                     var26 = var112 & 1 << 20 != 0;
                 } else {
                     var26 = false;
                 }
             }
             if (!var26) {
-                var var25: LevelMap;
-                if (this._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = this._level.map;
-                }
+                var var25: LevelMap = (this._level == null ? null : this._level.map);
                 var25.addSpot(20, this.get_leftX() - 1, this.get_floorY() + dy);
             }
-            var var127: LevelMap;
-            if (this._level == null) {
-                var127 = null;
-            } else {
-                var127 = this._level.map;
-            }
+            var var127: LevelMap = (this._level == null ? null : this._level.map);
             var var134: Int;
             var134 = this.get_rightX() + (this.get_floorY() + dy) * var127.wid;
             var var30: Bool;
@@ -210,24 +160,14 @@ class FloatingPlatform extends en.Interactive {
                 var var139: SpotFlags;
                 var139 = var127.fastSpots[var134];
                 if (var139 != null) {
-                    var var143: Int;
-                    if (31 < 19) {
-                        var143 = var139.high;
-                    } else {
-                        var143 = var139.low;
-                    }
+                    var var143: Int = (31 < 19 ? var139.high : var139.low);
                     var30 = var143 & 1 << 19 != 0;
                 } else {
                     var30 = false;
                 }
             }
             if (!var30) {
-                var var29: LevelMap;
-                if (this._level == null) {
-                    var29 = null;
-                } else {
-                    var29 = this._level.map;
-                }
+                var var29: LevelMap = (this._level == null ? null : this._level.map);
                 var29.addSpot(19, this.get_rightX(), this.get_floorY() + dy);
             }
             var cwid2: Int;
@@ -235,40 +175,20 @@ class FloatingPlatform extends en.Interactive {
             for (dx in 0...cwid2) {
                 var cdat: Int;
                 cdat = this.targetCol;
-                var var159: LevelMap;
-                if (this._level == null) {
-                    var159 = null;
-                } else {
-                    var159 = this._level.map;
-                }
+                var var159: LevelMap = (this._level == null ? null : this._level.map);
                 var var161: Int;
                 var161 = this.get_leftX() + dx;
                 var var162: Int;
                 var162 = this.get_floorY() + dy;
                 var159.collisions[var161 + var162 * var159.wid] = cdat;
                 if (dy == 0) {
-                    var var168: LevelMap;
-                    if (this._level == null) {
-                        var168 = null;
-                    } else {
-                        var168 = this._level.map;
-                    }
-                    var var37: LevelMap;
-                    if (this._level == null) {
-                        var37 = null;
-                    } else {
-                        var37 = this._level.map;
-                    }
+                    var var168: LevelMap = (this._level == null ? null : this._level.map);
+                    var var37: LevelMap = (this._level == null ? null : this._level.map);
                     var37.groundYr[this.get_leftX() + dx + (this.get_floorY() - 1) * var168.wid] = this.yr;
                 }
             }
         }
-        var var186: LevelMap;
-        if (this._level == null) {
-            var186 = null;
-        } else {
-            var186 = this._level.map;
-        }
+        var var186: LevelMap = (this._level == null ? null : this._level.map);
         var var196: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * var186.wid;
         var var199: Bool;
         if (var196 >= var186.fastSpots.length) {
@@ -276,32 +196,17 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var var202: SpotFlags = var186.fastSpots[var196];
             if (var202 != null) {
-                var var206: Int;
-                if (31 < 15) {
-                    var206 = var202.high;
-                } else {
-                    var206 = var202.low;
-                }
+                var var206: Int = (31 < 15 ? var202.high : var202.low);
                 var199 = var206 & 1 << 15 != 0;
             } else {
                 var199 = false;
             }
         }
         if (!var199) {
-            var var212: LevelMap;
-            if (this._level == null) {
-                var212 = null;
-            } else {
-                var212 = this._level.map;
-            }
+            var var212: LevelMap = (this._level == null ? null : this._level.map);
             var212.addSpot(15, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
-        var var224: LevelMap;
-        if (this._level == null) {
-            var224 = null;
-        } else {
-            var224 = this._level.map;
-        }
+        var var224: LevelMap = (this._level == null ? null : this._level.map);
         var var233: Int = this.get_rightX() + (this.get_floorY() + this.chei) * var224.wid;
         var var236: Bool;
         if (var233 >= var224.fastSpots.length) {
@@ -309,32 +214,17 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var var239: SpotFlags = var224.fastSpots[var233];
             if (var239 != null) {
-                var var243: Int;
-                if (31 < 14) {
-                    var243 = var239.high;
-                } else {
-                    var243 = var239.low;
-                }
+                var var243: Int = (31 < 14 ? var239.high : var239.low);
                 var236 = var243 & 1 << 14 != 0;
             } else {
                 var236 = false;
             }
         }
         if (!var236) {
-            var var249: LevelMap;
-            if (this._level == null) {
-                var249 = null;
-            } else {
-                var249 = this._level.map;
-            }
+            var var249: LevelMap = (this._level == null ? null : this._level.map);
             var249.addSpot(14, this.get_rightX(), this.get_floorY() + this.chei);
         }
-        var var259: LevelMap;
-        if (this._level == null) {
-            var259 = null;
-        } else {
-            var259 = this._level.map;
-        }
+        var var259: LevelMap = (this._level == null ? null : this._level.map);
         var var270: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * var259.wid;
         var var273: Bool;
         if (var270 >= var259.fastSpots.length) {
@@ -342,32 +232,17 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var var276: SpotFlags = var259.fastSpots[var270];
             if (var276 != null) {
-                var var280: Int;
-                if (31 < 20) {
-                    var280 = var276.high;
-                } else {
-                    var280 = var276.low;
-                }
+                var var280: Int = (31 < 20 ? var276.high : var276.low);
                 var273 = var280 & 1 << 20 != 0;
             } else {
                 var273 = false;
             }
         }
         if (!var273) {
-            var var286: LevelMap;
-            if (this._level == null) {
-                var286 = null;
-            } else {
-                var286 = this._level.map;
-            }
+            var var286: LevelMap = (this._level == null ? null : this._level.map);
             var286.addSpot(20, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
-        var var298: LevelMap;
-        if (this._level == null) {
-            var298 = null;
-        } else {
-            var298 = this._level.map;
-        }
+        var var298: LevelMap = (this._level == null ? null : this._level.map);
         var var307: Int = this.get_rightX() + (this.get_floorY() + this.chei) * var298.wid;
         var var310: Bool;
         if (var307 >= var298.fastSpots.length) {
@@ -375,24 +250,14 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var var313: SpotFlags = var298.fastSpots[var307];
             if (var313 != null) {
-                var var317: Int;
-                if (31 < 19) {
-                    var317 = var313.high;
-                } else {
-                    var317 = var313.low;
-                }
+                var var317: Int = (31 < 19 ? var313.high : var313.low);
                 var310 = var317 & 1 << 19 != 0;
             } else {
                 var310 = false;
             }
         }
         if (!var310) {
-            var var323: LevelMap;
-            if (this._level == null) {
-                var323 = null;
-            } else {
-                var323 = this._level.map;
-            }
+            var var323: LevelMap = (this._level == null ? null : this._level.map);
             var323.addSpot(19, this.get_rightX(), this.get_floorY() + this.chei);
         }
     }

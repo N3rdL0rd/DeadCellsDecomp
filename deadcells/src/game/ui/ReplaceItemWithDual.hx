@@ -351,15 +351,10 @@ class ReplaceItemWithDual extends Process {
         backpackTile.dx = -Std.int(0.0 * backpackTile.width);
         backpackTile.dy = -Std.int(0.0 * backpackTile.height);
         var var115: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
-        var var2: Bool;
         var var8: Bool;
         var item3: Bool;
         var arg0LiDesc: NewItemDesc = this.liDesc;
-        if (arg0LiDesc.scrollableMask == null) {
-            var2 = false;
-        } else {
-            var2 = arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height;
-        }
+        var var2: Bool = (arg0LiDesc.scrollableMask == null ? false : arg0LiDesc.scrollableContentHeight > arg0LiDesc.scrollableMask.height);
         if (!var2) {
             var arg0RiDesc: NewItemDesc = this.riDesc;
             if (arg0RiDesc.scrollableMask == null) {
@@ -468,15 +463,10 @@ class ReplaceItemWithDual extends Process {
         }
         var _tween: Tween = tw2.create_(var132, var134, null, fbY + var529, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -505,12 +495,7 @@ class ReplaceItemWithDual extends Process {
             var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
             (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false)).init();
         }
-        var offDesc: NewItemDesc;
-        if (this.curDesc == this.riDesc) {
-            offDesc = this.liDesc;
-        } else {
-            offDesc = this.riDesc;
-        }
+        var offDesc: NewItemDesc = (this.curDesc == this.riDesc ? this.liDesc : this.riDesc);
         var var38: Bool;
         if (offDesc.ii != null) {
             var offDescIi: tool.InventItem = offDesc.ii;
@@ -681,12 +666,7 @@ class ReplaceItemWithDual extends Process {
         this.riDesc = t;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.liDesc.x;
-        var var25: (Void -> Float);
-        if (var24 == null) {
-            var25 = null;
-        } else {
-            var25 = () -> cast(var24(), Float);
-        }
+        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
         var var26: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0LiDesc: NewItemDesc = this.liDesc;
         arg0LiDesc.posChanged = true;
@@ -697,12 +677,7 @@ class ReplaceItemWithDual extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, xLeft, 200.0);
         var tw3: Tweenie = this.tw;
         var var101: (Void -> Dynamic) = () -> this.riDesc.x;
-        var var102: (Void -> Float);
-        if (var101 == null) {
-            var102 = null;
-        } else {
-            var102 = () -> cast(var101(), Float);
-        }
+        var var102: (Void -> Float) = (var101 == null ? null : () -> cast(var101(), Float));
         var var103: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0RiDesc: NewItemDesc = this.riDesc;
         arg0RiDesc.posChanged = true;
@@ -902,12 +877,7 @@ class ReplaceItemWithDual extends Process {
         var var188: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale4: Float = this.get_pixelScale();
         selection7.set_height(Std.int((curDescHei + var188) / pixelScale4));
-        var offDesc: NewItemDesc;
-        if (this.curDesc == this.liDesc) {
-            offDesc = this.riDesc;
-        } else {
-            offDesc = this.liDesc;
-        }
+        var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
         if (instant) {
             var niDesc2: NewItemDesc = this.niDesc;
             niDesc2.posChanged = true;
@@ -930,12 +900,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var47: (Void -> Dynamic) = () -> this.niDesc.x;
-            var var220: (Void -> Float);
-            if (var47 == null) {
-                var220 = null;
-            } else {
-                var220 = () -> cast(var47(), Float);
-            }
+            var var220: (Void -> Float) = (var47 == null ? null : () -> cast(var47(), Float));
             var var48: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
         arg0NiDesc.posChanged = true;
@@ -951,12 +916,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var233: (Void -> Dynamic) = () -> this.niBisDesc.x;
-            var var234: (Void -> Float);
-            if (var233 == null) {
-                var234 = null;
-            } else {
-                var234 = () -> cast(var233(), Float);
-            }
+            var var234: (Void -> Float) = (var233 == null ? null : () -> cast(var233(), Float));
             var var235: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0NiBisDesc: NewItemDesc = this.niBisDesc;
         arg0NiBisDesc.posChanged = true;
@@ -972,12 +932,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var257: (Void -> Dynamic) = () -> this.liDesc.alpha;
-            var var258: (Void -> Float);
-            if (var257 == null) {
-                var258 = null;
-            } else {
-                var258 = () -> cast(var257(), Float);
-            }
+            var var258: (Void -> Float) = (var257 == null ? null : () -> cast(var257(), Float));
             var var259: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
             var var260: ((Float) -> Void);
             var260 = var259;
@@ -989,12 +944,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var281: (Void -> Dynamic) = () -> this.riDesc.alpha;
-            var var282: (Void -> Float);
-            if (var281 == null) {
-                var282 = null;
-            } else {
-                var282 = () -> cast(var281(), Float);
-            }
+            var var282: (Void -> Float) = (var281 == null ? null : () -> cast(var281(), Float));
             var var283: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
             var var284: ((Float) -> Void);
             var284 = var283;
@@ -1028,12 +978,7 @@ class ReplaceItemWithDual extends Process {
         var var91: Int = this.fb.get_innerHeight() >> 1;
         var var95: Float = this.get_pixelScale() * m;
         var var31: (Void -> Dynamic) = () -> this.arrowDown.y;
-        var var96: (Void -> Float);
-        if (var31 == null) {
-            var96 = null;
-        } else {
-            var96 = () -> cast(var31(), Float);
-        }
+        var var96: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
         var var32: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.posChanged = true;
@@ -1047,22 +992,12 @@ class ReplaceItemWithDual extends Process {
         var _tween: Tween = tw2.create_(var96, var33, var34, var91 + var35, var36, ReplaceItemWithDual.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
         var var103: (Void -> Dynamic) = () -> this.arrowDown.alpha;
-        var var104: (Void -> Float);
-        if (var103 == null) {
-            var104 = null;
-        } else {
-            var104 = () -> cast(var103(), Float);
-        }
+        var var104: (Void -> Float) = (var103 == null ? null : () -> cast(var103(), Float));
         var var105: ((Dynamic) -> Void) = (_setV) -> this.arrowDown.alpha = cast(_setV, Float);
         var var106: ((Float) -> Void);
         var106 = var105;
         _tween = tw3.create_(var104, var106, cast 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
-        var offDesc: NewItemDesc;
-        if (this.curDesc == this.liDesc) {
-            offDesc = this.riDesc;
-        } else {
-            offDesc = this.liDesc;
-        }
+        var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
         var arrowDownBis2: HSprite = this.arrowDownBis;
         arrowDownBis2.posChanged = true;
         arrowDownBis2.x = offDesc.x + offDesc.wid * 0.5;
@@ -1071,12 +1006,7 @@ class ReplaceItemWithDual extends Process {
         var var141: Int = this.fb.get_innerHeight() >> 1;
         var var145: Float = this.get_pixelScale() * m;
         var var146: (Void -> Dynamic) = () -> this.arrowDownBis.y;
-        var var147: (Void -> Float);
-        if (var146 == null) {
-            var147 = null;
-        } else {
-            var147 = () -> cast(var146(), Float);
-        }
+        var var147: (Void -> Float) = (var146 == null ? null : () -> cast(var146(), Float));
         var var148: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0ArrowDownBis: HSprite = this.arrowDownBis;
         arg0ArrowDownBis.posChanged = true;
@@ -1090,12 +1020,7 @@ class ReplaceItemWithDual extends Process {
         _tween = tw4.create_(var147, var149, var151, var141 + var152, var155, ReplaceItemWithDual.tArrow * 1000.0);
         var tw5: Tweenie = this.tw;
         var var163: (Void -> Dynamic) = () -> this.arrowDownBis.alpha;
-        var var164: (Void -> Float);
-        if (var163 == null) {
-            var164 = null;
-        } else {
-            var164 = () -> cast(var163(), Float);
-        }
+        var var164: (Void -> Float) = (var163 == null ? null : () -> cast(var163(), Float));
         var var165: ((Dynamic) -> Void) = (_setV) -> this.arrowDownBis.alpha = cast(_setV, Float);
         var var166: ((Float) -> Void);
         var166 = var165;
@@ -1365,12 +1290,7 @@ class ReplaceItemWithDual extends Process {
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var379: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var379 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var379 = hxd.Window.getInstance().get_width();
-        }
+        var var379: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var385: Float = Std.int(var379 - wid) >> 1;
         var var392: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.posChanged = true;
@@ -1846,12 +1766,7 @@ class ReplaceItemWithDual extends Process {
             if (var442) {
                 var niDesc2: NewItemDesc;
                 niDesc2 = this.niDesc;
-                var var443: Bool;
-                if (niDesc2.scrollableMask == null) {
-                    var443 = false;
-                } else {
-                    var443 = niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
-                }
+                var var443: Bool = (niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height);
                 if (var443) {
                     var scrollableContent2: h2d.Layers;
                     scrollableContent2 = niDesc2.scrollableContent;
@@ -1878,12 +1793,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var niBisDesc2: NewItemDesc;
                 niBisDesc2 = this.niBisDesc;
-                var var478: Bool;
-                if (niBisDesc2.scrollableMask == null) {
-                    var478 = false;
-                } else {
-                    var478 = niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height;
-                }
+                var var478: Bool = (niBisDesc2.scrollableMask == null ? false : niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height);
                 if (var478) {
                     var scrollableContent5: h2d.Layers;
                     scrollableContent5 = niBisDesc2.scrollableContent;
@@ -1910,12 +1820,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var liDesc2: NewItemDesc;
                 liDesc2 = this.liDesc;
-                var var514: Bool;
-                if (liDesc2.scrollableMask == null) {
-                    var514 = false;
-                } else {
-                    var514 = liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height;
-                }
+                var var514: Bool = (liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height);
                 if (var514) {
                     var scrollableContent8: h2d.Layers;
                     scrollableContent8 = liDesc2.scrollableContent;
@@ -1942,12 +1847,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var riDesc2: NewItemDesc;
                 riDesc2 = this.riDesc;
-                var var550: Bool;
-                if (riDesc2.scrollableMask == null) {
-                    var550 = false;
-                } else {
-                    var550 = riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height;
-                }
+                var var550: Bool = (riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height);
                 if (var550) {
                     var scrollableContent11: h2d.Layers;
                     scrollableContent11 = riDesc2.scrollableContent;
@@ -2405,12 +2305,7 @@ class ReplaceItemWithDual extends Process {
             if (var958) {
                 var niDesc3: NewItemDesc;
                 niDesc3 = this.niDesc;
-                var var961: Bool;
-                if (niDesc3.scrollableMask == null) {
-                    var961 = false;
-                } else {
-                    var961 = niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
-                }
+                var var961: Bool = (niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height);
                 if (var961) {
                     var scrollableContent14: h2d.Layers;
                     scrollableContent14 = niDesc3.scrollableContent;
@@ -2437,12 +2332,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var niBisDesc3: NewItemDesc;
                 niBisDesc3 = this.niBisDesc;
-                var var997: Bool;
-                if (niBisDesc3.scrollableMask == null) {
-                    var997 = false;
-                } else {
-                    var997 = niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height;
-                }
+                var var997: Bool = (niBisDesc3.scrollableMask == null ? false : niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height);
                 if (var997) {
                     var scrollableContent17: h2d.Layers;
                     scrollableContent17 = niBisDesc3.scrollableContent;
@@ -2469,12 +2359,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var liDesc3: NewItemDesc;
                 liDesc3 = this.liDesc;
-                var var1033: Bool;
-                if (liDesc3.scrollableMask == null) {
-                    var1033 = false;
-                } else {
-                    var1033 = liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height;
-                }
+                var var1033: Bool = (liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height);
                 if (var1033) {
                     var scrollableContent20: h2d.Layers;
                     scrollableContent20 = liDesc3.scrollableContent;
@@ -2501,12 +2386,7 @@ class ReplaceItemWithDual extends Process {
                 }
                 var riDesc3: NewItemDesc;
                 riDesc3 = this.riDesc;
-                var var1069: Bool;
-                if (riDesc3.scrollableMask == null) {
-                    var1069 = false;
-                } else {
-                    var1069 = riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height;
-                }
+                var var1069: Bool = (riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height);
                 if (var1069) {
                     var scrollableContent23: h2d.Layers;
                     scrollableContent23 = riDesc3.scrollableContent;
@@ -2733,12 +2613,7 @@ class ReplaceItemWithDual extends Process {
                         if (!parent2.padIsPressed(parent2.get_bindings().padA[11]) && !parent2.padIsPressed(parent2.get_bindings().padB[11]) && !parent2.padIsPressed(parent2.get_bindings().padC[11])) {
                             var var1350: Int;
                             var1350 = parent2.get_bindings().primary[11];
-                            var var1360: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1350 >= 0) {
-                                var1360 = hxd.Key.isPressed(var1350);
-                            } else {
-                                var1360 = false;
-                            }
+                            var var1360: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1350 >= 0 ? hxd.Key.isPressed(var1350) : false);
                             var var1374: Bool;
                             if (!var1360) {
                                 var var1364: Int;
@@ -2780,12 +2655,7 @@ class ReplaceItemWithDual extends Process {
                     } else {
                         var1404 = false;
                     }
-                    var var1406: NewItemDesc;
-                    if (var1404) {
-                        var1406 = this.liDesc;
-                    } else {
-                        var1406 = this.riDesc;
-                    }
+                    var var1406: NewItemDesc = (var1404 ? this.liDesc : this.riDesc);
                     this.select(var1406, false);
                 } else {
                     var var1504: Bool;
@@ -2799,12 +2669,7 @@ class ReplaceItemWithDual extends Process {
                             if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
                                 var var1450: Int;
                                 var1450 = parent3.get_bindings().primary[13];
-                                var var1460: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1450 >= 0) {
-                                    var1460 = hxd.Key.isPressed(var1450);
-                                } else {
-                                    var1460 = false;
-                                }
+                                var var1460: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1450 >= 0 ? hxd.Key.isPressed(var1450) : false);
                                 var var1474: Bool;
                                 if (!var1460) {
                                     var var1464: Int;
@@ -2862,12 +2727,7 @@ class ReplaceItemWithDual extends Process {
                                 if (!parent4.padIsPressed(parent4.get_bindings().padA[11]) && !parent4.padIsPressed(parent4.get_bindings().padB[11]) && !parent4.padIsPressed(parent4.get_bindings().padC[11])) {
                                     var var1552: Int;
                                     var1552 = parent4.get_bindings().primary[11];
-                                    var var1562: Bool;
-                                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1552 >= 0) {
-                                        var1562 = hxd.Key.isPressed(var1552);
-                                    } else {
-                                        var1562 = false;
-                                    }
+                                    var var1562: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1552 >= 0 ? hxd.Key.isPressed(var1552) : false);
                                     if (!var1562) {
                                         var var1566: Int;
                                         var1566 = parent4.get_bindings().secondary[11];
@@ -2882,12 +2742,7 @@ class ReplaceItemWithDual extends Process {
                                     if (!var70) {
                                         var var1579: Int;
                                         var1579 = parent4.get_bindings().third[11];
-                                        var var71: Bool;
-                                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1579 >= 0) {
-                                            var71 = hxd.Key.isPressed(var1579);
-                                        } else {
-                                            var71 = false;
-                                        }
+                                        var var71: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1579 >= 0 ? hxd.Key.isPressed(var1579) : false);
                                         var70 = var71;
                                     } else {
                                         var70 = true;
@@ -2913,12 +2768,7 @@ class ReplaceItemWithDual extends Process {
                                 tw2 = this.tw;
                                 var var79: (Void -> Dynamic);
                                 var79 = () -> this.fControlLabel.alpha;
-                                var var80: (Void -> Float);
-                                if (var79 == null) {
-                                    var80 = null;
-                                } else {
-                                    var80 = () -> cast(var79(), Float);
-                                }
+                                var var80: (Void -> Float) = (var79 == null ? null : () -> cast(var79(), Float));
                                 var var81: ((Dynamic) -> Void);
                                 var81 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
                                 var var82: ((Float) -> Void);
@@ -2928,12 +2778,7 @@ class ReplaceItemWithDual extends Process {
                                 tw3 = this.tw;
                                 var var1614: (Void -> Dynamic);
                                 var1614 = () -> this.fb.y;
-                                var var1615: (Void -> Float);
-                                if (var1614 == null) {
-                                    var1615 = null;
-                                } else {
-                                    var1615 = () -> cast(var1614(), Float);
-                                }
+                                var var1615: (Void -> Float) = (var1614 == null ? null : () -> cast(var1614(), Float));
                                 var var1616: ((Dynamic) -> Void);
                                 var1616 = function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -2944,12 +2789,7 @@ class ReplaceItemWithDual extends Process {
                                 var1617 = var1616;
                                 var fbY: Float;
                                 fbY = this.fb.y;
-                                var var1623: Int;
-                                if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                                    var1623 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-                                } else {
-                                    var1623 = hxd.Window.getInstance().get_height();
-                                }
+                                var var1623: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                                 tw3.create_(var1615, var1617, null, fbY - var1623, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                                 if (pr.Game.ME != null) {
                                     pr.Game.ME.resume();

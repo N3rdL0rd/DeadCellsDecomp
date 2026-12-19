@@ -24,15 +24,10 @@ class CollectorTransform extends KeyframesCinematic {
         this.onResize();
         Audio.ME.stopMusic(1.0);
         this.delayer.addS(null, function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.startMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.startMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 200.0);
@@ -85,19 +80,9 @@ class CollectorTransform extends KeyframesCinematic {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
             var startMask2: h2d.Graphics = this.startMask;
-            var var38: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var38 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var38 = hxd.Window.getInstance().get_width();
-            }
+            var var38: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var40: Float = var38;
-            var var45: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var45 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var45 = hxd.Window.getInstance().get_height();
-            }
+            var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             startMask2.drawRect(0.0, 0.0, var40, var45);
             this.startMask.endFill();
         }

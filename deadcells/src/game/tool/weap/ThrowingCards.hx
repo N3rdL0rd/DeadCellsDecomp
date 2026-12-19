@@ -34,18 +34,8 @@ class ThrowingCards extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var viewport2: Viewport = this.owner._level.viewport;
-        var var59: Int;
-        if (super.get_cycle() == 3) {
-            var59 = -this.owner.dir;
-        } else {
-            var59 = this.owner.dir;
-        }
-        var var8: Null<Float>;
-        if (super.get_cycle() == 2) {
-            var8 = cast 1;
-        } else {
-            var8 = 0.5;
-        }
+        var var59: Int = (super.get_cycle() == 3 ? -this.owner.dir : this.owner.dir);
+        var var8: Null<Float> = (super.get_cycle() == 2 ? cast 1 : 0.5);
         viewport2.bumpDir(var59, var8);
         var rx: Int = 96;
         var ry: Int = 72;

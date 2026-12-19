@@ -264,12 +264,7 @@ class Wings extends Power {
                 if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var51 = false;
                 } else {
-                    var var49: LevelMap;
-                    if (target._level == null) {
-                        var49 = null;
-                    } else {
-                        var49 = target._level.map;
-                    }
+                    var var49: LevelMap = (target._level == null ? null : target._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -341,12 +336,7 @@ class Wings extends Power {
                         var62 = var243;
                         var var63: Int;
                         var63 = var256;
-                        var var259: LevelMap;
-                        if (target._level == null) {
-                            var259 = null;
-                        } else {
-                            var259 = target._level.map;
-                        }
+                        var var259: LevelMap = (target._level == null ? null : target._level.map);
                         var var54: LevelMap;
                         var var297: Array<Int>;
                         var var298: Int;
@@ -428,12 +418,7 @@ class Wings extends Power {
                         }
                         var var72: Bool;
                         if (!var69) {
-                            var var345: LevelMap;
-                            if (target._level == null) {
-                                var345 = null;
-                            } else {
-                                var345 = target._level.map;
-                            }
+                            var var345: LevelMap = (target._level == null ? null : target._level.map);
                             var var347: Int;
                             var347 = cast(null, Int);
                             var wid6: Int;
@@ -448,12 +433,7 @@ class Wings extends Power {
                                 var var73: SpotFlags;
                                 var73 = var345.fastSpots[var350];
                                 if (var73 != null) {
-                                    var var356: Int;
-                                    if (var347 > 31) {
-                                        var356 = var73.high;
-                                    } else {
-                                        var356 = var73.low;
-                                    }
+                                    var var356: Int = (var347 > 31 ? var73.high : var73.low);
                                     var72 = var356 & 1 << var347 != 0;
                                 } else {
                                     var72 = false;
@@ -464,12 +444,7 @@ class Wings extends Power {
                         }
                         var var472: Bool;
                         if (var72) {
-                            var var362: LevelMap;
-                            if (target._level == null) {
-                                var362 = null;
-                            } else {
-                                var362 = target._level.map;
-                            }
+                            var var362: LevelMap = (target._level == null ? null : target._level.map);
                             var var67: LevelMap;
                             var var403: Array<Int>;
                             var var404: Int;
@@ -551,12 +526,7 @@ class Wings extends Power {
                             }
                             var var76: Bool;
                             if (!var75) {
-                                var var453: LevelMap;
-                                if (target._level == null) {
-                                    var453 = null;
-                                } else {
-                                    var453 = target._level.map;
-                                }
+                                var var453: LevelMap = (target._level == null ? null : target._level.map);
                                 var var455: Int;
                                 var455 = cast(null, Int);
                                 var wid9: Int;
@@ -571,12 +541,7 @@ class Wings extends Power {
                                     var var463: SpotFlags;
                                     var463 = var453.fastSpots[var458];
                                     if (var463 != null) {
-                                        var var467: Int;
-                                        if (var455 > 31) {
-                                            var467 = var463.high;
-                                        } else {
-                                            var467 = var463.low;
-                                        }
+                                        var var467: Int = (var455 > 31 ? var463.high : var463.low);
                                         var76 = var467 & 1 << var455 != 0;
                                     } else {
                                         var76 = false;
@@ -636,12 +601,7 @@ class Wings extends Power {
                                 var var83: Int;
                                 var83 = var62 + 1;
                                 for (var493 in var257...var83) {
-                                    var var495: LevelMap;
-                                    if (target._level == null) {
-                                        var495 = null;
-                                    } else {
-                                        var495 = target._level.map;
-                                    }
+                                    var var495: LevelMap = (target._level == null ? null : target._level.map);
                                     var var528: LevelMap;
                                     var var534: Array<Int>;
                                     var var535: Int;
@@ -723,12 +683,7 @@ class Wings extends Power {
                                     }
                                     var var91: Bool;
                                     if (!var89) {
-                                        var var582: LevelMap;
-                                        if (target._level == null) {
-                                            var582 = null;
-                                        } else {
-                                            var582 = target._level.map;
-                                        }
+                                        var var582: LevelMap = (target._level == null ? null : target._level.map);
                                         var var584: Int;
                                         var584 = cast(null, Int);
                                         var wid11: Int;
@@ -743,12 +698,7 @@ class Wings extends Power {
                                             var var592: SpotFlags;
                                             var592 = var582.fastSpots[var587];
                                             if (var592 != null) {
-                                                var var596: Int;
-                                                if (var584 > 31) {
-                                                    var596 = var592.high;
-                                                } else {
-                                                    var596 = var592.low;
-                                                }
+                                                var var596: Int = (var584 > 31 ? var592.high : var592.low);
                                                 var91 = var596 & 1 << var584 != 0;
                                             } else {
                                                 var91 = false;
@@ -773,12 +723,7 @@ class Wings extends Power {
                                 var var608: Int;
                                 var608 = var62 + 1;
                                 for (var609 in var257...var608) {
-                                    var var611: LevelMap;
-                                    if (target._level == null) {
-                                        var611 = null;
-                                    } else {
-                                        var611 = target._level.map;
-                                    }
+                                    var var611: LevelMap = (target._level == null ? null : target._level.map);
                                     var var647: LevelMap;
                                     var var653: Array<Int>;
                                     var var654: Int;
@@ -860,12 +805,7 @@ class Wings extends Power {
                                     }
                                     var var712: Bool;
                                     if (!var702) {
-                                        var var704: LevelMap;
-                                        if (target._level == null) {
-                                            var704 = null;
-                                        } else {
-                                            var704 = target._level.map;
-                                        }
+                                        var var704: LevelMap = (target._level == null ? null : target._level.map);
                                         var var706: Int;
                                         var706 = cast(null, Int);
                                         var wid14: Int;
@@ -880,12 +820,7 @@ class Wings extends Power {
                                             var var715: SpotFlags;
                                             var715 = var704.fastSpots[var709];
                                             if (var715 != null) {
-                                                var var719: Int;
-                                                if (var706 > 31) {
-                                                    var719 = var715.high;
-                                                } else {
-                                                    var719 = var715.low;
-                                                }
+                                                var var719: Int = (var706 > 31 ? var715.high : var715.low);
                                                 var712 = var719 & 1 << var706 != 0;
                                             } else {
                                                 var712 = false;
@@ -918,12 +853,7 @@ class Wings extends Power {
                         var731 = var243;
                         var var732: Int;
                         var732 = var256;
-                        var var92: ((Int, Int) -> Bool);
-                        if (false) {
-                            var92 = target.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var92 = target.isPositionEmpty;
-                        }
+                        var var92: ((Int, Int) -> Bool) = (false ? target.isPositionEmptyWithoutOneWay : target.isPositionEmpty);
                         if (var92(var221, var234) && var92(var243, var256)) {
                             var var736: Int;
                             var736 = var256 - var234;
@@ -1093,12 +1023,7 @@ class Wings extends Power {
             var var842: Float = (e1Cy8 + e1.yr) * 24.0;
             var e1Hei3: Float = e1.hei;
             var var846: Float = var842 - e1.hei * 0.5;
-            var var847: Float;
-            if (var836 < var846) {
-                var847 = var836;
-            } else {
-                var847 = var846;
-            }
+            var var847: Float = (var836 < var846 ? var836 : var846);
             var midY: Float = var847 - 48.0;
             var e1Cx7: Int = e1.cx;
             var e1Cx8: Float = e1.cx;
@@ -1268,12 +1193,7 @@ class Wings extends Power {
                 if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var40 = false;
                 } else {
-                    var var37: LevelMap;
-                    if (owner4._level == null) {
-                        var37 = null;
-                    } else {
-                        var37 = owner4._level.map;
-                    }
+                    var var37: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -1345,12 +1265,7 @@ class Wings extends Power {
                         var51 = var201;
                         var var52: Int;
                         var52 = var214;
-                        var var217: LevelMap;
-                        if (owner4._level == null) {
-                            var217 = null;
-                        } else {
-                            var217 = owner4._level.map;
-                        }
+                        var var217: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var43: LevelMap;
                         var var255: Array<Int>;
                         var var256: Int;
@@ -1432,12 +1347,7 @@ class Wings extends Power {
                         }
                         var var61: Bool;
                         if (!var58) {
-                            var var303: LevelMap;
-                            if (owner4._level == null) {
-                                var303 = null;
-                            } else {
-                                var303 = owner4._level.map;
-                            }
+                            var var303: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var305: Int;
                             var305 = cast(null, Int);
                             var wid6: Int;
@@ -1452,12 +1362,7 @@ class Wings extends Power {
                                 var var62: SpotFlags;
                                 var62 = var303.fastSpots[var308];
                                 if (var62 != null) {
-                                    var var314: Int;
-                                    if (var305 > 31) {
-                                        var314 = var62.high;
-                                    } else {
-                                        var314 = var62.low;
-                                    }
+                                    var var314: Int = (var305 > 31 ? var62.high : var62.low);
                                     var61 = var314 & 1 << var305 != 0;
                                 } else {
                                     var61 = false;
@@ -1468,12 +1373,7 @@ class Wings extends Power {
                         }
                         var var430: Bool;
                         if (var61) {
-                            var var320: LevelMap;
-                            if (owner4._level == null) {
-                                var320 = null;
-                            } else {
-                                var320 = owner4._level.map;
-                            }
+                            var var320: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var56: LevelMap;
                             var var361: Array<Int>;
                             var var362: Int;
@@ -1555,12 +1455,7 @@ class Wings extends Power {
                             }
                             var var65: Bool;
                             if (!var64) {
-                                var var411: LevelMap;
-                                if (owner4._level == null) {
-                                    var411 = null;
-                                } else {
-                                    var411 = owner4._level.map;
-                                }
+                                var var411: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var413: Int;
                                 var413 = cast(null, Int);
                                 var wid9: Int;
@@ -1575,12 +1470,7 @@ class Wings extends Power {
                                     var var421: SpotFlags;
                                     var421 = var411.fastSpots[var416];
                                     if (var421 != null) {
-                                        var var425: Int;
-                                        if (var413 > 31) {
-                                            var425 = var421.high;
-                                        } else {
-                                            var425 = var421.low;
-                                        }
+                                        var var425: Int = (var413 > 31 ? var421.high : var421.low);
                                         var65 = var425 & 1 << var413 != 0;
                                     } else {
                                         var65 = false;
@@ -1640,12 +1530,7 @@ class Wings extends Power {
                                 var var72: Int;
                                 var72 = var51 + 1;
                                 for (var451 in var215...var72) {
-                                    var var453: LevelMap;
-                                    if (owner4._level == null) {
-                                        var453 = null;
-                                    } else {
-                                        var453 = owner4._level.map;
-                                    }
+                                    var var453: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var486: LevelMap;
                                     var var492: Array<Int>;
                                     var var493: Int;
@@ -1727,12 +1612,7 @@ class Wings extends Power {
                                     }
                                     var var80: Bool;
                                     if (!var78) {
-                                        var var540: LevelMap;
-                                        if (owner4._level == null) {
-                                            var540 = null;
-                                        } else {
-                                            var540 = owner4._level.map;
-                                        }
+                                        var var540: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var542: Int;
                                         var542 = cast(null, Int);
                                         var wid11: Int;
@@ -1747,12 +1627,7 @@ class Wings extends Power {
                                             var var550: SpotFlags;
                                             var550 = var540.fastSpots[var545];
                                             if (var550 != null) {
-                                                var var554: Int;
-                                                if (var542 > 31) {
-                                                    var554 = var550.high;
-                                                } else {
-                                                    var554 = var550.low;
-                                                }
+                                                var var554: Int = (var542 > 31 ? var550.high : var550.low);
                                                 var80 = var554 & 1 << var542 != 0;
                                             } else {
                                                 var80 = false;
@@ -1777,12 +1652,7 @@ class Wings extends Power {
                                 var var566: Int;
                                 var566 = var51 + 1;
                                 for (var567 in var215...var566) {
-                                    var var569: LevelMap;
-                                    if (owner4._level == null) {
-                                        var569 = null;
-                                    } else {
-                                        var569 = owner4._level.map;
-                                    }
+                                    var var569: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var605: LevelMap;
                                     var var611: Array<Int>;
                                     var var612: Int;
@@ -1864,12 +1734,7 @@ class Wings extends Power {
                                     }
                                     var var670: Bool;
                                     if (!var660) {
-                                        var var662: LevelMap;
-                                        if (owner4._level == null) {
-                                            var662 = null;
-                                        } else {
-                                            var662 = owner4._level.map;
-                                        }
+                                        var var662: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var664: Int;
                                         var664 = cast(null, Int);
                                         var wid14: Int;
@@ -1884,12 +1749,7 @@ class Wings extends Power {
                                             var var673: SpotFlags;
                                             var673 = var662.fastSpots[var667];
                                             if (var673 != null) {
-                                                var var677: Int;
-                                                if (var664 > 31) {
-                                                    var677 = var673.high;
-                                                } else {
-                                                    var677 = var673.low;
-                                                }
+                                                var var677: Int = (var664 > 31 ? var673.high : var673.low);
                                                 var670 = var677 & 1 << var664 != 0;
                                             } else {
                                                 var670 = false;
@@ -1922,12 +1782,7 @@ class Wings extends Power {
                         var689 = var201;
                         var var690: Int;
                         var690 = var214;
-                        var var81: ((Int, Int) -> Bool);
-                        if (false) {
-                            var81 = owner4.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var81 = owner4.isPositionEmpty;
-                        }
+                        var var81: ((Int, Int) -> Bool) = (false ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                         if (var81(var179, var192) && var81(var201, var214)) {
                             var var694: Int;
                             var694 = var214 - var192;
@@ -2212,12 +2067,7 @@ class Wings extends Power {
         }
         var owner2: Entity = this.owner;
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-        var var41: Float;
-        if (get3 == null) {
-            var41 = 0.0;
-        } else {
-            var41 = get3.frames;
-        }
+        var var41: Float = (get3 == null ? 0.0 : get3.frames);
         owner2.setAffectS(61, var41 / this.cd.baseFps);
         this.shootGround();
     }
@@ -3057,12 +2907,7 @@ class Wings extends Power {
                                 if (var46 != String) {
                                     var152 = 0.0;
                                 } else {
-                                    var var268: String;
-                                    if (propsDps == null) {
-                                        var268 = null;
-                                    } else {
-                                        var268 = Std.string(propsDps);
-                                    }
+                                    var var268: String = (propsDps == null ? null : Std.string(propsDps));
                                     var16 = var268.substr(1, 999);
                                     var152 = cast(Std.parseInt("0x" + var16), Int);
                                 }
@@ -3083,12 +2928,7 @@ class Wings extends Power {
                                         }
                                         var var194: Float;
                                         var194 = var168 * var177;
-                                        var var207: Float;
-                                        if (Type.typeof(var49[0]) == Type.ValueType.TInt) {
-                                            var207 = Std.int((var194 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0)));
-                                        } else {
-                                            var207 = var194;
-                                        }
+                                        var var207: Float = (Type.typeof(var49[0]) == Type.ValueType.TInt ? Std.int((var194 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) : var194);
                                         var152 = var207;
                                     } else {
                                         var152 = var49[0];
@@ -4318,12 +4158,7 @@ class Wings extends Power {
         } else {
             var var73: SpotFlags = map2.fastSpots[var1145];
             if (var73 != null) {
-                var var1154: Int;
-                if (31 < 0) {
-                    var1154 = var73.high;
-                } else {
-                    var1154 = var73.low;
-                }
+                var var1154: Int = (31 < 0 ? var73.high : var73.low);
                 var1148 = var1154 & 1 << 0 != 0;
             } else {
                 var1148 = false;
@@ -4506,12 +4341,7 @@ class Wings extends Power {
         } else {
             var var1348: SpotFlags = map3.fastSpots[var1342];
             if (var1348 != null) {
-                var var1352: Int;
-                if (31 < 0) {
-                    var1352 = var1348.high;
-                } else {
-                    var1352 = var1348.low;
-                }
+                var var1352: Int = (31 < 0 ? var1348.high : var1348.low);
                 var1345 = var1352 & 1 << 0 != 0;
             } else {
                 var1345 = false;
@@ -4694,12 +4524,7 @@ class Wings extends Power {
         } else {
             var var1545: SpotFlags = map4.fastSpots[var1539];
             if (var1545 != null) {
-                var var1549: Int;
-                if (31 < 0) {
-                    var1549 = var1545.high;
-                } else {
-                    var1549 = var1545.low;
-                }
+                var var1549: Int = (31 < 0 ? var1545.high : var1545.low);
                 var1542 = var1549 & 1 << 0 != 0;
             } else {
                 var1542 = false;
@@ -5056,12 +4881,7 @@ class Wings extends Power {
                         var var1896: SpotFlags;
                         var1896 = map5.fastSpots[var1890];
                         if (var1896 != null) {
-                            var var1900: Int;
-                            if (31 < 0) {
-                                var1900 = var1896.high;
-                            } else {
-                                var1900 = var1896.low;
-                            }
+                            var var1900: Int = (31 < 0 ? var1896.high : var1896.low);
                             var1893 = var1900 & 1 << 0 != 0;
                         } else {
                             var1893 = false;
@@ -5078,12 +4898,7 @@ class Wings extends Power {
             this.targetCy = this.owner._level.map.getGroundY(this.owner.cx, this.owner.cy) - hoverHeight;
             var var1927: Int = this.owner._level.map.getCeilY(this.owner.cx, this.owner.cy, isJumping, null) + 2;
             var targetCy2: Int = this.targetCy;
-            var var1929: Int;
-            if (targetCy2 < var1927) {
-                var1929 = var1927;
-            } else {
-                var1929 = targetCy2;
-            }
+            var var1929: Int = (targetCy2 < var1927 ? var1927 : targetCy2);
             this.targetCy = var1929;
         }
         var var1939: Entity;
@@ -5256,12 +5071,7 @@ class Wings extends Power {
         var var2080: Bool;
         if (dodgeSkill != null && dodgeSkill.isActive()) {
             var get5: tool.Cooldown.CdInst = dodgeSkill.cd.fastCheck.get(721420288);
-            var var2075: Float;
-            if (get5 == null) {
-                var2075 = 0.0;
-            } else {
-                var2075 = get5.frames;
-            }
+            var var2075: Float = (get5 == null ? 0.0 : get5.frames);
             var2080 = var2075 / dodgeSkill.cd.baseFps > 0.25;
         } else {
             var2080 = false;

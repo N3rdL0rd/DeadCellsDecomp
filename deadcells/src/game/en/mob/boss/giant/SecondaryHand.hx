@@ -152,12 +152,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     public override function chooseAction(): en.mob.boss.giant.GHAction {
         var newAction: en.mob.boss.giant.GHAction = en.mob.boss.giant.GHAction.GH_Idle;
         var nextActionDeck: RandDeck = new RandDeck(null);
-        var var8: en.mob.boss.giant.Hand;
-        if (this.right) {
-            var8 = this.giant.leftHand;
-        } else {
-            var8 = this.giant.rightHand;
-        }
+        var var8: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
         var var6: Int = Type.enumIndex(var8.curAction);
         switch (var6) {
             case 2:

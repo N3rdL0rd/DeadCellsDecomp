@@ -37,12 +37,7 @@ class LockedDoor extends en.inter.Door {
                 userStory = this._level.game.user.story;
                 var var52: String;
                 var52 = "unlockKeyDoors-" + this.unlockId;
-                var var55: Null<Int>;
-                if (userStory.counters.exists(var52)) {
-                    var55 = userStory.counters.get(var52);
-                } else {
-                    var55 = 0;
-                }
+                var var55: Null<Int> = (userStory.counters.exists(var52) ? userStory.counters.get(var52) : 0);
                 if (var55 == 1) {
                     super.set_closed(false);
                 }
@@ -67,12 +62,7 @@ class LockedDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this.locked) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 16711680, "minimapLockDoor", null, null, null, null, null);
             }

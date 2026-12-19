@@ -67,12 +67,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
             var var85: Float = owner4.cx + owner4.xr;
             var var97: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
             var fxProps2: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; } = super.get_curSkillInf().fxProps;
-            var var104: Int;
-            if (fxProps2.fxOffset != null) {
-                var104 = cast(super.get_curSkillInf().fxProps.fxOffset[1], Int);
-            } else {
-                var104 = 0;
-            }
+            var var104: Int = (fxProps2.fxOffset != null ? cast(super.get_curSkillInf().fxProps.fxOffset[1], Int) : 0);
             fx2.longHitLine(var85 * 24.0, var97 + var104, this.owner.dir, super.get_curSkillInf().area.width * 24.0, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         }
         return anyHit;
@@ -186,12 +181,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         var var9: Bool;
         if (this.owner.cd.fastCheck.exists(1293942784)) {
             var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1293942784);
-            var var10: Float;
-            if (get2 == null) {
-                var10 = 0.0;
-            } else {
-                var10 = get2.frames;
-            }
+            var var10: Float = (get2 == null ? 0.0 : get2.frames);
             var9 = var10 / this.owner.cd.baseFps < 0.5;
         } else {
             var9 = false;

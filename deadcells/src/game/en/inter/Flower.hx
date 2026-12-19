@@ -48,12 +48,7 @@ class Flower extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var65: LibGroup;
-            if (groupName2 == null) {
-                var65 = lib2.currentGroup;
-            } else {
-                var65 = lib2.groups.get(groupName2);
-            }
+            var var65: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var70: Int = (var24 == null ? Std.random : var24)(var65.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -88,29 +83,14 @@ class Flower extends en.Interactive {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var94: LibGroup;
-                if (groupName3 == null) {
-                    var94 = lib4.currentGroup;
-                } else {
-                    var94 = lib4.groups.get(groupName3);
-                }
+                var var94: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var94;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var98: LibGroup;
-                if (groupName4 == null) {
-                    var98 = lib3.currentGroup;
-                } else {
-                    var98 = lib3.groups.get(groupName4);
-                }
-                var var101: FrameData;
-                if (var98 == null) {
-                    var101 = null;
-                } else {
-                    var101 = var98.frames[var70];
-                }
+                var var98: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var101: FrameData = (var98 == null ? null : var98.frames[var70]);
                 spr2.frameData = var101;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var70)';
@@ -168,12 +148,7 @@ class Flower extends en.Interactive {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var43: Float;
-                if (get2 == null) {
-                    var43 = 0.0;
-                } else {
-                    var43 = get2.frames;
-                }
+                var var43: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var43 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -189,12 +164,7 @@ class Flower extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var43: Float = this.cx + this.xr;
         var var55: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var59: Null<Int>;
-        if (this.lastAtkData != null) {
-            var59 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var59 = 0;
-        }
+        var var59: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         fx2.jarExplosion(var43 * 24.0, var55, 15704666, 8859423, var59);
         var lAudio2: LevelAudio = this._level.lAudio;
         var random2: Int = Std.random(4);

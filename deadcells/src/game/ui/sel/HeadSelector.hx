@@ -241,12 +241,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function beforeUpdateSelection(): Void {
-        var var2: { var head: tool.HeroHead; var id: String; };
-        if (super.getEntryAt(this.curX, this.curY) == null) {
-            var2 = null;
-        } else {
-            var2 = this.heads[super.getEntryAt(this.curX, this.curY).i];
-        }
+        var var2: { var head: tool.HeroHead; var id: String; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
         this.setHeadVisibility(var2, false);
     }
 
@@ -3899,19 +3894,9 @@ class HeadSelector extends GridSelector {
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var46: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var46 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var46 = hxd.Window.getInstance().get_width();
-        }
+        var var46: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var51: Float = var46 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var56: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var56 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var56 = hxd.Window.getInstance().get_height();
-        }
+        var var56: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var65: Float = var56 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
         mainFlow2.posChanged = true;
         mainFlow2.x = var51;
@@ -3988,12 +3973,7 @@ class HeadSelector extends GridSelector {
     }
 
     public override function onValidate(): Void {
-        var curHead: { var head: tool.HeroHead; var id: String; };
-        if (super.getEntryAt(this.curX, this.curY) == null) {
-            curHead = null;
-        } else {
-            curHead = this.heads[super.getEntryAt(this.curX, this.curY).i];
-        }
+        var curHead: { var head: tool.HeroHead; var id: String; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]);
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem(curHead.id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
             this.userHead = curHead.id;
             super.onValidate();

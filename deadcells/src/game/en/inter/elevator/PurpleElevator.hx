@@ -62,12 +62,7 @@ class PurpleElevator extends SimpleElevator {
             return;
         }
         if (this.cy != this.yTop && this.cy != this.yBottom) {
-            var var24: Int;
-            if (this.isGoingTo(this.yTop)) {
-                var24 = this.yBottom;
-            } else {
-                var24 = this.yTop;
-            }
+            var var24: Int = (this.isGoingTo(this.yTop) ? this.yBottom : this.yTop);
             this.ty = (var24 + 1) * 24;
             this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
             if ((this.cy + this.yr) * 24.0 != this.ty) {
@@ -96,12 +91,7 @@ class PurpleElevator extends SimpleElevator {
     public override function onFocus(): Void {
         var lt: LightTip = super.createLightTip(null);
         lt.distance = Std.int(lt.get_pixelScale() * 14.0);
-        var var18: String;
-        if (this.isGoingTo(this.yTop)) {
-            var18 = GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null);
-        } else {
-            var18 = GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null);
-        }
+        var var18: String = (this.isGoingTo(this.yTop) ? GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null) : GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null));
         lt.addActivate(var18, null, null);
     }
 
@@ -112,30 +102,15 @@ class PurpleElevator extends SimpleElevator {
     public override function onArrival(aDir: Int): Void {
         var var21: Bool;
         if (aDir == 1) {
-            var var6: User;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.game.user;
-            }
+            var var6: User = (this._level == null ? null : this._level.game.user);
             var story2: tool.StoryManager = var6.story;
-            var var10: Null<Int>;
-            if (story2.counters.exists("purpleElevatorFirstStop")) {
-                var10 = story2.counters.get("purpleElevatorFirstStop");
-            } else {
-                var10 = 0;
-            }
+            var var10: Null<Int> = (story2.counters.exists("purpleElevatorFirstStop") ? story2.counters.get("purpleElevatorFirstStop") : 0);
             var21 = var10 != 1;
         } else {
             var21 = false;
         }
         if (var21) {
-            var var23: User;
-            if (this._level == null) {
-                var23 = null;
-            } else {
-                var23 = this._level.game.user;
-            }
+            var var23: User = (this._level == null ? null : this._level.game.user);
             var23.story.counters.set("purpleElevatorFirstStop", 1);
             if (super.isSnapping(this._level.game.hero)) {
                 new BrokenElevator(this);
@@ -147,12 +122,7 @@ class PurpleElevator extends SimpleElevator {
     public function cineShake(): Void {
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.cineRotation;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (_setV) -> this.cineRotation = cast(_setV, Float);
         var var7: ((Float) -> Void);
         var7 = var6;

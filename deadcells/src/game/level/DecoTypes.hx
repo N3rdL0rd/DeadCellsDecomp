@@ -33,12 +33,7 @@ class DecoZone {
             var ymax2: Int;
             ymax2 = this.ymax;
             for (cy in this.ymin...ymax2) {
-                var f: Int;
-                if (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) {
-                    f = lmap.decoGrid[cx + cy * lmap.wid];
-                } else {
-                    f = 0;
-                }
+                var f: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 this.flags = this.flags | f;
                 this.gFlags = this.gFlags & f;
                 var r: Room;
@@ -72,12 +67,7 @@ class DecoZone {
         this.gFlags = -1;
         for (cx in this.xmin...this.xmax) {
             for (cy in this.ymin...this.ymax) {
-                var f: Int;
-                if (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) {
-                    f = lmap.decoGrid[cx + cy * lmap.wid];
-                } else {
-                    f = 0;
-                }
+                var f: Int = (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei ? lmap.decoGrid[cx + cy * lmap.wid] : 0);
                 this.flags = this.flags | f;
                 this.gFlags = this.gFlags & f;
             }

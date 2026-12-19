@@ -373,14 +373,9 @@ class Minimoth extends en.Mob {
         this.rollInfo = super.getOldSkillInfos("roll");
         this.roll = super.createOldMobSkill(this.rollInfo);
         this.roll.dynOnExecute = function(_arg: Float) {
-        var var4: Int;
         var cdInst: tool.Cooldown.CdInst;
         var arg0ATarget: Entity = this.aTarget;
-        if (arg0ATarget == null) {
-            var4 = this.dir;
-        } else {
-            var4 = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var4: Int = (arg0ATarget == null ? this.dir : ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var43: Int = (-var4 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var43) {
             this.onDirChange(var43);

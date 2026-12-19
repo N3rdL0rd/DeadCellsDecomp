@@ -259,12 +259,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var28 != String) {
                                     var280 = 0.0;
                                 } else {
-                                    var var41: String;
-                                    if (propsPrct == null) {
-                                        var41 = null;
-                                    } else {
-                                        var41 = Std.string(propsPrct);
-                                    }
+                                    var var41: String = (propsPrct == null ? null : Std.string(propsPrct));
                                     var280 = cast(Std.parseInt("0x" + var41.substr(1, 999)), Int);
                                 }
                             } else {
@@ -285,12 +280,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var var318: Float;
                                         var318 = var296 * var34;
-                                        var var331: Float;
-                                        if (Type.typeof(var31[0]) == Type.ValueType.TInt) {
-                                            var331 = Std.int((var318 > 0.0 ? var318 + 0.5 : (var318 < 0.0 ? var318 - 0.5 : 0.0)));
-                                        } else {
-                                            var331 = var318;
-                                        }
+                                        var var331: Float = (Type.typeof(var31[0]) == Type.ValueType.TInt ? Std.int((var318 > 0.0 ? var318 + 0.5 : (var318 < 0.0 ? var318 - 0.5 : 0.0))) : var318);
                                         var280 = var331;
                                     } else {
                                         var280 = var31[0];
@@ -340,12 +330,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var425 != String) {
                                 var417 = 0.0;
                             } else {
-                                var var546: String;
-                                if (propsPrct2 == null) {
-                                    var546 = null;
-                                } else {
-                                    var546 = Std.string(propsPrct2);
-                                }
+                                var var546: String = (propsPrct2 == null ? null : Std.string(propsPrct2));
                                 var417 = cast(Std.parseInt("0x" + var546.substr(1, 999)), Int);
                             }
                         } else {
@@ -366,12 +351,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var var469: Float;
                                     var469 = var442 * var451;
-                                    var var485: Float;
-                                    if (Type.typeof(var429[0]) == Type.ValueType.TInt) {
-                                        var485 = Std.int((var469 > 0.0 ? var469 + 0.5 : (var469 < 0.0 ? var469 - 0.5 : 0.0)));
-                                    } else {
-                                        var485 = var469;
-                                    }
+                                    var var485: Float = (Type.typeof(var429[0]) == Type.ValueType.TInt ? Std.int((var469 > 0.0 ? var469 + 0.5 : (var469 < 0.0 ? var469 - 0.5 : 0.0))) : var469);
                                     var417 = var485;
                                 } else {
                                     var417 = var429[0];
@@ -422,12 +402,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var581 != String) {
                                     var573 = 0.0;
                                 } else {
-                                    var var702: String;
-                                    if (propsPrct3 == null) {
-                                        var702 = null;
-                                    } else {
-                                        var702 = Std.string(propsPrct3);
-                                    }
+                                    var var702: String = (propsPrct3 == null ? null : Std.string(propsPrct3));
                                     var573 = cast(Std.parseInt("0x" + var702.substr(1, 999)), Int);
                                 }
                             } else {
@@ -448,12 +423,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var var625: Float;
                                         var625 = var598 * var607;
-                                        var var641: Float;
-                                        if (Type.typeof(var585[0]) == Type.ValueType.TInt) {
-                                            var641 = Std.int((var625 > 0.0 ? var625 + 0.5 : (var625 < 0.0 ? var625 - 0.5 : 0.0)));
-                                        } else {
-                                            var641 = var625;
-                                        }
+                                        var var641: Float = (Type.typeof(var585[0]) == Type.ValueType.TInt ? Std.int((var625 > 0.0 ? var625 + 0.5 : (var625 < 0.0 ? var625 - 0.5 : 0.0))) : var625);
                                         var573 = var641;
                                     } else {
                                         var573 = var585[0];
@@ -505,12 +475,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var737 != String) {
                                     var729 = 0.0;
                                 } else {
-                                    var var858: String;
-                                    if (propsPrct4 == null) {
-                                        var858 = null;
-                                    } else {
-                                        var858 = Std.string(propsPrct4);
-                                    }
+                                    var var858: String = (propsPrct4 == null ? null : Std.string(propsPrct4));
                                     var729 = cast(Std.parseInt("0x" + var858.substr(1, 999)), Int);
                                 }
                             } else {
@@ -531,12 +496,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var var781: Float;
                                         var781 = var754 * var763;
-                                        var var797: Float;
-                                        if (Type.typeof(var741[0]) == Type.ValueType.TInt) {
-                                            var797 = Std.int((var781 > 0.0 ? var781 + 0.5 : (var781 < 0.0 ? var781 - 0.5 : 0.0)));
-                                        } else {
-                                            var797 = var781;
-                                        }
+                                        var var797: Float = (Type.typeof(var741[0]) == Type.ValueType.TInt ? Std.int((var781 > 0.0 ? var781 + 0.5 : (var781 < 0.0 ? var781 - 0.5 : 0.0))) : var781);
                                         var729 = var797;
                                     } else {
                                         var729 = var741[0];
@@ -588,12 +548,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var893 != String) {
                                     var885 = 0.0;
                                 } else {
-                                    var var1014: String;
-                                    if (propsPrct5 == null) {
-                                        var1014 = null;
-                                    } else {
-                                        var1014 = Std.string(propsPrct5);
-                                    }
+                                    var var1014: String = (propsPrct5 == null ? null : Std.string(propsPrct5));
                                     var885 = cast(Std.parseInt("0x" + var1014.substr(1, 999)), Int);
                                 }
                             } else {
@@ -614,12 +569,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var var937: Float;
                                         var937 = var910 * var919;
-                                        var var953: Float;
-                                        if (Type.typeof(var897[0]) == Type.ValueType.TInt) {
-                                            var953 = Std.int((var937 > 0.0 ? var937 + 0.5 : (var937 < 0.0 ? var937 - 0.5 : 0.0)));
-                                        } else {
-                                            var953 = var937;
-                                        }
+                                        var var953: Float = (Type.typeof(var897[0]) == Type.ValueType.TInt ? Std.int((var937 > 0.0 ? var937 + 0.5 : (var937 < 0.0 ? var937 - 0.5 : 0.0))) : var937);
                                         var885 = var953;
                                     } else {
                                         var885 = var897[0];
@@ -668,12 +618,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var1047 != String) {
                                 var1039 = 0.0;
                             } else {
-                                var var1168: String;
-                                if (propsPrct6 == null) {
-                                    var1168 = null;
-                                } else {
-                                    var1168 = Std.string(propsPrct6);
-                                }
+                                var var1168: String = (propsPrct6 == null ? null : Std.string(propsPrct6));
                                 var1039 = cast(Std.parseInt("0x" + var1168.substr(1, 999)), Int);
                             }
                         } else {
@@ -694,12 +639,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var var1091: Float;
                                     var1091 = var1064 * var1073;
-                                    var var1107: Float;
-                                    if (Type.typeof(var1051[0]) == Type.ValueType.TInt) {
-                                        var1107 = Std.int((var1091 > 0.0 ? var1091 + 0.5 : (var1091 < 0.0 ? var1091 - 0.5 : 0.0)));
-                                    } else {
-                                        var1107 = var1091;
-                                    }
+                                    var var1107: Float = (Type.typeof(var1051[0]) == Type.ValueType.TInt ? Std.int((var1091 > 0.0 ? var1091 + 0.5 : (var1091 < 0.0 ? var1091 - 0.5 : 0.0))) : var1091);
                                     var1039 = var1107;
                                 } else {
                                     var1039 = var1051[0];
@@ -747,12 +687,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var1199 != String) {
                                 var1191 = 0.0;
                             } else {
-                                var var1320: String;
-                                if (propsPrct7 == null) {
-                                    var1320 = null;
-                                } else {
-                                    var1320 = Std.string(propsPrct7);
-                                }
+                                var var1320: String = (propsPrct7 == null ? null : Std.string(propsPrct7));
                                 var1191 = cast(Std.parseInt("0x" + var1320.substr(1, 999)), Int);
                             }
                         } else {
@@ -773,12 +708,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var var1243: Float;
                                     var1243 = var1216 * var1225;
-                                    var var1259: Float;
-                                    if (Type.typeof(var1203[0]) == Type.ValueType.TInt) {
-                                        var1259 = Std.int((var1243 > 0.0 ? var1243 + 0.5 : (var1243 < 0.0 ? var1243 - 0.5 : 0.0)));
-                                    } else {
-                                        var1259 = var1243;
-                                    }
+                                    var var1259: Float = (Type.typeof(var1203[0]) == Type.ValueType.TInt ? Std.int((var1243 > 0.0 ? var1243 + 0.5 : (var1243 < 0.0 ? var1243 - 0.5 : 0.0))) : var1243);
                                     var1191 = var1259;
                                 } else {
                                     var1191 = var1203[0];
@@ -1171,20 +1101,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     }
 
     public function isFacingAttack(atk: tool.atk.AttackData): Bool {
-        var source: Entity;
-        if (atk.carrier != null) {
-            source = atk.carrier;
-        } else {
-            source = atk.source;
-        }
+        var source: Entity = (atk.carrier != null ? atk.carrier : atk.source);
         if (source != null && Std.is(source, en.Bullet)) {
             var ang: Float = Math.atan2(source.dy + source.bdy, source.dx + source.bdx);
-            var var24: Float;
-            if (this.parent.dir == 1) {
-                var24 = Math.PI;
-            } else {
-                var24 = 0.0;
-            }
+            var var24: Float = (this.parent.dir == 1 ? Math.PI : 0.0);
             var var12: Float = ang;
             while (var12 < -3.141592653589793) {
                 var12 += 6.283185307179586;
@@ -1214,12 +1134,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         var var19: Bool;
         if (source != null) {
             var parent2: Entity = this.parent;
-            var var49: Int;
-            if (source == null) {
-                var49 = parent2.dir;
-            } else {
-                var49 = ((source.cx + source.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1);
-            }
+            var var49: Int = (source == null ? parent2.dir : ((source.cx + source.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1));
             var19 = var49 == this.parent.dir;
         } else {
             var19 = false;

@@ -84,12 +84,7 @@ class Heal extends Power {
                 }
             }
             var remain2: Int = this.remain;
-            var v: Int;
-            if (var16 < remain2) {
-                v = var16;
-            } else {
-                v = remain2;
-            }
+            var v: Int = (var16 < remain2 ? var16 : remain2);
             this.owner.heal(v);
             this.remain -= v;
             if (this.remain <= 0 && !this.destroyed) {

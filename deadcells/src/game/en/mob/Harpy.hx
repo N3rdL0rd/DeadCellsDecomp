@@ -356,20 +356,10 @@ class Harpy extends en.Mob {
         }
         var angRange: Float = 1.2;
         var aTarget4: Entity = this.aTarget;
-        var var27: Int;
-        if (aTarget4 == null) {
-            var27 = this.dir;
-        } else {
-            var27 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var27: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var27 == 1) {
             var aTarget2: Entity = this.aTarget;
-            var var38: Float;
-            if (aTarget2 == null) {
-                var38 = 0.0;
-            } else {
-                var38 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var38: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var var73: Float = var38;
             while (var73 < -3.141592653589793) {
                 var73 += 6.283185307179586;
@@ -406,12 +396,7 @@ class Harpy extends en.Mob {
             this.chargeAng = var95;
         } else {
             var aTarget5: Entity = this.aTarget;
-            var var97: Float;
-            if (aTarget5 == null) {
-                var97 = 0.0;
-            } else {
-                var97 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var97: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var var133: Float = var97;
             while (var133 < -3.141592653589793) {
                 var133 += 6.283185307179586;
@@ -448,12 +433,7 @@ class Harpy extends en.Mob {
             this.chargeAng = 3.14 + var17;
         }
         var aTarget6: Entity = this.aTarget;
-        var var163: Int;
-        if (aTarget6 == null) {
-            var163 = this.dir;
-        } else {
-            var163 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var163: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var177: Int = (var163 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var177) {
             this.onDirChange(var177);
@@ -1189,12 +1169,7 @@ class Harpy extends en.Mob {
                     if (this.cd.fastCheck.exists(559939584)) {
                         var aTarget5: Entity;
                         aTarget5 = this.aTarget;
-                        var var141: Float;
-                        if (aTarget5 == null) {
-                            var141 = 0.0;
-                        } else {
-                            var141 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                        }
+                        var var141: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                         var a: Float;
                         a = 3.14 + var141 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                         var d: Float;
@@ -1244,24 +1219,14 @@ class Harpy extends en.Mob {
                     var cs: Array<h2d.col.IPoint>;
                     cs = ([] : Array<h2d.col.IPoint>);
                     for (var43 in Bresenham.getDisc(var359, Std.int(var363), 4)) {
-                        var var44: LevelMap;
-                        if (this._level == null) {
-                            var44 = null;
-                        } else {
-                            var44 = this._level.map;
-                        }
+                        var var44: LevelMap = (this._level == null ? null : this._level.map);
                         var x2: Int;
                         x2 = var43.x;
                         var y2: Int;
                         y2 = var43.y;
                         var var407: Bool;
                         if (!(x2 < 0 || x2 >= var44.wid || y2 < 0 || y2 >= var44.hei || var44.collisions[x2 + y2 * var44.wid] & 1 != 0)) {
-                            var var48: LevelMap;
-                            if (this._level == null) {
-                                var48 = null;
-                            } else {
-                                var48 = this._level.map;
-                            }
+                            var var48: LevelMap = (this._level == null ? null : this._level.map);
                             var x3: Int;
                             x3 = var43.x;
                             var var392: Int;
@@ -1272,12 +1237,7 @@ class Harpy extends en.Mob {
                         }
                         var var431: Bool;
                         if (var407) {
-                            var var409: LevelMap;
-                            if (this._level == null) {
-                                var409 = null;
-                            } else {
-                                var409 = this._level.map;
-                            }
+                            var var409: LevelMap = (this._level == null ? null : this._level.map);
                             var var413: Int;
                             var413 = var43.x - 1;
                             var y3: Int;
@@ -1288,12 +1248,7 @@ class Harpy extends en.Mob {
                         }
                         var var455: Bool;
                         if (var431) {
-                            var var433: LevelMap;
-                            if (this._level == null) {
-                                var433 = null;
-                            } else {
-                                var433 = this._level.map;
-                            }
+                            var var433: LevelMap = (this._level == null ? null : this._level.map);
                             var var437: Int;
                             var437 = var43.x + 1;
                             var y4: Int;
@@ -1304,12 +1259,7 @@ class Harpy extends en.Mob {
                         }
                         var var476: Bool;
                         if (var455) {
-                            var var457: LevelMap;
-                            if (this._level == null) {
-                                var457 = null;
-                            } else {
-                                var457 = this._level.map;
-                            }
+                            var var457: LevelMap = (this._level == null ? null : this._level.map);
                             var var464: Int;
                             var464 = var43.x + var43.y * var457.wid;
                             var var55: Bool;
@@ -1319,12 +1269,7 @@ class Harpy extends en.Mob {
                                 var var56: SpotFlags;
                                 var56 = var457.fastSpots[var464];
                                 if (var56 != null) {
-                                    var var471: Int;
-                                    if (31 < 17) {
-                                        var471 = var56.high;
-                                    } else {
-                                        var471 = var56.low;
-                                    }
+                                    var var471: Int = (31 < 17 ? var56.high : var56.low);
                                     var55 = var471 & 1 << 17 != 0;
                                 } else {
                                     var55 = false;
@@ -1494,19 +1439,9 @@ class Harpy extends en.Mob {
     public override function fixedUpdate(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var54: LevelMap;
-                if (this._level == null) {
-                    var54 = null;
-                } else {
-                    var54 = this._level.map;
-                }
+                var var54: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var56: Int;
@@ -1517,12 +1452,7 @@ class Harpy extends en.Mob {
                 if (cx2 < 0 || cx2 >= var54.wid || var56 < 0 || var56 >= var54.hei || var54.collisions[cx2 + var56 * var54.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1568,22 +1498,12 @@ class Harpy extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             this.baseWeight = cast(this._infos.weight, Float);
-            var var106: LevelMap;
-            if (this._level == null) {
-                var106 = null;
-            } else {
-                var106 = this._level.map;
-            }
+            var var106: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
             var var150: Bool;
             if (cx3 < 0 || cx3 >= var106.wid || cy2 < 0 || cy2 >= var106.hei || var106.collisions[cx3 + cy2 * var106.wid] & 1 != 0) {
-                var var128: LevelMap;
-                if (this._level == null) {
-                    var128 = null;
-                } else {
-                    var128 = this._level.map;
-                }
+                var var128: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = this.cx;
                 var var133: Int;
@@ -1598,19 +1518,9 @@ class Harpy extends en.Mob {
         } else {
             var var218: Bool;
             if (this._level != null) {
-                var var158: LevelMap;
-                if (this._level == null) {
-                    var158 = null;
-                } else {
-                    var158 = this._level.map;
-                }
+                var var158: LevelMap = (this._level == null ? null : this._level.map);
                 if (var158 != null) {
-                    var var161: LevelMap;
-                    if (this._level == null) {
-                        var161 = null;
-                    } else {
-                        var161 = this._level.map;
-                    }
+                    var var161: LevelMap = (this._level == null ? null : this._level.map);
                     var cx5: Int;
                     cx5 = this.cx;
                     var var166: Int;
@@ -1621,12 +1531,7 @@ class Harpy extends en.Mob {
                     if (cx5 < 0 || cx5 >= var161.wid || var166 < 0 || var166 >= var161.hei || var161.collisions[cx5 + var166 * var161.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var186: LevelMap;
-                        if (this._level == null) {
-                            var186 = null;
-                        } else {
-                            var186 = this._level.map;
-                        }
+                        var var186: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr2: Float;
                         groundYr2 = var186.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr2 && this.dy == 0.0) {
@@ -1671,12 +1576,7 @@ class Harpy extends en.Mob {
         }
         var var250: Bool;
         if (super.isUnconscious() && !this.cd.fastCheck.exists(1717567488)) {
-            var var228: LevelMap;
-            if (this._level == null) {
-                var228 = null;
-            } else {
-                var228 = this._level.map;
-            }
+            var var228: LevelMap = (this._level == null ? null : this._level.map);
             var cx6: Int = this.cx;
             var var233: Int = this.cy + 1;
             var250 = cx6 < 0 || cx6 >= var228.wid || var233 < 0 || var233 >= var228.hei || var228.collisions[cx6 + var233 * var228.wid] & 1 != 0;
@@ -1685,12 +1585,7 @@ class Harpy extends en.Mob {
         }
         var var39: Bool;
         if (var250) {
-            var var252: LevelMap;
-            if (this._level == null) {
-                var252 = null;
-            } else {
-                var252 = this._level.map;
-            }
+            var var252: LevelMap = (this._level == null ? null : this._level.map);
             var cx7: Int = this.cx;
             var var257: Int = this.cy - 1;
             var39 = cx7 < 0 || cx7 >= var252.wid || var257 < 0 || var257 >= var252.hei || var252.collisions[cx7 + var257 * var252.wid] & 1 != 0;
@@ -1699,12 +1594,7 @@ class Harpy extends en.Mob {
         }
         var var40: Bool;
         if (var39) {
-            var var275: LevelMap;
-            if (this._level == null) {
-                var275 = null;
-            } else {
-                var275 = this._level.map;
-            }
+            var var275: LevelMap = (this._level == null ? null : this._level.map);
             var cx8: Int = this.cx;
             var cy3: Int = this.cy;
             var40 = cx8 < 0 || cx8 >= var275.wid || cy3 < 0 || cy3 >= var275.hei || var275.collisions[cx8 + cy3 * var275.wid] & 1 != 0;

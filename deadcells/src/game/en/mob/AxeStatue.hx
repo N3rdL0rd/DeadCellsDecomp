@@ -49,24 +49,14 @@ class AxeStatue extends en.Mob {
             if (this._level == null) {
                 var11 = null;
             } else {
-                var var12: LevelMap;
-                if (this._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = this._level.map;
-                }
+                var var12: LevelMap = (this._level == null ? null : this._level.map);
                 var11 = var12.getRoomAt(this.cx, this.cy);
             }
             var var13: Room;
             if (zDoor._level == null) {
                 var13 = null;
             } else {
-                var var23: LevelMap;
-                if (zDoor._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = zDoor._level.map;
-                }
+                var var23: LevelMap = (zDoor._level == null ? null : zDoor._level.map);
                 var13 = var23.getRoomAt(zDoor.cx, zDoor.cy);
             }
             if (var11 == var13) {
@@ -1199,12 +1189,7 @@ class AxeStatue extends en.Mob {
                 aTarget2 = this.aTarget;
                 var dir2: Int;
                 dir2 = this.dir;
-                var var6: Int;
-                if (aTarget2 == null) {
-                    var6 = this.dir;
-                } else {
-                    var6 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var6: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var4 = dir2 == var6;
             } else {
                 var4 = false;
@@ -1262,14 +1247,9 @@ class AxeStatue extends en.Mob {
     }, 0, null);
         this._level.cm.__add(() -> this._level.viewport.shakeS(1.2, 1.2, 2.0), 0, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var20: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         var var28: Int = var7.getCeilY(this.cx, this.cy, null, null) * 24;
         var var30: Float = this.radius / 2.0;
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
@@ -1277,14 +1257,9 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
         this._level.cm.__add(__anon_27376, 400, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var20: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         var var28: Int = var7.getCeilY(this.cx, this.cy, null, null) * 24;
         var var30: Float = this.radius / 2.0;
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
@@ -1292,14 +1267,9 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
         this._level.cm.__add(__anon_27379, 400, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var20: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         var var28: Int = var7.getCeilY(this.cx, this.cy, null, null) * 24;
         var var30: Float = this.radius / 2.0;
         fx2.lightningBolt(var20 * 24.0, var28, (this.cx + this.xr) * 24.0 + Math.random() * var30 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
@@ -1308,15 +1278,10 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(__anon_27382, 400, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 200), 0, null);
         this._level.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hideSpr.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.hideSpr.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 400.0);
@@ -1326,13 +1291,8 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this.enableRepelling(), 0, null);
         if (this.revealer != null) {
             this._level.cm.__add(function() {
-        var var3: Int;
         var arg0Revealer: Entity = this.revealer;
-        if (arg0Revealer == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((arg0Revealer.cx + arg0Revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var3: Int = (arg0Revealer == null ? this.dir : ((arg0Revealer.cx + arg0Revealer.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var18: Int = (var3 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
@@ -1344,15 +1304,10 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this.visible = true, 0, null);
         this._level.cm.__add(() -> this.lockAiS(this.revealDurationS), 0, null);
         this._level.cm.__add(function() {
-        var var9: Float;
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
-        if (get2 == null) {
-            var9 = 0.0;
-        } else {
-            var9 = get2.frames;
-        }
+        var var9: Float = (get2 == null ? 0.0 : get2.frames);
         arg0Cd._setF(260046848, var9 / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
         this._level.cm.__add(() -> this.isAwake = true, 0, null);

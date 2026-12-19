@@ -195,23 +195,13 @@ class ForgeUnderground extends Process {
         }
         this.onResize();
         var fb3: FlowBox = this.fb;
-        var var314: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var314 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var314 = hxd.Window.getInstance().get_height();
-        }
+        var var314: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.posChanged = true;
         fb3.y -= var314;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var98: (Void -> Dynamic) = () -> this.fb.y;
-        var var99: (Void -> Float);
-        if (var98 == null) {
-            var99 = null;
-        } else {
-            var99 = () -> cast(var98(), Float);
-        }
+        var var99: (Void -> Float) = (var98 == null ? null : () -> cast(var98(), Float));
         var var100: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -220,25 +210,15 @@ class ForgeUnderground extends Process {
         var var101: ((Float) -> Void);
         var101 = var100;
         var fbY: Float = this.fb.y;
-        var var327: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var327 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var327 = hxd.Window.getInstance().get_height();
-        }
+        var var327: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var99, var101, null, fbY + var327, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var var17: (Void -> Float);
         var var19: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fCount.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fCount.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -872,12 +852,7 @@ class ForgeUnderground extends Process {
         this.tw.completeAll();
         if (this.choices[this.currentIdx] != null) {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
-            var var24: h2d.Tile;
-            if (this.choices[this.currentIdx].canBeUsed()) {
-                var24 = Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode));
-            } else {
-                var24 = Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode));
-            }
+            var var24: h2d.Tile = (this.choices[this.currentIdx].canBeUsed() ? Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)) : Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode)));
             this.cursor.tile = var24;
             var cursor4: h2d.TileGroup.ScaleGrid = this.cursor;
             var var133: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
@@ -937,12 +912,7 @@ class ForgeUnderground extends Process {
                     }
                     var var58: (Void -> Dynamic);
                     var58 = () -> this.choicesFlow.y;
-                    var var309: (Void -> Float);
-                    if (var58 == null) {
-                        var309 = null;
-                    } else {
-                        var309 = () -> cast(var58(), Float);
-                    }
+                    var var309: (Void -> Float) = (var58 == null ? null : () -> cast(var58(), Float));
                     var var59: ((Dynamic) -> Void);
                     var59 = function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
@@ -971,12 +941,7 @@ class ForgeUnderground extends Process {
                     }
                     var var379: (Void -> Dynamic);
                     var379 = () -> this.choicesFlow.y;
-                    var var380: (Void -> Float);
-                    if (var379 == null) {
-                        var380 = null;
-                    } else {
-                        var380 = () -> cast(var379(), Float);
-                    }
+                    var var380: (Void -> Float) = (var379 == null ? null : () -> cast(var379(), Float));
                     var var381: ((Dynamic) -> Void);
                     var381 = function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
@@ -998,12 +963,7 @@ class ForgeUnderground extends Process {
                         }
                         var var403: (Void -> Dynamic);
                         var403 = () -> this.choicesFlow.y;
-                        var var404: (Void -> Float);
-                        if (var403 == null) {
-                            var404 = null;
-                        } else {
-                            var404 = () -> cast(var403(), Float);
-                        }
+                        var var404: (Void -> Float) = (var403 == null ? null : () -> cast(var403(), Float));
                         var var405: ((Dynamic) -> Void);
                         var405 = function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
@@ -1022,12 +982,7 @@ class ForgeUnderground extends Process {
             var hei2: Int = boxScroller2.hei;
             var var422: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
             var var423: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            var var424: (Void -> Float);
-            if (var423 == null) {
-                var424 = null;
-            } else {
-                var424 = () -> cast(var423(), Float);
-            }
+            var var424: (Void -> Float) = (var423 == null ? null : () -> cast(var423(), Float));
             var var425: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -1141,12 +1096,7 @@ class ForgeUnderground extends Process {
         fCount2.y = var94;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var var98: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var98 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var98 = hxd.Window.getInstance().get_width();
-        }
+        var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -1156,12 +1106,7 @@ class ForgeUnderground extends Process {
             c.f.reflow();
         }
         this.choicesFlow.reflow();
-        var var115: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var115 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var115 = hxd.Window.getInstance().get_width();
-        }
+        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v03: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -1170,12 +1115,7 @@ class ForgeUnderground extends Process {
         var interactive2: h2d.Interactive = this.interactive;
         this.choiceMask.width = var129;
         interactive2.width = var129;
-        var var141: Int;
-        if (this.choicesFlow.get_outerHeight() < Std.int(this.get_pixelScale() * 147.0)) {
-            var141 = Std.int(this.get_pixelScale() * 147.0);
-        } else {
-            var141 = Std.int(this.get_pixelScale() * 200.0);
-        }
+        var var141: Int = (this.choicesFlow.get_outerHeight() < Std.int(this.get_pixelScale() * 147.0) ? Std.int(this.get_pixelScale() * 147.0) : Std.int(this.get_pixelScale() * 200.0));
         var interactive3: h2d.Interactive = this.interactive;
         this.choiceMask.height = var141;
         interactive3.height = var141;
@@ -1282,12 +1222,7 @@ class ForgeUnderground extends Process {
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var var368: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var368 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var368 = hxd.Window.getInstance().get_width();
-        }
+        var var368: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var47 = var368 - this.fb.get_outerWidth() >> 1;
         var var382: Int = Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1;
         fb4.posChanged = true;
@@ -1355,12 +1290,7 @@ class ForgeUnderground extends Process {
                         if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
                             var var146: Int;
                             var146 = parent3.get_bindings().primary[12];
-                            var var154: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var146 >= 0) {
-                                var154 = hxd.Key.isDown(var146);
-                            } else {
-                                var154 = false;
-                            }
+                            var var154: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var146 >= 0 ? hxd.Key.isDown(var146) : false);
                             var var29: Bool;
                             if (!var154) {
                                 var var158: Int;
@@ -1376,12 +1306,7 @@ class ForgeUnderground extends Process {
                             if (!var29) {
                                 var var170: Int;
                                 var170 = parent3.get_bindings().third[12];
-                                var var31: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var170 >= 0) {
-                                    var31 = hxd.Key.isDown(var170);
-                                } else {
-                                    var31 = false;
-                                }
+                                var var31: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var170 >= 0 ? hxd.Key.isDown(var170) : false);
                                 var180 = var31;
                             } else {
                                 var180 = true;
@@ -1404,12 +1329,7 @@ class ForgeUnderground extends Process {
                         if (!parent4.padIsPressed(parent4.get_bindings().padA[12]) && !parent4.padIsPressed(parent4.get_bindings().padB[12]) && !parent4.padIsPressed(parent4.get_bindings().padC[12])) {
                             var var249: Int;
                             var249 = parent4.get_bindings().primary[12];
-                            var var259: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0) {
-                                var259 = hxd.Key.isPressed(var249);
-                            } else {
-                                var259 = false;
-                            }
+                            var var259: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0 ? hxd.Key.isPressed(var249) : false);
                             var var273: Bool;
                             if (!var259) {
                                 var var263: Int;
@@ -1425,12 +1345,7 @@ class ForgeUnderground extends Process {
                             if (!var273) {
                                 var var277: Int;
                                 var277 = parent4.get_bindings().third[12];
-                                var var32: Bool;
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var277 >= 0) {
-                                    var32 = hxd.Key.isPressed(var277);
-                                } else {
-                                    var32 = false;
-                                }
+                                var var32: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var277 >= 0 ? hxd.Key.isPressed(var277) : false);
                                 var287 = var32;
                             } else {
                                 var287 = true;
@@ -1499,12 +1414,7 @@ class ForgeUnderground extends Process {
                         if (!parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10]) && !parent5.padIsDown(parent5.get_bindings().padC[10])) {
                             var var487: Int;
                             var487 = parent5.get_bindings().primary[10];
-                            var var497: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0) {
-                                var497 = hxd.Key.isDown(var487);
-                            } else {
-                                var497 = false;
-                            }
+                            var var497: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0 ? hxd.Key.isDown(var487) : false);
                             var var511: Bool;
                             if (!var497) {
                                 var var501: Int;
@@ -1520,12 +1430,7 @@ class ForgeUnderground extends Process {
                             if (!var511) {
                                 var var515: Int;
                                 var515 = parent5.get_bindings().third[10];
-                                var var525: Bool;
-                                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var515 >= 0) {
-                                    var525 = hxd.Key.isDown(var515);
-                                } else {
-                                    var525 = false;
-                                }
+                                var var525: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var515 >= 0 ? hxd.Key.isDown(var515) : false);
                                 var526 = var525;
                             } else {
                                 var526 = true;
@@ -1548,12 +1453,7 @@ class ForgeUnderground extends Process {
                         if (!parent6.padIsPressed(parent6.get_bindings().padA[10]) && !parent6.padIsPressed(parent6.get_bindings().padB[10]) && !parent6.padIsPressed(parent6.get_bindings().padC[10])) {
                             var var595: Int;
                             var595 = parent6.get_bindings().primary[10];
-                            var var605: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var595 >= 0) {
-                                var605 = hxd.Key.isPressed(var595);
-                            } else {
-                                var605 = false;
-                            }
+                            var var605: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var595 >= 0 ? hxd.Key.isPressed(var595) : false);
                             var var619: Bool;
                             if (!var605) {
                                 var var609: Int;
@@ -1569,12 +1469,7 @@ class ForgeUnderground extends Process {
                             if (!var619) {
                                 var var623: Int;
                                 var623 = parent6.get_bindings().third[10];
-                                var var52: Bool;
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var623 >= 0) {
-                                    var52 = hxd.Key.isPressed(var623);
-                                } else {
-                                    var52 = false;
-                                }
+                                var var52: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var623 >= 0 ? hxd.Key.isPressed(var623) : false);
                                 var633 = var52;
                             } else {
                                 var633 = true;
@@ -1641,12 +1536,7 @@ class ForgeUnderground extends Process {
                     if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
                         var var851: Int;
                         var851 = parent7.get_bindings().primary[12];
-                        var var861: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var851 >= 0) {
-                            var861 = hxd.Key.isDown(var851);
-                        } else {
-                            var861 = false;
-                        }
+                        var var861: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var851 >= 0 ? hxd.Key.isDown(var851) : false);
                         var var875: Bool;
                         if (!var861) {
                             var var865: Int;
@@ -1662,12 +1552,7 @@ class ForgeUnderground extends Process {
                         if (!var875) {
                             var var879: Int;
                             var879 = parent7.get_bindings().third[12];
-                            var var889: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var879 >= 0) {
-                                var889 = hxd.Key.isDown(var879);
-                            } else {
-                                var889 = false;
-                            }
+                            var var889: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var879 >= 0 ? hxd.Key.isDown(var879) : false);
                             var890 = var889;
                         } else {
                             var890 = true;
@@ -1691,12 +1576,7 @@ class ForgeUnderground extends Process {
                         if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
                             var var952: Int;
                             var952 = parent8.get_bindings().primary[10];
-                            var var962: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var952 >= 0) {
-                                var962 = hxd.Key.isDown(var952);
-                            } else {
-                                var962 = false;
-                            }
+                            var var962: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var952 >= 0 ? hxd.Key.isDown(var952) : false);
                             var var975: Bool;
                             if (!var962) {
                                 var var966: Int;
@@ -1712,12 +1592,7 @@ class ForgeUnderground extends Process {
                             if (!var975) {
                                 var var979: Int;
                                 var979 = parent8.get_bindings().third[10];
-                                var var55: Bool;
-                                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var979 >= 0) {
-                                    var55 = hxd.Key.isDown(var979);
-                                } else {
-                                    var55 = false;
-                                }
+                                var var55: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var979 >= 0 ? hxd.Key.isDown(var979) : false);
                                 var989 = var55;
                             } else {
                                 var989 = true;
@@ -1760,12 +1635,7 @@ class ForgeUnderground extends Process {
                         if (!parent9.padIsPressed(parent9.get_bindings().padA[14]) && !parent9.padIsPressed(parent9.get_bindings().padB[14]) && !parent9.padIsPressed(parent9.get_bindings().padC[14])) {
                             var var1078: Int;
                             var1078 = parent9.get_bindings().primary[14];
-                            var var1088: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1078 >= 0) {
-                                var1088 = hxd.Key.isPressed(var1078);
-                            } else {
-                                var1088 = false;
-                            }
+                            var var1088: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1078 >= 0 ? hxd.Key.isPressed(var1078) : false);
                             var var1102: Bool;
                             if (!var1088) {
                                 var var1092: Int;
@@ -1781,12 +1651,7 @@ class ForgeUnderground extends Process {
                             if (!var1102) {
                                 var var1106: Int;
                                 var1106 = parent9.get_bindings().third[14];
-                                var var56: Bool;
-                                if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1106 >= 0) {
-                                    var56 = hxd.Key.isPressed(var1106);
-                                } else {
-                                    var56 = false;
-                                }
+                                var var56: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1106 >= 0 ? hxd.Key.isPressed(var1106) : false);
                                 var1116 = var56;
                             } else {
                                 var1116 = true;
@@ -1812,12 +1677,7 @@ class ForgeUnderground extends Process {
                     if (!parent10.padIsDown(parent10.get_bindings().padA[27]) && !parent10.padIsDown(parent10.get_bindings().padB[27]) && !parent10.padIsDown(parent10.get_bindings().padC[27])) {
                         var var1162: Int;
                         var1162 = parent10.get_bindings().primary[27];
-                        var var1172: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1162 >= 0) {
-                            var1172 = hxd.Key.isDown(var1162);
-                        } else {
-                            var1172 = false;
-                        }
+                        var var1172: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1162 >= 0 ? hxd.Key.isDown(var1162) : false);
                         var var1186: Bool;
                         if (!var1172) {
                             var var1176: Int;
@@ -1833,12 +1693,7 @@ class ForgeUnderground extends Process {
                         if (!var1186) {
                             var var1190: Int;
                             var1190 = parent10.get_bindings().third[27];
-                            var var57: Bool;
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1190 >= 0) {
-                                var57 = hxd.Key.isDown(var1190);
-                            } else {
-                                var57 = false;
-                            }
+                            var var57: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1190 >= 0 ? hxd.Key.isDown(var1190) : false);
                             var1200 = var57;
                         } else {
                             var1200 = true;
@@ -1865,12 +1720,7 @@ class ForgeUnderground extends Process {
                         parent11 = controller3.parent;
                         var var1226: Int;
                         var1226 = parent11.get_bindings().primary[31];
-                        var var1235: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1226 >= 0) {
-                            var1235 = hxd.Key.isDown(var1226);
-                        } else {
-                            var1235 = false;
-                        }
+                        var var1235: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1226 >= 0 ? hxd.Key.isDown(var1226) : false);
                         var var1248: Bool;
                         if (!var1235) {
                             var var1239: Int;
@@ -1902,12 +1752,7 @@ class ForgeUnderground extends Process {
                             parent2 = controller3.parent;
                             var var1292: Int;
                             var1292 = parent2.get_bindings().primary[29];
-                            var var1302: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1292 >= 0) {
-                                var1302 = hxd.Key.isDown(var1292);
-                            } else {
-                                var1302 = false;
-                            }
+                            var var1302: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1292 >= 0 ? hxd.Key.isDown(var1292) : false);
                             var var68: Bool;
                             if (!var1302) {
                                 var var1306: Int;
@@ -1965,12 +1810,7 @@ class ForgeUnderground extends Process {
                                             } else {
                                                 var1379 = 0.0;
                                             }
-                                            var var1384: Float;
-                                            if (var1366 < 0.0) {
-                                                var1384 = parentGc.deadZone;
-                                            } else {
-                                                var1384 = var1366;
-                                            }
+                                            var var1384: Float = (var1366 < 0.0 ? parentGc.deadZone : var1366);
                                             var1385 = (-var1384 < var1379 && var1379 < var1384 ? 0.0 : var1379);
                                         } else {
                                             var1385 = 0.0;
@@ -1991,12 +1831,7 @@ class ForgeUnderground extends Process {
                 if (var1391) {
                     var itemDesc2: NewItemDesc;
                     itemDesc2 = this.itemDesc;
-                    var var1392: Bool;
-                    if (itemDesc2.scrollableMask == null) {
-                        var1392 = false;
-                    } else {
-                        var1392 = itemDesc2.scrollableContentHeight > itemDesc2.scrollableMask.height;
-                    }
+                    var var1392: Bool = (itemDesc2.scrollableMask == null ? false : itemDesc2.scrollableContentHeight > itemDesc2.scrollableMask.height);
                     if (var1392) {
                         var scrollableContent2: h2d.Layers;
                         scrollableContent2 = itemDesc2.scrollableContent;
@@ -2031,12 +1866,7 @@ class ForgeUnderground extends Process {
                     if (!parent13.padIsDown(parent13.get_bindings().padA[26]) && !parent13.padIsDown(parent13.get_bindings().padB[26]) && !parent13.padIsDown(parent13.get_bindings().padC[26])) {
                         var var1466: Int;
                         var1466 = parent13.get_bindings().primary[26];
-                        var var1476: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1466 >= 0) {
-                            var1476 = hxd.Key.isDown(var1466);
-                        } else {
-                            var1476 = false;
-                        }
+                        var var1476: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1466 >= 0 ? hxd.Key.isDown(var1466) : false);
                         var var1490: Bool;
                         if (!var1476) {
                             var var1480: Int;
@@ -2052,12 +1882,7 @@ class ForgeUnderground extends Process {
                         if (!var1490) {
                             var var1494: Int;
                             var1494 = parent13.get_bindings().third[26];
-                            var var1504: Bool;
-                            if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1494 >= 0) {
-                                var1504 = hxd.Key.isDown(var1494);
-                            } else {
-                                var1504 = false;
-                            }
+                            var var1504: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1494 >= 0 ? hxd.Key.isDown(var1494) : false);
                             var1505 = var1504;
                         } else {
                             var1505 = true;
@@ -2084,12 +1909,7 @@ class ForgeUnderground extends Process {
                         parent14 = controller4.parent;
                         var var1537: Int;
                         var1537 = parent14.get_bindings().primary[31];
-                        var var1547: Bool;
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1537 >= 0) {
-                            var1547 = hxd.Key.isDown(var1537);
-                        } else {
-                            var1547 = false;
-                        }
+                        var var1547: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1537 >= 0 ? hxd.Key.isDown(var1537) : false);
                         var var1561: Bool;
                         if (!var1547) {
                             var var1551: Int;
@@ -2121,12 +1941,7 @@ class ForgeUnderground extends Process {
                             parent15 = controller4.parent;
                             var var1607: Int;
                             var1607 = parent15.get_bindings().primary[29];
-                            var var1617: Bool;
-                            if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1607 >= 0) {
-                                var1617 = hxd.Key.isDown(var1607);
-                            } else {
-                                var1617 = false;
-                            }
+                            var var1617: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1607 >= 0 ? hxd.Key.isDown(var1607) : false);
                             var var86: Bool;
                             if (!var1617) {
                                 var var1621: Int;
@@ -2184,12 +1999,7 @@ class ForgeUnderground extends Process {
                                             } else {
                                                 var1704 = 0.0;
                                             }
-                                            var var1709: Float;
-                                            if (var1685 < 0.0) {
-                                                var1709 = parentGc2.deadZone;
-                                            } else {
-                                                var1709 = var1685;
-                                            }
+                                            var var1709: Float = (var1685 < 0.0 ? parentGc2.deadZone : var1685);
                                             var1712 = (-var1709 < var1704 && var1704 < var1709 ? 0.0 : var1704);
                                         } else {
                                             var1712 = 0.0;
@@ -2210,12 +2020,7 @@ class ForgeUnderground extends Process {
                 if (var1718) {
                     var itemDesc3: NewItemDesc;
                     itemDesc3 = this.itemDesc;
-                    var var1721: Bool;
-                    if (itemDesc3.scrollableMask == null) {
-                        var1721 = false;
-                    } else {
-                        var1721 = itemDesc3.scrollableContentHeight > itemDesc3.scrollableMask.height;
-                    }
+                    var var1721: Bool = (itemDesc3.scrollableMask == null ? false : itemDesc3.scrollableContentHeight > itemDesc3.scrollableMask.height);
                     if (var1721) {
                         var scrollableContent5: h2d.Layers;
                         scrollableContent5 = itemDesc3.scrollableContent;
@@ -2250,12 +2055,7 @@ class ForgeUnderground extends Process {
                 if (!parent17.padIsPressed(parent17.get_bindings().padA[16]) && !parent17.padIsPressed(parent17.get_bindings().padB[16]) && !parent17.padIsPressed(parent17.get_bindings().padC[16])) {
                     var var1796: Int;
                     var1796 = parent17.get_bindings().primary[16];
-                    var var1806: Bool;
-                    if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1796 >= 0) {
-                        var1806 = hxd.Key.isPressed(var1796);
-                    } else {
-                        var1806 = false;
-                    }
+                    var var1806: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1796 >= 0 ? hxd.Key.isPressed(var1796) : false);
                     var var1820: Bool;
                     if (!var1806) {
                         var var1810: Int;
@@ -2271,12 +2071,7 @@ class ForgeUnderground extends Process {
                     if (!var1820) {
                         var var1824: Int;
                         var1824 = parent17.get_bindings().third[16];
-                        var var1834: Bool;
-                        if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1824 >= 0) {
-                            var1834 = hxd.Key.isPressed(var1824);
-                        } else {
-                            var1834 = false;
-                        }
+                        var var1834: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1824 >= 0 ? hxd.Key.isPressed(var1824) : false);
                         var1835 = var1834;
                     } else {
                         var1835 = true;
@@ -2293,12 +2088,7 @@ class ForgeUnderground extends Process {
                 tw2 = this.tw;
                 var var91: (Void -> Dynamic);
                 var91 = () -> this.fCount.alpha;
-                var var92: (Void -> Float);
-                if (var91 == null) {
-                    var92 = null;
-                } else {
-                    var92 = () -> cast(var91(), Float);
-                }
+                var var92: (Void -> Float) = (var91 == null ? null : () -> cast(var91(), Float));
                 var var93: ((Dynamic) -> Void);
                 var93 = (var1) -> this.fCount.alpha = cast(var1, Float);
                 var var94: ((Float) -> Void);
@@ -2308,12 +2098,7 @@ class ForgeUnderground extends Process {
                 tw3 = this.tw;
                 var var1855: (Void -> Dynamic);
                 var1855 = () -> this.fControlLabel.alpha;
-                var var1856: (Void -> Float);
-                if (var1855 == null) {
-                    var1856 = null;
-                } else {
-                    var1856 = () -> cast(var1855(), Float);
-                }
+                var var1856: (Void -> Float) = (var1855 == null ? null : () -> cast(var1855(), Float));
                 var var1857: ((Dynamic) -> Void);
                 var1857 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
                 var var1858: ((Float) -> Void);
@@ -2323,12 +2108,7 @@ class ForgeUnderground extends Process {
                 tw4 = this.tw;
                 var var1866: (Void -> Dynamic);
                 var1866 = () -> this.fb.y;
-                var var1867: (Void -> Float);
-                if (var1866 == null) {
-                    var1867 = null;
-                } else {
-                    var1867 = () -> cast(var1866(), Float);
-                }
+                var var1867: (Void -> Float) = (var1866 == null ? null : () -> cast(var1866(), Float));
                 var var1868: ((Dynamic) -> Void);
                 var1868 = function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -2339,12 +2119,7 @@ class ForgeUnderground extends Process {
                 var1869 = var1868;
                 var fbY: Float;
                 fbY = this.fb.y;
-                var var1876: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                    var1876 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-                } else {
-                    var1876 = hxd.Window.getInstance().get_height();
-                }
+                var var1876: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 tw4.create_(var1867, var1869, null, fbY - var1876, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();

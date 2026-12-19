@@ -69,38 +69,18 @@ class Consume {
         }
         if (dir != tool.ConsumeDir.Left && dir != tool.ConsumeDir.Right) {
             if (dir == tool.ConsumeDir.Down) {
-                var var61: ((Dynamic, Dynamic) -> Int);
-                if (__anon_34832 == null) {
-                    var61 = null;
-                } else {
-                    var61 = __anon_34832;
-                }
+                var var61: ((Dynamic, Dynamic) -> Int) = (__anon_34832 == null ? null : __anon_34832);
                 ppts.sort(var61);
             } else {
-                var var63: ((Dynamic, Dynamic) -> Int);
-                if (__anon_34833 == null) {
-                    var63 = null;
-                } else {
-                    var63 = __anon_34833;
-                }
+                var var63: ((Dynamic, Dynamic) -> Int) = (__anon_34833 == null ? null : __anon_34833);
                 ppts.sort(var63);
             }
         } else {
             if (dir == tool.ConsumeDir.Right) {
-                var var32: ((Dynamic, Dynamic) -> Int);
-                if (__anon_34830 == null) {
-                    var32 = null;
-                } else {
-                    var32 = __anon_34830;
-                }
+                var var32: ((Dynamic, Dynamic) -> Int) = (__anon_34830 == null ? null : __anon_34830);
                 ppts.sort(var32);
             } else {
-                var var58: ((Dynamic, Dynamic) -> Int);
-                if (__anon_34831 == null) {
-                    var58 = null;
-                } else {
-                    var58 = __anon_34831;
-                }
+                var var58: ((Dynamic, Dynamic) -> Int) = (__anon_34831 == null ? null : __anon_34831);
                 ppts.sort(var58);
             }
         }

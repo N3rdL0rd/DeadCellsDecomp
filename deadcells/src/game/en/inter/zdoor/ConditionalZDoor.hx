@@ -212,15 +212,10 @@ class ConditionalZDoor extends en.inter.ZDoor {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
@@ -241,40 +236,20 @@ class ConditionalZDoor extends en.inter.ZDoor {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsFront2.x = var4;
         hsFront2.posChanged = true;
-        var var28: Float;
-        if (this.spr != null) {
-            var28 = this.spr.y;
-        } else {
-            var28 = (this.cy + this.yr) * 24.0;
-        }
+        var var28: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsFront2.y = var28;
         var hsFront3: HSprite = this.hsFront;
         hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
         hsDoor2.posChanged = true;
-        var var42: Float;
-        if (this.spr != null) {
-            var42 = this.spr.x;
-        } else {
-            var42 = (this.cx + this.xr) * 24.0;
-        }
+        var var42: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsDoor2.x = var42 + 27 * (this.isArrival ? -1 : 1);
         hsDoor2.posChanged = true;
-        var var56: Float;
-        if (this.spr != null) {
-            var56 = this.spr.y;
-        } else {
-            var56 = (this.cy + this.yr) * 24.0;
-        }
+        var var56: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsDoor2.y = var56;
         if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
@@ -290,12 +265,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var14 = false;
             } else {
-                var var13: LevelMap;
-                if (this._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = this._level.map;
-                }
+                var var13: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
@@ -322,12 +292,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                     var31 = var123;
                     var var32: Int;
                     var32 = var134;
-                    var var137: LevelMap;
-                    if (this._level == null) {
-                        var137 = null;
-                    } else {
-                        var137 = this._level.map;
-                    }
+                    var var137: LevelMap = (this._level == null ? null : this._level.map);
                     var var17: LevelMap;
                     var var38: Bool;
                     if (var103 >= 0 && var103 < var137.wid && var114 >= 0 && var114 < var137.hei) {
@@ -383,12 +348,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                     }
                     var var41: Bool;
                     if (!var38) {
-                        var var223: LevelMap;
-                        if (this._level == null) {
-                            var223 = null;
-                        } else {
-                            var223 = this._level.map;
-                        }
+                        var var223: LevelMap = (this._level == null ? null : this._level.map);
                         var var225: Int;
                         var225 = cast(null, Int);
                         var var228: Int;
@@ -399,12 +359,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                             var var42: SpotFlags;
                             var42 = var223.fastSpots[var228];
                             if (var42 != null) {
-                                var var233: Int;
-                                if (var225 > 31) {
-                                    var233 = var42.high;
-                                } else {
-                                    var233 = var42.low;
-                                }
+                                var var233: Int = (var225 > 31 ? var42.high : var42.low);
                                 var41 = var233 & 1 << var225 != 0;
                             } else {
                                 var41 = false;
@@ -415,12 +370,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                     }
                     var var349: Bool;
                     if (var41) {
-                        var var239: LevelMap;
-                        if (this._level == null) {
-                            var239 = null;
-                        } else {
-                            var239 = this._level.map;
-                        }
+                        var var239: LevelMap = (this._level == null ? null : this._level.map);
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var123 >= 0 && var123 < var239.wid && var134 >= 0 && var134 < var239.hei) {
@@ -476,12 +426,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                         }
                         var var46: Bool;
                         if (!var45) {
-                            var var330: LevelMap;
-                            if (this._level == null) {
-                                var330 = null;
-                            } else {
-                                var330 = this._level.map;
-                            }
+                            var var330: LevelMap = (this._level == null ? null : this._level.map);
                             var var332: Int;
                             var332 = cast(null, Int);
                             var var335: Int;
@@ -492,12 +437,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                 var var340: SpotFlags;
                                 var340 = var330.fastSpots[var335];
                                 if (var340 != null) {
-                                    var var344: Int;
-                                    if (var332 > 31) {
-                                        var344 = var340.high;
-                                    } else {
-                                        var344 = var340.low;
-                                    }
+                                    var var344: Int = (var332 > 31 ? var340.high : var340.low);
                                     var46 = var344 & 1 << var332 != 0;
                                 } else {
                                     var46 = false;
@@ -557,12 +497,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                             var var53: Int;
                             var53 = var31 + 1;
                             for (var370 in var135...var53) {
-                                var var372: LevelMap;
-                                if (this._level == null) {
-                                    var372 = null;
-                                } else {
-                                    var372 = this._level.map;
-                                }
+                                var var372: LevelMap = (this._level == null ? null : this._level.map);
                                 var var405: LevelMap;
                                 var var59: Bool;
                                 if (var50 >= 0 && var50 < var372.wid && var370 >= 0 && var370 < var372.hei) {
@@ -632,12 +567,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                 }
                                 var var61: Bool;
                                 if (!var59) {
-                                    var var459: LevelMap;
-                                    if (this._level == null) {
-                                        var459 = null;
-                                    } else {
-                                        var459 = this._level.map;
-                                    }
+                                    var var459: LevelMap = (this._level == null ? null : this._level.map);
                                     var var461: Int;
                                     var461 = cast(null, Int);
                                     var wid4: Int;
@@ -650,12 +580,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                         var var469: SpotFlags;
                                         var469 = var459.fastSpots[var464];
                                         if (var469 != null) {
-                                            var var473: Int;
-                                            if (var461 > 31) {
-                                                var473 = var469.high;
-                                            } else {
-                                                var473 = var469.low;
-                                            }
+                                            var var473: Int = (var461 > 31 ? var469.high : var469.low);
                                             var61 = var473 & 1 << var461 != 0;
                                         } else {
                                             var61 = false;
@@ -680,12 +605,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                             var var485: Int;
                             var485 = var31 + 1;
                             for (var486 in var135...var485) {
-                                var var488: LevelMap;
-                                if (this._level == null) {
-                                    var488 = null;
-                                } else {
-                                    var488 = this._level.map;
-                                }
+                                var var488: LevelMap = (this._level == null ? null : this._level.map);
                                 var var524: LevelMap;
                                 var var579: Bool;
                                 if (var486 >= 0 && var486 < var488.wid && var50 >= 0 && var50 < var488.hei) {
@@ -755,12 +675,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                 }
                                 var var589: Bool;
                                 if (!var579) {
-                                    var var581: LevelMap;
-                                    if (this._level == null) {
-                                        var581 = null;
-                                    } else {
-                                        var581 = this._level.map;
-                                    }
+                                    var var581: LevelMap = (this._level == null ? null : this._level.map);
                                     var var583: Int;
                                     var583 = cast(null, Int);
                                     var wid7: Int;
@@ -773,12 +688,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                                         var var592: SpotFlags;
                                         var592 = var581.fastSpots[var586];
                                         if (var592 != null) {
-                                            var var596: Int;
-                                            if (var583 > 31) {
-                                                var596 = var592.high;
-                                            } else {
-                                                var596 = var592.low;
-                                            }
+                                            var var596: Int = (var583 > 31 ? var592.high : var592.low);
                                             var589 = var596 & 1 << var583 != 0;
                                         } else {
                                             var589 = false;
@@ -811,12 +721,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
                     var608 = var123;
                     var var609: Int;
                     var609 = var134;
-                    var var62: ((Int, Int) -> Bool);
-                    if (false) {
-                        var62 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var62 = this.isPositionEmpty;
-                    }
+                    var var62: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var62(var103, var114) && var62(var123, var134)) {
                         var var613: Int;
                         var613 = var134 - var114;

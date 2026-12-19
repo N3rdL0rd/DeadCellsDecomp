@@ -68,12 +68,7 @@ class FlashLight {
         e.light.shader.decayPower__ = cast(conf.decayPower, Float);
         e.light.visibilityGroup = 2;
         var eLight2: PointLight = e.light;
-        var var51: Float;
-        if (depth != null) {
-            var51 = cast(depth, Float);
-        } else {
-            var51 = cast(conf.depth, Float);
-        }
+        var var51: Float = (depth != null ? cast(depth, Float) : cast(conf.depth, Float));
         eLight2.depth = var51;
         e.light.ignoredByHero = true;
         e.light.setColor(col);

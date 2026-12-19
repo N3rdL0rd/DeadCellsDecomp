@@ -23,22 +23,12 @@ class CliffMapGenerator extends MapGenerator {
                 xMin2 = this.xMin;
                 var vtplCx: Int;
                 vtplCx = vtpl.cx;
-                var vxMin: Int;
-                if (xMin2 < vtplCx) {
-                    vxMin = xMin2;
-                } else {
-                    vxMin = vtplCx;
-                }
+                var vxMin: Int = (xMin2 < vtplCx ? xMin2 : vtplCx);
                 var xMax2: Int;
                 xMax2 = this.xMax;
                 var var31: Int;
                 var31 = vtpl.cx + vtpl.tpl.wid;
-                var vxMax: Int;
-                if (var31 < xMax2) {
-                    vxMax = xMax2;
-                } else {
-                    vxMax = var31;
-                }
+                var vxMax: Int = (var31 < xMax2 ? xMax2 : var31);
                 var width: Int;
                 width = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
                 if (context.childRoom.parentLinkConstraint == LinkConstraint.LeftOnly) {

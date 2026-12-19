@@ -90,12 +90,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var27 = false;
                 } else {
-                    var var24: LevelMap;
-                    if (source._level == null) {
-                        var24 = null;
-                    } else {
-                        var24 = source._level.map;
-                    }
+                    var var24: LevelMap = (source._level == null ? null : source._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -166,12 +161,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         var38 = var160;
                         var var39: Int;
                         var39 = var173;
-                        var var176: LevelMap;
-                        if (source._level == null) {
-                            var176 = null;
-                        } else {
-                            var176 = source._level.map;
-                        }
+                        var var176: LevelMap = (source._level == null ? null : source._level.map);
                         var var30: LevelMap;
                         var var45: Bool;
                         if (var138 >= 0 && var138 < var176.wid && var151 >= 0 && var151 < var176.hei) {
@@ -241,12 +231,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         }
                         var var48: Bool;
                         if (!var45) {
-                            var var262: LevelMap;
-                            if (source._level == null) {
-                                var262 = null;
-                            } else {
-                                var262 = source._level.map;
-                            }
+                            var var262: LevelMap = (source._level == null ? null : source._level.map);
                             var var264: Int;
                             var264 = cast(null, Int);
                             var wid6: Int;
@@ -261,12 +246,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 var var49: SpotFlags;
                                 var49 = var262.fastSpots[var267];
                                 if (var49 != null) {
-                                    var var272: Int;
-                                    if (var264 > 31) {
-                                        var272 = var49.high;
-                                    } else {
-                                        var272 = var49.low;
-                                    }
+                                    var var272: Int = (var264 > 31 ? var49.high : var49.low);
                                     var48 = var272 & 1 << var264 != 0;
                                 } else {
                                     var48 = false;
@@ -277,12 +257,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         }
                         var var388: Bool;
                         if (var48) {
-                            var var278: LevelMap;
-                            if (source._level == null) {
-                                var278 = null;
-                            } else {
-                                var278 = source._level.map;
-                            }
+                            var var278: LevelMap = (source._level == null ? null : source._level.map);
                             var var43: LevelMap;
                             var var52: Bool;
                             if (var160 >= 0 && var160 < var278.wid && var173 >= 0 && var173 < var278.hei) {
@@ -352,12 +327,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             }
                             var var53: Bool;
                             if (!var52) {
-                                var var369: LevelMap;
-                                if (source._level == null) {
-                                    var369 = null;
-                                } else {
-                                    var369 = source._level.map;
-                                }
+                                var var369: LevelMap = (source._level == null ? null : source._level.map);
                                 var var371: Int;
                                 var371 = cast(null, Int);
                                 var wid9: Int;
@@ -372,12 +342,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     var var379: SpotFlags;
                                     var379 = var369.fastSpots[var374];
                                     if (var379 != null) {
-                                        var var383: Int;
-                                        if (var371 > 31) {
-                                            var383 = var379.high;
-                                        } else {
-                                            var383 = var379.low;
-                                        }
+                                        var var383: Int = (var371 > 31 ? var379.high : var379.low);
                                         var53 = var383 & 1 << var371 != 0;
                                     } else {
                                         var53 = false;
@@ -437,12 +402,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 var var60: Int;
                                 var60 = var38 + 1;
                                 for (var409 in var174...var60) {
-                                    var var411: LevelMap;
-                                    if (source._level == null) {
-                                        var411 = null;
-                                    } else {
-                                        var411 = source._level.map;
-                                    }
+                                    var var411: LevelMap = (source._level == null ? null : source._level.map);
                                     var var444: LevelMap;
                                     var var66: Bool;
                                     if (var57 >= 0 && var57 < var411.wid && var409 >= 0 && var409 < var411.hei) {
@@ -512,12 +472,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     }
                                     var var68: Bool;
                                     if (!var66) {
-                                        var var498: LevelMap;
-                                        if (source._level == null) {
-                                            var498 = null;
-                                        } else {
-                                            var498 = source._level.map;
-                                        }
+                                        var var498: LevelMap = (source._level == null ? null : source._level.map);
                                         var var500: Int;
                                         var500 = cast(null, Int);
                                         var wid11: Int;
@@ -532,12 +487,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                             var var508: SpotFlags;
                                             var508 = var498.fastSpots[var503];
                                             if (var508 != null) {
-                                                var var512: Int;
-                                                if (var500 > 31) {
-                                                    var512 = var508.high;
-                                                } else {
-                                                    var512 = var508.low;
-                                                }
+                                                var var512: Int = (var500 > 31 ? var508.high : var508.low);
                                                 var68 = var512 & 1 << var500 != 0;
                                             } else {
                                                 var68 = false;
@@ -562,12 +512,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                 var var524: Int;
                                 var524 = var38 + 1;
                                 for (var525 in var174...var524) {
-                                    var var527: LevelMap;
-                                    if (source._level == null) {
-                                        var527 = null;
-                                    } else {
-                                        var527 = source._level.map;
-                                    }
+                                    var var527: LevelMap = (source._level == null ? null : source._level.map);
                                     var var563: LevelMap;
                                     var var618: Bool;
                                     if (var525 >= 0 && var525 < var527.wid && var57 >= 0 && var57 < var527.hei) {
@@ -637,12 +582,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                     }
                                     var var628: Bool;
                                     if (!var618) {
-                                        var var620: LevelMap;
-                                        if (source._level == null) {
-                                            var620 = null;
-                                        } else {
-                                            var620 = source._level.map;
-                                        }
+                                        var var620: LevelMap = (source._level == null ? null : source._level.map);
                                         var var622: Int;
                                         var622 = cast(null, Int);
                                         var wid14: Int;
@@ -657,12 +597,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                                             var var631: SpotFlags;
                                             var631 = var620.fastSpots[var625];
                                             if (var631 != null) {
-                                                var var635: Int;
-                                                if (var622 > 31) {
-                                                    var635 = var631.high;
-                                                } else {
-                                                    var635 = var631.low;
-                                                }
+                                                var var635: Int = (var622 > 31 ? var631.high : var631.low);
                                                 var628 = var635 & 1 << var622 != 0;
                                             } else {
                                                 var628 = false;
@@ -695,12 +630,7 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                         var647 = var160;
                         var var648: Int;
                         var648 = var173;
-                        var var69: ((Int, Int) -> Bool);
-                        if (false) {
-                            var69 = source.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var69 = source.isPositionEmpty;
-                        }
+                        var var69: ((Int, Int) -> Bool) = (false ? source.isPositionEmptyWithoutOneWay : source.isPositionEmpty);
                         if (var69(var138, var151) && var69(var160, var173)) {
                             var var652: Int;
                             var652 = var173 - var151;

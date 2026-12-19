@@ -184,12 +184,7 @@ class HLDAltar extends en.Deco {
         this.playSound = true;
         if (snd != null) {
             var lAudio2: LevelAudio = this._level.lAudio;
-            var var9: Null<Float>;
-            if (volume == null) {
-                var9 = 1.0;
-            } else {
-                var9 = this.volume;
-            }
+            var var9: Null<Float> = (volume == null ? 1.0 : this.volume);
             var loop: Event = lAudio2.playEventOn(snd, this, var9, 1.0, null);
             loop.holdWhile(() -> this.playSound, true, fadeTime, null);
         }

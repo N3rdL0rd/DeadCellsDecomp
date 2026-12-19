@@ -182,12 +182,7 @@ class TeleportExit extends en.inter.Exit {
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
         var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        var fdMap: FrameData;
-        if (get2 == null) {
-            fdMap = null;
-        } else {
-            fdMap = get2.frames[0];
-        }
+        var fdMap: FrameData = (get2 == null ? null : get2.frames[0]);
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {

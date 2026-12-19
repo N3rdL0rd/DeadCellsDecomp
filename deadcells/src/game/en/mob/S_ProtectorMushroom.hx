@@ -2261,12 +2261,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                     if (var39 != String) {
                                         var106 = 0.0;
                                     } else {
-                                        var var50: String;
-                                        if (propsPower2 == null) {
-                                            var50 = null;
-                                        } else {
-                                            var50 = Std.string(propsPower2);
-                                        }
+                                        var var50: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                         var106 = cast(Std.parseInt("0x" + var50.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -2285,12 +2280,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                 var32 = 0.9 + ((Std.int(var45) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var45 = var122 * var32;
-                                            var var152: Float;
-                                            if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
-                                                var152 = Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0)));
-                                            } else {
-                                                var152 = var45;
-                                            }
+                                            var var152: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) : var45);
                                             var106 = var152;
                                         } else {
                                             var106 = var42[0];
@@ -2421,12 +2411,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var2: Null<Float>;
-        if (this.cd.fastCheck.exists(134217728)) {
-            var2 = this.chargingSkillInf.props.speed;
-        } else {
-            var2 = super.moveSpeedDistMul();
-        }
+        var var2: Null<Float> = (this.cd.fastCheck.exists(134217728) ? this.chargingSkillInf.props.speed : super.moveSpeedDistMul());
         return moveSpeedMul * cast(var2, Float);
     }
 
@@ -2467,12 +2452,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public override function postUpdate(): Void {
         var anim: AnimManager = this.spr.get_anim();
-        var var4: String;
-        if (!anim.destroyed && anim.stack.length > 0) {
-            var4 = anim.stack[0].group;
-        } else {
-            var4 = null;
-        }
+        var var4: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (var4 == "charge" && !this.cd._hasSetF(987758592, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
         }
@@ -2490,12 +2470,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float;
-                if (get2 == null) {
-                    var18 = 0.0;
-                } else {
-                    var18 = get2.frames;
-                }
+                var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2514,12 +2489,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float;
-                if (get2 == null) {
-                    var18 = 0.0;
-                } else {
-                    var18 = get2.frames;
-                }
+                var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

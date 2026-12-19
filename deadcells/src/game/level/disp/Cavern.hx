@@ -170,12 +170,7 @@ class Cavern extends BiomeDisp {
                 var var15: Int;
                 var15 = cx + cy * this.lmap.wid;
                 var19 = lmapBlurredCols.length;
-                var var17: Float;
-                if ((var15 : UInt) >= (var19 : UInt)) {
-                    var17 = 0.0;
-                } else {
-                    var17 = lmapBlurredCols[var15];
-                }
+                var var17: Float = ((var15 : UInt) >= (var19 : UInt) ? 0.0 : lmapBlurredCols[var15]);
                 var17 -= 0.5;
                 var17 *= 2.0;
                 var17 = Math.pow(var17, 1.5);
@@ -524,12 +519,7 @@ class Cavern extends BiomeDisp {
                     lmap12 = this.lmap;
                     var var326: Int;
                     var326 = r.x - 1;
-                    var var334: Int;
-                    if (var326 >= 0 && var326 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
-                        var334 = lmap12.decoGrid[var326 + cy * lmap12.wid];
-                    } else {
-                        var334 = 0;
-                    }
+                    var var334: Int = (var326 >= 0 && var326 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[var326 + cy * lmap12.wid] : 0);
                     if (var334 & 64 != 0) {
                         validLeft = false;
                     }
@@ -537,12 +527,7 @@ class Cavern extends BiomeDisp {
                     lmap13 = this.lmap;
                     var var345: Int;
                     var345 = r.x + r.wid;
-                    var var354: Int;
-                    if (var345 >= 0 && var345 < lmap13.wid && cy >= 0 && cy < lmap13.hei) {
-                        var354 = lmap13.decoGrid[var345 + cy * lmap13.wid];
-                    } else {
-                        var354 = 0;
-                    }
+                    var var354: Int = (var345 >= 0 && var345 < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[var345 + cy * lmap13.wid] : 0);
                     if (var354 & 64 != 0) {
                         validRight = false;
                     }
@@ -557,12 +542,7 @@ class Cavern extends BiomeDisp {
                     var366 = r.x + i;
                     var var369: Int;
                     var369 = r.y - 1;
-                    var var379: Int;
-                    if (var366 >= 0 && var366 < lmap14.wid && var369 >= 0 && var369 < lmap14.hei) {
-                        var379 = lmap14.decoGrid[var366 + var369 * lmap14.wid];
-                    } else {
-                        var379 = 0;
-                    }
+                    var var379: Int = (var366 >= 0 && var366 < lmap14.wid && var369 >= 0 && var369 < lmap14.hei ? lmap14.decoGrid[var366 + var369 * lmap14.wid] : 0);
                     if (var379 & 128 != 0) {
                         validLeft = false;
                     }
@@ -572,12 +552,7 @@ class Cavern extends BiomeDisp {
                     var389 = r.x + i;
                     var var392: Int;
                     var392 = r.y + r.hei;
-                    var var401: Int;
-                    if (var389 >= 0 && var389 < lmap15.wid && var392 >= 0 && var392 < lmap15.hei) {
-                        var401 = lmap15.decoGrid[var389 + var392 * lmap15.wid];
-                    } else {
-                        var401 = 0;
-                    }
+                    var var401: Int = (var389 >= 0 && var389 < lmap15.wid && var392 >= 0 && var392 < lmap15.hei ? lmap15.decoGrid[var389 + var392 * lmap15.wid] : 0);
                     if (var401 & 128 != 0) {
                         validLeft = false;
                     }
@@ -587,12 +562,7 @@ class Cavern extends BiomeDisp {
                     var414 = r.x + r.wid - i - 1;
                     var var417: Int;
                     var417 = r.y - 1;
-                    var var425: Int;
-                    if (var414 >= 0 && var414 < lmap3.wid && var417 >= 0 && var417 < lmap3.hei) {
-                        var425 = lmap3.decoGrid[var414 + var417 * lmap3.wid];
-                    } else {
-                        var425 = 0;
-                    }
+                    var var425: Int = (var414 >= 0 && var414 < lmap3.wid && var417 >= 0 && var417 < lmap3.hei ? lmap3.decoGrid[var414 + var417 * lmap3.wid] : 0);
                     if (var425 & 128 != 0) {
                         validRight = false;
                     }
@@ -602,12 +572,7 @@ class Cavern extends BiomeDisp {
                     var438 = r.x + r.wid - i - 1;
                     var var441: Int;
                     var441 = r.y + r.hei;
-                    var var449: Int;
-                    if (var438 >= 0 && var438 < lmap4.wid && var441 >= 0 && var441 < lmap4.hei) {
-                        var449 = lmap4.decoGrid[var438 + var441 * lmap4.wid];
-                    } else {
-                        var449 = 0;
-                    }
+                    var var449: Int = (var438 >= 0 && var438 < lmap4.wid && var441 >= 0 && var441 < lmap4.hei ? lmap4.decoGrid[var438 + var441 * lmap4.wid] : 0);
                     if (var449 & 128 != 0) {
                         validRight = false;
                     }
@@ -916,12 +881,7 @@ class Cavern extends BiomeDisp {
                 while (true) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var var95: Bool;
-                    if (cx >= 0 && cx < lmap3.wid && cy + hei >= 0 && cy + hei < lmap3.hei) {
-                        var95 = lmap3.collisions[cx + (cy + hei) * lmap3.wid] & 1 != 0;
-                    } else {
-                        var95 = true;
-                    }
+                    var var95: Bool = (cx >= 0 && cx < lmap3.wid && cy + hei >= 0 && cy + hei < lmap3.hei ? lmap3.collisions[cx + (cy + hei) * lmap3.wid] & 1 != 0 : true);
                     var var30: Bool;
                     if (var95) {
                         var lmap2: LevelMap;
@@ -1107,36 +1067,21 @@ class Cavern extends BiomeDisp {
         sky.blendMode = h2d.BlendMode.None;
         var var102: String = "bg/" + "bgC";
         var var105: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var40: LibGroup;
-        if (var102 == null) {
-            var40 = atlas.currentGroup;
-        } else {
-            var40 = atlas.groups.get(var102);
-        }
+        var var40: LibGroup = (var102 == null ? atlas.currentGroup : atlas.groups.get(var102));
         for (var108 in var40.anim) {
             var105.push(atlas.getTile(var102, var108, (null : libs.heaps.slib.TileFlipMode)));
         }
         var tilesC: Array<h2d.Tile> = var105;
         var var114: String = "bg/" + "bgB";
         var var47: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var119: LibGroup;
-        if (var114 == null) {
-            var119 = atlas.currentGroup;
-        } else {
-            var119 = atlas.groups.get(var114);
-        }
+        var var119: LibGroup = (var114 == null ? atlas.currentGroup : atlas.groups.get(var114));
         for (var123 in var119.anim) {
             var47.push(atlas.getTile(var114, var123, (null : libs.heaps.slib.TileFlipMode)));
         }
         var tilesB: Array<h2d.Tile> = var47;
         var var131: String = "bg/" + "bgA";
         var tilesA: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var136: LibGroup;
-        if (var131 == null) {
-            var136 = atlas.currentGroup;
-        } else {
-            var136 = atlas.groups.get(var131);
-        }
+        var var136: LibGroup = (var131 == null ? atlas.currentGroup : atlas.groups.get(var131));
         for (var140 in var136.anim) {
             tilesA.push(atlas.getTile(var131, var140, (null : libs.heaps.slib.TileFlipMode)));
         }

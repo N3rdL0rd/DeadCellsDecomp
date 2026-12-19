@@ -44,12 +44,7 @@ class DeathArenaWall extends en.inter.ForceField {
             if (this._level == null) {
                 var9 = null;
             } else {
-                var var10: LevelMap;
-                if (this._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = this._level.map;
-                }
+                var var10: LevelMap = (this._level == null ? null : this._level.map);
                 var9 = var10.getRoomAt(this.cx, this.cy);
             }
             if (var9.rType == "ScoreDoor") {
@@ -75,18 +70,8 @@ class DeathArenaWall extends en.inter.ForceField {
 
     public function show(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var dirToHero: Int;
-        if (gameHero == null) {
-            dirToHero = this.dir;
-        } else {
-            dirToHero = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var posX: Int;
-        if (dirToHero == 1) {
-            posX = this.cx * 24;
-        } else {
-            posX = (this.cx + 1) * 24;
-        }
+        var dirToHero: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var posX: Int = (dirToHero == 1 ? this.cx * 24 : (this.cx + 1) * 24);
         var curY: Float = (this.cy + 0.5) * 24.0;
         var endY: Float = curY - this.cHei * 24;
         var lastFrame: Int = -1;
@@ -246,12 +231,7 @@ class DeathArenaWall extends en.inter.ForceField {
             tw2 = this.tw;
             var var56: (Void -> Dynamic);
             var56 = () -> spr1.y;
-            var var57: (Void -> Float);
-            if (var56 == null) {
-                var57 = null;
-            } else {
-                var57 = () -> cast(var56(), Float);
-            }
+            var var57: (Void -> Float) = (var56 == null ? null : () -> cast(var56(), Float));
             var var58: ((Dynamic) -> Void);
             var58 = (__anon_30232).bind(spr1, _);
             var var59: ((Float) -> Void);

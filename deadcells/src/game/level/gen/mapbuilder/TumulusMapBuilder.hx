@@ -85,12 +85,7 @@ class TumulusMapBuilder extends MapBuilder {
                 lx = 0;
                 break;
             }
-            var var45: Int;
-            if (var20 >= 0 && var20 < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                var45 = levelMap.cellToRoom[cx + cy * levelMap.wid];
-            } else {
-                var45 = -1;
-            }
+            var var45: Int = (var20 >= 0 && var20 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
             if (var45 != -1) {
                 lx = cx + nextToRoomOffset;
                 break;
@@ -106,12 +101,7 @@ class TumulusMapBuilder extends MapBuilder {
                 rx = var52 - 1;
                 break;
             }
-            var var65: Int;
-            if (var52 >= 0 && var52 < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
-                var65 = levelMap.cellToRoom[cx + cy * levelMap.wid];
-            } else {
-                var65 = -1;
-            }
+            var var65: Int = (var52 >= 0 && var52 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
             if (var65 != -1) {
                 rx = cx - nextToRoomOffset;
                 break;
@@ -127,12 +117,7 @@ class TumulusMapBuilder extends MapBuilder {
                 canPlace = true;
                 for (py in 0...paddingFFAbove) {
                     if (canPlace) {
-                        var var85: Int;
-                        if (cx >= 0 && cx < levelMap.wid && cy + py >= 0 && cy + py < levelMap.hei) {
-                            var85 = levelMap.cellToRoom[cx + (cy + py) * levelMap.wid];
-                        } else {
-                            var85 = -1;
-                        }
+                        var var85: Int = (cx >= 0 && cx < levelMap.wid && cy + py >= 0 && cy + py < levelMap.hei ? levelMap.cellToRoom[cx + (cy + py) * levelMap.wid] : -1);
                         canPlace = var85 == -1;
                     } else {
                         canPlace = false;
@@ -508,12 +493,7 @@ class TumulusMapBuilder extends MapBuilder {
                             var291 = r.y + m.cy;
                             var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect = dat.viewportRect;
-                            var var293: Int;
-                            if (var291 < viewportRectYMax) {
-                                var293 = var291;
-                            } else {
-                                var293 = viewportRectYMax;
-                            }
+                            var var293: Int = (var291 < viewportRectYMax ? var291 : viewportRectYMax);
                             datViewportRect.yMax = var293;
                         } else {
                             var viewportRectYMin: Int;
@@ -522,12 +502,7 @@ class TumulusMapBuilder extends MapBuilder {
                             var298 = r.y + m.cy;
                             var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect2 = dat.viewportRect;
-                            var var300: Int;
-                            if (viewportRectYMin < var298) {
-                                var300 = var298;
-                            } else {
-                                var300 = viewportRectYMin;
-                            }
+                            var var300: Int = (viewportRectYMin < var298 ? var298 : viewportRectYMin);
                             datViewportRect2.yMin = var300;
                         }
                     } else {
@@ -539,12 +514,7 @@ class TumulusMapBuilder extends MapBuilder {
                                 var311 = r.x + m.cx;
                                 var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect3 = dat.viewportRect;
-                                var var313: Int;
-                                if (var311 < viewportRectXMax) {
-                                    var313 = var311;
-                                } else {
-                                    var313 = viewportRectXMax;
-                                }
+                                var var313: Int = (var311 < viewportRectXMax ? var311 : viewportRectXMax);
                                 datViewportRect3.xMax = var313;
                             } else {
                                 var viewportRectXMin: Int;
@@ -553,12 +523,7 @@ class TumulusMapBuilder extends MapBuilder {
                                 var318 = r.x + m.cx;
                                 var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect4 = dat.viewportRect;
-                                var var320: Int;
-                                if (viewportRectXMin < var318) {
-                                    var320 = var318;
-                                } else {
-                                    var320 = viewportRectXMin;
-                                }
+                                var var320: Int = (viewportRectXMin < var318 ? var318 : viewportRectXMin);
                                 datViewportRect4.xMin = var320;
                             }
                         } else {

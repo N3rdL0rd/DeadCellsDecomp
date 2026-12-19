@@ -30,12 +30,7 @@ class ObjectHelper {
     public static function getVisibleObjectsCount(objects: Array<h2d.Object<Dynamic>>): Int {
         var totalVisible: Int = 0;
         for (object in objects) {
-            var isVisible: Bool;
-            if (Std.is(object, DeferredSprite)) {
-                isVisible = !(cast object : DeferredSprite).culled;
-            } else {
-                isVisible = object.visible;
-            }
+            var isVisible: Bool = (Std.is(object, DeferredSprite) ? !(cast object : DeferredSprite).culled : object.visible);
             if (isVisible) {
                 totalVisible++;
             }

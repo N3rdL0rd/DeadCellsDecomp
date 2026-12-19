@@ -58,27 +58,12 @@ class RepeledGrenade extends en.Grenade {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var50: LibGroup;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
+            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
             spr2.frameData = var21;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -133,12 +118,6 @@ class RepeledGrenade extends en.Grenade {
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
     }
 
-    public dynamic function onBeforeHit(target: Entity, atk: tool.atk.AttackData): Void {
-    }
-
-    public dynamic function onAfterHit(target: Entity, atk: tool.atk.AttackData): Void {
-    }
-
     public override dynamic function onTrigger(): Void {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var range: Float = cast 5;
@@ -177,12 +156,7 @@ class RepeledGrenade extends en.Grenade {
                     }
                     var var93: Float;
                     var93 = var71 * var27;
-                    var var107: Float;
-                    if (Type.typeof(var21[0]) == Type.ValueType.TInt) {
-                        var107 = Std.int((var93 > 0.0 ? var93 + 0.5 : (var93 < 0.0 ? var93 - 0.5 : 0.0)));
-                    } else {
-                        var107 = var93;
-                    }
+                    var var107: Float = (Type.typeof(var21[0]) == Type.ValueType.TInt ? Std.int((var93 > 0.0 ? var93 + 0.5 : (var93 < 0.0 ? var93 - 0.5 : 0.0))) : var93);
                     var68 = var107;
                 }
             } else {
@@ -204,12 +178,7 @@ class RepeledGrenade extends en.Grenade {
             this.onBeforeHit(e, atk);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
-                var var156: Int;
-                if (e == null) {
-                    var156 = this.dir;
-                } else {
-                    var156 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var156: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 e.bump(0.3 * var156 * ratio, ratio * -0.3, null);
             }
             this.onAfterHit(e, atk);
@@ -217,5 +186,11 @@ class RepeledGrenade extends en.Grenade {
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, range * 24.0 * 1.3, 2.5, 1.5, null);
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, range * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.4, 0.4, 1.0);
+    }
+
+    public dynamic function onBeforeHit(target: Entity, atk: tool.atk.AttackData): Void {
+    }
+
+    public dynamic function onAfterHit(target: Entity, atk: tool.atk.AttackData): Void {
     }
 }

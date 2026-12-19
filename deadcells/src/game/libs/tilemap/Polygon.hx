@@ -11,12 +11,7 @@ class Polygon {
     public var edgeCache: Array<Segment>;
 
     public function new(vertices: Array<Vertex>) {
-        var var2: Array<Vertex>;
-        if (vertices == null) {
-            var2 = ([] : Array<Vertex>);
-        } else {
-            var2 = vertices;
-        }
+        var var2: Array<Vertex> = (vertices == null ? ([] : Array<Vertex>) : vertices);
         this.vertices = var2;
     }
 

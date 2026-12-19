@@ -25,12 +25,7 @@ class NextLevel extends tool.Cooldown.TwitchVote {
             }
         }
         var i: Int = 1;
-        var var22: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a, b)) == null) {
-            var22 = null;
-        } else {
-            var22 = (__anon_6724).bind((a, b) -> Reflect.compare(a, b), _, _);
-        }
+        var var22: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a, b)) == null ? null : (__anon_6724).bind((a, b) -> Reflect.compare(a, b), _, _));
         exits.sort(var22);
         for (eid in exits) {
             var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -133,18 +128,8 @@ class NextLevel extends tool.Cooldown.TwitchVote {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

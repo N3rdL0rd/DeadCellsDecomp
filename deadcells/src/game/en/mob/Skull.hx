@@ -129,12 +129,7 @@ class Skull extends en.Mob {
                 var223 = this.cx + this.xr;
                 var groundY2: Float;
                 groundY2 = this.groundY;
-                var var43: LevelMap;
-                if (this._level == null) {
-                    var43 = null;
-                } else {
-                    var43 = this._level.map;
-                }
+                var var43: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var40: Int;
@@ -149,12 +144,7 @@ class Skull extends en.Mob {
                 var284 = this.cx + this.xr;
                 var ceilY2: Float;
                 ceilY2 = this.ceilY;
-                var var289: LevelMap;
-                if (this._level == null) {
-                    var289 = null;
-                } else {
-                    var289 = this._level.map;
-                }
+                var var289: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var297: Int;

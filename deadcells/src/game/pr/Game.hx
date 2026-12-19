@@ -171,12 +171,7 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function checkModsLoading(cm: Cinematic): Void {
-        var linesIgnored: Array<String>;
-        if (tool.mod.CDBManager.instance != null) {
-            linesIgnored = cast tool.mod.CDBManager.instance.linesIgnored;
-        } else {
-            linesIgnored = null;
-        }
+        var linesIgnored: Array<String> = (tool.mod.CDBManager.instance != null ? cast tool.mod.CDBManager.instance.linesIgnored : null);
         if (linesIgnored == null || linesIgnored.length == 0) {
             return;
         }
@@ -221,30 +216,15 @@ class Game extends Process implements hxbit.Serializable {
         var var21: Bool;
         if (!this.get_isInSubMode()) {
             var data2: tool.GameData = this.data;
-            var var5: Null<Int>;
-            if (data2.gameFlags.exists("shopMimicSpawned")) {
-                var5 = data2.gameFlags.get("shopMimicSpawned");
-            } else {
-                var5 = 0;
-            }
+            var var5: Null<Int> = (data2.gameFlags.exists("shopMimicSpawned") ? data2.gameFlags.get("shopMimicSpawned") : 0);
             var21 = var5 == 0;
         } else {
             var21 = false;
         }
         if (var21) {
             this.spawnMimicInNextLevel = false;
-            var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var11 = null;
-            } else {
-                var11 = Data.truelle.byId.get("UsableShopMimicBiomeDepth");
-            }
-            var usableBiomeDepth: Array<Float>;
-            if (var11 == null) {
-                usableBiomeDepth = null;
-            } else {
-                usableBiomeDepth = var11.value0;
-            }
+            var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("UsableShopMimicBiomeDepth"));
+            var usableBiomeDepth: Array<Float> = (var11 == null ? null : var11.value0);
             this.shopMimicBiomeDepth = Std.int(usableBiomeDepth[Std.random(usableBiomeDepth.length)]);
         }
     }
@@ -624,12 +604,7 @@ class Game extends Process implements hxbit.Serializable {
         if (var59) {
             var twitch2: tool.TwitchIrc = this.twitch;
             var var63: String = GetText.inlineL113(Lang.t, "Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.", null);
-            var var64: String;
-            if (twitch2.mainChannel == null) {
-                var64 = "__main";
-            } else {
-                var64 = twitch2.mainChannel;
-            }
+            var var64: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
             twitch2.sendMessage(var64, var63);
         }
     }
@@ -716,12 +691,7 @@ class Game extends Process implements hxbit.Serializable {
                     twitch2 = this.twitch;
                     var var152: String;
                     var152 = GetText.inlineL113(Lang.t, "::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)", { _user: chicken.displayName });
-                    var var154: String;
-                    if (twitch2.mainChannel == null) {
-                        var154 = "__main";
-                    } else {
-                        var154 = twitch2.mainChannel;
-                    }
+                    var var154: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
                     twitch2.sendMessage(var154, var152);
                     this.log.twitch(GetText.inlineL113(Lang.t, "::user:: a choisi de ne plus être Poulet, un nouveau vote a été lancé.", { _user: chicken.displayName }), null, 16711680, Assets.getItem("Flask1"));
                     this.banCurrentChicken();
@@ -759,12 +729,7 @@ class Game extends Process implements hxbit.Serializable {
             var langT: GetText = Lang.t;
             var dataTwitchBossDisplayName: String = this.data.twitchBossDisplayName;
             var var12: CdInst = this.cd._getCdObject(251658240);
-            var var13: Float;
-            if (var12 == null) {
-                var13 = 0.0;
-            } else {
-                var13 = var12.frames;
-            }
+            var var13: Float = (var12 == null ? 0.0 : var12.frames);
             var var71: Float = var13 / this.cd.baseFps + 1.0;
             var var7: Int;
             var var17: Int;
@@ -829,12 +794,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (!var25) {
                     var twitch2: tool.TwitchIrc;
                     twitch2 = this.twitch;
-                    var var116: String;
-                    if (twitch2.mainChannel == null) {
-                        var116 = "__main";
-                    } else {
-                        var116 = twitch2.mainChannel;
-                    }
+                    var var116: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
                     twitch2.sendMessage(var116, errorMessage);
                 }
             }
@@ -1854,12 +1814,7 @@ class Game extends Process implements hxbit.Serializable {
                             } else {
                                 var56 = Data.truelle.byId.get("TwitchBossRainDmg");
                             }
-                            var var62: Array<Float>;
-                            if (var56 == null) {
-                                var62 = null;
-                            } else {
-                                var62 = var56.value0;
-                            }
+                            var var62: Array<Float> = (var56 == null ? null : var56.value0);
                             var curLevelMap2: LevelMap;
                             curLevelMap2 = this.curLevel.map;
                             mobDmgTier3 = curLevelMap2.mobDmgTier;
@@ -2007,12 +1962,7 @@ class Game extends Process implements hxbit.Serializable {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
         var get4: tool.Cooldown.CdInst = this.hero.cd.fastCheck.get(826277888);
-        var var110: Float;
-        if (get4 == null) {
-            var110 = 0.0;
-        } else {
-            var110 = get4.frames;
-        }
+        var var110: Float = (get4 == null ? 0.0 : get4.frames);
         var var123: Float = Math.ffloor((var110 / this.hero.cd.baseFps + 10.0) * heroCd3.baseFps * 1000.0) / 1000.0;
         var get5: tool.Cooldown.CdInst = heroCd2.fastCheck.get(824180736);
         if (get5 != null && var123 < get5.frames && false) {
@@ -2047,19 +1997,9 @@ class Game extends Process implements hxbit.Serializable {
 
     public function banCurrentChicken(): Void {
         var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-        var user: String;
-        if (current == null) {
-            user = null;
-        } else {
-            user = current.userNick;
-        }
+        var user: String = (current == null ? null : current.userNick);
         var current2: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-        var var5: String;
-        if (current2 == null) {
-            var5 = null;
-        } else {
-            var5 = current2.userNick;
-        }
+        var var5: String = (current2 == null ? null : current2.userNick);
         if (var5 == null) {
             return;
         }
@@ -2735,15 +2675,10 @@ class Game extends Process implements hxbit.Serializable {
                 }
                 this.delayer.addS(null, function(): Void {
 
-        var var38: String;
         var log2: LogManager = this.log;
         var gPModeDesc: String = Lang.getGPModeDesc(this.gameplayMods[i]);
         var var33: GameplayMod = this.gameplayMods[i];
-        if (var33 == this.nextTwitchGameplayMod) {
-            var38 = GetText.inlineL113(Lang.t, "Modification votée par vos spectateurs", null);
-        } else {
-            var38 = null;
-        }
+        var var38: String = (var33 == this.nextTwitchGameplayMod ? GetText.inlineL113(Lang.t, "Modification votée par vos spectateurs", null) : null);
         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("TwitchGameplayMod");
         log2.twitch(gPModeDesc, var38, 8507318, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
     
@@ -3277,15 +3212,10 @@ class Game extends Process implements hxbit.Serializable {
                     throw 'cannot bind onComplete(${247463936}): cooldown ${247463936} isn\'t running';
                 }
                 var192 = function(): Tween {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.curLevel.scroller.vhsHShift;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.curLevel.scroller.vhsHShift = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, 0.8, 0.0, 350.0);
@@ -3610,12 +3540,7 @@ class Game extends Process implements hxbit.Serializable {
             if (unlocked) {
                 var userStory: tool.StoryManager;
                 userStory = this.user.story;
-                var var115: Null<Int>;
-                if (userStory.counters.exists("killedDookuBeast")) {
-                    var115 = userStory.counters.get("killedDookuBeast");
-                } else {
-                    var115 = 0;
-                }
+                var var115: Null<Int> = (userStory.counters.exists("killedDookuBeast") ? userStory.counters.get("killedDookuBeast") : 0);
                 unlocked = var115 == 1;
             } else {
                 unlocked = false;
@@ -3681,12 +3606,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             var get2: tool.Cooldown.CdInst;
             get2 = pet2.cd.fastCheck.get(230686720);
-            var var31: Float;
-            if (get2 == null) {
-                var31 = 0.0;
-            } else {
-                var31 = get2.frames;
-            }
+            var var31: Float = (get2 == null ? 0.0 : get2.frames);
             buffed = var31 / pet2.cd.baseFps;
             oldCd = skill.framesToSec(skill.coolDownF);
             savedStates.push({ skill: skill, item: item, buffed: buffed, oldCd: oldCd });
@@ -4082,48 +4002,23 @@ class Game extends Process implements hxbit.Serializable {
     public override function onResize(): Void {
         super.onResize();
         var ctrap2: h2d.Interactive = this.ctrap;
-        var var34: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var34 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var34 = hxd.Window.getInstance().get_width();
-        }
+        var var34: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         ctrap2.posChanged = true;
         ctrap2.scaleX = var34;
         var ctrap3: h2d.Interactive = this.ctrap;
-        var var40: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var40 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var40 = hxd.Window.getInstance().get_height();
-        }
+        var var40: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         ctrap3.posChanged = true;
         ctrap3.scaleY = var40;
         for (e in this.outlines) {
-            var var50: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var50 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var50 = hxd.Window.getInstance().get_width();
-            }
-            var var55: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var55 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var55 = hxd.Window.getInstance().get_height();
-            }
+            var var50: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var var55: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             e.posChanged = true;
             e.x = var50 * 0.5;
             e.posChanged = true;
             e.y = var55 * 0.5;
             var eScaleX: Float;
             eScaleX = e.scaleX;
-            var var69: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var69 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var69 = hxd.Window.getInstance().get_width();
-            }
+            var var69: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var23: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData;
@@ -4170,12 +4065,7 @@ class Game extends Process implements hxbit.Serializable {
             e.scaleX = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * var69 / e.rawTile.width;
             var eScaleY: Float;
             eScaleY = e.scaleY;
-            var var156: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var156 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var156 = hxd.Window.getInstance().get_height();
-            }
+            var var156: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var177: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData2: FrameData;
@@ -4500,12 +4390,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var chicken: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
         var banned: Bool = chicken == null || cast(this.data.twitchBans.get(chicken.userNick), Bool);
-        var newChickenUsername: String;
-        if (chicken != null && !chicken.destroyed && !banned) {
-            newChickenUsername = chicken.userNick;
-        } else {
-            newChickenUsername = "";
-        }
+        var newChickenUsername: String = (chicken != null && !chicken.destroyed && !banned ? chicken.userNick : "");
         if (forced || this.lastChickenUpdate != newChickenUsername) {
             this.lastChickenUpdate = newChickenUsername;
             this.twitchServerSocket.sendMessage("chickenUpdate", haxe.format.JsonPrinter.print({ id: this.lastChickenUpdate }, null, null));
@@ -4542,12 +4427,7 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             thereIsBoss = false;
         }
-        var newBossName: String;
-        if (thereIsBoss) {
-            newBossName = this.data.twitchBossUser;
-        } else {
-            newBossName = "";
-        }
+        var newBossName: String = (thereIsBoss ? this.data.twitchBossUser : "");
         if (forced || this.lastBossUpdate != newBossName) {
             this.lastBossUpdate = newBossName;
             this.twitchServerSocket.sendMessage("bossUpdate", haxe.format.JsonPrinter.print({ id: this.lastBossUpdate }, null, null));
@@ -4904,12 +4784,7 @@ class Game extends Process implements hxbit.Serializable {
             e.alpha = eAlpha + var80 * 0.15;
             var eScaleX: Float;
             eScaleX = e.scaleX;
-            var var88: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var88 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var88 = hxd.Window.getInstance().get_width();
-            }
+            var var88: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var28: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData;
@@ -4956,12 +4831,7 @@ class Game extends Process implements hxbit.Serializable {
             sx = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * var88 / e.rawTile.width;
             var eScaleY: Float;
             eScaleY = e.scaleY;
-            var var173: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var173 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var173 = hxd.Window.getInstance().get_height();
-            }
+            var var173: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var193: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData2: FrameData;
@@ -5050,44 +4920,19 @@ class Game extends Process implements hxbit.Serializable {
             var r: Float = (var330 < 0.0 ? 0.0 : (var330 > 1.0 ? 1.0 : var330));
             for (e1 in this.darkness) {
                 e1.set_visible(true);
-                var var345: Int;
-                if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var345 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var345 = hxd.Window.getInstance().get_width();
-                }
+                var var345: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 e1.posChanged = true;
                 e1.x = var345 * 0.5;
-                var var355: Int;
-                if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                    var355 = Process.CUSTOM_STAGE_HEIGHT;
-                } else {
-                    var355 = hxd.Window.getInstance().get_height();
-                }
+                var var355: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 e1.posChanged = true;
                 e1.y = var355 * 0.5;
-                var var365: Int;
-                if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var365 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var365 = hxd.Window.getInstance().get_width();
-                }
+                var var365: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var var367: Float;
                 var367 = var365;
-                var var372: Int;
-                if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                    var372 = Process.CUSTOM_STAGE_HEIGHT;
-                } else {
-                    var372 = hxd.Window.getInstance().get_height();
-                }
+                var var372: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 var var374: Float;
                 var374 = var372;
-                var var376: Float;
-                if (var374 < var367) {
-                    var376 = var367;
-                } else {
-                    var376 = var374;
-                }
+                var var376: Float = (var374 < var367 ? var367 : var374);
                 var var386: Float;
                 var386 = 1.3 * var376 / e1.tile.width + (1.0 - r) * 0.5;
                 var var392: Float;
@@ -5127,19 +4972,9 @@ class Game extends Process implements hxbit.Serializable {
             var listenerPosition: h3d.Vector = listener.position;
             var hero4: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
-            var var452: Float;
-            if (hero4.spr != null) {
-                var452 = hero4.spr.x;
-            } else {
-                var452 = (hero4.cx + hero4.xr) * 24.0;
-            }
+            var var452: Float = (hero4.spr != null ? hero4.spr.x : (hero4.cx + hero4.xr) * 24.0);
             listenerPosition.x = var452 / 24.0;
-            var var462: Float;
-            if (hero3.spr != null) {
-                var462 = hero3.spr.y;
-            } else {
-                var462 = (hero3.cy + hero3.yr) * 24.0;
-            }
+            var var462: Float = (hero3.spr != null ? hero3.spr.y : (hero3.cy + hero3.yr) * 24.0);
             listenerPosition.y = (var462 - this.hero.hei) / 24.0;
             listenerPosition.z = 16.0;
             listenerPosition.w = 1.0;

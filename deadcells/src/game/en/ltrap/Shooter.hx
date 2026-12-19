@@ -15,12 +15,7 @@ class Shooter extends en.LevelTrap {
 
     public function new(lvl: pr.Level, x: Int, y: Int, shootAng: Float, coolDown: Null<Float>) {
         super(lvl, x, y);
-        var var10: Float;
-        if (coolDown == null) {
-            var10 = cast 1;
-        } else {
-            var10 = cast(coolDown, Float);
-        }
+        var var10: Float = (coolDown == null ? cast 1 : cast(coolDown, Float));
         this.coolDown = var10;
         this.shootAng = shootAng;
         super.set_team(this._level.teamMob);
@@ -29,12 +24,7 @@ class Shooter extends en.LevelTrap {
         var sx: Float = this.cx;
         var sy: Float = this.cy;
         while (true) {
-            var var14: LevelMap;
-            if (this._level == null) {
-                var14 = null;
-            } else {
-                var14 = this._level.map;
-            }
+            var var14: LevelMap = (this._level == null ? null : this._level.map);
             var var32: Int = Std.int(sx + Math.cos(shootAng));
             var var9: Int = Std.int(sy + Math.sin(shootAng));
             var var13: Bool = var32 < 0 || var32 >= var14.wid || var9 < 0 || var9 >= var14.hei || var14.collisions[var32 + var9 * var14.wid] & 1 != 0;
@@ -85,12 +75,7 @@ class Shooter extends en.LevelTrap {
                 }
                 var var102: Float;
                 var102 = var79 * var85;
-                var var116: Float;
-                if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
-                    var116 = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0)));
-                } else {
-                    var116 = var102;
-                }
+                var var116: Float = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) : var102);
                 var76 = var116;
             }
         } else {

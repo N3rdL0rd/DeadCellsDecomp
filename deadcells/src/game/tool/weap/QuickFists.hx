@@ -823,12 +823,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                             if (var50 != String) {
                                 dmg = 0.0;
                             } else {
-                                var var60: String;
-                                if (propsPower == null) {
-                                    var60 = null;
-                                } else {
-                                    var60 = Std.string(propsPower);
-                                }
+                                var var60: String = (propsPower == null ? null : Std.string(propsPower));
                                 dmg = cast(Std.parseInt("0x" + var60.substr(1, 999)), Int);
                             }
                         } else {
@@ -849,12 +844,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                                     }
                                     var var201: Float;
                                     var201 = var177 * var184;
-                                    var var214: Float;
-                                    if (Type.typeof(var53[0]) == Type.ValueType.TInt) {
-                                        var214 = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0)));
-                                    } else {
-                                        var214 = var201;
-                                    }
+                                    var var214: Float = (Type.typeof(var53[0]) == Type.ValueType.TInt ? Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) : var201);
                                     dmg = var214;
                                 } else {
                                     dmg = var53[0];

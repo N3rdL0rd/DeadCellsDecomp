@@ -666,12 +666,7 @@ class Cemetery extends BiomeDisp {
                 wid2 = lmap2.wid;
                 var var21: Int;
                 var21 = cx + cy * wid2;
-                var c: Int;
-                if ((cx + cy * wid2 : UInt) >= (collisions2.length : UInt)) {
-                    c = 0;
-                } else {
-                    c = collisions2[var21];
-                }
+                var c: Int = ((cx + cy * wid2 : UInt) >= (collisions2.length : UInt) ? 0 : collisions2[var21]);
                 if (c & 2 != 0 && c & 8 == 0) {
                     stack.push(cy);
                     break;

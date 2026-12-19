@@ -28,12 +28,7 @@ class GardenerSeed extends en.Interactive {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var var13: LevelMap;
-        if (this._level == null) {
-            var13 = null;
-        } else {
-            var13 = this._level.map;
-        }
+        var var13: LevelMap = (this._level == null ? null : this._level.map);
         this.inWall = cx < 0 || cx >= var13.wid || cy < 0 || cy >= var13.hei || var13.collisions[cx + cy * var13.wid] & 1 != 0;
     }
 
@@ -52,12 +47,7 @@ class GardenerSeed extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var54: LibGroup;
-            if (groupName2 == null) {
-                var54 = lib2.currentGroup;
-            } else {
-                var54 = lib2.groups.get(groupName2);
-            }
+            var var54: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var59: Int = (var17 == null ? Std.random : var17)(var54.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -92,29 +82,14 @@ class GardenerSeed extends en.Interactive {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var83: LibGroup;
-                if (groupName3 == null) {
-                    var83 = lib4.currentGroup;
-                } else {
-                    var83 = lib4.groups.get(groupName3);
-                }
+                var var83: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var83;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var87: LibGroup;
-                if (groupName4 == null) {
-                    var87 = lib3.currentGroup;
-                } else {
-                    var87 = lib3.groups.get(groupName4);
-                }
-                var var90: FrameData;
-                if (var87 == null) {
-                    var90 = null;
-                } else {
-                    var90 = var87.frames[var59];
-                }
+                var var87: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var90: FrameData = (var87 == null ? null : var87.frames[var59]);
                 spr2.frameData = var90;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var59)';
@@ -176,12 +151,7 @@ class GardenerSeed extends en.Interactive {
     public override function fixedUpdate(): Void {
         var var25: Bool;
         if (this.inWall) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);
@@ -232,19 +202,9 @@ class GardenerSeed extends en.Interactive {
         }
         var var30: Bool;
         if (this._level != null) {
-            var var20: LevelMap;
-            if (this._level == null) {
-                var20 = null;
-            } else {
-                var20 = this._level.map;
-            }
+            var var20: LevelMap = (this._level == null ? null : this._level.map);
             if (var20 != null) {
-                var var58: LevelMap;
-                if (this._level == null) {
-                    var58 = null;
-                } else {
-                    var58 = this._level.map;
-                }
+                var var58: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var61: Int;
@@ -255,12 +215,7 @@ class GardenerSeed extends en.Interactive {
                 if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var24: LevelMap;
-                    if (this._level == null) {
-                        var24 = null;
-                    } else {
-                        var24 = this._level.map;
-                    }
+                    var var24: LevelMap = (this._level == null ? null : this._level.map);
                     var10 = var24.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var10 && this.dy == 0.0) {
                         var30 = true;

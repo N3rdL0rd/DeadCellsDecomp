@@ -210,12 +210,7 @@ class TwitchChest extends en.Interactive {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
-        var var67: LevelMap;
-        if (this._level == null) {
-            var67 = null;
-        } else {
-            var67 = this._level.map;
-        }
+        var var67: LevelMap = (this._level == null ? null : this._level.map);
         var var237: Float = var67.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = var237 * 24.0;
         this.godRays.a = 1.0;
@@ -397,12 +392,7 @@ class TwitchChest extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var41: Float = this.cx + this.xr;
         var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var54: Int;
-        if (gameHero == null) {
-            var54 = this.dir;
-        } else {
-            var54 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var54: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         fx2.stoneHit(var41 * 24.0, var53, -var54, 13339258);
     }
 
@@ -530,12 +520,7 @@ class TwitchChest extends en.Interactive {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var28 = false;
                 } else {
-                    var var27: LevelMap;
-                    if (this._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = this._level.map;
-                    }
+                    var var27: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -606,12 +591,7 @@ class TwitchChest extends en.Interactive {
                         var39 = var167;
                         var var40: Int;
                         var40 = var180;
-                        var var183: LevelMap;
-                        if (this._level == null) {
-                            var183 = null;
-                        } else {
-                            var183 = this._level.map;
-                        }
+                        var var183: LevelMap = (this._level == null ? null : this._level.map);
                         var var31: LevelMap;
                         var var46: Bool;
                         if (var145 >= 0 && var145 < var183.wid && var158 >= 0 && var158 < var183.hei) {
@@ -681,12 +661,7 @@ class TwitchChest extends en.Interactive {
                         }
                         var var49: Bool;
                         if (!var46) {
-                            var var269: LevelMap;
-                            if (this._level == null) {
-                                var269 = null;
-                            } else {
-                                var269 = this._level.map;
-                            }
+                            var var269: LevelMap = (this._level == null ? null : this._level.map);
                             var var271: Int;
                             var271 = cast(null, Int);
                             var wid6: Int;
@@ -699,12 +674,7 @@ class TwitchChest extends en.Interactive {
                                 var var50: SpotFlags;
                                 var50 = var269.fastSpots[var274];
                                 if (var50 != null) {
-                                    var var279: Int;
-                                    if (var271 > 31) {
-                                        var279 = var50.high;
-                                    } else {
-                                        var279 = var50.low;
-                                    }
+                                    var var279: Int = (var271 > 31 ? var50.high : var50.low);
                                     var49 = var279 & 1 << var271 != 0;
                                 } else {
                                     var49 = false;
@@ -715,12 +685,7 @@ class TwitchChest extends en.Interactive {
                         }
                         var var395: Bool;
                         if (var49) {
-                            var var285: LevelMap;
-                            if (this._level == null) {
-                                var285 = null;
-                            } else {
-                                var285 = this._level.map;
-                            }
+                            var var285: LevelMap = (this._level == null ? null : this._level.map);
                             var var44: LevelMap;
                             var var53: Bool;
                             if (var167 >= 0 && var167 < var285.wid && var180 >= 0 && var180 < var285.hei) {
@@ -790,12 +755,7 @@ class TwitchChest extends en.Interactive {
                             }
                             var var54: Bool;
                             if (!var53) {
-                                var var376: LevelMap;
-                                if (this._level == null) {
-                                    var376 = null;
-                                } else {
-                                    var376 = this._level.map;
-                                }
+                                var var376: LevelMap = (this._level == null ? null : this._level.map);
                                 var var378: Int;
                                 var378 = cast(null, Int);
                                 var wid9: Int;
@@ -808,12 +768,7 @@ class TwitchChest extends en.Interactive {
                                     var var386: SpotFlags;
                                     var386 = var376.fastSpots[var381];
                                     if (var386 != null) {
-                                        var var390: Int;
-                                        if (var378 > 31) {
-                                            var390 = var386.high;
-                                        } else {
-                                            var390 = var386.low;
-                                        }
+                                        var var390: Int = (var378 > 31 ? var386.high : var386.low);
                                         var54 = var390 & 1 << var378 != 0;
                                     } else {
                                         var54 = false;
@@ -873,12 +828,7 @@ class TwitchChest extends en.Interactive {
                                 var var61: Int;
                                 var61 = var39 + 1;
                                 for (var416 in var181...var61) {
-                                    var var418: LevelMap;
-                                    if (this._level == null) {
-                                        var418 = null;
-                                    } else {
-                                        var418 = this._level.map;
-                                    }
+                                    var var418: LevelMap = (this._level == null ? null : this._level.map);
                                     var var451: LevelMap;
                                     var var67: Bool;
                                     if (var58 >= 0 && var58 < var418.wid && var416 >= 0 && var416 < var418.hei) {
@@ -948,12 +898,7 @@ class TwitchChest extends en.Interactive {
                                     }
                                     var var69: Bool;
                                     if (!var67) {
-                                        var var505: LevelMap;
-                                        if (this._level == null) {
-                                            var505 = null;
-                                        } else {
-                                            var505 = this._level.map;
-                                        }
+                                        var var505: LevelMap = (this._level == null ? null : this._level.map);
                                         var var507: Int;
                                         var507 = cast(null, Int);
                                         var wid11: Int;
@@ -966,12 +911,7 @@ class TwitchChest extends en.Interactive {
                                             var var515: SpotFlags;
                                             var515 = var505.fastSpots[var510];
                                             if (var515 != null) {
-                                                var var519: Int;
-                                                if (var507 > 31) {
-                                                    var519 = var515.high;
-                                                } else {
-                                                    var519 = var515.low;
-                                                }
+                                                var var519: Int = (var507 > 31 ? var515.high : var515.low);
                                                 var69 = var519 & 1 << var507 != 0;
                                             } else {
                                                 var69 = false;
@@ -996,12 +936,7 @@ class TwitchChest extends en.Interactive {
                                 var var531: Int;
                                 var531 = var39 + 1;
                                 for (var532 in var181...var531) {
-                                    var var534: LevelMap;
-                                    if (this._level == null) {
-                                        var534 = null;
-                                    } else {
-                                        var534 = this._level.map;
-                                    }
+                                    var var534: LevelMap = (this._level == null ? null : this._level.map);
                                     var var570: LevelMap;
                                     var var625: Bool;
                                     if (var532 >= 0 && var532 < var534.wid && var58 >= 0 && var58 < var534.hei) {
@@ -1071,12 +1006,7 @@ class TwitchChest extends en.Interactive {
                                     }
                                     var var635: Bool;
                                     if (!var625) {
-                                        var var627: LevelMap;
-                                        if (this._level == null) {
-                                            var627 = null;
-                                        } else {
-                                            var627 = this._level.map;
-                                        }
+                                        var var627: LevelMap = (this._level == null ? null : this._level.map);
                                         var var629: Int;
                                         var629 = cast(null, Int);
                                         var wid14: Int;
@@ -1089,12 +1019,7 @@ class TwitchChest extends en.Interactive {
                                             var var638: SpotFlags;
                                             var638 = var627.fastSpots[var632];
                                             if (var638 != null) {
-                                                var var642: Int;
-                                                if (var629 > 31) {
-                                                    var642 = var638.high;
-                                                } else {
-                                                    var642 = var638.low;
-                                                }
+                                                var var642: Int = (var629 > 31 ? var638.high : var638.low);
                                                 var635 = var642 & 1 << var629 != 0;
                                             } else {
                                                 var635 = false;
@@ -1127,12 +1052,7 @@ class TwitchChest extends en.Interactive {
                         var654 = var167;
                         var var655: Int;
                         var655 = var180;
-                        var var70: ((Int, Int) -> Bool);
-                        if (false) {
-                            var70 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var70 = this.isPositionEmpty;
-                        }
+                        var var70: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var70(var145, var158) && var70(var167, var180)) {
                             var var659: Int;
                             var659 = var180 - var158;
@@ -1337,12 +1257,7 @@ class TwitchChest extends en.Interactive {
                 }
                 var12 = Math.sqrt(var39);
             }
-            var var66: Float;
-            if (d < var12 - 1.0) {
-                var66 = d;
-            } else {
-                var66 = var12 - 1.0;
-            }
+            var var66: Float = (d < var12 - 1.0 ? d : var12 - 1.0);
             d = var66;
         }
         var var70: Float = 1.0 - d / 9.0;

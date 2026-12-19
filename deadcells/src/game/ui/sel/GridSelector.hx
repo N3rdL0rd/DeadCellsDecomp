@@ -128,12 +128,7 @@ class GridSelector extends Process {
     }
 
     public function get_maxPixelHei(): Int {
-        var var8: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var8 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var8 = hxd.Window.getInstance().get_height();
-        }
+        var var8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         return Std.int(var8 * 0.6);
     }
 
@@ -348,20 +343,10 @@ class GridSelector extends Process {
                 finalY = y;
             }
         }
-        var tweenTime: Float;
-        if (this.disableNextScrollTween) {
-            tweenTime = 0.0;
-        } else {
-            tweenTime = this.scrollTweenTime;
-        }
+        var tweenTime: Float = (this.disableNextScrollTween ? 0.0 : this.scrollTweenTime);
         var tw2: Tweenie = this.tw;
         var var25: (Void -> Dynamic) = () -> this.wrapperItem.y;
-        var var63: (Void -> Float);
-        if (var25 == null) {
-            var63 = null;
-        } else {
-            var63 = () -> cast(var25(), Float);
-        }
+        var var63: (Void -> Float) = (var25 == null ? null : () -> cast(var25(), Float));
         var var26: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0WrapperItem: h2d.Object<Dynamic> = this.wrapperItem;
         arg0WrapperItem.posChanged = true;
@@ -382,12 +367,7 @@ class GridSelector extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var var93: Float = (boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * scrollerRatio;
         var var94: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var95: (Void -> Float);
-        if (var94 == null) {
-            var95 = null;
-        } else {
-            var95 = () -> cast(var94(), Float);
-        }
+        var var95: (Void -> Float) = (var94 == null ? null : () -> cast(var94(), Float));
         var var96: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -531,12 +511,7 @@ class GridSelector extends Process {
         var var277: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
         var var280: Float = bounds.yMax - bounds.yMin;
-        var scrollerHeight: Float;
-        if (var277 < var280) {
-            scrollerHeight = var277;
-        } else {
-            scrollerHeight = var280;
-        }
+        var scrollerHeight: Float = (var277 < var280 ? var277 : var280);
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;
         var var289: Float = Std.int(this.get_pixelScale() * 5.0);
@@ -561,18 +536,8 @@ class GridSelector extends Process {
         sliderScroller3.y = this.boxScroller.y;
         this.title.onResize();
         var title2: Text = this.title;
-        var var321: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var321 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var321 = hxd.Window.getInstance().get_width();
-        }
-        var var326: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var326 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var326 = hxd.Window.getInstance().get_height();
-        }
+        var var321: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var var326: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         title2.posChanged = true;
         title2.x = var321 / 2.0;
         title2.posChanged = true;
@@ -586,19 +551,9 @@ class GridSelector extends Process {
     public function setMainFlowPos(): Void {
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var15: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var15 = hxd.Window.getInstance().get_width();
-        }
+        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var20: Float = var15 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var25: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var25 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var25 = hxd.Window.getInstance().get_height();
-        }
+        var var25: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var25 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
         mainFlow2.posChanged = true;
         mainFlow2.x = var20;
@@ -665,12 +620,7 @@ class GridSelector extends Process {
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
                     var var97: Int;
                     var97 = parent2.get_bindings().primary[14];
-                    var var105: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var97 >= 0) {
-                        var105 = hxd.Key.isPressed(var97);
-                    } else {
-                        var105 = false;
-                    }
+                    var var105: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var97 >= 0 ? hxd.Key.isPressed(var97) : false);
                     var var28: Bool;
                     if (!var105) {
                         var var109: Int;
@@ -686,12 +636,7 @@ class GridSelector extends Process {
                     if (!var28) {
                         var var121: Int;
                         var121 = parent2.get_bindings().third[14];
-                        var var30: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var121 >= 0) {
-                            var30 = hxd.Key.isPressed(var121);
-                        } else {
-                            var30 = false;
-                        }
+                        var var30: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var121 >= 0 ? hxd.Key.isPressed(var121) : false);
                         var131 = var30;
                     } else {
                         var131 = true;
@@ -717,12 +662,7 @@ class GridSelector extends Process {
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
                     var var178: Int;
                     var178 = parent3.get_bindings().primary[16];
-                    var var188: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var178 >= 0) {
-                        var188 = hxd.Key.isPressed(var178);
-                    } else {
-                        var188 = false;
-                    }
+                    var var188: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var178 >= 0 ? hxd.Key.isPressed(var178) : false);
                     var var202: Bool;
                     if (!var188) {
                         var var192: Int;
@@ -738,12 +678,7 @@ class GridSelector extends Process {
                     if (!var202) {
                         var var206: Int;
                         var206 = parent3.get_bindings().third[16];
-                        var var31: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var206 >= 0) {
-                            var31 = hxd.Key.isPressed(var206);
-                        } else {
-                            var31 = false;
-                        }
+                        var var31: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var206 >= 0 ? hxd.Key.isPressed(var206) : false);
                         var216 = var31;
                     } else {
                         var216 = true;
@@ -776,12 +711,7 @@ class GridSelector extends Process {
             if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
                 var var71: Int;
                 var71 = parent2.get_bindings().primary[act];
-                var var79: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0) {
-                    var79 = hxd.Key.isPressed(var71);
-                } else {
-                    var79 = false;
-                }
+                var var79: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0 ? hxd.Key.isPressed(var71) : false);
                 var var23: Bool;
                 if (!var79) {
                     var var83: Int;
@@ -797,12 +727,7 @@ class GridSelector extends Process {
                 if (!var23) {
                     var var95: Int;
                     var95 = parent2.get_bindings().third[act];
-                    var var25: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0) {
-                        var25 = hxd.Key.isPressed(var95);
-                    } else {
-                        var25 = false;
-                    }
+                    var var25: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0 ? hxd.Key.isPressed(var95) : false);
                     var105 = var25;
                 } else {
                     var105 = true;
@@ -823,12 +748,7 @@ class GridSelector extends Process {
             if (!parent3.padIsDown(parent3.get_bindings().padA[act]) && !parent3.padIsDown(parent3.get_bindings().padB[act]) && !parent3.padIsDown(parent3.get_bindings().padC[act])) {
                 var var165: Int;
                 var165 = parent3.get_bindings().primary[act];
-                var var175: Bool;
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
-                    var175 = hxd.Key.isDown(var165);
-                } else {
-                    var175 = false;
-                }
+                var var175: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0 ? hxd.Key.isDown(var165) : false);
                 var var189: Bool;
                 if (!var175) {
                     var var179: Int;

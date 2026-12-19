@@ -50,12 +50,7 @@ class SmallBlacksmith extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var6: User;
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.game.user;
-        }
+        var var6: User = (this._level == null ? null : this._level.game.user);
         var6.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 2, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.cd.fastCheck.exists(1019215872)) {
@@ -69,12 +64,7 @@ class SmallBlacksmith extends en.inter.Npc {
             if (this._level == null) {
                 var26 = null;
             } else {
-                var var27: LevelMap;
-                if (this._level == null) {
-                    var27 = null;
-                } else {
-                    var27 = this._level.map;
-                }
+                var var27: LevelMap = (this._level == null ? null : this._level.map);
                 var26 = var27.getRoomAt(this.cx, this.cy);
             }
             if (var26.rType != "Blacksmith") {
@@ -127,12 +117,7 @@ class SmallBlacksmith extends en.inter.Npc {
             if (!Std.is(gameHero, en.inter.Door) && !Std.is(gameHero, en.active.EtheralDoorSocle)) {
                 var17 = false;
             } else {
-                var var16: LevelMap;
-                if (this._level == null) {
-                    var16 = null;
-                } else {
-                    var16 = this._level.map;
-                }
+                var var16: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero.cx;
                 var cy2: Int;
@@ -160,12 +145,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var34 = var125;
                     var var35: Int;
                     var35 = var136;
-                    var var139: LevelMap;
-                    if (this._level == null) {
-                        var139 = null;
-                    } else {
-                        var139 = this._level.map;
-                    }
+                    var var139: LevelMap = (this._level == null ? null : this._level.map);
                     var var20: LevelMap;
                     var var41: Bool;
                     if (var110 >= 0 && var110 < var139.wid && var116 >= 0 && var116 < var139.hei) {
@@ -221,12 +201,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var225: LevelMap;
-                        if (this._level == null) {
-                            var225 = null;
-                        } else {
-                            var225 = this._level.map;
-                        }
+                        var var225: LevelMap = (this._level == null ? null : this._level.map);
                         var var227: Int;
                         var227 = cast(null, Int);
                         var var230: Int;
@@ -237,12 +212,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var45: SpotFlags;
                             var45 = var225.fastSpots[var230];
                             if (var45 != null) {
-                                var var235: Int;
-                                if (var227 > 31) {
-                                    var235 = var45.high;
-                                } else {
-                                    var235 = var45.low;
-                                }
+                                var var235: Int = (var227 > 31 ? var45.high : var45.low);
                                 var44 = var235 & 1 << var227 != 0;
                             } else {
                                 var44 = false;
@@ -253,12 +223,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var var351: Bool;
                     if (var44) {
-                        var var241: LevelMap;
-                        if (this._level == null) {
-                            var241 = null;
-                        } else {
-                            var241 = this._level.map;
-                        }
+                        var var241: LevelMap = (this._level == null ? null : this._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var125 >= 0 && var125 < var241.wid && var136 >= 0 && var136 < var241.hei) {
@@ -314,12 +279,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var332: LevelMap;
-                            if (this._level == null) {
-                                var332 = null;
-                            } else {
-                                var332 = this._level.map;
-                            }
+                            var var332: LevelMap = (this._level == null ? null : this._level.map);
                             var var334: Int;
                             var334 = cast(null, Int);
                             var var337: Int;
@@ -330,12 +290,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 var var342: SpotFlags;
                                 var342 = var332.fastSpots[var337];
                                 if (var342 != null) {
-                                    var var346: Int;
-                                    if (var334 > 31) {
-                                        var346 = var342.high;
-                                    } else {
-                                        var346 = var342.low;
-                                    }
+                                    var var346: Int = (var334 > 31 ? var342.high : var342.low);
                                     var49 = var346 & 1 << var334 != 0;
                                 } else {
                                     var49 = false;
@@ -395,12 +350,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var56: Int;
                             var56 = var34 + 1;
                             for (var372 in var137...var56) {
-                                var var374: LevelMap;
-                                if (this._level == null) {
-                                    var374 = null;
-                                } else {
-                                    var374 = this._level.map;
-                                }
+                                var var374: LevelMap = (this._level == null ? null : this._level.map);
                                 var var407: LevelMap;
                                 var var413: Array<Int>;
                                 var var414: Int;
@@ -482,12 +432,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var461: LevelMap;
-                                    if (this._level == null) {
-                                        var461 = null;
-                                    } else {
-                                        var461 = this._level.map;
-                                    }
+                                    var var461: LevelMap = (this._level == null ? null : this._level.map);
                                     var var463: Int;
                                     var463 = cast(null, Int);
                                     var wid4: Int;
@@ -502,12 +447,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         var var471: SpotFlags;
                                         var471 = var461.fastSpots[var466];
                                         if (var471 != null) {
-                                            var var475: Int;
-                                            if (var463 > 31) {
-                                                var475 = var471.high;
-                                            } else {
-                                                var475 = var471.low;
-                                            }
+                                            var var475: Int = (var463 > 31 ? var471.high : var471.low);
                                             var64 = var475 & 1 << var463 != 0;
                                         } else {
                                             var64 = false;
@@ -532,12 +472,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var487: Int;
                             var487 = var34 + 1;
                             for (var488 in var137...var487) {
-                                var var490: LevelMap;
-                                if (this._level == null) {
-                                    var490 = null;
-                                } else {
-                                    var490 = this._level.map;
-                                }
+                                var var490: LevelMap = (this._level == null ? null : this._level.map);
                                 var var526: LevelMap;
                                 var var532: Array<Int>;
                                 var var533: Int;
@@ -619,12 +554,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var var591: Bool;
                                 if (!var581) {
-                                    var var583: LevelMap;
-                                    if (this._level == null) {
-                                        var583 = null;
-                                    } else {
-                                        var583 = this._level.map;
-                                    }
+                                    var var583: LevelMap = (this._level == null ? null : this._level.map);
                                     var var585: Int;
                                     var585 = cast(null, Int);
                                     var wid7: Int;
@@ -639,12 +569,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         var var594: SpotFlags;
                                         var594 = var583.fastSpots[var588];
                                         if (var594 != null) {
-                                            var var598: Int;
-                                            if (var585 > 31) {
-                                                var598 = var594.high;
-                                            } else {
-                                                var598 = var594.low;
-                                            }
+                                            var var598: Int = (var585 > 31 ? var594.high : var594.low);
                                             var591 = var598 & 1 << var585 != 0;
                                         } else {
                                             var591 = false;
@@ -677,12 +602,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var610 = var125;
                     var var611: Int;
                     var611 = var136;
-                    var var65: ((Int, Int) -> Bool);
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var65 = this.isPositionEmpty;
-                    }
+                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var65(var110, var116) && var65(var125, var136)) {
                         var var615: Int;
                         var615 = var136 - var116;
@@ -796,19 +716,9 @@ class SmallBlacksmith extends en.inter.Npc {
         if (var691) {
             var gameHero3: en.Hero = this._level.game.hero;
             if (gameHero3._level != null) {
-                var var697: LevelMap;
-                if (gameHero3._level == null) {
-                    var697 = null;
-                } else {
-                    var697 = gameHero3._level.map;
-                }
+                var var697: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
                 if (var697 != null) {
-                    var var700: LevelMap;
-                    if (gameHero3._level == null) {
-                        var700 = null;
-                    } else {
-                        var700 = gameHero3._level.map;
-                    }
+                    var var700: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
                     var cx3: Int;
                     cx3 = gameHero3.cx;
                     var var705: Int;
@@ -819,12 +729,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     if (cx3 < 0 || cx3 >= var700.wid || var705 < 0 || var705 >= var700.hei || var700.collisions[cx3 + var705 * var700.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = gameHero3.yr;
-                        var var725: LevelMap;
-                        if (gameHero3._level == null) {
-                            var725 = null;
-                        } else {
-                            var725 = gameHero3._level.map;
-                        }
+                        var var725: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
                         var28 = var725.getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr);
                         if (yr2 >= var28 && gameHero3.dy == 0.0) {
                             var757 = true;
@@ -884,12 +789,7 @@ class SmallBlacksmith extends en.inter.Npc {
             if (!Std.is(gameHero5, en.inter.Door) && !Std.is(gameHero5, en.active.EtheralDoorSocle)) {
                 var830 = false;
             } else {
-                var var810: LevelMap;
-                if (this._level == null) {
-                    var810 = null;
-                } else {
-                    var810 = this._level.map;
-                }
+                var var810: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = gameHero5.cx;
                 var cy3: Int;
@@ -916,12 +816,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var893 = var877;
                     var var894: Int;
                     var894 = var890;
-                    var var896: LevelMap;
-                    if (this._level == null) {
-                        var896 = null;
-                    } else {
-                        var896 = this._level.map;
-                    }
+                    var var896: LevelMap = (this._level == null ? null : this._level.map);
                     var var932: LevelMap;
                     var var987: Bool;
                     if (var855 >= 0 && var855 < var896.wid && var868 >= 0 && var868 < var896.hei) {
@@ -977,12 +872,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var var997: Bool;
                     if (!var987) {
-                        var var989: LevelMap;
-                        if (this._level == null) {
-                            var989 = null;
-                        } else {
-                            var989 = this._level.map;
-                        }
+                        var var989: LevelMap = (this._level == null ? null : this._level.map);
                         var var991: Int;
                         var991 = cast(null, Int);
                         var var994: Int;
@@ -993,12 +883,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var1000: SpotFlags;
                             var1000 = var989.fastSpots[var994];
                             if (var1000 != null) {
-                                var var1004: Int;
-                                if (var991 > 31) {
-                                    var1004 = var1000.high;
-                                } else {
-                                    var1004 = var1000.low;
-                                }
+                                var var1004: Int = (var991 > 31 ? var1000.high : var1000.low);
                                 var997 = var1004 & 1 << var991 != 0;
                             } else {
                                 var997 = false;
@@ -1009,12 +894,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     }
                     var var1123: Bool;
                     if (var997) {
-                        var var1010: LevelMap;
-                        if (this._level == null) {
-                            var1010 = null;
-                        } else {
-                            var1010 = this._level.map;
-                        }
+                        var var1010: LevelMap = (this._level == null ? null : this._level.map);
                         var var1046: LevelMap;
                         var var1101: Bool;
                         if (var877 >= 0 && var877 < var1010.wid && var890 >= 0 && var890 < var1010.hei) {
@@ -1070,12 +950,7 @@ class SmallBlacksmith extends en.inter.Npc {
                         }
                         var var1111: Bool;
                         if (!var1101) {
-                            var var1103: LevelMap;
-                            if (this._level == null) {
-                                var1103 = null;
-                            } else {
-                                var1103 = this._level.map;
-                            }
+                            var var1103: LevelMap = (this._level == null ? null : this._level.map);
                             var var1105: Int;
                             var1105 = cast(null, Int);
                             var var1108: Int;
@@ -1086,12 +961,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 var var1114: SpotFlags;
                                 var1114 = var1103.fastSpots[var1108];
                                 if (var1114 != null) {
-                                    var var1118: Int;
-                                    if (var1105 > 31) {
-                                        var1118 = var1114.high;
-                                    } else {
-                                        var1118 = var1114.low;
-                                    }
+                                    var var1118: Int = (var1105 > 31 ? var1114.high : var1114.low);
                                     var1111 = var1118 & 1 << var1105 != 0;
                                 } else {
                                     var1111 = false;
@@ -1151,12 +1021,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var1150: Int;
                             var1150 = var893 + 1;
                             for (var1151 in var891...var1150) {
-                                var var1153: LevelMap;
-                                if (this._level == null) {
-                                    var1153 = null;
-                                } else {
-                                    var1153 = this._level.map;
-                                }
+                                var var1153: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1189: LevelMap;
                                 var var1195: Array<Int>;
                                 var var1196: Int;
@@ -1238,12 +1103,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var var73: Bool;
                                 if (!var72) {
-                                    var var1245: LevelMap;
-                                    if (this._level == null) {
-                                        var1245 = null;
-                                    } else {
-                                        var1245 = this._level.map;
-                                    }
+                                    var var1245: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1247: Int;
                                     var1247 = cast(null, Int);
                                     var wid10: Int;
@@ -1258,12 +1118,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         var var1255: SpotFlags;
                                         var1255 = var1245.fastSpots[var1250];
                                         if (var1255 != null) {
-                                            var var1259: Int;
-                                            if (var1247 > 31) {
-                                                var1259 = var1255.high;
-                                            } else {
-                                                var1259 = var1255.low;
-                                            }
+                                            var var1259: Int = (var1247 > 31 ? var1255.high : var1255.low);
                                             var73 = var1259 & 1 << var1247 != 0;
                                         } else {
                                             var73 = false;
@@ -1288,12 +1143,7 @@ class SmallBlacksmith extends en.inter.Npc {
                             var var1271: Int;
                             var1271 = var893 + 1;
                             for (var1272 in var891...var1271) {
-                                var var1274: LevelMap;
-                                if (this._level == null) {
-                                    var1274 = null;
-                                } else {
-                                    var1274 = this._level.map;
-                                }
+                                var var1274: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1310: LevelMap;
                                 var var1316: Array<Int>;
                                 var var1317: Int;
@@ -1375,12 +1225,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                 }
                                 var var1375: Bool;
                                 if (!var1365) {
-                                    var var1367: LevelMap;
-                                    if (this._level == null) {
-                                        var1367 = null;
-                                    } else {
-                                        var1367 = this._level.map;
-                                    }
+                                    var var1367: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1369: Int;
                                     var1369 = cast(null, Int);
                                     var wid13: Int;
@@ -1395,12 +1240,7 @@ class SmallBlacksmith extends en.inter.Npc {
                                         var var1378: SpotFlags;
                                         var1378 = var1367.fastSpots[var1372];
                                         if (var1378 != null) {
-                                            var var1382: Int;
-                                            if (var1369 > 31) {
-                                                var1382 = var1378.high;
-                                            } else {
-                                                var1382 = var1378.low;
-                                            }
+                                            var var1382: Int = (var1369 > 31 ? var1378.high : var1378.low);
                                             var1375 = var1382 & 1 << var1369 != 0;
                                         } else {
                                             var1375 = false;
@@ -1433,12 +1273,7 @@ class SmallBlacksmith extends en.inter.Npc {
                     var1394 = var877;
                     var var1395: Int;
                     var1395 = var890;
-                    var var1396: ((Int, Int) -> Bool);
-                    if (false) {
-                        var1396 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var1396 = this.isPositionEmpty;
-                    }
+                    var var1396: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var1396(var855, var868) && var1396(var877, var890)) {
                         var var1400: Int;
                         var1400 = var890 - var868;

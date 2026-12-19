@@ -155,28 +155,13 @@ class Window extends Process {
             var9 = false;
         }
         if (!var9) {
-            var var75: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var75 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var75 = hxd.Window.getInstance().get_width();
-            }
+            var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var76: Float = var75;
-            var var81: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var81 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var81 = hxd.Window.getInstance().get_height();
-            }
+            var var81: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             new h2d.Interactive(var76, var81, this.win, null);
             var tw2: Tweenie = this.tw;
             var var30: (Void -> Dynamic) = () -> this.root.alpha;
-            var var31: (Void -> Float);
-            if (var30 == null) {
-                var31 = null;
-            } else {
-                var31 = () -> cast(var30(), Float);
-            }
+            var var31: (Void -> Float) = (var30 == null ? null : () -> cast(var30(), Float));
             var var32: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
             var var33: ((Float) -> Void);
             var33 = var32;

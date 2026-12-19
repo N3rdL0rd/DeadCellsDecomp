@@ -355,12 +355,7 @@ class TimeKeeperSword extends Entity {
                                 if (var39 != String) {
                                     var710 = 0.0;
                                 } else {
-                                    var var47: String;
-                                    if (power2 == null) {
-                                        var47 = null;
-                                    } else {
-                                        var47 = Std.string(power2);
-                                    }
+                                    var var47: String = (power2 == null ? null : Std.string(power2));
                                     var710 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
                                 }
                             } else {
@@ -381,12 +376,7 @@ class TimeKeeperSword extends Entity {
                                         }
                                         var var754: Float;
                                         var754 = var727 * var736;
-                                        var var767: Float;
-                                        if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
-                                            var767 = Std.int((var754 > 0.0 ? var754 + 0.5 : (var754 < 0.0 ? var754 - 0.5 : 0.0)));
-                                        } else {
-                                            var767 = var754;
-                                        }
+                                        var var767: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var754 > 0.0 ? var754 + 0.5 : (var754 < 0.0 ? var754 - 0.5 : 0.0))) : var754);
                                         var710 = var767;
                                     } else {
                                         var710 = var42[0];
@@ -490,24 +480,9 @@ class TimeKeeperSword extends Entity {
         if (this.cd.fastCheck.exists(1778384896)) {
             var fx2: Fx = this._level.fx;
             var var120: Float = this.cd._getRatio(1778384896);
-            var var122: Float;
-            if (this.spr != null) {
-                var122 = this.spr.x;
-            } else {
-                var122 = (this.cx + this.xr) * 24.0;
-            }
-            var var130: Float;
-            if (this.spr != null) {
-                var130 = this.spr.y;
-            } else {
-                var130 = (this.cy + this.yr) * 24.0;
-            }
-            var var43: LevelMap;
-            if (this._level == null) {
-                var43 = null;
-            } else {
-                var43 = this._level.map;
-            }
+            var var122: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var130: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var var43: LevelMap = (this._level == null ? null : this._level.map);
             fx2.warnTimeKeeperSword(var120, var122, var130, (var43.getGroundY(this.cx, this.cy) + 1) * 24, 5636087);
         }
     }

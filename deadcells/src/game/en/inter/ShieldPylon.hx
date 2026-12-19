@@ -101,32 +101,12 @@ class ShieldPylon extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var113: Float = this.cx + this.xr;
             var var119: Float = this.cy + this.yr;
-            var var126: Int;
-            if (this.cd.fastCheck.exists(-2055208960)) {
-                var126 = 16711680;
-            } else {
-                var126 = this.color;
-            }
+            var var126: Int = (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color);
             fx2.groundLightBeam(var113 * 24.0, var119 * 24.0, var126);
             var fx3: Fx = this._level.fx;
-            var var131: Float;
-            if (this.spr != null) {
-                var131 = this.spr.x;
-            } else {
-                var131 = (this.cx + this.xr) * 24.0;
-            }
-            var var139: Float;
-            if (this.spr != null) {
-                var139 = this.spr.y;
-            } else {
-                var139 = (this.cy + this.yr) * 24.0;
-            }
-            var var149: Int;
-            if (this.cd.fastCheck.exists(-2055208960)) {
-                var149 = 16711680;
-            } else {
-                var149 = this.color;
-            }
+            var var131: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var139: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+            var var149: Int = (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color);
             fx3.subTeleporter(var131, var139, var149);
         }
     }
@@ -141,12 +121,7 @@ class ShieldPylon extends en.Interactive {
             if (!Std.is(shieldTarget3, en.inter.Door) && !Std.is(shieldTarget3, en.active.EtheralDoorSocle)) {
                 var14 = false;
             } else {
-                var var12: LevelMap;
-                if (this._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = this._level.map;
-                }
+                var var12: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = shieldTarget3.cx;
                 var cy2: Int;
@@ -174,12 +149,7 @@ class ShieldPylon extends en.Interactive {
                     var31 = var127;
                     var var32: Int;
                     var32 = var138;
-                    var var141: LevelMap;
-                    if (this._level == null) {
-                        var141 = null;
-                    } else {
-                        var141 = this._level.map;
-                    }
+                    var var141: LevelMap = (this._level == null ? null : this._level.map);
                     var var17: LevelMap;
                     var var38: Bool;
                     if (var107 >= 0 && var107 < var141.wid && var118 >= 0 && var118 < var141.hei) {
@@ -235,12 +205,7 @@ class ShieldPylon extends en.Interactive {
                     }
                     var var41: Bool;
                     if (!var38) {
-                        var var227: LevelMap;
-                        if (this._level == null) {
-                            var227 = null;
-                        } else {
-                            var227 = this._level.map;
-                        }
+                        var var227: LevelMap = (this._level == null ? null : this._level.map);
                         var var229: Int;
                         var229 = cast(null, Int);
                         var var232: Int;
@@ -251,12 +216,7 @@ class ShieldPylon extends en.Interactive {
                             var var42: SpotFlags;
                             var42 = var227.fastSpots[var232];
                             if (var42 != null) {
-                                var var237: Int;
-                                if (var229 > 31) {
-                                    var237 = var42.high;
-                                } else {
-                                    var237 = var42.low;
-                                }
+                                var var237: Int = (var229 > 31 ? var42.high : var42.low);
                                 var41 = var237 & 1 << var229 != 0;
                             } else {
                                 var41 = false;
@@ -267,12 +227,7 @@ class ShieldPylon extends en.Interactive {
                     }
                     var var353: Bool;
                     if (var41) {
-                        var var243: LevelMap;
-                        if (this._level == null) {
-                            var243 = null;
-                        } else {
-                            var243 = this._level.map;
-                        }
+                        var var243: LevelMap = (this._level == null ? null : this._level.map);
                         var var36: LevelMap;
                         var var45: Bool;
                         if (var127 >= 0 && var127 < var243.wid && var138 >= 0 && var138 < var243.hei) {
@@ -328,12 +283,7 @@ class ShieldPylon extends en.Interactive {
                         }
                         var var46: Bool;
                         if (!var45) {
-                            var var334: LevelMap;
-                            if (this._level == null) {
-                                var334 = null;
-                            } else {
-                                var334 = this._level.map;
-                            }
+                            var var334: LevelMap = (this._level == null ? null : this._level.map);
                             var var336: Int;
                             var336 = cast(null, Int);
                             var var339: Int;
@@ -344,12 +294,7 @@ class ShieldPylon extends en.Interactive {
                                 var var344: SpotFlags;
                                 var344 = var334.fastSpots[var339];
                                 if (var344 != null) {
-                                    var var348: Int;
-                                    if (var336 > 31) {
-                                        var348 = var344.high;
-                                    } else {
-                                        var348 = var344.low;
-                                    }
+                                    var var348: Int = (var336 > 31 ? var344.high : var344.low);
                                     var46 = var348 & 1 << var336 != 0;
                                 } else {
                                     var46 = false;
@@ -409,12 +354,7 @@ class ShieldPylon extends en.Interactive {
                             var var53: Int;
                             var53 = var31 + 1;
                             for (var374 in var139...var53) {
-                                var var376: LevelMap;
-                                if (this._level == null) {
-                                    var376 = null;
-                                } else {
-                                    var376 = this._level.map;
-                                }
+                                var var376: LevelMap = (this._level == null ? null : this._level.map);
                                 var var409: LevelMap;
                                 var var59: Bool;
                                 if (var50 >= 0 && var50 < var376.wid && var374 >= 0 && var374 < var376.hei) {
@@ -484,12 +424,7 @@ class ShieldPylon extends en.Interactive {
                                 }
                                 var var61: Bool;
                                 if (!var59) {
-                                    var var463: LevelMap;
-                                    if (this._level == null) {
-                                        var463 = null;
-                                    } else {
-                                        var463 = this._level.map;
-                                    }
+                                    var var463: LevelMap = (this._level == null ? null : this._level.map);
                                     var var465: Int;
                                     var465 = cast(null, Int);
                                     var wid4: Int;
@@ -502,12 +437,7 @@ class ShieldPylon extends en.Interactive {
                                         var var473: SpotFlags;
                                         var473 = var463.fastSpots[var468];
                                         if (var473 != null) {
-                                            var var477: Int;
-                                            if (var465 > 31) {
-                                                var477 = var473.high;
-                                            } else {
-                                                var477 = var473.low;
-                                            }
+                                            var var477: Int = (var465 > 31 ? var473.high : var473.low);
                                             var61 = var477 & 1 << var465 != 0;
                                         } else {
                                             var61 = false;
@@ -532,12 +462,7 @@ class ShieldPylon extends en.Interactive {
                             var var489: Int;
                             var489 = var31 + 1;
                             for (var490 in var139...var489) {
-                                var var492: LevelMap;
-                                if (this._level == null) {
-                                    var492 = null;
-                                } else {
-                                    var492 = this._level.map;
-                                }
+                                var var492: LevelMap = (this._level == null ? null : this._level.map);
                                 var var528: LevelMap;
                                 var var583: Bool;
                                 if (var490 >= 0 && var490 < var492.wid && var50 >= 0 && var50 < var492.hei) {
@@ -607,12 +532,7 @@ class ShieldPylon extends en.Interactive {
                                 }
                                 var var593: Bool;
                                 if (!var583) {
-                                    var var585: LevelMap;
-                                    if (this._level == null) {
-                                        var585 = null;
-                                    } else {
-                                        var585 = this._level.map;
-                                    }
+                                    var var585: LevelMap = (this._level == null ? null : this._level.map);
                                     var var587: Int;
                                     var587 = cast(null, Int);
                                     var wid7: Int;
@@ -625,12 +545,7 @@ class ShieldPylon extends en.Interactive {
                                         var var596: SpotFlags;
                                         var596 = var585.fastSpots[var590];
                                         if (var596 != null) {
-                                            var var600: Int;
-                                            if (var587 > 31) {
-                                                var600 = var596.high;
-                                            } else {
-                                                var600 = var596.low;
-                                            }
+                                            var var600: Int = (var587 > 31 ? var596.high : var596.low);
                                             var593 = var600 & 1 << var587 != 0;
                                         } else {
                                             var593 = false;
@@ -663,12 +578,7 @@ class ShieldPylon extends en.Interactive {
                     var612 = var127;
                     var var613: Int;
                     var613 = var138;
-                    var var62: ((Int, Int) -> Bool);
-                    if (false) {
-                        var62 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var62 = this.isPositionEmpty;
-                    }
+                    var var62: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var62(var107, var118) && var62(var127, var138)) {
                         var var617: Int;
                         var617 = var138 - var118;
@@ -782,18 +692,8 @@ class ShieldPylon extends en.Interactive {
             var shieldTarget4: Entity = this.shieldTarget;
             var shieldTarget5: Entity = this.shieldTarget;
             var fx2: Fx = this._level.fx;
-            var var712: Float;
-            if (this.spr != null) {
-                var712 = this.spr.x;
-            } else {
-                var712 = (this.cx + this.xr) * 24.0;
-            }
-            var var720: Float;
-            if (this.spr != null) {
-                var720 = this.spr.y;
-            } else {
-                var720 = (this.cy + this.yr) * 24.0;
-            }
+            var var712: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var720: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fx2.shielderLink(var712, var720, (shieldTarget4.cx + shieldTarget4.xr) * 24.0, (shieldTarget5.cy + shieldTarget5.yr) * 24.0 - shieldTarget5.hei * 0.5, Math.random() * 10.0 * (Std.random(2) * 2 - 1), this.color);
         }
     }

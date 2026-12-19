@@ -29,12 +29,7 @@ class BeholderDeath extends GameCinematic {
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         var tw3: Tweenie = curLevelViewport2.tw;
         var var12: (Void -> Dynamic) = () -> curLevelViewport2.zoom;
-        var var13: (Void -> Float);
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
+        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
         var var14: ((Dynamic) -> Void) = (var1) -> curLevelViewport2.set_zoom(cast(var1, Float));
         var var15: ((Float) -> Void);
         var15 = var14;
@@ -292,16 +287,11 @@ class BeholderDeath extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
@@ -381,27 +371,12 @@ class BeholderDeath extends GameCinematic {
         if (!bEye.destroyed && bEye.lib != null && bEye.groupName != null) {
             var lib3: SpriteLib = bEye.lib;
             var groupName2: String = bEye.groupName;
-            var var55: LibGroup;
-            if (groupName2 == null) {
-                var55 = lib3.currentGroup;
-            } else {
-                var55 = lib3.groups.get(groupName2);
-            }
+            var var55: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bEye.group = var55;
             var lib2: SpriteLib = bEye.lib;
             var groupName3: String = bEye.groupName;
-            var var57: LibGroup;
-            if (groupName3 == null) {
-                var57 = lib2.currentGroup;
-            } else {
-                var57 = lib2.groups.get(groupName3);
-            }
-            var var60: FrameData;
-            if (var57 == null) {
-                var60 = null;
-            } else {
-                var60 = var57.frames[var7];
-            }
+            var var57: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var60: FrameData = (var57 == null ? null : var57.frames[var7]);
             bEye.frameData = var60;
             if (bEye.frameData == null) {
                 throw 'Unknown frame: ${bEye.groupName}($var7)';
@@ -436,12 +411,7 @@ class BeholderDeath extends GameCinematic {
         var arg0B: en.mob.boss.Beholder = this.b;
         return (arg0B.sprScaleX + arg0B.sprScaleY) * 0.5;
     };
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
@@ -451,12 +421,7 @@ class BeholderDeath extends GameCinematic {
         var _tween: Tween = tw2.create_(var7, var9, null, 2.0, TType.TBurnOut, 200.0);
         var tw3: Tweenie = this.tw;
         var var26: (Void -> Dynamic) = () -> this.b.cont.scaleX;
-        var var27: (Void -> Float);
-        if (var26 == null) {
-            var27 = null;
-        } else {
-            var27 = () -> cast(var26(), Float);
-        }
+        var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
         var var28: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.posChanged = true;
@@ -467,12 +432,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw3.create_(var27, var29, null, 2.5, TType.TBurnOut, 200.0);
         var tw4: Tweenie = this.tw;
         var var37: (Void -> Dynamic) = () -> this.b.cont.scaleY;
-        var var38: (Void -> Float);
-        if (var37 == null) {
-            var38 = null;
-        } else {
-            var38 = () -> cast(var37(), Float);
-        }
+        var var38: (Void -> Float) = (var37 == null ? null : () -> cast(var37(), Float));
         var var39: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.posChanged = true;
@@ -483,12 +443,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw4.create_(var38, var40, null, 2.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
         var var48: (Void -> Dynamic) = () -> this.b.contEye.x;
-        var var49: (Void -> Float);
-        if (var48 == null) {
-            var49 = null;
-        } else {
-            var49 = () -> cast(var48(), Float);
-        }
+        var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
         var var50: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bContEye: h2d.Object<Dynamic> = this.b.contEye;
         bContEye.posChanged = true;
@@ -499,12 +454,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw5.create_(var49, var51, null, 20.0, TType.TBurnOut, 200.0);
         var tw6: Tweenie = this.tw;
         var var59: (Void -> Dynamic) = () -> this.b.contEye.y;
-        var var60: (Void -> Float);
-        if (var59 == null) {
-            var60 = null;
-        } else {
-            var60 = () -> cast(var59(), Float);
-        }
+        var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
         var var61: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bContEye: h2d.Object<Dynamic> = this.b.contEye;
         bContEye.posChanged = true;
@@ -515,12 +465,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw6.create_(var60, var62, null, -20.0, TType.TBurnOut, 200.0);
         var tw7: Tweenie = this.tw;
         var var70: (Void -> Dynamic) = () -> this.b.eye.x;
-        var var71: (Void -> Float);
-        if (var70 == null) {
-            var71 = null;
-        } else {
-            var71 = () -> cast(var70(), Float);
-        }
+        var var71: (Void -> Float) = (var70 == null ? null : () -> cast(var70(), Float));
         var var72: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.posChanged = true;
@@ -531,12 +476,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw7.create_(var71, var73, null, 10.0, TType.TBurnOut, 200.0);
         var tw8: Tweenie = this.tw;
         var var81: (Void -> Dynamic) = () -> this.b.eye.y;
-        var var82: (Void -> Float);
-        if (var81 == null) {
-            var82 = null;
-        } else {
-            var82 = () -> cast(var81(), Float);
-        }
+        var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
         var var83: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.posChanged = true;
@@ -547,12 +487,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw8.create_(var82, var84, null, -10.0, TType.TBurnOut, 200.0);
         var tw9: Tweenie = this.tw;
         var var92: (Void -> Dynamic) = () -> this.b.contMandible.scaleX;
-        var var93: (Void -> Float);
-        if (var92 == null) {
-            var93 = null;
-        } else {
-            var93 = () -> cast(var92(), Float);
-        }
+        var var93: (Void -> Float) = (var92 == null ? null : () -> cast(var92(), Float));
         var var94: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
         bContMandible.posChanged = true;
@@ -563,12 +498,7 @@ class BeholderDeath extends GameCinematic {
         _tween = tw9.create_(var93, var95, null, 2.0, TType.TBurnOut, 200.0);
         var tw10: Tweenie = this.tw;
         var var103: (Void -> Dynamic) = () -> this.b.contMandible.scaleY;
-        var var104: (Void -> Float);
-        if (var103 == null) {
-            var104 = null;
-        } else {
-            var104 = () -> cast(var103(), Float);
-        }
+        var var104: (Void -> Float) = (var103 == null ? null : () -> cast(var103(), Float));
         var var105: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
         bContMandible.posChanged = true;

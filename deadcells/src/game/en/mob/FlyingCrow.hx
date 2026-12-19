@@ -125,12 +125,7 @@ class FlyingCrow extends en.Mob {
                         }
                         var var123: Float;
                         var123 = var99 * var106;
-                        var var137: Float;
-                        if (Type.typeof(var27[0]) == Type.ValueType.TInt) {
-                            var137 = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0)));
-                        } else {
-                            var137 = var123;
-                        }
+                        var var137: Float = (Type.typeof(var27[0]) == Type.ValueType.TInt ? Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) : var123);
                         dmg = var137;
                     }
                 } else {

@@ -88,18 +88,8 @@ class HiddenBlock extends en.Interactive {
         var var2: String = (this.item != null ? "wallSecret" : "wallSecretBroken");
         var slib2: SpriteLib = this._level.slib;
         var var49: String = "override_" + var2;
-        var var8: LibGroup;
-        if (var49 == null) {
-            var8 = slib2.currentGroup;
-        } else {
-            var8 = slib2.groups.get(var49);
-        }
-        var frontSpriteName: String;
-        if (var8 != null) {
-            frontSpriteName = "override_" + var2;
-        } else {
-            frontSpriteName = var2;
-        }
+        var var8: LibGroup = (var49 == null ? slib2.currentGroup : slib2.groups.get(var49));
+        var frontSpriteName: String = (var8 != null ? "override_" + var2 : var2);
         if (frontSpriteName != "wallSecret" && frontSpriteName != "wallSecretBroken") {
             this.initSprite(this._level.slib, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         } else {
@@ -109,18 +99,8 @@ class HiddenBlock extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         var slib3: SpriteLib = this._level.slib;
         var var69: String = "override_" + "wallSecretBack";
-        var var70: LibGroup;
-        if (var69 == null) {
-            var70 = slib3.currentGroup;
-        } else {
-            var70 = slib3.groups.get(var69);
-        }
-        var backSpriteName: String;
-        if (var70 != null) {
-            backSpriteName = "override_" + "wallSecretBack";
-        } else {
-            backSpriteName = "wallSecretBack";
-        }
+        var var70: LibGroup = (var69 == null ? slib3.currentGroup : slib3.groups.get(var69));
+        var backSpriteName: String = (var70 != null ? "override_" + "wallSecretBack" : "wallSecretBack");
         if (backSpriteName == "wallSecretBack") {
             var var74: Null<Int> = 0;
             var var76: Null<Float> = 0.5;
@@ -260,12 +240,7 @@ class HiddenBlock extends en.Interactive {
         var var342: LibGroup;
         var var345: FrameData;
         var var399: Bool;
-        var var1: LevelMap;
-        if (this._level == null) {
-            var1 = null;
-        } else {
-            var1 = this._level.map;
-        }
+        var var1: LevelMap = (this._level == null ? null : this._level.map);
         var var7: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var1.infos.flagsProps;
         var var13: Bool;
@@ -289,12 +264,7 @@ class HiddenBlock extends en.Interactive {
         if (var13 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var1.infos.group != 3 && var1.infos.group != 1) {
             var var138: pr.Level = this._level;
             var var141: Int = this.cx + this.dir;
-            var var12: LevelMap;
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                var12 = this._level.map;
-            }
+            var var12: LevelMap = (this._level == null ? null : this._level.map);
             var groundY: Int = var12.getGroundY(this.cx + this.dir, this.cy);
             var var21: Null<Bool> = true;
             if (var21 == null) {
@@ -631,12 +601,7 @@ class HiddenBlock extends en.Interactive {
                     }
                     var var179: Float;
                     var179 = 1.0 - var146 / max;
-                    var var180: Float;
-                    if (var179 < int) {
-                        var180 = int;
-                    } else {
-                        var180 = var179;
-                    }
+                    var var180: Float = (var179 < int ? int : var179);
                     int = var180;
                 }
             }
@@ -676,12 +641,7 @@ class HiddenBlock extends en.Interactive {
                     if (this._level == null) {
                         var43 = null;
                     } else {
-                        var var44: LevelMap;
-                        if (this._level == null) {
-                            var44 = null;
-                        } else {
-                            var44 = this._level.map;
-                        }
+                        var var44: LevelMap = (this._level == null ? null : this._level.map);
                         var43 = var44.getRoomAt(this.cx, this.cy);
                     }
                     if (var43 != null) {
@@ -689,12 +649,7 @@ class HiddenBlock extends en.Interactive {
                         if (this._level == null) {
                             var302 = null;
                         } else {
-                            var var304: LevelMap;
-                            if (this._level == null) {
-                                var304 = null;
-                            } else {
-                                var304 = this._level.map;
-                            }
+                            var var304: LevelMap = (this._level == null ? null : this._level.map);
                             var302 = var304.getRoomAt(this.cx, this.cy);
                         }
                         if (var302.rType != "FlaskRoom") {
@@ -702,12 +657,7 @@ class HiddenBlock extends en.Interactive {
                             if (this._level == null) {
                                 var309 = null;
                             } else {
-                                var var311: LevelMap;
-                                if (this._level == null) {
-                                    var311 = null;
-                                } else {
-                                    var311 = this._level.map;
-                                }
+                                var var311: LevelMap = (this._level == null ? null : this._level.map);
                                 var309 = var311.getRoomAt(this.cx, this.cy);
                             }
                             if (var309.rType != "TubeEntrance") {

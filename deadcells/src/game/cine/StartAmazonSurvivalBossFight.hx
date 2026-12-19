@@ -46,12 +46,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (hero._level == null) {
             var28 = null;
         } else {
-            var var29: LevelMap;
-            if (hero._level == null) {
-                var29 = null;
-            } else {
-                var29 = hero._level.map;
-            }
+            var var29: LevelMap = (hero._level == null ? null : hero._level.map);
             var28 = var29.getRoomAt(hero.cx, hero.cy);
         }
         var spot: Marker = var28.getMarker("CustomSpot", "bossSpot");
@@ -59,12 +54,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (hero._level == null) {
             var126 = null;
         } else {
-            var var128: LevelMap;
-            if (hero._level == null) {
-                var128 = null;
-            } else {
-                var128 = hero._level.map;
-            }
+            var var128: LevelMap = (hero._level == null ? null : hero._level.map);
             var126 = var128.getRoomAt(hero.cx, hero.cy);
         }
         var tpSpot: Marker = var126.getMarker("CustomSpot", "bossTPSpot");
@@ -96,12 +86,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (hero._level == null) {
             var162 = null;
         } else {
-            var var164: LevelMap;
-            if (hero._level == null) {
-                var164 = null;
-            } else {
-                var164 = hero._level.map;
-            }
+            var var164: LevelMap = (hero._level == null ? null : hero._level.map);
             var162 = var164.getRoomAt(hero.cx, hero.cy);
         }
         var var170: Int = var162.x + spot.cx;
@@ -109,12 +94,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (hero._level == null) {
             var172 = null;
         } else {
-            var var174: LevelMap;
-            if (hero._level == null) {
-                var174 = null;
-            } else {
-                var174 = hero._level.map;
-            }
+            var var174: LevelMap = (hero._level == null ? null : hero._level.map);
             var172 = var174.getRoomAt(hero.cx, hero.cy);
         }
         servante8.setPosCase(var170, var172.y + spot.cy, null, null);
@@ -130,12 +110,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
-        var var239: Int;
-        if (hero == null) {
-            var239 = servante5.dir;
-        } else {
-            var239 = ((hero.cx + hero.xr) * 24.0 < (servante5.cx + servante5.xr) * 24.0 ? -1 : 1);
-        }
+        var var239: Int = (hero == null ? servante5.dir : ((hero.cx + hero.xr) * 24.0 < (servante5.cx + servante5.xr) * 24.0 ? -1 : 1));
         var var253: Int = (var239 >= 0 ? 1 : -1);
         if (servante10.onDirChange != null && servante10.dir != var253) {
             servante10.onDirChange(var253);
@@ -169,21 +144,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var name: String = langT.get(servante12._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var309: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var309 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var309 = hxd.Window.getInstance().get_width();
-        }
+        var var309: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var319: Int = Std.int(var309 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var319;
-        var var326: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var326 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var326 = hxd.Window.getInstance().get_height();
-        }
+        var var326: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
         nameBossTxt.y = var326 * 0.18;
         nameBossTxt.alpha = 0.0;
@@ -203,16 +168,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     
         }, 600, null);
         this.cm.__add(function() {
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var viewport2: Viewport = this.servante._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -223,15 +183,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -250,12 +205,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 if (e1._level == null) {
                     var373 = null;
                 } else {
-                    var var375: LevelMap;
-                    if (e1._level == null) {
-                        var375 = null;
-                    } else {
-                        var375 = e1._level.map;
-                    }
+                    var var375: LevelMap = (e1._level == null ? null : e1._level.map);
                     var373 = var375.getRoomAt(e1.cx, e1.cy);
                 }
                 var servante14: en.mob.AmazonSurvival;
@@ -264,12 +214,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 if (servante14._level == null) {
                     var77 = null;
                 } else {
-                    var var382: LevelMap;
-                    if (servante14._level == null) {
-                        var382 = null;
-                    } else {
-                        var382 = servante14._level.map;
-                    }
+                    var var382: LevelMap = (servante14._level == null ? null : servante14._level.map);
                     var77 = var382.getRoomAt(servante14.cx, servante14.cy);
                 }
                 if (var373 == var77) {
@@ -488,16 +433,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -564,15 +504,10 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
@@ -643,16 +578,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         servanteCd._unsetK(1042284544);
     }, 0, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));

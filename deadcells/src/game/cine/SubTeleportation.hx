@@ -40,12 +40,7 @@ class SubTeleportation extends GameCinematic {
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);
         if (hero.cy != teleporter.cy) {
             var teleporterCx: Int = teleporter.cx;
-            var var103: Int;
-            if (hero == null) {
-                var103 = teleporter.dir;
-            } else {
-                var103 = ((hero.cx + hero.xr) * 24.0 < (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1);
-            }
+            var var103: Int = (hero == null ? teleporter.dir : ((hero.cx + hero.xr) * 24.0 < (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1));
             hero.setPosCase(teleporterCx + var103, teleporter.cy, null, null);
         }
         this.cm.__beginNewQueue();

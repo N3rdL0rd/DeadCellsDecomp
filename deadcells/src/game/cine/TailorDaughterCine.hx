@@ -18,23 +18,13 @@ class TailorDaughterCine extends GameCinematic {
             if (fe._level == null) {
                 var19 = null;
             } else {
-                var var20: LevelMap;
-                if (fe._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = fe._level.map;
-                }
+                var var20: LevelMap = (fe._level == null ? null : fe._level.map);
                 var19 = var20.getRoomAt(fe.cx, fe.cy);
             }
             if (tailor._level == null) {
                 var21 = null;
             } else {
-                var var49: LevelMap;
-                if (tailor._level == null) {
-                    var49 = null;
-                } else {
-                    var49 = tailor._level.map;
-                }
+                var var49: LevelMap = (tailor._level == null ? null : tailor._level.map);
                 var21 = var49.getRoomAt(tailor.cx, tailor.cy);
             }
             if (var19 == var21) {

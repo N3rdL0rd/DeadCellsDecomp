@@ -41,12 +41,7 @@ class PlagueDoctor extends en.inter.Npc {
                     cd2 = this.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float;
-                    if (get2 == null) {
-                        var20 = 0.0;
-                    } else {
-                        var20 = get2.frames;
-                    }
+                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
                     cd3._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -89,12 +84,7 @@ class PlagueDoctor extends en.inter.Npc {
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             if (this.progress == 0) {
                 gc.cm.__add(function() {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.incNpcProgress(this.npcId);
     }, 0, null);
             }

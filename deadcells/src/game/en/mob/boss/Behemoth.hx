@@ -306,12 +306,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var64 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var97: Int;
-            if (gameHero2 == null) {
-                var97 = this.dir;
-            } else {
-                var97 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var97: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var114: Float = Math.random() * 0.19999999999999996;
             gameHero3.bump(var97 * (1.0 + var114), -(0.2 + Math.random() * 0.3), null);
         }
@@ -846,12 +841,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (var23 <= 5.0) {
                     h.setAffectS(8, 1.0);
-                    var var66: Int;
-                    if (h == null) {
-                        var66 = this.dir;
-                    } else {
-                        var66 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var66: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     h.bump(var66 * (0.6 + Math.random() * 0.20000000000000007), 0.0, null);
                 }
             }
@@ -916,12 +906,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var171 = false;
         }
         if (var171) {
-            var var173: Int;
-            if (e == null) {
-                var173 = this.dir;
-            } else {
-                var173 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var173: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (var173 == this.dir && !super.moveBlocked()) {
                 var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("jump").power, null, e);
@@ -1045,19 +1030,9 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var21: Bool;
             if (!this.cd.fastCheck.exists(1226833920) && this.isJumping) {
                 if (this._level != null) {
-                    var var7: LevelMap;
-                    if (this._level == null) {
-                        var7 = null;
-                    } else {
-                        var7 = this._level.map;
-                    }
+                    var var7: LevelMap = (this._level == null ? null : this._level.map);
                     if (var7 != null) {
-                        var var53: LevelMap;
-                        if (this._level == null) {
-                            var53 = null;
-                        } else {
-                            var53 = this._level.map;
-                        }
+                        var var53: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var var56: Int;
@@ -1068,12 +1043,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cx2 < 0 || cx2 >= var53.wid || var56 < 0 || var56 >= var53.hei || var53.collisions[cx2 + var56 * var53.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var11: LevelMap;
-                            if (this._level == null) {
-                                var11 = null;
-                            } else {
-                                var11 = this._level.map;
-                            }
+                            var var11: LevelMap = (this._level == null ? null : this._level.map);
                             var groundYr: Float;
                             groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= groundYr && this.dy == 0.0) {

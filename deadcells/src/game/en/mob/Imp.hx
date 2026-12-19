@@ -50,19 +50,9 @@ class Imp extends en.Mob {
     public function isFalling(): Bool {
         var var18: Bool;
         if (this._level != null) {
-            var var2: LevelMap;
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
+            var var2: LevelMap = (this._level == null ? null : this._level.map);
             if (var2 != null) {
-                var var30: LevelMap;
-                if (this._level == null) {
-                    var30 = null;
-                } else {
-                    var30 = this._level.map;
-                }
+                var var30: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var32: Int;
@@ -73,12 +63,7 @@ class Imp extends en.Mob {
                 if (cx2 < 0 || cx2 >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[cx2 + var32 * var30.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var8: LevelMap;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
+                    var var8: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -166,24 +151,14 @@ class Imp extends en.Mob {
             if (!dh.all[var49].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var49].item;
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
+                var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var59: Int;
                 var59 = item2.y - 1;
                 var var91: Bool;
                 if (!(x2 < 0 || x2 >= var22.wid || var59 < 0 || var59 >= var22.hei || var22.collisions[x2 + var59 * var22.wid] & 1 != 0)) {
-                    var var26: LevelMap;
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
+                    var var26: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -194,12 +169,7 @@ class Imp extends en.Mob {
                 }
                 var var33: Bool;
                 if (var91) {
-                    var var93: LevelMap;
-                    if (this._level == null) {
-                        var93 = null;
-                    } else {
-                        var93 = this._level.map;
-                    }
+                    var var93: LevelMap = (this._level == null ? null : this._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var98: Int;
@@ -239,12 +209,7 @@ class Imp extends en.Mob {
             if (!dh.all[var171].out) {
                 var item4: h2d.col.IPoint;
                 item4 = dh.all[var171].item;
-                var var186: LevelMap;
-                if (this._level == null) {
-                    var186 = null;
-                } else {
-                    var186 = this._level.map;
-                }
+                var var186: LevelMap = (this._level == null ? null : this._level.map);
                 var var190: tool.DecisionHelper.DecisionElement;
                 var190 = dh.all[var171];
                 var190.score += (var186.platformGrid[item4.x + (item4.y + 1) * var186.wid] != super.get_pf() ? 35.0 : 0.0);

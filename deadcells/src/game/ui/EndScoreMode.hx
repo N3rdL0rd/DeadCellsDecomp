@@ -114,28 +114,18 @@ class EndScoreMode extends Process {
         this.saveScore();
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var var12: Int;
         var arg0Fb: FlowBox = this.fb;
         var y2: Float = arg0Fb.y;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var12 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var12 = hxd.Window.getInstance().get_height();
-        }
+        var var12: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         arg0Fb.posChanged = true;
         arg0Fb.y = y2 - var12;
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var var22: Int;
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fb.y;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -155,15 +145,10 @@ class EndScoreMode extends Process {
         this.cm.__add(__anon_36833, 1000, null);
         if (this.stepBonus != null) {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.stepBonus.flow.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.stepBonus.flow.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
@@ -173,15 +158,10 @@ class EndScoreMode extends Process {
             this.cm.__add(__anon_36839, 300, null);
         }
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.stepChrono.flow.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.stepChrono.flow.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
@@ -190,15 +170,10 @@ class EndScoreMode extends Process {
         this.cm.__add(__anon_36844, 0, "");
         this.cm.__add(__anon_36845, 300, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.stepTotal.flow.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.stepTotal.flow.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 300.0);
@@ -210,15 +185,10 @@ class EndScoreMode extends Process {
         this.cm.__add(__anon_36853, 0, "growScore");
         this.cm.__add(__anon_36854, 300, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.sendText.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 200.0);
@@ -310,19 +280,9 @@ class EndScoreMode extends Process {
 
     public function addStep(desc: String, v: String, textBig: Bool = false): { var flow: h2d.Flow; var v: Text; } {
         var flowStep: h2d.Flow = new h2d.Flow(this.fb);
-        var var9: Null<Int>;
-        if (textBig) {
-            var9 = 16777215;
-        } else {
-            var9 = Text.COLORS.get("ST");
-        }
+        var var9: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
         var t1: Text = Assets.makeText(desc, var9, textBig, flowStep);
-        var var24: Null<Int>;
-        if (textBig) {
-            var24 = 16777215;
-        } else {
-            var24 = Text.COLORS.get("ST");
-        }
+        var var24: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
         var t2: Text = Assets.makeText(v, var24, textBig, flowStep);
         flowStep.getProperties(t1).horizontalAlign = h2d.FlowAlign.Left;
         flowStep.getProperties(t2).horizontalAlign = h2d.FlowAlign.Right;
@@ -437,12 +397,7 @@ class EndScoreMode extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var var33: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var33 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var33 = hxd.Window.getInstance().get_width();
-        }
+        var var33: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         this.wid = Std.int(var33 * 0.6);
         this.fb.set_minWidth(this.fb.set_maxWidth(this.wid));
         this.titleText.onResize();
@@ -477,12 +432,7 @@ class EndScoreMode extends Process {
         }
         var var83: Int = Std.int(this.get_pixelScale() * 5.0);
         this.fb.getProperties(this.titleText).paddingBottom = var83;
-        var var88: Text;
-        if (this.subTitleText2.visible) {
-            var88 = this.subTitleText2;
-        } else {
-            var88 = this.subTitleText;
-        }
+        var var88: Text = (this.subTitleText2.visible ? this.subTitleText2 : this.subTitleText);
         var var92: Int = Std.int(this.get_pixelScale() * 20.0);
         this.fb.getProperties(var88).paddingBottom = var92;
         var var98: Int = Std.int(this.get_pixelScale() * 20.0);
@@ -490,12 +440,7 @@ class EndScoreMode extends Process {
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var113: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var113 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var113 = hxd.Window.getInstance().get_width();
-        }
+        var var113: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var119: Float = var113 - this.fb.get_outerWidth() >> 1;
         var var126: Int = Std.int(this.fControlLabel.y - this.fb.get_outerHeight()) >> 1;
         fb2.posChanged = true;
@@ -526,12 +471,7 @@ class EndScoreMode extends Process {
                     if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
                         var var95: Int;
                         var95 = parent2.get_bindings().primary[16];
-                        var var103: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0) {
-                            var103 = hxd.Key.isPressed(var95);
-                        } else {
-                            var103 = false;
-                        }
+                        var var103: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0 ? hxd.Key.isPressed(var95) : false);
                         var var25: Bool;
                         if (!var103) {
                             var var107: Int;
@@ -547,12 +487,7 @@ class EndScoreMode extends Process {
                         if (!var25) {
                             var var119: Int;
                             var119 = parent2.get_bindings().third[16];
-                            var var27: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0) {
-                                var27 = hxd.Key.isPressed(var119);
-                            } else {
-                                var27 = false;
-                            }
+                            var var27: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0 ? hxd.Key.isPressed(var119) : false);
                             var129 = var27;
                         } else {
                             var129 = true;
@@ -584,12 +519,7 @@ class EndScoreMode extends Process {
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[14]) && !parent3.padIsPressed(parent3.get_bindings().padB[14]) && !parent3.padIsPressed(parent3.get_bindings().padC[14])) {
                             var var222: Int;
                             var222 = parent3.get_bindings().primary[14];
-                            var var232: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var222 >= 0) {
-                                var232 = hxd.Key.isPressed(var222);
-                            } else {
-                                var232 = false;
-                            }
+                            var var232: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var222 >= 0 ? hxd.Key.isPressed(var222) : false);
                             var var245: Bool;
                             if (!var232) {
                                 var var236: Int;
@@ -605,12 +535,7 @@ class EndScoreMode extends Process {
                             if (!var245) {
                                 var var249: Int;
                                 var249 = parent3.get_bindings().third[14];
-                                var var45: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0) {
-                                    var45 = hxd.Key.isPressed(var249);
-                                } else {
-                                    var45 = false;
-                                }
+                                var var45: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0 ? hxd.Key.isPressed(var249) : false);
                                 var259 = var45;
                             } else {
                                 var259 = true;

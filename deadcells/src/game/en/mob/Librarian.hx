@@ -467,33 +467,18 @@ class Librarian extends en.Mob {
     public function getGround(): Int {
         var cy: Int = this.cy;
         while (true) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             if (!(cx2 < 0 || cx2 >= var3.wid || cy < 0 || cy >= var3.hei || var3.collisions[cx2 + cy * var3.wid] & 1 != 0)) {
                 break;
             }
-            var var8: LevelMap;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.map;
-            }
+            var var8: LevelMap = (this._level == null ? null : this._level.map);
             if (cy >= var8.hei) {
                 break;
             }
             cy++;
         }
-        var var29: LevelMap;
-        if (this._level == null) {
-            var29 = null;
-        } else {
-            var29 = this._level.map;
-        }
+        var var29: LevelMap = (this._level == null ? null : this._level.map);
         return var29.getGroundY(this.cx, cy) + 1;
     }
 
@@ -1162,12 +1147,7 @@ class Librarian extends en.Mob {
                     if (this._level == null) {
                         var18 = null;
                     } else {
-                        var var20: LevelMap;
-                        if (this._level == null) {
-                            var20 = null;
-                        } else {
-                            var20 = this._level.map;
-                        }
+                        var var20: LevelMap = (this._level == null ? null : this._level.map);
                         var18 = var20.getRoomAt(this.cx, this.cy);
                     }
                     var aTarget3: Entity;
@@ -1176,12 +1156,7 @@ class Librarian extends en.Mob {
                     if (aTarget3._level == null) {
                         var22 = null;
                     } else {
-                        var var84: LevelMap;
-                        if (aTarget3._level == null) {
-                            var84 = null;
-                        } else {
-                            var84 = aTarget3._level.map;
-                        }
+                        var var84: LevelMap = (aTarget3._level == null ? null : aTarget3._level.map);
                         var22 = var84.getRoomAt(aTarget3.cx, aTarget3.cy);
                     }
                     var21 = var18 == var22;
@@ -1203,22 +1178,12 @@ class Librarian extends en.Mob {
                     if (this._level == null) {
                         var108 = -1;
                     } else {
-                        var var110: LevelMap;
-                        if (this._level == null) {
-                            var110 = null;
-                        } else {
-                            var110 = this._level.map;
-                        }
+                        var var110: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var cy2: Int;
                         cy2 = this.cy;
-                        var var118: Int;
-                        if (cx2 >= 0 && cx2 < var110.wid && cy2 >= 0 && cy2 < var110.hei) {
-                            var118 = var110.cellToRoom[cx2 + cy2 * var110.wid];
-                        } else {
-                            var118 = -1;
-                        }
+                        var var118: Int = (cx2 >= 0 && cx2 < var110.wid && cy2 >= 0 && cy2 < var110.hei ? var110.cellToRoom[cx2 + cy2 * var110.wid] : -1);
                         var108 = var118;
                     }
                     var dh: tool.DecisionHelper;
@@ -1343,18 +1308,8 @@ class Librarian extends en.Mob {
                         super.lookAt(this.aTarget);
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
-                        var var58: Float;
-                        if (aTarget2.spr != null) {
-                            var58 = aTarget2.spr.x;
-                        } else {
-                            var58 = (aTarget2.cx + aTarget2.xr) * 24.0;
-                        }
-                        var var66: Float;
-                        if (this.spr != null) {
-                            var66 = this.spr.x;
-                        } else {
-                            var66 = (this.cx + this.xr) * 24.0;
-                        }
+                        var var58: Float = (aTarget2.spr != null ? aTarget2.spr.x : (aTarget2.cx + aTarget2.xr) * 24.0);
+                        var var66: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                         var var73: Float;
                         var73 = (var58 - var66) / 300.0;
                         var aTargetDx: Float;
@@ -1421,20 +1376,10 @@ class Librarian extends en.Mob {
         if (this.isUsingLasers) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
             fxLaserBeam2.posChanged = true;
-            var var5: Float;
-            if (this.spr != null) {
-                var5 = this.spr.x;
-            } else {
-                var5 = (this.cx + this.xr) * 24.0;
-            }
+            var var5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             fxLaserBeam2.x = var5;
             fxLaserBeam2.posChanged = true;
-            var var50: Float;
-            if (this.spr != null) {
-                var50 = this.spr.y;
-            } else {
-                var50 = (this.cy + this.yr) * 24.0;
-            }
+            var var50: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fxLaserBeam2.y = var50;
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             var alpha2: Float = fxLaserBeam3.alpha;

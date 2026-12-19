@@ -337,122 +337,52 @@ class CureMachine extends en.Interactive {
         super.fixedUpdate();
         var back2: HSprite = this.back;
         back2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         back2.x = var4;
         back2.posChanged = true;
-        var var23: Float;
-        if (this.spr != null) {
-            var23 = this.spr.y;
-        } else {
-            var23 = (this.cy + this.yr) * 24.0;
-        }
+        var var23: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         back2.y = var23;
         var cellsContainer2: h2d.Mask = this.cellsContainer;
         cellsContainer2.posChanged = true;
-        var var32: Float;
-        if (this.spr != null) {
-            var32 = this.spr.x;
-        } else {
-            var32 = (this.cx + this.xr) * 24.0;
-        }
+        var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cellsContainer2.x = var32 + 144.0 - (this.wid >> 1);
         cellsContainer2.posChanged = true;
-        var var47: Float;
-        if (this.spr != null) {
-            var47 = this.spr.y;
-        } else {
-            var47 = (this.cy + this.yr) * 24.0;
-        }
+        var var47: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         cellsContainer2.y = var47 + 34.0 - this.hei;
         var potion2: HSprite = this.potion;
         potion2.posChanged = true;
-        var var61: Float;
-        if (this.spr != null) {
-            var61 = this.spr.x;
-        } else {
-            var61 = (this.cx + this.xr) * 24.0;
-        }
+        var var61: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         potion2.x = var61 + 28.0 - (this.wid >> 1);
         potion2.posChanged = true;
-        var var77: Float;
-        if (this.spr != null) {
-            var77 = this.spr.y;
-        } else {
-            var77 = (this.cy + this.yr) * 24.0;
-        }
+        var var77: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         potion2.y = var77 + 435.0 - this.hei;
         var smallTankFill2: HSprite = this.smallTankFill;
         smallTankFill2.posChanged = true;
-        var var91: Float;
-        if (this.spr != null) {
-            var91 = this.spr.x;
-        } else {
-            var91 = (this.cx + this.xr) * 24.0;
-        }
+        var var91: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         smallTankFill2.x = var91 + 29.0 - (this.wid >> 1);
         smallTankFill2.posChanged = true;
-        var var107: Float;
-        if (this.spr != null) {
-            var107 = this.spr.y;
-        } else {
-            var107 = (this.cy + this.yr) * 24.0;
-        }
+        var var107: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         smallTankFill2.y = var107 + 367.0 - this.hei;
         var frontSmallBlue2: HSprite = this.frontSmallBlue;
         frontSmallBlue2.posChanged = true;
-        var var121: Float;
-        if (this.spr != null) {
-            var121 = this.spr.x;
-        } else {
-            var121 = (this.cx + this.xr) * 24.0;
-        }
+        var var121: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         frontSmallBlue2.x = var121;
         frontSmallBlue2.posChanged = true;
-        var var130: Float;
-        if (this.spr != null) {
-            var130 = this.spr.y;
-        } else {
-            var130 = (this.cy + this.yr) * 24.0;
-        }
+        var var130: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         frontSmallBlue2.y = var130;
         var frontBlue2: HSprite = this.frontBlue;
         frontBlue2.posChanged = true;
-        var var140: Float;
-        if (this.spr != null) {
-            var140 = this.spr.x;
-        } else {
-            var140 = (this.cx + this.xr) * 24.0;
-        }
+        var var140: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         frontBlue2.x = var140;
         frontBlue2.posChanged = true;
-        var var149: Float;
-        if (this.spr != null) {
-            var149 = this.spr.y;
-        } else {
-            var149 = (this.cy + this.yr) * 24.0;
-        }
+        var var149: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         frontBlue2.y = var149;
         var hole2: HSprite = this.hole;
         hole2.posChanged = true;
-        var var159: Float;
-        if (this.spr != null) {
-            var159 = this.spr.x;
-        } else {
-            var159 = (this.cx + this.xr) * 24.0;
-        }
+        var var159: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hole2.x = var159 + 85.0 - (this.wid >> 1);
         hole2.posChanged = true;
-        var var175: Float;
-        if (this.spr != null) {
-            var175 = this.spr.y;
-        } else {
-            var175 = (this.cy + this.yr) * 24.0;
-        }
+        var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hole2.y = var175 + 295.0 - this.hei;
         if (this.curGC != null && this.state == en.inter.CMState.EmptyBigTank && this.cells.length == 0) {
             this.curGC.cm.signal("endCellsTransfert");

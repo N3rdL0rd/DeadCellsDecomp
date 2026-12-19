@@ -243,12 +243,7 @@ class WormZombie extends en.Mob {
             if (e._level == null) {
                 var9 = null;
             } else {
-                var var11: LevelMap;
-                if (e._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = e._level.map;
-                }
+                var var11: LevelMap = (e._level == null ? null : e._level.map);
                 var9 = var11.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -259,12 +254,7 @@ class WormZombie extends en.Mob {
             if (e._level == null) {
                 var23 = null;
             } else {
-                var var25: LevelMap;
-                if (e._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = e._level.map;
-                }
+                var var25: LevelMap = (e._level == null ? null : e._level.map);
                 var23 = var25.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -274,12 +264,7 @@ class WormZombie extends en.Mob {
         if (this._level == null) {
             var14 = null;
         } else {
-            var var31: LevelMap;
-            if (this._level == null) {
-                var31 = null;
-            } else {
-                var31 = this._level.map;
-            }
+            var var31: LevelMap = (this._level == null ? null : this._level.map);
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
         var var36: Room;
@@ -287,12 +272,7 @@ class WormZombie extends en.Mob {
             if (e._level == null) {
                 var36 = null;
             } else {
-                var var38: LevelMap;
-                if (e._level == null) {
-                    var38 = null;
-                } else {
-                    var38 = e._level.map;
-                }
+                var var38: LevelMap = (e._level == null ? null : e._level.map);
                 var36 = var38.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -302,12 +282,7 @@ class WormZombie extends en.Mob {
         if (this._level == null) {
             var43 = null;
         } else {
-            var var45: LevelMap;
-            if (this._level == null) {
-                var45 = null;
-            } else {
-                var45 = this._level.map;
-            }
+            var var45: LevelMap = (this._level == null ? null : this._level.map);
             var43 = var45.getRoomAt(this.cx, this.cy);
         }
         return var36.isConnected(var43);

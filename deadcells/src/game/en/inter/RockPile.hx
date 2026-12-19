@@ -122,29 +122,14 @@ class RockPile extends en.Interactive {
                     eLib2 = e.lib;
                     var eGroupName: String;
                     eGroupName = e.groupName;
-                    var var172: LibGroup;
-                    if (eGroupName == null) {
-                        var172 = eLib2.currentGroup;
-                    } else {
-                        var172 = eLib2.groups.get(eGroupName);
-                    }
+                    var var172: LibGroup = (eGroupName == null ? eLib2.currentGroup : eLib2.groups.get(eGroupName));
                     e.group = var172;
                     var eLib: SpriteLib;
                     eLib = e.lib;
                     var eGroupName2: String;
                     eGroupName2 = e.groupName;
-                    var var176: LibGroup;
-                    if (eGroupName2 == null) {
-                        var176 = eLib.currentGroup;
-                    } else {
-                        var176 = eLib.groups.get(eGroupName2);
-                    }
-                    var var50: FrameData;
-                    if (var176 == null) {
-                        var50 = null;
-                    } else {
-                        var50 = var176.frames[0];
-                    }
+                    var var176: LibGroup = (eGroupName2 == null ? eLib.currentGroup : eLib.groups.get(eGroupName2));
+                    var var50: FrameData = (var176 == null ? null : var176.frames[0]);
                     e.frameData = var50;
                     if (e.frameData == null) {
                         throw 'Unknown frame: ${e.groupName}(${0})';
@@ -288,12 +273,7 @@ class RockPile extends en.Interactive {
             if (e.fixed) {
                 continue;
             }
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
+            var var10: LevelMap = (this._level == null ? null : this._level.map);
             var var4: Int;
             var4 = Std.int(e.x / 24.0);
             var var43: Int;
@@ -316,19 +296,9 @@ class RockPile extends en.Interactive {
             var74 = e.dx * 0.03;
             var var129: Bool;
             if (this._level != null) {
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
+                var var17: LevelMap = (this._level == null ? null : this._level.map);
                 if (var17 != null) {
-                    var var79: LevelMap;
-                    if (this._level == null) {
-                        var79 = null;
-                    } else {
-                        var79 = this._level.map;
-                    }
+                    var var79: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var84: Int;
@@ -339,12 +309,7 @@ class RockPile extends en.Interactive {
                     if (cx2 < 0 || cx2 >= var79.wid || var84 < 0 || var84 >= var79.hei || var79.collisions[cx2 + var84 * var79.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var25: LevelMap;
-                        if (this._level == null) {
-                            var25 = null;
-                        } else {
-                            var25 = this._level.map;
-                        }
+                        var var25: LevelMap = (this._level == null ? null : this._level.map);
                         var var27: Float;
                         var27 = this.xr;
                         var27 = var25.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -388,12 +353,7 @@ class RockPile extends en.Interactive {
             eE.rotation = rotation2 + (var74 < 0.0 ? -var74 : var74) * (var129 ? 1.0 : 0.5);
             var var168: Bool;
             if (!e.onGround) {
-                var var140: LevelMap;
-                if (this._level == null) {
-                    var140 = null;
-                } else {
-                    var140 = this._level.map;
-                }
+                var var140: LevelMap = (this._level == null ? null : this._level.map);
                 var var145: Int;
                 var145 = Std.int(e.x / 24.0);
                 var var151: Int;

@@ -67,12 +67,7 @@ class GreenhouseFountainBig extends en.Deco {
             hSprite.smooth = null;
         }
         var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: var83, y: ymin, speed: var87, cont: cont, water: bitmap, spec: hSprite };
-        var var99: Float;
-        if (this.spr != null) {
-            var99 = this.spr.x;
-        } else {
-            var99 = (this.cx + this.xr) * 24.0;
-        }
+        var var99: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var spr2: HSprite = this.spr;
         var var48: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
@@ -112,12 +107,7 @@ class GreenhouseFountainBig extends en.Deco {
         spr2.rawTile.dx = var48.x;
         spr2.rawTile.dy = var48.y;
         var baseX: Float = var99 - 0.5 * spr2.rawTile.width;
-        var var175: Float;
-        if (this.spr != null) {
-            var175 = this.spr.y;
-        } else {
-            var175 = (this.cy + this.yr) * 24.0;
-        }
+        var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: HSprite = this.spr;
         var var203: h2d.col.IPoint;
@@ -158,12 +148,7 @@ class GreenhouseFountainBig extends en.Deco {
         spr3.rawTile.dx = var203.x;
         spr3.rawTile.dy = var203.y;
         var baseY: Float = var175 - pivotCenterFactorY * spr3.rawTile.height;
-        var var59: LevelMap;
-        if (this._level == null) {
-            var59 = null;
-        } else {
-            var59 = this._level.map;
-        }
+        var var59: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = var59.biome.water;
         var posX: Float = baseX + w.x;
         var posY: Float = baseY + w.y;

@@ -23,12 +23,7 @@ class Bat extends en.Mob {
         super.disableAllPhysics(true);
         this.frict = 0.92;
         this.attach = new tool.CPoint(this.cx, this.cy);
-        var var19: LevelMap;
-        if (this._level == null) {
-            var19 = null;
-        } else {
-            var19 = this._level.map;
-        }
+        var var19: LevelMap = (this._level == null ? null : this._level.map);
         var attachCx: Int = this.attach.cx;
         var var35: Int = this.attach.cy - 1;
         var var25: Bool;
@@ -838,12 +833,7 @@ class Bat extends en.Mob {
     }
 
     public function commonBatAi(): Void {
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var attachCx: Int = this.attach.cx;
         var var56: Int = this.attach.cy - 1;
         var attachHasColl: Bool = attachCx < 0 || attachCx >= var3.wid || var56 < 0 || var56 >= var3.hei || var3.collisions[attachCx + var56 * var3.wid] & 1 != 0;
@@ -866,24 +856,14 @@ class Bat extends en.Mob {
                     if (!dh.all[var27].out) {
                         var item2: h2d.col.IPoint;
                         item2 = dh.all[var27].item;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
+                        var var11: LevelMap = (this._level == null ? null : this._level.map);
                         var x2: Int;
                         x2 = item2.x;
                         var var111: Int;
                         var111 = item2.y - 1;
                         var var145: Bool;
                         if (x2 < 0 || x2 >= var11.wid || var111 < 0 || var111 >= var11.hei || var11.collisions[x2 + var111 * var11.wid] & 1 != 0) {
-                            var var37: LevelMap;
-                            if (this._level == null) {
-                                var37 = null;
-                            } else {
-                                var37 = this._level.map;
-                            }
+                            var var37: LevelMap = (this._level == null ? null : this._level.map);
                             var x3: Int;
                             x3 = item2.x;
                             var y2: Int;
@@ -894,12 +874,7 @@ class Bat extends en.Mob {
                         }
                         var var167: Bool;
                         if (var145) {
-                            var var147: LevelMap;
-                            if (this._level == null) {
-                                var147 = null;
-                            } else {
-                                var147 = this._level.map;
-                            }
+                            var var147: LevelMap = (this._level == null ? null : this._level.map);
                             var var154: Int;
                             var154 = item2.x + item2.y * var147.wid;
                             var var42: Bool;
@@ -909,12 +884,7 @@ class Bat extends en.Mob {
                                 var var43: SpotFlags;
                                 var43 = var147.fastSpots[var154];
                                 if (var43 != null) {
-                                    var var162: Int;
-                                    if (31 < 17) {
-                                        var162 = var43.high;
-                                    } else {
-                                        var162 = var43.low;
-                                    }
+                                    var var162: Int = (31 < 17 ? var43.high : var43.low);
                                     var42 = var162 & 1 << 17 != 0;
                                 } else {
                                     var42 = false;

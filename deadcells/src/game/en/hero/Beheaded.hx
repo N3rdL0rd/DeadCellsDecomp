@@ -31,12 +31,7 @@ class Beheaded extends en.Hero {
 
     public override function wakeup(lvl: pr.Level, cx: Int, cy: Int): Void {
         super.wakeup(lvl, cx, cy);
-        var var9: User;
-        if (this._level == null) {
-            var9 = null;
-        } else {
-            var9 = this._level.game.user;
-        }
+        var var9: User = (this._level == null ? null : this._level.game.user);
         var9.userSignals.itemUnlocked.add(this.onUnlockItem, null, null, null);
     }
 
@@ -1420,19 +1415,9 @@ class Beheaded extends en.Hero {
                 var5 = (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
             }
             var3 = 1.0 + speedComboRun3 * var5;
-            var var102: Float;
-            if (this.affects[116].length > 0) {
-                var102 = super.getHighestAffectValue(116);
-            } else {
-                var102 = 0.0;
-            }
+            var var102: Float = (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0);
             var3 += var102;
-            var var111: Float;
-            if (this.affects[72].length > 0) {
-                var111 = this.runSpeedOnTrap;
-            } else {
-                var111 = 0.0;
-            }
+            var var111: Float = (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0);
             var3 += var111;
             var3 += (this.affects[69].length > 0 ? 0.4 : 0.0);
             var3 += (this.affects[71].length > 0 ? 0.2 : 0.0);
@@ -1455,19 +1440,9 @@ class Beheaded extends en.Hero {
                 tool.OnionSkin.fromEntity(this, null, Std.int((var5 > 0.0 ? var5 + 0.5 : (var5 < 0.0 ? var5 - 0.5 : 0.0))) << 16 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))) << 8 | Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0))), 0.25);
                 var var246: Bool;
                 if (this._level != null) {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     if (var40 != null) {
-                        var var197: LevelMap;
-                        if (this._level == null) {
-                            var197 = null;
-                        } else {
-                            var197 = this._level.map;
-                        }
+                        var var197: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var var202: Int;
@@ -1478,12 +1453,7 @@ class Beheaded extends en.Hero {
                         if (cx2 < 0 || cx2 >= var197.wid || var202 < 0 || var202 >= var197.hei || var197.collisions[cx2 + var202 * var197.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var42: LevelMap;
-                            if (this._level == null) {
-                                var42 = null;
-                            } else {
-                                var42 = this._level.map;
-                            }
+                            var var42: LevelMap = (this._level == null ? null : this._level.map);
                             var groundYr: Float;
                             groundYr = var42.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1540,12 +1510,7 @@ class Beheaded extends en.Hero {
                 spdComboKills3 = this.spdComboKills;
                 var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
                 props3 = super.get_infos().props;
-                var var268: Float;
-                if (spdComboKills3 >= props3.speedComboMaxMobs) {
-                    var268 = 1.0;
-                } else {
-                    var268 = (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-                }
+                var var268: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
                 var5 *= var268;
                 var var276: Float;
                 var276 = 1.0 + var5;
@@ -1584,28 +1549,13 @@ class Beheaded extends en.Hero {
                 spdComboKills2 = this.spdComboKills;
                 var props4: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
                 props4 = super.get_infos().props;
-                var var387: Float;
-                if (spdComboKills2 >= props4.speedComboMaxMobs) {
-                    var387 = 1.0;
-                } else {
-                    var387 = (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-                }
+                var var387: Float = (spdComboKills2 >= props4.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
                 var var395: Float;
                 var395 = 1.0 + speedComboRun2 * var387;
-                var var405: Float;
-                if (this.affects[116].length > 0) {
-                    var405 = super.getHighestAffectValue(116);
-                } else {
-                    var405 = 0.0;
-                }
+                var var405: Float = (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0);
                 var var406: Float;
                 var406 = var395 + var405;
-                var var415: Float;
-                if (this.affects[72].length > 0) {
-                    var415 = this.runSpeedOnTrap;
-                } else {
-                    var415 = 0.0;
-                }
+                var var415: Float = (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0);
                 tool.OnionSkin.fromEntity(this, null, var382, 0.05 + 0.15 * (var406 + var415 + (this.affects[69].length > 0 ? 0.4 : 0.0) + (this.affects[71].length > 0 ? 0.2 : 0.0) + (this.affects[70].length > 0 ? 0.2 : 0.0) + this.activeSkillsManager.getRunSpeedMul()) / (1.0 + this.speedComboRun));
             }
         }
@@ -1622,26 +1572,11 @@ class Beheaded extends en.Hero {
             var speedComboRun4: Float = this.speedComboRun;
             var spdComboKills4: Float = this.spdComboKills;
             var props5: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = super.get_infos().props;
-            var var500: Float;
-            if (spdComboKills4 >= props5.speedComboMaxMobs) {
-                var500 = 1.0;
-            } else {
-                var500 = (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-            }
+            var var500: Float = (spdComboKills4 >= props5.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var5 = 1.0 + speedComboRun4 * var500;
-            var var518: Float;
-            if (this.affects[116].length > 0) {
-                var518 = super.getHighestAffectValue(116);
-            } else {
-                var518 = 0.0;
-            }
+            var var518: Float = (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0);
             var5 += var518;
-            var var527: Float;
-            if (this.affects[72].length > 0) {
-                var527 = this.runSpeedOnTrap;
-            } else {
-                var527 = 0.0;
-            }
+            var var527: Float = (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0);
             var5 += var527;
             var5 += (this.affects[69].length > 0 ? 0.4 : 0.0);
             var5 += (this.affects[71].length > 0 ? 0.2 : 0.0);
@@ -1668,20 +1603,10 @@ class Beheaded extends en.Hero {
         var customHeadItem: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("BlackHoleWhite");
         var var12: Bool = this._level.game.isTraining();
         if (!var12) {
-            var var16: User;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.game.user;
-            }
+            var var16: User = (this._level == null ? null : this._level.game.user);
             var12 = var16.itemMeta.hasUnlockedItem(customHeadItem.id);
             if (!var12 && this.curseCounter >= cast(customHeadItem.props.count, Int)) {
-                var var27: User;
-                if (this._level == null) {
-                    var27 = null;
-                } else {
-                    var27 = this._level.game.user;
-                }
+                var var27: User = (this._level == null ? null : this._level.game.user);
                 var27.itemMeta.unlockItem(customHeadItem.id);
                 this._level.game.log.head(customHeadItem.id);
             }

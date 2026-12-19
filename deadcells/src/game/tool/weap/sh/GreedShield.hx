@@ -31,20 +31,10 @@ class GreedShield extends tool.weap.BaseShield {
                 iid = "GreedArrow";
                 var var132: pr.Level;
                 var132 = this.owner._level;
-                var var134: Entity;
-                if (sourceAtk.carrier != null) {
-                    var134 = sourceAtk.carrier;
-                } else {
-                    var134 = sourceAtk.source;
-                }
+                var var134: Entity = (sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source);
                 var lastStablePtCx: Int;
                 lastStablePtCx = var134.lastStablePt.cx;
-                var var138: Entity;
-                if (sourceAtk.carrier != null) {
-                    var138 = sourceAtk.carrier;
-                } else {
-                    var138 = sourceAtk.source;
-                }
+                var var138: Entity = (sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source);
                 var preciousItem: en.loot.PreciousItem;
                 preciousItem = new en.loot.PreciousItem(var132, lastStablePtCx, var138.lastStablePt.cy, tool.InventItem.fromItem(iid, this.owner._level.map.lootLevel));
                 preciousItem.init();

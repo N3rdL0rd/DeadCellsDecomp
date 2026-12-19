@@ -20,12 +20,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         } else {
             var var17: SpotFlags = level_Map2.fastSpots[var44];
             if (var17 != null) {
-                var var49: Int;
-                if (31 < 5) {
-                    var49 = var17.high;
-                } else {
-                    var49 = var17.low;
-                }
+                var var49: Int = (31 < 5 ? var17.high : var17.low);
                 var16 = var49 & 1 << 5 != 0;
             } else {
                 var16 = false;
@@ -42,12 +37,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var var62: SpotFlags;
                 var62 = level_Map3.fastSpots[var57];
                 if (var62 != null) {
-                    var var66: Int;
-                    if (31 < 5) {
-                        var66 = var62.high;
-                    } else {
-                        var66 = var62.low;
-                    }
+                    var var66: Int = (31 < 5 ? var62.high : var62.low);
                     var22 = var66 & 1 << 5 != 0;
                 } else {
                     var22 = false;
@@ -84,12 +74,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                         var var112: SpotFlags;
                         var112 = level_Map4.fastSpots[var106];
                         if (var112 != null) {
-                            var var116: Int;
-                            if (31 < 5) {
-                                var116 = var112.high;
-                            } else {
-                                var116 = var112.low;
-                            }
+                            var var116: Int = (31 < 5 ? var112.high : var112.low);
                             var109 = var116 & 1 << 5 != 0;
                         } else {
                             var109 = false;
@@ -111,12 +96,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var var139: SpotFlags;
                     var139 = level_Map6.fastSpots[var133];
                     if (var139 != null) {
-                        var var143: Int;
-                        if (31 < 5) {
-                            var143 = var139.high;
-                        } else {
-                            var143 = var139.low;
-                        }
+                        var var143: Int = (31 < 5 ? var139.high : var139.low);
                         var136 = var143 & 1 << 5 != 0;
                     } else {
                         var136 = false;
@@ -139,12 +119,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                         var var181: SpotFlags;
                         var181 = level_Map8.fastSpots[var175];
                         if (var181 != null) {
-                            var var185: Int;
-                            if (31 < 5) {
-                                var185 = var181.high;
-                            } else {
-                                var185 = var181.low;
-                            }
+                            var var185: Int = (31 < 5 ? var181.high : var181.low);
                             var178 = var185 & 1 << 5 != 0;
                         } else {
                             var178 = false;
@@ -171,12 +146,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                         var var226: SpotFlags;
                         var226 = level_Map10.fastSpots[var220];
                         if (var226 != null) {
-                            var var230: Int;
-                            if (31 < 5) {
-                                var230 = var226.high;
-                            } else {
-                                var230 = var226.low;
-                            }
+                            var var230: Int = (31 < 5 ? var226.high : var226.low);
                             var223 = var230 & 1 << 5 != 0;
                         } else {
                             var223 = false;
@@ -203,12 +173,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                         var var269: SpotFlags;
                         var269 = level_Map12.fastSpots[var263];
                         if (var269 != null) {
-                            var var273: Int;
-                            if (31 < 5) {
-                                var273 = var269.high;
-                            } else {
-                                var273 = var269.low;
-                            }
+                            var var273: Int = (31 < 5 ? var269.high : var269.low);
                             var266 = var273 & 1 << 5 != 0;
                         } else {
                             var266 = false;
@@ -230,12 +195,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var var292: SpotFlags;
                     var292 = level_Map13.fastSpots[var286];
                     if (var292 != null) {
-                        var var296: Int;
-                        if (31 < 5) {
-                            var296 = var292.high;
-                        } else {
-                            var296 = var292.low;
-                        }
+                        var var296: Int = (31 < 5 ? var292.high : var292.low);
                         var289 = var296 & 1 << 5 != 0;
                     } else {
                         var289 = false;
@@ -556,12 +516,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var var19: SpotFlags;
                     var19 = levelMap.fastSpots[var45];
                     if (var19 != null) {
-                        var var53: Int;
-                        if (31 < 5) {
-                            var53 = var19.high;
-                        } else {
-                            var53 = var19.low;
-                        }
+                        var var53: Int = (31 < 5 ? var19.high : var19.low);
                         var18 = var53 & 1 << 5 != 0;
                     } else {
                         var18 = false;
@@ -571,12 +526,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var tick: Float;
                     tick = 0.15;
                     if (!e.cd._hasSetF(350224384, tick * e.cd.baseFps, false)) {
-                        var atk: tool.atk.AttackData;
-                        if (e._team == this.level.teamMob) {
-                            atk = tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null);
-                        } else {
-                            atk = tool.atk.AttackUtils.createFromMob(null, this.aValue * tick * 2.0, null);
-                        }
+                        var atk: tool.atk.AttackData = (e._team == this.level.teamMob ? tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null) : tool.atk.AttackUtils.createFromMob(null, this.aValue * tick * 2.0, null));
                         atk.addTag(7);
                         atk.addTag(8);
                         atk.addTag(9);

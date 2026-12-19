@@ -48,12 +48,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                         if (var19 != String) {
                             var12 = 0.0;
                         } else {
-                            var var35: String;
-                            if (baseConfIntensity == null) {
-                                var35 = null;
-                            } else {
-                                var35 = Std.string(baseConfIntensity);
-                            }
+                            var var35: String = (baseConfIntensity == null ? null : Std.string(baseConfIntensity));
                             var12 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
                         }
                     } else {
@@ -74,12 +69,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var var97: Float;
                                 var97 = var75 * var27;
-                                var var110: Float;
-                                if (Type.typeof(var22[0]) == Type.ValueType.TInt) {
-                                    var110 = Std.int((var97 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0)));
-                                } else {
-                                    var110 = var97;
-                                }
+                                var var110: Float = (Type.typeof(var22[0]) == Type.ValueType.TInt ? Std.int((var97 > 0.0 ? var97 + 0.5 : (var97 < 0.0 ? var97 - 0.5 : 0.0))) : var97);
                                 var12 = var110;
                             } else {
                                 var12 = var22[0];
@@ -124,12 +114,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                         if (var187 != String) {
                             var180 = 0.0;
                         } else {
-                            var var306: String;
-                            if (baseConfDecayStart == null) {
-                                var306 = null;
-                            } else {
-                                var306 = Std.string(baseConfDecayStart);
-                            }
+                            var var306: String = (baseConfDecayStart == null ? null : Std.string(baseConfDecayStart));
                             var180 = cast(Std.parseInt("0x" + var306.substr(1, 999)), Int);
                         }
                     } else {
@@ -150,12 +135,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var var230: Float;
                                 var230 = var204 * var213;
-                                var var245: Float;
-                                if (Type.typeof(var191[0]) == Type.ValueType.TInt) {
-                                    var245 = Std.int((var230 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0)));
-                                } else {
-                                    var245 = var230;
-                                }
+                                var var245: Float = (Type.typeof(var191[0]) == Type.ValueType.TInt ? Std.int((var230 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) : var230);
                                 var180 = var245;
                             } else {
                                 var180 = var191[0];
@@ -199,12 +179,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                         if (var325 != String) {
                             var318 = 0.0;
                         } else {
-                            var var444: String;
-                            if (baseConfDecayPower == null) {
-                                var444 = null;
-                            } else {
-                                var444 = Std.string(baseConfDecayPower);
-                            }
+                            var var444: String = (baseConfDecayPower == null ? null : Std.string(baseConfDecayPower));
                             var318 = cast(Std.parseInt("0x" + var444.substr(1, 999)), Int);
                         }
                     } else {
@@ -225,12 +200,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var var368: Float;
                                 var368 = var342 * var351;
-                                var var383: Float;
-                                if (Type.typeof(var329[0]) == Type.ValueType.TInt) {
-                                    var383 = Std.int((var368 > 0.0 ? var368 + 0.5 : (var368 < 0.0 ? var368 - 0.5 : 0.0)));
-                                } else {
-                                    var383 = var368;
-                                }
+                                var var383: Float = (Type.typeof(var329[0]) == Type.ValueType.TInt ? Std.int((var368 > 0.0 ? var368 + 0.5 : (var368 < 0.0 ? var368 - 0.5 : 0.0))) : var368);
                                 var318 = var383;
                             } else {
                                 var318 = var329[0];
@@ -274,12 +244,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                         if (var463 != String) {
                             var456 = 0.0;
                         } else {
-                            var var582: String;
-                            if (baseConfRadius == null) {
-                                var582 = null;
-                            } else {
-                                var582 = Std.string(baseConfRadius);
-                            }
+                            var var582: String = (baseConfRadius == null ? null : Std.string(baseConfRadius));
                             var456 = cast(Std.parseInt("0x" + var582.substr(1, 999)), Int);
                         }
                     } else {
@@ -300,12 +265,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var var506: Float;
                                 var506 = var480 * var489;
-                                var var521: Float;
-                                if (Type.typeof(var467[0]) == Type.ValueType.TInt) {
-                                    var521 = Std.int((var506 > 0.0 ? var506 + 0.5 : (var506 < 0.0 ? var506 - 0.5 : 0.0)));
-                                } else {
-                                    var521 = var506;
-                                }
+                                var var521: Float = (Type.typeof(var467[0]) == Type.ValueType.TInt ? Std.int((var506 > 0.0 ? var506 + 0.5 : (var506 < 0.0 ? var506 - 0.5 : 0.0))) : var506);
                                 var456 = var521;
                             } else {
                                 var456 = var467[0];
@@ -350,12 +310,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                         if (var601 != String) {
                             var594 = 0.0;
                         } else {
-                            var var720: String;
-                            if (baseConfDepth == null) {
-                                var720 = null;
-                            } else {
-                                var720 = Std.string(baseConfDepth);
-                            }
+                            var var720: String = (baseConfDepth == null ? null : Std.string(baseConfDepth));
                             var594 = cast(Std.parseInt("0x" + var720.substr(1, 999)), Int);
                         }
                     } else {
@@ -376,12 +331,7 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var var644: Float;
                                 var644 = var618 * var627;
-                                var var659: Float;
-                                if (Type.typeof(var605[0]) == Type.ValueType.TInt) {
-                                    var659 = Std.int((var644 > 0.0 ? var644 + 0.5 : (var644 < 0.0 ? var644 - 0.5 : 0.0)));
-                                } else {
-                                    var659 = var644;
-                                }
+                                var var659: Float = (Type.typeof(var605[0]) == Type.ValueType.TInt ? Std.int((var644 > 0.0 ? var644 + 0.5 : (var644 < 0.0 ? var644 - 0.5 : 0.0))) : var644);
                                 var594 = var659;
                             } else {
                                 var594 = var605[0];

@@ -29,19 +29,9 @@ class Explosive extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var29: Float = var4 + this.radius * this.dir;
-        var var32: Float;
-        if (this.spr != null) {
-            var32 = this.spr.y;
-        } else {
-            var32 = (this.cy + this.yr) * 24.0;
-        }
+        var var32: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         fx2.sparkBomb(var29, var32 - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;

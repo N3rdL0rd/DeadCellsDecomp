@@ -152,12 +152,7 @@ class Indulgence extends Power {
             var20 = item4._itemData;
         }
         var propsLimit: Int = Std.int(cast(var20.props.limit, Float));
-        var var22: Int;
-        if (var67 < propsLimit) {
-            var22 = var67;
-        } else {
-            var22 = propsLimit;
-        }
+        var var22: Int = (var67 < propsLimit ? var67 : propsLimit);
         this.nbExecute = var22;
         this.target = this.getTarget();
         if (this.target == null) {
@@ -700,12 +695,7 @@ class Indulgence extends Power {
                     if (!is2 && !Std.is(item2, en.active.EtheralDoorSocle)) {
                         var24 = false;
                     } else {
-                        var var23: LevelMap;
-                        if (owner2._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = owner2._level.map;
-                        }
+                        var var23: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var cx3: Int;
                         cx3 = item2.cx;
                         var cy2: Int;
@@ -777,12 +767,7 @@ class Indulgence extends Power {
                             var41 = var147;
                             var var42: Int;
                             var42 = var158;
-                            var var161: LevelMap;
-                            if (owner2._level == null) {
-                                var161 = null;
-                            } else {
-                                var161 = owner2._level.map;
-                            }
+                            var var161: LevelMap = (owner2._level == null ? null : owner2._level.map);
                             var var27: LevelMap;
                             var var199: Array<Int>;
                             var var200: Int;
@@ -856,12 +841,7 @@ class Indulgence extends Power {
                             }
                             var var50: Bool;
                             if (!var48) {
-                                var var247: LevelMap;
-                                if (owner2._level == null) {
-                                    var247 = null;
-                                } else {
-                                    var247 = owner2._level.map;
-                                }
+                                var var247: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                 var var249: Int;
                                 var249 = cast(null, Int);
                                 var wid6: Int;
@@ -876,12 +856,7 @@ class Indulgence extends Power {
                                     var var51: SpotFlags;
                                     var51 = var247.fastSpots[var252];
                                     if (var51 != null) {
-                                        var var260: Int;
-                                        if (var249 > 31) {
-                                            var260 = var51.high;
-                                        } else {
-                                            var260 = var51.low;
-                                        }
+                                        var var260: Int = (var249 > 31 ? var51.high : var51.low);
                                         var50 = var260 & 1 << var249 != 0;
                                     } else {
                                         var50 = false;
@@ -892,12 +867,7 @@ class Indulgence extends Power {
                             }
                             var var376: Bool;
                             if (var50) {
-                                var var266: LevelMap;
-                                if (owner2._level == null) {
-                                    var266 = null;
-                                } else {
-                                    var266 = owner2._level.map;
-                                }
+                                var var266: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                 var var46: LevelMap;
                                 var var307: Array<Int>;
                                 var var308: Int;
@@ -971,12 +941,7 @@ class Indulgence extends Power {
                                 }
                                 var var53: Bool;
                                 if (!var52) {
-                                    var var357: LevelMap;
-                                    if (owner2._level == null) {
-                                        var357 = null;
-                                    } else {
-                                        var357 = owner2._level.map;
-                                    }
+                                    var var357: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                     var var359: Int;
                                     var359 = cast(null, Int);
                                     var wid9: Int;
@@ -991,12 +956,7 @@ class Indulgence extends Power {
                                         var var367: SpotFlags;
                                         var367 = var357.fastSpots[var362];
                                         if (var367 != null) {
-                                            var var371: Int;
-                                            if (var359 > 31) {
-                                                var371 = var367.high;
-                                            } else {
-                                                var371 = var367.low;
-                                            }
+                                            var var371: Int = (var359 > 31 ? var367.high : var367.low);
                                             var53 = var371 & 1 << var359 != 0;
                                         } else {
                                             var53 = false;
@@ -1056,12 +1016,7 @@ class Indulgence extends Power {
                                     var var60: Int;
                                     var60 = var41 + 1;
                                     for (var397 in var159...var60) {
-                                        var var399: LevelMap;
-                                        if (owner2._level == null) {
-                                            var399 = null;
-                                        } else {
-                                            var399 = owner2._level.map;
-                                        }
+                                        var var399: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                         var var432: LevelMap;
                                         var var438: Array<Int>;
                                         var var439: Int;
@@ -1135,12 +1090,7 @@ class Indulgence extends Power {
                                         }
                                         var var68: Bool;
                                         if (!var66) {
-                                            var var486: LevelMap;
-                                            if (owner2._level == null) {
-                                                var486 = null;
-                                            } else {
-                                                var486 = owner2._level.map;
-                                            }
+                                            var var486: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                             var var488: Int;
                                             var488 = cast(null, Int);
                                             var wid11: Int;
@@ -1155,12 +1105,7 @@ class Indulgence extends Power {
                                                 var var496: SpotFlags;
                                                 var496 = var486.fastSpots[var491];
                                                 if (var496 != null) {
-                                                    var var500: Int;
-                                                    if (var488 > 31) {
-                                                        var500 = var496.high;
-                                                    } else {
-                                                        var500 = var496.low;
-                                                    }
+                                                    var var500: Int = (var488 > 31 ? var496.high : var496.low);
                                                     var68 = var500 & 1 << var488 != 0;
                                                 } else {
                                                     var68 = false;
@@ -1185,12 +1130,7 @@ class Indulgence extends Power {
                                     var var512: Int;
                                     var512 = var41 + 1;
                                     for (var513 in var159...var512) {
-                                        var var515: LevelMap;
-                                        if (owner2._level == null) {
-                                            var515 = null;
-                                        } else {
-                                            var515 = owner2._level.map;
-                                        }
+                                        var var515: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                         var var551: LevelMap;
                                         var var557: Array<Int>;
                                         var var558: Int;
@@ -1264,12 +1204,7 @@ class Indulgence extends Power {
                                         }
                                         var var616: Bool;
                                         if (!var606) {
-                                            var var608: LevelMap;
-                                            if (owner2._level == null) {
-                                                var608 = null;
-                                            } else {
-                                                var608 = owner2._level.map;
-                                            }
+                                            var var608: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                             var var610: Int;
                                             var610 = cast(null, Int);
                                             var wid14: Int;
@@ -1284,12 +1219,7 @@ class Indulgence extends Power {
                                                 var var619: SpotFlags;
                                                 var619 = var608.fastSpots[var613];
                                                 if (var619 != null) {
-                                                    var var623: Int;
-                                                    if (var610 > 31) {
-                                                        var623 = var619.high;
-                                                    } else {
-                                                        var623 = var619.low;
-                                                    }
+                                                    var var623: Int = (var610 > 31 ? var619.high : var619.low);
                                                     var616 = var623 & 1 << var610 != 0;
                                                 } else {
                                                     var616 = false;

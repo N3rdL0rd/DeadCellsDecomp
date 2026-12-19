@@ -35,12 +35,7 @@ class Merchant extends en.Interactive {
         this.baseWeight = 0.0;
         this.radius = 24.0;
         this.hei = 96.0;
-        var var14: LevelMap;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var14 = this._level.map;
-        }
+        var var14: LevelMap = (this._level == null ? null : this._level.map);
         var var17: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var14.infos.flagsProps;
         var var58: Bool;
@@ -366,12 +361,7 @@ class Merchant extends en.Interactive {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var22 = false;
             } else {
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -398,12 +388,7 @@ class Merchant extends en.Interactive {
                     var33 = var156;
                     var var34: Int;
                     var34 = var169;
-                    var var172: LevelMap;
-                    if (this._level == null) {
-                        var172 = null;
-                    } else {
-                        var172 = this._level.map;
-                    }
+                    var var172: LevelMap = (this._level == null ? null : this._level.map);
                     var var25: LevelMap;
                     var var40: Bool;
                     if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
@@ -459,12 +444,7 @@ class Merchant extends en.Interactive {
                     }
                     var var43: Bool;
                     if (!var40) {
-                        var var258: LevelMap;
-                        if (this._level == null) {
-                            var258 = null;
-                        } else {
-                            var258 = this._level.map;
-                        }
+                        var var258: LevelMap = (this._level == null ? null : this._level.map);
                         var var260: Int;
                         var260 = cast(null, Int);
                         var var263: Int;
@@ -475,12 +455,7 @@ class Merchant extends en.Interactive {
                             var var44: SpotFlags;
                             var44 = var258.fastSpots[var263];
                             if (var44 != null) {
-                                var var268: Int;
-                                if (var260 > 31) {
-                                    var268 = var44.high;
-                                } else {
-                                    var268 = var44.low;
-                                }
+                                var var268: Int = (var260 > 31 ? var44.high : var44.low);
                                 var43 = var268 & 1 << var260 != 0;
                             } else {
                                 var43 = false;
@@ -491,12 +466,7 @@ class Merchant extends en.Interactive {
                     }
                     var var384: Bool;
                     if (var43) {
-                        var var274: LevelMap;
-                        if (this._level == null) {
-                            var274 = null;
-                        } else {
-                            var274 = this._level.map;
-                        }
+                        var var274: LevelMap = (this._level == null ? null : this._level.map);
                         var var38: LevelMap;
                         var var47: Bool;
                         if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
@@ -552,12 +522,7 @@ class Merchant extends en.Interactive {
                         }
                         var var48: Bool;
                         if (!var47) {
-                            var var365: LevelMap;
-                            if (this._level == null) {
-                                var365 = null;
-                            } else {
-                                var365 = this._level.map;
-                            }
+                            var var365: LevelMap = (this._level == null ? null : this._level.map);
                             var var367: Int;
                             var367 = cast(null, Int);
                             var var370: Int;
@@ -568,12 +533,7 @@ class Merchant extends en.Interactive {
                                 var var375: SpotFlags;
                                 var375 = var365.fastSpots[var370];
                                 if (var375 != null) {
-                                    var var379: Int;
-                                    if (var367 > 31) {
-                                        var379 = var375.high;
-                                    } else {
-                                        var379 = var375.low;
-                                    }
+                                    var var379: Int = (var367 > 31 ? var375.high : var375.low);
                                     var48 = var379 & 1 << var367 != 0;
                                 } else {
                                     var48 = false;
@@ -633,12 +593,7 @@ class Merchant extends en.Interactive {
                             var var55: Int;
                             var55 = var33 + 1;
                             for (var405 in var170...var55) {
-                                var var407: LevelMap;
-                                if (this._level == null) {
-                                    var407 = null;
-                                } else {
-                                    var407 = this._level.map;
-                                }
+                                var var407: LevelMap = (this._level == null ? null : this._level.map);
                                 var var440: LevelMap;
                                 var var446: Array<Int>;
                                 var var447: Int;
@@ -720,12 +675,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var var63: Bool;
                                 if (!var61) {
-                                    var var494: LevelMap;
-                                    if (this._level == null) {
-                                        var494 = null;
-                                    } else {
-                                        var494 = this._level.map;
-                                    }
+                                    var var494: LevelMap = (this._level == null ? null : this._level.map);
                                     var var496: Int;
                                     var496 = cast(null, Int);
                                     var wid4: Int;
@@ -740,12 +690,7 @@ class Merchant extends en.Interactive {
                                         var var504: SpotFlags;
                                         var504 = var494.fastSpots[var499];
                                         if (var504 != null) {
-                                            var var508: Int;
-                                            if (var496 > 31) {
-                                                var508 = var504.high;
-                                            } else {
-                                                var508 = var504.low;
-                                            }
+                                            var var508: Int = (var496 > 31 ? var504.high : var504.low);
                                             var63 = var508 & 1 << var496 != 0;
                                         } else {
                                             var63 = false;
@@ -770,12 +715,7 @@ class Merchant extends en.Interactive {
                             var var520: Int;
                             var520 = var33 + 1;
                             for (var521 in var170...var520) {
-                                var var523: LevelMap;
-                                if (this._level == null) {
-                                    var523 = null;
-                                } else {
-                                    var523 = this._level.map;
-                                }
+                                var var523: LevelMap = (this._level == null ? null : this._level.map);
                                 var var559: LevelMap;
                                 var var565: Array<Int>;
                                 var var566: Int;
@@ -857,12 +797,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var var624: Bool;
                                 if (!var614) {
-                                    var var616: LevelMap;
-                                    if (this._level == null) {
-                                        var616 = null;
-                                    } else {
-                                        var616 = this._level.map;
-                                    }
+                                    var var616: LevelMap = (this._level == null ? null : this._level.map);
                                     var var618: Int;
                                     var618 = cast(null, Int);
                                     var wid7: Int;
@@ -877,12 +812,7 @@ class Merchant extends en.Interactive {
                                         var var627: SpotFlags;
                                         var627 = var616.fastSpots[var621];
                                         if (var627 != null) {
-                                            var var631: Int;
-                                            if (var618 > 31) {
-                                                var631 = var627.high;
-                                            } else {
-                                                var631 = var627.low;
-                                            }
+                                            var var631: Int = (var618 > 31 ? var627.high : var627.low);
                                             var624 = var631 & 1 << var618 != 0;
                                         } else {
                                             var624 = false;
@@ -915,12 +845,7 @@ class Merchant extends en.Interactive {
                     var643 = var156;
                     var var644: Int;
                     var644 = var169;
-                    var var64: ((Int, Int) -> Bool);
-                    if (false) {
-                        var64 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var64 = this.isPositionEmpty;
-                    }
+                    var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var64(var134, var147) && var64(var156, var169)) {
                         var var648: Int;
                         var648 = var169 - var147;
@@ -1037,12 +962,7 @@ class Merchant extends en.Interactive {
             if (!Std.is(gameHero6, en.inter.Door) && !Std.is(gameHero6, en.active.EtheralDoorSocle)) {
                 var787 = false;
             } else {
-                var var767: LevelMap;
-                if (this._level == null) {
-                    var767 = null;
-                } else {
-                    var767 = this._level.map;
-                }
+                var var767: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = gameHero6.cx;
                 var cy3: Int;
@@ -1069,12 +989,7 @@ class Merchant extends en.Interactive {
                     var850 = var834;
                     var var851: Int;
                     var851 = var847;
-                    var var853: LevelMap;
-                    if (this._level == null) {
-                        var853 = null;
-                    } else {
-                        var853 = this._level.map;
-                    }
+                    var var853: LevelMap = (this._level == null ? null : this._level.map);
                     var var889: LevelMap;
                     var var944: Bool;
                     if (var812 >= 0 && var812 < var853.wid && var825 >= 0 && var825 < var853.hei) {
@@ -1130,12 +1045,7 @@ class Merchant extends en.Interactive {
                     }
                     var var954: Bool;
                     if (!var944) {
-                        var var946: LevelMap;
-                        if (this._level == null) {
-                            var946 = null;
-                        } else {
-                            var946 = this._level.map;
-                        }
+                        var var946: LevelMap = (this._level == null ? null : this._level.map);
                         var var948: Int;
                         var948 = cast(null, Int);
                         var var951: Int;
@@ -1146,12 +1056,7 @@ class Merchant extends en.Interactive {
                             var var957: SpotFlags;
                             var957 = var946.fastSpots[var951];
                             if (var957 != null) {
-                                var var961: Int;
-                                if (var948 > 31) {
-                                    var961 = var957.high;
-                                } else {
-                                    var961 = var957.low;
-                                }
+                                var var961: Int = (var948 > 31 ? var957.high : var957.low);
                                 var954 = var961 & 1 << var948 != 0;
                             } else {
                                 var954 = false;
@@ -1162,12 +1067,7 @@ class Merchant extends en.Interactive {
                     }
                     var var1081: Bool;
                     if (var954) {
-                        var var967: LevelMap;
-                        if (this._level == null) {
-                            var967 = null;
-                        } else {
-                            var967 = this._level.map;
-                        }
+                        var var967: LevelMap = (this._level == null ? null : this._level.map);
                         var var1003: LevelMap;
                         var var1058: Bool;
                         if (var834 >= 0 && var834 < var967.wid && var847 >= 0 && var847 < var967.hei) {
@@ -1223,12 +1123,7 @@ class Merchant extends en.Interactive {
                         }
                         var var1068: Bool;
                         if (!var1058) {
-                            var var1060: LevelMap;
-                            if (this._level == null) {
-                                var1060 = null;
-                            } else {
-                                var1060 = this._level.map;
-                            }
+                            var var1060: LevelMap = (this._level == null ? null : this._level.map);
                             var var1062: Int;
                             var1062 = cast(null, Int);
                             var var1065: Int;
@@ -1239,12 +1134,7 @@ class Merchant extends en.Interactive {
                                 var var1071: SpotFlags;
                                 var1071 = var1060.fastSpots[var1065];
                                 if (var1071 != null) {
-                                    var var1075: Int;
-                                    if (var1062 > 31) {
-                                        var1075 = var1071.high;
-                                    } else {
-                                        var1075 = var1071.low;
-                                    }
+                                    var var1075: Int = (var1062 > 31 ? var1071.high : var1071.low);
                                     var1068 = var1075 & 1 << var1062 != 0;
                                 } else {
                                     var1068 = false;
@@ -1304,12 +1194,7 @@ class Merchant extends en.Interactive {
                             var var1108: Int;
                             var1108 = var850 + 1;
                             for (var1109 in var848...var1108) {
-                                var var1111: LevelMap;
-                                if (this._level == null) {
-                                    var1111 = null;
-                                } else {
-                                    var1111 = this._level.map;
-                                }
+                                var var1111: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1147: LevelMap;
                                 var var1153: Array<Int>;
                                 var var1154: Int;
@@ -1391,12 +1276,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var var66: Bool;
                                 if (!var1202) {
-                                    var var1204: LevelMap;
-                                    if (this._level == null) {
-                                        var1204 = null;
-                                    } else {
-                                        var1204 = this._level.map;
-                                    }
+                                    var var1204: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1206: Int;
                                     var1206 = cast(null, Int);
                                     var wid10: Int;
@@ -1411,12 +1291,7 @@ class Merchant extends en.Interactive {
                                         var var1214: SpotFlags;
                                         var1214 = var1204.fastSpots[var1209];
                                         if (var1214 != null) {
-                                            var var1218: Int;
-                                            if (var1206 > 31) {
-                                                var1218 = var1214.high;
-                                            } else {
-                                                var1218 = var1214.low;
-                                            }
+                                            var var1218: Int = (var1206 > 31 ? var1214.high : var1214.low);
                                             var66 = var1218 & 1 << var1206 != 0;
                                         } else {
                                             var66 = false;
@@ -1441,12 +1316,7 @@ class Merchant extends en.Interactive {
                             var var1230: Int;
                             var1230 = var850 + 1;
                             for (var1231 in var848...var1230) {
-                                var var1233: LevelMap;
-                                if (this._level == null) {
-                                    var1233 = null;
-                                } else {
-                                    var1233 = this._level.map;
-                                }
+                                var var1233: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1269: LevelMap;
                                 var var1275: Array<Int>;
                                 var var1276: Int;
@@ -1528,12 +1398,7 @@ class Merchant extends en.Interactive {
                                 }
                                 var var1334: Bool;
                                 if (!var1324) {
-                                    var var1326: LevelMap;
-                                    if (this._level == null) {
-                                        var1326 = null;
-                                    } else {
-                                        var1326 = this._level.map;
-                                    }
+                                    var var1326: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1328: Int;
                                     var1328 = cast(null, Int);
                                     var wid13: Int;
@@ -1548,12 +1413,7 @@ class Merchant extends en.Interactive {
                                         var var1337: SpotFlags;
                                         var1337 = var1326.fastSpots[var1331];
                                         if (var1337 != null) {
-                                            var var1341: Int;
-                                            if (var1328 > 31) {
-                                                var1341 = var1337.high;
-                                            } else {
-                                                var1341 = var1337.low;
-                                            }
+                                            var var1341: Int = (var1328 > 31 ? var1337.high : var1337.low);
                                             var1334 = var1341 & 1 << var1328 != 0;
                                         } else {
                                             var1334 = false;
@@ -1586,12 +1446,7 @@ class Merchant extends en.Interactive {
                     var1353 = var834;
                     var var1354: Int;
                     var1354 = var847;
-                    var var1355: ((Int, Int) -> Bool);
-                    if (false) {
-                        var1355 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var1355 = this.isPositionEmpty;
-                    }
+                    var var1355: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var1355(var812, var825) && var1355(var834, var847)) {
                         var var1359: Int;
                         var1359 = var847 - var825;

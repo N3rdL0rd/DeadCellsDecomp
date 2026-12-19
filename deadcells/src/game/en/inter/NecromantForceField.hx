@@ -68,12 +68,7 @@ class NecromantForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var var13: LevelMap;
-            if (this._level == null) {
-                var13 = null;
-            } else {
-                var13 = this._level.map;
-            }
+            var var13: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
             var var37: Int;
@@ -224,12 +219,7 @@ class NecromantForceField extends en.Interactive {
                 i++;
                 var ang: Float;
                 ang = rnd(0.0, 3.14) * dir;
-                var tile: tool.FxTileCache.FxTile;
-                if (irnd(0, 4) == 0) {
-                    tile = _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)];
-                } else {
-                    tile = _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)];
-                }
+                var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]);
                 var var233: Float;
                 var233 = sin(ang);
                 var var241: Float;
@@ -303,24 +293,14 @@ class NecromantForceField extends en.Interactive {
     public function applyCollisions(): Void {
         var cHei2: Int = this.cHei;
         for (d in 0...cHei2) {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
+            var var6: LevelMap = (this._level == null ? null : this._level.map);
             var c: Int;
             c = var6.collisions[this.cx + (this.cy - d) * var6.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             var9.collisions[this.cx + (this.cy - d) * var9.wid] = c;
         }
     }
@@ -382,12 +362,7 @@ class NecromantForceField extends en.Interactive {
         var var62: Int = floor(hei / ConstGRID);
         for (i in 0...var62) {
             for (teta in 0...6) {
-                var tile: tool.FxTileCache.FxTile;
-                if (irnd(0, 4) == 0) {
-                    tile = _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)];
-                } else {
-                    tile = _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)];
-                }
+                var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]);
                 var p: HParticle;
                 p = fx.allocMid(tile, x, y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; }));
                 p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.5, 0.8));
@@ -468,12 +443,7 @@ class NecromantForceField extends en.Interactive {
                 teta = 0;
                 while (teta < 3) {
                     teta++;
-                    var tile: tool.FxTileCache.FxTile;
-                    if (irnd(0, 4) == 0) {
-                        tile = _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)];
-                    } else {
-                        tile = _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)];
-                    }
+                    var tile: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTile._fxHollowFace[Std.random(_assetsTile._fxHollowFace.length)] : _assetsTile._fxFace[Std.random(_assetsTile._fxFace.length)]);
                     var p: HParticle;
                     p = fx.allocMid(tile, x + ConstGRID * rnd(1.0, 1.5, true), y - i * ConstGRID + rnd(0.0, 0.3 * ConstGRID, true), (null : { var __alloc: Int; }));
                     p.setFadeS(rnd(0.3, 0.5), 0.0, rnd(0.3, 0.6));

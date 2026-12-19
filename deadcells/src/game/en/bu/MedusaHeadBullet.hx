@@ -286,12 +286,7 @@ class MedusaHeadBullet extends en.Bullet {
             return;
         }
         if (this.weapon.item.hasAffix("UnstableHead")) {
-            var bumpDir: Int;
-            if (e == null) {
-                bumpDir = this.dir;
-            } else {
-                bumpDir = ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
-            }
+            var bumpDir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
             e.bump(bumpDir * cast(this.aoeSkillInf.props.bump, Float), -cast(this.aoeSkillInf.props.bump, Float) * 0.8, null);
         }
         this._level.viewport.shakeS(0.5, 0.5, 0.2);
@@ -648,12 +643,7 @@ class MedusaHeadBullet extends en.Bullet {
         if (!anim2.destroyed && anim2.stack.length > 0) {
             var sprLib: SpriteLib = anim2.spr.lib;
             var group2: String = anim2.stack[0].group;
-            var var24: LibGroup;
-            if (group2 == null) {
-                var24 = sprLib.currentGroup;
-            } else {
-                var24 = sprLib.groups.get(group2);
-            }
+            var var24: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
             anim2.stack[anim2.stack.length - 1].speed = var24.anim.length * (1.0 / var15 / 30.0);
         }
         this.tryToResetWeapon();

@@ -14,12 +14,7 @@ class BR_Lighthouse extends BR_Struct {
     public override function buildMainRooms(): RoomNode {
         var start: RoomNode = super.createNode(null, "BR_LH_TrainingCorridorToEntrance", null, "start").addFlag(RoomFlag.Outside);
         var brDifficulty: tool.bossRush.BossRushModeDifficulty = pr.Game.ME.bossRush.difficulty;
-        var bossRoom: RoomNode;
-        if (brDifficulty == tool.bossRush.BossRushModeDifficulty.Hard) {
-            bossRoom = super.createNode(null, "BR_LH_TrainingBossRoom_Hard", 105, null).addAfter(start, null).addFlag(RoomFlag.Outside);
-        } else {
-            bossRoom = super.createNode(null, "BR_LH_TrainingBossRoom_Normal", 105, null).addAfter(start, null).addFlag(RoomFlag.Outside);
-        }
+        var bossRoom: RoomNode = (brDifficulty == tool.bossRush.BossRushModeDifficulty.Hard ? super.createNode(null, "BR_LH_TrainingBossRoom_Hard", 105, null).addAfter(start, null).addFlag(RoomFlag.Outside) : super.createNode(null, "BR_LH_TrainingBossRoom_Normal", 105, null).addAfter(start, null).addFlag(RoomFlag.Outside));
         super.createExitAfter("BR_LH_TopDoor", bossRoom, null).addFlag(RoomFlag.Outside);
         return start;
     }

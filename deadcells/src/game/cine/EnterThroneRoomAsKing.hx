@@ -29,12 +29,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             e.destroy();
         }
         this.forceFields = pr.Level.inlineL41(this.hero._level.entitiesByClass, 47407);
-        var var67: Int;
-        if (this.forceFields[0].cx < this.forceFields[1].cx) {
-            var67 = this.forceFields[0].cx;
-        } else {
-            var67 = this.forceFields[1].cx;
-        }
+        var var67: Int = (this.forceFields[0].cx < this.forceFields[1].cx ? this.forceFields[0].cx : this.forceFields[1].cx);
         this.firstForceFieldX = var67;
         var timeToRun: Array<Float> = [0.0];
         this.cm.__beginNewQueue();

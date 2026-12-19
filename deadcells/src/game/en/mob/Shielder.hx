@@ -78,23 +78,13 @@ class Shielder extends en.Mob {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
-        var var14: Entity;
-        if (a.carrier != null) {
-            var14 = a.carrier;
-        } else {
-            var14 = a.source;
-        }
+        var var14: Entity = (a.carrier != null ? a.carrier : a.source);
         if (var14 != null) {
             var aRawFinalDmg: Float = a.rawFinalDmg;
             var var20: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (var20 < 0.0 ? 0.0 : (var20 > 1.0 ? 1.0 : var20));
             var spr2: HSprite = this.spr;
-            var var23: Entity;
-            if (a.carrier != null) {
-                var23 = a.carrier;
-            } else {
-                var23 = a.source;
-            }
+            var var23: Entity = (a.carrier != null ? a.carrier : a.source);
             spr2.posChanged = true;
             spr2.rotation += -((this.cx + this.xr) * 24.0 < (var23.cx + var23.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
         }
@@ -128,20 +118,10 @@ class Shielder extends en.Mob {
         this.da *= Math.pow(0.9, super.get_tmod());
         var addHS2: HSprite = this.addHS;
         addHS2.posChanged = true;
-        var var50: Float;
-        if (this.spr != null) {
-            var50 = this.spr.x;
-        } else {
-            var50 = (this.cx + this.xr) * 24.0;
-        }
+        var var50: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         addHS2.x = var50;
         addHS2.posChanged = true;
-        var var59: Float;
-        if (this.spr != null) {
-            var59 = this.spr.y;
-        } else {
-            var59 = (this.cy + this.yr) * 24.0;
-        }
+        var var59: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         addHS2.y = var59;
         var addHS3: HSprite = this.addHS;
         addHS3.posChanged = true;
@@ -163,12 +143,7 @@ class Shielder extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(721420288);
-            var var77: Float;
-            if (get3 == null) {
-                var77 = 0.0;
-            } else {
-                var77 = get3.frames;
-            }
+            var var77: Float = (get3 == null ? 0.0 : get3.frames);
             cd3._setF(2101346304, (var77 / this.cd.baseFps + 1.5) * cd4.baseFps, false);
         }
         if (!super.isUnconscious()) {
@@ -213,24 +188,14 @@ class Shielder extends en.Mob {
                             if (this._level == null) {
                                 var39 = null;
                             } else {
-                                var var40: LevelMap;
-                                if (this._level == null) {
-                                    var40 = null;
-                                } else {
-                                    var40 = this._level.map;
-                                }
+                                var var40: LevelMap = (this._level == null ? null : this._level.map);
                                 var39 = var40.getRoomAt(this.cx, this.cy);
                             }
                             var var41: Room;
                             if (e._level == null) {
                                 var41 = null;
                             } else {
-                                var var221: LevelMap;
-                                if (e._level == null) {
-                                    var221 = null;
-                                } else {
-                                    var221 = e._level.map;
-                                }
+                                var var221: LevelMap = (e._level == null ? null : e._level.map);
                                 var41 = var221.getRoomAt(e.cx, e.cy);
                             }
                             if (var39 == var41 && Std.is(e, en.Mob)) {

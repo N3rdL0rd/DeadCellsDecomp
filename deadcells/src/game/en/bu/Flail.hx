@@ -156,12 +156,7 @@ class Flail extends Entity {
                             }
                             var var108: Float;
                             var108 = var85 * var91;
-                            var var122: Float;
-                            if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
-                                var122 = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0)));
-                            } else {
-                                var122 = var108;
-                            }
+                            var var122: Float = (Type.typeof(var25[0]) == Type.ValueType.TInt ? Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) : var108);
                             var82 = var122;
                         }
                     } else {
@@ -286,12 +281,7 @@ class Flail extends Entity {
             var owner2: en.mob.OrbLauncher = this.owner;
             super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
         } else {
-            var var13: LevelMap;
-            if (this._level == null) {
-                var13 = null;
-            } else {
-                var13 = this._level.map;
-            }
+            var var13: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var hitWall: Bool = cx2 < 0 || cx2 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[cx2 + cy2 * var13.wid] & 1 != 0;
@@ -309,12 +299,7 @@ class Flail extends Entity {
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
-        var var5: Float;
-        if (this.spr != null) {
-            var5 = this.spr.x;
-        } else {
-            var5 = (this.cx + this.xr) * 24.0;
-        }
+        var var5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glow2.x = var5;
         glow2.posChanged = true;
         if (this.spr != null) {
@@ -345,19 +330,9 @@ class Flail extends Entity {
         if (this.isLaunched && !this.cd._hasSetF(-1598029824, 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var fx2: Fx = this._level.fx;
-            var var139: Float;
-            if (this.spr != null) {
-                var139 = this.spr.x;
-            } else {
-                var139 = (this.cx + this.xr) * 24.0;
-            }
+            var var139: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var var149: Float = var139 + Math.cos(ang) * this.radiusForHero;
-            var var152: Float;
-            if (this.spr != null) {
-                var152 = this.spr.y;
-            } else {
-                var152 = (this.cy + this.yr) * 24.0;
-            }
+            var var152: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fx2.orbLauncherOrbSpark(var149, var152 + Math.sin(ang) * this.radiusForHero, this.dir, (this._team == this._level.teamHero ? 1145548 : 15481361));
         }
         var glow3: HSprite = this.glow;

@@ -99,12 +99,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                 t = RoomLinkType.Exit;
                 peerNode = rn.children[idx];
             }
-            var var167: Bool;
-            if (lnk.vert) {
-                var167 = lnk.doorY == 0;
-            } else {
-                var167 = lnk.doorX == 0;
-            }
+            var var167: Bool = (lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0);
             var lnkVert: Bool;
             lnkVert = lnk.vert;
             var dir: Direction;

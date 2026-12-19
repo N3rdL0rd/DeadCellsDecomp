@@ -2267,12 +2267,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
 
     public function isPlaying(names: String): Bool {
         var state: spine.AnimationState = this.anim.state;
-        var current: spine.AnimationState.TrackEntry;
-        if (state.tracks.length <= 0) {
-            current = null;
-        } else {
-            current = state.tracks[0];
-        }
+        var current: spine.AnimationState.TrackEntry = (state.tracks.length <= 0 ? null : state.tracks[0]);
         return names == current.animation.name;
     }
 

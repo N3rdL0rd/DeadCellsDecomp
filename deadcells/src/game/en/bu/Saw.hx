@@ -55,27 +55,12 @@ class Saw extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var58: LibGroup;
-            if (groupName3 == null) {
-                var58 = lib2.currentGroup;
-            } else {
-                var58 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var58 == null) {
-                var21 = null;
-            } else {
-                var21 = var58.frames[0];
-            }
+            var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var58 == null ? null : var58.frames[0]);
             spr2.frameData = var21;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -106,12 +91,7 @@ class Saw extends en.Bullet {
         super.onStep();
         var var25: Bool;
         if (this.ignoreWalls) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);

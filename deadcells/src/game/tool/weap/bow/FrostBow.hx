@@ -71,27 +71,12 @@ class FrostBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var31: LibGroup;
-            if (groupName2 == null) {
-                var31 = lib3.currentGroup;
-            } else {
-                var31 = lib3.groups.get(groupName2);
-            }
+            var var31: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var31;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var94: LibGroup;
-            if (groupName3 == null) {
-                var94 = lib2.currentGroup;
-            } else {
-                var94 = lib2.groups.get(groupName3);
-            }
-            var var36: FrameData;
-            if (var94 == null) {
-                var36 = null;
-            } else {
-                var36 = var94.frames[0];
-            }
+            var var94: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var36: FrameData = (var94 == null ? null : var94.frames[0]);
             bSpr.frameData = var36;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';
@@ -236,12 +221,7 @@ class FrostBow extends tool.weap.BaseBow {
                     if (!Std.is(ee1, en.inter.Door) && !Std.is(ee1, en.active.EtheralDoorSocle)) {
                         var38 = false;
                     } else {
-                        var var37: LevelMap;
-                        if ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level == null) {
-                            var37 = null;
-                        } else {
-                            var37 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level.map;
-                        }
+                        var var37: LevelMap = ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level == null ? null : (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level.map);
                         var ee1Cx3: Int;
                         ee1Cx3 = ee1.cx;
                         var ee1Cy3: Int;
@@ -340,12 +320,7 @@ class FrostBow extends tool.weap.BaseBow {
                             var48 = var258;
                             var var49: Int;
                             var49 = var271;
-                            var var274: LevelMap;
-                            if (var27._level == null) {
-                                var274 = null;
-                            } else {
-                                var274 = var27._level.map;
-                            }
+                            var var274: LevelMap = (var27._level == null ? null : var27._level.map);
                             var var40: LevelMap;
                             var var55: Bool;
                             if (var233 >= 0 && var233 < var274.wid && var249 >= 0 && var249 < var274.hei) {
@@ -415,12 +390,7 @@ class FrostBow extends tool.weap.BaseBow {
                             }
                             var var58: Bool;
                             if (!var55) {
-                                var var360: LevelMap;
-                                if (var27._level == null) {
-                                    var360 = null;
-                                } else {
-                                    var360 = var27._level.map;
-                                }
+                                var var360: LevelMap = (var27._level == null ? null : var27._level.map);
                                 var var362: Int;
                                 var362 = cast(null, Int);
                                 var wid6: Int;
@@ -433,12 +403,7 @@ class FrostBow extends tool.weap.BaseBow {
                                     var var59: SpotFlags;
                                     var59 = var360.fastSpots[var365];
                                     if (var59 != null) {
-                                        var var370: Int;
-                                        if (var362 > 31) {
-                                            var370 = var59.high;
-                                        } else {
-                                            var370 = var59.low;
-                                        }
+                                        var var370: Int = (var362 > 31 ? var59.high : var59.low);
                                         var58 = var370 & 1 << var362 != 0;
                                     } else {
                                         var58 = false;
@@ -449,12 +414,7 @@ class FrostBow extends tool.weap.BaseBow {
                             }
                             var var486: Bool;
                             if (var58) {
-                                var var376: LevelMap;
-                                if (var27._level == null) {
-                                    var376 = null;
-                                } else {
-                                    var376 = var27._level.map;
-                                }
+                                var var376: LevelMap = (var27._level == null ? null : var27._level.map);
                                 var var53: LevelMap;
                                 var var62: Bool;
                                 if (var258 >= 0 && var258 < var376.wid && var271 >= 0 && var271 < var376.hei) {
@@ -524,12 +484,7 @@ class FrostBow extends tool.weap.BaseBow {
                                 }
                                 var var63: Bool;
                                 if (!var62) {
-                                    var var467: LevelMap;
-                                    if (var27._level == null) {
-                                        var467 = null;
-                                    } else {
-                                        var467 = var27._level.map;
-                                    }
+                                    var var467: LevelMap = (var27._level == null ? null : var27._level.map);
                                     var var469: Int;
                                     var469 = cast(null, Int);
                                     var wid9: Int;
@@ -542,12 +497,7 @@ class FrostBow extends tool.weap.BaseBow {
                                         var var477: SpotFlags;
                                         var477 = var467.fastSpots[var472];
                                         if (var477 != null) {
-                                            var var481: Int;
-                                            if (var469 > 31) {
-                                                var481 = var477.high;
-                                            } else {
-                                                var481 = var477.low;
-                                            }
+                                            var var481: Int = (var469 > 31 ? var477.high : var477.low);
                                             var63 = var481 & 1 << var469 != 0;
                                         } else {
                                             var63 = false;
@@ -607,12 +557,7 @@ class FrostBow extends tool.weap.BaseBow {
                                     var var70: Int;
                                     var70 = var48 + 1;
                                     for (var507 in var272...var70) {
-                                        var var509: LevelMap;
-                                        if (var27._level == null) {
-                                            var509 = null;
-                                        } else {
-                                            var509 = var27._level.map;
-                                        }
+                                        var var509: LevelMap = (var27._level == null ? null : var27._level.map);
                                         var var542: LevelMap;
                                         var var76: Bool;
                                         if (var67 >= 0 && var67 < var509.wid && var507 >= 0 && var507 < var509.hei) {
@@ -682,12 +627,7 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                         var var78: Bool;
                                         if (!var76) {
-                                            var var596: LevelMap;
-                                            if (var27._level == null) {
-                                                var596 = null;
-                                            } else {
-                                                var596 = var27._level.map;
-                                            }
+                                            var var596: LevelMap = (var27._level == null ? null : var27._level.map);
                                             var var598: Int;
                                             var598 = cast(null, Int);
                                             var wid11: Int;
@@ -700,12 +640,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var var606: SpotFlags;
                                                 var606 = var596.fastSpots[var601];
                                                 if (var606 != null) {
-                                                    var var610: Int;
-                                                    if (var598 > 31) {
-                                                        var610 = var606.high;
-                                                    } else {
-                                                        var610 = var606.low;
-                                                    }
+                                                    var var610: Int = (var598 > 31 ? var606.high : var606.low);
                                                     var78 = var610 & 1 << var598 != 0;
                                                 } else {
                                                     var78 = false;
@@ -730,12 +665,7 @@ class FrostBow extends tool.weap.BaseBow {
                                     var var622: Int;
                                     var622 = var48 + 1;
                                     for (var623 in var272...var622) {
-                                        var var625: LevelMap;
-                                        if (var27._level == null) {
-                                            var625 = null;
-                                        } else {
-                                            var625 = var27._level.map;
-                                        }
+                                        var var625: LevelMap = (var27._level == null ? null : var27._level.map);
                                         var var661: LevelMap;
                                         var var716: Bool;
                                         if (var623 >= 0 && var623 < var625.wid && var67 >= 0 && var67 < var625.hei) {
@@ -805,12 +735,7 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                         var var726: Bool;
                                         if (!var716) {
-                                            var var718: LevelMap;
-                                            if (var27._level == null) {
-                                                var718 = null;
-                                            } else {
-                                                var718 = var27._level.map;
-                                            }
+                                            var var718: LevelMap = (var27._level == null ? null : var27._level.map);
                                             var var720: Int;
                                             var720 = cast(null, Int);
                                             var wid14: Int;
@@ -823,12 +748,7 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var var729: SpotFlags;
                                                 var729 = var718.fastSpots[var723];
                                                 if (var729 != null) {
-                                                    var var733: Int;
-                                                    if (var720 > 31) {
-                                                        var733 = var729.high;
-                                                    } else {
-                                                        var733 = var729.low;
-                                                    }
+                                                    var var733: Int = (var720 > 31 ? var729.high : var729.low);
                                                     var726 = var733 & 1 << var720 != 0;
                                                 } else {
                                                     var726 = false;
@@ -861,12 +781,7 @@ class FrostBow extends tool.weap.BaseBow {
                             var745 = var258;
                             var var746: Int;
                             var746 = var271;
-                            var var79: ((Int, Int) -> Bool);
-                            if (false) {
-                                var79 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmptyWithoutOneWay;
-                            } else {
-                                var79 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmpty;
-                            }
+                            var var79: ((Int, Int) -> Bool) = (false ? (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmptyWithoutOneWay : (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmpty);
                             if (var79(var233, var249) && var79(var258, var271)) {
                                 var var752: Int;
                                 var752 = var271 - var249;

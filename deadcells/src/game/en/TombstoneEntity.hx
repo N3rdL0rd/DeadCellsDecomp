@@ -169,12 +169,7 @@ class TombstoneEntity extends Entity {
         var var5: hl.Ref<Int> = new hl.Ref(var3);
         var var6: hl.Bytes = Native.n6267_itos(var3, var5);
         var spriteName: String = "Weapon_Tombstone" + (@:privateAccess String.__alloc__(var6, var3));
-        var depth: Int;
-        if (this.etheral) {
-            depth = Const.DP_FOREGROUND;
-        } else {
-            depth = Const.DP_ROOM_MAIN_BACK;
-        }
+        var depth: Int = (this.etheral ? Const.DP_FOREGROUND : Const.DP_ROOM_MAIN_BACK);
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         var var15: Null<Float> = 0.5;
@@ -199,19 +194,9 @@ class TombstoneEntity extends Entity {
         var groundSprite3: HSprite = this.groundSprite;
         var var41: Bool;
         if (this._level != null) {
-            var var30: LevelMap;
-            if (this._level == null) {
-                var30 = null;
-            } else {
-                var30 = this._level.map;
-            }
+            var var30: LevelMap = (this._level == null ? null : this._level.map);
             if (var30 != null) {
-                var var76: LevelMap;
-                if (this._level == null) {
-                    var76 = null;
-                } else {
-                    var76 = this._level.map;
-                }
+                var var76: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var79: Int;
@@ -222,12 +207,7 @@ class TombstoneEntity extends Entity {
                 if (cx2 < 0 || cx2 >= var76.wid || var79 < 0 || var79 >= var76.hei || var76.collisions[cx2 + var79 * var76.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var34: LevelMap;
-                    if (this._level == null) {
-                        var34 = null;
-                    } else {
-                        var34 = this._level.map;
-                    }
+                    var var34: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -274,19 +254,9 @@ class TombstoneEntity extends Entity {
         }
         var var48: Bool;
         if (this._level != null) {
-            var var138: LevelMap;
-            if (this._level == null) {
-                var138 = null;
-            } else {
-                var138 = this._level.map;
-            }
+            var var138: LevelMap = (this._level == null ? null : this._level.map);
             if (var138 != null) {
-                var var141: LevelMap;
-                if (this._level == null) {
-                    var141 = null;
-                } else {
-                    var141 = this._level.map;
-                }
+                var var141: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var146: Int;
@@ -297,12 +267,7 @@ class TombstoneEntity extends Entity {
                 if (cx3 < 0 || cx3 >= var141.wid || var146 < 0 || var146 >= var141.hei || var141.collisions[cx3 + var146 * var141.wid] & 1 != 0) {
                     var yr3: Float;
                     yr3 = this.yr;
-                    var var166: LevelMap;
-                    if (this._level == null) {
-                        var166 = null;
-                    } else {
-                        var166 = this._level.map;
-                    }
+                    var var166: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr2: Float;
                     groundYr2 = var166.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr3 >= groundYr2 && this.dy == 0.0) {
@@ -697,19 +662,9 @@ class TombstoneEntity extends Entity {
         super.postUpdate();
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var42: LevelMap;
-                if (this._level == null) {
-                    var42 = null;
-                } else {
-                    var42 = this._level.map;
-                }
+                var var42: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var44: Int;
@@ -720,12 +675,7 @@ class TombstoneEntity extends Entity {
                 if (cx2 < 0 || cx2 >= var42.wid || var44 < 0 || var44 >= var42.hei || var42.collisions[cx2 + var44 * var42.wid] & 1 != 0) {
                     var var13: Float;
                     var13 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (var13 >= groundYr && this.dy == 0.0) {

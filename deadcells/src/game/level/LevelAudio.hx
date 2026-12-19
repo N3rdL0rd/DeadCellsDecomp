@@ -87,19 +87,9 @@ class LevelAudio extends Process {
         var s: Segment = new Segment();
         s.space = space;
         s.ref = ref / 24.0;
-        var var9: Null<Float>;
-        if (from == null) {
-            var9 = null;
-        } else {
-            var9 = cast(from, Float) / 24.0;
-        }
+        var var9: Null<Float> = (from == null ? null : cast(from, Float) / 24.0);
         s.from = var9;
-        var var25: Null<Float>;
-        if (to == null) {
-            var25 = null;
-        } else {
-            var25 = cast(to, Float) / 24.0;
-        }
+        var var25: Null<Float> = (to == null ? null : cast(to, Float) / 24.0);
         s.to = var25;
         s.vertical = vertical;
         s.update(hxd.snd.Manager.get().listener.position);
@@ -577,12 +567,7 @@ class Event {
         this.target = target;
         this.fadeOutTime = 0.0;
         this.fadeInTime = 0.0;
-        var var18: Float;
-        if (pitch != null) {
-            var18 = cast(pitch, Float);
-        } else {
-            var18 = 0.9 + Math.random() * 0.2;
-        }
+        var var18: Float = (pitch != null ? cast(pitch, Float) : 0.9 + Math.random() * 0.2);
         this.pitch = var18;
         this.lowPass = null;
         if (group == null) {

@@ -69,27 +69,12 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
         if (!this.destroyed && this.groupName != null && var34) {
             var lib3: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
-            var var57: LibGroup;
-            if (groupName2 == null) {
-                var57 = lib3.currentGroup;
-            } else {
-                var57 = lib3.groups.get(groupName2);
-            }
+            var var57: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             this.group = var57;
             var lib2: SpriteLib = this.lib;
             var groupName3: String = this.groupName;
-            var var60: LibGroup;
-            if (groupName3 == null) {
-                var60 = lib2.currentGroup;
-            } else {
-                var60 = lib2.groups.get(groupName3);
-            }
-            var var63: FrameData;
-            if (var60 == null) {
-                var63 = null;
-            } else {
-                var63 = var60.frames[f];
-            }
+            var var60: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var63: FrameData = (var60 == null ? null : var60.frames[f]);
             this.frameData = var63;
             if (this.frameData == null) {
                 throw 'Unknown frame: ${this.groupName}($f)';
@@ -187,27 +172,12 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             }
             var lib3: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
-            var var61: LibGroup;
-            if (groupName2 == null) {
-                var61 = lib3.currentGroup;
-            } else {
-                var61 = lib3.groups.get(groupName2);
-            }
+            var var61: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             this.group = var61;
             var lib2: SpriteLib = this.lib;
             var groupName3: String = this.groupName;
-            var var63: LibGroup;
-            if (groupName3 == null) {
-                var63 = lib2.currentGroup;
-            } else {
-                var63 = lib2.groups.get(groupName3);
-            }
-            var var66: FrameData;
-            if (var63 == null) {
-                var66 = null;
-            } else {
-                var66 = var63.frames[f];
-            }
+            var var63: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var66: FrameData = (var63 == null ? null : var63.frames[f]);
             this.frameData = var66;
             if (this.frameData == null) {
                 throw 'Unknown frame: ${this.groupName}($f)';
@@ -226,18 +196,8 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             var lib2: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
             var frame2: Int = this.frame;
-            var var9: LibGroup;
-            if (groupName2 == null) {
-                var9 = lib2.currentGroup;
-            } else {
-                var9 = lib2.groups.get(groupName2);
-            }
-            var var13: FrameData;
-            if (var9 == null) {
-                var13 = null;
-            } else {
-                var13 = var9.frames[frame2];
-            }
+            var var9: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
+            var var13: FrameData = (var9 == null ? null : var9.frames[frame2]);
             this.frameData = var13;
             if (this.frameData == null) {
                 throw 'Unknown frame: ${this.groupName}(${this.frame})';
@@ -294,12 +254,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
                 }
             }
             var var17: AnimManager = this._animManager;
-            var var20: Float;
-            if (!Math.isNaN(SpriteLib.TMOD)) {
-                var20 = SpriteLib.TMOD;
-            } else {
-                var20 = et * hxd.Timer.wantedFPS;
-            }
+            var var20: Float = (!Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : et * hxd.Timer.wantedFPS);
             if (var17.needUpdates) {
                 var17._update(var20);
             }

@@ -250,12 +250,7 @@ class DiverseDeckBase extends PassivePower {
                 score2 = var128.score;
                 var dir2: Int;
                 dir2 = owner2.dir;
-                var var133: Int;
-                if (item3 == null) {
-                    var133 = owner2.dir;
-                } else {
-                    var133 = ((item3.cx + item3.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-                }
+                var var133: Int = (item3 == null ? owner2.dir : ((item3.cx + item3.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
                 var128.score = score2 + (dir2 == var133 ? 2.0 : 0.0);
             }
         }
@@ -272,12 +267,7 @@ class DiverseDeckBase extends PassivePower {
                 score3 = var167.score;
                 var dir3: Int;
                 dir3 = item4.dir;
-                var var172: Int;
-                if (owner3 == null) {
-                    var172 = item4.dir;
-                } else {
-                    var172 = ((owner3.cx + owner3.xr) * 24.0 < (item4.cx + item4.xr) * 24.0 ? -1 : 1);
-                }
+                var var172: Int = (owner3 == null ? item4.dir : ((owner3.cx + owner3.xr) * 24.0 < (item4.cx + item4.xr) * 24.0 ? -1 : 1));
                 var167.score = score3 + (dir3 == var172 ? 2.0 : 0.0);
             }
         }
@@ -343,12 +333,7 @@ class DiverseDeckBase extends PassivePower {
                                 if (var37 != String) {
                                     var315 = 0.0;
                                 } else {
-                                    var var49: String;
-                                    if (life2 == null) {
-                                        var49 = null;
-                                    } else {
-                                        var49 = Std.string(life2);
-                                    }
+                                    var var49: String = (life2 == null ? null : Std.string(life2));
                                     var315 = cast(Std.parseInt("0x" + var49.substr(1, 999)), Int);
                                 }
                             } else {
@@ -369,12 +354,7 @@ class DiverseDeckBase extends PassivePower {
                                         }
                                         var var356: Float;
                                         var356 = var333 * var339;
-                                        var var369: Float;
-                                        if (Type.typeof(var40[0]) == Type.ValueType.TInt) {
-                                            var369 = Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0)));
-                                        } else {
-                                            var369 = var356;
-                                        }
+                                        var var369: Float = (Type.typeof(var40[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356);
                                         var315 = var369;
                                     } else {
                                         var315 = var40[0];
@@ -444,12 +424,7 @@ class DiverseDeckBase extends PassivePower {
                 var517 = dh.all[var501];
                 var score6: Float;
                 score6 = var517.score;
-                var var537: Float;
-                if (item7.affects[28].length <= 0) {
-                    var537 = (item7.affects[5].length > 0 ? -300.0 : 0.0);
-                } else {
-                    var537 = -300.0;
-                }
+                var var537: Float = (item7.affects[28].length <= 0 ? (item7.affects[5].length > 0 ? -300.0 : 0.0) : -300.0);
                 var517.score = score6 + var537;
             }
         }
@@ -462,12 +437,7 @@ class DiverseDeckBase extends PassivePower {
                 var557 = dh.all[var541];
                 var score7: Float;
                 score7 = var557.score;
-                var var577: Float;
-                if (item8.affects[23].length <= 0) {
-                    var577 = (item8.affects[8].length > 0 ? -2.0 : 0.0);
-                } else {
-                    var577 = -2.0;
-                }
+                var var577: Float = (item8.affects[23].length <= 0 ? (item8.affects[8].length > 0 ? -2.0 : 0.0) : -2.0);
                 var557.score = score7 + var577;
             }
         }
@@ -758,12 +728,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                         if (var38 != String) {
                             var117 = 0.0;
                         } else {
-                            var var229: String;
-                            if (aBaseDmg == null) {
-                                var229 = null;
-                            } else {
-                                var229 = Std.string(aBaseDmg);
-                            }
+                            var var229: String = (aBaseDmg == null ? null : Std.string(aBaseDmg));
                             var13 = var229.substr(1, 999);
                             var117 = cast(Std.parseInt("0x" + var13), Int);
                         }
@@ -785,12 +750,7 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                                 }
                                 var var155: Float;
                                 var155 = var133 * var24;
-                                var var168: Float;
-                                if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
-                                    var168 = Std.int((var155 > 0.0 ? var155 + 0.5 : (var155 < 0.0 ? var155 - 0.5 : 0.0)));
-                                } else {
-                                    var168 = var155;
-                                }
+                                var var168: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var155 > 0.0 ? var155 + 0.5 : (var155 < 0.0 ? var155 - 0.5 : 0.0))) : var155);
                                 var117 = var168;
                             } else {
                                 var117 = var41[0];
@@ -1106,12 +1066,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     atk.breachBonus = -1.0;
                     FlashLight.create(this.owner._level, (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
                     if (higherDamageType == null) {
-                        var var209: String;
-                        if (higherDamageType == null) {
-                            var209 = null;
-                        } else {
-                            var209 = Std.string(higherDamageType);
-                        }
+                        var var209: String = (higherDamageType == null ? null : Std.string(higherDamageType));
                         var var210: String;
                         var210 = "Unauthorized higherDamageType " + var209;
                         var var46: haxe.PosInfos;
@@ -1286,12 +1241,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
     public function getCharge(): Int {
         var gameData: tool.GameData = this.owner._level.game.data;
         var diverseDeckWatcherGameDataChargekeyName: String = pow.DiverseDeck.DiverseDeckWatcher.gameDataChargekeyName;
-        var var7: Null<Int>;
-        if (gameData.gameFlags.exists(diverseDeckWatcherGameDataChargekeyName)) {
-            var7 = gameData.gameFlags.get(diverseDeckWatcherGameDataChargekeyName);
-        } else {
-            var7 = 0;
-        }
+        var var7: Null<Int> = (gameData.gameFlags.exists(diverseDeckWatcherGameDataChargekeyName) ? gameData.gameFlags.get(diverseDeckWatcherGameDataChargekeyName) : 0);
         var var16: Int = cast(var7, Int);
         var maxChargeNeeded2: Int = this.maxChargeNeeded;
         if (var16 < 0) {
@@ -1319,12 +1269,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
                     aSource3 = a.source;
                     var owner7: en.Hero;
                     owner7 = (cast this.owner : en.Hero);
-                    var var68: Int;
-                    if (owner7 == null) {
-                        var68 = aSource3.dir;
-                    } else {
-                        var68 = ((owner7.cx + owner7.xr) * 24.0 < (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var68: Int = (owner7 == null ? aSource3.dir : ((owner7.cx + owner7.xr) * 24.0 < (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1));
                     var20 = var68 != (cast this.owner : en.Hero).dir;
                 } else {
                     var20 = true;
@@ -1404,12 +1349,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
         var fx2: Fx = this.owner._level.fx;
         var var149: Float = owner11.cx + owner11.xr;
         var var161: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
-        var var162: Int;
-        if (owner3 == null) {
-            var162 = aSource.dir;
-        } else {
-            var162 = ((owner3.cx + owner3.xr) * 24.0 < (aSource.cx + aSource.xr) * 24.0 ? -1 : 1);
-        }
+        var var162: Int = (owner3 == null ? aSource.dir : ((owner3.cx + owner3.xr) * 24.0 < (aSource.cx + aSource.xr) * 24.0 ? -1 : 1));
         fx2.hitLines(var149 * 24.0, var161, var162, 9338051, null);
         var owner12: Entity = this.owner;
         var owner4: Entity = this.owner;
@@ -1418,12 +1358,7 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
         var fx3: Fx = this.owner._level.fx;
         var var182: Float = owner12.cx + owner12.xr;
         var var194: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
-        var var195: Int;
-        if (owner5 == null) {
-            var195 = aSource2.dir;
-        } else {
-            var195 = ((owner5.cx + owner5.xr) * 24.0 < (aSource2.cx + aSource2.xr) * 24.0 ? -1 : 1);
-        }
+        var var195: Int = (owner5 == null ? aSource2.dir : ((owner5.cx + owner5.xr) * 24.0 < (aSource2.cx + aSource2.xr) * 24.0 ? -1 : 1));
         fx3.hitLines(var182 * 24.0, var194, var195, 2101837, null);
         var owner13: en.Hero = (cast this.owner : en.Hero);
         owner13.customStatuses.remove("affectIntangibleEnd");

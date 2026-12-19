@@ -85,12 +85,7 @@ class PerkMaster extends en.inter.Npc {
         } else {
             var n: Int = this.getAvailablePerks();
             if (n > 0) {
-                var var33: String;
-                if (n > 1) {
-                    var33 = GetText.inlineL113(Lang.t, "::n:: mutations disponibles", { _n: n });
-                } else {
-                    var33 = GetText.inlineL113(Lang.t, "1 mutation disponible", null);
-                }
+                var var33: String = (n > 1 ? GetText.inlineL113(Lang.t, "::n:: mutations disponibles", { _n: n }) : GetText.inlineL113(Lang.t, "1 mutation disponible", null));
                 e.title(var33);
             }
             e.activate(GetText.inlineL113(Lang.t, "Mutations", null), null, null);
@@ -100,12 +95,7 @@ class PerkMaster extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var6: User;
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.game.user;
-        }
+        var var6: User = (this._level == null ? null : this._level.game.user);
         var6.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 0, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
@@ -174,19 +164,9 @@ class PerkMaster extends en.inter.Npc {
         if (perkItems.length == 0) {
             return 0;
         }
-        var maxTotalPerk: Int;
-        if (this._level.game.data.cgData != null && this._level.game.data.cgData.mutationLimit > -1) {
-            maxTotalPerk = this._level.game.data.cgData.mutationLimit;
-        } else {
-            maxTotalPerk = Std.int(cast 3);
-        }
+        var maxTotalPerk: Int = (this._level.game.data.cgData != null && this._level.game.data.cgData.mutationLimit > -1 ? this._level.game.data.cgData.mutationLimit : Std.int(cast 3));
         var maxPerkHere2: Int = this.maxPerkHere;
-        var var59: Int;
-        if (maxTotalPerk < maxPerkHere2) {
-            var59 = maxTotalPerk;
-        } else {
-            var59 = maxPerkHere2;
-        }
+        var var59: Int = (maxTotalPerk < maxPerkHere2 ? maxTotalPerk : maxPerkHere2);
         return var59 - this._level.game.hero.inventory.countItemGroup(12);
     }
 
@@ -213,12 +193,7 @@ class PerkMaster extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var19: Float;
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
-                }
+                var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -232,34 +207,19 @@ class PerkMaster extends en.inter.Npc {
             if (e._level == null) {
                 var12 = null;
             } else {
-                var var13: LevelMap;
-                if (e._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = e._level.map;
-                }
+                var var13: LevelMap = (e._level == null ? null : e._level.map);
                 var12 = var13.getRoomAt(e.cx, e.cy);
             }
             var var14: Room;
             if (this._level == null) {
                 var14 = null;
             } else {
-                var var31: LevelMap;
-                if (this._level == null) {
-                    var31 = null;
-                } else {
-                    var31 = this._level.map;
-                }
+                var var31: LevelMap = (this._level == null ? null : this._level.map);
                 var14 = var31.getRoomAt(this.cx, this.cy);
             }
             if (var12 == var14 && !e.broken) {
                 if (wantOpen && e._closed) {
-                    var var36: Int;
-                    if (e == null) {
-                        var36 = this.dir;
-                    } else {
-                        var36 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var36: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     e.open(var36, null, null);
                     break;
                 }
@@ -302,12 +262,7 @@ class PerkMaster extends en.inter.Npc {
         }
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var86: Int;
-            if (gameHero == null) {
-                var86 = this.dir;
-            } else {
-                var86 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var86: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var86 != this.dir;
         }
     }

@@ -61,12 +61,7 @@ class TreasureChest extends en.Interactive {
         this.originY = (this.cy + this.yr) * 24.0;
         this.isTrapped = false;
         this.isFocused = false;
-        var var14: LevelMap;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var14 = this._level.map;
-        }
+        var var14: LevelMap = (this._level == null ? null : this._level.map);
         var var16: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var14.infos.flagsProps;
         var var64: Bool;
@@ -262,12 +257,7 @@ class TreasureChest extends en.Interactive {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = this.get_headX();
-        var var68: LevelMap;
-        if (this._level == null) {
-            var68 = null;
-        } else {
-            var68 = this._level.map;
-        }
+        var var68: LevelMap = (this._level == null ? null : this._level.map);
         var var250: Float = var68.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = var250 * 24.0;
         this.godRays.a = 1.0;
@@ -301,29 +291,14 @@ class TreasureChest extends en.Interactive {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var76: LibGroup;
-                if (groupName2 == null) {
-                    var76 = lib3.currentGroup;
-                } else {
-                    var76 = lib3.groups.get(groupName2);
-                }
+                var var76: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var76;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var284: LibGroup;
-                if (groupName3 == null) {
-                    var284 = lib2.currentGroup;
-                } else {
-                    var284 = lib2.groups.get(groupName3);
-                }
-                var var81: FrameData;
-                if (var284 == null) {
-                    var81 = null;
-                } else {
-                    var81 = var284.frames[0];
-                }
+                var var284: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var81: FrameData = (var284 == null ? null : var284.frames[0]);
                 spr2.frameData = var81;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -492,12 +467,7 @@ class TreasureChest extends en.Interactive {
                     if (var14._level == null) {
                         var17 = null;
                     } else {
-                        var var18: LevelMap;
-                        if (var14._level == null) {
-                            var18 = null;
-                        } else {
-                            var18 = var14._level.map;
-                        }
+                        var var18: LevelMap = (var14._level == null ? null : var14._level.map);
                         var17 = var18.getRoomAt(var14.cx, var14.cy);
                     }
                     if (var17.rType == "Entrance") {
@@ -824,12 +794,7 @@ class TreasureChest extends en.Interactive {
                 }
                 var12 = Math.sqrt(var39);
             }
-            var var66: Float;
-            if (d < var12 - 1.0) {
-                var66 = d;
-            } else {
-                var66 = var12 - 1.0;
-            }
+            var var66: Float = (d < var12 - 1.0 ? d : var12 - 1.0);
             d = var66;
         }
         var var70: Float = 1.0 - d / 9.0;
@@ -905,12 +870,7 @@ class TreasureChest extends en.Interactive {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var27 = false;
             } else {
-                var var26: LevelMap;
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
+                var var26: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -937,12 +897,7 @@ class TreasureChest extends en.Interactive {
                     var37 = var185;
                     var var38: Int;
                     var38 = var198;
-                    var var201: LevelMap;
-                    if (this._level == null) {
-                        var201 = null;
-                    } else {
-                        var201 = this._level.map;
-                    }
+                    var var201: LevelMap = (this._level == null ? null : this._level.map);
                     var var29: LevelMap;
                     var var44: Bool;
                     if (var163 >= 0 && var163 < var201.wid && var176 >= 0 && var176 < var201.hei) {
@@ -998,12 +953,7 @@ class TreasureChest extends en.Interactive {
                     }
                     var var47: Bool;
                     if (!var44) {
-                        var var287: LevelMap;
-                        if (this._level == null) {
-                            var287 = null;
-                        } else {
-                            var287 = this._level.map;
-                        }
+                        var var287: LevelMap = (this._level == null ? null : this._level.map);
                         var var289: Int;
                         var289 = cast(null, Int);
                         var var292: Int;
@@ -1014,12 +964,7 @@ class TreasureChest extends en.Interactive {
                             var var48: SpotFlags;
                             var48 = var287.fastSpots[var292];
                             if (var48 != null) {
-                                var var297: Int;
-                                if (var289 > 31) {
-                                    var297 = var48.high;
-                                } else {
-                                    var297 = var48.low;
-                                }
+                                var var297: Int = (var289 > 31 ? var48.high : var48.low);
                                 var47 = var297 & 1 << var289 != 0;
                             } else {
                                 var47 = false;
@@ -1030,12 +975,7 @@ class TreasureChest extends en.Interactive {
                     }
                     var var413: Bool;
                     if (var47) {
-                        var var303: LevelMap;
-                        if (this._level == null) {
-                            var303 = null;
-                        } else {
-                            var303 = this._level.map;
-                        }
+                        var var303: LevelMap = (this._level == null ? null : this._level.map);
                         var var42: LevelMap;
                         var var51: Bool;
                         if (var185 >= 0 && var185 < var303.wid && var198 >= 0 && var198 < var303.hei) {
@@ -1091,12 +1031,7 @@ class TreasureChest extends en.Interactive {
                         }
                         var var52: Bool;
                         if (!var51) {
-                            var var394: LevelMap;
-                            if (this._level == null) {
-                                var394 = null;
-                            } else {
-                                var394 = this._level.map;
-                            }
+                            var var394: LevelMap = (this._level == null ? null : this._level.map);
                             var var396: Int;
                             var396 = cast(null, Int);
                             var var399: Int;
@@ -1107,12 +1042,7 @@ class TreasureChest extends en.Interactive {
                                 var var404: SpotFlags;
                                 var404 = var394.fastSpots[var399];
                                 if (var404 != null) {
-                                    var var408: Int;
-                                    if (var396 > 31) {
-                                        var408 = var404.high;
-                                    } else {
-                                        var408 = var404.low;
-                                    }
+                                    var var408: Int = (var396 > 31 ? var404.high : var404.low);
                                     var52 = var408 & 1 << var396 != 0;
                                 } else {
                                     var52 = false;
@@ -1172,12 +1102,7 @@ class TreasureChest extends en.Interactive {
                             var var59: Int;
                             var59 = var37 + 1;
                             for (var434 in var199...var59) {
-                                var var436: LevelMap;
-                                if (this._level == null) {
-                                    var436 = null;
-                                } else {
-                                    var436 = this._level.map;
-                                }
+                                var var436: LevelMap = (this._level == null ? null : this._level.map);
                                 var var469: LevelMap;
                                 var var475: Array<Int>;
                                 var var476: Int;
@@ -1259,12 +1184,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 var var67: Bool;
                                 if (!var65) {
-                                    var var523: LevelMap;
-                                    if (this._level == null) {
-                                        var523 = null;
-                                    } else {
-                                        var523 = this._level.map;
-                                    }
+                                    var var523: LevelMap = (this._level == null ? null : this._level.map);
                                     var var525: Int;
                                     var525 = cast(null, Int);
                                     var wid4: Int;
@@ -1279,12 +1199,7 @@ class TreasureChest extends en.Interactive {
                                         var var533: SpotFlags;
                                         var533 = var523.fastSpots[var528];
                                         if (var533 != null) {
-                                            var var537: Int;
-                                            if (var525 > 31) {
-                                                var537 = var533.high;
-                                            } else {
-                                                var537 = var533.low;
-                                            }
+                                            var var537: Int = (var525 > 31 ? var533.high : var533.low);
                                             var67 = var537 & 1 << var525 != 0;
                                         } else {
                                             var67 = false;
@@ -1309,12 +1224,7 @@ class TreasureChest extends en.Interactive {
                             var var549: Int;
                             var549 = var37 + 1;
                             for (var550 in var199...var549) {
-                                var var552: LevelMap;
-                                if (this._level == null) {
-                                    var552 = null;
-                                } else {
-                                    var552 = this._level.map;
-                                }
+                                var var552: LevelMap = (this._level == null ? null : this._level.map);
                                 var var588: LevelMap;
                                 var var594: Array<Int>;
                                 var var595: Int;
@@ -1396,12 +1306,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 var var653: Bool;
                                 if (!var643) {
-                                    var var645: LevelMap;
-                                    if (this._level == null) {
-                                        var645 = null;
-                                    } else {
-                                        var645 = this._level.map;
-                                    }
+                                    var var645: LevelMap = (this._level == null ? null : this._level.map);
                                     var var647: Int;
                                     var647 = cast(null, Int);
                                     var wid7: Int;
@@ -1416,12 +1321,7 @@ class TreasureChest extends en.Interactive {
                                         var var656: SpotFlags;
                                         var656 = var645.fastSpots[var650];
                                         if (var656 != null) {
-                                            var var660: Int;
-                                            if (var647 > 31) {
-                                                var660 = var656.high;
-                                            } else {
-                                                var660 = var656.low;
-                                            }
+                                            var var660: Int = (var647 > 31 ? var656.high : var656.low);
                                             var653 = var660 & 1 << var647 != 0;
                                         } else {
                                             var653 = false;
@@ -1454,12 +1354,7 @@ class TreasureChest extends en.Interactive {
                     var672 = var185;
                     var var673: Int;
                     var673 = var198;
-                    var var68: ((Int, Int) -> Bool);
-                    if (false) {
-                        var68 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var68 = this.isPositionEmpty;
-                    }
+                    var var68: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var68(var163, var176) && var68(var185, var198)) {
                         var var677: Int;
                         var677 = var198 - var176;
@@ -1570,12 +1465,7 @@ class TreasureChest extends en.Interactive {
             if (!Std.is(gameHero4, en.inter.Door) && !Std.is(gameHero4, en.active.EtheralDoorSocle)) {
                 var808 = false;
             } else {
-                var var788: LevelMap;
-                if (this._level == null) {
-                    var788 = null;
-                } else {
-                    var788 = this._level.map;
-                }
+                var var788: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = gameHero4.cx;
                 var cy3: Int;
@@ -1602,12 +1492,7 @@ class TreasureChest extends en.Interactive {
                     var871 = var855;
                     var var872: Int;
                     var872 = var868;
-                    var var874: LevelMap;
-                    if (this._level == null) {
-                        var874 = null;
-                    } else {
-                        var874 = this._level.map;
-                    }
+                    var var874: LevelMap = (this._level == null ? null : this._level.map);
                     var var910: LevelMap;
                     var var965: Bool;
                     if (var833 >= 0 && var833 < var874.wid && var846 >= 0 && var846 < var874.hei) {
@@ -1663,12 +1548,7 @@ class TreasureChest extends en.Interactive {
                     }
                     var var975: Bool;
                     if (!var965) {
-                        var var967: LevelMap;
-                        if (this._level == null) {
-                            var967 = null;
-                        } else {
-                            var967 = this._level.map;
-                        }
+                        var var967: LevelMap = (this._level == null ? null : this._level.map);
                         var var969: Int;
                         var969 = cast(null, Int);
                         var var972: Int;
@@ -1679,12 +1559,7 @@ class TreasureChest extends en.Interactive {
                             var var978: SpotFlags;
                             var978 = var967.fastSpots[var972];
                             if (var978 != null) {
-                                var var982: Int;
-                                if (var969 > 31) {
-                                    var982 = var978.high;
-                                } else {
-                                    var982 = var978.low;
-                                }
+                                var var982: Int = (var969 > 31 ? var978.high : var978.low);
                                 var975 = var982 & 1 << var969 != 0;
                             } else {
                                 var975 = false;
@@ -1695,12 +1570,7 @@ class TreasureChest extends en.Interactive {
                     }
                     var var1102: Bool;
                     if (var975) {
-                        var var988: LevelMap;
-                        if (this._level == null) {
-                            var988 = null;
-                        } else {
-                            var988 = this._level.map;
-                        }
+                        var var988: LevelMap = (this._level == null ? null : this._level.map);
                         var var1024: LevelMap;
                         var var1079: Bool;
                         if (var855 >= 0 && var855 < var988.wid && var868 >= 0 && var868 < var988.hei) {
@@ -1756,12 +1626,7 @@ class TreasureChest extends en.Interactive {
                         }
                         var var1089: Bool;
                         if (!var1079) {
-                            var var1081: LevelMap;
-                            if (this._level == null) {
-                                var1081 = null;
-                            } else {
-                                var1081 = this._level.map;
-                            }
+                            var var1081: LevelMap = (this._level == null ? null : this._level.map);
                             var var1083: Int;
                             var1083 = cast(null, Int);
                             var var1086: Int;
@@ -1772,12 +1637,7 @@ class TreasureChest extends en.Interactive {
                                 var var1092: SpotFlags;
                                 var1092 = var1081.fastSpots[var1086];
                                 if (var1092 != null) {
-                                    var var1096: Int;
-                                    if (var1083 > 31) {
-                                        var1096 = var1092.high;
-                                    } else {
-                                        var1096 = var1092.low;
-                                    }
+                                    var var1096: Int = (var1083 > 31 ? var1092.high : var1092.low);
                                     var1089 = var1096 & 1 << var1083 != 0;
                                 } else {
                                     var1089 = false;
@@ -1837,12 +1697,7 @@ class TreasureChest extends en.Interactive {
                             var var1129: Int;
                             var1129 = var871 + 1;
                             for (var1130 in var869...var1129) {
-                                var var1132: LevelMap;
-                                if (this._level == null) {
-                                    var1132 = null;
-                                } else {
-                                    var1132 = this._level.map;
-                                }
+                                var var1132: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1168: LevelMap;
                                 var var1174: Array<Int>;
                                 var var1175: Int;
@@ -1924,12 +1779,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 var var85: Bool;
                                 if (!var1223) {
-                                    var var1225: LevelMap;
-                                    if (this._level == null) {
-                                        var1225 = null;
-                                    } else {
-                                        var1225 = this._level.map;
-                                    }
+                                    var var1225: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1227: Int;
                                     var1227 = cast(null, Int);
                                     var wid10: Int;
@@ -1944,12 +1794,7 @@ class TreasureChest extends en.Interactive {
                                         var var1235: SpotFlags;
                                         var1235 = var1225.fastSpots[var1230];
                                         if (var1235 != null) {
-                                            var var1239: Int;
-                                            if (var1227 > 31) {
-                                                var1239 = var1235.high;
-                                            } else {
-                                                var1239 = var1235.low;
-                                            }
+                                            var var1239: Int = (var1227 > 31 ? var1235.high : var1235.low);
                                             var85 = var1239 & 1 << var1227 != 0;
                                         } else {
                                             var85 = false;
@@ -1974,12 +1819,7 @@ class TreasureChest extends en.Interactive {
                             var var1251: Int;
                             var1251 = var871 + 1;
                             for (var1252 in var869...var1251) {
-                                var var1254: LevelMap;
-                                if (this._level == null) {
-                                    var1254 = null;
-                                } else {
-                                    var1254 = this._level.map;
-                                }
+                                var var1254: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1290: LevelMap;
                                 var var1296: Array<Int>;
                                 var var1297: Int;
@@ -2061,12 +1901,7 @@ class TreasureChest extends en.Interactive {
                                 }
                                 var var1355: Bool;
                                 if (!var1345) {
-                                    var var1347: LevelMap;
-                                    if (this._level == null) {
-                                        var1347 = null;
-                                    } else {
-                                        var1347 = this._level.map;
-                                    }
+                                    var var1347: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1349: Int;
                                     var1349 = cast(null, Int);
                                     var wid13: Int;
@@ -2081,12 +1916,7 @@ class TreasureChest extends en.Interactive {
                                         var var1358: SpotFlags;
                                         var1358 = var1347.fastSpots[var1352];
                                         if (var1358 != null) {
-                                            var var1362: Int;
-                                            if (var1349 > 31) {
-                                                var1362 = var1358.high;
-                                            } else {
-                                                var1362 = var1358.low;
-                                            }
+                                            var var1362: Int = (var1349 > 31 ? var1358.high : var1358.low);
                                             var1355 = var1362 & 1 << var1349 != 0;
                                         } else {
                                             var1355 = false;
@@ -2119,12 +1949,7 @@ class TreasureChest extends en.Interactive {
                     var1374 = var855;
                     var var1375: Int;
                     var1375 = var868;
-                    var var1376: ((Int, Int) -> Bool);
-                    if (false) {
-                        var1376 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var1376 = this.isPositionEmpty;
-                    }
+                    var var1376: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var1376(var833, var846) && var1376(var855, var868)) {
                         var var1380: Int;
                         var1380 = var868 - var846;
@@ -2216,12 +2041,7 @@ class TreasureChest extends en.Interactive {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var89: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var90: (Void -> Float);
-            if (var89 == null) {
-                var90 = null;
-            } else {
-                var90 = () -> cast(var89(), Float);
-            }
+            var var90: (Void -> Float) = (var89 == null ? null : () -> cast(var89(), Float));
             var var91: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
             var var92: ((Float) -> Void);
             var92 = var91;
@@ -2247,12 +2067,7 @@ class TreasureChest extends en.Interactive {
                 if (!Std.is(gameHero6, en.inter.Door) && !Std.is(gameHero6, en.active.EtheralDoorSocle)) {
                     var1493 = false;
                 } else {
-                    var var1473: LevelMap;
-                    if (this._level == null) {
-                        var1473 = null;
-                    } else {
-                        var1473 = this._level.map;
-                    }
+                    var var1473: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = gameHero6.cx;
                     var cy4: Int;
@@ -2280,12 +2095,7 @@ class TreasureChest extends en.Interactive {
                         var1556 = var1540;
                         var var1557: Int;
                         var1557 = var1553;
-                        var var1559: LevelMap;
-                        if (this._level == null) {
-                            var1559 = null;
-                        } else {
-                            var1559 = this._level.map;
-                        }
+                        var var1559: LevelMap = (this._level == null ? null : this._level.map);
                         var var1595: LevelMap;
                         var var1650: Bool;
                         if (var1518 >= 0 && var1518 < var1559.wid && var1531 >= 0 && var1531 < var1559.hei) {
@@ -2341,12 +2151,7 @@ class TreasureChest extends en.Interactive {
                         }
                         var var1660: Bool;
                         if (!var1650) {
-                            var var1652: LevelMap;
-                            if (this._level == null) {
-                                var1652 = null;
-                            } else {
-                                var1652 = this._level.map;
-                            }
+                            var var1652: LevelMap = (this._level == null ? null : this._level.map);
                             var var1654: Int;
                             var1654 = cast(null, Int);
                             var var1657: Int;
@@ -2357,12 +2162,7 @@ class TreasureChest extends en.Interactive {
                                 var var1663: SpotFlags;
                                 var1663 = var1652.fastSpots[var1657];
                                 if (var1663 != null) {
-                                    var var1667: Int;
-                                    if (var1654 > 31) {
-                                        var1667 = var1663.high;
-                                    } else {
-                                        var1667 = var1663.low;
-                                    }
+                                    var var1667: Int = (var1654 > 31 ? var1663.high : var1663.low);
                                     var1660 = var1667 & 1 << var1654 != 0;
                                 } else {
                                     var1660 = false;
@@ -2373,12 +2173,7 @@ class TreasureChest extends en.Interactive {
                         }
                         var var1787: Bool;
                         if (var1660) {
-                            var var1673: LevelMap;
-                            if (this._level == null) {
-                                var1673 = null;
-                            } else {
-                                var1673 = this._level.map;
-                            }
+                            var var1673: LevelMap = (this._level == null ? null : this._level.map);
                             var var1709: LevelMap;
                             var var1764: Bool;
                             if (var1540 >= 0 && var1540 < var1673.wid && var1553 >= 0 && var1553 < var1673.hei) {
@@ -2434,12 +2229,7 @@ class TreasureChest extends en.Interactive {
                             }
                             var var1774: Bool;
                             if (!var1764) {
-                                var var1766: LevelMap;
-                                if (this._level == null) {
-                                    var1766 = null;
-                                } else {
-                                    var1766 = this._level.map;
-                                }
+                                var var1766: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1768: Int;
                                 var1768 = cast(null, Int);
                                 var var1771: Int;
@@ -2450,12 +2240,7 @@ class TreasureChest extends en.Interactive {
                                     var var1777: SpotFlags;
                                     var1777 = var1766.fastSpots[var1771];
                                     if (var1777 != null) {
-                                        var var1781: Int;
-                                        if (var1768 > 31) {
-                                            var1781 = var1777.high;
-                                        } else {
-                                            var1781 = var1777.low;
-                                        }
+                                        var var1781: Int = (var1768 > 31 ? var1777.high : var1777.low);
                                         var1774 = var1781 & 1 << var1768 != 0;
                                     } else {
                                         var1774 = false;
@@ -2515,12 +2300,7 @@ class TreasureChest extends en.Interactive {
                                 var var1814: Int;
                                 var1814 = var1556 + 1;
                                 for (var1815 in var1554...var1814) {
-                                    var var1817: LevelMap;
-                                    if (this._level == null) {
-                                        var1817 = null;
-                                    } else {
-                                        var1817 = this._level.map;
-                                    }
+                                    var var1817: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1853: LevelMap;
                                     var var1859: Array<Int>;
                                     var var1860: Int;
@@ -2602,12 +2382,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     var var99: Bool;
                                     if (!var1908) {
-                                        var var1910: LevelMap;
-                                        if (this._level == null) {
-                                            var1910 = null;
-                                        } else {
-                                            var1910 = this._level.map;
-                                        }
+                                        var var1910: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1912: Int;
                                         var1912 = cast(null, Int);
                                         var wid16: Int;
@@ -2622,12 +2397,7 @@ class TreasureChest extends en.Interactive {
                                             var var1920: SpotFlags;
                                             var1920 = var1910.fastSpots[var1915];
                                             if (var1920 != null) {
-                                                var var1924: Int;
-                                                if (var1912 > 31) {
-                                                    var1924 = var1920.high;
-                                                } else {
-                                                    var1924 = var1920.low;
-                                                }
+                                                var var1924: Int = (var1912 > 31 ? var1920.high : var1920.low);
                                                 var99 = var1924 & 1 << var1912 != 0;
                                             } else {
                                                 var99 = false;
@@ -2652,12 +2422,7 @@ class TreasureChest extends en.Interactive {
                                 var var1936: Int;
                                 var1936 = var1556 + 1;
                                 for (var1937 in var1554...var1936) {
-                                    var var1939: LevelMap;
-                                    if (this._level == null) {
-                                        var1939 = null;
-                                    } else {
-                                        var1939 = this._level.map;
-                                    }
+                                    var var1939: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1975: LevelMap;
                                     var var1981: Array<Int>;
                                     var var1982: Int;
@@ -2739,12 +2504,7 @@ class TreasureChest extends en.Interactive {
                                     }
                                     var var2040: Bool;
                                     if (!var2030) {
-                                        var var2032: LevelMap;
-                                        if (this._level == null) {
-                                            var2032 = null;
-                                        } else {
-                                            var2032 = this._level.map;
-                                        }
+                                        var var2032: LevelMap = (this._level == null ? null : this._level.map);
                                         var var2034: Int;
                                         var2034 = cast(null, Int);
                                         var wid19: Int;
@@ -2759,12 +2519,7 @@ class TreasureChest extends en.Interactive {
                                             var var2043: SpotFlags;
                                             var2043 = var2032.fastSpots[var2037];
                                             if (var2043 != null) {
-                                                var var2047: Int;
-                                                if (var2034 > 31) {
-                                                    var2047 = var2043.high;
-                                                } else {
-                                                    var2047 = var2043.low;
-                                                }
+                                                var var2047: Int = (var2034 > 31 ? var2043.high : var2043.low);
                                                 var2040 = var2047 & 1 << var2034 != 0;
                                             } else {
                                                 var2040 = false;
@@ -2797,12 +2552,7 @@ class TreasureChest extends en.Interactive {
                         var2059 = var1540;
                         var var2060: Int;
                         var2060 = var1553;
-                        var var2061: ((Int, Int) -> Bool);
-                        if (false) {
-                            var2061 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var2061 = this.isPositionEmpty;
-                        }
+                        var var2061: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var2061(var1518, var1531) && var2061(var1540, var1553)) {
                             var var2065: Int;
                             var2065 = var1553 - var1531;
@@ -2898,12 +2648,7 @@ class TreasureChest extends en.Interactive {
                 tw3 = viewport3.tw;
                 var var2114: (Void -> Dynamic);
                 var2114 = () -> viewport3.zoom;
-                var var2115: (Void -> Float);
-                if (var2114 == null) {
-                    var2115 = null;
-                } else {
-                    var2115 = () -> cast(var2114(), Float);
-                }
+                var var2115: (Void -> Float) = (var2114 == null ? null : () -> cast(var2114(), Float));
                 var var2116: ((Dynamic) -> Void);
                 var2116 = (var1) -> viewport3.set_zoom(cast(var1, Float));
                 var var2117: ((Float) -> Void);

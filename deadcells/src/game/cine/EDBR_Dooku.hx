@@ -247,15 +247,10 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
         }, 700, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -294,12 +289,7 @@ class EDBR_Dooku extends EnterDookuBRCineBase {
 
     public override function canSkip(): Bool {
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        var var6: Null<Int>;
-        if (userStory.counters.exists("hasSeenDookuDookuCine")) {
-            var6 = userStory.counters.get("hasSeenDookuDookuCine");
-        } else {
-            var6 = 0;
-        }
+        var var6: Null<Int> = (userStory.counters.exists("hasSeenDookuDookuCine") ? userStory.counters.get("hasSeenDookuDookuCine") : 0);
         return var6 == 1;
     }
 

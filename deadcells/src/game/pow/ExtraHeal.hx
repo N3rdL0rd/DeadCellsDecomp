@@ -234,12 +234,7 @@ class ExtraHeal extends Power {
                             if (var27 != String) {
                                 var23 = 0.0;
                             } else {
-                                var var129: String;
-                                if (propsPrct == null) {
-                                    var129 = null;
-                                } else {
-                                    var129 = Std.string(propsPrct);
-                                }
+                                var var129: String = (propsPrct == null ? null : Std.string(propsPrct));
                                 var6 = var129.substr(1, 999);
                                 var23 = cast(Std.parseInt("0x" + var6), Int);
                             }

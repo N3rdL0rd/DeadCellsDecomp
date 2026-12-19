@@ -193,12 +193,7 @@ class TimedItem extends en.Interactive {
         } else {
             var38 = true;
         }
-        var var14: Int;
-        if (var38 && this.item != null) {
-            var14 = Const.DP_ROOM_MAIN;
-        } else {
-            var14 = Const.DP_ROOM_BACK;
-        }
+        var var14: Int = (var38 && this.item != null ? Const.DP_ROOM_MAIN : Const.DP_ROOM_BACK);
         this.setDepth(var14);
         var var51: Bool;
         if (this.frozenTime == null) {
@@ -437,12 +432,7 @@ class TimedItem extends en.Interactive {
         if (var10 && this.item != null) {
             var e: Tooltip = super.createLargeTip(null);
             var item2: tool.InventItem = this.item;
-            var var14: Null<Int>;
-            if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                var14 = this.item.getSellValue(null);
-            } else {
-                var14 = null;
-            }
+            var var14: Null<Int> = (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring() ? this.item.getSellValue(null) : null);
             e.newItem(item2, null, var14);
         } else {
             var e1: LightTip = super.createLightTip(null);
@@ -1408,12 +1398,7 @@ class TimedItem extends en.Interactive {
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
             var2 = this._level.game.data.cgData.numRecycling > 0;
         } else {
-            var var10: User;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.game.user;
-            }
+            var var10: User = (this._level == null ? null : this._level.game.user);
             var2 = var10.itemMeta.canRecycle();
         }
         this.needsLongPress = var2;
@@ -1485,12 +1470,7 @@ class TimedItem extends en.Interactive {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var37 = false;
                     } else {
-                        var var36: LevelMap;
-                        if (this._level == null) {
-                            var36 = null;
-                        } else {
-                            var36 = this._level.map;
-                        }
+                        var var36: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -1561,12 +1541,7 @@ class TimedItem extends en.Interactive {
                             var48 = var215;
                             var var49: Int;
                             var49 = var228;
-                            var var231: LevelMap;
-                            if (this._level == null) {
-                                var231 = null;
-                            } else {
-                                var231 = this._level.map;
-                            }
+                            var var231: LevelMap = (this._level == null ? null : this._level.map);
                             var var40: LevelMap;
                             var var55: Bool;
                             if (var193 >= 0 && var193 < var231.wid && var206 >= 0 && var206 < var231.hei) {
@@ -1636,12 +1611,7 @@ class TimedItem extends en.Interactive {
                             }
                             var var57: Bool;
                             if (!var55) {
-                                var var317: LevelMap;
-                                if (this._level == null) {
-                                    var317 = null;
-                                } else {
-                                    var317 = this._level.map;
-                                }
+                                var var317: LevelMap = (this._level == null ? null : this._level.map);
                                 var var319: Int;
                                 var319 = cast(null, Int);
                                 var wid6: Int;
@@ -1656,12 +1626,7 @@ class TimedItem extends en.Interactive {
                                     var var58: SpotFlags;
                                     var58 = var317.fastSpots[var322];
                                     if (var58 != null) {
-                                        var var329: Int;
-                                        if (var319 > 31) {
-                                            var329 = var58.high;
-                                        } else {
-                                            var329 = var58.low;
-                                        }
+                                        var var329: Int = (var319 > 31 ? var58.high : var58.low);
                                         var57 = var329 & 1 << var319 != 0;
                                     } else {
                                         var57 = false;
@@ -1672,12 +1637,7 @@ class TimedItem extends en.Interactive {
                             }
                             var var445: Bool;
                             if (var57) {
-                                var var335: LevelMap;
-                                if (this._level == null) {
-                                    var335 = null;
-                                } else {
-                                    var335 = this._level.map;
-                                }
+                                var var335: LevelMap = (this._level == null ? null : this._level.map);
                                 var var53: LevelMap;
                                 var var59: Bool;
                                 if (var215 >= 0 && var215 < var335.wid && var228 >= 0 && var228 < var335.hei) {
@@ -1747,12 +1707,7 @@ class TimedItem extends en.Interactive {
                                 }
                                 var var60: Bool;
                                 if (!var59) {
-                                    var var426: LevelMap;
-                                    if (this._level == null) {
-                                        var426 = null;
-                                    } else {
-                                        var426 = this._level.map;
-                                    }
+                                    var var426: LevelMap = (this._level == null ? null : this._level.map);
                                     var var428: Int;
                                     var428 = cast(null, Int);
                                     var wid9: Int;
@@ -1767,12 +1722,7 @@ class TimedItem extends en.Interactive {
                                         var var436: SpotFlags;
                                         var436 = var426.fastSpots[var431];
                                         if (var436 != null) {
-                                            var var440: Int;
-                                            if (var428 > 31) {
-                                                var440 = var436.high;
-                                            } else {
-                                                var440 = var436.low;
-                                            }
+                                            var var440: Int = (var428 > 31 ? var436.high : var436.low);
                                             var60 = var440 & 1 << var428 != 0;
                                         } else {
                                             var60 = false;
@@ -1832,12 +1782,7 @@ class TimedItem extends en.Interactive {
                                     var var67: Int;
                                     var67 = var48 + 1;
                                     for (var466 in var229...var67) {
-                                        var var468: LevelMap;
-                                        if (this._level == null) {
-                                            var468 = null;
-                                        } else {
-                                            var468 = this._level.map;
-                                        }
+                                        var var468: LevelMap = (this._level == null ? null : this._level.map);
                                         var var501: LevelMap;
                                         var var73: Bool;
                                         if (var64 >= 0 && var64 < var468.wid && var466 >= 0 && var466 < var468.hei) {
@@ -1907,12 +1852,7 @@ class TimedItem extends en.Interactive {
                                         }
                                         var var75: Bool;
                                         if (!var73) {
-                                            var var555: LevelMap;
-                                            if (this._level == null) {
-                                                var555 = null;
-                                            } else {
-                                                var555 = this._level.map;
-                                            }
+                                            var var555: LevelMap = (this._level == null ? null : this._level.map);
                                             var var557: Int;
                                             var557 = cast(null, Int);
                                             var wid11: Int;
@@ -1927,12 +1867,7 @@ class TimedItem extends en.Interactive {
                                                 var var565: SpotFlags;
                                                 var565 = var555.fastSpots[var560];
                                                 if (var565 != null) {
-                                                    var var569: Int;
-                                                    if (var557 > 31) {
-                                                        var569 = var565.high;
-                                                    } else {
-                                                        var569 = var565.low;
-                                                    }
+                                                    var var569: Int = (var557 > 31 ? var565.high : var565.low);
                                                     var75 = var569 & 1 << var557 != 0;
                                                 } else {
                                                     var75 = false;
@@ -1957,12 +1892,7 @@ class TimedItem extends en.Interactive {
                                     var var581: Int;
                                     var581 = var48 + 1;
                                     for (var582 in var229...var581) {
-                                        var var584: LevelMap;
-                                        if (this._level == null) {
-                                            var584 = null;
-                                        } else {
-                                            var584 = this._level.map;
-                                        }
+                                        var var584: LevelMap = (this._level == null ? null : this._level.map);
                                         var var620: LevelMap;
                                         var var675: Bool;
                                         if (var582 >= 0 && var582 < var584.wid && var64 >= 0 && var64 < var584.hei) {
@@ -2032,12 +1962,7 @@ class TimedItem extends en.Interactive {
                                         }
                                         var var685: Bool;
                                         if (!var675) {
-                                            var var677: LevelMap;
-                                            if (this._level == null) {
-                                                var677 = null;
-                                            } else {
-                                                var677 = this._level.map;
-                                            }
+                                            var var677: LevelMap = (this._level == null ? null : this._level.map);
                                             var var679: Int;
                                             var679 = cast(null, Int);
                                             var wid14: Int;
@@ -2052,12 +1977,7 @@ class TimedItem extends en.Interactive {
                                                 var var688: SpotFlags;
                                                 var688 = var677.fastSpots[var682];
                                                 if (var688 != null) {
-                                                    var var692: Int;
-                                                    if (var679 > 31) {
-                                                        var692 = var688.high;
-                                                    } else {
-                                                        var692 = var688.low;
-                                                    }
+                                                    var var692: Int = (var679 > 31 ? var688.high : var688.low);
                                                     var685 = var692 & 1 << var679 != 0;
                                                 } else {
                                                     var685 = false;
@@ -2090,12 +2010,7 @@ class TimedItem extends en.Interactive {
                             var704 = var215;
                             var var705: Int;
                             var705 = var228;
-                            var var76: ((Int, Int) -> Bool);
-                            if (false) {
-                                var76 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var76 = this.isPositionEmpty;
-                            }
+                            var var76: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var76(var193, var206) && var76(var215, var228)) {
                                 var var709: Int;
                                 var709 = var228 - var206;

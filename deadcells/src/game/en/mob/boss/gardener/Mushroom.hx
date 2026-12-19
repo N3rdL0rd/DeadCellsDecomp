@@ -113,12 +113,7 @@ class Mushroom extends en.Interactive {
                             if (var27 != String) {
                                 var83 = 0.0;
                             } else {
-                                var var41: String;
-                                if (infPower == null) {
-                                    var41 = null;
-                                } else {
-                                    var41 = Std.string(infPower);
-                                }
+                                var var41: String = (infPower == null ? null : Std.string(infPower));
                                 var83 = cast(Std.parseInt("0x" + var41.substr(1, 999)), Int);
                             }
                         } else {
@@ -139,12 +134,7 @@ class Mushroom extends en.Interactive {
                                     }
                                     var var121: Float;
                                     var121 = var99 * var34;
-                                    var var134: Float;
-                                    if (Type.typeof(var30[0]) == Type.ValueType.TInt) {
-                                        var134 = Std.int((var121 > 0.0 ? var121 + 0.5 : (var121 < 0.0 ? var121 - 0.5 : 0.0)));
-                                    } else {
-                                        var134 = var121;
-                                    }
+                                    var var134: Float = (Type.typeof(var30[0]) == Type.ValueType.TInt ? Std.int((var121 > 0.0 ? var121 + 0.5 : (var121 < 0.0 ? var121 - 0.5 : 0.0))) : var121);
                                     var83 = var134;
                                 } else {
                                     var83 = var30[0];
@@ -190,12 +180,7 @@ class Mushroom extends en.Interactive {
                             if (var213 != String) {
                                 var206 = 0.0;
                             } else {
-                                var var332: String;
-                                if (infPower2 == null) {
-                                    var332 = null;
-                                } else {
-                                    var332 = Std.string(infPower2);
-                                }
+                                var var332: String = (infPower2 == null ? null : Std.string(infPower2));
                                 var206 = cast(Std.parseInt("0x" + var332.substr(1, 999)), Int);
                             }
                         } else {
@@ -216,12 +201,7 @@ class Mushroom extends en.Interactive {
                                     }
                                     var var256: Float;
                                     var256 = var230 * var239;
-                                    var var271: Float;
-                                    if (Type.typeof(var217[0]) == Type.ValueType.TInt) {
-                                        var271 = Std.int((var256 > 0.0 ? var256 + 0.5 : (var256 < 0.0 ? var256 - 0.5 : 0.0)));
-                                    } else {
-                                        var271 = var256;
-                                    }
+                                    var var271: Float = (Type.typeof(var217[0]) == Type.ValueType.TInt ? Std.int((var256 > 0.0 ? var256 + 0.5 : (var256 < 0.0 ? var256 - 0.5 : 0.0))) : var256);
                                     var206 = var271;
                                 } else {
                                     var206 = var217[0];
@@ -260,12 +240,7 @@ class Mushroom extends en.Interactive {
         } else {
             this.killCounter = 99999;
             this.unKillable = true;
-            var var46: LevelMap;
-            if (this._level == null) {
-                var46 = null;
-            } else {
-                var46 = this._level.map;
-            }
+            var var46: LevelMap = (this._level == null ? null : this._level.map);
             this.cy = var46.getGroundY(this.cx, this.cy);
         }
         this._teamMush = "mob";
@@ -274,12 +249,7 @@ class Mushroom extends en.Interactive {
         super.set_targetable(true);
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var var386: LevelMap;
-        if (this._level == null) {
-            var386 = null;
-        } else {
-            var386 = this._level.map;
-        }
+        var var386: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         this.inWall = cx2 < 0 || cx2 >= var386.wid || cy2 < 0 || cy2 >= var386.hei || var386.collisions[cx2 + cy2 * var386.wid] & 1 != 0;
@@ -313,12 +283,7 @@ class Mushroom extends en.Interactive {
         super.setGlowColor(6692408, 6692408, null, null);
         super.set_easeSpritePos(true);
         if (this.coll == null) {
-            var var34: LevelMap;
-            if (this._level == null) {
-                var34 = null;
-            } else {
-                var34 = this._level.map;
-            }
+            var var34: LevelMap = (this._level == null ? null : this._level.map);
             this.cy = var34.getGroundY(this.cx, this.cy);
             this.yr = 0.5;
         }
@@ -352,35 +317,20 @@ class Mushroom extends en.Interactive {
 
     public function updateColorTeam(): Void {
         var anim: AnimManager = this.spr.get_anim();
-        var var5: String;
-        if (!anim.destroyed && anim.stack.length > 0) {
-            var5 = anim.stack[0].group;
-        } else {
-            var5 = null;
-        }
+        var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         var indexOf2: Int = var5.indexOf("bounce", null);
         if (indexOf2 != -1) {
             this.spr.get_anim().play("bounce", null, null);
         } else {
             var anim2: AnimManager = this.spr.get_anim();
-            var var39: String;
-            if (!anim2.destroyed && anim2.stack.length > 0) {
-                var39 = anim2.stack[0].group;
-            } else {
-                var39 = null;
-            }
+            var var39: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
             var indexOf3: Int = var39.indexOf("throw", null);
             if (indexOf3 != -1) {
                 this.spr.get_anim().play("throw", null, null).loop(null);
             } else {
                 var anim3: AnimManager;
                 anim3 = this.spr.get_anim();
-                var var63: String;
-                if (!anim3.destroyed && anim3.stack.length > 0) {
-                    var63 = anim3.stack[0].group;
-                } else {
-                    var63 = null;
-                }
+                var var63: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
                 if (var63.indexOf("appear", null) != -1) {
                     this.spr.get_anim().play("appear", null, null);
                 }
@@ -421,12 +371,7 @@ class Mushroom extends en.Interactive {
                 tw2 = this.tw;
                 var var27: (Void -> Dynamic);
                 var27 = () -> this.sprScaleX;
-                var var28: (Void -> Float);
-                if (var27 == null) {
-                    var28 = null;
-                } else {
-                    var28 = () -> cast(var27(), Float);
-                }
+                var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
                 var var29: ((Dynamic) -> Void);
                 var29 = (_setV) -> this.sprScaleX = cast(_setV, Float);
                 var var30: ((Float) -> Void);
@@ -437,12 +382,7 @@ class Mushroom extends en.Interactive {
                 tw3 = this.tw;
                 var var128: (Void -> Dynamic);
                 var128 = () -> this.sprScaleY;
-                var var129: (Void -> Float);
-                if (var128 == null) {
-                    var129 = null;
-                } else {
-                    var129 = () -> cast(var128(), Float);
-                }
+                var var129: (Void -> Float) = (var128 == null ? null : () -> cast(var128(), Float));
                 var var130: ((Dynamic) -> Void);
                 var130 = (_setV) -> this.sprScaleY = cast(_setV, Float);
                 var var131: ((Float) -> Void);
@@ -700,12 +640,7 @@ class Mushroom extends en.Interactive {
         this.dir = var47;
         var var64: Bool;
         if (this.inWall) {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var64 = !(cx2 < 0 || cx2 >= var7.wid || cy2 < 0 || cy2 >= var7.hei || var7.collisions[cx2 + cy2 * var7.wid] & 1 != 0);
@@ -720,19 +655,9 @@ class Mushroom extends en.Interactive {
             var gameHero: en.Hero = this._level.game.hero;
             var var24: Bool;
             if (gameHero._level != null) {
-                var var71: LevelMap;
-                if (gameHero._level == null) {
-                    var71 = null;
-                } else {
-                    var71 = gameHero._level.map;
-                }
+                var var71: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                 if (var71 != null) {
-                    var var74: LevelMap;
-                    if (gameHero._level == null) {
-                        var74 = null;
-                    } else {
-                        var74 = gameHero._level.map;
-                    }
+                    var var74: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var cx3: Int;
                     cx3 = gameHero.cx;
                     var var79: Int;
@@ -743,12 +668,7 @@ class Mushroom extends en.Interactive {
                     if (cx3 < 0 || cx3 >= var74.wid || var79 < 0 || var79 >= var74.hei || var74.collisions[cx3 + var79 * var74.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = gameHero.yr;
-                        var var11: LevelMap;
-                        if (gameHero._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = gameHero._level.map;
-                        }
+                        var var11: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                         var groundYr: Float;
                         groundYr = var11.getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr);
                         if (yr2 >= groundYr && gameHero.dy == 0.0) {
@@ -874,12 +794,7 @@ class Mushroom extends en.Interactive {
         var var330: Bool;
         if (this.spr != null && this.spr.get_anim() != null && (this.dx != 0.0 || this.dy != 0.0)) {
             var anim: AnimManager = this.spr.get_anim();
-            var var37: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var37 = anim.stack[0].group;
-            } else {
-                var37 = null;
-            }
+            var var37: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var330 = var37 != "throw";
         } else {
             var330 = false;

@@ -180,12 +180,7 @@ class SkulBone extends tool.Cooldown.Weapon {
             }
         }
         if (!this.destroyed && !this.owner.destroyed) {
-            var var12: tool.Area;
-            if (this.areas != null) {
-                var12 = this.areas[super.get_cycle()];
-            } else {
-                var12 = null;
-            }
+            var var12: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             super.doAreaEffect(var12);
             var onExecute2: Bool = this.onExecute();
             if (!this.destroyed && !this.owner.destroyed) {

@@ -70,20 +70,10 @@ class EntityLight {
         }
         var l2: PointLight = this.l;
         l2.posChanged = true;
-        var var127: Float;
-        if (e.spr != null) {
-            var127 = e.spr.x;
-        } else {
-            var127 = (e.cx + e.xr) * 24.0;
-        }
+        var var127: Float = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
         l2.x = var127;
         l2.posChanged = true;
-        var var136: Float;
-        if (e.spr != null) {
-            var136 = e.spr.y;
-        } else {
-            var136 = (e.cy + e.yr) * 24.0;
-        }
+        var var136: Float = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
         l2.y = var136 - e.hei * 0.5;
         this.level.scroller.addChildAt(this.l, Const.DP_ROOM_MAIN_FX);
         this.level.entityLights.push(this);

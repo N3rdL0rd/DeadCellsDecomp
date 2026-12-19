@@ -28,12 +28,7 @@ class DebugPopUp extends Window {
         this.pageIncr = 25;
         super(p, null);
         var flow2: h2d.Flow = this.flow;
-        var var94: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var94 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var94 = hxd.Window.getInstance().get_height();
-        }
+        var var94: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         flow2.set_maxHeight(Std.int(var94 * 0.9));
         this.flow.set_multiline(true);
         DebugPopUp.ALL.push(this);
@@ -54,12 +49,7 @@ class DebugPopUp extends Window {
     };
         var tw2: Tweenie = this.tw;
         var var31: (Void -> Dynamic) = () -> this.ctrap.alpha;
-        var var32: (Void -> Float);
-        if (var31 == null) {
-            var32 = null;
-        } else {
-            var32 = () -> cast(var31(), Float);
-        }
+        var var32: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
         var var33: ((Dynamic) -> Void) = (_setV) -> this.ctrap.alpha = cast(_setV, Float);
         var var34: ((Float) -> Void);
         var34 = var33;
@@ -215,43 +205,23 @@ class DebugPopUp extends Window {
     public override function render(): Void {
         super.render();
         var ctrap2: h2d.Interactive = this.ctrap;
-        var var26: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var26 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var26 = hxd.Window.getInstance().get_width();
-        }
+        var var26: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         ctrap2.posChanged = true;
         ctrap2.scaleX = var26 / this.ctrap.width;
         var ctrap3: h2d.Interactive = this.ctrap;
-        var var33: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var33 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var33 = hxd.Window.getInstance().get_height();
-        }
+        var var33: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         ctrap3.posChanged = true;
         ctrap3.scaleY = var33 / this.ctrap.height;
         var b: h2d.col.Bounds = this.flow.getSize(null);
         var win2: Wrapper = this.win;
-        var var44: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var44 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var44 = hxd.Window.getInstance().get_width();
-        }
+        var var44: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var48: Float = var44 * 0.5;
         var var54: Int = Std.int(var48 - (b.xMax - b.xMin) * 0.5);
         win2.posChanged = true;
         win2.x = var54;
         var tw2: Tweenie = this.tw;
         var var17: (Void -> Dynamic) = () -> this.win.y;
-        var var18: (Void -> Float);
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
+        var var18: (Void -> Float) = (var17 == null ? null : () -> cast(var17(), Float));
         var var19: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Win: Wrapper = this.win;
         arg0Win.posChanged = true;
@@ -259,12 +229,7 @@ class DebugPopUp extends Window {
     };
         var var20: ((Float) -> Void);
         var20 = var19;
-        var var61: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var61 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var61 = hxd.Window.getInstance().get_height();
-        }
+        var var61: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, var61 * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
     }
 
@@ -442,12 +407,7 @@ class DebugPopUp extends Window {
                 if (!parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10]) && !parent2.padIsDown(parent2.get_bindings().padC[10])) {
                     var var99: Int;
                     var99 = parent2.get_bindings().primary[10];
-                    var var107: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0) {
-                        var107 = hxd.Key.isDown(var99);
-                    } else {
-                        var107 = false;
-                    }
+                    var var107: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0 ? hxd.Key.isDown(var99) : false);
                     var var19: Bool;
                     if (!var107) {
                         var var111: Int;
@@ -463,12 +423,7 @@ class DebugPopUp extends Window {
                     if (!var19) {
                         var var123: Int;
                         var123 = parent2.get_bindings().third[10];
-                        var var21: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var123 >= 0) {
-                            var21 = hxd.Key.isDown(var123);
-                        } else {
-                            var21 = false;
-                        }
+                        var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var123 >= 0 ? hxd.Key.isDown(var123) : false);
                         var133 = var21;
                     } else {
                         var133 = true;
@@ -498,12 +453,7 @@ class DebugPopUp extends Window {
                 if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
                     var var293: Int;
                     var293 = parent3.get_bindings().primary[12];
-                    var var303: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var293 >= 0) {
-                        var303 = hxd.Key.isDown(var293);
-                    } else {
-                        var303 = false;
-                    }
+                    var var303: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var293 >= 0 ? hxd.Key.isDown(var293) : false);
                     var var316: Bool;
                     if (!var303) {
                         var var307: Int;
@@ -519,12 +469,7 @@ class DebugPopUp extends Window {
                     if (!var316) {
                         var var320: Int;
                         var320 = parent3.get_bindings().third[12];
-                        var var36: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var320 >= 0) {
-                            var36 = hxd.Key.isDown(var320);
-                        } else {
-                            var36 = false;
-                        }
+                        var var36: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var320 >= 0 ? hxd.Key.isDown(var320) : false);
                         var330 = var36;
                     } else {
                         var330 = true;
@@ -554,12 +499,7 @@ class DebugPopUp extends Window {
                 if (!parent4.padIsDown(parent4.get_bindings().padA[12]) && !parent4.padIsDown(parent4.get_bindings().padB[12]) && !parent4.padIsDown(parent4.get_bindings().padC[12])) {
                     var var502: Int;
                     var502 = parent4.get_bindings().primary[12];
-                    var var512: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var502 >= 0) {
-                        var512 = hxd.Key.isDown(var502);
-                    } else {
-                        var512 = false;
-                    }
+                    var var512: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var502 >= 0 ? hxd.Key.isDown(var502) : false);
                     var var525: Bool;
                     if (!var512) {
                         var var516: Int;
@@ -575,12 +515,7 @@ class DebugPopUp extends Window {
                     if (!var525) {
                         var var529: Int;
                         var529 = parent4.get_bindings().third[12];
-                        var var39: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var529 >= 0) {
-                            var39 = hxd.Key.isDown(var529);
-                        } else {
-                            var39 = false;
-                        }
+                        var var39: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var529 >= 0 ? hxd.Key.isDown(var529) : false);
                         var539 = var39;
                     } else {
                         var539 = true;
@@ -604,12 +539,7 @@ class DebugPopUp extends Window {
                     if (!parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10]) && !parent5.padIsDown(parent5.get_bindings().padC[10])) {
                         var var601: Int;
                         var601 = parent5.get_bindings().primary[10];
-                        var var611: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var601 >= 0) {
-                            var611 = hxd.Key.isDown(var601);
-                        } else {
-                            var611 = false;
-                        }
+                        var var611: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var601 >= 0 ? hxd.Key.isDown(var601) : false);
                         var var624: Bool;
                         if (!var611) {
                             var var615: Int;
@@ -625,12 +555,7 @@ class DebugPopUp extends Window {
                         if (!var624) {
                             var var628: Int;
                             var628 = parent5.get_bindings().third[10];
-                            var var42: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0) {
-                                var42 = hxd.Key.isDown(var628);
-                            } else {
-                                var42 = false;
-                            }
+                            var var42: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0 ? hxd.Key.isDown(var628) : false);
                             var638 = var42;
                         } else {
                             var638 = true;
@@ -671,12 +596,7 @@ class DebugPopUp extends Window {
                 if (!parent6.padIsPressed(parent6.get_bindings().padA[22]) && !parent6.padIsPressed(parent6.get_bindings().padB[22]) && !parent6.padIsPressed(parent6.get_bindings().padC[22])) {
                     var var719: Int;
                     var719 = parent6.get_bindings().primary[22];
-                    var var729: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var719 >= 0) {
-                        var729 = hxd.Key.isPressed(var719);
-                    } else {
-                        var729 = false;
-                    }
+                    var var729: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var719 >= 0 ? hxd.Key.isPressed(var719) : false);
                     var var743: Bool;
                     if (!var729) {
                         var var733: Int;
@@ -692,12 +612,7 @@ class DebugPopUp extends Window {
                     if (!var743) {
                         var var747: Int;
                         var747 = parent6.get_bindings().third[22];
-                        var var45: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var747 >= 0) {
-                            var45 = hxd.Key.isPressed(var747);
-                        } else {
-                            var45 = false;
-                        }
+                        var var45: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var747 >= 0 ? hxd.Key.isPressed(var747) : false);
                         var757 = var45;
                     } else {
                         var757 = true;
@@ -719,12 +634,7 @@ class DebugPopUp extends Window {
                 if (!parent7.padIsPressed(parent7.get_bindings().padA[23]) && !parent7.padIsPressed(parent7.get_bindings().padB[23]) && !parent7.padIsPressed(parent7.get_bindings().padC[23])) {
                     var var802: Int;
                     var802 = parent7.get_bindings().primary[23];
-                    var var812: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var802 >= 0) {
-                        var812 = hxd.Key.isPressed(var802);
-                    } else {
-                        var812 = false;
-                    }
+                    var var812: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var802 >= 0 ? hxd.Key.isPressed(var802) : false);
                     var var825: Bool;
                     if (!var812) {
                         var var816: Int;
@@ -740,12 +650,7 @@ class DebugPopUp extends Window {
                     if (!var825) {
                         var var829: Int;
                         var829 = parent7.get_bindings().third[23];
-                        var var48: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var829 >= 0) {
-                            var48 = hxd.Key.isPressed(var829);
-                        } else {
-                            var48 = false;
-                        }
+                        var var48: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var829 >= 0 ? hxd.Key.isPressed(var829) : false);
                         var839 = var48;
                     } else {
                         var839 = true;
@@ -767,12 +672,7 @@ class DebugPopUp extends Window {
                 if (!parent8.padIsPressed(parent8.get_bindings().padA[20]) && !parent8.padIsPressed(parent8.get_bindings().padB[20]) && !parent8.padIsPressed(parent8.get_bindings().padC[20])) {
                     var var884: Int;
                     var884 = parent8.get_bindings().primary[20];
-                    var var894: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0) {
-                        var894 = hxd.Key.isPressed(var884);
-                    } else {
-                        var894 = false;
-                    }
+                    var var894: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0 ? hxd.Key.isPressed(var884) : false);
                     var var907: Bool;
                     if (!var894) {
                         var var898: Int;
@@ -788,12 +688,7 @@ class DebugPopUp extends Window {
                     if (!var907) {
                         var var911: Int;
                         var911 = parent8.get_bindings().third[20];
-                        var var51: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var911 >= 0) {
-                            var51 = hxd.Key.isPressed(var911);
-                        } else {
-                            var51 = false;
-                        }
+                        var var51: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var911 >= 0 ? hxd.Key.isPressed(var911) : false);
                         var921 = var51;
                     } else {
                         var921 = true;
@@ -815,12 +710,7 @@ class DebugPopUp extends Window {
                 if (!parent9.padIsPressed(parent9.get_bindings().padA[21]) && !parent9.padIsPressed(parent9.get_bindings().padB[21]) && !parent9.padIsPressed(parent9.get_bindings().padC[21])) {
                     var var966: Int;
                     var966 = parent9.get_bindings().primary[21];
-                    var var976: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var966 >= 0) {
-                        var976 = hxd.Key.isPressed(var966);
-                    } else {
-                        var976 = false;
-                    }
+                    var var976: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var966 >= 0 ? hxd.Key.isPressed(var966) : false);
                     var var989: Bool;
                     if (!var976) {
                         var var980: Int;
@@ -836,12 +726,7 @@ class DebugPopUp extends Window {
                     if (!var989) {
                         var var993: Int;
                         var993 = parent9.get_bindings().third[21];
-                        var var54: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var993 >= 0) {
-                            var54 = hxd.Key.isPressed(var993);
-                        } else {
-                            var54 = false;
-                        }
+                        var var54: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var993 >= 0 ? hxd.Key.isPressed(var993) : false);
                         var1003 = var54;
                     } else {
                         var1003 = true;
@@ -863,12 +748,7 @@ class DebugPopUp extends Window {
                 if (!parent10.padIsPressed(parent10.get_bindings().padA[21]) && !parent10.padIsPressed(parent10.get_bindings().padB[21]) && !parent10.padIsPressed(parent10.get_bindings().padC[21])) {
                     var var1048: Int;
                     var1048 = parent10.get_bindings().primary[21];
-                    var var1058: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1048 >= 0) {
-                        var1058 = hxd.Key.isPressed(var1048);
-                    } else {
-                        var1058 = false;
-                    }
+                    var var1058: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1048 >= 0 ? hxd.Key.isPressed(var1048) : false);
                     var var1071: Bool;
                     if (!var1058) {
                         var var1062: Int;
@@ -884,12 +764,7 @@ class DebugPopUp extends Window {
                     if (!var1071) {
                         var var1075: Int;
                         var1075 = parent10.get_bindings().third[21];
-                        var var57: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1075 >= 0) {
-                            var57 = hxd.Key.isPressed(var1075);
-                        } else {
-                            var57 = false;
-                        }
+                        var var57: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1075 >= 0 ? hxd.Key.isPressed(var1075) : false);
                         var1085 = var57;
                     } else {
                         var1085 = true;
@@ -911,12 +786,7 @@ class DebugPopUp extends Window {
                 if (!parent11.padIsPressed(parent11.get_bindings().padA[9]) && !parent11.padIsPressed(parent11.get_bindings().padB[9]) && !parent11.padIsPressed(parent11.get_bindings().padC[9])) {
                     var var1130: Int;
                     var1130 = parent11.get_bindings().primary[9];
-                    var var1140: Bool;
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1130 >= 0) {
-                        var1140 = hxd.Key.isPressed(var1130);
-                    } else {
-                        var1140 = false;
-                    }
+                    var var1140: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1130 >= 0 ? hxd.Key.isPressed(var1130) : false);
                     var var1153: Bool;
                     if (!var1140) {
                         var var1144: Int;
@@ -932,12 +802,7 @@ class DebugPopUp extends Window {
                     if (!var1153) {
                         var var1157: Int;
                         var1157 = parent11.get_bindings().third[9];
-                        var var60: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1157 >= 0) {
-                            var60 = hxd.Key.isPressed(var1157);
-                        } else {
-                            var60 = false;
-                        }
+                        var var60: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1157 >= 0 ? hxd.Key.isPressed(var1157) : false);
                         var1167 = var60;
                     } else {
                         var1167 = true;
@@ -960,12 +825,7 @@ class DebugPopUp extends Window {
                 if (!parent12.padIsPressed(parent12.get_bindings().padA[13]) && !parent12.padIsPressed(parent12.get_bindings().padB[13]) && !parent12.padIsPressed(parent12.get_bindings().padC[13])) {
                     var var1212: Int;
                     var1212 = parent12.get_bindings().primary[13];
-                    var var1222: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1212 >= 0) {
-                        var1222 = hxd.Key.isPressed(var1212);
-                    } else {
-                        var1222 = false;
-                    }
+                    var var1222: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1212 >= 0 ? hxd.Key.isPressed(var1212) : false);
                     var var1235: Bool;
                     if (!var1222) {
                         var var1226: Int;
@@ -981,12 +841,7 @@ class DebugPopUp extends Window {
                     if (!var1235) {
                         var var1239: Int;
                         var1239 = parent12.get_bindings().third[13];
-                        var var63: Bool;
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1239 >= 0) {
-                            var63 = hxd.Key.isPressed(var1239);
-                        } else {
-                            var63 = false;
-                        }
+                        var var63: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1239 >= 0 ? hxd.Key.isPressed(var1239) : false);
                         var1249 = var63;
                     } else {
                         var1249 = true;
@@ -1016,12 +871,7 @@ class DebugPopUp extends Window {
                 if (!parent13.padIsPressed(parent13.get_bindings().padA[11]) && !parent13.padIsPressed(parent13.get_bindings().padB[11]) && !parent13.padIsPressed(parent13.get_bindings().padC[11])) {
                     var var1417: Int;
                     var1417 = parent13.get_bindings().primary[11];
-                    var var1427: Bool;
-                    if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1417 >= 0) {
-                        var1427 = hxd.Key.isPressed(var1417);
-                    } else {
-                        var1427 = false;
-                    }
+                    var var1427: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1417 >= 0 ? hxd.Key.isPressed(var1417) : false);
                     var var1440: Bool;
                     if (!var1427) {
                         var var1431: Int;
@@ -1037,12 +887,7 @@ class DebugPopUp extends Window {
                     if (!var1440) {
                         var var1444: Int;
                         var1444 = parent13.get_bindings().third[11];
-                        var var66: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1444 >= 0) {
-                            var66 = hxd.Key.isPressed(var1444);
-                        } else {
-                            var66 = false;
-                        }
+                        var var66: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1444 >= 0 ? hxd.Key.isPressed(var1444) : false);
                         var1454 = var66;
                     } else {
                         var1454 = true;
@@ -1071,12 +916,7 @@ class DebugPopUp extends Window {
                 if (!parent14.padIsPressed(parent14.get_bindings().padA[14]) && !parent14.padIsPressed(parent14.get_bindings().padB[14]) && !parent14.padIsPressed(parent14.get_bindings().padC[14])) {
                     var var1622: Int;
                     var1622 = parent14.get_bindings().primary[14];
-                    var var1632: Bool;
-                    if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1622 >= 0) {
-                        var1632 = hxd.Key.isPressed(var1622);
-                    } else {
-                        var1632 = false;
-                    }
+                    var var1632: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1622 >= 0 ? hxd.Key.isPressed(var1622) : false);
                     var var1645: Bool;
                     if (!var1632) {
                         var var1636: Int;
@@ -1092,12 +932,7 @@ class DebugPopUp extends Window {
                     if (!var1645) {
                         var var1649: Int;
                         var1649 = parent14.get_bindings().third[14];
-                        var var68: Bool;
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1649 >= 0) {
-                            var68 = hxd.Key.isPressed(var1649);
-                        } else {
-                            var68 = false;
-                        }
+                        var var68: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1649 >= 0 ? hxd.Key.isPressed(var1649) : false);
                         var1659 = var68;
                     } else {
                         var1659 = true;
@@ -1121,12 +956,7 @@ class DebugPopUp extends Window {
                 if (!parent15.padIsPressed(parent15.get_bindings().padA[16]) && !parent15.padIsPressed(parent15.get_bindings().padB[16]) && !parent15.padIsPressed(parent15.get_bindings().padC[16])) {
                     var var1707: Int;
                     var1707 = parent15.get_bindings().primary[16];
-                    var var1717: Bool;
-                    if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1707 >= 0) {
-                        var1717 = hxd.Key.isPressed(var1707);
-                    } else {
-                        var1717 = false;
-                    }
+                    var var1717: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1707 >= 0 ? hxd.Key.isPressed(var1707) : false);
                     var var1731: Bool;
                     if (!var1717) {
                         var var1721: Int;
@@ -1142,12 +972,7 @@ class DebugPopUp extends Window {
                     if (!var1731) {
                         var var1735: Int;
                         var1735 = parent15.get_bindings().third[16];
-                        var var1745: Bool;
-                        if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1735 >= 0) {
-                            var1745 = hxd.Key.isPressed(var1735);
-                        } else {
-                            var1745 = false;
-                        }
+                        var var1745: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1735 >= 0 ? hxd.Key.isPressed(var1735) : false);
                         var1746 = var1745;
                     } else {
                         var1746 = true;

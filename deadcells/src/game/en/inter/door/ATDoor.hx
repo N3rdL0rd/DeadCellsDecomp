@@ -77,29 +77,14 @@ class ATDoor extends en.inter.Door {
                 lib3 = face2.lib;
                 var groupName2: String;
                 groupName2 = face2.groupName;
-                var var16: LibGroup;
-                if (groupName2 == null) {
-                    var16 = lib3.currentGroup;
-                } else {
-                    var16 = lib3.groups.get(groupName2);
-                }
+                var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 face2.group = var16;
                 var lib2: SpriteLib;
                 lib2 = face2.lib;
                 var groupName3: String;
                 groupName3 = face2.groupName;
-                var var51: LibGroup;
-                if (groupName3 == null) {
-                    var51 = lib2.currentGroup;
-                } else {
-                    var51 = lib2.groups.get(groupName3);
-                }
-                var var21: FrameData;
-                if (var51 == null) {
-                    var21 = null;
-                } else {
-                    var21 = var51.frames[0];
-                }
+                var var51: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var21: FrameData = (var51 == null ? null : var51.frames[0]);
                 face2.frameData = var21;
                 if (face2.frameData == null) {
                     throw 'Unknown frame: ${face2.groupName}(${0})';
@@ -146,29 +131,14 @@ class ATDoor extends en.inter.Door {
                 lib4 = side2.lib;
                 var groupName4: String;
                 groupName4 = side2.groupName;
-                var var120: LibGroup;
-                if (groupName4 == null) {
-                    var120 = lib4.currentGroup;
-                } else {
-                    var120 = lib4.groups.get(groupName4);
-                }
+                var var120: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 side2.group = var120;
                 var lib5: SpriteLib;
                 lib5 = side2.lib;
                 var groupName5: String;
                 groupName5 = side2.groupName;
-                var var125: LibGroup;
-                if (groupName5 == null) {
-                    var125 = lib5.currentGroup;
-                } else {
-                    var125 = lib5.groups.get(groupName5);
-                }
-                var var128: FrameData;
-                if (var125 == null) {
-                    var128 = null;
-                } else {
-                    var128 = var125.frames[0];
-                }
+                var var125: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var128: FrameData = (var125 == null ? null : var125.frames[0]);
                 side2.frameData = var128;
                 if (side2.frameData == null) {
                     throw 'Unknown frame: ${side2.groupName}(${0})';
@@ -215,29 +185,14 @@ class ATDoor extends en.inter.Door {
                 lib6 = hinge2.lib;
                 var groupName6: String;
                 groupName6 = hinge2.groupName;
-                var var205: LibGroup;
-                if (groupName6 == null) {
-                    var205 = lib6.currentGroup;
-                } else {
-                    var205 = lib6.groups.get(groupName6);
-                }
+                var var205: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 hinge2.group = var205;
                 var lib7: SpriteLib;
                 lib7 = hinge2.lib;
                 var groupName7: String;
                 groupName7 = hinge2.groupName;
-                var var210: LibGroup;
-                if (groupName7 == null) {
-                    var210 = lib7.currentGroup;
-                } else {
-                    var210 = lib7.groups.get(groupName7);
-                }
-                var var213: FrameData;
-                if (var210 == null) {
-                    var213 = null;
-                } else {
-                    var213 = var210.frames[0];
-                }
+                var var210: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var var213: FrameData = (var210 == null ? null : var210.frames[0]);
                 hinge2.frameData = var213;
                 if (hinge2.frameData == null) {
                     throw 'Unknown frame: ${hinge2.groupName}(${0})';
@@ -285,29 +240,14 @@ class ATDoor extends en.inter.Door {
                 lib8 = face3.lib;
                 var groupName8: String;
                 groupName8 = face3.groupName;
-                var var290: LibGroup;
-                if (groupName8 == null) {
-                    var290 = lib8.currentGroup;
-                } else {
-                    var290 = lib8.groups.get(groupName8);
-                }
+                var var290: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
                 face3.group = var290;
                 var lib9: SpriteLib;
                 lib9 = face3.lib;
                 var groupName9: String;
                 groupName9 = face3.groupName;
-                var var295: LibGroup;
-                if (groupName9 == null) {
-                    var295 = lib9.currentGroup;
-                } else {
-                    var295 = lib9.groups.get(groupName9);
-                }
-                var var298: FrameData;
-                if (var295 == null) {
-                    var298 = null;
-                } else {
-                    var298 = var295.frames[0];
-                }
+                var var295: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
+                var var298: FrameData = (var295 == null ? null : var295.frames[0]);
                 face3.frameData = var298;
                 if (face3.frameData == null) {
                     throw 'Unknown frame: ${face3.groupName}(${0})';
@@ -354,29 +294,14 @@ class ATDoor extends en.inter.Door {
                 lib10 = side3.lib;
                 var groupName10: String;
                 groupName10 = side3.groupName;
-                var var375: LibGroup;
-                if (groupName10 == null) {
-                    var375 = lib10.currentGroup;
-                } else {
-                    var375 = lib10.groups.get(groupName10);
-                }
+                var var375: LibGroup = (groupName10 == null ? lib10.currentGroup : lib10.groups.get(groupName10));
                 side3.group = var375;
                 var lib11: SpriteLib;
                 lib11 = side3.lib;
                 var groupName11: String;
                 groupName11 = side3.groupName;
-                var var380: LibGroup;
-                if (groupName11 == null) {
-                    var380 = lib11.currentGroup;
-                } else {
-                    var380 = lib11.groups.get(groupName11);
-                }
-                var var383: FrameData;
-                if (var380 == null) {
-                    var383 = null;
-                } else {
-                    var383 = var380.frames[0];
-                }
+                var var380: LibGroup = (groupName11 == null ? lib11.currentGroup : lib11.groups.get(groupName11));
+                var var383: FrameData = (var380 == null ? null : var380.frames[0]);
                 side3.frameData = var383;
                 if (side3.frameData == null) {
                     throw 'Unknown frame: ${side3.groupName}(${0})';
@@ -423,29 +348,14 @@ class ATDoor extends en.inter.Door {
                 lib12 = hinge3.lib;
                 var groupName12: String;
                 groupName12 = hinge3.groupName;
-                var var460: LibGroup;
-                if (groupName12 == null) {
-                    var460 = lib12.currentGroup;
-                } else {
-                    var460 = lib12.groups.get(groupName12);
-                }
+                var var460: LibGroup = (groupName12 == null ? lib12.currentGroup : lib12.groups.get(groupName12));
                 hinge3.group = var460;
                 var lib13: SpriteLib;
                 lib13 = hinge3.lib;
                 var groupName13: String;
                 groupName13 = hinge3.groupName;
-                var var465: LibGroup;
-                if (groupName13 == null) {
-                    var465 = lib13.currentGroup;
-                } else {
-                    var465 = lib13.groups.get(groupName13);
-                }
-                var var468: FrameData;
-                if (var465 == null) {
-                    var468 = null;
-                } else {
-                    var468 = var465.frames[0];
-                }
+                var var465: LibGroup = (groupName13 == null ? lib13.currentGroup : lib13.groups.get(groupName13));
+                var var468: FrameData = (var465 == null ? null : var465.frames[0]);
                 hinge3.frameData = var468;
                 if (hinge3.frameData == null) {
                     throw 'Unknown frame: ${hinge3.groupName}(${0})';

@@ -119,12 +119,7 @@ class Skeleton {
                             this.cache.push(target3);
                         }
                         var bones4: Array<spine.Bone> = cast var193.bones;
-                        var var211: spine.Bone;
-                        if (bones4.length > 0) {
-                            var211 = bones4[0];
-                        } else {
-                            var211 = null;
-                        }
+                        var var211: spine.Bone = (bones4.length > 0 ? bones4[0] : null);
                         if (!var211.sorted) {
                             var parent5: spine.Bone;
                             parent5 = var211.parent;
@@ -141,12 +136,7 @@ class Skeleton {
                             this.cache.push(var211);
                         }
                         if (bones4.length > 1) {
-                            var var226: spine.Bone;
-                            if (bones4.length == 0) {
-                                var226 = null;
-                            } else {
-                                var226 = bones4[bones4.length - 1];
-                            }
+                            var var226: spine.Bone = (bones4.length == 0 ? null : bones4[bones4.length - 1]);
                             if (this.cache.indexOf(var226, null) == -1) {
                                 this.cacheReset.push(var226);
                             }
@@ -178,12 +168,7 @@ class Skeleton {
                             var243.sorted = false;
                             var241++;
                         }
-                        var var256: spine.Bone;
-                        if (bones4.length == 0) {
-                            var256 = null;
-                        } else {
-                            var256 = bones4[bones4.length - 1];
-                        }
+                        var var256: spine.Bone = (bones4.length == 0 ? null : bones4[bones4.length - 1]);
                         var256.sorted = true;
                         var58 = 2;
                         break;

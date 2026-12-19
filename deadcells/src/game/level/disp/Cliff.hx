@@ -330,22 +330,12 @@ class Cliff extends DynamicBiomeDisp {
             for (x in 0...lmapWid) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var30: Int;
-                if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
-                    var30 = lmap3.decoGrid[x + y * lmap3.wid];
-                } else {
-                    var30 = 0;
-                }
+                var var30: Int = (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei ? lmap3.decoGrid[x + y * lmap3.wid] : 0);
                 var var16: Bool;
                 if (var30 & 8 == 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var46: Int;
-                    if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
-                        var46 = lmap2.decoGrid[x + y * lmap2.wid];
-                    } else {
-                        var46 = 0;
-                    }
+                    var var46: Int = (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei ? lmap2.decoGrid[x + y * lmap2.wid] : 0);
                     var16 = var46 & 64 == 0;
                 } else {
                     var16 = false;
@@ -857,12 +847,7 @@ class Cliff extends DynamicBiomeDisp {
                 var726 = Std.int(var723);
                 var725 = (var723 == var726 ? var726 : var726 - 1);
             }
-            var maxPossibleCuves: Int;
-            if (maxNbCuves < var725) {
-                maxPossibleCuves = maxNbCuves;
-            } else {
-                maxPossibleCuves = var725;
-            }
+            var maxPossibleCuves: Int = (maxNbCuves < var725 ? maxNbCuves : var725);
             if (maxPossibleCuves < minNbCuves) {
                 continue;
             }
@@ -1050,12 +1035,7 @@ class Cliff extends DynamicBiomeDisp {
         if (tileName == null || 0 < 0 || !levelSlib.groups.exists(tileName) || (levelSlib.groups.get(tileName) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + tileName;
         }
-        var var47: LibGroup;
-        if (tileName == null) {
-            var47 = levelSlib.currentGroup;
-        } else {
-            var47 = levelSlib.groups.get(tileName);
-        }
+        var var47: LibGroup = (tileName == null ? levelSlib.currentGroup : levelSlib.groups.get(tileName));
         var var19: Null<Int> = (null == null ? Std.random : null)(var47.frames.length);
         if (var19 == null) {
             var19 = 0;
@@ -1603,12 +1583,7 @@ class Cliff extends DynamicBiomeDisp {
             super.addTile(this.groupGameplayProps, "woodenCornerLeft", cx - 1, cy, null, null, null, null, null, null, null, null, null, null);
         } else {
             var lmap8: LevelMap = this.lmap;
-            var var250: Int;
-            if (cx + 1 >= 0 && cx + 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                var250 = lmap8.decoGrid[cx + 1 + cy * lmap8.wid];
-            } else {
-                var250 = 0;
-            }
+            var var250: Int = (cx + 1 >= 0 && cx + 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + 1 + cy * lmap8.wid] : 0);
             var var35: Bool;
             if (var250 & 16384 == 0) {
                 var lmap3: LevelMap;
@@ -1737,12 +1712,7 @@ class Cliff extends DynamicBiomeDisp {
         var var598: Bool;
         if (var580) {
             var lmap16: LevelMap = this.lmap;
-            var var591: Int;
-            if (cx >= 0 && cx < lmap16.wid && cy >= 0 && cy < lmap16.hei) {
-                var591 = lmap16.decoGrid[cx + cy * lmap16.wid];
-            } else {
-                var591 = 0;
-            }
+            var var591: Int = (cx >= 0 && cx < lmap16.wid && cy >= 0 && cy < lmap16.hei ? lmap16.decoGrid[cx + cy * lmap16.wid] : 0);
             var598 = var591 & 24 != 8;
         } else {
             var598 = false;
@@ -2078,43 +2048,18 @@ class Cliff extends DynamicBiomeDisp {
         rng2.seed = var87;
         this.lightningFlashPower = 0.5 + ((Std.int(var87) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
         var rng3: Rand = this.rng;
-        var var16: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var16 = null;
-        } else {
-            var16 = Data.truelle.byId.get("CliffLightningFlashes");
-        }
-        var var21: Array<Float>;
-        if (var16 == null) {
-            var21 = null;
-        } else {
-            var21 = var16.value1;
-        }
+        var var16: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var21: Array<Float> = (var16 == null ? null : var16.value1);
         var var101: Float = var21[0];
-        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var22 = null;
-        } else {
-            var22 = Data.truelle.byId.get("CliffLightningFlashes");
-        }
-        var var111: Array<Float>;
-        if (var22 == null) {
-            var111 = null;
-        } else {
-            var111 = var22.value1;
-        }
+        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var111: Array<Float> = (var22 == null ? null : var22.value1);
         var var115: Float = var111[1];
         var var122: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var122;
         var duration: Float = (var101 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var115 - var101)) * this.lightningFlashPower;
         var tw2: Tweenie = this.tw;
         var var32: (Void -> Dynamic) = () -> this.lightningFlashPower;
-        var var33: (Void -> Float);
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
+        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
         var var34: ((Dynamic) -> Void) = (_setV) -> this.lightningFlashPower = cast(_setV, Float);
         var var35: ((Float) -> Void);
         var35 = var34;
@@ -2138,45 +2083,15 @@ class Cliff extends DynamicBiomeDisp {
         rng5.seed = var186;
         var var194: Float = ((Std.int(var186) & 1073741823) : Int) % 10007 / 10007.0;
         var countLightningFlash2: Int = this.countLightningFlash;
-        var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var24 = null;
-        } else {
-            var24 = Data.truelle.byId.get("CliffLightningFlashes");
-        }
+        var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var203: Float = countLightningFlash2;
-        var var204: Array<Float>;
-        if (var24 == null) {
-            var204 = null;
-        } else {
-            var204 = var24.value0;
-        }
+        var var204: Array<Float> = (var24 == null ? null : var24.value0);
         var var211: Float = var203 - var204[0];
-        var var52: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var52 = null;
-        } else {
-            var52 = Data.truelle.byId.get("CliffLightningFlashes");
-        }
-        var var219: Array<Float>;
-        if (var52 == null) {
-            var219 = null;
-        } else {
-            var219 = var52.value0;
-        }
+        var var52: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var219: Array<Float> = (var52 == null ? null : var52.value0);
         var var223: Float = var219[1];
-        var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var54 = null;
-        } else {
-            var54 = Data.truelle.byId.get("CliffLightningFlashes");
-        }
-        var var234: Array<Float>;
-        if (var54 == null) {
-            var234 = null;
-        } else {
-            var234 = var54.value0;
-        }
+        var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var234: Array<Float> = (var54 == null ? null : var54.value0);
         var var55: Float = var211 / (var223 - var234[0]);
         var longPause: Bool = var194 < (var55 < 0.0 ? 0.0 : (var55 > 1.0 ? 1.0 : var55));
         if (longPause) {
@@ -2185,62 +2100,22 @@ class Cliff extends DynamicBiomeDisp {
         var time: Float;
         if (longPause) {
             var rng6: Rand = this.rng;
-            var var57: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var57 = null;
-            } else {
-                var57 = Data.truelle.byId.get("CliffLightningDelay");
-            }
-            var var251: Array<Float>;
-            if (var57 == null) {
-                var251 = null;
-            } else {
-                var251 = var57.value0;
-            }
+            var var57: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var251: Array<Float> = (var57 == null ? null : var57.value0);
             var var255: Float = var251[0];
-            var var60: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var60 = null;
-            } else {
-                var60 = Data.truelle.byId.get("CliffLightningDelay");
-            }
-            var var266: Array<Float>;
-            if (var60 == null) {
-                var266 = null;
-            } else {
-                var266 = var60.value0;
-            }
+            var var60: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var266: Array<Float> = (var60 == null ? null : var60.value0);
             var var270: Float = var266[1];
             var var277: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var277;
             time = var255 + ((Std.int(var277) & 1073741823) : Int) % 10007 / 10007.0 * (var270 - var255);
         } else {
             var rng7: Rand = this.rng;
-            var var289: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var289 = null;
-            } else {
-                var289 = Data.truelle.byId.get("CliffLightningDelay");
-            }
-            var var295: Array<Float>;
-            if (var289 == null) {
-                var295 = null;
-            } else {
-                var295 = var289.value1;
-            }
+            var var289: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var295: Array<Float> = (var289 == null ? null : var289.value1);
             var var299: Float = var295[0];
-            var var305: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var305 = null;
-            } else {
-                var305 = Data.truelle.byId.get("CliffLightningDelay");
-            }
-            var var311: Array<Float>;
-            if (var305 == null) {
-                var311 = null;
-            } else {
-                var311 = var305.value1;
-            }
+            var var305: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var311: Array<Float> = (var305 == null ? null : var305.value1);
             var var315: Float = var311[1];
             var var322: Float = (rng7.seed * 16807.0) % 2147483647.0;
             rng7.seed = var322;
@@ -2442,41 +2317,16 @@ class Cliff extends DynamicBiomeDisp {
         this.lightningParallaxes[index].curAlpha = 0.4 + ((Std.int(var112) & 1073741823) : Int) % 10007 / 10007.0 * 0.6;
         var tw2: Tweenie = this.tw;
         var rng3: Rand = this.rng;
-        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var27 = null;
-        } else {
-            var27 = Data.truelle.byId.get("CliffParallaxLightningFlashes");
-        }
-        var var32: Array<Float>;
-        if (var27 == null) {
-            var32 = null;
-        } else {
-            var32 = var27.value1;
-        }
+        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var32: Array<Float> = (var27 == null ? null : var27.value1);
         var var134: Float = var32[0];
-        var var33: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var33 = null;
-        } else {
-            var33 = Data.truelle.byId.get("CliffParallaxLightningFlashes");
-        }
-        var var144: Array<Float>;
-        if (var33 == null) {
-            var144 = null;
-        } else {
-            var144 = var33.value1;
-        }
+        var var33: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var144: Array<Float> = (var33 == null ? null : var33.value1);
         var var148: Float = var144[1];
         var var154: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var154;
         var var39: (Void -> Dynamic) = () -> this.lightningParallaxes[index].curAlpha;
-        var var41: (Void -> Float);
-        if (var39 == null) {
-            var41 = null;
-        } else {
-            var41 = () -> cast(var39(), Float);
-        }
+        var var41: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
         var var42: ((Dynamic) -> Void) = (this_) -> this.lightningParallaxes[index].curAlpha = cast(this_, Float);
         var var43: ((Float) -> Void);
         var43 = var42;
@@ -2487,45 +2337,15 @@ class Cliff extends DynamicBiomeDisp {
         rng5.seed = var178;
         var var186: Float = ((Std.int(var178) & 1073741823) : Int) % 10007 / 10007.0;
         var var189: Int = this.countParallaxFlash[index];
-        var var195: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var195 = null;
-        } else {
-            var195 = Data.truelle.byId.get("CliffParallaxLightningFlashes");
-        }
+        var var195: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var201: Float = var189;
-        var var202: Array<Float>;
-        if (var195 == null) {
-            var202 = null;
-        } else {
-            var202 = var195.value0;
-        }
+        var var202: Array<Float> = (var195 == null ? null : var195.value0);
         var var210: Float = var201 - var202[0];
-        var var213: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var213 = null;
-        } else {
-            var213 = Data.truelle.byId.get("CliffParallaxLightningFlashes");
-        }
-        var var219: Array<Float>;
-        if (var213 == null) {
-            var219 = null;
-        } else {
-            var219 = var213.value0;
-        }
+        var var213: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var219: Array<Float> = (var213 == null ? null : var213.value0);
         var var223: Float = var219[1];
-        var var35: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var35 = null;
-        } else {
-            var35 = Data.truelle.byId.get("CliffParallaxLightningFlashes");
-        }
-        var var234: Array<Float>;
-        if (var35 == null) {
-            var234 = null;
-        } else {
-            var234 = var35.value0;
-        }
+        var var35: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var234: Array<Float> = (var35 == null ? null : var35.value0);
         var var243: Float = var210 / (var223 - var234[0]);
         var longPause: Bool = var186 < (var243 < 0.0 ? 0.0 : (var243 > 1.0 ? 1.0 : var243));
         if (longPause) {
@@ -2534,62 +2354,22 @@ class Cliff extends DynamicBiomeDisp {
         var time: Float;
         if (longPause) {
             var rng4: Rand = this.rng;
-            var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var54 = null;
-            } else {
-                var54 = Data.truelle.byId.get("CliffParallaxLightningDelay");
-            }
-            var var258: Array<Float>;
-            if (var54 == null) {
-                var258 = null;
-            } else {
-                var258 = var54.value0;
-            }
+            var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var258: Array<Float> = (var54 == null ? null : var54.value0);
             var var262: Float = var258[0];
-            var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var56 = null;
-            } else {
-                var56 = Data.truelle.byId.get("CliffParallaxLightningDelay");
-            }
-            var var273: Array<Float>;
-            if (var56 == null) {
-                var273 = null;
-            } else {
-                var273 = var56.value0;
-            }
+            var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var273: Array<Float> = (var56 == null ? null : var56.value0);
             var var277: Float = var273[1];
             var var284: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var284;
             time = var262 + ((Std.int(var284) & 1073741823) : Int) % 10007 / 10007.0 * (var277 - var262);
         } else {
             var rng6: Rand = this.rng;
-            var var296: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var296 = null;
-            } else {
-                var296 = Data.truelle.byId.get("CliffParallaxLightningDelay");
-            }
-            var var302: Array<Float>;
-            if (var296 == null) {
-                var302 = null;
-            } else {
-                var302 = var296.value1;
-            }
+            var var296: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var302: Array<Float> = (var296 == null ? null : var296.value1);
             var var306: Float = var302[0];
-            var var312: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var312 = null;
-            } else {
-                var312 = Data.truelle.byId.get("CliffParallaxLightningDelay");
-            }
-            var var318: Array<Float>;
-            if (var312 == null) {
-                var318 = null;
-            } else {
-                var318 = var312.value1;
-            }
+            var var312: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var318: Array<Float> = (var312 == null ? null : var312.value1);
             var var322: Float = var318[1];
             var var329: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var329;
@@ -2862,19 +2642,9 @@ class Cliff extends DynamicBiomeDisp {
         if (hero != null) {
             var var22: Bool;
             if (hero._level != null) {
-                var var6: LevelMap;
-                if (hero._level == null) {
-                    var6 = null;
-                } else {
-                    var6 = hero._level.map;
-                }
+                var var6: LevelMap = (hero._level == null ? null : hero._level.map);
                 if (var6 != null) {
-                    var var51: LevelMap;
-                    if (hero._level == null) {
-                        var51 = null;
-                    } else {
-                        var51 = hero._level.map;
-                    }
+                    var var51: LevelMap = (hero._level == null ? null : hero._level.map);
                     var heroCx: Int;
                     heroCx = hero.cx;
                     var var53: Int;
@@ -2885,12 +2655,7 @@ class Cliff extends DynamicBiomeDisp {
                     if (heroCx < 0 || heroCx >= var51.wid || var53 < 0 || var53 >= var51.hei || var51.collisions[heroCx + var53 * var51.wid] & 1 != 0) {
                         var heroYr: Float;
                         heroYr = hero.yr;
-                        var var12: LevelMap;
-                        if (hero._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = hero._level.map;
-                        }
+                        var var12: LevelMap = (hero._level == null ? null : hero._level.map);
                         var groundYr: Float;
                         groundYr = var12.getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr);
                         if (heroYr >= groundYr && hero.dy == 0.0) {
@@ -2950,12 +2715,7 @@ class Cliff extends DynamicBiomeDisp {
                 heroCx2 = hero.cx;
                 var var113: Int;
                 var113 = hero.cy + i;
-                var var130: Bool;
-                if (heroCx2 >= 0 && heroCx2 < lmap2.wid && var113 >= 0 && var113 < lmap2.hei) {
-                    var130 = lmap2.collisions[heroCx2 + var113 * lmap2.wid] & 1 != 0;
-                } else {
-                    var130 = true;
-                }
+                var var130: Bool = (heroCx2 >= 0 && heroCx2 < lmap2.wid && var113 >= 0 && var113 < lmap2.hei ? lmap2.collisions[heroCx2 + var113 * lmap2.wid] & 1 != 0 : true);
                 if (var130) {
                     stillInTheMap = true;
                     break;
@@ -2994,12 +2754,7 @@ class Cliff extends DynamicBiomeDisp {
                 ratio = 0.15 - 0.05 * (var156 < 0.0 ? -var156 : var156);
                 var var163: Float;
                 var163 = this.lightningParallaxes[j].curAlpha * ratio;
-                var var164: Float;
-                if (minAlpha < var163) {
-                    var164 = var163;
-                } else {
-                    var164 = minAlpha;
-                }
+                var var164: Float = (minAlpha < var163 ? var163 : minAlpha);
                 minAlpha = var164;
             }
             var cur: { var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; };
@@ -3011,12 +2766,7 @@ class Cliff extends DynamicBiomeDisp {
                         curCurAlpha = cur.curAlpha;
                         var parallax_ParallaxGroup: ParallaxGroup;
                         parallax_ParallaxGroup = parallax_.parallaxGroup;
-                        var var179: Float;
-                        if (minAlpha < curCurAlpha) {
-                            var179 = curCurAlpha;
-                        } else {
-                            var179 = minAlpha;
-                        }
+                        var var179: Float = (minAlpha < curCurAlpha ? curCurAlpha : minAlpha);
                         parallax_ParallaxGroup.alpha = var179 * parallax_.maxAlpha;
                     } else {
                         var parallaxGroupAlpha: Float;
@@ -3025,12 +2775,7 @@ class Cliff extends DynamicBiomeDisp {
                         var185 = minAlpha * parallax_.maxAlpha;
                         var parallax_ParallaxGroup2: ParallaxGroup;
                         parallax_ParallaxGroup2 = parallax_.parallaxGroup;
-                        var var187: Float;
-                        if (var185 < parallaxGroupAlpha) {
-                            var187 = parallaxGroupAlpha;
-                        } else {
-                            var187 = var185;
-                        }
+                        var var187: Float = (var185 < parallaxGroupAlpha ? parallaxGroupAlpha : var185);
                         parallax_ParallaxGroup2.alpha = var187;
                     }
                 }
@@ -3040,12 +2785,7 @@ class Cliff extends DynamicBiomeDisp {
                         curCurAlpha2 = cur.curAlpha;
                         var parallax_Parallax: Parallax;
                         parallax_Parallax = parallax_.parallax;
-                        var var192: Float;
-                        if (minAlpha < curCurAlpha2) {
-                            var192 = curCurAlpha2;
-                        } else {
-                            var192 = minAlpha;
-                        }
+                        var var192: Float = (minAlpha < curCurAlpha2 ? curCurAlpha2 : minAlpha);
                         parallax_Parallax.alpha = var192 * parallax_.maxAlpha;
                     } else {
                         var parallaxAlpha: Float;
@@ -3054,12 +2794,7 @@ class Cliff extends DynamicBiomeDisp {
                         var198 = minAlpha * parallax_.maxAlpha;
                         var parallax_Parallax2: Parallax;
                         parallax_Parallax2 = parallax_.parallax;
-                        var var200: Float;
-                        if (var198 < parallaxAlpha) {
-                            var200 = parallaxAlpha;
-                        } else {
-                            var200 = var198;
-                        }
+                        var var200: Float = (var198 < parallaxAlpha ? parallaxAlpha : var198);
                         parallax_Parallax2.alpha = var200;
                     }
                 }
@@ -3093,47 +2828,22 @@ class Cliff extends DynamicBiomeDisp {
         if (spriteName == null || 0 < 0 || !levelSlib.groups.exists(spriteName) || (levelSlib.groups.get(spriteName) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + spriteName;
         }
-        var var64: LibGroup;
-        if (spriteName == null) {
-            var64 = levelSlib.currentGroup;
-        } else {
-            var64 = levelSlib.groups.get(spriteName);
-        }
+        var var64: LibGroup = (spriteName == null ? levelSlib.currentGroup : levelSlib.groups.get(spriteName));
         var idFrame: Int = (rngRandom == null ? Std.random : rngRandom)(var64.frames.length);
         var opaqueTile: h2d.Tile = this.level.slib.getTile(spriteName, idFrame, pivotX, pivotY, flipMode);
         var alphaTile: h2d.Tile = null;
         var levelSlib2: SpriteLib = this.level.slib;
         var var72: String = spriteName + "_alpha";
-        var var34: LibGroup;
-        if (var72 == null) {
-            var34 = levelSlib2.currentGroup;
-        } else {
-            var34 = levelSlib2.groups.get(var72);
-        }
-        var var41: FrameData;
-        if (var34 == null) {
-            var41 = null;
-        } else {
-            var41 = var34.frames[idFrame];
-        }
+        var var34: LibGroup = (var72 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var72));
+        var var41: FrameData = (var34 == null ? null : var34.frames[idFrame]);
         if (var41 != null) {
             alphaTile = this.level.slib.getTile(spriteName + "_alpha", idFrame, pivotX, pivotY, flipMode);
         }
         var addTile: h2d.Tile = null;
         var levelSlib3: SpriteLib = this.level.slib;
         var var83: String = spriteName + "_add";
-        var var42: LibGroup;
-        if (var83 == null) {
-            var42 = levelSlib3.currentGroup;
-        } else {
-            var42 = levelSlib3.groups.get(var83);
-        }
-        var var86: FrameData;
-        if (var42 == null) {
-            var86 = null;
-        } else {
-            var86 = var42.frames[idFrame];
-        }
+        var var42: LibGroup = (var83 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(var83));
+        var var86: FrameData = (var42 == null ? null : var42.frames[idFrame]);
         if (var86 != null) {
             addTile = this.level.slib.getTile(spriteName + "_add", idFrame, pivotX, pivotY, flipMode);
         }
@@ -3598,24 +3308,14 @@ class Cliff extends DynamicBiomeDisp {
             var cuveId: Int = var35[0]++;
             var dimensions: Array<Float>;
             if ((switch (arg0) { case __ClosureCtx_18435.Ctx(_, _, _, _, _, __param, _): __param; })) {
-                var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var39 = null;
-                } else {
-                    var39 = Data.truelle.byId.get("CliffCuveGlassDimension");
-                }
+                var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                 if (var39 == null) {
                     dimensions = null;
                 } else {
                     dimensions = var39.value0;
                 }
             } else {
-                var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var88 = null;
-                } else {
-                    var88 = Data.truelle.byId.get("CliffCuveGlassDimension");
-                }
+                var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                 if (var88 == null) {
                     dimensions = null;
                 } else {
@@ -3709,38 +3409,13 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public static function __anon_32808(arg0: Cliff, __cx1: Bool, __cx2: Int, isCabled: Int, dir: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): en.deco.CliffCraneCage {
-        var var9: Float;
-        if (__cx2 == 1) {
-            var9 = ymax;
-        } else {
-            var9 = ymin;
-        }
-        var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var13 = null;
-        } else {
-            var13 = Data.truelle.byId.get("CliffCrane");
-        }
+        var var9: Float = (__cx2 == 1 ? ymax : ymin);
+        var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
         var var20: Float = __cx2;
-        var var21: Array<Float>;
-        if (var13 == null) {
-            var21 = null;
-        } else {
-            var21 = var13.value1;
-        }
+        var var21: Array<Float> = (var13 == null ? null : var13.value1);
         var chainPx: Float = var9 - var20 * var21[0];
-        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var22 = null;
-        } else {
-            var22 = Data.truelle.byId.get("CliffCrane");
-        }
-        var var47: Array<Float>;
-        if (var22 == null) {
-            var47 = null;
-        } else {
-            var47 = var22.value1;
-        }
+        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+        var var47: Array<Float> = (var22 == null ? null : var22.value1);
         var chainPy: Float = pxmin + var47[1];
         var level2: pr.Level = arg0.level;
         var var58: Int = 4 + Std.random(3);

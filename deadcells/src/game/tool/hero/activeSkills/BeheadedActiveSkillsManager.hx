@@ -993,12 +993,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             parent3 = heroController.parent;
                             var var615: Int;
                             var615 = parent3.get_bindings().primary[12];
-                            var var624: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var615 >= 0) {
-                                var624 = hxd.Key.isDown(var615);
-                            } else {
-                                var624 = false;
-                            }
+                            var var624: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var615 >= 0 ? hxd.Key.isDown(var615) : false);
                             var var103: Bool;
                             if (!var624) {
                                 var var628: Int;
@@ -1030,12 +1025,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 parent2 = heroController.parent;
                                 var var680: Int;
                                 var680 = parent2.get_bindings().primary[10];
-                                var var690: Bool;
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var680 >= 0) {
-                                    var690 = hxd.Key.isDown(var680);
-                                } else {
-                                    var690 = false;
-                                }
+                                var var690: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var680 >= 0 ? hxd.Key.isDown(var680) : false);
                                 var var105: Bool;
                                 if (!var690) {
                                     var var694: Int;
@@ -1485,62 +1475,27 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
 
     public override function getRunSpeedMul(): Float {
         var runSpeedMul: Float = super.getRunSpeedMul();
-        var var2: Float;
-        if (this.hero.affects[62].length > 0) {
-            var2 = this.collectorSpinSpeedMul;
-        } else {
-            var2 = 0.0;
-        }
+        var var2: Float = (this.hero.affects[62].length > 0 ? this.collectorSpinSpeedMul : 0.0);
         var var15: Float = runSpeedMul + var2;
-        var var25: Float;
-        if (this.hero.affects[78].length > 0) {
-            var25 = this.leechBuffSpeedMul;
-        } else {
-            var25 = 0.0;
-        }
+        var var25: Float = (this.hero.affects[78].length > 0 ? this.leechBuffSpeedMul : 0.0);
         var var26: Float = var15 + var25;
-        var var35: Float;
-        if (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0) {
-            var35 = this.wingsSpeedMul;
-        } else {
-            var35 = 0.0;
-        }
+        var var35: Float = (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0 ? this.wingsSpeedMul : 0.0);
         return var26 + var35;
     }
 
     public override function getDodgeSpeedMul(): Float {
         var dodgeSpeedMul: Float = super.getDodgeSpeedMul();
-        var var2: Float;
-        if (this.hero.affects[78].length > 0) {
-            var2 = this.leechBuffSpeedMul;
-        } else {
-            var2 = 0.0;
-        }
+        var var2: Float = (this.hero.affects[78].length > 0 ? this.leechBuffSpeedMul : 0.0);
         var var15: Float = dodgeSpeedMul + var2;
-        var var24: Float;
-        if (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0) {
-            var24 = this.wingsSpeedMul;
-        } else {
-            var24 = 0.0;
-        }
+        var var24: Float = (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0 ? this.wingsSpeedMul : 0.0);
         return var15 + var24;
     }
 
     public override function getClimbSpeedMul(): Float {
         var climbSpeedMul: Float = super.getClimbSpeedMul();
-        var var2: Float;
-        if (this.hero.affects[78].length > 0) {
-            var2 = this.leechBuffSpeedMul;
-        } else {
-            var2 = 0.0;
-        }
+        var var2: Float = (this.hero.affects[78].length > 0 ? this.leechBuffSpeedMul : 0.0);
         var var15: Float = climbSpeedMul + var2;
-        var var24: Float;
-        if (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0) {
-            var24 = this.wingsSpeedMul;
-        } else {
-            var24 = 0.0;
-        }
+        var var24: Float = (this.hero._level != null && this.hero._level.getRunningPowers(pow.Wings, this.hero, null, cast this.__atkRunningPowers).length > 0 ? this.wingsSpeedMul : 0.0);
         return var15 + var24;
     }
 

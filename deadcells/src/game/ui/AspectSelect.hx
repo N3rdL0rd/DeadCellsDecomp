@@ -331,12 +331,7 @@ class AspectSelect extends Process {
             }
         }
         var aspectItems: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }> = var210;
-        var var91: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null))) == null) {
-            var91 = null;
-        } else {
-            var91 = (a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null));
-        }
+        var var91: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null))) == null ? null : (a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
         aspectItems.sort(var91);
         this.aspects = ([] : Array<{ var fb: FlowBox; var ii: tool.InventItem; }>);
         var lastGroup: Dynamic = null;
@@ -434,12 +429,7 @@ class AspectSelect extends Process {
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var var361: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var361 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var361 = hxd.Window.getInstance().get_height();
-        }
+        var var361: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fbMain3.posChanged = true;
         fbMain3.y -= var361;
         this.fControlLabel.alpha = 0.0;
@@ -458,23 +448,13 @@ class AspectSelect extends Process {
         var var122: ((Float) -> Void);
         var122 = var121;
         var fbMainY: Float = this.fbMain.y;
-        var var375: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var375 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var375 = hxd.Window.getInstance().get_height();
-        }
+        var var375: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var120, var122, null, fbMainY + var375, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -2556,12 +2536,7 @@ class AspectSelect extends Process {
                 }
                 var var70: (Void -> Dynamic);
                 var70 = () -> this.aspectFlow.y;
-                var var273: (Void -> Float);
-                if (var70 == null) {
-                    var273 = null;
-                } else {
-                    var273 = () -> cast(var70(), Float);
-                }
+                var var273: (Void -> Float) = (var70 == null ? null : () -> cast(var70(), Float));
                 var var71: ((Dynamic) -> Void);
                 var71 = function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2585,12 +2560,7 @@ class AspectSelect extends Process {
                 var287 = cast 0;
             }
             var var291: (Void -> Dynamic) = () -> this.gt.alpha;
-            var var292: (Void -> Float);
-            if (var291 == null) {
-                var292 = null;
-            } else {
-                var292 = () -> cast(var291(), Float);
-            }
+            var var292: (Void -> Float) = (var291 == null ? null : () -> cast(var291(), Float));
             var var293: ((Dynamic) -> Void) = (_setV) -> this.gt.alpha = cast(_setV, Float);
             var var294: ((Float) -> Void);
             var294 = var293;
@@ -2611,12 +2581,7 @@ class AspectSelect extends Process {
                 var321 = cast 0;
             }
             var var325: (Void -> Dynamic) = () -> this.gb.alpha;
-            var var326: (Void -> Float);
-            if (var325 == null) {
-                var326 = null;
-            } else {
-                var326 = () -> cast(var325(), Float);
-            }
+            var var326: (Void -> Float) = (var325 == null ? null : () -> cast(var325(), Float));
             var var327: ((Dynamic) -> Void) = (_setV) -> this.gb.alpha = cast(_setV, Float);
             var var328: ((Float) -> Void);
             var328 = var327;
@@ -2640,12 +2605,7 @@ class AspectSelect extends Process {
                 }
                 var var417: (Void -> Dynamic);
                 var417 = () -> this.aspectFlow.y;
-                var var418: (Void -> Float);
-                if (var417 == null) {
-                    var418 = null;
-                } else {
-                    var418 = () -> cast(var417(), Float);
-                }
+                var var418: (Void -> Float) = (var417 == null ? null : () -> cast(var417(), Float));
                 var var419: ((Dynamic) -> Void);
                 var419 = function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2669,12 +2629,7 @@ class AspectSelect extends Process {
                     }
                     var var457: (Void -> Dynamic);
                     var457 = () -> this.aspectFlow.y;
-                    var var458: (Void -> Float);
-                    if (var457 == null) {
-                        var458 = null;
-                    } else {
-                        var458 = () -> cast(var457(), Float);
-                    }
+                    var var458: (Void -> Float) = (var457 == null ? null : () -> cast(var457(), Float));
                     var var459: ((Dynamic) -> Void);
                     var459 = function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
@@ -2693,12 +2648,7 @@ class AspectSelect extends Process {
         var hei2: Int = boxScroller2.hei;
         var var476: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
         var var477: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var478: (Void -> Float);
-        if (var477 == null) {
-            var478 = null;
-        } else {
-            var478 = () -> cast(var477(), Float);
-        }
+        var var478: (Void -> Float) = (var477 == null ? null : () -> cast(var477(), Float));
         var var479: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -2845,12 +2795,7 @@ class AspectSelect extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var var67: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var67 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var67 = hxd.Window.getInstance().get_width();
-        }
+        var var67: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -2945,12 +2890,7 @@ class AspectSelect extends Process {
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain2: FlowBox = this.fbMain;
-        var var246: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var246 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var246 = hxd.Window.getInstance().get_width();
-        }
+        var var246: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbMainBox: UIBox = this.fbMain.box;
         var var262: Float = Std.int(var246 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
         var var273: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
@@ -3087,12 +3027,7 @@ class AspectSelect extends Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
                         var var106: Int;
                         var106 = parent2.get_bindings().primary[12];
-                        var var114: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var106 >= 0) {
-                            var114 = hxd.Key.isDown(var106);
-                        } else {
-                            var114 = false;
-                        }
+                        var var114: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var106 >= 0 ? hxd.Key.isDown(var106) : false);
                         var var19: Bool;
                         if (!var114) {
                             var var118: Int;
@@ -3108,12 +3043,7 @@ class AspectSelect extends Process {
                         if (!var19) {
                             var var130: Int;
                             var130 = parent2.get_bindings().third[12];
-                            var var21: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0) {
-                                var21 = hxd.Key.isDown(var130);
-                            } else {
-                                var21 = false;
-                            }
+                            var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0 ? hxd.Key.isDown(var130) : false);
                             var140 = var21;
                         } else {
                             var140 = true;
@@ -3136,12 +3066,7 @@ class AspectSelect extends Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
                         var var207: Int;
                         var207 = parent3.get_bindings().primary[12];
-                        var var217: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var207 >= 0) {
-                            var217 = hxd.Key.isPressed(var207);
-                        } else {
-                            var217 = false;
-                        }
+                        var var217: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var207 >= 0 ? hxd.Key.isPressed(var207) : false);
                         var var231: Bool;
                         if (!var217) {
                             var var221: Int;
@@ -3157,12 +3082,7 @@ class AspectSelect extends Process {
                         if (!var231) {
                             var var235: Int;
                             var235 = parent3.get_bindings().third[12];
-                            var var24: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var235 >= 0) {
-                                var24 = hxd.Key.isPressed(var235);
-                            } else {
-                                var24 = false;
-                            }
+                            var var24: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var235 >= 0 ? hxd.Key.isPressed(var235) : false);
                             var245 = var24;
                         } else {
                             var245 = true;
@@ -3205,12 +3125,7 @@ class AspectSelect extends Process {
                     if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
                         var var416: Int;
                         var416 = parent4.get_bindings().primary[10];
-                        var var426: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var416 >= 0) {
-                            var426 = hxd.Key.isDown(var416);
-                        } else {
-                            var426 = false;
-                        }
+                        var var426: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var416 >= 0 ? hxd.Key.isDown(var416) : false);
                         var var440: Bool;
                         if (!var426) {
                             var var430: Int;
@@ -3226,12 +3141,7 @@ class AspectSelect extends Process {
                         if (!var440) {
                             var var444: Int;
                             var444 = parent4.get_bindings().third[10];
-                            var var454: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var444 >= 0) {
-                                var454 = hxd.Key.isDown(var444);
-                            } else {
-                                var454 = false;
-                            }
+                            var var454: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var444 >= 0 ? hxd.Key.isDown(var444) : false);
                             var455 = var454;
                         } else {
                             var455 = true;
@@ -3254,12 +3164,7 @@ class AspectSelect extends Process {
                     if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
                         var var524: Int;
                         var524 = parent5.get_bindings().primary[10];
-                        var var534: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var524 >= 0) {
-                            var534 = hxd.Key.isPressed(var524);
-                        } else {
-                            var534 = false;
-                        }
+                        var var534: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var524 >= 0 ? hxd.Key.isPressed(var524) : false);
                         var var548: Bool;
                         if (!var534) {
                             var var538: Int;
@@ -3275,12 +3180,7 @@ class AspectSelect extends Process {
                         if (!var548) {
                             var var552: Int;
                             var552 = parent5.get_bindings().third[10];
-                            var var40: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var552 >= 0) {
-                                var40 = hxd.Key.isPressed(var552);
-                            } else {
-                                var40 = false;
-                            }
+                            var var40: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var552 >= 0 ? hxd.Key.isPressed(var552) : false);
                             var562 = var40;
                         } else {
                             var562 = true;
@@ -3320,12 +3220,7 @@ class AspectSelect extends Process {
                 if (!parent6.padIsDown(parent6.get_bindings().padA[12]) && !parent6.padIsDown(parent6.get_bindings().padB[12]) && !parent6.padIsDown(parent6.get_bindings().padC[12])) {
                     var var746: Int;
                     var746 = parent6.get_bindings().primary[12];
-                    var var756: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var746 >= 0) {
-                        var756 = hxd.Key.isDown(var746);
-                    } else {
-                        var756 = false;
-                    }
+                    var var756: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var746 >= 0 ? hxd.Key.isDown(var746) : false);
                     var var770: Bool;
                     if (!var756) {
                         var var760: Int;
@@ -3341,12 +3236,7 @@ class AspectSelect extends Process {
                     if (!var770) {
                         var var774: Int;
                         var774 = parent6.get_bindings().third[12];
-                        var var784: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var774 >= 0) {
-                            var784 = hxd.Key.isDown(var774);
-                        } else {
-                            var784 = false;
-                        }
+                        var var784: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var774 >= 0 ? hxd.Key.isDown(var774) : false);
                         var785 = var784;
                     } else {
                         var785 = true;
@@ -3370,12 +3260,7 @@ class AspectSelect extends Process {
                     if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
                         var var847: Int;
                         var847 = parent7.get_bindings().primary[10];
-                        var var857: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var847 >= 0) {
-                            var857 = hxd.Key.isDown(var847);
-                        } else {
-                            var857 = false;
-                        }
+                        var var857: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var847 >= 0 ? hxd.Key.isDown(var847) : false);
                         var var870: Bool;
                         if (!var857) {
                             var var861: Int;
@@ -3391,12 +3276,7 @@ class AspectSelect extends Process {
                         if (!var870) {
                             var var874: Int;
                             var874 = parent7.get_bindings().third[10];
-                            var var43: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var874 >= 0) {
-                                var43 = hxd.Key.isDown(var874);
-                            } else {
-                                var43 = false;
-                            }
+                            var var43: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var874 >= 0 ? hxd.Key.isDown(var874) : false);
                             var884 = var43;
                         } else {
                             var884 = true;
@@ -3437,12 +3317,7 @@ class AspectSelect extends Process {
                 if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
                     var var966: Int;
                     var966 = parent8.get_bindings().primary[14];
-                    var var976: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var966 >= 0) {
-                        var976 = hxd.Key.isPressed(var966);
-                    } else {
-                        var976 = false;
-                    }
+                    var var976: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var966 >= 0 ? hxd.Key.isPressed(var966) : false);
                     var var990: Bool;
                     if (!var976) {
                         var var980: Int;
@@ -3458,12 +3333,7 @@ class AspectSelect extends Process {
                     if (!var990) {
                         var var994: Int;
                         var994 = parent8.get_bindings().third[14];
-                        var var45: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var994 >= 0) {
-                            var45 = hxd.Key.isPressed(var994);
-                        } else {
-                            var45 = false;
-                        }
+                        var var45: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var994 >= 0 ? hxd.Key.isPressed(var994) : false);
                         var1004 = var45;
                     } else {
                         var1004 = true;
@@ -3486,12 +3356,7 @@ class AspectSelect extends Process {
                     if (!parent9.padIsPressed(parent9.get_bindings().padA[16]) && !parent9.padIsPressed(parent9.get_bindings().padB[16]) && !parent9.padIsPressed(parent9.get_bindings().padC[16])) {
                         var var1048: Int;
                         var1048 = parent9.get_bindings().primary[16];
-                        var var1058: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1048 >= 0) {
-                            var1058 = hxd.Key.isPressed(var1048);
-                        } else {
-                            var1058 = false;
-                        }
+                        var var1058: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1048 >= 0 ? hxd.Key.isPressed(var1048) : false);
                         var var1071: Bool;
                         if (!var1058) {
                             var var1062: Int;
@@ -3507,12 +3372,7 @@ class AspectSelect extends Process {
                         if (!var1071) {
                             var var1075: Int;
                             var1075 = parent9.get_bindings().third[16];
-                            var var48: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1075 >= 0) {
-                                var48 = hxd.Key.isPressed(var1075);
-                            } else {
-                                var48 = false;
-                            }
+                            var var48: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1075 >= 0 ? hxd.Key.isPressed(var1075) : false);
                             var1085 = var48;
                         } else {
                             var1085 = true;
@@ -3532,12 +3392,7 @@ class AspectSelect extends Process {
                     tw2 = this.tw;
                     var var62: (Void -> Dynamic);
                     var62 = () -> this.fControlLabel.alpha;
-                    var var63: (Void -> Float);
-                    if (var62 == null) {
-                        var63 = null;
-                    } else {
-                        var63 = () -> cast(var62(), Float);
-                    }
+                    var var63: (Void -> Float) = (var62 == null ? null : () -> cast(var62(), Float));
                     var var64: ((Dynamic) -> Void);
                     var64 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
                     var var65: ((Float) -> Void);
@@ -3547,12 +3402,7 @@ class AspectSelect extends Process {
                     tw3 = this.tw;
                     var var1098: (Void -> Dynamic);
                     var1098 = () -> this.fbMain.y;
-                    var var1099: (Void -> Float);
-                    if (var1098 == null) {
-                        var1099 = null;
-                    } else {
-                        var1099 = () -> cast(var1098(), Float);
-                    }
+                    var var1099: (Void -> Float) = (var1098 == null ? null : () -> cast(var1098(), Float));
                     var var1100: ((Dynamic) -> Void);
                     var1100 = function(var1: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
@@ -3563,12 +3413,7 @@ class AspectSelect extends Process {
                     var1101 = var1100;
                     var fbMainY: Float;
                     fbMainY = this.fbMain.y;
-                    var var1108: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                        var1108 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-                    } else {
-                        var1108 = hxd.Window.getInstance().get_height();
-                    }
+                    var var1108: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                     tw3.create_(var1099, var1101, null, fbMainY - var1108, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                     if (pr.Game.ME != null) {
                         pr.Game.ME.resume();

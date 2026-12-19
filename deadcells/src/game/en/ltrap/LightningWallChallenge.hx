@@ -185,12 +185,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 loop2.stack[loop2.stack.length - 1].speed = 0.25;
             }
             e.posChanged = true;
-            var var219: Float;
-            if (this.rot != 0 && this.rot != 2) {
-                var219 = 0.0;
-            } else {
-                var219 = Math.PI / 2.0;
-            }
+            var var219: Float = (this.rot != 0 && this.rot != 2 ? 0.0 : Math.PI / 2.0);
             e.rotation = var219;
             var var222: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
             var222 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
@@ -266,25 +261,10 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var var72: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var endX: Float = super.getEndX();
             var endY: Float = super.getEndY();
-            var var79: Int;
-            if (this.cd.fastCheck.exists(952107008)) {
-                var79 = 16776960;
-            } else {
-                var79 = this.lightningMainColor;
-            }
-            var var83: Int;
-            if (this.cd.fastCheck.exists(952107008)) {
-                var83 = 16721408;
-            } else {
-                var83 = this.lightningSecColor;
-            }
+            var var79: Int = (this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor);
+            var var83: Int = (this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor);
             fx2.lightningWall(var60 * 24.0, var72, endX, endY, 0.0, 0.0, var79, var83, true, true);
-            var var25: LevelMap;
-            if (this._level == null) {
-                var25 = null;
-            } else {
-                var25 = this._level.map;
-            }
+            var var25: LevelMap = (this._level == null ? null : this._level.map);
             var var91: Int = Std.int(super.getEndX() / 24.0);
             var var95: Int = Std.int(super.getEndY() / 24.0);
             if (var91 < 0 || var91 >= var25.wid || var95 < 0 || var95 >= var25.hei || var25.collisions[var91 + var95 * var25.wid] & 1 != 0) {
@@ -377,12 +357,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             if (x < 0 || x >= var5.wid || y < 0 || y >= var5.hei || var5.collisions[x + y * var5.wid] & 1 != 0) {
                 break;
             }

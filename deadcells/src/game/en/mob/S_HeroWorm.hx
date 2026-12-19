@@ -253,12 +253,7 @@ class S_HeroWorm extends en.Mob {
         if (super.get_pf() == null) {
             return;
         }
-        var t: Entity;
-        if (this.aTarget == null) {
-            t = this.parent;
-        } else {
-            t = this.aTarget;
-        }
+        var t: Entity = (this.aTarget == null ? this.parent : this.aTarget);
         var var5: Float;
         if (t == null) {
             var5 = 99999.0;
@@ -411,12 +406,7 @@ class S_HeroWorm extends en.Mob {
                         var404 = pf4.left + pf4.wid - 1;
                         var tCx: Int;
                         tCx = t.cx;
-                        var var406: Int;
-                        if (var404 < tCx) {
-                            var406 = var404;
-                        } else {
-                            var406 = tCx;
-                        }
+                        var var406: Int = (var404 < tCx ? var404 : tCx);
                         var pf5: Platform;
                         pf5 = super.get_pf();
                         move3.goto(var406, pf5.walkY);
@@ -427,12 +417,7 @@ class S_HeroWorm extends en.Mob {
                         left3 = super.get_pf().left;
                         var tCx2: Int;
                         tCx2 = t.cx;
-                        var var414: Int;
-                        if (tCx2 < left3) {
-                            var414 = left3;
-                        } else {
-                            var414 = tCx2;
-                        }
+                        var var414: Int = (tCx2 < left3 ? left3 : tCx2);
                         var pf6: Platform;
                         pf6 = super.get_pf();
                         move4.goto(var414, pf6.walkY);

@@ -1039,29 +1039,19 @@ class GiantDeath4 extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = () -> this.bossHeadFx.alpha;
-        if (boss3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(boss3(), Float);
-        }
+        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.bossHeadFx.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = () -> this.bossJawsFx.alpha;
-        if (boss3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(boss3(), Float);
-        }
+        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.bossJawsFx.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
@@ -1102,29 +1092,19 @@ class GiantDeath4 extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = () -> this.bossGlobalFx.alpha;
-        if (boss3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(boss3(), Float);
-        }
+        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.bossGlobalFx.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = () -> this.bossGlobalFx.scaleX;
-        if (boss3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(boss3(), Float);
-        }
+        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
         arg0BossGlobalFx.posChanged = true;
@@ -1134,15 +1114,10 @@ class GiantDeath4 extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 4.0, 1500.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var boss3: (Void -> Dynamic) = () -> this.bossGlobalFx.scaleY;
-        if (boss3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(boss3(), Float);
-        }
+        var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
         arg0BossGlobalFx.posChanged = true;

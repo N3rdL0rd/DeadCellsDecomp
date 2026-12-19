@@ -72,6 +72,10 @@ class Pokebomb extends en.gr.GrenadeSkill {
         return en.gr.Pokebomb.__eclids;
     }
 
+    public override dynamic function canTouch(e: Entity): Bool {
+        return Std.is(e, en.Mob);
+    }
+
     public override dynamic function onTrigger(): Void {
         var var12: String = "";
         var var28: Bool;
@@ -153,9 +157,5 @@ class Pokebomb extends en.gr.GrenadeSkill {
         }
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(range, Float) * 24.0, 300543, null, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
-    }
-
-    public override dynamic function canTouch(e: Entity): Bool {
-        return Std.is(e, en.Mob);
     }
 }

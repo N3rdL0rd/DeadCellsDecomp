@@ -138,13 +138,8 @@ class ReplaceSingleItem extends Process {
         this.arrowLeft = hSprite2;
         var var184: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         var184[0] = cast { acts: [10, 12, 26, 27], label: Lang.t.get("Défiler", null), cond: function(): Bool {
-        var var2: Bool;
         var arg0NiDesc: NewItemDesc = this.niDesc;
-        if (arg0NiDesc.scrollableMask == null) {
-            var2 = false;
-        } else {
-            var2 = arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height;
-        }
+        var var2: Bool = (arg0NiDesc.scrollableMask == null ? false : arg0NiDesc.scrollableContentHeight > arg0NiDesc.scrollableMask.height);
         if (!var2) {
             var arg0OiDesc: NewItemDesc = this.oiDesc;
             if (arg0OiDesc.scrollableMask == null) {
@@ -160,23 +155,13 @@ class ReplaceSingleItem extends Process {
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.onResize();
         var fb2: FlowBox = this.fb;
-        var var249: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var249 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var249 = hxd.Window.getInstance().get_height();
-        }
+        var var249: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.posChanged = true;
         fb2.y -= var249;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var91: (Void -> Dynamic) = () -> this.fb.y;
-        var var92: (Void -> Float);
-        if (var91 == null) {
-            var92 = null;
-        } else {
-            var92 = () -> cast(var91(), Float);
-        }
+        var var92: (Void -> Float) = (var91 == null ? null : () -> cast(var91(), Float));
         var var93: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -185,23 +170,13 @@ class ReplaceSingleItem extends Process {
         var var94: ((Float) -> Void);
         var94 = var93;
         var fbY: Float = this.fb.y;
-        var var262: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var262 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var262 = hxd.Window.getInstance().get_height();
-        }
+        var var262: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var92, var94, null, fbY + var262, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -220,12 +195,7 @@ class ReplaceSingleItem extends Process {
         var var88: Int = this.fb.get_innerHeight() >> 1;
         var var92: Float = this.get_pixelScale() * m;
         var var31: (Void -> Dynamic) = () -> this.arrowLeft.y;
-        var var93: (Void -> Float);
-        if (var31 == null) {
-            var93 = null;
-        } else {
-            var93 = () -> cast(var31(), Float);
-        }
+        var var93: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
         var var32: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0ArrowLeft: HSprite = this.arrowLeft;
         arg0ArrowLeft.posChanged = true;
@@ -239,12 +209,7 @@ class ReplaceSingleItem extends Process {
         var _tween: Tween = tw2.create_(var93, var33, var34, var88 + var35, var36, ReplaceSingleItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
         var var100: (Void -> Dynamic) = () -> this.arrowLeft.alpha;
-        var var101: (Void -> Float);
-        if (var100 == null) {
-            var101 = null;
-        } else {
-            var101 = () -> cast(var100(), Float);
-        }
+        var var101: (Void -> Float) = (var100 == null ? null : () -> cast(var100(), Float));
         var var102: ((Dynamic) -> Void) = (_setV) -> this.arrowLeft.alpha = cast(_setV, Float);
         var var103: ((Float) -> Void);
         var103 = var102;
@@ -274,24 +239,14 @@ class ReplaceSingleItem extends Process {
         SynergyUIHandler.resetIncludedAndExcluded();
         var tw2: Tweenie = this.tw;
         var var36: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var37: (Void -> Float);
-        if (var36 == null) {
-            var37 = null;
-        } else {
-            var37 = () -> cast(var36(), Float);
-        }
+        var var37: (Void -> Float) = (var36 == null ? null : () -> cast(var36(), Float));
         var var38: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
         var var39: ((Float) -> Void);
         var39 = var38;
         tw2.create_(var37, var39, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var155: (Void -> Dynamic) = () -> this.fb.y;
-        var var156: (Void -> Float);
-        if (var155 == null) {
-            var156 = null;
-        } else {
-            var156 = () -> cast(var155(), Float);
-        }
+        var var156: (Void -> Float) = (var155 == null ? null : () -> cast(var155(), Float));
         var var157: ((Dynamic) -> Void) = function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -300,12 +255,7 @@ class ReplaceSingleItem extends Process {
         var var158: ((Float) -> Void);
         var158 = var157;
         var fbY: Float = this.fb.y;
-        var var164: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var164 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var164 = hxd.Window.getInstance().get_height();
-        }
+        var var164: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         tw3.create_(var156, var158, null, fbY - var164, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
@@ -453,12 +403,7 @@ class ReplaceSingleItem extends Process {
         selection2.set_height(Std.int((oiDescHei + var47) / pixelScale7));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var289: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var289 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var289 = hxd.Window.getInstance().get_width();
-        }
+        var var289: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var51: Float = Std.int(var289 - wid) >> 1;
         var var298: Int = Std.int(this.fControlLabel.y - hei) >> 1;
         fb2.posChanged = true;

@@ -21,12 +21,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
     }
 
     public function getNextTarget(prevTargets: Array<Entity>, rangeCase: Float): Entity {
-        var lastTarget: Entity;
-        if (prevTargets != null && prevTargets.length != 0) {
-            lastTarget = prevTargets[prevTargets.length - 1];
-        } else {
-            lastTarget = this.owner;
-        }
+        var lastTarget: Entity = (prevTargets != null && prevTargets.length != 0 ? prevTargets[prevTargets.length - 1] : this.owner);
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.filterOutIf((e) -> prevTargets.indexOf(e, null) != -1);
@@ -117,12 +112,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
                             var var43: SpotFlags;
                             var43 = map3.fastSpots[var129];
                             if (var43 != null) {
-                                var var136: Int;
-                                if (31 < 30) {
-                                    var136 = var43.high;
-                                } else {
-                                    var136 = var43.low;
-                                }
+                                var var136: Int = (31 < 30 ? var43.high : var43.low);
                                 var42 = var136 & 1 << 30 != 0;
                             } else {
                                 var42 = false;
@@ -157,12 +147,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
-        var var222: Int;
-        if (e == null) {
-            var222 = owner2.dir;
-        } else {
-            var222 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
+        var var222: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
         var var236: Int = (var222 >= 0 ? 1 : -1);
         if (owner3.onDirChange != null && owner3.dir != var236) {
             owner3.onDirChange(var236);
@@ -186,12 +171,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         if (cast(range, Float) < var241 - e.radius) {
             var owner5: en.Hero = this.owner;
-            var a1: Float;
-            if (e == null) {
-                a1 = 0.0;
-            } else {
-                a1 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0);
-            }
+            var a1: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0));
             var r: Float = cast(range, Float) - 1.5;
             tx = this.get_shootX() + Math.cos(a1) * r * 24.0;
             ty = this.get_shootY() + Math.sin(a1) * r * 24.0;
@@ -338,12 +318,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                 if (var71 != String) {
                                     var613 = 0.0;
                                 } else {
-                                    var var732: String;
-                                    if (power4 == null) {
-                                        var732 = null;
-                                    } else {
-                                        var732 = Std.string(power4);
-                                    }
+                                    var var732: String = (power4 == null ? null : Std.string(power4));
                                     var613 = cast(Std.parseInt("0x" + var732.substr(1, 999)), Int);
                                 }
                             } else {
@@ -364,12 +339,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                         }
                                         var var658: Float;
                                         var658 = var631 * var640;
-                                        var var671: Float;
-                                        if (Type.typeof(var74[0]) == Type.ValueType.TInt) {
-                                            var671 = Std.int((var658 > 0.0 ? var658 + 0.5 : (var658 < 0.0 ? var658 - 0.5 : 0.0)));
-                                        } else {
-                                            var671 = var658;
-                                        }
+                                        var var671: Float = (Type.typeof(var74[0]) == Type.ValueType.TInt ? Std.int((var658 > 0.0 ? var658 + 0.5 : (var658 < 0.0 ? var658 - 0.5 : 0.0))) : var658);
                                         var613 = var671;
                                     } else {
                                         var613 = var74[0];

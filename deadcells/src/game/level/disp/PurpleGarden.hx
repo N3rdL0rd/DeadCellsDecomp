@@ -805,21 +805,11 @@ class PurpleGarden extends BiomeDisp {
             for (cx in r.x...var46) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var decoFlags: Int;
-                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    decoFlags = lmap2.decoGrid[cx + cy * lmap2.wid];
-                } else {
-                    decoFlags = 0;
-                }
+                var decoFlags: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                 if (decoFlags & 512 != 0 && decoFlags & 2 == 0) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var var18: Bool;
-                    if (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei) {
-                        var18 = lmap3.collisions[cx + (cy - 1) * lmap3.wid] & 1 != 0;
-                    } else {
-                        var18 = true;
-                    }
+                    var var18: Bool = (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei ? lmap3.collisions[cx + (cy - 1) * lmap3.wid] & 1 != 0 : true);
                     var var22: Bool;
                     if (!var18) {
                         var lmap4: LevelMap;
@@ -980,21 +970,11 @@ class PurpleGarden extends BiomeDisp {
 
     public function isOnlyCollision(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var26: Int;
-        if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-            var26 = lmap2.decoGrid[cx - 1 + cy * lmap2.wid];
-        } else {
-            var26 = 0;
-        }
+        var var26: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
         var var11: Bool;
         if (var26 & 64 == 0) {
             var lmap3: LevelMap = this.lmap;
-            var var42: Int;
-            if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                var42 = lmap3.decoGrid[cx - 1 + cy * lmap3.wid];
-            } else {
-                var42 = 0;
-            }
+            var var42: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
             var11 = var42 & 8 != 0;
         } else {
             var11 = true;
@@ -1003,23 +983,13 @@ class PurpleGarden extends BiomeDisp {
         if (var11) {
             var lmap5: LevelMap = this.lmap;
             var var51: Int = cx - 1;
-            var var62: Int;
-            if (var51 >= 0 && var51 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei) {
-                var62 = lmap5.decoGrid[var51 + (cy - 1) * lmap5.wid];
-            } else {
-                var62 = 0;
-            }
+            var var62: Int = (var51 >= 0 && var51 < lmap5.wid && cy - 1 >= 0 && cy - 1 < lmap5.hei ? lmap5.decoGrid[var51 + (cy - 1) * lmap5.wid] : 0);
             if (var62 & 64 == 0) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
                 var var70: Int;
                 var70 = cx - 1;
-                var var80: Int;
-                if (var70 >= 0 && var70 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei) {
-                    var80 = lmap4.decoGrid[var70 + (cy - 1) * lmap4.wid];
-                } else {
-                    var80 = 0;
-                }
+                var var80: Int = (var70 >= 0 && var70 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei ? lmap4.decoGrid[var70 + (cy - 1) * lmap4.wid] : 0);
                 var15 = var80 & 8 != 0;
             } else {
                 var15 = true;
@@ -1030,21 +1000,11 @@ class PurpleGarden extends BiomeDisp {
         var var18: Bool;
         if (var15) {
             var lmap6: LevelMap = this.lmap;
-            var var99: Int;
-            if (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei) {
-                var99 = lmap6.decoGrid[cx + (cy - 1) * lmap6.wid];
-            } else {
-                var99 = 0;
-            }
+            var var99: Int = (cx >= 0 && cx < lmap6.wid && cy - 1 >= 0 && cy - 1 < lmap6.hei ? lmap6.decoGrid[cx + (cy - 1) * lmap6.wid] : 0);
             if (var99 & 64 == 0) {
                 var lmap7: LevelMap;
                 lmap7 = this.lmap;
-                var var118: Int;
-                if (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei) {
-                    var118 = lmap7.decoGrid[cx + (cy - 1) * lmap7.wid];
-                } else {
-                    var118 = 0;
-                }
+                var var118: Int = (cx >= 0 && cx < lmap7.wid && cy - 1 >= 0 && cy - 1 < lmap7.hei ? lmap7.decoGrid[cx + (cy - 1) * lmap7.wid] : 0);
                 var18 = var118 & 8 != 0;
             } else {
                 var18 = true;
@@ -1055,21 +1015,11 @@ class PurpleGarden extends BiomeDisp {
         var var19: Bool;
         if (var18) {
             var lmap8: LevelMap = this.lmap;
-            var var135: Int;
-            if (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                var135 = lmap8.decoGrid[cx + cy * lmap8.wid];
-            } else {
-                var135 = 0;
-            }
+            var var135: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
             if (var135 & 64 == 0) {
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
-                var var152: Int;
-                if (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei) {
-                    var152 = lmap9.decoGrid[cx + cy * lmap9.wid];
-                } else {
-                    var152 = 0;
-                }
+                var var152: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
                 var19 = var152 & 8 != 0;
             } else {
                 var19 = true;
@@ -1085,22 +1035,12 @@ class PurpleGarden extends BiomeDisp {
 
     public function hasNormalTransitions(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var21: Int;
-        if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-            var21 = lmap2.decoGrid[cx - 1 + cy * lmap2.wid];
-        } else {
-            var21 = 0;
-        }
+        var var21: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
         var var11: Bool;
         if (var21 & 16 == 0) {
             var lmap3: LevelMap = this.lmap;
             var var28: Int = cx - 1;
-            var var38: Int;
-            if (var28 >= 0 && var28 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei) {
-                var38 = lmap3.decoGrid[var28 + (cy - 1) * lmap3.wid];
-            } else {
-                var38 = 0;
-            }
+            var var38: Int = (var28 >= 0 && var28 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei ? lmap3.decoGrid[var28 + (cy - 1) * lmap3.wid] : 0);
             var11 = var38 & 16 != 0;
         } else {
             var11 = true;
@@ -1108,12 +1048,7 @@ class PurpleGarden extends BiomeDisp {
         var var14: Bool;
         if (!var11) {
             var lmap4: LevelMap = this.lmap;
-            var var55: Int;
-            if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                var55 = lmap4.decoGrid[cx + cy * lmap4.wid];
-            } else {
-                var55 = 0;
-            }
+            var var55: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
             var14 = var55 & 16 != 0;
         } else {
             var14 = true;

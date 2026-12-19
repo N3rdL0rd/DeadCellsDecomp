@@ -151,12 +151,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             var var32: Int = 1304428544 | (this.item.permanentId & 2097151);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
-            var var15: Float;
-            if (get2 == null) {
-                var15 = 0.0;
-            } else {
-                var15 = get2.frames;
-            }
+            var var15: Float = (get2 == null ? 0.0 : get2.frames);
             ownerCd2._setF(var32, var15 / this.owner.cd.baseFps * ownerCd.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var get4: tool.Cooldown.CdInst = ownerCd3.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
@@ -393,12 +388,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             } else {
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.owner.cd.fastCheck.get(1304428544 | (this.item.permanentId & 2097151));
-                var var43: Float;
-                if (get2 == null) {
-                    var43 = 0.0;
-                } else {
-                    var43 = get2.frames;
-                }
+                var var43: Float = (get2 == null ? 0.0 : get2.frames);
                 var10 = var43 / this.owner.cd.baseFps;
             }
             var14 = var10 <= 1.0;

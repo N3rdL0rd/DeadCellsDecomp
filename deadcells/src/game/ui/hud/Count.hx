@@ -140,12 +140,7 @@ class Count extends h2d.Flow {
         var fromValue2: Float = this.fromValue;
         var value2: Float = this.value;
         var var35: Float = 1.0 - this.lerpTime / this.lerpFrom;
-        var var37: Float;
-        if (var35 <= 0.0001) {
-            var37 = 0.0;
-        } else {
-            var37 = Math.sqrt(var35);
-        }
+        var var37: Float = (var35 <= 0.0001 ? 0.0 : Math.sqrt(var35));
         var newValue: Int = Math.ceil((value2 - fromValue2) * var37 + fromValue2);
         this.text.set_text("" + newValue);
         if (newValue != this.lastValue && ctx.time - this.lastTick > 0.2) {

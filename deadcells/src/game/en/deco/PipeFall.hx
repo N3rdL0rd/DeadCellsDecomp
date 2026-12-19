@@ -29,12 +29,7 @@ class PipeFall extends en.Deco {
             this.heiWater = h * 24;
             this.forCastle = true;
         }
-        var var19: LevelMap;
-        if (this._level == null) {
-            var19 = null;
-        } else {
-            var19 = this._level.map;
-        }
+        var var19: LevelMap = (this._level == null ? null : this._level.map);
         this.waterSurfaceY = var19.getWaterSurfaceY(this.cx, this.cy);
     }
 
@@ -42,33 +37,18 @@ class PipeFall extends en.Deco {
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var var6: Null<Float> = 0.5;
-        var var7: Null<Float>;
-        if (this.forCastle) {
-            var7 = 0.5;
-        } else {
-            var7 = cast 1;
-        }
+        var var7: Null<Float> = (this.forCastle ? 0.5 : cast 1);
         super.initSprite(slib2, "pipeFront", var6, var7, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         this.widWater = tileWater.width;
-        var var26: LevelMap;
-        if (this._level == null) {
-            var26 = null;
-        } else {
-            var26 = this._level.map;
-        }
+        var var26: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = var26.biome.water;
         this.cont = new h2d.Object<Dynamic>(null);
         var cont2: h2d.Object<Dynamic> = this.cont;
         cont2.posChanged = true;
-        var var68: Float;
-        if (this.spr != null) {
-            var68 = this.spr.x;
-        } else {
-            var68 = (this.cx + this.xr) * 24.0;
-        }
+        var var68: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cont2.x = var68;
         cont2.posChanged = true;
         cont2.y = this.waterSurfaceY - this.heiWater;

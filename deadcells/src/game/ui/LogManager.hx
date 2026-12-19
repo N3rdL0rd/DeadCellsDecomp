@@ -41,12 +41,7 @@ class LogManager extends Process {
     }
 
     public function text(str: String, c: Null<Int> = 12898011, icon: h2d.Tile, durationMul: Null<Float> = 1.0): Void {
-        var bmp: h2d.Bitmap;
-        if (icon != null) {
-            bmp = new h2d.Bitmap(icon, null);
-        } else {
-            bmp = null;
-        }
+        var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, null) : null);
         this.textBmp(str, c, bmp, durationMul);
     }
 
@@ -135,12 +130,7 @@ class LogManager extends Process {
         tf.set_text(str);
         tf.set_textColor(cast(c, Int));
         fb.onBeforeReflow = () -> {
-        var var15: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var15 = hxd.Window.getInstance().get_width();
-        }
+        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var18: Float = 50.0 * var15 / 100.0;
         tf.maxWidthWanted = var18;
         tf.onResize();
@@ -481,12 +471,7 @@ class LogManager extends Process {
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
         line.set_verticalAlign(h2d.FlowAlign.Middle);
-        var bmp: h2d.Bitmap;
-        if (icon != null) {
-            bmp = new h2d.Bitmap(icon, line);
-        } else {
-            bmp = null;
-        }
+        var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, line) : null);
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
@@ -765,12 +750,7 @@ class LogManager extends Process {
                 tw2 = this.tw;
                 var var67: (Void -> Dynamic);
                 var67 = () -> var125.e.y;
-                var var138: (Void -> Float);
-                if (var67 == null) {
-                    var138 = null;
-                } else {
-                    var138 = () -> cast(var67(), Float);
-                }
+                var var138: (Void -> Float) = (var67 == null ? null : () -> cast(var67(), Float));
                 var var68: ((Dynamic) -> Void);
                 var68 = (__anon_37036).bind(var125, _);
                 var var69: ((Float) -> Void);
@@ -779,22 +759,12 @@ class LogManager extends Process {
             }
             var tw3: Tweenie;
             tw3 = this.tw;
-            var var147: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var147 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var147 = hxd.Window.getInstance().get_width();
-            }
+            var var147: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var151: Float;
             var151 = var147 - var125.e.get_outerWidth();
             var var152: (Void -> Dynamic);
             var152 = () -> var125.e.x;
-            var var153: (Void -> Float);
-            if (var152 == null) {
-                var153 = null;
-            } else {
-                var153 = () -> cast(var152(), Float);
-            }
+            var var153: (Void -> Float) = (var152 == null ? null : () -> cast(var152(), Float));
             var var154: ((Dynamic) -> Void);
             var154 = (__anon_37038).bind(var125, _);
             var var155: ((Float) -> Void);
@@ -804,12 +774,7 @@ class LogManager extends Process {
             tw4 = this.tw;
             var var167: (Void -> Dynamic);
             var167 = () -> var125.e.alpha;
-            var var168: (Void -> Float);
-            if (var167 == null) {
-                var168 = null;
-            } else {
-                var168 = () -> cast(var167(), Float);
-            }
+            var var168: (Void -> Float) = (var167 == null ? null : () -> cast(var167(), Float));
             var var169: ((Dynamic) -> Void);
             var169 = (var1) -> var125.e.alpha = cast(var1, Float);
             var var170: ((Float) -> Void);
@@ -819,12 +784,7 @@ class LogManager extends Process {
         }
         var tw5: Tweenie = this.tw;
         var var180: (Void -> Dynamic) = () -> fb.alpha;
-        var var181: (Void -> Float);
-        if (var180 == null) {
-            var181 = null;
-        } else {
-            var181 = () -> cast(var180(), Float);
-        }
+        var var181: (Void -> Float) = (var180 == null ? null : () -> cast(var180(), Float));
         var var182: ((Dynamic) -> Void) = (var1) -> fb.alpha = cast(var1, Float);
         var var183: ((Float) -> Void);
         var183 = var182;
@@ -834,21 +794,11 @@ class LogManager extends Process {
 
     public function twitchTaunt(user: String, str: String, c: Int): Void {
         var f: h2d.Flow = new h2d.Flow(this.tauntWrapper);
-        var var42: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var42 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var42 = hxd.Window.getInstance().get_width();
-        }
+        var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var44: Float = 0.2 + Math.random() * 0.49999999999999994;
         f.posChanged = true;
         f.x = var42 * var44;
-        var var51: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var51 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var51 = hxd.Window.getInstance().get_height();
-        }
+        var var51: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var67: Float = var51 * (0.5 + (0.15 + Math.random() * 0.27) * (Std.random(2) * 2 - 1));
         f.posChanged = true;
         f.y = var67;
@@ -879,12 +829,7 @@ class LogManager extends Process {
         u.y = var143;
         var tw2: Tweenie = this.tw;
         var var29: (Void -> Dynamic) = () -> f.scaleX;
-        var var30: (Void -> Float);
-        if (var29 == null) {
-            var30 = null;
-        } else {
-            var30 = () -> cast(var29(), Float);
-        }
+        var var30: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
         var var31: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         f.posChanged = true;
         f.scaleX = cast(_setV, Float);
@@ -899,12 +844,7 @@ class LogManager extends Process {
     });
         var tw3: Tweenie = this.tw;
         var var153: (Void -> Dynamic) = () -> f.rotation;
-        var var154: (Void -> Float);
-        if (var153 == null) {
-            var154 = null;
-        } else {
-            var154 = () -> cast(var153(), Float);
-        }
+        var var154: (Void -> Float) = (var153 == null ? null : () -> cast(var153(), Float));
         var var155: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         f.posChanged = true;
         f.rotation = cast(_setV, Float);
@@ -946,12 +886,7 @@ class LogManager extends Process {
             box.smooth = zzSmooth2;
         }
         fb.getProperties(box).set_isAbsolute(true);
-        var bmp: h2d.Bitmap;
-        if (icon != null) {
-            bmp = new h2d.Bitmap(icon, fb);
-        } else {
-            bmp = null;
-        }
+        var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, fb) : null);
         var fDesc: h2d.Flow = new h2d.Flow(fb);
         fDesc.set_isVertical(true);
         if (title != null) {
@@ -989,12 +924,7 @@ class LogManager extends Process {
                 tw2 = this.tw;
                 var var57: (Void -> Dynamic);
                 var57 = () -> var106.e.y;
-                var var116: (Void -> Float);
-                if (var57 == null) {
-                    var116 = null;
-                } else {
-                    var116 = () -> cast(var57(), Float);
-                }
+                var var116: (Void -> Float) = (var57 == null ? null : () -> cast(var57(), Float));
                 var var58: ((Dynamic) -> Void);
                 var58 = (__anon_37051).bind(var106, _);
                 var var59: ((Float) -> Void);
@@ -1003,22 +933,12 @@ class LogManager extends Process {
             }
             var tw3: Tweenie;
             tw3 = this.tw;
-            var var125: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var125 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var125 = hxd.Window.getInstance().get_width();
-            }
+            var var125: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var129: Float;
             var129 = var125 - var106.e.get_outerWidth();
             var var130: (Void -> Dynamic);
             var130 = () -> var106.e.x;
-            var var131: (Void -> Float);
-            if (var130 == null) {
-                var131 = null;
-            } else {
-                var131 = () -> cast(var130(), Float);
-            }
+            var var131: (Void -> Float) = (var130 == null ? null : () -> cast(var130(), Float));
             var var132: ((Dynamic) -> Void);
             var132 = (__anon_37053).bind(var106, _);
             var var133: ((Float) -> Void);
@@ -1028,12 +948,7 @@ class LogManager extends Process {
             tw4 = this.tw;
             var var145: (Void -> Dynamic);
             var145 = () -> var106.e.alpha;
-            var var146: (Void -> Float);
-            if (var145 == null) {
-                var146 = null;
-            } else {
-                var146 = () -> cast(var145(), Float);
-            }
+            var var146: (Void -> Float) = (var145 == null ? null : () -> cast(var145(), Float));
             var var147: ((Dynamic) -> Void);
             var147 = (var1) -> var106.e.alpha = cast(var1, Float);
             var var148: ((Float) -> Void);
@@ -1043,12 +958,7 @@ class LogManager extends Process {
         }
         var tw5: Tweenie = this.tw;
         var var158: (Void -> Dynamic) = () -> fb.alpha;
-        var var159: (Void -> Float);
-        if (var158 == null) {
-            var159 = null;
-        } else {
-            var159 = () -> cast(var158(), Float);
-        }
+        var var159: (Void -> Float) = (var158 == null ? null : () -> cast(var158(), Float));
         var var160: ((Dynamic) -> Void) = (var1) -> fb.alpha = cast(var1, Float);
         var var161: ((Float) -> Void);
         var161 = var160;
@@ -1092,12 +1002,7 @@ class LogManager extends Process {
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
         line.set_verticalAlign(h2d.FlowAlign.Middle);
-        var bmp: h2d.Bitmap;
-        if (icon != null) {
-            bmp = new h2d.Bitmap(icon, line);
-        } else {
-            bmp = null;
-        }
+        var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, line) : null);
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
         tf.set_textColor(cast(c, Int));
@@ -1369,12 +1274,7 @@ class LogManager extends Process {
                 tw2 = this.tw;
                 var var58: (Void -> Dynamic);
                 var58 = () -> var110.e.y;
-                var var119: (Void -> Float);
-                if (var58 == null) {
-                    var119 = null;
-                } else {
-                    var119 = () -> cast(var58(), Float);
-                }
+                var var119: (Void -> Float) = (var58 == null ? null : () -> cast(var58(), Float));
                 var var59: ((Dynamic) -> Void);
                 var59 = (__anon_37062).bind(var110, _);
                 var var60: ((Float) -> Void);
@@ -1383,22 +1283,12 @@ class LogManager extends Process {
             }
             var tw3: Tweenie;
             tw3 = this.tw;
-            var var128: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var128 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var128 = hxd.Window.getInstance().get_width();
-            }
+            var var128: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var132: Float;
             var132 = var128 - var110.e.get_outerWidth();
             var var133: (Void -> Dynamic);
             var133 = () -> var110.e.x;
-            var var134: (Void -> Float);
-            if (var133 == null) {
-                var134 = null;
-            } else {
-                var134 = () -> cast(var133(), Float);
-            }
+            var var134: (Void -> Float) = (var133 == null ? null : () -> cast(var133(), Float));
             var var135: ((Dynamic) -> Void);
             var135 = (__anon_37064).bind(var110, _);
             var var136: ((Float) -> Void);
@@ -1408,12 +1298,7 @@ class LogManager extends Process {
             tw4 = this.tw;
             var var148: (Void -> Dynamic);
             var148 = () -> var110.e.alpha;
-            var var149: (Void -> Float);
-            if (var148 == null) {
-                var149 = null;
-            } else {
-                var149 = () -> cast(var148(), Float);
-            }
+            var var149: (Void -> Float) = (var148 == null ? null : () -> cast(var148(), Float));
             var var150: ((Dynamic) -> Void);
             var150 = (var1) -> var110.e.alpha = cast(var1, Float);
             var var151: ((Float) -> Void);
@@ -1423,12 +1308,7 @@ class LogManager extends Process {
         }
         var tw5: Tweenie = this.tw;
         var var161: (Void -> Dynamic) = () -> fb.alpha;
-        var var162: (Void -> Float);
-        if (var161 == null) {
-            var162 = null;
-        } else {
-            var162 = () -> cast(var161(), Float);
-        }
+        var var162: (Void -> Float) = (var161 == null ? null : () -> cast(var161(), Float));
         var var163: ((Dynamic) -> Void) = (var1) -> fb.alpha = cast(var1, Float);
         var164 = var163;
         tw5.create_(var162, var164, cast 0, 1.0, TType.TEaseOut, 200.0);
@@ -2361,12 +2241,7 @@ class LogManager extends Process {
                 title.set_text(var123);
                 title.set_textColor((rarity == "Enigma" ? 13369344 : 55807));
             } else {
-                var var140: String;
-                if (rarity == "Rare") {
-                    var140 = GetText.inlineL113(Lang.t, "Schéma RARE obtenu :", null);
-                } else {
-                    var140 = GetText.inlineL113(Lang.t, "Schéma obtenu :", null);
-                }
+                var var140: String = (rarity == "Rare" ? GetText.inlineL113(Lang.t, "Schéma RARE obtenu :", null) : GetText.inlineL113(Lang.t, "Schéma obtenu :", null));
                 title.set_text(var140);
             }
         }
@@ -2661,12 +2536,7 @@ class LogManager extends Process {
                 tw2 = this.tw;
                 var var76: (Void -> Dynamic);
                 var76 = () -> var172.e.y;
-                var var184: (Void -> Float);
-                if (var76 == null) {
-                    var184 = null;
-                } else {
-                    var184 = () -> cast(var76(), Float);
-                }
+                var var184: (Void -> Float) = (var76 == null ? null : () -> cast(var76(), Float));
                 var var77: ((Dynamic) -> Void);
                 var77 = (__anon_37096).bind(var172, _);
                 var78 = var77;
@@ -2674,22 +2544,12 @@ class LogManager extends Process {
             }
             var tw3: Tweenie;
             tw3 = this.tw;
-            var var193: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var193 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var193 = hxd.Window.getInstance().get_width();
-            }
+            var var193: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var197: Float;
             var197 = var193 - var172.e.get_outerWidth();
             var var198: (Void -> Dynamic);
             var198 = () -> var172.e.x;
-            var var199: (Void -> Float);
-            if (var198 == null) {
-                var199 = null;
-            } else {
-                var199 = () -> cast(var198(), Float);
-            }
+            var var199: (Void -> Float) = (var198 == null ? null : () -> cast(var198(), Float));
             var var200: ((Dynamic) -> Void);
             var200 = (__anon_37098).bind(var172, _);
             var var201: ((Float) -> Void);
@@ -2698,12 +2558,7 @@ class LogManager extends Process {
             var tw4: Tweenie;
             tw4 = this.tw;
             var213 = () -> var172.e.alpha;
-            var var214: (Void -> Float);
-            if (var213 == null) {
-                var214 = null;
-            } else {
-                var214 = () -> cast(var213(), Float);
-            }
+            var var214: (Void -> Float) = (var213 == null ? null : () -> cast(var213(), Float));
             var var215: ((Dynamic) -> Void);
             var215 = (var1) -> var172.e.alpha = cast(var1, Float);
             var var216: ((Float) -> Void);
@@ -2733,12 +2588,7 @@ class LogManager extends Process {
             c.e.reflow();
             var cE: h2d.Flow;
             cE = c.e;
-            var var26: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var26 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var26 = hxd.Window.getInstance().get_width();
-            }
+            var var26: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var16: Float;
             var16 = Std.int(var26 - c.e.get_outerWidth()) >> 1;
             cE.posChanged = true;
@@ -2756,12 +2606,7 @@ class LogManager extends Process {
             e.e.reflow();
         }
         var root2: h2d.Layers = this.root;
-        var var53: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var53 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var53 = hxd.Window.getInstance().get_height();
-        }
+        var var53: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var57: Float = var53 * 0.19;
         var var58: Int = Std.int(var57);
         root2.posChanged = true;
@@ -2857,12 +2702,7 @@ class LogManager extends Process {
     public static function __anon_37032(line: __ClosureCtx_24101): Void {
         var var6: Int = Std.int((switch (line) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale() * 2.0);
         (switch (line) { case __ClosureCtx_24101.Ctx(__param, _, _, _): __param; }).set_horizontalSpacing(var6);
-        var var20: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var20 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var20 = hxd.Window.getInstance().get_width();
-        }
+        var var20: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var23: Float = 50.0 * var20 / 100.0;
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).maxWidthWanted = var23;
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();
@@ -2889,12 +2729,7 @@ class LogManager extends Process {
     }
 
     public static function __anon_37048(fb: __ClosureCtx_24101): Void {
-        var var15: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var15 = hxd.Window.getInstance().get_width();
-        }
+        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var18: Float = 50.0 * var15 / 100.0;
         (switch (fb) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).maxWidthWanted = var18;
         (switch (fb) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();
@@ -3147,12 +2982,7 @@ class LogManager extends Process {
     public static function __anon_37058(line: __ClosureCtx_24101): Void {
         var var6: Int = Std.int((switch (line) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale() * 2.0);
         (switch (line) { case __ClosureCtx_24101.Ctx(__param, _, _, _): __param; }).set_horizontalSpacing(var6);
-        var var20: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var20 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var20 = hxd.Window.getInstance().get_width();
-        }
+        var var20: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var23: Float = 50.0 * var20 / 100.0;
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).maxWidthWanted = var23;
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();

@@ -86,30 +86,15 @@ class Fisherfish extends en.inter.Npc {
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 120, 2.0, null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
-        var var15: User;
-        if (this._level == null) {
-            var15 = null;
-        } else {
-            var15 = this._level.game.user;
-        }
+        var var15: User = (this._level == null ? null : this._level.game.user);
         var npcProgress: Int = cast(var15.story.getNpcProgress(this.npcId), Int);
         if (npcProgress < 2) {
             gc.cm.__add(() -> {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.setNpcProgress(this.npcId, 2);
         return;
     }, 0, null);
-            var var39: User;
-            if (this._level == null) {
-                var39 = null;
-            } else {
-                var39 = this._level.game.user;
-            }
+            var var39: User = (this._level == null ? null : this._level.game.user);
             if (var39.userStats.getReachedBiomeCount("BoatDock") <= 0) {
                 gc.cm.__add(() -> {
         var var22: Int;

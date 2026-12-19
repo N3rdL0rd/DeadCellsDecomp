@@ -14,22 +14,12 @@ class S_SewerShort extends Scoring {
         var rng2: Rand = this.rng;
         var var18: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var18;
-        var var9: Null<Int>;
-        if (((Std.int(var18) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-            var9 = 6;
-        } else {
-            var9 = 7;
-        }
+        var var9: Null<Int> = (((Std.int(var18) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
         super.addRooms("Combat", null, var9, 1, "start", this.exits, null);
         var rng3: Rand = this.rng;
         var var33: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var33;
-        var var45: Null<Int>;
-        if (((Std.int(var33) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-            var45 = 6;
-        } else {
-            var45 = 7;
-        }
+        var var45: Null<Int> = (((Std.int(var33) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
         super.addRooms("Combat", null, var45, 1, "start", this.exits, null);
         super.addRooms("Combat", null, 21, 3, "start", this.exits, null);
         super.addRooms("Combat", null, 19, 1, "start", this.exits, null);
@@ -40,12 +30,7 @@ class S_SewerShort extends Scoring {
     public override function addTeleports(): Void {
         super.addTeleports();
         var all2: Array<RoomNode> = cast this.all;
-        var var4: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var4 = null;
-        } else {
-            var4 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var4: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         all2.sort(var4);
         for (n in this.all) {
             if (n.parent != null && n.spawnDistance > 1) {

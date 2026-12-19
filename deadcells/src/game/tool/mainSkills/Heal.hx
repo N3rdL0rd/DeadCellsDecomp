@@ -355,12 +355,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             gameData.corruptedHealingKillCount++;
             var propsLimit: Float = cast(inf.props.limit, Float);
             var var54: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id) - 1);
-            var var55: Float;
-            if (var54 < propsLimit) {
-                var55 = propsLimit;
-            } else {
-                var55 = var54;
-            }
+            var var55: Float = (var54 < propsLimit ? propsLimit : var54);
             if (var55 > 0.0) {
                 var var58: Int;
                 var58 = Std.int(var55 + 0.5);

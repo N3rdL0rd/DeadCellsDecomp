@@ -53,12 +53,7 @@ class Fugitive extends en.Mob {
                 if (!this.setAmbush()) {
                     var cx2: Int;
                     cx2 = this.cx;
-                    var var14: LevelMap;
-                    if (this._level == null) {
-                        var14 = null;
-                    } else {
-                        var14 = this._level.map;
-                    }
+                    var var14: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var groundY: Int;
@@ -68,12 +63,7 @@ class Fugitive extends en.Mob {
                     friend2 = this.friend;
                     var friendCx: Int;
                     friendCx = this.friend.cx;
-                    var var16: LevelMap;
-                    if (this._level == null) {
-                        var16 = null;
-                    } else {
-                        var16 = this._level.map;
-                    }
+                    var var16: LevelMap = (this._level == null ? null : this._level.map);
                     var friendCx2: Int;
                     friendCx2 = this.friend.cx;
                     var groundY2: Int;
@@ -726,12 +716,7 @@ class Fugitive extends en.Mob {
             this.hei = 48.0;
         }
         if (this.cd.fastCheck.exists(134217728)) {
-            var var50: Bool;
-            if (!super.isUnconscious() && !super.moveBlocked() && this.dir <= 0) {
-                var50 = this.cx <= this.destX;
-            } else {
-                var50 = this.cx >= this.destX;
-            }
+            var var50: Bool = (!super.isUnconscious() && !super.moveBlocked() && this.dir <= 0 ? this.cx <= this.destX : this.cx >= this.destX);
             if (var50) {
                 this.onChargeEnd();
                 return;
@@ -1117,22 +1102,12 @@ class Fugitive extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var x: Int;
-        if (this.friend != null) {
-            x = Std.int(this.cx + (this.friend.cx - this.cx) / 2.0);
-        } else {
-            x = this.cx;
-        }
+        var x: Int = (this.friend != null ? Std.int(this.cx + (this.friend.cx - this.cx) / 2.0) : this.cx);
         var var12: Bool;
         if (!this.hasGravity && e.cx >= x - 2 && x + 2 >= e.cx && this.cy < e.cy) {
             var cy2: Int = this.cy;
             var var31: Int = e.cy - this.cy;
-            var var13: LevelMap;
-            if (this._level == null) {
-                var13 = null;
-            } else {
-                var13 = this._level.map;
-            }
+            var var13: LevelMap = (this._level == null ? null : this._level.map);
             var12 = var31 <= var13.getGroundY(this.cx, cy2) - cy2;
         } else {
             var12 = false;
@@ -1276,12 +1251,7 @@ class Fugitive extends en.Mob {
         var pf: Platform = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).get_pf();
         var var50: en.mob.Fugitive = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; });
         var dir2: Int = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).dir;
-        var var51: Int;
-        if (dir2 == -1) {
-            var51 = pf.left;
-        } else {
-            var51 = pf.left + pf.wid - 1;
-        }
+        var var51: Int = (dir2 == -1 ? pf.left : pf.left + pf.wid - 1);
         var50.destX = var5(var47, var51);
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(134217728, 99999.0 * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.baseFps, false);

@@ -2942,12 +2942,7 @@ class FlyingSword extends en.Pet {
                 cd2 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var27: Float;
-                if (get2 == null) {
-                    var27 = 0.0;
-                } else {
-                    var27 = get2.frames;
-                }
+                var var27: Float = (get2 == null ? 0.0 : get2.frames);
                 cd3._setF(226492416, var27 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(var19, Int));
@@ -2981,12 +2976,7 @@ class FlyingSword extends en.Pet {
                     this.swordSay(this.disappearDeck);
                     var parent2: en.Hero;
                     parent2 = (cast this.parent : en.Hero);
-                    var var80: Int;
-                    if (parent2 == null) {
-                        var80 = this.dir;
-                    } else {
-                        var80 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var80: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var var91: Int;
                     var91 = (var80 >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var91) {
@@ -4495,13 +4485,8 @@ class FlyingSword extends en.Pet {
             var heroItem: tool.InventItem = (cast this.parent : en.Hero).inventory.getByPermanentId(this.item.permanentId);
             if (heroItem != null && heroItem.getCountdown() == null) {
                 heroItem.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
-        var time: Float;
         var var13: Int;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
-            time = this.savedDepopCd;
-        } else {
-            time = this.getRemainingTime();
-        }
+        var time: Float = (this.cd != null && this.cd.fastCheck.exists(230686720) ? this.savedDepopCd : this.getRemainingTime());
         if (time >= 0.0) {
             var13 = Std.int(time);
         } else {
@@ -4757,12 +4742,7 @@ class FlyingSword extends en.Pet {
             var fx2: Fx = this._level.fx;
             var parent4: en.Hero = (cast this.parent : en.Hero);
             var fxColor2: Int = this.fxColor;
-            var var35: Int;
-            if (parent3 == null) {
-                var35 = this.dir;
-            } else {
-                var35 = ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var35: Int = (parent3 == null ? this.dir : ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             fx2.shieldParryStart(parent4, fxColor2, -var35);
             var parent5: en.Hero = (cast this.parent : en.Hero);
             var parent2: en.Hero = (cast this.parent : en.Hero);
@@ -5001,12 +4981,7 @@ class FlyingSword extends en.Pet {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float;
-                if (get2 == null) {
-                    var18 = 0.0;
-                } else {
-                    var18 = get2.frames;
-                }
+                var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -5028,12 +5003,7 @@ class FlyingSword extends en.Pet {
                     cd4 = this.cd;
                     var get5: tool.Cooldown.CdInst;
                     get5 = this.cd.fastCheck.get(226492416);
-                    var var62: Float;
-                    if (get5 == null) {
-                        var62 = 0.0;
-                    } else {
-                        var62 = get5.frames;
-                    }
+                    var var62: Float = (get5 == null ? 0.0 : get5.frames);
                     cd3._setF(226492416, var62 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -5052,12 +5022,7 @@ class FlyingSword extends en.Pet {
                         cd6 = this.cd;
                         var get7: tool.Cooldown.CdInst;
                         get7 = this.cd.fastCheck.get(226492416);
-                        var var118: Float;
-                        if (get7 == null) {
-                            var118 = 0.0;
-                        } else {
-                            var118 = get7.frames;
-                        }
+                        var var118: Float = (get7 == null ? 0.0 : get7.frames);
                         cd5._setF(226492416, var118 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -5075,12 +5040,7 @@ class FlyingSword extends en.Pet {
                         cd8 = this.cd;
                         var get9: tool.Cooldown.CdInst;
                         get9 = this.cd.fastCheck.get(226492416);
-                        var var174: Float;
-                        if (get9 == null) {
-                            var174 = 0.0;
-                        } else {
-                            var174 = get9.frames;
-                        }
+                        var var174: Float = (get9 == null ? 0.0 : get9.frames);
                         cd7._setF(226492416, var174 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -5088,12 +5048,7 @@ class FlyingSword extends en.Pet {
                 }
                 var parent2: Entity;
                 parent2 = this.parent;
-                var var211: Int;
-                if (parent2 == null) {
-                    var211 = this.dir;
-                } else {
-                    var211 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var211: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var225: Int;
                 var225 = (var211 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var225) {

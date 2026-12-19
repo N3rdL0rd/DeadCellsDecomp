@@ -234,12 +234,7 @@ class GardenerSickleBullet extends en.Bullet {
         var propsCount: Int = cast(this.itemInf.props.count, Int);
         var atk2: tool.atk.AttackData = this.atk;
         var dmgMultiplier2: Float = atk2.dmgMultiplier;
-        var var24: Int;
-        if (hitCount2 < propsCount) {
-            var24 = hitCount2;
-        } else {
-            var24 = propsCount;
-        }
+        var var24: Int = (hitCount2 < propsCount ? hitCount2 : propsCount);
         atk2.dmgMultiplier = dmgMultiplier2 + var24 * cast(this.itemInf.props.buff, Float);
         this.atk.critMul = 1.0;
         this.atk.setTag(2, this.hitCount >= cast(this.itemInf.props.count, Int));
@@ -311,20 +306,10 @@ class GardenerSickleBullet extends en.Bullet {
         spr3.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         for (retina in this.retinas) {
             retina.posChanged = true;
-            var var32: Float;
-            if (this.spr != null) {
-                var32 = this.spr.x;
-            } else {
-                var32 = (this.cx + this.xr) * 24.0;
-            }
+            var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             retina.x = var32;
             retina.posChanged = true;
-            var var40: Float;
-            if (this.spr != null) {
-                var40 = this.spr.y;
-            } else {
-                var40 = (this.cy + this.yr) * 24.0;
-            }
+            var var40: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             retina.y = var40;
             var anim: AnimManager;
             anim = retina.get_anim();
@@ -335,12 +320,7 @@ class GardenerSickleBullet extends en.Bullet {
                 var19 = anim.stack[anim.stack.length - 1];
                 var genSpeed2: Float;
                 genSpeed2 = anim2.genSpeed;
-                var var69: Float;
-                if (!anim2.destroyed && anim2.stack.length > 0) {
-                    var69 = anim2.stack[anim2.stack.length - 1].speed;
-                } else {
-                    var69 = 1.0;
-                }
+                var var69: Float = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0);
                 var19.speed = genSpeed2 * var69;
             }
             retina.posChanged = true;
@@ -436,12 +416,7 @@ class GardenerSickleBullet extends en.Bullet {
                     parent7 = this.parent;
                     var appropriateGlowColor: Int;
                     appropriateGlowColor = this.getAppropriateGlowColor();
-                    var var20: Null<Int>;
-                    if (this.dx > 0.0) {
-                        var20 = -1;
-                    } else {
-                        var20 = 1;
-                    }
+                    var var20: Null<Int> = (this.dx > 0.0 ? -1 : 1);
                     fx2.shieldParryStart(parent7, appropriateGlowColor, var20);
                     var lAudio2: LevelAudio;
                     lAudio2 = this._level.lAudio;

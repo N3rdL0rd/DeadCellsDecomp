@@ -363,12 +363,7 @@ class TimeKeeperBot extends en.Mob {
                 var195 = dh.all[var186];
                 var score2: Float;
                 score2 = var195.score;
-                var var210: Float;
-                if (this.aTarget != null) {
-                    var210 = ((dh.all[var186].item : Platform).walkY < this.aTarget.cy ? 5.0 : 0.0);
-                } else {
-                    var210 = 0.0;
-                }
+                var var210: Float = (this.aTarget != null ? ((dh.all[var186].item : Platform).walkY < this.aTarget.cy ? 5.0 : 0.0) : 0.0);
                 var195.score = score2 + var210;
             }
         }
@@ -662,32 +657,12 @@ class TimeKeeperBot extends en.Mob {
             if (var49 && !e1.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
                 var var693: Bool;
                 if (this.dir == 1) {
-                    var var674: Float;
-                    if (e1.spr != null) {
-                        var674 = e1.spr.x;
-                    } else {
-                        var674 = (e1.cx + e1.xr) * 24.0;
-                    }
-                    var var682: Float;
-                    if (this.spr != null) {
-                        var682 = this.spr.x;
-                    } else {
-                        var682 = (this.cx + this.xr) * 24.0;
-                    }
+                    var var674: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                    var var682: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                     var693 = var674 > var682 + this.dir * 5;
                 } else {
-                    var var696: Float;
-                    if (e1.spr != null) {
-                        var696 = e1.spr.x;
-                    } else {
-                        var696 = (e1.cx + e1.xr) * 24.0;
-                    }
-                    var var704: Float;
-                    if (this.spr != null) {
-                        var704 = this.spr.x;
-                    } else {
-                        var704 = (this.cx + this.xr) * 24.0;
-                    }
+                    var var696: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                    var var704: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                     var693 = var696 < var704 + this.dir * 5;
                 }
                 if (var693) {
@@ -715,12 +690,7 @@ class TimeKeeperBot extends en.Mob {
     public function prepareDashAttk(): Void {
         this.dashCount = 1 + Std.random(2);
         var nemesisTarget2: Entity = this.nemesisTarget;
-        var var14: Int;
-        if (nemesisTarget2 == null) {
-            var14 = this.dir;
-        } else {
-            var14 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var14: Int = (nemesisTarget2 == null ? this.dir : ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var25: Int = (var14 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var25) {
             this.onDirChange(var25);
@@ -785,12 +755,7 @@ class TimeKeeperBot extends en.Mob {
                 pf3 = super.get_pf();
                 var cx2: Int;
                 cx2 = this.cx;
-                var var44: Int;
-                if (this.dir == -1) {
-                    var44 = cx2 - pf3.left;
-                } else {
-                    var44 = pf3.left + pf3.wid - 1 - cx2;
-                }
+                var var44: Int = (this.dir == -1 ? cx2 - pf3.left : pf3.left + pf3.wid - 1 - cx2);
                 var16 = var44 <= 1;
             } else {
                 var16 = false;
@@ -810,12 +775,7 @@ class TimeKeeperBot extends en.Mob {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
             if (!this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.timeKeeperDashSpark(this);
-                var var58: Float;
-                if (this.spr != null) {
-                    var58 = this.spr.x;
-                } else {
-                    var58 = (this.cx + this.xr) * 24.0;
-                }
+                var var58: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 this.prevSprX = var58;
             }
         }
@@ -886,7 +846,6 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var d: Float;
         var var12: Bool;
         var var20: Bool;
         var var17: LevelMap;
@@ -987,11 +946,7 @@ class TimeKeeperBot extends en.Mob {
         var var647: Int;
         var var653: Int;
         var var657: Int;
-        if (super.isFacing(e)) {
-            d = this.dashInf.radius;
-        } else {
-            d = 0.0;
-        }
+        var d: Float = (super.isFacing(e) ? this.dashInf.radius : 0.0);
         if (e.get_pf() == super.get_pf()) {
             var var70: Float = e.cx + e.xr - (this.cx + this.xr);
             var12 = (var70 < 0.0 ? -var70 : var70) <= d;
@@ -1530,12 +1485,7 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function onDetectRevealer(h: en.Hero): Void {
-        var var2: Int;
-        if (h == null) {
-            var2 = this.dir;
-        } else {
-            var2 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var2: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var18: Int = (var2 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
@@ -1568,12 +1518,7 @@ class TimeKeeperBot extends en.Mob {
             if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                 var4 = null;
             } else {
-                var var6: LevelMap;
-                if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
-                    var6 = null;
-                } else {
-                    var6 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map;
-                }
+                var var6: LevelMap = ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null ? null : (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map);
                 var4 = var6.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx, (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cy);
             }
             if (var4 != null) {
@@ -1586,12 +1531,7 @@ class TimeKeeperBot extends en.Mob {
                 if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                     var53 = null;
                 } else {
-                    var var56: LevelMap;
-                    if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
-                        var56 = null;
-                    } else {
-                        var56 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map;
-                    }
+                    var var56: LevelMap = ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null ? null : (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map);
                     var53 = var56.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx, (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cy);
                 }
                 var id2: Int;
@@ -1602,12 +1542,7 @@ class TimeKeeperBot extends en.Mob {
                 left2 = pf2.left;
                 var walkY2: Int;
                 walkY2 = pf2.walkY;
-                var var71: Int;
-                if (left2 >= 0 && left2 < lMap3.wid && walkY2 >= 0 && walkY2 < lMap3.hei) {
-                    var71 = lMap3.cellToRoom[left2 + walkY2 * lMap3.wid];
-                } else {
-                    var71 = -1;
-                }
+                var var71: Int = (left2 >= 0 && left2 < lMap3.wid && walkY2 >= 0 && walkY2 < lMap3.hei ? lMap3.cellToRoom[left2 + walkY2 * lMap3.wid] : -1);
                 var var20: Bool;
                 if (var71 == id2) {
                     var lMap2: LevelMap;
@@ -1616,12 +1551,7 @@ class TimeKeeperBot extends en.Mob {
                     var79 = pf2.left + pf2.wid - 1;
                     var walkY3: Int;
                     walkY3 = pf2.walkY;
-                    var var88: Int;
-                    if (var79 >= 0 && var79 < lMap2.wid && walkY3 >= 0 && walkY3 < lMap2.hei) {
-                        var88 = lMap2.cellToRoom[var79 + walkY3 * lMap2.wid];
-                    } else {
-                        var88 = -1;
-                    }
+                    var var88: Int = (var79 >= 0 && var79 < lMap2.wid && walkY3 >= 0 && walkY3 < lMap2.hei ? lMap2.cellToRoom[var79 + walkY3 * lMap2.wid] : -1);
                     var20 = var88 == id2;
                 } else {
                     var20 = false;
@@ -1646,12 +1576,7 @@ class TimeKeeperBot extends en.Mob {
                             if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                                 var27 = null;
                             } else {
-                                var var126: LevelMap;
-                                if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
-                                    var126 = null;
-                                } else {
-                                    var126 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map;
-                                }
+                                var var126: LevelMap = ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null ? null : (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map);
                                 var27 = var126.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx, (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cy);
                             }
                             if (pfRoomId != var27.id) {
@@ -1671,12 +1596,7 @@ class TimeKeeperBot extends en.Mob {
                     cx2 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx;
                     var dir2: Int;
                     dir2 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dir;
-                    var var151: Int;
-                    if (dir2 == -1) {
-                        var151 = cx2 - pf3.left;
-                    } else {
-                        var151 = pf3.left + pf3.wid - 1 - cx2;
-                    }
+                    var var151: Int = (dir2 == -1 ? cx2 - pf3.left : pf3.left + pf3.wid - 1 - cx2);
                     var pf: Platform;
                     pf = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf();
                     var dir3: Int;

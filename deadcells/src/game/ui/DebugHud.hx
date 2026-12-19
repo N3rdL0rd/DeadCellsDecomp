@@ -96,12 +96,7 @@ class DebugHud extends Pkg_libs_Process {
     public override function onResize(): Void {
         super.onResize();
         var flow2: h2d.Flow = this.flow;
-        var var15: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var15 = hxd.Window.getInstance().get_width();
-        }
+        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         flow2.posChanged = true;
         flow2.x = var15 - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
         var posX: Int = 0;
@@ -290,25 +285,10 @@ class DebugHud extends Pkg_libs_Process {
         }
         var g: pr.Game = pr.Game.ME;
         var statsText2: h2d.Text = this.statsText;
-        var var162: String;
-        if (g != null) {
-            var162 = " fx=" + g.curLevel.fx.pool.nalloc;
-        } else {
-            var162 = "";
-        }
-        var var177: String;
-        if (g != null) {
-            var177 = ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}';
-        } else {
-            var177 = "";
-        }
+        var var162: String = (g != null ? " fx=" + g.curLevel.fx.pool.nalloc : "");
+        var var177: String = (g != null ? ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}' : "");
         var var178: String = var162 + var177;
-        var var186: String;
-        if (g != null) {
-            var186 = " splatters=" + g.curLevel.splatters.length;
-        } else {
-            var186 = "";
-        }
+        var var186: String = (g != null ? " splatters=" + g.curLevel.splatters.length : "");
         var var187: String = var178 + var186;
         statsText2.set_text(var187);
         var totalVisibleObjectsCount: Int = tool.ObjectHelper.getVisibleObjectsCount(cast this.graphicsObjects);
@@ -331,12 +311,7 @@ class DebugHud extends Pkg_libs_Process {
                 hcParent2 = hc.parent;
                 var var51: Int;
                 var51 = hcParent2.get_bindings().primary[11];
-                var var292: Bool;
-                if (hcParent2.mode & tool.Controller.ENABLE_KEY != 0 && var51 >= 0) {
-                    var292 = hxd.Key.isDown(var51);
-                } else {
-                    var292 = false;
-                }
+                var var292: Bool = (hcParent2.mode & tool.Controller.ENABLE_KEY != 0 && var51 >= 0 ? hxd.Key.isDown(var51) : false);
                 if (!var292) {
                     var var296: Int;
                     var296 = hcParent2.get_bindings().secondary[11];

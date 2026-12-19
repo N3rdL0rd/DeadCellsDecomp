@@ -35,12 +35,7 @@ class WreckingBallHero extends en.Bullet {
         this.isGoingBackToHero = _isGoingBackToHero;
         this.ignoreWalls = _isGoingBackToHero;
         this.ignoreOneWays = _isGoingBackToHero;
-        var var2: Float;
-        if (_isGoingBackToHero) {
-            var2 = 99999.0;
-        } else {
-            var2 = cast 11;
-        }
+        var var2: Float = (_isGoingBackToHero ? 99999.0 : cast 11);
         this.maxDist = var2 * 24.0;
     }
 

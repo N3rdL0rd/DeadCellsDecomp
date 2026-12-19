@@ -82,22 +82,12 @@ class MLib {
     }
 
     public static function rand(max: Null<Int> = 2147483647, rnd: (Void -> Float)): Int {
-        var var3: Float;
-        if (rnd == null) {
-            var3 = Math.random();
-        } else {
-            var3 = rnd();
-        }
+        var var3: Float = (rnd == null ? Math.random() : rnd());
         return Std.int(var3 * cast(max, Int));
     }
 
     public static function frandRange(min: Float, max: Float, rnd: (Void -> Float)): Float {
-        var var5: Float;
-        if (rnd == null) {
-            var5 = Math.random();
-        } else {
-            var5 = rnd();
-        }
+        var var5: Float = (rnd == null ? Math.random() : rnd());
         return min + (max - min) * var5;
     }
 

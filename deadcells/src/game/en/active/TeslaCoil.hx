@@ -132,12 +132,7 @@ class TeslaCoil extends en.active.Turret {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var20 = false;
                 } else {
-                    var var18: LevelMap;
-                    if (this._level == null) {
-                        var18 = null;
-                    } else {
-                        var18 = this._level.map;
-                    }
+                    var var18: LevelMap = (this._level == null ? null : this._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
@@ -208,12 +203,7 @@ class TeslaCoil extends en.active.Turret {
                         var36 = var161;
                         var var37: Int;
                         var37 = var172;
-                        var var175: LevelMap;
-                        if (this._level == null) {
-                            var175 = null;
-                        } else {
-                            var175 = this._level.map;
-                        }
+                        var var175: LevelMap = (this._level == null ? null : this._level.map);
                         var var22: LevelMap;
                         var var43: Bool;
                         if (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) {
@@ -283,12 +273,7 @@ class TeslaCoil extends en.active.Turret {
                         }
                         var var45: Bool;
                         if (!var43) {
-                            var var261: LevelMap;
-                            if (this._level == null) {
-                                var261 = null;
-                            } else {
-                                var261 = this._level.map;
-                            }
+                            var var261: LevelMap = (this._level == null ? null : this._level.map);
                             var var263: Int;
                             var263 = cast(null, Int);
                             var wid6: Int;
@@ -301,12 +286,7 @@ class TeslaCoil extends en.active.Turret {
                                 var var46: SpotFlags;
                                 var46 = var261.fastSpots[var266];
                                 if (var46 != null) {
-                                    var var274: Int;
-                                    if (var263 > 31) {
-                                        var274 = var46.high;
-                                    } else {
-                                        var274 = var46.low;
-                                    }
+                                    var var274: Int = (var263 > 31 ? var46.high : var46.low);
                                     var45 = var274 & 1 << var263 != 0;
                                 } else {
                                     var45 = false;
@@ -317,12 +297,7 @@ class TeslaCoil extends en.active.Turret {
                         }
                         var var390: Bool;
                         if (var45) {
-                            var var280: LevelMap;
-                            if (this._level == null) {
-                                var280 = null;
-                            } else {
-                                var280 = this._level.map;
-                            }
+                            var var280: LevelMap = (this._level == null ? null : this._level.map);
                             var var41: LevelMap;
                             var var47: Bool;
                             if (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) {
@@ -392,12 +367,7 @@ class TeslaCoil extends en.active.Turret {
                             }
                             var var48: Bool;
                             if (!var47) {
-                                var var371: LevelMap;
-                                if (this._level == null) {
-                                    var371 = null;
-                                } else {
-                                    var371 = this._level.map;
-                                }
+                                var var371: LevelMap = (this._level == null ? null : this._level.map);
                                 var var373: Int;
                                 var373 = cast(null, Int);
                                 var wid9: Int;
@@ -410,12 +380,7 @@ class TeslaCoil extends en.active.Turret {
                                     var var381: SpotFlags;
                                     var381 = var371.fastSpots[var376];
                                     if (var381 != null) {
-                                        var var385: Int;
-                                        if (var373 > 31) {
-                                            var385 = var381.high;
-                                        } else {
-                                            var385 = var381.low;
-                                        }
+                                        var var385: Int = (var373 > 31 ? var381.high : var381.low);
                                         var48 = var385 & 1 << var373 != 0;
                                     } else {
                                         var48 = false;
@@ -475,12 +440,7 @@ class TeslaCoil extends en.active.Turret {
                                 var var55: Int;
                                 var55 = var36 + 1;
                                 for (var411 in var173...var55) {
-                                    var var413: LevelMap;
-                                    if (this._level == null) {
-                                        var413 = null;
-                                    } else {
-                                        var413 = this._level.map;
-                                    }
+                                    var var413: LevelMap = (this._level == null ? null : this._level.map);
                                     var var446: LevelMap;
                                     var var61: Bool;
                                     if (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) {
@@ -550,12 +510,7 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                     var var63: Bool;
                                     if (!var61) {
-                                        var var500: LevelMap;
-                                        if (this._level == null) {
-                                            var500 = null;
-                                        } else {
-                                            var500 = this._level.map;
-                                        }
+                                        var var500: LevelMap = (this._level == null ? null : this._level.map);
                                         var var502: Int;
                                         var502 = cast(null, Int);
                                         var wid11: Int;
@@ -568,12 +523,7 @@ class TeslaCoil extends en.active.Turret {
                                             var var510: SpotFlags;
                                             var510 = var500.fastSpots[var505];
                                             if (var510 != null) {
-                                                var var514: Int;
-                                                if (var502 > 31) {
-                                                    var514 = var510.high;
-                                                } else {
-                                                    var514 = var510.low;
-                                                }
+                                                var var514: Int = (var502 > 31 ? var510.high : var510.low);
                                                 var63 = var514 & 1 << var502 != 0;
                                             } else {
                                                 var63 = false;
@@ -598,12 +548,7 @@ class TeslaCoil extends en.active.Turret {
                                 var var526: Int;
                                 var526 = var36 + 1;
                                 for (var527 in var173...var526) {
-                                    var var529: LevelMap;
-                                    if (this._level == null) {
-                                        var529 = null;
-                                    } else {
-                                        var529 = this._level.map;
-                                    }
+                                    var var529: LevelMap = (this._level == null ? null : this._level.map);
                                     var var565: LevelMap;
                                     var var620: Bool;
                                     if (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) {
@@ -673,12 +618,7 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                     var var630: Bool;
                                     if (!var620) {
-                                        var var622: LevelMap;
-                                        if (this._level == null) {
-                                            var622 = null;
-                                        } else {
-                                            var622 = this._level.map;
-                                        }
+                                        var var622: LevelMap = (this._level == null ? null : this._level.map);
                                         var var624: Int;
                                         var624 = cast(null, Int);
                                         var wid14: Int;
@@ -691,12 +631,7 @@ class TeslaCoil extends en.active.Turret {
                                             var var633: SpotFlags;
                                             var633 = var622.fastSpots[var627];
                                             if (var633 != null) {
-                                                var var637: Int;
-                                                if (var624 > 31) {
-                                                    var637 = var633.high;
-                                                } else {
-                                                    var637 = var633.low;
-                                                }
+                                                var var637: Int = (var624 > 31 ? var633.high : var633.low);
                                                 var630 = var637 & 1 << var624 != 0;
                                             } else {
                                                 var630 = false;
@@ -729,12 +664,7 @@ class TeslaCoil extends en.active.Turret {
                         var649 = var161;
                         var var650: Int;
                         var650 = var172;
-                        var var64: ((Int, Int) -> Bool);
-                        if (false) {
-                            var64 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var64 = this.isPositionEmpty;
-                        }
+                        var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var64(var141, var152) && var64(var161, var172)) {
                             var var654: Int;
                             var654 = var172 - var152;

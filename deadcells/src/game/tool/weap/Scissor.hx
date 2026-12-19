@@ -101,12 +101,7 @@ class Scissor extends tool.Cooldown.Weapon {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var75: LibGroup;
-            if (groupName2 == null) {
-                var75 = lib2.currentGroup;
-            } else {
-                var75 = lib2.groups.get(groupName2);
-            }
+            var var75: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var80: Int = (var25 == null ? Std.random : var25)(var75.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -141,29 +136,14 @@ class Scissor extends tool.Cooldown.Weapon {
                 lib4 = ownerSpr.lib;
                 var groupName3: String;
                 groupName3 = ownerSpr.groupName;
-                var var104: LibGroup;
-                if (groupName3 == null) {
-                    var104 = lib4.currentGroup;
-                } else {
-                    var104 = lib4.groups.get(groupName3);
-                }
+                var var104: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 ownerSpr.group = var104;
                 var lib3: SpriteLib;
                 lib3 = ownerSpr.lib;
                 var groupName4: String;
                 groupName4 = ownerSpr.groupName;
-                var var108: LibGroup;
-                if (groupName4 == null) {
-                    var108 = lib3.currentGroup;
-                } else {
-                    var108 = lib3.groups.get(groupName4);
-                }
-                var var111: FrameData;
-                if (var108 == null) {
-                    var111 = null;
-                } else {
-                    var111 = var108.frames[var80];
-                }
+                var var108: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var111: FrameData = (var108 == null ? null : var108.frames[var80]);
                 ownerSpr.frameData = var111;
                 if (ownerSpr.frameData == null) {
                     throw 'Unknown frame: ${ownerSpr.groupName}($var80)';
@@ -198,12 +178,7 @@ class Scissor extends tool.Cooldown.Weapon {
                     if (groupName5 == null || 0 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= 0) {
                         throw "Unknown group " + groupName5;
                     }
-                    var var177: LibGroup;
-                    if (groupName5 == null) {
-                        var177 = lib5.currentGroup;
-                    } else {
-                        var177 = lib5.groups.get(groupName5);
-                    }
+                    var var177: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
                     var var183: Int;
                     var183 = (var164 == null ? Std.random : var164)(var177.frames.length);
                     if (null != null) {
@@ -239,29 +214,14 @@ class Scissor extends tool.Cooldown.Weapon {
                         lib6 = ownerSpr2.lib;
                         var groupName6: String;
                         groupName6 = ownerSpr2.groupName;
-                        var var214: LibGroup;
-                        if (groupName6 == null) {
-                            var214 = lib6.currentGroup;
-                        } else {
-                            var214 = lib6.groups.get(groupName6);
-                        }
+                        var var214: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                         ownerSpr2.group = var214;
                         var lib7: SpriteLib;
                         lib7 = ownerSpr2.lib;
                         var groupName7: String;
                         groupName7 = ownerSpr2.groupName;
-                        var var219: LibGroup;
-                        if (groupName7 == null) {
-                            var219 = lib7.currentGroup;
-                        } else {
-                            var219 = lib7.groups.get(groupName7);
-                        }
-                        var var222: FrameData;
-                        if (var219 == null) {
-                            var222 = null;
-                        } else {
-                            var222 = var219.frames[var183];
-                        }
+                        var var219: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                        var var222: FrameData = (var219 == null ? null : var219.frames[var183]);
                         ownerSpr2.frameData = var222;
                         if (ownerSpr2.frameData == null) {
                             throw 'Unknown frame: ${ownerSpr2.groupName}($var183)';
@@ -327,12 +287,7 @@ class Scissor extends tool.Cooldown.Weapon {
             for (sp in slicedPart) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var var34: Int;
-                if (e == null) {
-                    var34 = owner2.dir;
-                } else {
-                    var34 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-                }
+                var var34: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
                 sp.dx = 4 * var34 * (0.045 + Math.random() * 0.020000000000000004);
                 sp.dy = -0.4;
             }

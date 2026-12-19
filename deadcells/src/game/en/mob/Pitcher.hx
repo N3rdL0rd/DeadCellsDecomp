@@ -259,17 +259,12 @@ class Pitcher extends en.Mob {
     public function chooseThrowingSpot(): tool.CPoint {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("throw");
         var hasSpikes: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
-        var var4: LevelMap;
         var var20: LevelMap;
         var var22: Int;
         var var13: Bool;
         var var14: SpotFlags;
         var var27: Int;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.map;
-        }
+        var var4: LevelMap = (this._level == null ? null : this._level.map);
         var groundY: Int = var4.getGroundY(pt.cx, pt.cy);
         for (underY in pt.cy...groundY) {
             if (this._level == null) {
@@ -347,13 +342,8 @@ class Pitcher extends en.Mob {
         return count;
     };
         var hasSpikerZone: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
-        var var5: LevelMap;
         var ptCx: Int = pt.cx;
-        if (this._level == null) {
-            var5 = null;
-        } else {
-            var5 = this._level.map;
-        }
+        var var5: LevelMap = (this._level == null ? null : this._level.map);
         var cPoint: tool.CPoint = new tool.CPoint(ptCx, var5.getGroundY(pt.cx, pt.cy));
         for (spiker in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43653) : Array<en.mob.Spiker>)) {
             if (spiker.willSpikeAtPoint(cPoint)) {
@@ -428,12 +418,7 @@ class Pitcher extends en.Mob {
                 var item3: tool.CPoint;
                 item3 = dh.all[var125].item;
                 if (!hasSpikes(item3) && !hasPlant(item3) && !hasSpikerZone(item3) && this.getSpikedSatyrNearby(item3) == null) {
-                    var var143: LevelMap;
-                    if (this._level == null) {
-                        var143 = null;
-                    } else {
-                        var143 = this._level.map;
-                    }
+                    var var143: LevelMap = (this._level == null ? null : this._level.map);
                     var var150: Int;
                     var150 = item3.cx + item3.cy * var143.wid;
                     var var153: Bool;
@@ -443,12 +428,7 @@ class Pitcher extends en.Mob {
                         var var41: SpotFlags;
                         var41 = var143.fastSpots[var150];
                         if (var41 != null) {
-                            var var159: Int;
-                            if (31 < 11) {
-                                var159 = var41.high;
-                            } else {
-                                var159 = var41.low;
-                            }
+                            var var159: Int = (31 < 11 ? var41.high : var41.low);
                             var153 = var159 & 1 << 11 != 0;
                         } else {
                             var153 = false;
@@ -1056,18 +1036,13 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwRockAtk.dynOnChargeComplete = () -> {
-        var ang: Float;
         var pivot2: SpritePivot;
         var var108: LibGroup;
         var var111: LibGroup;
         var var114: FrameData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         var dir2: Int = this.dir;
-        if (dir2 == 1) {
-            ang = -cast(inf2.props.ang, Float);
-        } else {
-            ang = 3.14 + cast(inf2.props.ang, Float);
-        }
+        var ang: Float = (dir2 == 1 ? -cast(inf2.props.ang, Float) : 3.14 + cast(inf2.props.ang, Float));
         var b: en.bu.ThrownRock = new en.bu.ThrownRock(this, atk, ang, cast(inf2.props.speed, Float));
         b.init();
         b.setPosPixel((this.cx + this.xr) * 24.0 + this.dir * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
@@ -1293,12 +1268,7 @@ class Pitcher extends en.Mob {
             if (e._level == null) {
                 var9 = null;
             } else {
-                var var11: LevelMap;
-                if (e._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = e._level.map;
-                }
+                var var11: LevelMap = (e._level == null ? null : e._level.map);
                 var9 = var11.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -1309,12 +1279,7 @@ class Pitcher extends en.Mob {
             if (e._level == null) {
                 var23 = null;
             } else {
-                var var25: LevelMap;
-                if (e._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = e._level.map;
-                }
+                var var25: LevelMap = (e._level == null ? null : e._level.map);
                 var23 = var25.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -1324,12 +1289,7 @@ class Pitcher extends en.Mob {
         if (this._level == null) {
             var14 = null;
         } else {
-            var var31: LevelMap;
-            if (this._level == null) {
-                var31 = null;
-            } else {
-                var31 = this._level.map;
-            }
+            var var31: LevelMap = (this._level == null ? null : this._level.map);
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
         var var36: Room;
@@ -1337,12 +1297,7 @@ class Pitcher extends en.Mob {
             if (e._level == null) {
                 var36 = null;
             } else {
-                var var38: LevelMap;
-                if (e._level == null) {
-                    var38 = null;
-                } else {
-                    var38 = e._level.map;
-                }
+                var var38: LevelMap = (e._level == null ? null : e._level.map);
                 var36 = var38.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -1352,12 +1307,7 @@ class Pitcher extends en.Mob {
         if (this._level == null) {
             var43 = null;
         } else {
-            var var45: LevelMap;
-            if (this._level == null) {
-                var45 = null;
-            } else {
-                var45 = this._level.map;
-            }
+            var var45: LevelMap = (this._level == null ? null : this._level.map);
             var43 = var45.getRoomAt(this.cx, this.cy);
         }
         return var36.isConnected(var43);
@@ -1374,12 +1324,7 @@ class Pitcher extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var2: Null<Float>;
-        if ((this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == super.get_pf() && this.oldSkills != null && super.getOldSkill("throw") != null && !(0.0 < super.getOldSkill("throw").coolDownF) || this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0) && this.oldSkills != null) {
-            var2 = super.getOldSkillInfos("throw").props.speed;
-        } else {
-            var2 = 1.0;
-        }
+        var var2: Null<Float> = ((this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == super.get_pf() && this.oldSkills != null && super.getOldSkill("throw") != null && !(0.0 < super.getOldSkill("throw").coolDownF) || this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0) && this.oldSkills != null ? super.getOldSkillInfos("throw").props.speed : 1.0);
         return moveSpeedMul * cast(var2, Float);
     }
 

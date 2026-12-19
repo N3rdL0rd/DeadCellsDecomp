@@ -206,12 +206,7 @@ class OldMobSkill extends OldSkill {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var15 = false;
             } else {
-                var var13: LevelMap;
-                if (owner4._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = owner4._level.map;
-                }
+                var var13: LevelMap = (owner4._level == null ? null : owner4._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
@@ -239,12 +234,7 @@ class OldMobSkill extends OldSkill {
                     var32 = var136;
                     var var33: Int;
                     var33 = var147;
-                    var var150: LevelMap;
-                    if (owner4._level == null) {
-                        var150 = null;
-                    } else {
-                        var150 = owner4._level.map;
-                    }
+                    var var150: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var var18: LevelMap;
                     var var39: Bool;
                     if (var116 >= 0 && var116 < var150.wid && var127 >= 0 && var127 < var150.hei) {
@@ -300,12 +290,7 @@ class OldMobSkill extends OldSkill {
                     }
                     var var42: Bool;
                     if (!var39) {
-                        var var236: LevelMap;
-                        if (owner4._level == null) {
-                            var236 = null;
-                        } else {
-                            var236 = owner4._level.map;
-                        }
+                        var var236: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var238: Int;
                         var238 = cast(null, Int);
                         var var241: Int;
@@ -316,12 +301,7 @@ class OldMobSkill extends OldSkill {
                             var var43: SpotFlags;
                             var43 = var236.fastSpots[var241];
                             if (var43 != null) {
-                                var var246: Int;
-                                if (var238 > 31) {
-                                    var246 = var43.high;
-                                } else {
-                                    var246 = var43.low;
-                                }
+                                var var246: Int = (var238 > 31 ? var43.high : var43.low);
                                 var42 = var246 & 1 << var238 != 0;
                             } else {
                                 var42 = false;
@@ -332,12 +312,7 @@ class OldMobSkill extends OldSkill {
                     }
                     var var362: Bool;
                     if (var42) {
-                        var var252: LevelMap;
-                        if (owner4._level == null) {
-                            var252 = null;
-                        } else {
-                            var252 = owner4._level.map;
-                        }
+                        var var252: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var37: LevelMap;
                         var var45: Bool;
                         if (var136 >= 0 && var136 < var252.wid && var147 >= 0 && var147 < var252.hei) {
@@ -393,12 +368,7 @@ class OldMobSkill extends OldSkill {
                         }
                         var var46: Bool;
                         if (!var45) {
-                            var var343: LevelMap;
-                            if (owner4._level == null) {
-                                var343 = null;
-                            } else {
-                                var343 = owner4._level.map;
-                            }
+                            var var343: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var345: Int;
                             var345 = cast(null, Int);
                             var var348: Int;
@@ -409,12 +379,7 @@ class OldMobSkill extends OldSkill {
                                 var var353: SpotFlags;
                                 var353 = var343.fastSpots[var348];
                                 if (var353 != null) {
-                                    var var357: Int;
-                                    if (var345 > 31) {
-                                        var357 = var353.high;
-                                    } else {
-                                        var357 = var353.low;
-                                    }
+                                    var var357: Int = (var345 > 31 ? var353.high : var353.low);
                                     var46 = var357 & 1 << var345 != 0;
                                 } else {
                                     var46 = false;
@@ -474,12 +439,7 @@ class OldMobSkill extends OldSkill {
                             var var53: Int;
                             var53 = var32 + 1;
                             for (var383 in var148...var53) {
-                                var var385: LevelMap;
-                                if (owner4._level == null) {
-                                    var385 = null;
-                                } else {
-                                    var385 = owner4._level.map;
-                                }
+                                var var385: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var418: LevelMap;
                                 var var424: Array<Int>;
                                 var var425: Int;
@@ -561,12 +521,7 @@ class OldMobSkill extends OldSkill {
                                 }
                                 var var61: Bool;
                                 if (!var59) {
-                                    var var472: LevelMap;
-                                    if (owner4._level == null) {
-                                        var472 = null;
-                                    } else {
-                                        var472 = owner4._level.map;
-                                    }
+                                    var var472: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var474: Int;
                                     var474 = cast(null, Int);
                                     var wid4: Int;
@@ -581,12 +536,7 @@ class OldMobSkill extends OldSkill {
                                         var var482: SpotFlags;
                                         var482 = var472.fastSpots[var477];
                                         if (var482 != null) {
-                                            var var486: Int;
-                                            if (var474 > 31) {
-                                                var486 = var482.high;
-                                            } else {
-                                                var486 = var482.low;
-                                            }
+                                            var var486: Int = (var474 > 31 ? var482.high : var482.low);
                                             var61 = var486 & 1 << var474 != 0;
                                         } else {
                                             var61 = false;
@@ -611,12 +561,7 @@ class OldMobSkill extends OldSkill {
                             var var498: Int;
                             var498 = var32 + 1;
                             for (var499 in var148...var498) {
-                                var var501: LevelMap;
-                                if (owner4._level == null) {
-                                    var501 = null;
-                                } else {
-                                    var501 = owner4._level.map;
-                                }
+                                var var501: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var537: LevelMap;
                                 var var543: Array<Int>;
                                 var var544: Int;
@@ -698,12 +643,7 @@ class OldMobSkill extends OldSkill {
                                 }
                                 var var602: Bool;
                                 if (!var592) {
-                                    var var594: LevelMap;
-                                    if (owner4._level == null) {
-                                        var594 = null;
-                                    } else {
-                                        var594 = owner4._level.map;
-                                    }
+                                    var var594: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var596: Int;
                                     var596 = cast(null, Int);
                                     var wid7: Int;
@@ -718,12 +658,7 @@ class OldMobSkill extends OldSkill {
                                         var var605: SpotFlags;
                                         var605 = var594.fastSpots[var599];
                                         if (var605 != null) {
-                                            var var609: Int;
-                                            if (var596 > 31) {
-                                                var609 = var605.high;
-                                            } else {
-                                                var609 = var605.low;
-                                            }
+                                            var var609: Int = (var596 > 31 ? var605.high : var605.low);
                                             var602 = var609 & 1 << var596 != 0;
                                         } else {
                                             var602 = false;
@@ -756,12 +691,7 @@ class OldMobSkill extends OldSkill {
                     var621 = var136;
                     var var622: Int;
                     var622 = var147;
-                    var var62: ((Int, Int) -> Bool);
-                    if (false) {
-                        var62 = owner4.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var62 = owner4.isPositionEmpty;
-                    }
+                    var var62: ((Int, Int) -> Bool) = (false ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                     if (var62(var116, var127) && var62(var136, var147)) {
                         var var626: Int;
                         var626 = var147 - var127;
@@ -1858,12 +1788,7 @@ class OldMobSkill extends OldSkill {
                 curLevel2 = var43.curLevel;
                 var curLevelFx: Fx;
                 curLevelFx = var43.curLevel.fx;
-                var var45: Null<Int>;
-                if (var134) {
-                    var45 = 65280;
-                } else {
-                    var45 = 16711680;
-                }
+                var var45: Null<Int> = (var134 ? 65280 : 16711680);
                 curLevelFx.debugArea(a1, var45);
             }
         }
@@ -4065,12 +3990,7 @@ class OldMobSkill extends OldSkill {
                         aTarget2 = (cast this.owner : en.Mob).aTarget;
                         var dir2: Int;
                         dir2 = owner2.dir;
-                        var var114: Int;
-                        if (aTarget2 == null) {
-                            var114 = owner2.dir;
-                        } else {
-                            var114 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var114: Int = (aTarget2 == null ? owner2.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
                         var17 = dir2 != var114;
                     } else {
                         var17 = false;
@@ -4085,33 +4005,18 @@ class OldMobSkill extends OldSkill {
         }
         if (this.chargeF > 0.0) {
             if (!this.announced) {
-                var var138: Float;
-                if (this.chargeF > 0.0) {
-                    var138 = super.framesToSec(this.chargeF);
-                } else {
-                    var138 = 0.0;
-                }
+                var var138: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
                 if (0.32 * super.getCastSpeed() >= var138) {
                     this.announce();
                 }
             }
-            var var145: Float;
-            if (this.chargeF > 0.0) {
-                var145 = super.framesToSec(this.chargeF);
-            } else {
-                var145 = 0.0;
-            }
+            var var145: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
             if (0.32 + 0.2 >= var145) {
                 var ownerCd2: tool.Cooldown;
                 ownerCd2 = this.owner.cd;
                 var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
-                var var155: Float;
-                if (this.chargeF > 0.0) {
-                    var155 = super.framesToSec(this.chargeF);
-                } else {
-                    var155 = 0.0;
-                }
+                var var155: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
                 ownerCd2._setF(580911104, (var155 + 0.2) * ownerCd.baseFps, false);
             }
             var var185: Float;
@@ -4133,12 +4038,7 @@ class OldMobSkill extends OldSkill {
             if (owner2._level == null) {
                 var6 = null;
             } else {
-                var var8: LevelMap;
-                if (owner2._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = owner2._level.map;
-                }
+                var var8: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var6 = var8.getRoomAt(owner2.cx, owner2.cy);
             }
         } else {
@@ -4148,12 +4048,7 @@ class OldMobSkill extends OldSkill {
         if (e._level == null) {
             var11 = null;
         } else {
-            var var17: LevelMap;
-            if (e._level == null) {
-                var17 = null;
-            } else {
-                var17 = e._level.map;
-            }
+            var var17: LevelMap = (e._level == null ? null : e._level.map);
             var11 = var17.getRoomAt(e.cx, e.cy);
         }
         return var6 != var11;

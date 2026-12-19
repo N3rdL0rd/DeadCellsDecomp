@@ -316,12 +316,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var10 = 0.35;
         }
         this._level.fx.customMask(16777215, cast(var10, Float), 0.04, cast(var11, Float), cast(var11, Float) * 1.5, null);
-        var var34: Float;
-        if (this.bossRushModifiers.enabled) {
-            var34 = this.bossRushModifiers.onLevelUpLockTimeMultiplier;
-        } else {
-            var34 = 1.0;
-        }
+        var var34: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.onLevelUpLockTimeMultiplier : 1.0);
         var lockTime: Float = 2.0 * var34;
         super.lockAiS(lockTime);
         for (hand in this.hands) {
@@ -342,12 +337,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var5 = null;
         } else {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (this._level == null ? null : this._level.map);
             var5 = var7.getRoomAt(this.cx, this.cy);
         }
         for (m in var5.getMarkersOfType("CustomSpot")) {
@@ -356,12 +346,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._level == null) {
                     var21 = null;
                 } else {
-                    var var23: LevelMap;
-                    if (this._level == null) {
-                        var23 = null;
-                    } else {
-                        var23 = this._level.map;
-                    }
+                    var var23: LevelMap = (this._level == null ? null : this._level.map);
                     var21 = var23.getRoomAt(this.cx, this.cy);
                 }
                 this.combatZoneCXMin = var21.x + m.cx;
@@ -369,12 +354,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._level == null) {
                     var31 = null;
                 } else {
-                    var var33: LevelMap;
-                    if (this._level == null) {
-                        var33 = null;
-                    } else {
-                        var33 = this._level.map;
-                    }
+                    var var33: LevelMap = (this._level == null ? null : this._level.map);
                     var31 = var33.getRoomAt(this.cx, this.cy);
                 }
                 this.combatZoneCYMin = var31.y + m.cy;
@@ -837,12 +817,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setGlowAlpha(v: Float, right: Bool, dir: Int): Void {
         this.impulseDir = dir;
-        var shoulderGlow: HSprite;
-        if (right) {
-            shoulderGlow = this.rightShoulderGlow;
-        } else {
-            shoulderGlow = this.leftShoulderGlow;
-        }
+        var shoulderGlow: HSprite = (right ? this.rightShoulderGlow : this.leftShoulderGlow);
         shoulderGlow.alpha = v;
         for (hand in this.hands) {
             if (hand.right == right) {
@@ -1145,29 +1120,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib3 = spr5.lib;
                         var groupName2: String;
                         groupName2 = spr5.groupName;
-                        var var44: LibGroup;
-                        if (groupName2 == null) {
-                            var44 = lib3.currentGroup;
-                        } else {
-                            var44 = lib3.groups.get(groupName2);
-                        }
+                        var var44: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                         spr5.group = var44;
                         var lib2: SpriteLib;
                         lib2 = spr5.lib;
                         var groupName3: String;
                         groupName3 = spr5.groupName;
-                        var var617: LibGroup;
-                        if (groupName3 == null) {
-                            var617 = lib2.currentGroup;
-                        } else {
-                            var617 = lib2.groups.get(groupName3);
-                        }
-                        var var49: FrameData;
-                        if (var617 == null) {
-                            var49 = null;
-                        } else {
-                            var49 = var617.frames[var9100];
-                        }
+                        var var617: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                        var var49: FrameData = (var617 == null ? null : var617.frames[var9100]);
                         spr5.frameData = var49;
                         if (spr5.frameData == null) {
                             throw 'Unknown frame: ${spr5.groupName}($var9100)';
@@ -1215,29 +1175,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib4 = jaws3.lib;
                         var groupName4: String;
                         groupName4 = jaws3.groupName;
-                        var var685: LibGroup;
-                        if (groupName4 == null) {
-                            var685 = lib4.currentGroup;
-                        } else {
-                            var685 = lib4.groups.get(groupName4);
-                        }
+                        var var685: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                         jaws3.group = var685;
                         var lib5: SpriteLib;
                         lib5 = jaws3.lib;
                         var groupName5: String;
                         groupName5 = jaws3.groupName;
-                        var var690: LibGroup;
-                        if (groupName5 == null) {
-                            var690 = lib5.currentGroup;
-                        } else {
-                            var690 = lib5.groups.get(groupName5);
-                        }
-                        var var693: FrameData;
-                        if (var690 == null) {
-                            var693 = null;
-                        } else {
-                            var693 = var690.frames[var9100];
-                        }
+                        var var690: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                        var var693: FrameData = (var690 == null ? null : var690.frames[var9100]);
                         jaws3.frameData = var693;
                         if (jaws3.frameData == null) {
                             throw 'Unknown frame: ${jaws3.groupName}($var9100)';
@@ -1286,29 +1231,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib6 = spr6.lib;
                         var groupName6: String;
                         groupName6 = spr6.groupName;
-                        var var769: LibGroup;
-                        if (groupName6 == null) {
-                            var769 = lib6.currentGroup;
-                        } else {
-                            var769 = lib6.groups.get(groupName6);
-                        }
+                        var var769: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                         spr6.group = var769;
                         var lib7: SpriteLib;
                         lib7 = spr6.lib;
                         var groupName7: String;
                         groupName7 = spr6.groupName;
-                        var var774: LibGroup;
-                        if (groupName7 == null) {
-                            var774 = lib7.currentGroup;
-                        } else {
-                            var774 = lib7.groups.get(groupName7);
-                        }
-                        var var777: FrameData;
-                        if (var774 == null) {
-                            var777 = null;
-                        } else {
-                            var777 = var774.frames[var9100];
-                        }
+                        var var774: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                        var var777: FrameData = (var774 == null ? null : var774.frames[var9100]);
                         spr6.frameData = var777;
                         if (spr6.frameData == null) {
                             throw 'Unknown frame: ${spr6.groupName}($var9100)';
@@ -1356,29 +1286,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib8 = jaws4.lib;
                         var groupName8: String;
                         groupName8 = jaws4.groupName;
-                        var var853: LibGroup;
-                        if (groupName8 == null) {
-                            var853 = lib8.currentGroup;
-                        } else {
-                            var853 = lib8.groups.get(groupName8);
-                        }
+                        var var853: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
                         jaws4.group = var853;
                         var lib9: SpriteLib;
                         lib9 = jaws4.lib;
                         var groupName9: String;
                         groupName9 = jaws4.groupName;
-                        var var858: LibGroup;
-                        if (groupName9 == null) {
-                            var858 = lib9.currentGroup;
-                        } else {
-                            var858 = lib9.groups.get(groupName9);
-                        }
-                        var var861: FrameData;
-                        if (var858 == null) {
-                            var861 = null;
-                        } else {
-                            var861 = var858.frames[var9100];
-                        }
+                        var var858: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
+                        var var861: FrameData = (var858 == null ? null : var858.frames[var9100]);
                         jaws4.frameData = var861;
                         if (jaws4.frameData == null) {
                             throw 'Unknown frame: ${jaws4.groupName}($var9100)';
@@ -1430,29 +1345,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib10 = spr7.lib;
                         var groupName10: String;
                         groupName10 = spr7.groupName;
-                        var var944: LibGroup;
-                        if (groupName10 == null) {
-                            var944 = lib10.currentGroup;
-                        } else {
-                            var944 = lib10.groups.get(groupName10);
-                        }
+                        var var944: LibGroup = (groupName10 == null ? lib10.currentGroup : lib10.groups.get(groupName10));
                         spr7.group = var944;
                         var lib11: SpriteLib;
                         lib11 = spr7.lib;
                         var groupName11: String;
                         groupName11 = spr7.groupName;
-                        var var949: LibGroup;
-                        if (groupName11 == null) {
-                            var949 = lib11.currentGroup;
-                        } else {
-                            var949 = lib11.groups.get(groupName11);
-                        }
-                        var var952: FrameData;
-                        if (var949 == null) {
-                            var952 = null;
-                        } else {
-                            var952 = var949.frames[var9100];
-                        }
+                        var var949: LibGroup = (groupName11 == null ? lib11.currentGroup : lib11.groups.get(groupName11));
+                        var var952: FrameData = (var949 == null ? null : var949.frames[var9100]);
                         spr7.frameData = var952;
                         if (spr7.frameData == null) {
                             throw 'Unknown frame: ${spr7.groupName}($var9100)';
@@ -1503,29 +1403,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 lib12 = spr8.lib;
                                 var groupName12: String;
                                 groupName12 = spr8.groupName;
-                                var var1033: LibGroup;
-                                if (groupName12 == null) {
-                                    var1033 = lib12.currentGroup;
-                                } else {
-                                    var1033 = lib12.groups.get(groupName12);
-                                }
+                                var var1033: LibGroup = (groupName12 == null ? lib12.currentGroup : lib12.groups.get(groupName12));
                                 spr8.group = var1033;
                                 var lib13: SpriteLib;
                                 lib13 = spr8.lib;
                                 var groupName13: String;
                                 groupName13 = spr8.groupName;
-                                var var1038: LibGroup;
-                                if (groupName13 == null) {
-                                    var1038 = lib13.currentGroup;
-                                } else {
-                                    var1038 = lib13.groups.get(groupName13);
-                                }
-                                var var1041: FrameData;
-                                if (var1038 == null) {
-                                    var1041 = null;
-                                } else {
-                                    var1041 = var1038.frames[var9100];
-                                }
+                                var var1038: LibGroup = (groupName13 == null ? lib13.currentGroup : lib13.groups.get(groupName13));
+                                var var1041: FrameData = (var1038 == null ? null : var1038.frames[var9100]);
                                 spr8.frameData = var1041;
                                 if (spr8.frameData == null) {
                                     throw 'Unknown frame: ${spr8.groupName}($var9100)';
@@ -1573,29 +1458,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 lib14 = jaws5.lib;
                                 var groupName14: String;
                                 groupName14 = jaws5.groupName;
-                                var var1117: LibGroup;
-                                if (groupName14 == null) {
-                                    var1117 = lib14.currentGroup;
-                                } else {
-                                    var1117 = lib14.groups.get(groupName14);
-                                }
+                                var var1117: LibGroup = (groupName14 == null ? lib14.currentGroup : lib14.groups.get(groupName14));
                                 jaws5.group = var1117;
                                 var lib15: SpriteLib;
                                 lib15 = jaws5.lib;
                                 var groupName15: String;
                                 groupName15 = jaws5.groupName;
-                                var var1122: LibGroup;
-                                if (groupName15 == null) {
-                                    var1122 = lib15.currentGroup;
-                                } else {
-                                    var1122 = lib15.groups.get(groupName15);
-                                }
-                                var var1125: FrameData;
-                                if (var1122 == null) {
-                                    var1125 = null;
-                                } else {
-                                    var1125 = var1122.frames[var9100];
-                                }
+                                var var1122: LibGroup = (groupName15 == null ? lib15.currentGroup : lib15.groups.get(groupName15));
+                                var var1125: FrameData = (var1122 == null ? null : var1122.frames[var9100]);
                                 jaws5.frameData = var1125;
                                 if (jaws5.frameData == null) {
                                     throw 'Unknown frame: ${jaws5.groupName}($var9100)';
@@ -1647,29 +1517,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     lib16 = spr9.lib;
                                     var groupName16: String;
                                     groupName16 = spr9.groupName;
-                                    var var1207: LibGroup;
-                                    if (groupName16 == null) {
-                                        var1207 = lib16.currentGroup;
-                                    } else {
-                                        var1207 = lib16.groups.get(groupName16);
-                                    }
+                                    var var1207: LibGroup = (groupName16 == null ? lib16.currentGroup : lib16.groups.get(groupName16));
                                     spr9.group = var1207;
                                     var lib17: SpriteLib;
                                     lib17 = spr9.lib;
                                     var groupName17: String;
                                     groupName17 = spr9.groupName;
-                                    var var1212: LibGroup;
-                                    if (groupName17 == null) {
-                                        var1212 = lib17.currentGroup;
-                                    } else {
-                                        var1212 = lib17.groups.get(groupName17);
-                                    }
-                                    var var1215: FrameData;
-                                    if (var1212 == null) {
-                                        var1215 = null;
-                                    } else {
-                                        var1215 = var1212.frames[var9100];
-                                    }
+                                    var var1212: LibGroup = (groupName17 == null ? lib17.currentGroup : lib17.groups.get(groupName17));
+                                    var var1215: FrameData = (var1212 == null ? null : var1212.frames[var9100]);
                                     spr9.frameData = var1215;
                                     if (spr9.frameData == null) {
                                         throw 'Unknown frame: ${spr9.groupName}($var9100)';
@@ -1717,29 +1572,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     lib18 = jaws6.lib;
                                     var groupName18: String;
                                     groupName18 = jaws6.groupName;
-                                    var var1291: LibGroup;
-                                    if (groupName18 == null) {
-                                        var1291 = lib18.currentGroup;
-                                    } else {
-                                        var1291 = lib18.groups.get(groupName18);
-                                    }
+                                    var var1291: LibGroup = (groupName18 == null ? lib18.currentGroup : lib18.groups.get(groupName18));
                                     jaws6.group = var1291;
                                     var lib19: SpriteLib;
                                     lib19 = jaws6.lib;
                                     var groupName19: String;
                                     groupName19 = jaws6.groupName;
-                                    var var1296: LibGroup;
-                                    if (groupName19 == null) {
-                                        var1296 = lib19.currentGroup;
-                                    } else {
-                                        var1296 = lib19.groups.get(groupName19);
-                                    }
-                                    var var1299: FrameData;
-                                    if (var1296 == null) {
-                                        var1299 = null;
-                                    } else {
-                                        var1299 = var1296.frames[var9100];
-                                    }
+                                    var var1296: LibGroup = (groupName19 == null ? lib19.currentGroup : lib19.groups.get(groupName19));
+                                    var var1299: FrameData = (var1296 == null ? null : var1296.frames[var9100]);
                                     jaws6.frameData = var1299;
                                     if (jaws6.frameData == null) {
                                         throw 'Unknown frame: ${jaws6.groupName}($var9100)';
@@ -1788,29 +1628,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     lib20 = spr10.lib;
                                     var groupName20: String;
                                     groupName20 = spr10.groupName;
-                                    var var1375: LibGroup;
-                                    if (groupName20 == null) {
-                                        var1375 = lib20.currentGroup;
-                                    } else {
-                                        var1375 = lib20.groups.get(groupName20);
-                                    }
+                                    var var1375: LibGroup = (groupName20 == null ? lib20.currentGroup : lib20.groups.get(groupName20));
                                     spr10.group = var1375;
                                     var lib21: SpriteLib;
                                     lib21 = spr10.lib;
                                     var groupName21: String;
                                     groupName21 = spr10.groupName;
-                                    var var1380: LibGroup;
-                                    if (groupName21 == null) {
-                                        var1380 = lib21.currentGroup;
-                                    } else {
-                                        var1380 = lib21.groups.get(groupName21);
-                                    }
-                                    var var1383: FrameData;
-                                    if (var1380 == null) {
-                                        var1383 = null;
-                                    } else {
-                                        var1383 = var1380.frames[var9100];
-                                    }
+                                    var var1380: LibGroup = (groupName21 == null ? lib21.currentGroup : lib21.groups.get(groupName21));
+                                    var var1383: FrameData = (var1380 == null ? null : var1380.frames[var9100]);
                                     spr10.frameData = var1383;
                                     if (spr10.frameData == null) {
                                         throw 'Unknown frame: ${spr10.groupName}($var9100)';
@@ -1858,29 +1683,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     lib22 = jaws7.lib;
                                     var groupName22: String;
                                     groupName22 = jaws7.groupName;
-                                    var var1459: LibGroup;
-                                    if (groupName22 == null) {
-                                        var1459 = lib22.currentGroup;
-                                    } else {
-                                        var1459 = lib22.groups.get(groupName22);
-                                    }
+                                    var var1459: LibGroup = (groupName22 == null ? lib22.currentGroup : lib22.groups.get(groupName22));
                                     jaws7.group = var1459;
                                     var lib23: SpriteLib;
                                     lib23 = jaws7.lib;
                                     var groupName23: String;
                                     groupName23 = jaws7.groupName;
-                                    var var1464: LibGroup;
-                                    if (groupName23 == null) {
-                                        var1464 = lib23.currentGroup;
-                                    } else {
-                                        var1464 = lib23.groups.get(groupName23);
-                                    }
-                                    var var1467: FrameData;
-                                    if (var1464 == null) {
-                                        var1467 = null;
-                                    } else {
-                                        var1467 = var1464.frames[var9100];
-                                    }
+                                    var var1464: LibGroup = (groupName23 == null ? lib23.currentGroup : lib23.groups.get(groupName23));
+                                    var var1467: FrameData = (var1464 == null ? null : var1464.frames[var9100]);
                                     jaws7.frameData = var1467;
                                     if (jaws7.frameData == null) {
                                         throw 'Unknown frame: ${jaws7.groupName}($var9100)';
@@ -1935,29 +1745,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib24 = jaws8.lib;
                 var groupName24: String;
                 groupName24 = jaws8.groupName;
-                var var1543: LibGroup;
-                if (groupName24 == null) {
-                    var1543 = lib24.currentGroup;
-                } else {
-                    var1543 = lib24.groups.get(groupName24);
-                }
+                var var1543: LibGroup = (groupName24 == null ? lib24.currentGroup : lib24.groups.get(groupName24));
                 jaws8.group = var1543;
                 var lib25: SpriteLib;
                 lib25 = jaws8.lib;
                 var groupName25: String;
                 groupName25 = jaws8.groupName;
-                var var1548: LibGroup;
-                if (groupName25 == null) {
-                    var1548 = lib25.currentGroup;
-                } else {
-                    var1548 = lib25.groups.get(groupName25);
-                }
-                var var1551: FrameData;
-                if (var1548 == null) {
-                    var1551 = null;
-                } else {
-                    var1551 = var1548.frames[var9100];
-                }
+                var var1548: LibGroup = (groupName25 == null ? lib25.currentGroup : lib25.groups.get(groupName25));
+                var var1551: FrameData = (var1548 == null ? null : var1548.frames[var9100]);
                 jaws8.frameData = var1551;
                 if (jaws8.frameData == null) {
                     throw 'Unknown frame: ${jaws8.groupName}($var9100)';
@@ -2009,29 +1804,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib26 = ruby2.lib;
                     var groupName26: String;
                     groupName26 = ruby2.groupName;
-                    var var1634: LibGroup;
-                    if (groupName26 == null) {
-                        var1634 = lib26.currentGroup;
-                    } else {
-                        var1634 = lib26.groups.get(groupName26);
-                    }
+                    var var1634: LibGroup = (groupName26 == null ? lib26.currentGroup : lib26.groups.get(groupName26));
                     ruby2.group = var1634;
                     var lib27: SpriteLib;
                     lib27 = ruby2.lib;
                     var groupName27: String;
                     groupName27 = ruby2.groupName;
-                    var var1639: LibGroup;
-                    if (groupName27 == null) {
-                        var1639 = lib27.currentGroup;
-                    } else {
-                        var1639 = lib27.groups.get(groupName27);
-                    }
-                    var var1642: FrameData;
-                    if (var1639 == null) {
-                        var1642 = null;
-                    } else {
-                        var1642 = var1639.frames[0];
-                    }
+                    var var1639: LibGroup = (groupName27 == null ? lib27.currentGroup : lib27.groups.get(groupName27));
+                    var var1642: FrameData = (var1639 == null ? null : var1639.frames[0]);
                     ruby2.frameData = var1642;
                     if (ruby2.frameData == null) {
                         throw 'Unknown frame: ${ruby2.groupName}(${0})';
@@ -2079,29 +1859,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib28 = rubyGlow2.lib;
                     var groupName28: String;
                     groupName28 = rubyGlow2.groupName;
-                    var var1719: LibGroup;
-                    if (groupName28 == null) {
-                        var1719 = lib28.currentGroup;
-                    } else {
-                        var1719 = lib28.groups.get(groupName28);
-                    }
+                    var var1719: LibGroup = (groupName28 == null ? lib28.currentGroup : lib28.groups.get(groupName28));
                     rubyGlow2.group = var1719;
                     var lib29: SpriteLib;
                     lib29 = rubyGlow2.lib;
                     var groupName29: String;
                     groupName29 = rubyGlow2.groupName;
-                    var var1724: LibGroup;
-                    if (groupName29 == null) {
-                        var1724 = lib29.currentGroup;
-                    } else {
-                        var1724 = lib29.groups.get(groupName29);
-                    }
-                    var var1727: FrameData;
-                    if (var1724 == null) {
-                        var1727 = null;
-                    } else {
-                        var1727 = var1724.frames[0];
-                    }
+                    var var1724: LibGroup = (groupName29 == null ? lib29.currentGroup : lib29.groups.get(groupName29));
+                    var var1727: FrameData = (var1724 == null ? null : var1724.frames[0]);
                     rubyGlow2.frameData = var1727;
                     if (rubyGlow2.frameData == null) {
                         throw 'Unknown frame: ${rubyGlow2.groupName}(${0})';
@@ -2151,29 +1916,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib30 = ruby3.lib;
                         var groupName30: String;
                         groupName30 = ruby3.groupName;
-                        var var1807: LibGroup;
-                        if (groupName30 == null) {
-                            var1807 = lib30.currentGroup;
-                        } else {
-                            var1807 = lib30.groups.get(groupName30);
-                        }
+                        var var1807: LibGroup = (groupName30 == null ? lib30.currentGroup : lib30.groups.get(groupName30));
                         ruby3.group = var1807;
                         var lib31: SpriteLib;
                         lib31 = ruby3.lib;
                         var groupName31: String;
                         groupName31 = ruby3.groupName;
-                        var var1812: LibGroup;
-                        if (groupName31 == null) {
-                            var1812 = lib31.currentGroup;
-                        } else {
-                            var1812 = lib31.groups.get(groupName31);
-                        }
-                        var var1815: FrameData;
-                        if (var1812 == null) {
-                            var1815 = null;
-                        } else {
-                            var1815 = var1812.frames[0];
-                        }
+                        var var1812: LibGroup = (groupName31 == null ? lib31.currentGroup : lib31.groups.get(groupName31));
+                        var var1815: FrameData = (var1812 == null ? null : var1812.frames[0]);
                         ruby3.frameData = var1815;
                         if (ruby3.frameData == null) {
                             throw 'Unknown frame: ${ruby3.groupName}(${0})';
@@ -2221,29 +1971,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib32 = rubyGlow3.lib;
                         var groupName32: String;
                         groupName32 = rubyGlow3.groupName;
-                        var var1892: LibGroup;
-                        if (groupName32 == null) {
-                            var1892 = lib32.currentGroup;
-                        } else {
-                            var1892 = lib32.groups.get(groupName32);
-                        }
+                        var var1892: LibGroup = (groupName32 == null ? lib32.currentGroup : lib32.groups.get(groupName32));
                         rubyGlow3.group = var1892;
                         var lib33: SpriteLib;
                         lib33 = rubyGlow3.lib;
                         var groupName33: String;
                         groupName33 = rubyGlow3.groupName;
-                        var var1897: LibGroup;
-                        if (groupName33 == null) {
-                            var1897 = lib33.currentGroup;
-                        } else {
-                            var1897 = lib33.groups.get(groupName33);
-                        }
-                        var var1900: FrameData;
-                        if (var1897 == null) {
-                            var1900 = null;
-                        } else {
-                            var1900 = var1897.frames[0];
-                        }
+                        var var1897: LibGroup = (groupName33 == null ? lib33.currentGroup : lib33.groups.get(groupName33));
+                        var var1900: FrameData = (var1897 == null ? null : var1897.frames[0]);
                         rubyGlow3.frameData = var1900;
                         if (rubyGlow3.frameData == null) {
                             throw 'Unknown frame: ${rubyGlow3.groupName}(${0})';
@@ -2292,29 +2027,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib34 = ruby4.lib;
                         var groupName34: String;
                         groupName34 = ruby4.groupName;
-                        var var1977: LibGroup;
-                        if (groupName34 == null) {
-                            var1977 = lib34.currentGroup;
-                        } else {
-                            var1977 = lib34.groups.get(groupName34);
-                        }
+                        var var1977: LibGroup = (groupName34 == null ? lib34.currentGroup : lib34.groups.get(groupName34));
                         ruby4.group = var1977;
                         var lib35: SpriteLib;
                         lib35 = ruby4.lib;
                         var groupName35: String;
                         groupName35 = ruby4.groupName;
-                        var var1982: LibGroup;
-                        if (groupName35 == null) {
-                            var1982 = lib35.currentGroup;
-                        } else {
-                            var1982 = lib35.groups.get(groupName35);
-                        }
-                        var var1985: FrameData;
-                        if (var1982 == null) {
-                            var1985 = null;
-                        } else {
-                            var1985 = var1982.frames[0];
-                        }
+                        var var1982: LibGroup = (groupName35 == null ? lib35.currentGroup : lib35.groups.get(groupName35));
+                        var var1985: FrameData = (var1982 == null ? null : var1982.frames[0]);
                         ruby4.frameData = var1985;
                         if (ruby4.frameData == null) {
                             throw 'Unknown frame: ${ruby4.groupName}(${0})';
@@ -2362,29 +2082,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         lib36 = rubyGlow4.lib;
                         var groupName36: String;
                         groupName36 = rubyGlow4.groupName;
-                        var var2062: LibGroup;
-                        if (groupName36 == null) {
-                            var2062 = lib36.currentGroup;
-                        } else {
-                            var2062 = lib36.groups.get(groupName36);
-                        }
+                        var var2062: LibGroup = (groupName36 == null ? lib36.currentGroup : lib36.groups.get(groupName36));
                         rubyGlow4.group = var2062;
                         var lib37: SpriteLib;
                         lib37 = rubyGlow4.lib;
                         var groupName37: String;
                         groupName37 = rubyGlow4.groupName;
-                        var var2067: LibGroup;
-                        if (groupName37 == null) {
-                            var2067 = lib37.currentGroup;
-                        } else {
-                            var2067 = lib37.groups.get(groupName37);
-                        }
-                        var var2070: FrameData;
-                        if (var2067 == null) {
-                            var2070 = null;
-                        } else {
-                            var2070 = var2067.frames[0];
-                        }
+                        var var2067: LibGroup = (groupName37 == null ? lib37.currentGroup : lib37.groups.get(groupName37));
+                        var var2070: FrameData = (var2067 == null ? null : var2067.frames[0]);
                         rubyGlow4.frameData = var2070;
                         if (rubyGlow4.frameData == null) {
                             throw 'Unknown frame: ${rubyGlow4.groupName}(${0})';
@@ -2960,29 +2665,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib3 = rightShoulderSlots2.lib;
                     var groupName2: String;
                     groupName2 = rightShoulderSlots2.groupName;
-                    var var19: LibGroup;
-                    if (groupName2 == null) {
-                        var19 = lib3.currentGroup;
-                    } else {
-                        var19 = lib3.groups.get(groupName2);
-                    }
+                    var var19: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                     rightShoulderSlots2.group = var19;
                     var lib2: SpriteLib;
                     lib2 = rightShoulderSlots2.lib;
                     var groupName3: String;
                     groupName3 = rightShoulderSlots2.groupName;
-                    var var57: LibGroup;
-                    if (groupName3 == null) {
-                        var57 = lib2.currentGroup;
-                    } else {
-                        var57 = lib2.groups.get(groupName3);
-                    }
-                    var var24: FrameData;
-                    if (var57 == null) {
-                        var24 = null;
-                    } else {
-                        var24 = var57.frames[0];
-                    }
+                    var var57: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                    var var24: FrameData = (var57 == null ? null : var57.frames[0]);
                     rightShoulderSlots2.frameData = var24;
                     if (rightShoulderSlots2.frameData == null) {
                         throw 'Unknown frame: ${rightShoulderSlots2.groupName}(${0})';
@@ -3032,29 +2722,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib4 = rightShoulderFx2.lib;
                     var groupName4: String;
                     groupName4 = rightShoulderFx2.groupName;
-                    var var127: LibGroup;
-                    if (groupName4 == null) {
-                        var127 = lib4.currentGroup;
-                    } else {
-                        var127 = lib4.groups.get(groupName4);
-                    }
+                    var var127: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                     rightShoulderFx2.group = var127;
                     var lib5: SpriteLib;
                     lib5 = rightShoulderFx2.lib;
                     var groupName5: String;
                     groupName5 = rightShoulderFx2.groupName;
-                    var var132: LibGroup;
-                    if (groupName5 == null) {
-                        var132 = lib5.currentGroup;
-                    } else {
-                        var132 = lib5.groups.get(groupName5);
-                    }
-                    var var135: FrameData;
-                    if (var132 == null) {
-                        var135 = null;
-                    } else {
-                        var135 = var132.frames[0];
-                    }
+                    var var132: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                    var var135: FrameData = (var132 == null ? null : var132.frames[0]);
                     rightShoulderFx2.frameData = var135;
                     if (rightShoulderFx2.frameData == null) {
                         throw 'Unknown frame: ${rightShoulderFx2.groupName}(${0})';
@@ -3112,29 +2787,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib6 = rightShoulderSlots3.lib;
                     var groupName6: String;
                     groupName6 = rightShoulderSlots3.groupName;
-                    var var221: LibGroup;
-                    if (groupName6 == null) {
-                        var221 = lib6.currentGroup;
-                    } else {
-                        var221 = lib6.groups.get(groupName6);
-                    }
+                    var var221: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                     rightShoulderSlots3.group = var221;
                     var lib7: SpriteLib;
                     lib7 = rightShoulderSlots3.lib;
                     var groupName7: String;
                     groupName7 = rightShoulderSlots3.groupName;
-                    var var226: LibGroup;
-                    if (groupName7 == null) {
-                        var226 = lib7.currentGroup;
-                    } else {
-                        var226 = lib7.groups.get(groupName7);
-                    }
-                    var var229: FrameData;
-                    if (var226 == null) {
-                        var229 = null;
-                    } else {
-                        var229 = var226.frames[0];
-                    }
+                    var var226: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                    var var229: FrameData = (var226 == null ? null : var226.frames[0]);
                     rightShoulderSlots3.frameData = var229;
                     if (rightShoulderSlots3.frameData == null) {
                         throw 'Unknown frame: ${rightShoulderSlots3.groupName}(${0})';
@@ -3191,29 +2851,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib8 = rightShoulderFx3.lib;
                     var groupName8: String;
                     groupName8 = rightShoulderFx3.groupName;
-                    var var317: LibGroup;
-                    if (groupName8 == null) {
-                        var317 = lib8.currentGroup;
-                    } else {
-                        var317 = lib8.groups.get(groupName8);
-                    }
+                    var var317: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
                     rightShoulderFx3.group = var317;
                     var lib9: SpriteLib;
                     lib9 = rightShoulderFx3.lib;
                     var groupName9: String;
                     groupName9 = rightShoulderFx3.groupName;
-                    var var322: LibGroup;
-                    if (groupName9 == null) {
-                        var322 = lib9.currentGroup;
-                    } else {
-                        var322 = lib9.groups.get(groupName9);
-                    }
-                    var var325: FrameData;
-                    if (var322 == null) {
-                        var325 = null;
-                    } else {
-                        var325 = var322.frames[0];
-                    }
+                    var var322: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
+                    var var325: FrameData = (var322 == null ? null : var322.frames[0]);
                     rightShoulderFx3.frameData = var325;
                     if (rightShoulderFx3.frameData == null) {
                         throw 'Unknown frame: ${rightShoulderFx3.groupName}(${0})';
@@ -3266,29 +2911,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib10 = leftShoulderSlots2.lib;
                     var groupName10: String;
                     groupName10 = leftShoulderSlots2.groupName;
-                    var var405: LibGroup;
-                    if (groupName10 == null) {
-                        var405 = lib10.currentGroup;
-                    } else {
-                        var405 = lib10.groups.get(groupName10);
-                    }
+                    var var405: LibGroup = (groupName10 == null ? lib10.currentGroup : lib10.groups.get(groupName10));
                     leftShoulderSlots2.group = var405;
                     var lib11: SpriteLib;
                     lib11 = leftShoulderSlots2.lib;
                     var groupName11: String;
                     groupName11 = leftShoulderSlots2.groupName;
-                    var var410: LibGroup;
-                    if (groupName11 == null) {
-                        var410 = lib11.currentGroup;
-                    } else {
-                        var410 = lib11.groups.get(groupName11);
-                    }
-                    var var413: FrameData;
-                    if (var410 == null) {
-                        var413 = null;
-                    } else {
-                        var413 = var410.frames[0];
-                    }
+                    var var410: LibGroup = (groupName11 == null ? lib11.currentGroup : lib11.groups.get(groupName11));
+                    var var413: FrameData = (var410 == null ? null : var410.frames[0]);
                     leftShoulderSlots2.frameData = var413;
                     if (leftShoulderSlots2.frameData == null) {
                         throw 'Unknown frame: ${leftShoulderSlots2.groupName}(${0})';
@@ -3338,29 +2968,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib12 = leftShoulderFx2.lib;
                     var groupName12: String;
                     groupName12 = leftShoulderFx2.groupName;
-                    var var491: LibGroup;
-                    if (groupName12 == null) {
-                        var491 = lib12.currentGroup;
-                    } else {
-                        var491 = lib12.groups.get(groupName12);
-                    }
+                    var var491: LibGroup = (groupName12 == null ? lib12.currentGroup : lib12.groups.get(groupName12));
                     leftShoulderFx2.group = var491;
                     var lib13: SpriteLib;
                     lib13 = leftShoulderFx2.lib;
                     var groupName13: String;
                     groupName13 = leftShoulderFx2.groupName;
-                    var var496: LibGroup;
-                    if (groupName13 == null) {
-                        var496 = lib13.currentGroup;
-                    } else {
-                        var496 = lib13.groups.get(groupName13);
-                    }
-                    var var499: FrameData;
-                    if (var496 == null) {
-                        var499 = null;
-                    } else {
-                        var499 = var496.frames[0];
-                    }
+                    var var496: LibGroup = (groupName13 == null ? lib13.currentGroup : lib13.groups.get(groupName13));
+                    var var499: FrameData = (var496 == null ? null : var496.frames[0]);
                     leftShoulderFx2.frameData = var499;
                     if (leftShoulderFx2.frameData == null) {
                         throw 'Unknown frame: ${leftShoulderFx2.groupName}(${0})';
@@ -3418,29 +3033,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib14 = leftShoulderSlots3.lib;
                     var groupName14: String;
                     groupName14 = leftShoulderSlots3.groupName;
-                    var var586: LibGroup;
-                    if (groupName14 == null) {
-                        var586 = lib14.currentGroup;
-                    } else {
-                        var586 = lib14.groups.get(groupName14);
-                    }
+                    var var586: LibGroup = (groupName14 == null ? lib14.currentGroup : lib14.groups.get(groupName14));
                     leftShoulderSlots3.group = var586;
                     var lib15: SpriteLib;
                     lib15 = leftShoulderSlots3.lib;
                     var groupName15: String;
                     groupName15 = leftShoulderSlots3.groupName;
-                    var var591: LibGroup;
-                    if (groupName15 == null) {
-                        var591 = lib15.currentGroup;
-                    } else {
-                        var591 = lib15.groups.get(groupName15);
-                    }
-                    var var594: FrameData;
-                    if (var591 == null) {
-                        var594 = null;
-                    } else {
-                        var594 = var591.frames[0];
-                    }
+                    var var591: LibGroup = (groupName15 == null ? lib15.currentGroup : lib15.groups.get(groupName15));
+                    var var594: FrameData = (var591 == null ? null : var591.frames[0]);
                     leftShoulderSlots3.frameData = var594;
                     if (leftShoulderSlots3.frameData == null) {
                         throw 'Unknown frame: ${leftShoulderSlots3.groupName}(${0})';
@@ -3497,29 +3097,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     lib16 = leftShoulderFx3.lib;
                     var groupName16: String;
                     groupName16 = leftShoulderFx3.groupName;
-                    var var683: LibGroup;
-                    if (groupName16 == null) {
-                        var683 = lib16.currentGroup;
-                    } else {
-                        var683 = lib16.groups.get(groupName16);
-                    }
+                    var var683: LibGroup = (groupName16 == null ? lib16.currentGroup : lib16.groups.get(groupName16));
                     leftShoulderFx3.group = var683;
                     var lib17: SpriteLib;
                     lib17 = leftShoulderFx3.lib;
                     var groupName17: String;
                     groupName17 = leftShoulderFx3.groupName;
-                    var var688: LibGroup;
-                    if (groupName17 == null) {
-                        var688 = lib17.currentGroup;
-                    } else {
-                        var688 = lib17.groups.get(groupName17);
-                    }
-                    var var691: FrameData;
-                    if (var688 == null) {
-                        var691 = null;
-                    } else {
-                        var691 = var688.frames[0];
-                    }
+                    var var688: LibGroup = (groupName17 == null ? lib17.currentGroup : lib17.groups.get(groupName17));
+                    var var691: FrameData = (var688 == null ? null : var688.frames[0]);
                     leftShoulderFx3.frameData = var691;
                     if (leftShoulderFx3.frameData == null) {
                         throw 'Unknown frame: ${leftShoulderFx3.groupName}(${0})';
@@ -3721,12 +3306,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function updateSuperCharges(right: Bool, newCharges: Int, withFx: Bool = true): Void {
-        var oldCharges: Int;
-        if (right) {
-            oldCharges = this.rightSuperCharges;
-        } else {
-            oldCharges = this.leftSuperCharges;
-        }
+        var oldCharges: Int = (right ? this.rightSuperCharges : this.leftSuperCharges);
         if (right) {
             this.rightSuperCharges = newCharges;
         } else {
@@ -3736,26 +3316,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.updateSlotsGfx(right, newCharges);
             return;
         }
-        var hand: en.mob.boss.giant.Hand;
-        if (right) {
-            hand = this.rightHand;
-        } else {
-            hand = this.leftHand;
-        }
-        var shoulder: HSprite;
-        if (right) {
-            shoulder = this.rightShoulder;
-        } else {
-            shoulder = this.leftShoulder;
-        }
+        var hand: en.mob.boss.giant.Hand = (right ? this.rightHand : this.leftHand);
+        var shoulder: HSprite = (right ? this.rightShoulder : this.leftShoulder);
         var color: Int = 16753408;
         var fadeOutTime: Float = 0.3;
-        var points: Array<h2d.col.Point>;
-        if (right) {
-            points = cast this.rightShoulderSlotPoints;
-        } else {
-            points = cast this.leftShoulderSlotPoints;
-        }
+        var points: Array<h2d.col.Point> = (right ? cast this.rightShoulderSlotPoints : cast this.leftShoulderSlotPoints);
         if (oldCharges < newCharges) {
             this.delayer.addS("handCharge", () -> __anon_29565(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.05);
             this.delayer.addS("braceCharge", () -> __anon_29566(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.1);

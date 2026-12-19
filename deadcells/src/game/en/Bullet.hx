@@ -308,29 +308,14 @@ class Bullet extends Entity {
                 lib3 = aSpr.lib;
                 var groupName2: String;
                 groupName2 = aSpr.groupName;
-                var var86: LibGroup;
-                if (groupName2 == null) {
-                    var86 = lib3.currentGroup;
-                } else {
-                    var86 = lib3.groups.get(groupName2);
-                }
+                var var86: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 aSpr.group = var86;
                 var lib2: SpriteLib;
                 lib2 = aSpr.lib;
                 var groupName3: String;
                 groupName3 = aSpr.groupName;
-                var var88: LibGroup;
-                if (groupName3 == null) {
-                    var88 = lib2.currentGroup;
-                } else {
-                    var88 = lib2.groups.get(groupName3);
-                }
-                var var91: FrameData;
-                if (var88 == null) {
-                    var91 = null;
-                } else {
-                    var91 = var88.frames[0];
-                }
+                var var88: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var91: FrameData = (var88 == null ? null : var88.frames[0]);
                 aSpr.frameData = var91;
                 if (aSpr.frameData == null) {
                     throw 'Unknown frame: ${aSpr.groupName}(${0})';
@@ -392,29 +377,14 @@ class Bullet extends Entity {
                     lib4 = aSpr2.lib;
                     var groupName4: String;
                     groupName4 = aSpr2.groupName;
-                    var var165: LibGroup;
-                    if (groupName4 == null) {
-                        var165 = lib4.currentGroup;
-                    } else {
-                        var165 = lib4.groups.get(groupName4);
-                    }
+                    var var165: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                     aSpr2.group = var165;
                     var lib5: SpriteLib;
                     lib5 = aSpr2.lib;
                     var groupName5: String;
                     groupName5 = aSpr2.groupName;
-                    var var170: LibGroup;
-                    if (groupName5 == null) {
-                        var170 = lib5.currentGroup;
-                    } else {
-                        var170 = lib5.groups.get(groupName5);
-                    }
-                    var var173: FrameData;
-                    if (var170 == null) {
-                        var173 = null;
-                    } else {
-                        var173 = var170.frames[sprFrame];
-                    }
+                    var var170: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                    var var173: FrameData = (var170 == null ? null : var170.frames[sprFrame]);
                     aSpr2.frameData = var173;
                     if (aSpr2.frameData == null) {
                         throw 'Unknown frame: ${aSpr2.groupName}($sprFrame)';
@@ -466,29 +436,14 @@ class Bullet extends Entity {
                         lib6 = aSpr3.lib;
                         var groupName6: String;
                         groupName6 = aSpr3.groupName;
-                        var var250: LibGroup;
-                        if (groupName6 == null) {
-                            var250 = lib6.currentGroup;
-                        } else {
-                            var250 = lib6.groups.get(groupName6);
-                        }
+                        var var250: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                         aSpr3.group = var250;
                         var lib7: SpriteLib;
                         lib7 = aSpr3.lib;
                         var groupName7: String;
                         groupName7 = aSpr3.groupName;
-                        var var255: LibGroup;
-                        if (groupName7 == null) {
-                            var255 = lib7.currentGroup;
-                        } else {
-                            var255 = lib7.groups.get(groupName7);
-                        }
-                        var var258: FrameData;
-                        if (var255 == null) {
-                            var258 = null;
-                        } else {
-                            var258 = var255.frames[0];
-                        }
+                        var var255: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                        var var258: FrameData = (var255 == null ? null : var255.frames[0]);
                         aSpr3.frameData = var258;
                         if (aSpr3.frameData == null) {
                             throw 'Unknown frame: ${aSpr3.groupName}(${0})';
@@ -548,29 +503,14 @@ class Bullet extends Entity {
                         lib8 = aSpr4.lib;
                         var groupName8: String;
                         groupName8 = aSpr4.groupName;
-                        var var340: LibGroup;
-                        if (groupName8 == null) {
-                            var340 = lib8.currentGroup;
-                        } else {
-                            var340 = lib8.groups.get(groupName8);
-                        }
+                        var var340: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
                         aSpr4.group = var340;
                         var lib9: SpriteLib;
                         lib9 = aSpr4.lib;
                         var groupName9: String;
                         groupName9 = aSpr4.groupName;
-                        var var345: LibGroup;
-                        if (groupName9 == null) {
-                            var345 = lib9.currentGroup;
-                        } else {
-                            var345 = lib9.groups.get(groupName9);
-                        }
-                        var var348: FrameData;
-                        if (var345 == null) {
-                            var348 = null;
-                        } else {
-                            var348 = var345.frames[sprFrame2];
-                        }
+                        var var345: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
+                        var var348: FrameData = (var345 == null ? null : var345.frames[sprFrame2]);
                         aSpr4.frameData = var348;
                         if (aSpr4.frameData == null) {
                             throw 'Unknown frame: ${aSpr4.groupName}($sprFrame2)';
@@ -1243,12 +1183,7 @@ class Bullet extends Entity {
             tries--;
             var var176: Bool;
             if (var150 > 0) {
-                var var51: LevelMap;
-                if (this._level == null) {
-                    var51 = null;
-                } else {
-                    var51 = this._level.map;
-                }
+                var var51: LevelMap = (this._level == null ? null : this._level.map);
                 var var157: Int = Std.int(s.x / 24.0);
                 var var161: Int = Std.int(s.y / 24.0);
                 var176 = !(var157 < 0 || var157 >= var51.wid || var161 < 0 || var161 >= var51.hei || var51.collisions[var157 + var161 * var51.wid] & 1 != 0);
@@ -1715,22 +1650,12 @@ if (var109 <= 0.0) {
                 lastStablePt5 = this.lastStablePt;
                 var var86: Int;
                 var86 = this.lastStablePt.cy + -1;
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 var var23: Bool;
                 if (var20 == null) {
                     var23 = true;
                 } else {
-                    var var89: LevelMap;
-                    if (this._level == null) {
-                        var89 = null;
-                    } else {
-                        var89 = this._level.map;
-                    }
+                    var var89: LevelMap = (this._level == null ? null : this._level.map);
                     var var26: LevelMap;
                     var var126: Array<Int>;
                     var var127: Int;
@@ -1812,12 +1737,7 @@ if (var109 <= 0.0) {
                     }
                     if (!var31) {
                         if (null != null) {
-                            var var174: LevelMap;
-                            if (this._level == null) {
-                                var174 = null;
-                            } else {
-                                var174 = this._level.map;
-                            }
+                            var var174: LevelMap = (this._level == null ? null : this._level.map);
                             var var176: Int;
                             var176 = cast(null, Int);
                             var wid7: Int;
@@ -1833,12 +1753,7 @@ if (var109 <= 0.0) {
                                 var35 = var174.fastSpots[var179];
                                 var var191: Bool;
                                 if (var35 != null) {
-                                    var var186: Int;
-                                    if (var176 > 31) {
-                                        var186 = var35.high;
-                                    } else {
-                                        var186 = var35.low;
-                                    }
+                                    var var186: Int = (var176 > 31 ? var35.high : var35.low);
                                     var191 = var186 & 1 << var176 != 0;
                                 } else {
                                     var191 = false;
@@ -1854,22 +1769,12 @@ if (var109 <= 0.0) {
                 }
                 var var316: Bool;
                 if (var23) {
-                    var var195: LevelMap;
-                    if (this._level == null) {
-                        var195 = null;
-                    } else {
-                        var195 = this._level.map;
-                    }
+                    var var195: LevelMap = (this._level == null ? null : this._level.map);
                     var var198: Bool;
                     if (var195 == null) {
                         var198 = true;
                     } else {
-                        var var200: LevelMap;
-                        if (this._level == null) {
-                            var200 = null;
-                        } else {
-                            var200 = this._level.map;
-                        }
+                        var var200: LevelMap = (this._level == null ? null : this._level.map);
                         var var236: LevelMap;
                         var var242: Array<Int>;
                         var var243: Int;
@@ -1951,12 +1856,7 @@ if (var109 <= 0.0) {
                         }
                         if (!var37) {
                             if (null != null) {
-                                var var292: LevelMap;
-                                if (this._level == null) {
-                                    var292 = null;
-                                } else {
-                                    var292 = this._level.map;
-                                }
+                                var var292: LevelMap = (this._level == null ? null : this._level.map);
                                 var var294: Int;
                                 var294 = cast(null, Int);
                                 var wid10: Int;
@@ -1972,12 +1872,7 @@ if (var109 <= 0.0) {
                                     var303 = var292.fastSpots[var297];
                                     var var312: Bool;
                                     if (var303 != null) {
-                                        var var307: Int;
-                                        if (var294 > 31) {
-                                            var307 = var303.high;
-                                        } else {
-                                            var307 = var303.low;
-                                        }
+                                        var var307: Int = (var294 > 31 ? var303.high : var303.low);
                                         var312 = var307 & 1 << var294 != 0;
                                     } else {
                                         var312 = false;
@@ -2047,22 +1942,12 @@ if (var109 <= 0.0) {
                         var var47: Int;
                         var47 = var84 + 1;
                         for (var337 in var81...var47) {
-                            var var339: LevelMap;
-                            if (this._level == null) {
-                                var339 = null;
-                            } else {
-                                var339 = this._level.map;
-                            }
+                            var var339: LevelMap = (this._level == null ? null : this._level.map);
                             var var46: Bool;
                             if (var339 == null) {
                                 var46 = true;
                             } else {
-                                var var342: LevelMap;
-                                if (this._level == null) {
-                                    var342 = null;
-                                } else {
-                                    var342 = this._level.map;
-                                }
+                                var var342: LevelMap = (this._level == null ? null : this._level.map);
                                 var var375: LevelMap;
                                 var var381: Array<Int>;
                                 var var382: Int;
@@ -2144,12 +2029,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var54) {
                                     if (null != null) {
-                                        var var429: LevelMap;
-                                        if (this._level == null) {
-                                            var429 = null;
-                                        } else {
-                                            var429 = this._level.map;
-                                        }
+                                        var var429: LevelMap = (this._level == null ? null : this._level.map);
                                         var var431: Int;
                                         var431 = cast(null, Int);
                                         var wid12: Int;
@@ -2165,12 +2045,7 @@ if (var109 <= 0.0) {
                                             var440 = var429.fastSpots[var434];
                                             var var449: Bool;
                                             if (var440 != null) {
-                                                var var444: Int;
-                                                if (var431 > 31) {
-                                                    var444 = var440.high;
-                                                } else {
-                                                    var444 = var440.low;
-                                                }
+                                                var var444: Int = (var431 > 31 ? var440.high : var440.low);
                                                 var449 = var444 & 1 << var431 != 0;
                                             } else {
                                                 var449 = false;
@@ -2200,22 +2075,12 @@ if (var109 <= 0.0) {
                         var var459: Int;
                         var459 = var84 + 1;
                         for (var460 in var81...var459) {
-                            var var462: LevelMap;
-                            if (this._level == null) {
-                                var462 = null;
-                            } else {
-                                var462 = this._level.map;
-                            }
+                            var var462: LevelMap = (this._level == null ? null : this._level.map);
                             var var465: Bool;
                             if (var462 == null) {
                                 var465 = true;
                             } else {
-                                var var467: LevelMap;
-                                if (this._level == null) {
-                                    var467 = null;
-                                } else {
-                                    var467 = this._level.map;
-                                }
+                                var var467: LevelMap = (this._level == null ? null : this._level.map);
                                 var var503: LevelMap;
                                 var var509: Array<Int>;
                                 var var510: Int;
@@ -2297,12 +2162,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var558) {
                                     if (null != null) {
-                                        var var560: LevelMap;
-                                        if (this._level == null) {
-                                            var560 = null;
-                                        } else {
-                                            var560 = this._level.map;
-                                        }
+                                        var var560: LevelMap = (this._level == null ? null : this._level.map);
                                         var var562: Int;
                                         var562 = cast(null, Int);
                                         var wid15: Int;
@@ -2318,12 +2178,7 @@ if (var109 <= 0.0) {
                                             var571 = var560.fastSpots[var565];
                                             var var580: Bool;
                                             if (var571 != null) {
-                                                var var575: Int;
-                                                if (var562 > 31) {
-                                                    var575 = var571.high;
-                                                } else {
-                                                    var575 = var571.low;
-                                                }
+                                                var var575: Int = (var562 > 31 ? var571.high : var571.low);
                                                 var580 = var575 & 1 << var562 != 0;
                                             } else {
                                                 var580 = false;
@@ -2403,22 +2258,12 @@ if (var109 <= 0.0) {
                 lastStablePt11 = this.lastStablePt;
                 var var623: Int;
                 var623 = this.lastStablePt.cy;
-                var var625: LevelMap;
-                if (this._level == null) {
-                    var625 = null;
-                } else {
-                    var625 = this._level.map;
-                }
+                var var625: LevelMap = (this._level == null ? null : this._level.map);
                 var var628: Bool;
                 if (var625 == null) {
                     var628 = true;
                 } else {
-                    var var630: LevelMap;
-                    if (this._level == null) {
-                        var630 = null;
-                    } else {
-                        var630 = this._level.map;
-                    }
+                    var var630: LevelMap = (this._level == null ? null : this._level.map);
                     var var666: LevelMap;
                     var var672: Array<Int>;
                     var var673: Int;
@@ -2500,12 +2345,7 @@ if (var109 <= 0.0) {
                     }
                     if (!var721) {
                         if (null != null) {
-                            var var723: LevelMap;
-                            if (this._level == null) {
-                                var723 = null;
-                            } else {
-                                var723 = this._level.map;
-                            }
+                            var var723: LevelMap = (this._level == null ? null : this._level.map);
                             var var725: Int;
                             var725 = cast(null, Int);
                             var wid18: Int;
@@ -2521,12 +2361,7 @@ if (var109 <= 0.0) {
                                 var734 = var723.fastSpots[var728];
                                 var var743: Bool;
                                 if (var734 != null) {
-                                    var var738: Int;
-                                    if (var725 > 31) {
-                                        var738 = var734.high;
-                                    } else {
-                                        var738 = var734.low;
-                                    }
+                                    var var738: Int = (var725 > 31 ? var734.high : var734.low);
                                     var743 = var738 & 1 << var725 != 0;
                                 } else {
                                     var743 = false;
@@ -2542,22 +2377,12 @@ if (var109 <= 0.0) {
                 }
                 var var869: Bool;
                 if (var628) {
-                    var var747: LevelMap;
-                    if (this._level == null) {
-                        var747 = null;
-                    } else {
-                        var747 = this._level.map;
-                    }
+                    var var747: LevelMap = (this._level == null ? null : this._level.map);
                     var var750: Bool;
                     if (var747 == null) {
                         var750 = true;
                     } else {
-                        var var752: LevelMap;
-                        if (this._level == null) {
-                            var752 = null;
-                        } else {
-                            var752 = this._level.map;
-                        }
+                        var var752: LevelMap = (this._level == null ? null : this._level.map);
                         var var788: LevelMap;
                         var var794: Array<Int>;
                         var var795: Int;
@@ -2639,12 +2464,7 @@ if (var109 <= 0.0) {
                         }
                         if (!var843) {
                             if (null != null) {
-                                var var845: LevelMap;
-                                if (this._level == null) {
-                                    var845 = null;
-                                } else {
-                                    var845 = this._level.map;
-                                }
+                                var var845: LevelMap = (this._level == null ? null : this._level.map);
                                 var var847: Int;
                                 var847 = cast(null, Int);
                                 var wid21: Int;
@@ -2660,12 +2480,7 @@ if (var109 <= 0.0) {
                                     var856 = var845.fastSpots[var850];
                                     var var865: Bool;
                                     if (var856 != null) {
-                                        var var860: Int;
-                                        if (var847 > 31) {
-                                            var860 = var856.high;
-                                        } else {
-                                            var860 = var856.low;
-                                        }
+                                        var var860: Int = (var847 > 31 ? var856.high : var856.low);
                                         var865 = var860 & 1 << var847 != 0;
                                     } else {
                                         var865 = false;
@@ -2735,22 +2550,12 @@ if (var109 <= 0.0) {
                         var var898: Int;
                         var898 = var621 + 1;
                         for (var899 in var616...var898) {
-                            var var901: LevelMap;
-                            if (this._level == null) {
-                                var901 = null;
-                            } else {
-                                var901 = this._level.map;
-                            }
+                            var var901: LevelMap = (this._level == null ? null : this._level.map);
                             var var63: Bool;
                             if (var901 == null) {
                                 var63 = true;
                             } else {
-                                var var904: LevelMap;
-                                if (this._level == null) {
-                                    var904 = null;
-                                } else {
-                                    var904 = this._level.map;
-                                }
+                                var var904: LevelMap = (this._level == null ? null : this._level.map);
                                 var var938: LevelMap;
                                 var var944: Array<Int>;
                                 var var945: Int;
@@ -2832,12 +2637,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var68) {
                                     if (null != null) {
-                                        var var992: LevelMap;
-                                        if (this._level == null) {
-                                            var992 = null;
-                                        } else {
-                                            var992 = this._level.map;
-                                        }
+                                        var var992: LevelMap = (this._level == null ? null : this._level.map);
                                         var var994: Int;
                                         var994 = cast(null, Int);
                                         var wid23: Int;
@@ -2853,12 +2653,7 @@ if (var109 <= 0.0) {
                                             var1003 = var992.fastSpots[var997];
                                             var var1012: Bool;
                                             if (var1003 != null) {
-                                                var var1007: Int;
-                                                if (var994 > 31) {
-                                                    var1007 = var1003.high;
-                                                } else {
-                                                    var1007 = var1003.low;
-                                                }
+                                                var var1007: Int = (var994 > 31 ? var1003.high : var1003.low);
                                                 var1012 = var1007 & 1 << var994 != 0;
                                             } else {
                                                 var1012 = false;
@@ -2888,22 +2683,12 @@ if (var109 <= 0.0) {
                         var var1022: Int;
                         var1022 = var621 + 1;
                         for (var1023 in var616...var1022) {
-                            var var1025: LevelMap;
-                            if (this._level == null) {
-                                var1025 = null;
-                            } else {
-                                var1025 = this._level.map;
-                            }
+                            var var1025: LevelMap = (this._level == null ? null : this._level.map);
                             var var1028: Bool;
                             if (var1025 == null) {
                                 var1028 = true;
                             } else {
-                                var var1030: LevelMap;
-                                if (this._level == null) {
-                                    var1030 = null;
-                                } else {
-                                    var1030 = this._level.map;
-                                }
+                                var var1030: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1066: LevelMap;
                                 var var1072: Array<Int>;
                                 var var1073: Int;
@@ -2985,12 +2770,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var1121) {
                                     if (null != null) {
-                                        var var1123: LevelMap;
-                                        if (this._level == null) {
-                                            var1123 = null;
-                                        } else {
-                                            var1123 = this._level.map;
-                                        }
+                                        var var1123: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1125: Int;
                                         var1125 = cast(null, Int);
                                         var wid26: Int;
@@ -3006,12 +2786,7 @@ if (var109 <= 0.0) {
                                             var1134 = var1123.fastSpots[var1128];
                                             var var1143: Bool;
                                             if (var1134 != null) {
-                                                var var1138: Int;
-                                                if (var1125 > 31) {
-                                                    var1138 = var1134.high;
-                                                } else {
-                                                    var1138 = var1134.low;
-                                                }
+                                                var var1138: Int = (var1125 > 31 ? var1134.high : var1134.low);
                                                 var1143 = var1138 & 1 << var1125 != 0;
                                             } else {
                                                 var1143 = false;
@@ -3091,22 +2866,12 @@ if (var109 <= 0.0) {
                 lastStablePt17 = this.lastStablePt;
                 var var1190: Int;
                 var1190 = this.lastStablePt.cy + 1;
-                var var1192: LevelMap;
-                if (this._level == null) {
-                    var1192 = null;
-                } else {
-                    var1192 = this._level.map;
-                }
+                var var1192: LevelMap = (this._level == null ? null : this._level.map);
                 var var1195: Bool;
                 if (var1192 == null) {
                     var1195 = true;
                 } else {
-                    var var1197: LevelMap;
-                    if (this._level == null) {
-                        var1197 = null;
-                    } else {
-                        var1197 = this._level.map;
-                    }
+                    var var1197: LevelMap = (this._level == null ? null : this._level.map);
                     var var1233: LevelMap;
                     var var1239: Array<Int>;
                     var var1240: Int;
@@ -3188,12 +2953,7 @@ if (var109 <= 0.0) {
                     }
                     if (!var1288) {
                         if (null != null) {
-                            var var1290: LevelMap;
-                            if (this._level == null) {
-                                var1290 = null;
-                            } else {
-                                var1290 = this._level.map;
-                            }
+                            var var1290: LevelMap = (this._level == null ? null : this._level.map);
                             var var1292: Int;
                             var1292 = cast(null, Int);
                             var wid29: Int;
@@ -3209,12 +2969,7 @@ if (var109 <= 0.0) {
                                 var1301 = var1290.fastSpots[var1295];
                                 var var1310: Bool;
                                 if (var1301 != null) {
-                                    var var1305: Int;
-                                    if (var1292 > 31) {
-                                        var1305 = var1301.high;
-                                    } else {
-                                        var1305 = var1301.low;
-                                    }
+                                    var var1305: Int = (var1292 > 31 ? var1301.high : var1301.low);
                                     var1310 = var1305 & 1 << var1292 != 0;
                                 } else {
                                     var1310 = false;
@@ -3230,22 +2985,12 @@ if (var109 <= 0.0) {
                 }
                 var var1436: Bool;
                 if (var1195) {
-                    var var1314: LevelMap;
-                    if (this._level == null) {
-                        var1314 = null;
-                    } else {
-                        var1314 = this._level.map;
-                    }
+                    var var1314: LevelMap = (this._level == null ? null : this._level.map);
                     var var1317: Bool;
                     if (var1314 == null) {
                         var1317 = true;
                     } else {
-                        var var1319: LevelMap;
-                        if (this._level == null) {
-                            var1319 = null;
-                        } else {
-                            var1319 = this._level.map;
-                        }
+                        var var1319: LevelMap = (this._level == null ? null : this._level.map);
                         var var1355: LevelMap;
                         var var1361: Array<Int>;
                         var var1362: Int;
@@ -3327,12 +3072,7 @@ if (var109 <= 0.0) {
                         }
                         if (!var1410) {
                             if (null != null) {
-                                var var1412: LevelMap;
-                                if (this._level == null) {
-                                    var1412 = null;
-                                } else {
-                                    var1412 = this._level.map;
-                                }
+                                var var1412: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1414: Int;
                                 var1414 = cast(null, Int);
                                 var wid32: Int;
@@ -3348,12 +3088,7 @@ if (var109 <= 0.0) {
                                     var1423 = var1412.fastSpots[var1417];
                                     var var1432: Bool;
                                     if (var1423 != null) {
-                                        var var1427: Int;
-                                        if (var1414 > 31) {
-                                            var1427 = var1423.high;
-                                        } else {
-                                            var1427 = var1423.low;
-                                        }
+                                        var var1427: Int = (var1414 > 31 ? var1423.high : var1423.low);
                                         var1432 = var1427 & 1 << var1414 != 0;
                                     } else {
                                         var1432 = false;
@@ -3423,22 +3158,12 @@ if (var109 <= 0.0) {
                         var var1465: Int;
                         var1465 = var1186 + 1;
                         for (var1466 in var1181...var1465) {
-                            var var1468: LevelMap;
-                            if (this._level == null) {
-                                var1468 = null;
-                            } else {
-                                var1468 = this._level.map;
-                            }
+                            var var1468: LevelMap = (this._level == null ? null : this._level.map);
                             var var72: Bool;
                             if (var1468 == null) {
                                 var72 = true;
                             } else {
-                                var var1471: LevelMap;
-                                if (this._level == null) {
-                                    var1471 = null;
-                                } else {
-                                    var1471 = this._level.map;
-                                }
+                                var var1471: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1505: LevelMap;
                                 var var1511: Array<Int>;
                                 var var1512: Int;
@@ -3520,12 +3245,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var77) {
                                     if (null != null) {
-                                        var var1559: LevelMap;
-                                        if (this._level == null) {
-                                            var1559 = null;
-                                        } else {
-                                            var1559 = this._level.map;
-                                        }
+                                        var var1559: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1561: Int;
                                         var1561 = cast(null, Int);
                                         var wid34: Int;
@@ -3541,12 +3261,7 @@ if (var109 <= 0.0) {
                                             var1570 = var1559.fastSpots[var1564];
                                             var var1579: Bool;
                                             if (var1570 != null) {
-                                                var var1574: Int;
-                                                if (var1561 > 31) {
-                                                    var1574 = var1570.high;
-                                                } else {
-                                                    var1574 = var1570.low;
-                                                }
+                                                var var1574: Int = (var1561 > 31 ? var1570.high : var1570.low);
                                                 var1579 = var1574 & 1 << var1561 != 0;
                                             } else {
                                                 var1579 = false;
@@ -3576,22 +3291,12 @@ if (var109 <= 0.0) {
                         var var1589: Int;
                         var1589 = var1186 + 1;
                         for (var1590 in var1181...var1589) {
-                            var var1592: LevelMap;
-                            if (this._level == null) {
-                                var1592 = null;
-                            } else {
-                                var1592 = this._level.map;
-                            }
+                            var var1592: LevelMap = (this._level == null ? null : this._level.map);
                             var var1595: Bool;
                             if (var1592 == null) {
                                 var1595 = true;
                             } else {
-                                var var1597: LevelMap;
-                                if (this._level == null) {
-                                    var1597 = null;
-                                } else {
-                                    var1597 = this._level.map;
-                                }
+                                var var1597: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1633: LevelMap;
                                 var var1639: Array<Int>;
                                 var var1640: Int;
@@ -3673,12 +3378,7 @@ if (var109 <= 0.0) {
                                 }
                                 if (!var1688) {
                                     if (null != null) {
-                                        var var1690: LevelMap;
-                                        if (this._level == null) {
-                                            var1690 = null;
-                                        } else {
-                                            var1690 = this._level.map;
-                                        }
+                                        var var1690: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1692: Int;
                                         var1692 = cast(null, Int);
                                         var wid37: Int;
@@ -3694,12 +3394,7 @@ if (var109 <= 0.0) {
                                             var1701 = var1690.fastSpots[var1695];
                                             var var1710: Bool;
                                             if (var1701 != null) {
-                                                var var1705: Int;
-                                                if (var1692 > 31) {
-                                                    var1705 = var1701.high;
-                                                } else {
-                                                    var1705 = var1701.low;
-                                                }
+                                                var var1705: Int = (var1692 > 31 ? var1701.high : var1701.low);
                                                 var1710 = var1705 & 1 << var1692 != 0;
                                             } else {
                                                 var1710 = false;

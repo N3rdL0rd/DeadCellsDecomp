@@ -253,38 +253,18 @@ class RewardPopup extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var41: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var41 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var41 = hxd.Window.getInstance().get_width();
-        }
+        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackBG2.posChanged = true;
         blackBG2.scaleX = var41;
         var blackBG3: HSprite = this.blackBG;
-        var var47: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var47 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var47 = hxd.Window.getInstance().get_height();
-        }
+        var var47: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackBG3.posChanged = true;
         blackBG3.scaleY = var47;
         var box2: UIBox = this.box;
-        var var55: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var55 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var55 = hxd.Window.getInstance().get_width();
-        }
+        var var55: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var58: Float = var55 * 0.4;
         var var59: Int = Std.int(var58);
-        var var63: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var63 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var63 = hxd.Window.getInstance().get_height();
-        }
+        var var63: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         box2.onResize(var59, Std.int(var63 * 0.4));
         this.title.onResize();
         var title3: Text = this.title;
@@ -372,20 +352,10 @@ class RewardPopup extends Process {
         botLine4.posChanged = true;
         botLine4.y = var246;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var var253: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var253 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var253 = hxd.Window.getInstance().get_width();
-        }
+        var var253: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var box4: UIBox = this.box;
         var var268: Float = var253 - (box4.wid + Std.int(box4.padH * box4.get_pixelScale()) * 2) >> 1;
-        var var273: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var273 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var273 = hxd.Window.getInstance().get_height();
-        }
+        var var273: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var box3: UIBox = this.box;
         var var285: Int = var273 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) >> 1;
         wrapper2.posChanged = true;

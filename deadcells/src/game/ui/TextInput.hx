@@ -37,12 +37,7 @@ class TextInput extends Process {
         super(Main.ME);
         this.from = from;
         this.onValidate = onValidate;
-        var var13: hxd.res.Sound;
-        if (validSfx == null) {
-            var13 = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound);
-        } else {
-            var13 = validSfx;
-        }
+        var var13: hxd.res.Sound = (validSfx == null ? (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound) : validSfx);
         this.validSfx = var13;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);
@@ -121,12 +116,7 @@ class TextInput extends Process {
         this.fb.onAfterReflow = () -> this.textInput.onChange();
         this.fControl = new h2d.Flow(null);
         var var66: Array<Int> = [14];
-        var var176: String;
-        if (validateStr == null) {
-            var176 = GetText.inlineL113(Lang.t, "Valider", null);
-        } else {
-            var176 = validateStr;
-        }
+        var var176: String = (validateStr == null ? GetText.inlineL113(Lang.t, "Valider", null) : validateStr);
         this.clYes = new ControlLabel(var66, var176, null, null, null, null);
         this.fControl.addChild(this.clYes);
         this.clYes.set_enableInteractive(true);
@@ -137,12 +127,7 @@ class TextInput extends Process {
         }
     };
         var var197: Array<Int> = [16];
-        var var202: String;
-        if (cancelStr == null) {
-            var202 = GetText.inlineL113(Lang.t, "Annuler", null);
-        } else {
-            var202 = cancelStr;
-        }
+        var var202: String = (cancelStr == null ? GetText.inlineL113(Lang.t, "Annuler", null) : cancelStr);
         this.clNo = new ControlLabel(var197, var202, null, null, null, null);
         this.fControl.addChild(this.clNo);
         this.clNo.set_enableInteractive(true);
@@ -172,22 +157,12 @@ class TextInput extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var var235: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var235 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var235 = hxd.Window.getInstance().get_height();
-        }
+        var var235: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.posChanged = true;
         fb2.y = y2 + var235;
         var tw2: Tweenie = this.tw;
         var var80: (Void -> Dynamic) = () -> this.fb.y;
-        var var81: (Void -> Float);
-        if (var80 == null) {
-            var81 = null;
-        } else {
-            var81 = () -> cast(var80(), Float);
-        }
+        var var81: (Void -> Float) = (var80 == null ? null : () -> cast(var80(), Float));
         var var82: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -196,12 +171,7 @@ class TextInput extends Process {
         var var83: ((Float) -> Void);
         var83 = var82;
         var fbY: Float = this.fb.y;
-        var var245: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var245 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var245 = hxd.Window.getInstance().get_height();
-        }
+        var var245: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = Tweenie.inlineL357(tw2, var81, var83, null, fbY - var245, 200.0);
     }
 
@@ -224,21 +194,11 @@ class TextInput extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var31: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var31 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var31 = hxd.Window.getInstance().get_width();
-        }
+        var var31: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackBG2.posChanged = true;
         blackBG2.scaleX = var31;
         var blackBG3: HSprite = this.blackBG;
-        var var37: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var37 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var37 = hxd.Window.getInstance().get_height();
-        }
+        var var37: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackBG3.posChanged = true;
         blackBG3.scaleY = var37;
         this.text.onResize();
@@ -255,37 +215,17 @@ class TextInput extends Process {
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var var60: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var60 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var60 = hxd.Window.getInstance().get_width();
-        }
+        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var60 * 0.5)));
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
-        var var72: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var72 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var72 = hxd.Window.getInstance().get_height();
-        }
+        var var72: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb4.set_minHeight(fb5.set_maxHeight(Std.int(var72 * 0.4)));
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
-        var var85: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var85 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var85 = hxd.Window.getInstance().get_width();
-        }
+        var var85: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var91: Float = var85 - this.fb.get_outerWidth() >> 1;
-        var var96: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var96 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var96 = hxd.Window.getInstance().get_height();
-        }
+        var var96: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var100: Int = var96 - this.fb.get_outerHeight();
         fb6.posChanged = true;
         fb6.x = var91;
@@ -306,24 +246,14 @@ class TextInput extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
+        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
         var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
         var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.fb.y;
-        var var45: (Void -> Float);
-        if (var44 == null) {
-            var45 = null;
-        } else {
-            var45 = () -> cast(var44(), Float);
-        }
+        var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
         var var46: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -332,12 +262,7 @@ class TextInput extends Process {
         var var47: ((Float) -> Void);
         var47 = var46;
         var fbY: Float = this.fb.y;
-        var var51: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var51 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var51 = hxd.Window.getInstance().get_height();
-        }
+        var var51: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         _tween = Tweenie.inlineL357(tw3, var45, var47, null, fbY + var51, 200.0);
         var cd2: Cooldown = this.cd;
         var var60: Float = 0.2 * this.cd.baseFps;

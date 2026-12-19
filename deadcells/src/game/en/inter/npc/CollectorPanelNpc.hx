@@ -25,34 +25,19 @@ class CollectorPanelNpc extends en.inter.Npc {
             if (e._level == null) {
                 var12 = null;
             } else {
-                var var13: LevelMap;
-                if (e._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = e._level.map;
-                }
+                var var13: LevelMap = (e._level == null ? null : e._level.map);
                 var12 = var13.getRoomAt(e.cx, e.cy);
             }
             var var14: Room;
             if (this._level == null) {
                 var14 = null;
             } else {
-                var var35: LevelMap;
-                if (this._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = this._level.map;
-                }
+                var var35: LevelMap = (this._level == null ? null : this._level.map);
                 var14 = var35.getRoomAt(this.cx, this.cy);
             }
             if (var12 == var14 && !e.broken) {
                 if (wantOpen && e._closed) {
-                    var var40: Int;
-                    if (e == null) {
-                        var40 = this.dir;
-                    } else {
-                        var40 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var40: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     e.open(var40, null, null);
                     break;
                 }

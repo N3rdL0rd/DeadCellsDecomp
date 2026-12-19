@@ -81,12 +81,7 @@ class Elevator extends en.Interactive {
         this.isAlwaysUpdated = true;
         this.radius = this.cWid * 0.35 * 24.0;
         this.hei = this.radius * 2.0;
-        var var89: Int;
-        if (initAtTop) {
-            var89 = this.yTop;
-        } else {
-            var89 = this.yBottom;
-        }
+        var var89: Int = (initAtTop ? this.yTop : this.yBottom);
         this.cy = var89;
         this.lastCy = this.cy;
         this.ty = (this.cy + 1) * 24;
@@ -621,33 +616,18 @@ class Elevator extends en.Interactive {
                 if (Std.is(e, en.Hero)) {
                     var var135: Dynamic;
                     var135 = 25;
-                    var var29: LevelMap;
-                    if (this._level == null) {
-                        var29 = null;
-                    } else {
-                        var29 = this._level.map;
-                    }
+                    var var29: LevelMap = (this._level == null ? null : this._level.map);
                     a = tool.atk.AttackUtils.createFromMob(this, var135, var29.mobDmgTier);
                 } else {
                     var var140: Dynamic;
                     var140 = 500;
-                    var var142: LevelMap;
-                    if (this._level == null) {
-                        var142 = null;
-                    } else {
-                        var142 = this._level.map;
-                    }
+                    var var142: LevelMap = (this._level == null ? null : this._level.map);
                     a = tool.atk.AttackUtils.createFromHero(this, var140, var142.mobDmgTier);
                 }
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    var var148: Int;
-                    if (e == null) {
-                        var148 = this.dir;
-                    } else {
-                        var148 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var148: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var var167: Float;
                     var167 = var148 * (0.4 + Math.random() * 0.09999999999999998);
                     e.bump(var167, 0.0, null);
@@ -666,7 +646,6 @@ class Elevator extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var oldY: Float;
         var var9: Bool;
         var var111: Float;
         var e: h2d.SpriteBatch.BatchElement;
@@ -690,11 +669,7 @@ class Elevator extends en.Interactive {
         var ftime4: Float;
         var var247: Float;
         var var249: Float;
-        if (this.spr != null) {
-            oldY = this.spr.y;
-        } else {
-            oldY = (this.cy + this.yr) * 24.0;
-        }
+        var oldY: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         super.postUpdate();
         var viewport2: Viewport = this._level.viewport;
         var chainsCullingBound2: h2d.col.Bounds = this.chainsCullingBound;
@@ -879,12 +854,7 @@ class Elevator extends en.Interactive {
             var cWid2: Int = this.cWid;
             for (d in 0...cWid2) {
                 cx = this.cx - Std.int(this.cWid * 0.5) + d;
-                var var38: LevelMap;
-                if (this._level == null) {
-                    var38 = null;
-                } else {
-                    var38 = this._level.map;
-                }
+                var var38: LevelMap = (this._level == null ? null : this._level.map);
                 c = var38.collisions[cx + (this.lastCy + 1) * var38.wid];
                 if (c & 32 != 0 && c & 1 != 0 && c & 256 != 0) {
                     c1 = c & -9;
@@ -899,29 +869,14 @@ class Elevator extends en.Interactive {
                         c = c1;
                     }
                 }
-                var var40: LevelMap;
-                if (this._level == null) {
-                    var40 = null;
-                } else {
-                    var40 = this._level.map;
-                }
+                var var40: LevelMap = (this._level == null ? null : this._level.map);
                 var40.collisions[cx + (this.lastCy + 1) * var40.wid] = c;
-                var var278: LevelMap;
-                if (this._level == null) {
-                    var278 = null;
-                } else {
-                    var278 = this._level.map;
-                }
+                var var278: LevelMap = (this._level == null ? null : this._level.map);
                 var groundYr2: Array<Float>;
                 groundYr2 = var278.groundYr;
                 var lastCy2: Int;
                 lastCy2 = this.lastCy;
-                var var282: LevelMap;
-                if (this._level == null) {
-                    var282 = null;
-                } else {
-                    var282 = this._level.map;
-                }
+                var var282: LevelMap = (this._level == null ? null : this._level.map);
                 var var286: Int;
                 var286 = cx + lastCy2 * var282.wid;
                 groundYr2[var286] = 1.0;
@@ -973,12 +928,7 @@ class Elevator extends en.Interactive {
         var cWid3: Int = this.cWid;
         for (d in 0...cWid3) {
             cx = this.cx - Std.int(this.cWid * 0.5) + d;
-            var var401: LevelMap;
-            if (this._level == null) {
-                var401 = null;
-            } else {
-                var401 = this._level.map;
-            }
+            var var401: LevelMap = (this._level == null ? null : this._level.map);
             c = var401.collisions[cx + (this.cy + 1) * var401.wid];
             if (c & 1 == 0 || c & 8 != 0) {
                 c1 = c | 2;
@@ -993,29 +943,14 @@ class Elevator extends en.Interactive {
                     c = c1;
                 }
             }
-            var var432: LevelMap;
-            if (this._level == null) {
-                var432 = null;
-            } else {
-                var432 = this._level.map;
-            }
+            var var432: LevelMap = (this._level == null ? null : this._level.map);
             var432.collisions[cx + (this.cy + 1) * var432.wid] = c;
-            var var446: LevelMap;
-            if (this._level == null) {
-                var446 = null;
-            } else {
-                var446 = this._level.map;
-            }
+            var var446: LevelMap = (this._level == null ? null : this._level.map);
             var groundYr3: Array<Float>;
             groundYr3 = var446.groundYr;
             var cy2: Int;
             cy2 = this.cy;
-            var var451: LevelMap;
-            if (this._level == null) {
-                var451 = null;
-            } else {
-                var451 = this._level.map;
-            }
+            var var451: LevelMap = (this._level == null ? null : this._level.map);
             var var455: Int;
             var455 = cx + cy2 * var451.wid;
             groundYr3[var455] = this.yr;

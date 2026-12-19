@@ -48,12 +48,7 @@ class PrisonCourtyard extends level.LevelStruct {
         var e: RoomNode = super.createExit("T_PrisonDepths", null, null, null).branchBetween("cliff", "eRoof", null, null);
         super.createNode("WallJumpGate", null, null, null).addBefore(e, null);
         var userStory: tool.StoryManager = this.user.story;
-        var var215: Null<Int>;
-        if (userStory.counters.exists("greenhouseReached")) {
-            var215 = userStory.counters.get("greenhouseReached");
-        } else {
-            var215 = 0;
-        }
+        var var215: Null<Int> = (userStory.counters.exists("greenhouseReached") ? userStory.counters.get("greenhouseReached") : 0);
         var hasFlag: Bool = var215 == 1;
         var var34: Bool = tool.DLC.installMaskCacheDirty;
         if (var34) {
@@ -218,12 +213,7 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         var nodes: Array<RoomNode> = var184;
-        var var31: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var31 = null;
-        } else {
-            var31 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var31: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         nodes.sort(var31);
         for (n in nodes) {
             if (n.spawnDistance > 1 && n.parent != null && n.calcTypeDistance("Teleport", true) > 2) {

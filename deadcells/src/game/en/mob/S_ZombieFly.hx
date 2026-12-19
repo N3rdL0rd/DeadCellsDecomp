@@ -205,12 +205,7 @@ class S_ZombieFly extends en.Mob {
                 if (this.cd.fastCheck.exists(559939584)) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var var104: Float;
-                    if (aTarget5 == null) {
-                        var104 = 0.0;
-                    } else {
-                        var104 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                    }
+                    var var104: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                     a = 3.14 + var104 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     d = (4.0 + Math.random() * 3.0) * 24.0;
                     var moveSpeedMul: Float;

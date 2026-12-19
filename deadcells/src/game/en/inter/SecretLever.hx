@@ -92,20 +92,10 @@ class SecretLever extends en.Interactive {
         this.outlineDummy.alpha = 0.0;
         var outlineDummy2: HSprite = this.outlineDummy;
         outlineDummy2.posChanged = true;
-        var var67: Float;
-        if (this.spr != null) {
-            var67 = this.spr.x;
-        } else {
-            var67 = (this.cx + this.xr) * 24.0;
-        }
+        var var67: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         outlineDummy2.x = var67;
         outlineDummy2.posChanged = true;
-        var var74: Float;
-        if (this.spr != null) {
-            var74 = this.spr.y;
-        } else {
-            var74 = (this.cy + this.yr) * 24.0;
-        }
+        var var74: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         outlineDummy2.y = var74 + 12.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
@@ -223,19 +213,9 @@ class SecretLever extends en.Interactive {
         rune2.posChanged = true;
         rune2.scaleY = runeScale2;
         var rune3: HSprite = this.rune;
-        var var50: Float;
-        if (this.spr != null) {
-            var50 = this.spr.x;
-        } else {
-            var50 = (this.cx + this.xr) * 24.0;
-        }
+        var var50: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var60: Float = var50 + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
-        var var63: Float;
-        if (this.spr != null) {
-            var63 = this.spr.y;
-        } else {
-            var63 = (this.cy + this.yr) * 24.0;
-        }
+        var var63: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var var79: Float = var63 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
         rune3.posChanged = true;
         rune3.x = var60;
@@ -276,12 +256,7 @@ class SecretLever extends en.Interactive {
                     }
                     var var181: Float;
                     var181 = 1.0 - var149 / max;
-                    var var182: Float;
-                    if (var181 < int2) {
-                        var182 = int2;
-                    } else {
-                        var182 = var181;
-                    }
+                    var var182: Float = (var181 < int2 ? int2 : var181);
                     this.int = var182;
                 }
             }

@@ -130,12 +130,7 @@ class PrisonRoof extends level.LevelStruct {
         if (this.exitInBranch) {
             super.createNode("Combat", null, null, null).addBefore(null, "innerExit");
         }
-        var exit: RoomNode;
-        if (this.exitInBranch) {
-            exit = super.getId("innerExit");
-        } else {
-            exit = null;
-        }
+        var exit: RoomNode = (this.exitInBranch ? super.getId("innerExit") : null);
         var ends: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var180 in branchEnds) {
             if (!var180.hasParent(exit, true)) {

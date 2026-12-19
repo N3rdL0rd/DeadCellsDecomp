@@ -240,12 +240,7 @@ class BubbleShieldPower extends Power {
         for (i1 in 0...n) {
             var a: Float;
             a = 6.28 * i1 / n + rnd(0.0, 0.2, true);
-            var t: tool.FxTileCache.FxTile;
-            if (irnd(0, 4) == 0) {
-                t = _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)];
-            } else {
-                t = _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)];
-            }
+            var t: tool.FxTileCache.FxTile = (irnd(0, 4) == 0 ? _assetsTiles._fxHollowFace[Std.random(_assetsTiles._fxHollowFace.length)] : _assetsTiles._fxFace[Std.random(_assetsTiles._fxFace.length)]);
             var p: HParticle;
             p = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
             var var203: Float;
@@ -609,12 +604,7 @@ class BubbleShieldPower extends Power {
             p = fx.allocTop(var96, x + var277 * r1, y + var98 * r1, (null : { var __alloc: Int; }));
             var var286: Int;
             var286 = irnd(0, 2);
-            var var288: Int;
-            if (var286 == 0) {
-                var288 = c0;
-            } else {
-                var288 = c1;
-            }
+            var var288: Int = (var286 == 0 ? c0 : c1);
             var var292: Float;
             var292 = 16777215 >>> 16;
             var var99: Float;
@@ -679,12 +669,7 @@ class BubbleShieldPower extends Power {
                 p = fx.allocTop(var389, x + var399 * r, y + var402 * r, (null : { var __alloc: Int; }));
                 var var411: Int;
                 var411 = irnd(0, 2);
-                var var413: Int;
-                if (var411 == 0) {
-                    var413 = c01;
-                } else {
-                    var413 = c1;
-                }
+                var var413: Int = (var411 == 0 ? c01 : c1);
                 var var417: Float;
                 var417 = 16777215 >>> 16;
                 var var420: Float;
@@ -3164,12 +3149,7 @@ class BubbleShieldPower extends Power {
                                 if (var153 != String) {
                                     secPerStreak = 0.0;
                                 } else {
-                                    var var13: String;
-                                    if (propsDuration == null) {
-                                        var13 = null;
-                                    } else {
-                                        var13 = Std.string(propsDuration);
-                                    }
+                                    var var13: String = (propsDuration == null ? null : Std.string(propsDuration));
                                     secPerStreak = cast(Std.parseInt("0x" + var13.substr(1, 999)), Int);
                                 }
                             } else {
@@ -3190,12 +3170,7 @@ class BubbleShieldPower extends Power {
                                         }
                                         var var2784: Float;
                                         var2784 = var2757 * var2766;
-                                        var var2797: Float;
-                                        if (Type.typeof(var156[0]) == Type.ValueType.TInt) {
-                                            var2797 = Std.int((var2784 > 0.0 ? var2784 + 0.5 : (var2784 < 0.0 ? var2784 - 0.5 : 0.0)));
-                                        } else {
-                                            var2797 = var2784;
-                                        }
+                                        var var2797: Float = (Type.typeof(var156[0]) == Type.ValueType.TInt ? Std.int((var2784 > 0.0 ? var2784 + 0.5 : (var2784 < 0.0 ? var2784 - 0.5 : 0.0))) : var2784);
                                         secPerStreak = var2797;
                                     } else {
                                         secPerStreak = var156[0];

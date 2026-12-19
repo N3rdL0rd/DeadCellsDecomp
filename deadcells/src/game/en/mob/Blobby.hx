@@ -1096,14 +1096,9 @@ class Blobby extends en.Mob {
         return;
     };
         var var30: (Void -> ((Entity, tool.atk.AttackData) -> Void)) = () -> {
-        var ang: Float;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         var dir2: Int = this.dir;
-        if (dir2 == 1) {
-            ang = -cast(inf2.props.ang, Float);
-        } else {
-            ang = 3.14 + cast(inf2.props.ang, Float);
-        }
+        var ang: Float = (dir2 == 1 ? -cast(inf2.props.ang, Float) : 3.14 + cast(inf2.props.ang, Float));
         var b: en.bu.BlobbySpit = new en.bu.BlobbySpit(this, a, ang, cast(inf2.props.speed, Float), inf2.sfxHit);
         b.init();
         b.setPosPixel(this.get_shootX(), this.get_shootY());
@@ -1158,30 +1153,15 @@ class Blobby extends en.Mob {
         if (var62 && !this.cd._hasSetF(1952448512, (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps, false)) {
             var rearX: Float = (this.cx + this.xr) * 24.0 + this.dir * (this.radius + 24.0 * (0.3 + Math.random() * 0.2));
             var frontX: Float = (this.cx + this.xr) * 24.0 - this.dir * (this.radius * 1.5 + 24.0 * (0.3 + Math.random() * 1.5));
-            var minX: Float;
-            if (rearX < frontX) {
-                minX = rearX;
-            } else {
-                minX = frontX;
-            }
-            var maxX: Float;
-            if (frontX < rearX) {
-                maxX = rearX;
-            } else {
-                maxX = frontX;
-            }
+            var minX: Float = (rearX < frontX ? rearX : frontX);
+            var maxX: Float = (frontX < rearX ? rearX : frontX);
             var x: Float = minX;
             while (maxX >= x) {
                 var y: Float;
                 y = (this.cy + this.yr) * 24.0;
                 var caseX: Int;
                 caseX = Std.int(x / 24.0);
-                var var29: LevelMap;
-                if (this._level == null) {
-                    var29 = null;
-                } else {
-                    var29 = this._level.map;
-                }
+                var var29: LevelMap = (this._level == null ? null : this._level.map);
                 var cy2: Int;
                 cy2 = this.cy;
                 var var31: Int;
@@ -1196,12 +1176,7 @@ class Blobby extends en.Mob {
                 }
                 var var193: Bool;
                 if (!var135) {
-                    var var33: LevelMap;
-                    if (this._level == null) {
-                        var33 = null;
-                    } else {
-                        var33 = this._level.map;
-                    }
+                    var var33: LevelMap = (this._level == null ? null : this._level.map);
                     var31 = this.cy;
                     var31 = this.cy + 1;
                     if (caseX >= 0 && caseX < var33.wid && var31 >= 0 && var31 < var33.hei) {
@@ -1237,12 +1212,7 @@ class Blobby extends en.Mob {
                         var var41: SpotFlags;
                         var41 = map2.fastSpots[var200];
                         if (var41 != null) {
-                            var var208: Int;
-                            if (31 < 5) {
-                                var208 = var41.high;
-                            } else {
-                                var208 = var41.low;
-                            }
+                            var var208: Int = (31 < 5 ? var41.high : var41.low);
                             var40 = var208 & 1 << 5 != 0;
                         } else {
                             var40 = false;
@@ -1270,19 +1240,9 @@ class Blobby extends en.Mob {
         }
         var var296: Bool;
         if (this._level != null) {
-            var var237: LevelMap;
-            if (this._level == null) {
-                var237 = null;
-            } else {
-                var237 = this._level.map;
-            }
+            var var237: LevelMap = (this._level == null ? null : this._level.map);
             if (var237 != null) {
-                var var240: LevelMap;
-                if (this._level == null) {
-                    var240 = null;
-                } else {
-                    var240 = this._level.map;
-                }
+                var var240: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var245: Int;
@@ -1293,12 +1253,7 @@ class Blobby extends en.Mob {
                 if (cx2 < 0 || cx2 >= var240.wid || var245 < 0 || var245 >= var240.hei || var240.collisions[cx2 + var245 * var240.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var265: LevelMap;
-                    if (this._level == null) {
-                        var265 = null;
-                    } else {
-                        var265 = this._level.map;
-                    }
+                    var var265: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var265.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1380,12 +1335,7 @@ class Blobby extends en.Mob {
         (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).setAffectS(5, (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).charge + (switch (inf) { case __ClosureCtx_12355.Ctx(__param, _, _): __param; }).lockAiAfter);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).tw;
         var var11: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
-        var var12: (Void -> Float);
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
+        var var12: (Void -> Float) = (var11 == null ? null : () -> cast(var11(), Float));
         var var13: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float);
         var var14: ((Float) -> Void);
         var14 = var13;
@@ -1440,12 +1390,7 @@ class Blobby extends en.Mob {
                 item2 = var101.item;
                 var var105: en.mob.Blobby;
                 var105 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
-                var var22: LevelMap;
-                if (var105._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map;
-                }
+                var var22: LevelMap = (var105._level == null ? null : (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map);
                 var wid2: Int;
                 wid2 = var22.wid;
                 var var110: Int;
@@ -1459,12 +1404,7 @@ class Blobby extends en.Mob {
                     var var29: SpotFlags;
                     var29 = var22.fastSpots[var110];
                     if (var29 != null) {
-                        var var118: Int;
-                        if (31 < 17) {
-                            var118 = var29.high;
-                        } else {
-                            var118 = var29.low;
-                        }
+                        var var118: Int = (31 < 17 ? var29.high : var29.low);
                         var28 = var118 & 1 << 17 != 0;
                     } else {
                         var28 = false;
@@ -1474,12 +1414,7 @@ class Blobby extends en.Mob {
                 if (!var28) {
                     var var123: en.mob.Blobby;
                     var123 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
-                    var var27: LevelMap;
-                    if (var123._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map;
-                    }
+                    var var27: LevelMap = (var123._level == null ? null : (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map);
                     var x2: Int;
                     x2 = item2.x;
                     var y2: Int;
@@ -1502,12 +1437,7 @@ class Blobby extends en.Mob {
                 if (var142) {
                     var var143: en.mob.Blobby;
                     var143 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
-                    var var145: LevelMap;
-                    if (var143._level == null) {
-                        var145 = null;
-                    } else {
-                        var145 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map;
-                    }
+                    var var145: LevelMap = (var143._level == null ? null : (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y3: Int;
@@ -1528,12 +1458,7 @@ class Blobby extends en.Mob {
                 if (var166) {
                     var var167: en.mob.Blobby;
                     var167 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
-                    var var169: LevelMap;
-                    if (var167._level == null) {
-                        var169 = null;
-                    } else {
-                        var169 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map;
-                    }
+                    var var169: LevelMap = (var167._level == null ? null : (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var y4: Int;
@@ -1576,12 +1501,7 @@ class Blobby extends en.Mob {
                 item5 = var207.item;
                 var var212: en.mob.Blobby;
                 var212 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; });
-                var var214: LevelMap;
-                if (var212._level == null) {
-                    var214 = null;
-                } else {
-                    var214 = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map;
-                }
+                var var214: LevelMap = (var212._level == null ? null : (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._level.map);
                 var y5: Int;
                 y5 = item5.y;
                 var var221: Int;
@@ -1639,22 +1559,12 @@ class Blobby extends en.Mob {
                 aTarget3 = var274.aTarget;
                 var var276: Int;
                 var276 = var274.aTarget.cy;
-                var var278: LevelMap;
-                if (var269._level == null) {
-                    var278 = null;
-                } else {
-                    var278 = var269._level.map;
-                }
+                var var278: LevelMap = (var269._level == null ? null : var269._level.map);
                 var var281: Bool;
                 if (var278 == null) {
                     var281 = true;
                 } else {
-                    var var283: LevelMap;
-                    if (var269._level == null) {
-                        var283 = null;
-                    } else {
-                        var283 = var269._level.map;
-                    }
+                    var var283: LevelMap = (var269._level == null ? null : var269._level.map);
                     var var319: LevelMap;
                     var var325: Array<Int>;
                     var var326: Int;
@@ -1736,12 +1646,7 @@ class Blobby extends en.Mob {
                     }
                     if (!var372) {
                         if (null != null) {
-                            var var374: LevelMap;
-                            if (var269._level == null) {
-                                var374 = null;
-                            } else {
-                                var374 = var269._level.map;
-                            }
+                            var var374: LevelMap = (var269._level == null ? null : var269._level.map);
                             var var376: Int;
                             var376 = cast(null, Int);
                             var wid10: Int;
@@ -1757,12 +1662,7 @@ class Blobby extends en.Mob {
                                 var385 = var374.fastSpots[var379];
                                 var var394: Bool;
                                 if (var385 != null) {
-                                    var var389: Int;
-                                    if (var376 > 31) {
-                                        var389 = var385.high;
-                                    } else {
-                                        var389 = var385.low;
-                                    }
+                                    var var389: Int = (var376 > 31 ? var385.high : var385.low);
                                     var394 = var389 & 1 << var376 != 0;
                                 } else {
                                     var394 = false;
@@ -1778,22 +1678,12 @@ class Blobby extends en.Mob {
                 }
                 var var520: Bool;
                 if (var281) {
-                    var var398: LevelMap;
-                    if (var269._level == null) {
-                        var398 = null;
-                    } else {
-                        var398 = var269._level.map;
-                    }
+                    var var398: LevelMap = (var269._level == null ? null : var269._level.map);
                     var var401: Bool;
                     if (var398 == null) {
                         var401 = true;
                     } else {
-                        var var403: LevelMap;
-                        if (var269._level == null) {
-                            var403 = null;
-                        } else {
-                            var403 = var269._level.map;
-                        }
+                        var var403: LevelMap = (var269._level == null ? null : var269._level.map);
                         var var439: LevelMap;
                         var var445: Array<Int>;
                         var var446: Int;
@@ -1875,12 +1765,7 @@ class Blobby extends en.Mob {
                         }
                         if (!var494) {
                             if (null != null) {
-                                var var496: LevelMap;
-                                if (var269._level == null) {
-                                    var496 = null;
-                                } else {
-                                    var496 = var269._level.map;
-                                }
+                                var var496: LevelMap = (var269._level == null ? null : var269._level.map);
                                 var var498: Int;
                                 var498 = cast(null, Int);
                                 var wid13: Int;
@@ -1896,12 +1781,7 @@ class Blobby extends en.Mob {
                                     var507 = var496.fastSpots[var501];
                                     var var516: Bool;
                                     if (var507 != null) {
-                                        var var511: Int;
-                                        if (var498 > 31) {
-                                            var511 = var507.high;
-                                        } else {
-                                            var511 = var507.low;
-                                        }
+                                        var var511: Int = (var498 > 31 ? var507.high : var507.low);
                                         var516 = var511 & 1 << var498 != 0;
                                     } else {
                                         var516 = false;
@@ -1971,22 +1851,12 @@ class Blobby extends en.Mob {
                         var var53: Int;
                         var53 = var273 + 1;
                         for (var542 in var270...var53) {
-                            var var544: LevelMap;
-                            if (var269._level == null) {
-                                var544 = null;
-                            } else {
-                                var544 = var269._level.map;
-                            }
+                            var var544: LevelMap = (var269._level == null ? null : var269._level.map);
                             var var52: Bool;
                             if (var544 == null) {
                                 var52 = true;
                             } else {
-                                var var547: LevelMap;
-                                if (var269._level == null) {
-                                    var547 = null;
-                                } else {
-                                    var547 = var269._level.map;
-                                }
+                                var var547: LevelMap = (var269._level == null ? null : var269._level.map);
                                 var var580: LevelMap;
                                 var var586: Array<Int>;
                                 var var587: Int;
@@ -2068,12 +1938,7 @@ class Blobby extends en.Mob {
                                 }
                                 if (!var60) {
                                     if (null != null) {
-                                        var var634: LevelMap;
-                                        if (var269._level == null) {
-                                            var634 = null;
-                                        } else {
-                                            var634 = var269._level.map;
-                                        }
+                                        var var634: LevelMap = (var269._level == null ? null : var269._level.map);
                                         var var636: Int;
                                         var636 = cast(null, Int);
                                         var wid15: Int;
@@ -2089,12 +1954,7 @@ class Blobby extends en.Mob {
                                             var645 = var634.fastSpots[var639];
                                             var var654: Bool;
                                             if (var645 != null) {
-                                                var var649: Int;
-                                                if (var636 > 31) {
-                                                    var649 = var645.high;
-                                                } else {
-                                                    var649 = var645.low;
-                                                }
+                                                var var649: Int = (var636 > 31 ? var645.high : var645.low);
                                                 var654 = var649 & 1 << var636 != 0;
                                             } else {
                                                 var654 = false;
@@ -2124,22 +1984,12 @@ class Blobby extends en.Mob {
                         var var664: Int;
                         var664 = var273 + 1;
                         for (var665 in var270...var664) {
-                            var var667: LevelMap;
-                            if (var269._level == null) {
-                                var667 = null;
-                            } else {
-                                var667 = var269._level.map;
-                            }
+                            var var667: LevelMap = (var269._level == null ? null : var269._level.map);
                             var var670: Bool;
                             if (var667 == null) {
                                 var670 = true;
                             } else {
-                                var var672: LevelMap;
-                                if (var269._level == null) {
-                                    var672 = null;
-                                } else {
-                                    var672 = var269._level.map;
-                                }
+                                var var672: LevelMap = (var269._level == null ? null : var269._level.map);
                                 var var708: LevelMap;
                                 var var714: Array<Int>;
                                 var var715: Int;
@@ -2221,12 +2071,7 @@ class Blobby extends en.Mob {
                                 }
                                 if (!var763) {
                                     if (null != null) {
-                                        var var765: LevelMap;
-                                        if (var269._level == null) {
-                                            var765 = null;
-                                        } else {
-                                            var765 = var269._level.map;
-                                        }
+                                        var var765: LevelMap = (var269._level == null ? null : var269._level.map);
                                         var var767: Int;
                                         var767 = cast(null, Int);
                                         var wid18: Int;
@@ -2242,12 +2087,7 @@ class Blobby extends en.Mob {
                                             var776 = var765.fastSpots[var770];
                                             var var785: Bool;
                                             if (var776 != null) {
-                                                var var780: Int;
-                                                if (var767 > 31) {
-                                                    var780 = var776.high;
-                                                } else {
-                                                    var780 = var776.low;
-                                                }
+                                                var var780: Int = (var767 > 31 ? var776.high : var776.low);
                                                 var785 = var780 & 1 << var767 != 0;
                                             } else {
                                                 var785 = false;
@@ -2502,12 +2342,7 @@ class Blobby extends en.Mob {
         fx2.dirtExplosion(var1013 * 24.0, var1021 * 24.0, 3.0, cast(flesh12, Int), cast((switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; })._infos.flesh2, Int), true);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).tw;
         var var81: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY;
-        var var82: (Void -> Float);
-        if (var81 == null) {
-            var82 = null;
-        } else {
-            var82 = () -> cast(var81(), Float);
-        }
+        var var82: (Void -> Float) = (var81 == null ? null : () -> cast(var81(), Float));
         var var83: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_12355.Ctx(_, _, __param): __param; }).sprScaleY = cast(atk, Float);
         var var84: ((Float) -> Void);
         var84 = var83;

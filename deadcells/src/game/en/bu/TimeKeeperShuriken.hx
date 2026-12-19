@@ -81,20 +81,10 @@ class TimeKeeperShuriken extends en.Bullet {
         spr2.rotation = this.angRotation;
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
-        var var64: Float;
-        if (this.spr != null) {
-            var64 = this.spr.x;
-        } else {
-            var64 = (this.cx + this.xr) * 24.0;
-        }
+        var var64: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glow2.x = var64;
         glow2.posChanged = true;
-        var var72: Float;
-        if (this.spr != null) {
-            var72 = this.spr.y;
-        } else {
-            var72 = (this.cy + this.yr) * 24.0;
-        }
+        var var72: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         glow2.y = var72;
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = 0.03 * this.cd.baseFps;
@@ -173,29 +163,14 @@ class TimeKeeperShuriken extends en.Bullet {
                 spLib2 = sp.lib;
                 var spGroupName: String;
                 spGroupName = sp.groupName;
-                var var154: LibGroup;
-                if (spGroupName == null) {
-                    var154 = spLib2.currentGroup;
-                } else {
-                    var154 = spLib2.groups.get(spGroupName);
-                }
+                var var154: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
                 sp.group = var154;
                 var spLib: SpriteLib;
                 spLib = sp.lib;
                 var spGroupName2: String;
                 spGroupName2 = sp.groupName;
-                var var158: LibGroup;
-                if (spGroupName2 == null) {
-                    var158 = spLib.currentGroup;
-                } else {
-                    var158 = spLib.groups.get(spGroupName2);
-                }
-                var var161: FrameData;
-                if (var158 == null) {
-                    var161 = null;
-                } else {
-                    var161 = var158.frames[sprFrame];
-                }
+                var var158: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
+                var var161: FrameData = (var158 == null ? null : var158.frames[sprFrame]);
                 sp.frameData = var161;
                 if (sp.frameData == null) {
                     throw 'Unknown frame: ${sp.groupName}($sprFrame)';

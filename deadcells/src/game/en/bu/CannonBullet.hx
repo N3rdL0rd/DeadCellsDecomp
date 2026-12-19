@@ -213,12 +213,7 @@ class CannonBullet extends en.Bullet {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var42 = false;
                 } else {
-                    var var41: LevelMap;
-                    if (bomb._level == null) {
-                        var41 = null;
-                    } else {
-                        var41 = bomb._level.map;
-                    }
+                    var var41: LevelMap = (bomb._level == null ? null : bomb._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -289,12 +284,7 @@ class CannonBullet extends en.Bullet {
                         var52 = var229;
                         var var53: Int;
                         var53 = var242;
-                        var var245: LevelMap;
-                        if (bomb._level == null) {
-                            var245 = null;
-                        } else {
-                            var245 = bomb._level.map;
-                        }
+                        var var245: LevelMap = (bomb._level == null ? null : bomb._level.map);
                         var var45: LevelMap;
                         var var59: Bool;
                         if (var207 >= 0 && var207 < var245.wid && var220 >= 0 && var220 < var245.hei) {
@@ -364,12 +354,7 @@ class CannonBullet extends en.Bullet {
                         }
                         var var62: Bool;
                         if (!var59) {
-                            var var331: LevelMap;
-                            if (bomb._level == null) {
-                                var331 = null;
-                            } else {
-                                var331 = bomb._level.map;
-                            }
+                            var var331: LevelMap = (bomb._level == null ? null : bomb._level.map);
                             var var333: Int;
                             var333 = cast(null, Int);
                             var wid6: Int;
@@ -384,12 +369,7 @@ class CannonBullet extends en.Bullet {
                                 var var63: SpotFlags;
                                 var63 = var331.fastSpots[var336];
                                 if (var63 != null) {
-                                    var var341: Int;
-                                    if (var333 > 31) {
-                                        var341 = var63.high;
-                                    } else {
-                                        var341 = var63.low;
-                                    }
+                                    var var341: Int = (var333 > 31 ? var63.high : var63.low);
                                     var62 = var341 & 1 << var333 != 0;
                                 } else {
                                     var62 = false;
@@ -400,12 +380,7 @@ class CannonBullet extends en.Bullet {
                         }
                         var var457: Bool;
                         if (var62) {
-                            var var347: LevelMap;
-                            if (bomb._level == null) {
-                                var347 = null;
-                            } else {
-                                var347 = bomb._level.map;
-                            }
+                            var var347: LevelMap = (bomb._level == null ? null : bomb._level.map);
                             var var57: LevelMap;
                             var var66: Bool;
                             if (var229 >= 0 && var229 < var347.wid && var242 >= 0 && var242 < var347.hei) {
@@ -475,12 +450,7 @@ class CannonBullet extends en.Bullet {
                             }
                             var var67: Bool;
                             if (!var66) {
-                                var var438: LevelMap;
-                                if (bomb._level == null) {
-                                    var438 = null;
-                                } else {
-                                    var438 = bomb._level.map;
-                                }
+                                var var438: LevelMap = (bomb._level == null ? null : bomb._level.map);
                                 var var440: Int;
                                 var440 = cast(null, Int);
                                 var wid9: Int;
@@ -495,12 +465,7 @@ class CannonBullet extends en.Bullet {
                                     var var448: SpotFlags;
                                     var448 = var438.fastSpots[var443];
                                     if (var448 != null) {
-                                        var var452: Int;
-                                        if (var440 > 31) {
-                                            var452 = var448.high;
-                                        } else {
-                                            var452 = var448.low;
-                                        }
+                                        var var452: Int = (var440 > 31 ? var448.high : var448.low);
                                         var67 = var452 & 1 << var440 != 0;
                                     } else {
                                         var67 = false;
@@ -560,12 +525,7 @@ class CannonBullet extends en.Bullet {
                                 var var74: Int;
                                 var74 = var52 + 1;
                                 for (var478 in var243...var74) {
-                                    var var480: LevelMap;
-                                    if (bomb._level == null) {
-                                        var480 = null;
-                                    } else {
-                                        var480 = bomb._level.map;
-                                    }
+                                    var var480: LevelMap = (bomb._level == null ? null : bomb._level.map);
                                     var var513: LevelMap;
                                     var var80: Bool;
                                     if (var71 >= 0 && var71 < var480.wid && var478 >= 0 && var478 < var480.hei) {
@@ -635,12 +595,7 @@ class CannonBullet extends en.Bullet {
                                     }
                                     var var82: Bool;
                                     if (!var80) {
-                                        var var567: LevelMap;
-                                        if (bomb._level == null) {
-                                            var567 = null;
-                                        } else {
-                                            var567 = bomb._level.map;
-                                        }
+                                        var var567: LevelMap = (bomb._level == null ? null : bomb._level.map);
                                         var var569: Int;
                                         var569 = cast(null, Int);
                                         var wid11: Int;
@@ -655,12 +610,7 @@ class CannonBullet extends en.Bullet {
                                             var var577: SpotFlags;
                                             var577 = var567.fastSpots[var572];
                                             if (var577 != null) {
-                                                var var581: Int;
-                                                if (var569 > 31) {
-                                                    var581 = var577.high;
-                                                } else {
-                                                    var581 = var577.low;
-                                                }
+                                                var var581: Int = (var569 > 31 ? var577.high : var577.low);
                                                 var82 = var581 & 1 << var569 != 0;
                                             } else {
                                                 var82 = false;
@@ -685,12 +635,7 @@ class CannonBullet extends en.Bullet {
                                 var var593: Int;
                                 var593 = var52 + 1;
                                 for (var594 in var243...var593) {
-                                    var var596: LevelMap;
-                                    if (bomb._level == null) {
-                                        var596 = null;
-                                    } else {
-                                        var596 = bomb._level.map;
-                                    }
+                                    var var596: LevelMap = (bomb._level == null ? null : bomb._level.map);
                                     var var632: LevelMap;
                                     var var687: Bool;
                                     if (var594 >= 0 && var594 < var596.wid && var71 >= 0 && var71 < var596.hei) {
@@ -760,12 +705,7 @@ class CannonBullet extends en.Bullet {
                                     }
                                     var var697: Bool;
                                     if (!var687) {
-                                        var var689: LevelMap;
-                                        if (bomb._level == null) {
-                                            var689 = null;
-                                        } else {
-                                            var689 = bomb._level.map;
-                                        }
+                                        var var689: LevelMap = (bomb._level == null ? null : bomb._level.map);
                                         var var691: Int;
                                         var691 = cast(null, Int);
                                         var wid14: Int;
@@ -780,12 +720,7 @@ class CannonBullet extends en.Bullet {
                                             var var700: SpotFlags;
                                             var700 = var689.fastSpots[var694];
                                             if (var700 != null) {
-                                                var var704: Int;
-                                                if (var691 > 31) {
-                                                    var704 = var700.high;
-                                                } else {
-                                                    var704 = var700.low;
-                                                }
+                                                var var704: Int = (var691 > 31 ? var700.high : var700.low);
                                                 var697 = var704 & 1 << var691 != 0;
                                             } else {
                                                 var697 = false;
@@ -818,12 +753,7 @@ class CannonBullet extends en.Bullet {
                         var716 = var229;
                         var var717: Int;
                         var717 = var242;
-                        var var83: ((Int, Int) -> Bool);
-                        if (false) {
-                            var83 = bomb.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var83 = bomb.isPositionEmpty;
-                        }
+                        var var83: ((Int, Int) -> Bool) = (false ? bomb.isPositionEmptyWithoutOneWay : bomb.isPositionEmpty);
                         if (var83(var207, var220) && var83(var229, var242)) {
                             var var721: Int;
                             var721 = var242 - var220;
@@ -1079,12 +1009,7 @@ class CannonBullet extends en.Bullet {
         super.onStep();
         var var9: Bool;
         if (this.yr > 0.45) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var var15: Int = this.cy + 1;
             var9 = cx2 < 0 || cx2 >= var4.wid || var15 < 0 || var15 >= var4.hei || var4.collisions[cx2 + var15 * var4.wid] & 1 != 0;

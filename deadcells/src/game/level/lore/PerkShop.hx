@@ -169,29 +169,14 @@ class PerkShop extends LoreManager {
                 sLib2 = s.lib;
                 var sGroupName: String;
                 sGroupName = s.groupName;
-                var var17: LibGroup;
-                if (sGroupName == null) {
-                    var17 = sLib2.currentGroup;
-                } else {
-                    var17 = sLib2.groups.get(sGroupName);
-                }
+                var var17: LibGroup = (sGroupName == null ? sLib2.currentGroup : sLib2.groups.get(sGroupName));
                 s.group = var17;
                 var sLib: SpriteLib;
                 sLib = s.lib;
                 var sGroupName2: String;
                 sGroupName2 = s.groupName;
-                var var54: LibGroup;
-                if (sGroupName2 == null) {
-                    var54 = sLib.currentGroup;
-                } else {
-                    var54 = sLib.groups.get(sGroupName2);
-                }
-                var var22: FrameData;
-                if (var54 == null) {
-                    var22 = null;
-                } else {
-                    var22 = var54.frames[size2];
-                }
+                var var54: LibGroup = (sGroupName2 == null ? sLib.currentGroup : sLib.groups.get(sGroupName2));
+                var var22: FrameData = (var54 == null ? null : var54.frames[size2]);
                 s.frameData = var22;
                 if (s.frameData == null) {
                     throw 'Unknown frame: ${s.groupName}($size2)';

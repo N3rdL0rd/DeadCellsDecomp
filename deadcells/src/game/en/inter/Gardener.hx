@@ -14,27 +14,12 @@ class Gardener extends en.Interactive {
     public function new(lvl: pr.Level, x: Int, y: Int) {
         this.hasBeenActivated = false;
         super(lvl, x, y);
-        var var9: User;
-        if (this._level == null) {
-            var9 = null;
-        } else {
-            var9 = this._level.game.user;
-        }
+        var var9: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var9.story;
-        var var11: Null<Int>;
-        if (story2.counters.exists("greenhouseReached")) {
-            var11 = story2.counters.get("greenhouseReached");
-        } else {
-            var11 = 0;
-        }
+        var var11: Null<Int> = (story2.counters.exists("greenhouseReached") ? story2.counters.get("greenhouseReached") : 0);
         var var28: Bool;
         if (var11 == 1) {
-            var var23: User;
-            if (this._level == null) {
-                var23 = null;
-            } else {
-                var23 = this._level.game.user;
-            }
+            var var23: User = (this._level == null ? null : this._level.game.user);
             var28 = var23.itemMeta.hasRevealedItem("RoyalGardener");
         } else {
             var28 = false;
@@ -70,19 +55,9 @@ class Gardener extends en.Interactive {
         HUD.ME.minimap.stopTracking(this);
         var itemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
         var hasBP: Bool = itemMeta.hasUnlockedItem("RoyalGardener") || itemMeta.hasRevealedItem("RoyalGardener");
-        var var28: User;
-        if (this._level == null) {
-            var28 = null;
-        } else {
-            var28 = this._level.game.user;
-        }
+        var var28: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var28.story;
-        var var16: Null<Int>;
-        if (story2.counters.exists("greenhouseReached")) {
-            var16 = story2.counters.get("greenhouseReached");
-        } else {
-            var16 = 0;
-        }
+        var var16: Null<Int> = (story2.counters.exists("greenhouseReached") ? story2.counters.get("greenhouseReached") : 0);
         var reachedGH: Bool = var16 == 1;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();

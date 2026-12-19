@@ -271,12 +271,7 @@ class U28_VacuumCleaner extends en.Mob {
     });
         var var152: Bool = this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize;
         var anim: AnimManager = this.spr.get_anim();
-        var var159: Null<Float>;
-        if (var152) {
-            var159 = cast 1;
-        } else {
-            var159 = 1.5;
-        }
+        var var159: Null<Float> = (var152 ? cast 1 : 1.5);
         anim.registerStateAnim("Walk", 1, var159, this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, null);
         if (this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize) {
@@ -1281,20 +1276,10 @@ class U28_VacuumCleaner extends en.Mob {
             spawnPosX = tcx * 24 + (-spawnRangeRadius + spawnRange * i);
             var spawnPosY: Int;
             spawnPosY = tcy * 24;
-            var var20: LevelMap;
-            if (this._level == null) {
-                var20 = null;
-            } else {
-                var20 = this._level.map;
-            }
+            var var20: LevelMap = (this._level == null ? null : this._level.map);
             var var58: Int;
             var58 = Std.int(spawnPosX / 24.0);
-            var var22: Bool;
-            if (var58 >= 0 && var58 < var20.wid && tcy >= 0 && tcy < var20.hei) {
-                var22 = var20.collisions[var58 + tcy * var20.wid] & 1 != 0;
-            } else {
-                var22 = true;
-            }
+            var var22: Bool = (var58 >= 0 && var58 < var20.wid && tcy >= 0 && tcy < var20.hei ? var20.collisions[var58 + tcy * var20.wid] & 1 != 0 : true);
             if (var22 && this.fxGoldGorger != null) {
                 var fxGoldGorger2: SpriteLib;
                 fxGoldGorger2 = this.fxGoldGorger;
@@ -2004,12 +1989,7 @@ class U28_VacuumCleaner extends en.Mob {
                     move2 = this.move;
                     var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
-                    var var79: Int;
-                    if (aTarget2 == null) {
-                        var79 = this.dir;
-                    } else {
-                        var79 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var79: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var pf2: Platform;
                     pf2 = super.get_pf();
                     move2.goto(aTargetCx - var79 * 2, pf2.walkY);
@@ -2047,19 +2027,9 @@ class U28_VacuumCleaner extends en.Mob {
                     left2 = super.get_pf().left;
                     if (left2 + this.pfEndMinDist >= var136) {
                         if (this._level != null) {
-                            var var142: LevelMap;
-                            if (this._level == null) {
-                                var142 = null;
-                            } else {
-                                var142 = this._level.map;
-                            }
+                            var var142: LevelMap = (this._level == null ? null : this._level.map);
                             if (var142 != null) {
-                                var var145: LevelMap;
-                                if (this._level == null) {
-                                    var145 = null;
-                                } else {
-                                    var145 = this._level.map;
-                                }
+                                var var145: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx2: Int;
                                 cx2 = this.cx;
                                 var var150: Int;
@@ -2070,12 +2040,7 @@ class U28_VacuumCleaner extends en.Mob {
                                 if (cx2 < 0 || cx2 >= var145.wid || var150 < 0 || var150 >= var145.hei || var145.collisions[cx2 + var150 * var145.wid] & 1 != 0) {
                                     var yr2: Float;
                                     yr2 = this.yr;
-                                    var var31: LevelMap;
-                                    if (this._level == null) {
-                                        var31 = null;
-                                    } else {
-                                        var31 = this._level.map;
-                                    }
+                                    var var31: LevelMap = (this._level == null ? null : this._level.map);
                                     var9 = var31.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                     if (yr2 >= var9 && this.dy == 0.0) {
                                         var36 = true;
@@ -2155,19 +2120,9 @@ class U28_VacuumCleaner extends en.Mob {
                     var var43: Bool;
                     if (var42) {
                         if (this._level != null) {
-                            var var267: LevelMap;
-                            if (this._level == null) {
-                                var267 = null;
-                            } else {
-                                var267 = this._level.map;
-                            }
+                            var var267: LevelMap = (this._level == null ? null : this._level.map);
                             if (var267 != null) {
-                                var var270: LevelMap;
-                                if (this._level == null) {
-                                    var270 = null;
-                                } else {
-                                    var270 = this._level.map;
-                                }
+                                var var270: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx3: Int;
                                 cx3 = this.cx;
                                 var var275: Int;
@@ -2178,12 +2133,7 @@ class U28_VacuumCleaner extends en.Mob {
                                 if (cx3 < 0 || cx3 >= var270.wid || var275 < 0 || var275 >= var270.hei || var270.collisions[cx3 + var275 * var270.wid] & 1 != 0) {
                                     var yr3: Float;
                                     yr3 = this.yr;
-                                    var var38: LevelMap;
-                                    if (this._level == null) {
-                                        var38 = null;
-                                    } else {
-                                        var38 = this._level.map;
-                                    }
+                                    var var38: LevelMap = (this._level == null ? null : this._level.map);
                                     var13 = var38.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                     if (yr3 >= var13 && this.dy == 0.0) {
                                         var43 = true;

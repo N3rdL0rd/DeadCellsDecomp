@@ -290,12 +290,7 @@ class RotatingBall extends en.LevelTrap {
                         }
                         var var167: Float;
                         var167 = var143 * var150;
-                        var var181: Float;
-                        if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
-                            var181 = Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0)));
-                        } else {
-                            var181 = var167;
-                        }
+                        var var181: Float = (Type.typeof(var25[0]) == Type.ValueType.TInt ? Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))) : var167);
                         var140 = var181;
                     }
                 } else {
@@ -318,21 +313,11 @@ class RotatingBall extends en.LevelTrap {
                 if (a.isSuccess()) {
                     e1.cancelVelocities();
                     if (Std.is(e1, en.Hero) || Std.is(e1, pow.PolloPower)) {
-                        var hero: en.Hero;
-                        if (Std.is(e1, pow.PolloPower)) {
-                            hero = (cast e1 : pow.PolloPower).pHero;
-                        } else {
-                            hero = (cast e1 : en.Hero);
-                        }
+                        var hero: en.Hero = (Std.is(e1, pow.PolloPower) ? (cast e1 : pow.PolloPower).pHero : (cast e1 : en.Hero));
                         this.onHitHero(hero);
                     }
                     e1.setAffectS(8, 0.15);
-                    var var235: Int;
-                    if (e1 == null) {
-                        var235 = this.dir;
-                    } else {
-                        var235 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var235: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     e1.bump(var235 * 0.35, -0.15, null);
                     if (Std.is(e1, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -387,27 +372,12 @@ class RotatingBall extends en.LevelTrap {
         if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null) {
             var lib3: SpriteLib = ball2.lib;
             var groupName2: String = ball2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             ball2.group = var16;
             var lib2: SpriteLib = ball2.lib;
             var groupName3: String = ball2.groupName;
-            var var50: LibGroup;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
+            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
             ball2.frameData = var21;
             if (ball2.frameData == null) {
                 throw 'Unknown frame: ${ball2.groupName}(${0})';

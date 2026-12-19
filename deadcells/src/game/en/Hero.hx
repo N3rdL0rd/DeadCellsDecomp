@@ -553,12 +553,7 @@ class Hero extends Entity {
     }
 
     public function shouldGetFlawlessAchievement(): Bool {
-        var var4: Null<Bool>;
-        if (this.noDamageDuringBossBattle == null) {
-            var4 = false;
-        } else {
-            var4 = this.noDamageDuringBossBattle;
-        }
+        var var4: Null<Bool> = (this.noDamageDuringBossBattle == null ? false : this.noDamageDuringBossBattle);
         if (cast(var4, Bool)) {
             return !this.inventory.hasAspect();
         }
@@ -583,12 +578,7 @@ class Hero extends Entity {
         this.initSFXArrays();
         this.initSpeechDeck();
         super.init();
-        var var29: LevelMap;
-        if (this._level == null) {
-            var29 = null;
-        } else {
-            var29 = this._level.map;
-        }
+        var var29: LevelMap = (this._level == null ? null : this._level.map);
         var var33: Null<Int> = 3;
         var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var29.infos.flagsProps;
         var var38: Bool;
@@ -656,26 +646,11 @@ class Hero extends Entity {
             this.setAffectS(32, 99999.0);
         }
         this.oldTime = -1.0;
-        var var54: User;
-        if (this._level == null) {
-            var54 = null;
-        } else {
-            var54 = this._level.game.user;
-        }
+        var var54: User = (this._level == null ? null : this._level.game.user);
         if (var54.userStats.bossRushData != null) {
-            var var134: User;
-            if (this._level == null) {
-                var134 = null;
-            } else {
-                var134 = this._level.game.user;
-            }
+            var var134: User = (this._level == null ? null : this._level.game.user);
             var userStatsBossRushData: tool.bossRush.BossRushData = var134.userStats.bossRushData;
-            var var140: User;
-            if (this._level == null) {
-                var140 = null;
-            } else {
-                var140 = this._level.game.user;
-            }
+            var var140: User = (this._level == null ? null : this._level.game.user);
             userStatsBossRushData.giveMissingBlueprints(this, var140.itemMeta);
         }
         this.onSprAlphaChanged = this.onHeroAlphaChanged;
@@ -701,31 +676,11 @@ class Hero extends Entity {
         this.infectionReductionOnMobKill = 1.8;
         this.infectionMax = Std.int(cast 500);
         this.infectionTierCount = Std.int(cast 10);
-        var var3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var3 = null;
-        } else {
-            var3 = Data.truelle.byId.get("InfectionSpeed");
-        }
-        var var10: Array<Float>;
-        if (var3 == null) {
-            var10 = null;
-        } else {
-            var10 = var3.value0;
-        }
+        var var3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("InfectionSpeed"));
+        var var10: Array<Float> = (var3 == null ? null : var3.value0);
         this.infectionSpeedReductions = var10;
-        var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var11 = null;
-        } else {
-            var11 = Data.truelle.byId.get("InfectionSpeed");
-        }
-        var var41: Array<Float>;
-        if (var11 == null) {
-            var41 = null;
-        } else {
-            var41 = var11.value1;
-        }
+        var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("InfectionSpeed"));
+        var var41: Array<Float> = (var11 == null ? null : var11.value1);
         this.infectionSpeedMobLeftPercentages = var41;
         this.homonculusMainColor = 7519055;
         this.perfectKillsCount = Std.int(cast 60);
@@ -968,12 +923,7 @@ class Hero extends Entity {
     public function hasAnySpeedBuff(): Bool {
         var spdComboKills2: Float = this.spdComboKills;
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.get_infos().props;
-        var var13: Float;
-        if (spdComboKills2 >= props2.speedComboMaxMobs) {
-            var13 = 1.0;
-        } else {
-            var13 = (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-        }
+        var var13: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (!(0.0 < var13)) {
             if (this.affects[72].length <= 0) {
                 if (this.affects[69].length <= 0) {
@@ -995,30 +945,10 @@ class Hero extends Entity {
         var highestAffectDurationS2: Float = super.getHighestAffectDurationS(71);
         var highestAffectDurationS3: Float = super.getHighestAffectDurationS(70);
         var activeSkillsManagerSpeedBuffTimeLeftS: Float = this.activeSkillsManager.speedBuffTimeLeftS();
-        var var9: Float;
-        if (activeSkillsManagerSpeedBuffTimeLeftS < highestAffectDurationS3) {
-            var9 = highestAffectDurationS3;
-        } else {
-            var9 = activeSkillsManagerSpeedBuffTimeLeftS;
-        }
-        var var10: Float;
-        if (var9 < highestAffectDurationS2) {
-            var10 = highestAffectDurationS2;
-        } else {
-            var10 = var9;
-        }
-        var var11: Float;
-        if (var10 < highestAffectDurationS) {
-            var11 = highestAffectDurationS;
-        } else {
-            var11 = var10;
-        }
-        var var12: Float;
-        if (var11 < highestAffectDurationS4) {
-            var12 = highestAffectDurationS4;
-        } else {
-            var12 = var11;
-        }
+        var var9: Float = (activeSkillsManagerSpeedBuffTimeLeftS < highestAffectDurationS3 ? highestAffectDurationS3 : activeSkillsManagerSpeedBuffTimeLeftS);
+        var var10: Float = (var9 < highestAffectDurationS2 ? highestAffectDurationS2 : var9);
+        var var11: Float = (var10 < highestAffectDurationS ? highestAffectDurationS : var10);
+        var var12: Float = (var11 < highestAffectDurationS4 ? highestAffectDurationS4 : var11);
         return (var12 < var13 ? var13 : var12);
     }
 
@@ -1096,12 +1026,7 @@ class Hero extends Entity {
 
     public function addInfection(n: Float, notify: Null<Bool> = true, forced: Null<Bool> = false): Void {
         if (cast(forced, Bool) || !(0.0 >= n) && !this._level.game.infection.isLessThanTenPrctMobsLeft) {
-            var var11: User;
-            if (this._level == null) {
-                var11 = null;
-            } else {
-                var11 = this._level.game.user;
-            }
+            var var11: User = (this._level == null ? null : this._level.game.user);
             if (var11.br_hasInfection()) {
                 var var24: Float;
                 var24 = this._level.game.data.heroInfection + n;
@@ -1170,12 +1095,7 @@ class Hero extends Entity {
             var dataKillCount: Int = this._level.game.data.killCount;
             var dataMaxKillCount: Int = this._level.game.data.maxKillCount;
             var gameData2: tool.GameData = this._level.game.data;
-            var var11: Int;
-            if (dataMaxKillCount < dataKillCount) {
-                var11 = dataKillCount;
-            } else {
-                var11 = dataMaxKillCount;
-            }
+            var var11: Int = (dataMaxKillCount < dataKillCount ? dataKillCount : dataMaxKillCount);
             gameData2.maxKillCount = var11;
             var gameHud: HUD = this._level.game.hud;
             var11 = this._level.game.data.killCount;
@@ -1219,12 +1139,7 @@ class Hero extends Entity {
         this.initSpeedComboTimer();
         var spdComboKills2: Float = this.spdComboKills;
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.get_infos().props;
-        var old: Float;
-        if (spdComboKills2 >= props2.speedComboMaxMobs) {
-            old = 1.0;
-        } else {
-            old = (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-        }
+        var old: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var var45: Int = this.spdComboKills + 1;
         var propsSpeedComboMaxMobs: Int = Std.int(this.get_infos().props.speedComboMaxMobs);
         var var12: Int;
@@ -1240,12 +1155,7 @@ class Hero extends Entity {
         this.spdComboKills = var12;
         var spdComboKills3: Float = this.spdComboKills;
         var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.get_infos().props;
-        var var53: Float;
-        if (spdComboKills3 >= props3.speedComboMaxMobs) {
-            var53 = 1.0;
-        } else {
-            var53 = (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-        }
+        var var53: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= this.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (old != var53) {
             this._level.fx.speedComboChange(this, true);
             this.customStatuses.remove("affectSpeedUp");
@@ -1293,12 +1203,7 @@ class Hero extends Entity {
         this.inventory.onReload();
         var caltrops: Array<en.Caltrop> = pr.Level.inlineL41(this._level.entitiesByClass, 62480);
         if (caltrops.length > 0) {
-            var var11: ((Dynamic, Dynamic) -> Int);
-            if (((c1, c2) -> c2.birth - c1.birth) == null) {
-                var11 = null;
-            } else {
-                var11 = (c1, c2) -> c2.birth - c1.birth;
-            }
+            var var11: ((Dynamic, Dynamic) -> Int) = (((c1, c2) -> c2.birth - c1.birth) == null ? null : (c1, c2) -> c2.birth - c1.birth);
             caltrops.sort(var11);
             for (i in 0...caltrops.length) {
                 caltrops[i].birth = 0 - i;
@@ -1640,21 +1545,11 @@ class Hero extends Entity {
         gameData.money += v;
         this.hudSetMoney(this._level.game.data.money);
         if (!noStats) {
-            var var20: User;
-            if (this._level == null) {
-                var20 = null;
-            } else {
-                var20 = this._level.game.user;
-            }
+            var var20: User = (this._level == null ? null : this._level.game.user);
             var userStats2: UserStats = var20.userStats;
             userStats2.goldEarned += v;
         }
-        var var38: User;
-        if (this._level == null) {
-            var38 = null;
-        } else {
-            var38 = this._level.game.user;
-        }
+        var var38: User = (this._level == null ? null : this._level.game.user);
         var38.userStats.checkGreaterQuantityGold();
     }
 
@@ -1671,21 +1566,11 @@ class Hero extends Entity {
         gameData.money -= v;
         this.hudSetMoney(this._level.game.data.money);
         if (!noStats) {
-            var var17: User;
-            if (this._level == null) {
-                var17 = null;
-            } else {
-                var17 = this._level.game.user;
-            }
+            var var17: User = (this._level == null ? null : this._level.game.user);
             var userStats2: UserStats = var17.userStats;
             userStats2.goldSpent += v;
         }
-        var var65: User;
-        if (this._level == null) {
-            var65 = null;
-        } else {
-            var65 = this._level.game.user;
-        }
+        var var65: User = (this._level == null ? null : this._level.game.user);
         var65.userStats.checkGreaterQuantityGold();
     }
 
@@ -1749,22 +1634,12 @@ class Hero extends Entity {
         this.cells += v;
         this.hudSetCells(this.cells);
         if (!noStats) {
-            var var8: User;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.game.user;
-            }
+            var var8: User = (this._level == null ? null : this._level.game.user);
             var userStats2: UserStats = var8.userStats;
             userStats2.cellsEarned += v;
             this._level.game.incrStatsEarnedCells(v);
         }
-        var var20: User;
-        if (this._level == null) {
-            var20 = null;
-        } else {
-            var20 = this._level.game.user;
-        }
+        var var20: User = (this._level == null ? null : this._level.game.user);
         var20.userStats.checkGreaterQuantityCell();
 #if deadcells_windows
         pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.cellCollectEffect);
@@ -1773,31 +1648,16 @@ class Hero extends Entity {
 
     public function substractCells(v: Int, noStats: Bool = false): Void {
         var cells2: Int = this.cells;
-        var var6: Int;
-        if (v < cells2) {
-            var6 = v;
-        } else {
-            var6 = cells2;
-        }
+        var var6: Int = (v < cells2 ? v : cells2);
         v = var6;
         this.cells -= v;
         this.hudSetCells(this.cells);
         if (!noStats) {
-            var var8: User;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.game.user;
-            }
+            var var8: User = (this._level == null ? null : this._level.game.user);
             var userStats2: UserStats = var8.userStats;
             userStats2.cellsSpent += v;
         }
-        var var18: User;
-        if (this._level == null) {
-            var18 = null;
-        } else {
-            var18 = this._level.game.user;
-        }
+        var var18: User = (this._level == null ? null : this._level.game.user);
         var18.userStats.checkGreaterQuantityCell();
     }
 
@@ -2058,12 +1918,7 @@ class Hero extends Entity {
                         break;
                     }
                     mob = var25.next();
-                    var var14: User;
-                    if (this._level == null) {
-                        var14 = null;
-                    } else {
-                        var14 = this._level.game.user;
-                    }
+                    var var14: User = (this._level == null ? null : this._level.game.user);
                     if (mob._infos == null) {
                         mob._infos = Data.mob.byId.get(mob.type);
                     }
@@ -2232,32 +2087,17 @@ class Hero extends Entity {
     }
 
     public function pickBlueprint(k: String): Bool {
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         if (var4.itemMeta.hasRevealedItemOrInCollector(k) || this.hasBlueprint(k)) {
             return false;
         }
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         if (i.hasTag("InstantBlueprint")) {
-            var var17: User;
-            if (this._level == null) {
-                var17 = null;
-            } else {
-                var17 = this._level.game.user;
-            }
+            var var17: User = (this._level == null ? null : this._level.game.user);
             var17.itemMeta.revealItem(k, true);
         } else {
             if (i.hasTag("UnlockOnPick")) {
-                var var26: User;
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.game.user;
-                }
+                var var26: User = (this._level == null ? null : this._level.game.user);
                 var26.itemMeta.unlockItem(k);
             } else {
                 this.blueprints.push(k);
@@ -2429,29 +2269,14 @@ class Hero extends Entity {
     }
 
     public function removeRevealedBlueprints(): Void {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
+        var var2: User = (this._level == null ? null : this._level.game.user);
         if (var2 != null) {
-            var var18: User;
-            if (this._level == null) {
-                var18 = null;
-            } else {
-                var18 = this._level.game.user;
-            }
+            var var18: User = (this._level == null ? null : this._level.game.user);
             if (var18.itemMeta != null) {
                 var bps: Array<String>;
                 bps = cast this.blueprints.copy();
                 for (k in bps) {
-                    var var25: User;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.game.user;
-                    }
+                    var var25: User = (this._level == null ? null : this._level.game.user);
                     if (var25.itemMeta.hasRevealedItem(k)) {
                         this.blueprints.remove(k);
                     }
@@ -2578,21 +2403,11 @@ class Hero extends Entity {
                         }
                     case "STSAltarKey", "STSEliteKey", "STSMerchantKey":
                         if (this.inventory.countItemKind("STSMerchantKey") > 0 && this.inventory.countItemKind("STSEliteKey") > 0 && this.inventory.countItemKind("STSAltarKey") > 0) {
-                            var var23: User;
-                            if (this._level == null) {
-                                var23 = null;
-                            } else {
-                                var23 = this._level.game.user;
-                            }
+                            var var23: User = (this._level == null ? null : this._level.game.user);
                             var hasRevealedItem2: Bool;
                             hasRevealedItem2 = var23.itemMeta.hasRevealedItem("SlayTheSpire");
                             if (!hasRevealedItem2 && !this.hasBlueprint("SlayTheSpire")) {
-                                var var151: User;
-                                if (this._level == null) {
-                                    var151 = null;
-                                } else {
-                                    var151 = this._level.game.user;
-                                }
+                                var var151: User = (this._level == null ? null : this._level.game.user);
                                 var151.itemMeta.unlockItem("SlayTheSpire");
                                 var gameLog: LogManager;
                                 gameLog = this._level.game.log;
@@ -3431,21 +3246,11 @@ this.applyHudLockFade();
                 switch (var6) {
                     case "STSAltarKey", "STSEliteKey", "STSMerchantKey":
                         if (this.inventory.countItemKind("STSMerchantKey") > 0 && this.inventory.countItemKind("STSEliteKey") > 0 && this.inventory.countItemKind("STSAltarKey") > 0) {
-                            var var12: User;
-                            if (this._level == null) {
-                                var12 = null;
-                            } else {
-                                var12 = this._level.game.user;
-                            }
+                            var var12: User = (this._level == null ? null : this._level.game.user);
                             var hasRevealedItem2: Bool;
                             hasRevealedItem2 = var12.itemMeta.hasRevealedItem("SlayTheSpire");
                             if (!hasRevealedItem2 && !this.hasBlueprint("SlayTheSpire")) {
-                                var var61: User;
-                                if (this._level == null) {
-                                    var61 = null;
-                                } else {
-                                    var61 = this._level.game.user;
-                                }
+                                var var61: User = (this._level == null ? null : this._level.game.user);
                                 var61.itemMeta.unlockItem("SlayTheSpire");
                                 this._level.game.log.blueprint("SlayTheSpire", "Enigma", true, false);
                                 this._level.viewport.shakeS(0.4, 0.4, 0.4);
@@ -3642,12 +3447,7 @@ this.applyHudLockFade();
         var br_numGot2: Int;
         var var1428: User;
         if (i.hasAffix("BlueprintOnPick")) {
-            var var7: User;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.game.user;
-            }
+            var var7: User = (this._level == null ? null : this._level.game.user);
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
                 case Weapon(var140):
@@ -5764,20 +5564,10 @@ this.applyHudLockFade();
                 }
                 this.cd._setS(1589641216, 2.0, false);
             }
-            var var425: Entity;
-            if (a.carrier != null) {
-                var425 = a.carrier;
-            } else {
-                var425 = a.source;
-            }
+            var var425: Entity = (a.carrier != null ? a.carrier : a.source);
             if (var425 != null && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !a.hasTag(4)) {
                 f = (a.isSuccess() ? 1.0 : 0.3);
-                var var434: Entity;
-                if (a.carrier != null) {
-                    var434 = a.carrier;
-                } else {
-                    var434 = a.source;
-                }
+                var var434: Entity = (a.carrier != null ? a.carrier : a.source);
                 var var447: Int;
                 var447 = ((this.cx + this.xr) * 24.0 < (var434.cx + var434.xr) * 24.0 ? -1 : 1);
                 var var451: Float;
@@ -5807,12 +5597,7 @@ this.applyHudLockFade();
 
     public function resetKillCount(): Void {
         var var6: Null<Int> = 0;
-        var var10: LevelMap;
-        if (this._level == null) {
-            var10 = null;
-        } else {
-            var10 = this._level.map;
-        }
+        var var10: LevelMap = (this._level == null ? null : this._level.map);
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var10.infos.flagsProps;
         var var12: Bool;
         if (null != null) {
@@ -8347,12 +8132,7 @@ this.applyHudLockFade();
         var any: Bool = false;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32866) : Array<en.inter.BreakableGround>)) {
             if (e.cy == y + 1 && x >= e.cx && e.cx + e.cwid >= x) {
-                var var17: User;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.game.user;
-                }
+                var var17: User = (this._level == null ? null : this._level.game.user);
                 if (var17.itemMeta.hasPermanentItem("BreakableGroundKey")) {
                     any = true;
                     e.kill();
@@ -8811,12 +8591,7 @@ this.applyHudLockFade();
         super.removeAllAffects(22);
         if (this._level.map.infos.id != "T_Queen") {
             var var12: Dynamic = cast 30;
-            var var37: LevelMap;
-            if (this._level == null) {
-                var37 = null;
-            } else {
-                var37 = this._level.map;
-            }
+            var var37: LevelMap = (this._level == null ? null : this._level.map);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, var12, var37.mobDmgTier);
             a.dmgType = DamageType.Fall;
             a.addTag(3);
@@ -8834,7 +8609,6 @@ this.applyHudLockFade();
     }
 
     public function respawnOnLastStable(hasClimbAnim: Bool, immunityS: Float): Void {
-        var var5: LevelMap;
         var var13: LevelMap;
         var var122: Bool;
         var dhAll: Array<tool.DecisionHelper.DecisionElement>;
@@ -8988,11 +8762,7 @@ this.applyHudLockFade();
         var var812: Null<Float>;
         var var821: LevelMap;
         var var850: LevelMap;
-        if (this._level == null) {
-            var5 = null;
-        } else {
-            var5 = this._level.map;
-        }
+        var var5: LevelMap = (this._level == null ? null : this._level.map);
         var lastStablePtCx: Int = this.lastStablePt.cx;
         var lastStablePtCy: Int = this.lastStablePt.cy;
         if (!(lastStablePtCx < 0 || lastStablePtCx >= var5.wid || lastStablePtCy < 0 || lastStablePtCy >= var5.hei || var5.collisions[lastStablePtCx + lastStablePtCy * var5.wid] & 1 != 0)) {
@@ -10315,12 +10085,7 @@ this.applyHudLockFade();
                 if (!parent2.padIsDown(parent2.get_bindings().padA[6]) && !parent2.padIsDown(parent2.get_bindings().padB[6]) && !parent2.padIsDown(parent2.get_bindings().padC[6])) {
                     var var255: Int;
                     var255 = parent2.get_bindings().primary[6];
-                    var var263: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var255 >= 0) {
-                        var263 = hxd.Key.isDown(var255);
-                    } else {
-                        var263 = false;
-                    }
+                    var var263: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var255 >= 0 ? hxd.Key.isDown(var255) : false);
                     var var276: Bool;
                     if (!var263) {
                         var var267: Int;
@@ -10336,12 +10101,7 @@ this.applyHudLockFade();
                     if (!var276) {
                         var var280: Int;
                         var280 = parent2.get_bindings().third[6];
-                        var var290: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var280 >= 0) {
-                            var290 = hxd.Key.isDown(var280);
-                        } else {
-                            var290 = false;
-                        }
+                        var var290: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var280 >= 0 ? hxd.Key.isDown(var280) : false);
                         var291 = var290;
                     } else {
                         var291 = true;
@@ -10379,12 +10139,7 @@ this.applyHudLockFade();
             if (!parent3.padIsDown(parent3.get_bindings().padA[6]) && !parent3.padIsDown(parent3.get_bindings().padB[6]) && !parent3.padIsDown(parent3.get_bindings().padC[6])) {
                 var var366: Int;
                 var366 = parent3.get_bindings().primary[6];
-                var var376: Bool;
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var366 >= 0) {
-                    var376 = hxd.Key.isDown(var366);
-                } else {
-                    var376 = false;
-                }
+                var var376: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var366 >= 0 ? hxd.Key.isDown(var366) : false);
                 var var390: Bool;
                 if (!var376) {
                     var var380: Int;
@@ -10400,12 +10155,7 @@ this.applyHudLockFade();
                 if (!var390) {
                     var var394: Int;
                     var394 = parent3.get_bindings().third[6];
-                    var var50: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var394 >= 0) {
-                        var50 = hxd.Key.isDown(var394);
-                    } else {
-                        var50 = false;
-                    }
+                    var var50: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var394 >= 0 ? hxd.Key.isDown(var394) : false);
                     var404 = var50;
                 } else {
                     var404 = true;
@@ -10455,19 +10205,9 @@ this.applyHudLockFade();
                         }
                         if (var487) {
                             if (this._level != null) {
-                                var var56: LevelMap;
-                                if (this._level == null) {
-                                    var56 = null;
-                                } else {
-                                    var56 = this._level.map;
-                                }
+                                var var56: LevelMap = (this._level == null ? null : this._level.map);
                                 if (var56 != null) {
-                                    var var492: LevelMap;
-                                    if (this._level == null) {
-                                        var492 = null;
-                                    } else {
-                                        var492 = this._level.map;
-                                    }
+                                    var var492: LevelMap = (this._level == null ? null : this._level.map);
                                     var cx13: Int;
                                     cx13 = this.cx;
                                     var var497: Int;
@@ -10478,12 +10218,7 @@ this.applyHudLockFade();
                                     if (cx13 < 0 || cx13 >= var492.wid || var497 < 0 || var497 >= var492.hei || var492.collisions[cx13 + var497 * var492.wid] & 1 != 0) {
                                         var yr3: Float;
                                         yr3 = this.yr;
-                                        var var58: LevelMap;
-                                        if (this._level == null) {
-                                            var58 = null;
-                                        } else {
-                                            var58 = this._level.map;
-                                        }
+                                        var var58: LevelMap = (this._level == null ? null : this._level.map);
                                         var17 = var58.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                         if (yr3 >= var17 && this.dy == 0.0) {
                                             var62 = true;
@@ -10708,12 +10443,7 @@ this.applyHudLockFade();
                                 if (!parent4.padIsPressed(parent4.get_bindings().padA[35]) && !parent4.padIsPressed(parent4.get_bindings().padB[35]) && !parent4.padIsPressed(parent4.get_bindings().padC[35])) {
                                     var var919: Int;
                                     var919 = parent4.get_bindings().primary[35];
-                                    var var929: Bool;
-                                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var919 >= 0) {
-                                        var929 = hxd.Key.isPressed(var919);
-                                    } else {
-                                        var929 = false;
-                                    }
+                                    var var929: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var919 >= 0 ? hxd.Key.isPressed(var919) : false);
                                     var var943: Bool;
                                     if (!var929) {
                                         var var933: Int;
@@ -10766,12 +10496,7 @@ this.applyHudLockFade();
                         if (!parent5.padIsPressed(parent5.get_bindings().padA[6]) && !parent5.padIsPressed(parent5.get_bindings().padB[6]) && !parent5.padIsPressed(parent5.get_bindings().padC[6])) {
                             var var1024: Int;
                             var1024 = parent5.get_bindings().primary[6];
-                            var var1034: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var1024 >= 0) {
-                                var1034 = hxd.Key.isPressed(var1024);
-                            } else {
-                                var1034 = false;
-                            }
+                            var var1034: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var1024 >= 0 ? hxd.Key.isPressed(var1024) : false);
                             var var1048: Bool;
                             if (!var1034) {
                                 var var1038: Int;
@@ -10863,12 +10588,7 @@ this.applyHudLockFade();
                         cd8._setF(-1855979520, 99999.0 * this.cd.baseFps, false);
                         var bpItem: tool.InventItem;
                         bpItem = this.dropAndUpdateItem(this.inventory.getBackpackWeapon());
-                        var var81: User;
-                        if (this._level == null) {
-                            var81 = null;
-                        } else {
-                            var81 = this._level.game.user;
-                        }
+                        var var81: User = (this._level == null ? null : this._level.game.user);
                         if (var81.tutorial.complete("dropBackpack") && this.tutoTip != null) {
                             this.tutoTip.hide();
                         }
@@ -11124,12 +10844,7 @@ this.applyHudLockFade();
         tColor.y = (var33 >> 8 & 255) / 255.0;
         tColor.z = (var33 & 255) / 255.0;
         tColor.w = (var33 >>> 24) / 255.0;
-        var var19: h2d.BlendMode;
-        if (cast(add, Bool)) {
-            var19 = h2d.BlendMode.Add;
-        } else {
-            var19 = h2d.BlendMode.Alpha;
-        }
+        var var19: h2d.BlendMode = (cast(add, Bool) ? h2d.BlendMode.Add : h2d.BlendMode.Alpha);
         t.blendMode = var19;
         t.set_visible(true);
         t.alpha = cast(alpha, Float);
@@ -11174,27 +10889,12 @@ this.applyHudLockFade();
         if (!to.destroyed && to.lib != null && to.groupName != null) {
             var toLib2: SpriteLib = to.lib;
             var toGroupName: String = to.groupName;
-            var var60: LibGroup;
-            if (toGroupName == null) {
-                var60 = toLib2.currentGroup;
-            } else {
-                var60 = toLib2.groups.get(toGroupName);
-            }
+            var var60: LibGroup = (toGroupName == null ? toLib2.currentGroup : toLib2.groups.get(toGroupName));
             to.group = var60;
             var toLib: SpriteLib = to.lib;
             var toGroupName2: String = to.groupName;
-            var var62: LibGroup;
-            if (toGroupName2 == null) {
-                var62 = toLib.currentGroup;
-            } else {
-                var62 = toLib.groups.get(toGroupName2);
-            }
-            var var65: FrameData;
-            if (var62 == null) {
-                var65 = null;
-            } else {
-                var65 = var62.frames[fromFrame];
-            }
+            var var62: LibGroup = (toGroupName2 == null ? toLib.currentGroup : toLib.groups.get(toGroupName2));
+            var var65: FrameData = (var62 == null ? null : var62.frames[fromFrame]);
             to.frameData = var65;
             if (to.frameData == null) {
                 throw 'Unknown frame: ${to.groupName}($fromFrame)';
@@ -11336,19 +11036,9 @@ this.applyHudLockFade();
         if (this.affects[1].length <= 0) {
             var var22: Bool;
             if (this._level != null) {
-                var var8: LevelMap;
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
+                var var8: LevelMap = (this._level == null ? null : this._level.map);
                 if (var8 != null) {
-                    var var41: LevelMap;
-                    if (this._level == null) {
-                        var41 = null;
-                    } else {
-                        var41 = this._level.map;
-                    }
+                    var var41: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var45: Int;
@@ -11359,12 +11049,7 @@ this.applyHudLockFade();
                     if (cx2 < 0 || cx2 >= var41.wid || var45 < 0 || var45 >= var41.hei || var41.collisions[cx2 + var45 * var41.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var12: LevelMap;
-                        if (this._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = this._level.map;
-                        }
+                        var var12: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -11411,19 +11096,9 @@ this.applyHudLockFade();
             var var163: Bool;
             if (this.smallHitbox) {
                 if (this._level != null) {
-                    var var103: LevelMap;
-                    if (this._level == null) {
-                        var103 = null;
-                    } else {
-                        var103 = this._level.map;
-                    }
+                    var var103: LevelMap = (this._level == null ? null : this._level.map);
                     if (var103 != null) {
-                        var var106: LevelMap;
-                        if (this._level == null) {
-                            var106 = null;
-                        } else {
-                            var106 = this._level.map;
-                        }
+                        var var106: LevelMap = (this._level == null ? null : this._level.map);
                         var cx3: Int;
                         cx3 = this.cx;
                         var var111: Int;
@@ -11434,12 +11109,7 @@ this.applyHudLockFade();
                         if (cx3 < 0 || cx3 >= var106.wid || var111 < 0 || var111 >= var106.hei || var106.collisions[cx3 + var111 * var106.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = this.yr;
-                            var var131: LevelMap;
-                            if (this._level == null) {
-                                var131 = null;
-                            } else {
-                                var131 = this._level.map;
-                            }
+                            var var131: LevelMap = (this._level == null ? null : this._level.map);
                             var groundYr2: Float;
                             groundYr2 = var131.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr3 >= groundYr2 && this.dy == 0.0) {
@@ -11705,12 +11375,7 @@ this.applyHudLockFade();
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
             this._level.game.log.text(GetText.inlineL113(Lang.t, "Instinct de l'explorateur", null), null, null, null);
         }
-        var var28: LevelMap;
-        if (this._level == null) {
-            var28 = null;
-        } else {
-            var28 = this._level.map;
-        }
+        var var28: LevelMap = (this._level == null ? null : this._level.map);
         for (r in var28.rooms) {
             r.revealed = true;
         }
@@ -11898,12 +11563,7 @@ this.applyHudLockFade();
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var35 = false;
                     } else {
-                        var var33: LevelMap;
-                        if (this._level == null) {
-                            var33 = null;
-                        } else {
-                            var33 = this._level.map;
-                        }
+                        var var33: LevelMap = (this._level == null ? null : this._level.map);
                         var e1Cx3: Int;
                         e1Cx3 = e1.cx;
                         var e1Cy: Int;
@@ -11974,12 +11634,7 @@ this.applyHudLockFade();
                             var46 = var194;
                             var var47: Int;
                             var47 = var207;
-                            var var210: LevelMap;
-                            if (this._level == null) {
-                                var210 = null;
-                            } else {
-                                var210 = this._level.map;
-                            }
+                            var var210: LevelMap = (this._level == null ? null : this._level.map);
                             var var38: LevelMap;
                             var var248: Array<Int>;
                             var var249: Int;
@@ -12061,12 +11716,7 @@ this.applyHudLockFade();
                             }
                             var var56: Bool;
                             if (!var53) {
-                                var var296: LevelMap;
-                                if (this._level == null) {
-                                    var296 = null;
-                                } else {
-                                    var296 = this._level.map;
-                                }
+                                var var296: LevelMap = (this._level == null ? null : this._level.map);
                                 var var298: Int;
                                 var298 = cast(null, Int);
                                 var wid6: Int;
@@ -12081,12 +11731,7 @@ this.applyHudLockFade();
                                     var var57: SpotFlags;
                                     var57 = var296.fastSpots[var301];
                                     if (var57 != null) {
-                                        var var307: Int;
-                                        if (var298 > 31) {
-                                            var307 = var57.high;
-                                        } else {
-                                            var307 = var57.low;
-                                        }
+                                        var var307: Int = (var298 > 31 ? var57.high : var57.low);
                                         var56 = var307 & 1 << var298 != 0;
                                     } else {
                                         var56 = false;
@@ -12097,12 +11742,7 @@ this.applyHudLockFade();
                             }
                             var var423: Bool;
                             if (var56) {
-                                var var313: LevelMap;
-                                if (this._level == null) {
-                                    var313 = null;
-                                } else {
-                                    var313 = this._level.map;
-                                }
+                                var var313: LevelMap = (this._level == null ? null : this._level.map);
                                 var var51: LevelMap;
                                 var var354: Array<Int>;
                                 var var355: Int;
@@ -12184,12 +11824,7 @@ this.applyHudLockFade();
                                 }
                                 var var60: Bool;
                                 if (!var59) {
-                                    var var404: LevelMap;
-                                    if (this._level == null) {
-                                        var404 = null;
-                                    } else {
-                                        var404 = this._level.map;
-                                    }
+                                    var var404: LevelMap = (this._level == null ? null : this._level.map);
                                     var var406: Int;
                                     var406 = cast(null, Int);
                                     var wid9: Int;
@@ -12204,12 +11839,7 @@ this.applyHudLockFade();
                                         var var414: SpotFlags;
                                         var414 = var404.fastSpots[var409];
                                         if (var414 != null) {
-                                            var var418: Int;
-                                            if (var406 > 31) {
-                                                var418 = var414.high;
-                                            } else {
-                                                var418 = var414.low;
-                                            }
+                                            var var418: Int = (var406 > 31 ? var414.high : var414.low);
                                             var60 = var418 & 1 << var406 != 0;
                                         } else {
                                             var60 = false;
@@ -12269,12 +11899,7 @@ this.applyHudLockFade();
                                     var var67: Int;
                                     var67 = var46 + 1;
                                     for (var444 in var208...var67) {
-                                        var var446: LevelMap;
-                                        if (this._level == null) {
-                                            var446 = null;
-                                        } else {
-                                            var446 = this._level.map;
-                                        }
+                                        var var446: LevelMap = (this._level == null ? null : this._level.map);
                                         var var479: LevelMap;
                                         var var485: Array<Int>;
                                         var var486: Int;
@@ -12356,12 +11981,7 @@ this.applyHudLockFade();
                                         }
                                         var var75: Bool;
                                         if (!var73) {
-                                            var var533: LevelMap;
-                                            if (this._level == null) {
-                                                var533 = null;
-                                            } else {
-                                                var533 = this._level.map;
-                                            }
+                                            var var533: LevelMap = (this._level == null ? null : this._level.map);
                                             var var535: Int;
                                             var535 = cast(null, Int);
                                             var wid11: Int;
@@ -12376,12 +11996,7 @@ this.applyHudLockFade();
                                                 var var543: SpotFlags;
                                                 var543 = var533.fastSpots[var538];
                                                 if (var543 != null) {
-                                                    var var547: Int;
-                                                    if (var535 > 31) {
-                                                        var547 = var543.high;
-                                                    } else {
-                                                        var547 = var543.low;
-                                                    }
+                                                    var var547: Int = (var535 > 31 ? var543.high : var543.low);
                                                     var75 = var547 & 1 << var535 != 0;
                                                 } else {
                                                     var75 = false;
@@ -12406,12 +12021,7 @@ this.applyHudLockFade();
                                     var var559: Int;
                                     var559 = var46 + 1;
                                     for (var560 in var208...var559) {
-                                        var var562: LevelMap;
-                                        if (this._level == null) {
-                                            var562 = null;
-                                        } else {
-                                            var562 = this._level.map;
-                                        }
+                                        var var562: LevelMap = (this._level == null ? null : this._level.map);
                                         var var598: LevelMap;
                                         var var604: Array<Int>;
                                         var var605: Int;
@@ -12493,12 +12103,7 @@ this.applyHudLockFade();
                                         }
                                         var var663: Bool;
                                         if (!var653) {
-                                            var var655: LevelMap;
-                                            if (this._level == null) {
-                                                var655 = null;
-                                            } else {
-                                                var655 = this._level.map;
-                                            }
+                                            var var655: LevelMap = (this._level == null ? null : this._level.map);
                                             var var657: Int;
                                             var657 = cast(null, Int);
                                             var wid14: Int;
@@ -12513,12 +12118,7 @@ this.applyHudLockFade();
                                                 var var666: SpotFlags;
                                                 var666 = var655.fastSpots[var660];
                                                 if (var666 != null) {
-                                                    var var670: Int;
-                                                    if (var657 > 31) {
-                                                        var670 = var666.high;
-                                                    } else {
-                                                        var670 = var666.low;
-                                                    }
+                                                    var var670: Int = (var657 > 31 ? var666.high : var666.low);
                                                     var663 = var670 & 1 << var657 != 0;
                                                 } else {
                                                     var663 = false;
@@ -12551,12 +12151,7 @@ this.applyHudLockFade();
                             var682 = var194;
                             var var683: Int;
                             var683 = var207;
-                            var var76: ((Int, Int) -> Bool);
-                            if (false) {
-                                var76 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var76 = this.isPositionEmpty;
-                            }
+                            var var76: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var76(var172, var185) && var76(var194, var207)) {
                                 var var687: Int;
                                 var687 = var207 - var185;
@@ -12755,12 +12350,7 @@ this.applyHudLockFade();
                     if (!is3 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var909 = false;
                     } else {
-                        var var889: LevelMap;
-                        if (this._level == null) {
-                            var889 = null;
-                        } else {
-                            var889 = this._level.map;
-                        }
+                        var var889: LevelMap = (this._level == null ? null : this._level.map);
                         var e1Cx9: Int;
                         e1Cx9 = e1.cx;
                         var e1Cy9: Int;
@@ -12831,12 +12421,7 @@ this.applyHudLockFade();
                             var972 = var956;
                             var var973: Int;
                             var973 = var969;
-                            var var975: LevelMap;
-                            if (this._level == null) {
-                                var975 = null;
-                            } else {
-                                var975 = this._level.map;
-                            }
+                            var var975: LevelMap = (this._level == null ? null : this._level.map);
                             var var1011: LevelMap;
                             var var1017: Array<Int>;
                             var var1018: Int;
@@ -12918,12 +12503,7 @@ this.applyHudLockFade();
                             }
                             var var1076: Bool;
                             if (!var1066) {
-                                var var1068: LevelMap;
-                                if (this._level == null) {
-                                    var1068 = null;
-                                } else {
-                                    var1068 = this._level.map;
-                                }
+                                var var1068: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1070: Int;
                                 var1070 = cast(null, Int);
                                 var wid18: Int;
@@ -12938,12 +12518,7 @@ this.applyHudLockFade();
                                     var var1079: SpotFlags;
                                     var1079 = var1068.fastSpots[var1073];
                                     if (var1079 != null) {
-                                        var var1083: Int;
-                                        if (var1070 > 31) {
-                                            var1083 = var1079.high;
-                                        } else {
-                                            var1083 = var1079.low;
-                                        }
+                                        var var1083: Int = (var1070 > 31 ? var1079.high : var1079.low);
                                         var1076 = var1083 & 1 << var1070 != 0;
                                     } else {
                                         var1076 = false;
@@ -12954,12 +12529,7 @@ this.applyHudLockFade();
                             }
                             var var1203: Bool;
                             if (var1076) {
-                                var var1089: LevelMap;
-                                if (this._level == null) {
-                                    var1089 = null;
-                                } else {
-                                    var1089 = this._level.map;
-                                }
+                                var var1089: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1125: LevelMap;
                                 var var1131: Array<Int>;
                                 var var1132: Int;
@@ -13041,12 +12611,7 @@ this.applyHudLockFade();
                                 }
                                 var var1190: Bool;
                                 if (!var1180) {
-                                    var var1182: LevelMap;
-                                    if (this._level == null) {
-                                        var1182 = null;
-                                    } else {
-                                        var1182 = this._level.map;
-                                    }
+                                    var var1182: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1184: Int;
                                     var1184 = cast(null, Int);
                                     var wid21: Int;
@@ -13061,12 +12626,7 @@ this.applyHudLockFade();
                                         var var1193: SpotFlags;
                                         var1193 = var1182.fastSpots[var1187];
                                         if (var1193 != null) {
-                                            var var1197: Int;
-                                            if (var1184 > 31) {
-                                                var1197 = var1193.high;
-                                            } else {
-                                                var1197 = var1193.low;
-                                            }
+                                            var var1197: Int = (var1184 > 31 ? var1193.high : var1193.low);
                                             var1190 = var1197 & 1 << var1184 != 0;
                                         } else {
                                             var1190 = false;
@@ -13126,12 +12686,7 @@ this.applyHudLockFade();
                                     var var1230: Int;
                                     var1230 = var972 + 1;
                                     for (var1231 in var970...var1230) {
-                                        var var1233: LevelMap;
-                                        if (this._level == null) {
-                                            var1233 = null;
-                                        } else {
-                                            var1233 = this._level.map;
-                                        }
+                                        var var1233: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1269: LevelMap;
                                         var var1275: Array<Int>;
                                         var var1276: Int;
@@ -13213,12 +12768,7 @@ this.applyHudLockFade();
                                         }
                                         var var1334: Bool;
                                         if (!var1324) {
-                                            var var1326: LevelMap;
-                                            if (this._level == null) {
-                                                var1326 = null;
-                                            } else {
-                                                var1326 = this._level.map;
-                                            }
+                                            var var1326: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1328: Int;
                                             var1328 = cast(null, Int);
                                             var wid24: Int;
@@ -13233,12 +12783,7 @@ this.applyHudLockFade();
                                                 var var1337: SpotFlags;
                                                 var1337 = var1326.fastSpots[var1331];
                                                 if (var1337 != null) {
-                                                    var var1341: Int;
-                                                    if (var1328 > 31) {
-                                                        var1341 = var1337.high;
-                                                    } else {
-                                                        var1341 = var1337.low;
-                                                    }
+                                                    var var1341: Int = (var1328 > 31 ? var1337.high : var1337.low);
                                                     var1334 = var1341 & 1 << var1328 != 0;
                                                 } else {
                                                     var1334 = false;
@@ -13263,12 +12808,7 @@ this.applyHudLockFade();
                                     var var1353: Int;
                                     var1353 = var972 + 1;
                                     for (var1354 in var970...var1353) {
-                                        var var1356: LevelMap;
-                                        if (this._level == null) {
-                                            var1356 = null;
-                                        } else {
-                                            var1356 = this._level.map;
-                                        }
+                                        var var1356: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1392: LevelMap;
                                         var var1398: Array<Int>;
                                         var var1399: Int;
@@ -13350,12 +12890,7 @@ this.applyHudLockFade();
                                         }
                                         var var1457: Bool;
                                         if (!var1447) {
-                                            var var1449: LevelMap;
-                                            if (this._level == null) {
-                                                var1449 = null;
-                                            } else {
-                                                var1449 = this._level.map;
-                                            }
+                                            var var1449: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1451: Int;
                                             var1451 = cast(null, Int);
                                             var wid27: Int;
@@ -13370,12 +12905,7 @@ this.applyHudLockFade();
                                                 var var1460: SpotFlags;
                                                 var1460 = var1449.fastSpots[var1454];
                                                 if (var1460 != null) {
-                                                    var var1464: Int;
-                                                    if (var1451 > 31) {
-                                                        var1464 = var1460.high;
-                                                    } else {
-                                                        var1464 = var1460.low;
-                                                    }
+                                                    var var1464: Int = (var1451 > 31 ? var1460.high : var1460.low);
                                                     var1457 = var1464 & 1 << var1451 != 0;
                                                 } else {
                                                     var1457 = false;
@@ -13408,12 +12938,7 @@ this.applyHudLockFade();
                             var1476 = var956;
                             var var1477: Int;
                             var1477 = var969;
-                            var var1478: ((Int, Int) -> Bool);
-                            if (false) {
-                                var1478 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var1478 = this.isPositionEmpty;
-                            }
+                            var var1478: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var1478(var934, var947) && var1478(var956, var969)) {
                                 var var1482: Int;
                                 var1482 = var969 - var947;
@@ -15486,12 +15011,7 @@ this.applyHudLockFade();
                 var y: Int;
                 y = this.cy;
                 while (true) {
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var var56: Int;
                     var56 = (this.dir == 1 ? 15 : 14);
                     var var58: Int;
@@ -15503,12 +15023,7 @@ this.applyHudLockFade();
                         var var16: SpotFlags;
                         var16 = var9.fastSpots[var58];
                         if (var16 != null) {
-                            var var66: Int;
-                            if (var56 > 31) {
-                                var66 = var16.high;
-                            } else {
-                                var66 = var16.low;
-                            }
+                            var var66: Int = (var56 > 31 ? var16.high : var16.low);
                             var15 = var66 & 1 << var56 != 0;
                         } else {
                             var15 = false;
@@ -15519,12 +15034,7 @@ this.applyHudLockFade();
                     }
                     y--;
                 }
-                var var72: LevelMap;
-                if (this._level == null) {
-                    var72 = null;
-                } else {
-                    var72 = this._level.map;
-                }
+                var var72: LevelMap = (this._level == null ? null : this._level.map);
                 var var82: Int;
                 var82 = this.cx + this.dir + (y - 1) * var72.wid;
                 var var85: Bool;
@@ -15534,12 +15044,7 @@ this.applyHudLockFade();
                     var var88: SpotFlags;
                     var88 = var72.fastSpots[var82];
                     if (var88 != null) {
-                        var var92: Int;
-                        if (31 < 17) {
-                            var92 = var88.high;
-                        } else {
-                            var92 = var88.low;
-                        }
+                        var var92: Int = (31 < 17 ? var88.high : var88.low);
                         var85 = var92 & 1 << 17 != 0;
                     } else {
                         var85 = false;
@@ -15548,22 +15053,12 @@ this.applyHudLockFade();
                 if (var85) {
                     return;
                 }
-                var var14: LevelMap;
-                if (this._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = this._level.map;
-                }
+                var var14: LevelMap = (this._level == null ? null : this._level.map);
                 var var101: Int;
                 var101 = this.cx + this.dir;
                 var var136: Bool;
                 if (!(var101 < 0 || var101 >= var14.wid || y < 0 || y >= var14.hei || var14.collisions[var101 + y * var14.wid] & 1 != 0)) {
-                    var var18: LevelMap;
-                    if (this._level == null) {
-                        var18 = null;
-                    } else {
-                        var18 = this._level.map;
-                    }
+                    var var18: LevelMap = (this._level == null ? null : this._level.map);
                     var var119: Int;
                     var119 = this.cx + this.dir;
                     var136 = !(var119 < 0 || var119 >= var18.wid || y - 1 < 0 || y - 1 >= var18.hei || var18.collisions[var119 + (y - 1) * var18.wid] & 1 != 0);
@@ -15572,12 +15067,7 @@ this.applyHudLockFade();
                 }
                 var var25: Bool;
                 if (var136) {
-                    var var138: LevelMap;
-                    if (this._level == null) {
-                        var138 = null;
-                    } else {
-                        var138 = this._level.map;
-                    }
+                    var var138: LevelMap = (this._level == null ? null : this._level.map);
                     var var142: Int;
                     var142 = this.cx + this.dir;
                     var25 = var142 < 0 || var142 >= var138.wid || y + 1 < 0 || y + 1 >= var138.hei || var138.collisions[var142 + (y + 1) * var138.wid] & 1 != 0;
@@ -15587,12 +15077,7 @@ this.applyHudLockFade();
                 if (var25) {
                     var var187: Bool;
                     if (this.cy - y <= 1) {
-                        var var165: LevelMap;
-                        if (this._level == null) {
-                            var165 = null;
-                        } else {
-                            var165 = this._level.map;
-                        }
+                        var var165: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var var170: Int;
@@ -15606,12 +15091,7 @@ this.applyHudLockFade();
                         if (this.dy > 0.0) {
                             var var190: Int;
                             var190 = this.cx + this.dir;
-                            var var29: Null<Float>;
-                            if (this.dir == 1) {
-                                var29 = 0.05;
-                            } else {
-                                var29 = 0.95;
-                            }
+                            var var29: Null<Float> = (this.dir == 1 ? 0.05 : 0.95);
                             this.setPosCase(var190, y, var29, cast 1);
                             this.dx += this.dir * 0.2;
                             this.dy = this.bdy = 0.0;
@@ -15648,12 +15128,7 @@ this.applyHudLockFade();
                             }
                         }
                     } else {
-                        var var338: LevelMap;
-                        if (this._level == null) {
-                            var338 = null;
-                        } else {
-                            var338 = this._level.map;
-                        }
+                        var var338: LevelMap = (this._level == null ? null : this._level.map);
                         var var345: Int;
                         var345 = this.cx + this.cy * var338.wid;
                         var var348: Bool;
@@ -15663,12 +15138,7 @@ this.applyHudLockFade();
                             var var351: SpotFlags;
                             var351 = var338.fastSpots[var345];
                             if (var351 != null) {
-                                var var355: Int;
-                                if (31 < 21) {
-                                    var355 = var351.high;
-                                } else {
-                                    var355 = var351.low;
-                                }
+                                var var355: Int = (31 < 21 ? var351.high : var351.low);
                                 var348 = var355 & 1 << 21 != 0;
                             } else {
                                 var348 = false;
@@ -15680,12 +15150,7 @@ this.applyHudLockFade();
                             this.interruptHeroSkills();
                             var var362: Int;
                             var362 = this.cx + this.dir;
-                            var var365: Null<Float>;
-                            if (this.dir == 1) {
-                                var365 = 0.05;
-                            } else {
-                                var365 = 0.95;
-                            }
+                            var var365: Null<Float> = (this.dir == 1 ? 0.05 : 0.95);
                             this.setPosCase(var362, y, var365, cast 1);
                             this._level.fx.grabClimb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
                             this.bdx = this.bdy = this.dx = this.dy = 0.0;
@@ -15710,7 +15175,6 @@ this.applyHudLockFade();
     }
 
     public function playClimbSfx(): Void {
-        var var2: LevelMap;
         var var10: Bool;
         var var36: Int;
         var var8: LevelMap;
@@ -15718,11 +15182,7 @@ this.applyHudLockFade();
         var var53: SpotFlags;
         var var57: Int;
         var arr: Array<hxd.res.Sound>;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var var31: Int = this.cx + this.cy * var2.wid;
         if (var31 >= var2.fastSpots.length) {
             var10 = false;
@@ -15849,19 +15309,9 @@ this.applyHudLockFade();
         }
         var var34: Bool;
         if (this._level != null) {
-            var var23: LevelMap;
-            if (this._level == null) {
-                var23 = null;
-            } else {
-                var23 = this._level.map;
-            }
+            var var23: LevelMap = (this._level == null ? null : this._level.map);
             if (var23 != null) {
-                var var76: LevelMap;
-                if (this._level == null) {
-                    var76 = null;
-                } else {
-                    var76 = this._level.map;
-                }
+                var var76: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var79: Int;
@@ -15872,12 +15322,7 @@ this.applyHudLockFade();
                 if (cx2 < 0 || cx2 >= var76.wid || var79 < 0 || var79 >= var76.hei || var76.collisions[cx2 + var79 * var76.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var27: LevelMap;
-                    if (this._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = this._level.map;
-                    }
+                    var var27: LevelMap = (this._level == null ? null : this._level.map);
                     var18 = var27.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var18 && this.dy == 0.0) {
                         var34 = true;
@@ -15918,12 +15363,7 @@ this.applyHudLockFade();
         if (var34) {
             this.cd._setS(-1843396608, 0.3, false);
         }
-        var var151: CollisionMode;
-        if (onLadder) {
-            var151 = CollisionMode.Ladder;
-        } else {
-            var151 = CollisionMode.WallGrab;
-        }
+        var var151: CollisionMode = (onLadder ? CollisionMode.Ladder : CollisionMode.WallGrab);
         this.collisionMode = var151;
         this.hasGravity = false;
         this.lockControlsS(0.1);
@@ -15974,12 +15414,7 @@ this.applyHudLockFade();
         atk.removeTag(1);
         tool.atk.AttackUtils.hit(atk, target);
         var relevantTier: Int = super.getRelevantTierFor(item);
-        var weaponMult: Float;
-        if (weapon == null) {
-            weaponMult = 1.0;
-        } else {
-            weaponMult = this.weaponsManager.getWeaponDamageMultiplier(weapon);
-        }
+        var weaponMult: Float = (weapon == null ? 1.0 : this.weaponsManager.getWeaponDamageMultiplier(weapon));
         var ret: Float = Const.scaleHeroValueToTier(baseValue, relevantTier) * (1.0 + item.getDamageBonus()) * weaponMult * atk.dmgBonusMul;
         return ret;
     }
@@ -15998,12 +15433,7 @@ this.applyHudLockFade();
             var var14: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var var17: tool.LevelAreaAffect;
-            if (cx2 >= 0 && cx2 < var14.map.wid && cy2 >= 0 && cy2 < var14.map.hei) {
-                var17 = var14.fastAoeAccess[cx2 + cy2 * var14.map.wid];
-            } else {
-                var17 = null;
-            }
+            var var17: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < var14.map.wid && cy2 >= 0 && cy2 < var14.map.hei ? var14.fastAoeAccess[cx2 + cy2 * var14.map.wid] : null);
             if (var17 != null) {
                 var var16: pr.Level;
                 var16 = this._level;
@@ -16011,12 +15441,7 @@ this.applyHudLockFade();
                 cx3 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var var97: tool.LevelAreaAffect;
-                if (cx3 >= 0 && cx3 < var16.map.wid && cy3 >= 0 && cy3 < var16.map.hei) {
-                    var97 = var16.fastAoeAccess[cx3 + cy3 * var16.map.wid];
-                } else {
-                    var97 = null;
-                }
+                var var97: tool.LevelAreaAffect = (cx3 >= 0 && cx3 < var16.map.wid && cy3 >= 0 && cy3 < var16.map.hei ? var16.fastAoeAccess[cx3 + cy3 * var16.map.wid] : null);
                 aoe = var97;
             } else {
                 var var100: pr.Level;
@@ -16025,12 +15450,7 @@ this.applyHudLockFade();
                 cx4 = this.cx;
                 var var104: Int;
                 var104 = this.cy - 1;
-                var var116: tool.LevelAreaAffect;
-                if (cx4 >= 0 && cx4 < var100.map.wid && var104 >= 0 && var104 < var100.map.hei) {
-                    var116 = var100.fastAoeAccess[cx4 + var104 * var100.map.wid];
-                } else {
-                    var116 = null;
-                }
+                var var116: tool.LevelAreaAffect = (cx4 >= 0 && cx4 < var100.map.wid && var104 >= 0 && var104 < var100.map.hei ? var100.fastAoeAccess[cx4 + var104 * var100.map.wid] : null);
                 if (var116 != null) {
                     var var22: pr.Level;
                     var22 = this._level;
@@ -16038,12 +15458,7 @@ this.applyHudLockFade();
                     cx5 = this.cx;
                     var var122: Int;
                     var122 = this.cy - 1;
-                    var var131: tool.LevelAreaAffect;
-                    if (cx5 >= 0 && cx5 < var22.map.wid && var122 >= 0 && var122 < var22.map.hei) {
-                        var131 = var22.fastAoeAccess[cx5 + var122 * var22.map.wid];
-                    } else {
-                        var131 = null;
-                    }
+                    var var131: tool.LevelAreaAffect = (cx5 >= 0 && cx5 < var22.map.wid && var122 >= 0 && var122 < var22.map.hei ? var22.fastAoeAccess[cx5 + var122 * var22.map.wid] : null);
                     aoe = var131;
                 }
             }
@@ -16072,12 +15487,7 @@ this.applyHudLockFade();
                             if (var44 != String) {
                                 dur = 0.0;
                             } else {
-                                var var59: String;
-                                if (propsDuration == null) {
-                                    var59 = null;
-                                } else {
-                                    var59 = Std.string(propsDuration);
-                                }
+                                var var59: String = (propsDuration == null ? null : Std.string(propsDuration));
                                 dur = cast(Std.parseInt("0x" + var59.substr(1, 999)), Int);
                             }
                         } else {
@@ -16098,12 +15508,7 @@ this.applyHudLockFade();
                                     }
                                     var var178: Float;
                                     var178 = var156 * var51;
-                                    var var191: Float;
-                                    if (Type.typeof(var47[0]) == Type.ValueType.TInt) {
-                                        var191 = Std.int((var178 > 0.0 ? var178 + 0.5 : (var178 < 0.0 ? var178 - 0.5 : 0.0)));
-                                    } else {
-                                        var191 = var178;
-                                    }
+                                    var var191: Float = (Type.typeof(var47[0]) == Type.ValueType.TInt ? Std.int((var178 > 0.0 ? var178 + 0.5 : (var178 < 0.0 ? var178 - 0.5 : 0.0))) : var178);
                                     dur = var191;
                                 } else {
                                     dur = var47[0];
@@ -16147,12 +15552,7 @@ this.applyHudLockFade();
                             if (var269 != String) {
                                 tick = 0.0;
                             } else {
-                                var var388: String;
-                                if (propsTick == null) {
-                                    var388 = null;
-                                } else {
-                                    var388 = Std.string(propsTick);
-                                }
+                                var var388: String = (propsTick == null ? null : Std.string(propsTick));
                                 tick = cast(Std.parseInt("0x" + var388.substr(1, 999)), Int);
                             }
                         } else {
@@ -16173,12 +15573,7 @@ this.applyHudLockFade();
                                     }
                                     var var312: Float;
                                     var312 = var286 * var295;
-                                    var var327: Float;
-                                    if (Type.typeof(var273[0]) == Type.ValueType.TInt) {
-                                        var327 = Std.int((var312 > 0.0 ? var312 + 0.5 : (var312 < 0.0 ? var312 - 0.5 : 0.0)));
-                                    } else {
-                                        var327 = var312;
-                                    }
+                                    var var327: Float = (Type.typeof(var273[0]) == Type.ValueType.TInt ? Std.int((var312 > 0.0 ? var312 + 0.5 : (var312 < 0.0 ? var312 - 0.5 : 0.0))) : var312);
                                     tick = var327;
                                 } else {
                                     tick = var273[0];
@@ -16222,12 +15617,7 @@ this.applyHudLockFade();
                             if (var407 != String) {
                                 prct = 0.0;
                             } else {
-                                var var526: String;
-                                if (propsPrct == null) {
-                                    var526 = null;
-                                } else {
-                                    var526 = Std.string(propsPrct);
-                                }
+                                var var526: String = (propsPrct == null ? null : Std.string(propsPrct));
                                 prct = cast(Std.parseInt("0x" + var526.substr(1, 999)), Int);
                             }
                         } else {
@@ -16248,12 +15638,7 @@ this.applyHudLockFade();
                                     }
                                     var var450: Float;
                                     var450 = var424 * var433;
-                                    var var465: Float;
-                                    if (Type.typeof(var411[0]) == Type.ValueType.TInt) {
-                                        var465 = Std.int((var450 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0)));
-                                    } else {
-                                        var465 = var450;
-                                    }
+                                    var var465: Float = (Type.typeof(var411[0]) == Type.ValueType.TInt ? Std.int((var450 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) : var450);
                                     prct = var465;
                                 } else {
                                     prct = var411[0];
@@ -21697,29 +21082,14 @@ this.applyHudLockFade();
                     lib3 = cE.lib;
                     var groupName2: String;
                     groupName2 = cE.groupName;
-                    var var76: LibGroup;
-                    if (groupName2 == null) {
-                        var76 = lib3.currentGroup;
-                    } else {
-                        var76 = lib3.groups.get(groupName2);
-                    }
+                    var var76: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                     cE.group = var76;
                     var lib2: SpriteLib;
                     lib2 = cE.lib;
                     var groupName3: String;
                     groupName3 = cE.groupName;
-                    var var79: LibGroup;
-                    if (groupName3 == null) {
-                        var79 = lib2.currentGroup;
-                    } else {
-                        var79 = lib2.groups.get(groupName3);
-                    }
-                    var var82: FrameData;
-                    if (var79 == null) {
-                        var82 = null;
-                    } else {
-                        var82 = var79.frames[sprFrame];
-                    }
+                    var var79: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                    var var82: FrameData = (var79 == null ? null : var79.frames[sprFrame]);
                     cE.frameData = var82;
                     if (cE.frameData == null) {
                         throw 'Unknown frame: ${cE.groupName}($sprFrame)';
@@ -21783,12 +21153,7 @@ this.applyHudLockFade();
 
     public function playStepSound(): Void {
         var deck: Array<hxd.res.Sound> = cast this.footStepStoneSounds;
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var var43: Int = this.cy + 1;
         var var15: Bool;
@@ -21821,12 +21186,7 @@ this.applyHudLockFade();
             var var122: pr.Level = this._level;
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
-            var var24: tool.LevelAreaAffect;
-            if (cx3 >= 0 && cx3 < var122.map.wid && cy2 >= 0 && cy2 < var122.map.hei) {
-                var24 = var122.fastAoeAccess[cx3 + cy2 * var122.map.wid];
-            } else {
-                var24 = null;
-            }
+            var var24: tool.LevelAreaAffect = (cx3 >= 0 && cx3 < var122.map.wid && cy2 >= 0 && cy2 < var122.map.hei ? var122.fastAoeAccess[cx3 + cy2 * var122.map.wid] : null);
             var var32: Bool;
             if (var24 != null && var24.a == 137) {
                 var32 = true;
@@ -21837,12 +21197,7 @@ this.applyHudLockFade();
                 cx4 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var var28: tool.LevelAreaAffect;
-                if (cx4 >= 0 && cx4 < var23.map.wid && cy3 >= 0 && cy3 < var23.map.hei) {
-                    var28 = var23.fastAoeAccess[cx4 + cy3 * var23.map.wid];
-                } else {
-                    var28 = null;
-                }
+                var var28: tool.LevelAreaAffect = (cx4 >= 0 && cx4 < var23.map.wid && cy3 >= 0 && cy3 < var23.map.hei ? var23.fastAoeAccess[cx4 + cy3 * var23.map.wid] : null);
                 var32 = var28 != null && var28.a == 94;
             }
             wetGround = var32 || this._level.map.biome.id == "Cliff";
@@ -22905,19 +22260,9 @@ this.applyHudLockFade();
         if (this.affects[3].length <= 0) {
             return false;
         }
-        var var9: LevelMap;
-        if (this._level == null) {
-            var9 = null;
-        } else {
-            var9 = this._level.map;
-        }
+        var var9: LevelMap = (this._level == null ? null : this._level.map);
         if (x >= 0 && x < var9.wid && y >= 0 && y < var9.hei && var9.collisions[x + y * var9.wid] & 64 != 0) {
-            var var11: LevelMap;
-            if (this._level == null) {
-                var11 = null;
-            } else {
-                var11 = this._level.map;
-            }
+            var var11: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (cx2 >= 0 && cx2 < var11.wid && cy2 >= 0 && cy2 < var11.hei) {
@@ -22925,12 +22270,7 @@ this.applyHudLockFade();
                     return true;
                 }
             }
-            var var16: LevelMap;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.map;
-            }
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var var60: Int = this.cy - 1;
             return !(cx3 < 0 || cx3 >= var16.wid || var60 < 0 || var60 >= var16.hei || var16.collisions[cx3 + var60 * var16.wid] & 1 != 0);
@@ -29510,18 +28850,8 @@ this.applyHudLockFade();
             gSpr.group = var32;
             var lib2: SpriteLib = gSpr.lib;
             var groupName3: String = gSpr.groupName;
-            var var98: LibGroup;
-            if (groupName3 == null) {
-                var98 = lib2.currentGroup;
-            } else {
-                var98 = lib2.groups.get(groupName3);
-            }
-            var var36: FrameData;
-            if (var98 == null) {
-                var36 = null;
-            } else {
-                var36 = var98.frames[0];
-            }
+            var var98: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var36: FrameData = (var98 == null ? null : var98.frames[0]);
             gSpr.frameData = var36;
             if (gSpr.frameData == null) {
                 throw 'Unknown frame: ${gSpr.groupName}(${0})';

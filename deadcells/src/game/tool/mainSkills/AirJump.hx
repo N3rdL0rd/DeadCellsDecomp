@@ -39,19 +39,9 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         var hero2: en.Hero = this.hero;
         var var20: Bool;
         if (hero2._level != null) {
-            var var4: LevelMap;
-            if (hero2._level == null) {
-                var4 = null;
-            } else {
-                var4 = hero2._level.map;
-            }
+            var var4: LevelMap = (hero2._level == null ? null : hero2._level.map);
             if (var4 != null) {
-                var var26: LevelMap;
-                if (hero2._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = hero2._level.map;
-                }
+                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var cx2: Int;
                 cx2 = hero2.cx;
                 var var28: Int;
@@ -62,12 +52,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                 if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = hero2.yr;
-                    var var10: LevelMap;
-                    if (hero2._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = hero2._level.map;
-                    }
+                    var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var groundYr: Float;
                     groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                     if (yr2 >= groundYr && hero2.dy == 0.0) {
@@ -235,12 +220,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
             if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
                 var var55: Int;
                 var55 = parent2.get_bindings().primary[0];
-                var var63: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var55 >= 0) {
-                    var63 = hxd.Key.isPressed(var55);
-                } else {
-                    var63 = false;
-                }
+                var var63: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var55 >= 0 ? hxd.Key.isPressed(var55) : false);
                 var var18: Bool;
                 if (!var63) {
                     var var67: Int;
@@ -256,12 +236,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                 if (!var18) {
                     var var79: Int;
                     var79 = parent2.get_bindings().third[0];
-                    var var20: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0) {
-                        var20 = hxd.Key.isPressed(var79);
-                    } else {
-                        var20 = false;
-                    }
+                    var var20: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0 ? hxd.Key.isPressed(var79) : false);
                     var89 = var20;
                 } else {
                     var89 = true;
@@ -289,12 +264,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                 if (!padIsDown2 && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
                     var var135: Int;
                     var135 = parent3.get_bindings().primary[0];
-                    var var145: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var135 >= 0) {
-                        var145 = hxd.Key.isDown(var135);
-                    } else {
-                        var145 = false;
-                    }
+                    var var145: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var135 >= 0 ? hxd.Key.isDown(var135) : false);
                     var var158: Bool;
                     if (!var145) {
                         var var149: Int;

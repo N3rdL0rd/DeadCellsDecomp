@@ -290,12 +290,7 @@ class BeholderTtcl extends en.Mob {
                         if (var21 != String) {
                             var72 = 0.0;
                         } else {
-                            var var35: String;
-                            if (life2 == null) {
-                                var35 = null;
-                            } else {
-                                var35 = Std.string(life2);
-                            }
+                            var var35: String = (life2 == null ? null : Std.string(life2));
                             var72 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
                         }
                     } else {
@@ -316,12 +311,7 @@ class BeholderTtcl extends en.Mob {
                                 }
                                 var var109: Float;
                                 var109 = var87 * var28;
-                                var var122: Float;
-                                if (Type.typeof(var24[0]) == Type.ValueType.TInt) {
-                                    var122 = Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0)));
-                                } else {
-                                    var122 = var109;
-                                }
+                                var var122: Float = (Type.typeof(var24[0]) == Type.ValueType.TInt ? Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) : var109);
                                 var72 = var122;
                             } else {
                                 var72 = var24[0];
@@ -380,12 +370,7 @@ class BeholderTtcl extends en.Mob {
                 tw2 = this.tw;
                 var var50: (Void -> Dynamic);
                 var50 = () -> this.sprScaleY;
-                var var51: (Void -> Float);
-                if (var50 == null) {
-                    var51 = null;
-                } else {
-                    var51 = () -> cast(var50(), Float);
-                }
+                var var51: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
                 var var52: ((Dynamic) -> Void);
                 var52 = (var1) -> this.sprScaleY = cast(var1, Float);
                 var var53: ((Float) -> Void);
@@ -419,12 +404,7 @@ class BeholderTtcl extends en.Mob {
                 tw3 = this.tw;
                 var var300: (Void -> Dynamic);
                 var300 = () -> this.sprScaleY;
-                var var301: (Void -> Float);
-                if (var300 == null) {
-                    var301 = null;
-                } else {
-                    var301 = () -> cast(var300(), Float);
-                }
+                var var301: (Void -> Float) = (var300 == null ? null : () -> cast(var300(), Float));
                 var var302: ((Dynamic) -> Void);
                 var302 = (var1) -> this.sprScaleY = cast(var1, Float);
                 var var303: ((Float) -> Void);
@@ -782,12 +762,7 @@ class BeholderTtcl extends en.Mob {
                     tw2 = this.tw;
                     var var15: (Void -> Dynamic);
                     var15 = () -> this.sprScaleY;
-                    var var16: (Void -> Float);
-                    if (var15 == null) {
-                        var16 = null;
-                    } else {
-                        var16 = () -> cast(var15(), Float);
-                    }
+                    var var16: (Void -> Float) = (var15 == null ? null : () -> cast(var15(), Float));
                     var var17: ((Dynamic) -> Void);
                     var17 = (var1) -> this.sprScaleY = cast(var1, Float);
                     var var18: ((Float) -> Void);
@@ -865,12 +840,7 @@ class BeholderTtcl extends en.Mob {
                     tw4 = this.tw;
                     var var183: (Void -> Dynamic);
                     var183 = () -> this.sprScaleY;
-                    var var184: (Void -> Float);
-                    if (var183 == null) {
-                        var184 = null;
-                    } else {
-                        var184 = () -> cast(var183(), Float);
-                    }
+                    var var184: (Void -> Float) = (var183 == null ? null : () -> cast(var183(), Float));
                     var var185: ((Dynamic) -> Void);
                     var185 = (var1) -> this.sprScaleY = cast(var1, Float);
                     var var186: ((Float) -> Void);
@@ -923,12 +893,7 @@ class BeholderTtcl extends en.Mob {
                     var238 = var247 * var247 + var260 * var260;
                 }
                 if (var238 <= 9.0) {
-                    var var265: Int;
-                    if (next2 == null) {
-                        var265 = this.dir;
-                    } else {
-                        var265 = ((next2.cx + next2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var265: Int = (next2 == null ? this.dir : ((next2.cx + next2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     if (var265 == this.dir) {
                         this.hitSweep(next2);
                     }
@@ -942,12 +907,7 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function hitSweep(e: Entity): Void {
-        var var3: Int;
-        if (e == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var3 != this.dir) {
             return;
         }
@@ -1618,12 +1578,7 @@ class BeholderTtcl extends en.Mob {
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).isStrokeAttk = true;
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).tw;
         var var12: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY;
-        var var13: (Void -> Float);
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
+        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
         var var14: ((Dynamic) -> Void) = (this_) -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY = cast(this_, Float);
         var var15: ((Float) -> Void);
         var15 = var14;

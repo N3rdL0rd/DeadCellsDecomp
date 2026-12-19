@@ -55,27 +55,12 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var50: LibGroup;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
+            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
             spr2.frameData = var21;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -101,9 +86,6 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.ClusterBombSub.__eclids;
-    }
-
-    public dynamic function onExplode(): Void {
     }
 
     public override dynamic function onTrigger(): Void {
@@ -691,5 +673,8 @@ class ClusterBombSub extends en.gr.GrenadeSkill {
         fx2.minorDeflagration(var706 * 24.0, var718, commonPropsExplosionRange4 * cast(var755, Float) * 24.0, 300543, cast 1);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
         this.onExplode();
+    }
+
+    public dynamic function onExplode(): Void {
     }
 }

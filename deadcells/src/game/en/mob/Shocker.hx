@@ -79,12 +79,7 @@ class Shocker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = function(e: Entity): Bool {
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var eCx: Int = e.cx;
         var eCy: Int = e.cy;
         if (eCx < 0 || eCx >= var2.wid || eCy < 0 || eCy >= var2.hei || var2.collisions[eCx + eCy * var2.wid] & 1 != 0 && !this.sightCheckCase(e.cx, e.cy - 1, false, null)) {

@@ -58,7 +58,6 @@ class FireBall extends en.Bullet {
         super.onStep();
         if (this.useAreaFire && !this.cd._hasSetF(1468006400, 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
-        var var11: LevelMap;
         var get2: tool.Cooldown.CdInst;
         var get2: Bool;
         var var56: LevelMap;
@@ -121,11 +120,7 @@ class FireBall extends en.Bullet {
         var var9: Bool;
         var var9: Int = x;
         var var10: Int = y;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.map;
-        }
+        var var11: LevelMap = (this._level == null ? null : this._level.map);
         if (var11 == null) {
             get2 = true;
         } else {

@@ -190,16 +190,11 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);
@@ -215,12 +210,7 @@ class MeetCollectorEnd extends GameCinematic {
                 var51 = hero2._level.map;
             }
             if (var51 != null) {
-                var var149: LevelMap;
-                if (hero2._level == null) {
-                    var149 = null;
-                } else {
-                    var149 = hero2._level.map;
-                }
+                var var149: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var cx2: Int;
                 cx2 = hero2.cx;
                 var var154: Int;
@@ -517,7 +507,6 @@ class MeetCollectorEnd extends GameCinematic {
     
         }, 300, null);
         this.cm.__add(function() {
-        var var17: (Void -> Float);
         var var19: ((Float) -> Void);
         var var54: (Void -> Float);
         var var56: ((Float) -> Void);
@@ -528,11 +517,7 @@ class MeetCollectorEnd extends GameCinematic {
         var var49: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
         var tw2: Tweenie = curLevelViewport.tw;
         var var16: (Void -> Dynamic) = () -> curLevelViewport.realX;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
+        var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
         var var18: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (curLevelViewport).realX = cast(var1, Float);
@@ -637,16 +622,11 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
@@ -830,15 +810,10 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw5: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> c.cellScale;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> c.cellScale = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw5, var5, var7, null, 1.0, 200.0);
@@ -877,15 +852,10 @@ class MeetCollectorEnd extends GameCinematic {
         var47 = var46;
         _tween = Tweenie.inlineL357(tw4, var45, var47, null, posCureMachineHole.y, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> c.cellScale;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> c.cellScale = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 200.0);
@@ -1210,16 +1180,11 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, cast 1000).update(curLevelViewport.updateSizes);
@@ -1362,16 +1327,11 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.5, null, cast 3000).update(curLevelViewport.updateSizes);
@@ -2105,16 +2065,11 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 500.0).update(curLevelViewport.updateSizes);

@@ -76,12 +76,7 @@ class Pendulum extends en.Deco {
     public function initChain(offset: Int = 0): Void {
         this.offsetY = offset;
         this.ceilX = (this.cx + this.xr) * 24.0;
-        var var47: Float;
-        if (this.forcedCeilY == null) {
-            var47 = this._level.map.getCeilY(this.cx, this.cy, null, null) * 24;
-        } else {
-            var47 = cast(this.forcedCeilY, Float);
-        }
+        var var47: Float = (this.forcedCeilY == null ? this._level.map.getCeilY(this.cx, this.cy, null, null) * 24 : cast(this.forcedCeilY, Float));
         this.ceilY = var47;
         this.distToCeil = Std.int((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.ceilY);
         this.onScreenPadding = this.distToCeil;
@@ -137,24 +132,14 @@ class Pendulum extends en.Deco {
     }
 
     public function initTingle(dir: Int, fromEntity: Bool): Void {
-        var var12: Float;
-        if (fromEntity) {
-            var12 = 0.02 + Math.random() * 0.02;
-        } else {
-            var12 = 0.001 + Math.random() * 0.002;
-        }
+        var var12: Float = (fromEntity ? 0.02 + Math.random() * 0.02 : 0.001 + Math.random() * 0.002);
         this.tingle = var12;
         this.tingle *= 1.0 / this.weightMult;
         this.tingle *= Math.min(1.0, 1.0 / (this.distToCeil / 240.0));
         this.dAng += this.tingle * dir;
         this.frictAng = 0.9 + Math.random() * 0.07999999999999996;
         this.frictWeight = 0.01 + Math.random() * 0.01;
-        var var48: Float;
-        if (fromEntity) {
-            var48 = 8.0 + Math.random() * 4.0;
-        } else {
-            var48 = 2.0 + Math.random() * 2.0;
-        }
+        var var48: Float = (fromEntity ? 8.0 + Math.random() * 4.0 : 2.0 + Math.random() * 2.0);
         this.dChain = var48;
         this.dChain *= super.get_tmod();
         this.frictChain = this.frictAng;
@@ -174,12 +159,7 @@ class Pendulum extends en.Deco {
         }
         if (var5 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var90: Int;
-            if (gameHero2 == null) {
-                var90 = this.dir;
-            } else {
-                var90 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var90: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.initTingle(var90, true);
         }
         if (!this.isTingling) {
@@ -195,12 +175,7 @@ class Pendulum extends en.Deco {
                     var113 = var123 * var123 + var137 * var137;
                 }
                 if (var113 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
-                    var var176: Int;
-                    if (e == null) {
-                        var176 = this.dir;
-                    } else {
-                        var176 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var176: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.initTingle(var176, true);
                     break;
                 }

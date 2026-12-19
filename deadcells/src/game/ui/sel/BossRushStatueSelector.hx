@@ -379,19 +379,9 @@ class BossRushStatueSelector extends GridSelector {
     public override function setMainFlowPos(): Void {
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var15: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var15 = hxd.Window.getInstance().get_width();
-        }
+        var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var20: Float = var15 / 3.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var25: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var25 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var25 = hxd.Window.getInstance().get_height();
-        }
+        var var25: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var25 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
         mainFlow2.posChanged = true;
         mainFlow2.x = var20;

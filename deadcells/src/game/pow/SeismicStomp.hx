@@ -33,19 +33,9 @@ class SeismicStomp extends Power {
         var var34: Bool;
         if (!o.cd.fastCheck.exists(39845888)) {
             if (o._level != null) {
-                var var21: LevelMap;
-                if (o._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = o._level.map;
-                }
+                var var21: LevelMap = (o._level == null ? null : o._level.map);
                 if (var21 != null) {
-                    var var98: LevelMap;
-                    if (o._level == null) {
-                        var98 = null;
-                    } else {
-                        var98 = o._level.map;
-                    }
+                    var var98: LevelMap = (o._level == null ? null : o._level.map);
                     var oCx: Int;
                     oCx = o.cx;
                     var var101: Int;
@@ -56,12 +46,7 @@ class SeismicStomp extends Power {
                     if (oCx < 0 || oCx >= var98.wid || var101 < 0 || var101 >= var98.hei || var98.collisions[oCx + var101 * var98.wid] & 1 != 0) {
                         var oYr: Float;
                         oYr = o.yr;
-                        var var25: LevelMap;
-                        if (o._level == null) {
-                            var25 = null;
-                        } else {
-                            var25 = o._level.map;
-                        }
+                        var var25: LevelMap = (o._level == null ? null : o._level.map);
                         var groundYr: Float;
                         groundYr = var25.getGroundYr(o.cx, o.cy, o.xr, o.yr);
                         if (oYr >= groundYr && o.dy == 0.0) {
@@ -1372,12 +1357,7 @@ class SeismicStomp extends Power {
                     if (a.isSuccess()) {
                         var owner3: Entity;
                         owner3 = this.owner;
-                        var var150: Int;
-                        if (e1 == null) {
-                            var150 = owner3.dir;
-                        } else {
-                            var150 = ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var150: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                         e1.bump(var150 * cast(inf.props.bump, Float), 0.3, null);
                     }
                 }

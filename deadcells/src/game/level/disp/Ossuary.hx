@@ -130,12 +130,7 @@ class Ossuary extends BiomeDisp {
                     zXmin = z.xmin;
                     var var106: Int;
                     var106 = z.ymax - thei;
-                    var var112: Int;
-                    if (zXmin >= 0 && zXmin < lmap2.wid && var106 >= 0 && var106 < lmap2.hei) {
-                        var112 = lmap2.decoGrid[zXmin + var106 * lmap2.wid];
-                    } else {
-                        var112 = 0;
-                    }
+                    var var112: Int = (zXmin >= 0 && zXmin < lmap2.wid && var106 >= 0 && var106 < lmap2.hei ? lmap2.decoGrid[zXmin + var106 * lmap2.wid] : 0);
                     var22 = var112 & 65536 != 0;
                 } else {
                     var22 = false;
@@ -148,12 +143,7 @@ class Ossuary extends BiomeDisp {
                     zXmin2 = z.xmin;
                     var var122: Int;
                     var122 = z.ymax - 1;
-                    var var132: Int;
-                    if (zXmin2 >= 0 && zXmin2 < lmap3.wid && var122 >= 0 && var122 < lmap3.hei) {
-                        var132 = lmap3.decoGrid[zXmin2 + var122 * lmap3.wid];
-                    } else {
-                        var132 = 0;
-                    }
+                    var var132: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && var122 >= 0 && var122 < lmap3.hei ? lmap3.decoGrid[zXmin2 + var122 * lmap3.wid] : 0);
                     var27 = var132 & 65536 != 0;
                 } else {
                     var27 = false;
@@ -241,12 +231,7 @@ class Ossuary extends BiomeDisp {
                     var263 = z.xmax - 1;
                     var var265: Int;
                     var265 = z.ymax - thei;
-                    var var273: Int;
-                    if (var263 >= 0 && var263 < lmap4.wid && var265 >= 0 && var265 < lmap4.hei) {
-                        var273 = lmap4.decoGrid[var263 + var265 * lmap4.wid];
-                    } else {
-                        var273 = 0;
-                    }
+                    var var273: Int = (var263 >= 0 && var263 < lmap4.wid && var265 >= 0 && var265 < lmap4.hei ? lmap4.decoGrid[var263 + var265 * lmap4.wid] : 0);
                     var280 = var273 & 65536 != 0;
                 } else {
                     var280 = false;
@@ -259,12 +244,7 @@ class Ossuary extends BiomeDisp {
                     var284 = z.xmax - 1;
                     var var287: Int;
                     var287 = z.ymax - 1;
-                    var var297: Int;
-                    if (var284 >= 0 && var284 < lmap5.wid && var287 >= 0 && var287 < lmap5.hei) {
-                        var297 = lmap5.decoGrid[var284 + var287 * lmap5.wid];
-                    } else {
-                        var297 = 0;
-                    }
+                    var var297: Int = (var284 >= 0 && var284 < lmap5.wid && var287 >= 0 && var287 < lmap5.hei ? lmap5.decoGrid[var284 + var287 * lmap5.wid] : 0);
                     var304 = var297 & 65536 != 0;
                 } else {
                     var304 = false;
@@ -353,12 +333,7 @@ class Ossuary extends BiomeDisp {
                     var463 = z.xmax - 1;
                     var var465: Int;
                     var465 = z.ymax - thei;
-                    var var473: Int;
-                    if (var463 >= 0 && var463 < lmap6.wid && var465 >= 0 && var465 < lmap6.hei) {
-                        var473 = lmap6.decoGrid[var463 + var465 * lmap6.wid];
-                    } else {
-                        var473 = 0;
-                    }
+                    var var473: Int = (var463 >= 0 && var463 < lmap6.wid && var465 >= 0 && var465 < lmap6.hei ? lmap6.decoGrid[var463 + var465 * lmap6.wid] : 0);
                     var480 = var473 & 65536 != 0;
                 } else {
                     var480 = false;
@@ -371,12 +346,7 @@ class Ossuary extends BiomeDisp {
                     var484 = z.xmax - 1;
                     var var487: Int;
                     var487 = z.ymax - 1;
-                    var var497: Int;
-                    if (var484 >= 0 && var484 < lmap7.wid && var487 >= 0 && var487 < lmap7.hei) {
-                        var497 = lmap7.decoGrid[var484 + var487 * lmap7.wid];
-                    } else {
-                        var497 = 0;
-                    }
+                    var var497: Int = (var484 >= 0 && var484 < lmap7.wid && var487 >= 0 && var487 < lmap7.hei ? lmap7.decoGrid[var484 + var487 * lmap7.wid] : 0);
                     var504 = var497 & 65536 != 0;
                 } else {
                     var504 = false;
@@ -464,12 +434,7 @@ class Ossuary extends BiomeDisp {
                     zXmin3 = z.xmin;
                     var var663: Int;
                     var663 = z.ymax - thei;
-                    var var671: Int;
-                    if (zXmin3 >= 0 && zXmin3 < lmap8.wid && var663 >= 0 && var663 < lmap8.hei) {
-                        var671 = lmap8.decoGrid[zXmin3 + var663 * lmap8.wid];
-                    } else {
-                        var671 = 0;
-                    }
+                    var var671: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && var663 >= 0 && var663 < lmap8.hei ? lmap8.decoGrid[zXmin3 + var663 * lmap8.wid] : 0);
                     var678 = var671 & 65536 != 0;
                 } else {
                     var678 = false;
@@ -482,12 +447,7 @@ class Ossuary extends BiomeDisp {
                     zXmin4 = z.xmin;
                     var var683: Int;
                     var683 = z.ymax - 1;
-                    var var693: Int;
-                    if (zXmin4 >= 0 && zXmin4 < lmap9.wid && var683 >= 0 && var683 < lmap9.hei) {
-                        var693 = lmap9.decoGrid[zXmin4 + var683 * lmap9.wid];
-                    } else {
-                        var693 = 0;
-                    }
+                    var var693: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && var683 >= 0 && var683 < lmap9.hei ? lmap9.decoGrid[zXmin4 + var683 * lmap9.wid] : 0);
                     var700 = var693 & 65536 != 0;
                 } else {
                     var700 = false;
@@ -799,12 +759,7 @@ class Ossuary extends BiomeDisp {
                 lmap3 = this.lmap;
                 var var91: Int;
                 var91 = cy + (cMaxHei >> 1);
-                var var99: Int;
-                if (cx >= 0 && cx < lmap3.wid && cy + (cMaxHei >> 1) >= 0 && cy + (cMaxHei >> 1) < lmap3.hei) {
-                    var99 = lmap3.decoGrid[cx + var91 * lmap3.wid];
-                } else {
-                    var99 = 0;
-                }
+                var var99: Int = (cx >= 0 && cx < lmap3.wid && cy + (cMaxHei >> 1) >= 0 && cy + (cMaxHei >> 1) < lmap3.hei ? lmap3.decoGrid[cx + var91 * lmap3.wid] : 0);
                 if (var99 & 2 != 0 || cMaxHei < 5) {
                     continue;
                 }

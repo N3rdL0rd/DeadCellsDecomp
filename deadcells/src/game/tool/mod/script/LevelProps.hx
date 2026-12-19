@@ -26,38 +26,18 @@ class LevelProps {
         this.timedDoor = cast((_props : Dynamic).timedDoor, Float);
         this.perfectKillsDoor = cast((_props : Dynamic).perfectKillsDoor, Float);
         var timedBlueprint2: Dynamic = (_props : Dynamic).timedBlueprint;
-        var var5: String;
-        if (timedBlueprint2 == null) {
-            var5 = null;
-        } else {
-            var5 = Std.string(timedBlueprint2);
-        }
+        var var5: String = (timedBlueprint2 == null ? null : Std.string(timedBlueprint2));
         this.timedBlueprint = var5;
-        var var12: Float;
-        if ((_props : Dynamic).timedGoldMul == null) {
-            var12 = 1.0;
-        } else {
-            var12 = cast((_props : Dynamic).timedGoldMul, Float);
-        }
+        var var12: Float = ((_props : Dynamic).timedGoldMul == null ? 1.0 : cast((_props : Dynamic).timedGoldMul, Float));
         this.timedGoldMul = var12;
         this.timedScrolls = cast((_props : Dynamic).timedScrolls, Int);
         this.survivalTier = cast((_props : Dynamic).survivalTier, Int);
         this.wind = cast((_props : Dynamic).wind, Float);
         var musicIntro2: Dynamic = (_props : Dynamic).musicIntro;
-        var var21: String;
-        if (musicIntro2 == null) {
-            var21 = null;
-        } else {
-            var21 = Std.string(musicIntro2);
-        }
+        var var21: String = (musicIntro2 == null ? null : Std.string(musicIntro2));
         this.musicIntro = var21;
         var musicLoop2: Dynamic = (_props : Dynamic).musicLoop;
-        var var23: String;
-        if (musicLoop2 == null) {
-            var23 = null;
-        } else {
-            var23 = Std.string(musicLoop2);
-        }
+        var var23: String = (musicLoop2 == null ? null : Std.string(musicLoop2));
         this.musicLoop = var23;
         this.doorColor = cast((_props : Dynamic).doorColor, Int);
         this.zDoorColor = cast((_props : Dynamic).zDoorColor, Int);

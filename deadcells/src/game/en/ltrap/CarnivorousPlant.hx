@@ -54,12 +54,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.open();
         this.hitArea = new tool.Area(72.0, cast 48);
         this.hitArea.setRelativePos(this, 0.0, -12.0);
-        var var7: LevelMap;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var var25: Int = this.cy + 1;
         var var93: Bool;
@@ -165,27 +160,12 @@ class CarnivorousPlant extends en.LevelTrap {
         if (!rootSprite2.destroyed && rootSprite2.lib != null && rootSprite2.groupName != null) {
             var lib3: SpriteLib = rootSprite2.lib;
             var groupName2: String = rootSprite2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             rootSprite2.group = var17;
             var lib2: SpriteLib = rootSprite2.lib;
             var groupName3: String = rootSprite2.groupName;
-            var var51: LibGroup;
-            if (groupName3 == null) {
-                var51 = lib2.currentGroup;
-            } else {
-                var51 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var51 == null) {
-                var22 = null;
-            } else {
-                var22 = var51.frames[0];
-            }
+            var var51: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var51 == null ? null : var51.frames[0]);
             rootSprite2.frameData = var22;
             if (rootSprite2.frameData == null) {
                 throw 'Unknown frame: ${rootSprite2.groupName}(${0})';
@@ -232,27 +212,12 @@ class CarnivorousPlant extends en.LevelTrap {
         if (!frontSprite2.destroyed && frontSprite2.lib != null && frontSprite2.groupName != null) {
             var lib4: SpriteLib = frontSprite2.lib;
             var groupName4: String = frontSprite2.groupName;
-            var var124: LibGroup;
-            if (groupName4 == null) {
-                var124 = lib4.currentGroup;
-            } else {
-                var124 = lib4.groups.get(groupName4);
-            }
+            var var124: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             frontSprite2.group = var124;
             var lib5: SpriteLib = frontSprite2.lib;
             var groupName5: String = frontSprite2.groupName;
-            var var129: LibGroup;
-            if (groupName5 == null) {
-                var129 = lib5.currentGroup;
-            } else {
-                var129 = lib5.groups.get(groupName5);
-            }
-            var var132: FrameData;
-            if (var129 == null) {
-                var132 = null;
-            } else {
-                var132 = var129.frames[0];
-            }
+            var var129: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+            var var132: FrameData = (var129 == null ? null : var129.frames[0]);
             frontSprite2.frameData = var132;
             if (frontSprite2.frameData == null) {
                 throw 'Unknown frame: ${frontSprite2.groupName}(${0})';
@@ -301,27 +266,12 @@ class CarnivorousPlant extends en.LevelTrap {
         if (!rootSprite2.destroyed && rootSprite2.lib != null && rootSprite2.groupName != null) {
             var lib3: SpriteLib = rootSprite2.lib;
             var groupName2: String = rootSprite2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             rootSprite2.group = var17;
             var lib2: SpriteLib = rootSprite2.lib;
             var groupName3: String = rootSprite2.groupName;
-            var var51: LibGroup;
-            if (groupName3 == null) {
-                var51 = lib2.currentGroup;
-            } else {
-                var51 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var51 == null) {
-                var22 = null;
-            } else {
-                var22 = var51.frames[0];
-            }
+            var var51: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var51 == null ? null : var51.frames[0]);
             rootSprite2.frameData = var22;
             if (rootSprite2.frameData == null) {
                 throw 'Unknown frame: ${rootSprite2.groupName}(${0})';
@@ -368,27 +318,12 @@ class CarnivorousPlant extends en.LevelTrap {
         if (!frontSprite2.destroyed && frontSprite2.lib != null && frontSprite2.groupName != null) {
             var lib4: SpriteLib = frontSprite2.lib;
             var groupName4: String = frontSprite2.groupName;
-            var var124: LibGroup;
-            if (groupName4 == null) {
-                var124 = lib4.currentGroup;
-            } else {
-                var124 = lib4.groups.get(groupName4);
-            }
+            var var124: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             frontSprite2.group = var124;
             var lib5: SpriteLib = frontSprite2.lib;
             var groupName5: String = frontSprite2.groupName;
-            var var129: LibGroup;
-            if (groupName5 == null) {
-                var129 = lib5.currentGroup;
-            } else {
-                var129 = lib5.groups.get(groupName5);
-            }
-            var var132: FrameData;
-            if (var129 == null) {
-                var132 = null;
-            } else {
-                var132 = var129.frames[0];
-            }
+            var var129: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+            var var132: FrameData = (var129 == null ? null : var129.frames[0]);
             frontSprite2.frameData = var132;
             if (frontSprite2.frameData == null) {
                 throw 'Unknown frame: ${frontSprite2.groupName}(${0})';
@@ -418,12 +353,7 @@ class CarnivorousPlant extends en.LevelTrap {
         this.plantStretch = 0.75;
         var tw2: Tweenie = this.tw;
         var var12: (Void -> Dynamic) = () -> this.plantStretch;
-        var var13: (Void -> Float);
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = () -> cast(var12(), Float);
-        }
+        var var13: (Void -> Float) = (var12 == null ? null : () -> cast(var12(), Float));
         var var14: ((Dynamic) -> Void) = (_setV) -> this.plantStretch = cast(_setV, Float);
         var var15: ((Float) -> Void);
         var15 = var14;
@@ -1513,17 +1443,12 @@ class CarnivorousPlant extends en.LevelTrap {
         var67 = var66;
         var _tween: Tween = tw2.create_(var65, var67, null, 1.0, TType.TElasticEnd, 100.0);
         var var71: (Void -> Tween) = function(): Tween {
-        var cdInst: (Void -> Float);
         var var11: ((Float) -> Void);
         var var15: Float;
         var arg0Tw: Tweenie = this.tw;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(201326592);
         var get3: (Void -> Dynamic) = () -> this.plantStretch;
-        if (get3 == null) {
-            cdInst = null;
-        } else {
-            cdInst = () -> cast(get3(), Float);
-        }
+        var cdInst: (Void -> Float) = (get3 == null ? null : () -> cast(get3(), Float));
         var var10: ((Dynamic) -> Void) = (_setV) -> this.plantStretch = cast(_setV, Float);
         var11 = var10;
         var var14: TType = TType.TEase;
@@ -1540,12 +1465,7 @@ class CarnivorousPlant extends en.LevelTrap {
     }
 
     public function setCollisionState(opened: Bool): Void {
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var c: Int = var2.collisions[this.cx + this.cy * var2.wid];
         c = c | 4;
         c = c | 32;
@@ -1553,80 +1473,30 @@ class CarnivorousPlant extends en.LevelTrap {
         c = c | 256;
         c = (opened || this.placedOnGround ? c | 2 : c & -3);
         c = (opened || this.placedOnGround ? c | 1 : c & -2);
-        var var6: LevelMap;
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.map;
-        }
+        var var6: LevelMap = (this._level == null ? null : this._level.map);
         var6.collisions[this.cx + this.cy * var6.wid] = c;
-        var var47: LevelMap;
-        if (this._level == null) {
-            var47 = null;
-        } else {
-            var47 = this._level.map;
-        }
+        var var47: LevelMap = (this._level == null ? null : this._level.map);
         var47.collisions[this.cx + 1 + this.cy * var47.wid] = c;
-        var var62: LevelMap;
-        if (this._level == null) {
-            var62 = null;
-        } else {
-            var62 = this._level.map;
-        }
+        var var62: LevelMap = (this._level == null ? null : this._level.map);
         var62.collisions[this.cx - 1 + this.cy * var62.wid] = c;
         if (this.roomSide == 0) {
-            var var79: LevelMap;
-            if (this._level == null) {
-                var79 = null;
-            } else {
-                var79 = this._level.map;
-            }
+            var var79: LevelMap = (this._level == null ? null : this._level.map);
             var79.addSpot(15, this.cx - 2, this.cy);
-            var var87: LevelMap;
-            if (this._level == null) {
-                var87 = null;
-            } else {
-                var87 = this._level.map;
-            }
+            var var87: LevelMap = (this._level == null ? null : this._level.map);
             var87.addSpot(14, this.cx + 2, this.cy);
-            var var97: LevelMap;
-            if (this._level == null) {
-                var97 = null;
-            } else {
-                var97 = this._level.map;
-            }
+            var var97: LevelMap = (this._level == null ? null : this._level.map);
             var97.addSpot(15, this.cx - 2, this.cy + 1);
-            var var109: LevelMap;
-            if (this._level == null) {
-                var109 = null;
-            } else {
-                var109 = this._level.map;
-            }
+            var var109: LevelMap = (this._level == null ? null : this._level.map);
             var109.addSpot(14, this.cx + 2, this.cy + 1);
-            var var121: LevelMap;
-            if (this._level == null) {
-                var121 = null;
-            } else {
-                var121 = this._level.map;
-            }
+            var var121: LevelMap = (this._level == null ? null : this._level.map);
             var121.addSpot(15, this.cx - 2, this.cy + 2);
-            var var133: LevelMap;
-            if (this._level == null) {
-                var133 = null;
-            } else {
-                var133 = this._level.map;
-            }
+            var var133: LevelMap = (this._level == null ? null : this._level.map);
             var133.addSpot(14, this.cx + 2, this.cy + 2);
         }
     }
 
     public function removeCollision(): Void {
-        var var1: LevelMap;
-        if (this._level == null) {
-            var1 = null;
-        } else {
-            var1 = this._level.map;
-        }
+        var var1: LevelMap = (this._level == null ? null : this._level.map);
         var c: Int = var1.collisions[this.cx + this.cy * var1.wid];
         c = c | 4;
         c = c | 32;
@@ -1634,68 +1504,23 @@ class CarnivorousPlant extends en.LevelTrap {
         c = c | 256;
         c = c & -3;
         c = c & -2;
-        var var5: LevelMap;
-        if (this._level == null) {
-            var5 = null;
-        } else {
-            var5 = this._level.map;
-        }
+        var var5: LevelMap = (this._level == null ? null : this._level.map);
         var5.collisions[this.cx + this.cy * var5.wid] = c;
-        var var36: LevelMap;
-        if (this._level == null) {
-            var36 = null;
-        } else {
-            var36 = this._level.map;
-        }
+        var var36: LevelMap = (this._level == null ? null : this._level.map);
         var36.collisions[this.cx + 1 + this.cy * var36.wid] = c;
-        var var51: LevelMap;
-        if (this._level == null) {
-            var51 = null;
-        } else {
-            var51 = this._level.map;
-        }
+        var var51: LevelMap = (this._level == null ? null : this._level.map);
         var51.collisions[this.cx - 1 + this.cy * var51.wid] = c;
-        var var66: LevelMap;
-        if (this._level == null) {
-            var66 = null;
-        } else {
-            var66 = this._level.map;
-        }
+        var var66: LevelMap = (this._level == null ? null : this._level.map);
         var66.removeSpot(15, this.cx - 2, this.cy);
-        var var74: LevelMap;
-        if (this._level == null) {
-            var74 = null;
-        } else {
-            var74 = this._level.map;
-        }
+        var var74: LevelMap = (this._level == null ? null : this._level.map);
         var74.removeSpot(14, this.cx + 2, this.cy);
-        var var82: LevelMap;
-        if (this._level == null) {
-            var82 = null;
-        } else {
-            var82 = this._level.map;
-        }
+        var var82: LevelMap = (this._level == null ? null : this._level.map);
         var82.removeSpot(15, this.cx - 2, this.cy + 1);
-        var var91: LevelMap;
-        if (this._level == null) {
-            var91 = null;
-        } else {
-            var91 = this._level.map;
-        }
+        var var91: LevelMap = (this._level == null ? null : this._level.map);
         var91.removeSpot(14, this.cx + 2, this.cy + 1);
-        var var101: LevelMap;
-        if (this._level == null) {
-            var101 = null;
-        } else {
-            var101 = this._level.map;
-        }
+        var var101: LevelMap = (this._level == null ? null : this._level.map);
         var101.removeSpot(15, this.cx - 2, this.cy + 2);
-        var var111: LevelMap;
-        if (this._level == null) {
-            var111 = null;
-        } else {
-            var111 = this._level.map;
-        }
+        var var111: LevelMap = (this._level == null ? null : this._level.map);
         var111.removeSpot(14, this.cx + 2, this.cy + 2);
     }
 
@@ -2788,19 +2613,9 @@ class CarnivorousPlant extends en.LevelTrap {
                 var hero3: en.Hero;
                 hero3 = pr.Game.ME.hero;
                 if (hero3._level != null) {
-                    var var32: LevelMap;
-                    if (hero3._level == null) {
-                        var32 = null;
-                    } else {
-                        var32 = hero3._level.map;
-                    }
+                    var var32: LevelMap = (hero3._level == null ? null : hero3._level.map);
                     if (var32 != null) {
-                        var var1274: LevelMap;
-                        if (hero3._level == null) {
-                            var1274 = null;
-                        } else {
-                            var1274 = hero3._level.map;
-                        }
+                        var var1274: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var cx12: Int;
                         cx12 = hero3.cx;
                         var var1279: Int;
@@ -2811,12 +2626,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         if (cx12 < 0 || cx12 >= var1274.wid || var1279 < 0 || var1279 >= var1274.hei || var1274.collisions[cx12 + var1279 * var1274.wid] & 1 != 0) {
                             var yr16: Float;
                             yr16 = hero3.yr;
-                            var var34: LevelMap;
-                            if (hero3._level == null) {
-                                var34 = null;
-                            } else {
-                                var34 = hero3._level.map;
-                            }
+                            var var34: LevelMap = (hero3._level == null ? null : hero3._level.map);
                             var18 = var34.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
                             if (yr16 >= var18 && hero3.dy == 0.0) {
                                 var1324 = true;
@@ -3111,12 +2921,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var var8: Bool;
         if (!this.announced && this.cd.fastCheck.exists(796917760)) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(796917760);
-            var var9: Float;
-            if (get2 == null) {
-                var9 = 0.0;
-            } else {
-                var9 = get2.frames;
-            }
+            var var9: Float = (get2 == null ? 0.0 : get2.frames);
             var8 = var9 / this.cd.baseFps <= 0.32;
         } else {
             var8 = false;

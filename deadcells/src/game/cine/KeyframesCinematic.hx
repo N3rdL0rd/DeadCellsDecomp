@@ -138,20 +138,10 @@ class KeyframesCinematic extends GameCinematic {
     public override function onResize(): Void {
         super.onResize();
         var scale: Float = Main.ME.pixelScale / 3.0;
-        var var36: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var36 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var36 = hxd.Window.getInstance().get_width();
-        }
+        var var36: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var41: Float = (var36 - 1920.0 * scale) * 0.5;
         var x: Int = Std.int(var41);
-        var var45: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var45 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var45 = hxd.Window.getInstance().get_height();
-        }
+        var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var51: Float = (var45 - 1080.0 * scale) * 0.5;
         var y: Int = Std.int(var51);
         var xMax: Int = x + Std.int(scale * 1920.0);
@@ -230,19 +220,9 @@ class KeyframesCinematic extends GameCinematic {
             this.bg.clear();
             this.bg.beginFill(0, cast 1);
             var bg2: h2d.Graphics = this.bg;
-            var var114: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var114 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var114 = hxd.Window.getInstance().get_width();
-            }
+            var var114: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var116: Float = var114;
-            var var121: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var121 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var121 = hxd.Window.getInstance().get_height();
-            }
+            var var121: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             bg2.drawRect(0.0, 0.0, var116, var121);
         }
         if (this.zoomWrapper != null) {

@@ -40,21 +40,11 @@ class Tumulus extends level.LevelStruct {
         rng2.seed = var65;
         var arenaFirst: Bool = ((Std.int(var65) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
         var id3: RoomNode = super.getId("rockR1");
-        var var78: Null<Int>;
-        if (arenaFirst) {
-            var78 = 90;
-        } else {
-            var78 = 89;
-        }
+        var var78: Null<Int> = (arenaFirst ? 90 : 89);
         var var81: Int = counter;
         counter++;
         super.createNode("Combat", null, var78, "rock" + var81).addFlag(RoomFlag.Outside).set_parent(id3);
-        var var93: Null<Int>;
-        if (!arenaFirst) {
-            var93 = 90;
-        } else {
-            var93 = 89;
-        }
+        var var93: Null<Int> = (!arenaFirst ? 90 : 89);
         var var96: Int = counter;
         counter++;
         var temp: RoomNode = super.createNode("Combat", null, var93, "rock" + var96).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.LeftOnly);
@@ -64,38 +54,18 @@ class Tumulus extends level.LevelStruct {
 
     public function createBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var var12: Null<Int>;
-        if (withZDoor) {
-            var12 = 87;
-        } else {
-            var12 = 86;
-        }
+        var var12: Null<Int> = (withZDoor ? 87 : 86);
         super.createNode("Combat", null, var12, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
-        var var36: Null<Int>;
-        if (withZDoor) {
-            var36 = 87;
-        } else {
-            var36 = 86;
-        }
+        var var36: Null<Int> = (withZDoor ? 87 : 86);
         super.createNode("Combat", null, var36, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
     public function createLargeBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var var12: Null<Int>;
-        if (withZDoor) {
-            var12 = 87;
-        } else {
-            var12 = 86;
-        }
+        var var12: Null<Int> = (withZDoor ? 87 : 86);
         super.createNode("Combat", null, var12, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
         super.createNode("Combat", null, 88, "rockM" + counter).addFlag(RoomFlag.Outside).addBefore(tr, null).addToList(parts, null);
-        var var53: Null<Int>;
-        if (withZDoor) {
-            var53 = 87;
-        } else {
-            var53 = 86;
-        }
+        var var53: Null<Int> = (withZDoor ? 87 : 86);
         super.createNode("Combat", null, var53, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
@@ -394,12 +364,7 @@ class Tumulus extends level.LevelStruct {
                 }
             }
             if (rooms.length == 2) {
-                var room: RoomNode;
-                if (rooms[0].x < rooms[1].x) {
-                    room = rooms[1];
-                } else {
-                    room = rooms[0];
-                }
+                var room: RoomNode = (rooms[0].x < rooms[1].x ? rooms[1] : rooms[0]);
                 var invisiblePlatform: RoomNode;
                 invisiblePlatform = super.createNode(null, "TU_InvisiblePlatforms", null, null).addFlag(RoomFlag.Outside);
                 var swordArena: RoomNode;

@@ -66,12 +66,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         var var462: Float;
         var var520: Float;
         for (var31 in var25.toArray()) {
-            var var33: tool.Area;
-            if (this.areas != null) {
-                var33 = this.areas[super.get_cycle()];
-            } else {
-                var33 = null;
-            }
+            var var33: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var var108: Bool;
             if (var31.life > 0 && !var31.destroyed) {
                 if (var31.useRectHitbox) {
@@ -551,12 +546,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
     });
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var thCurrents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast th.currents;
-            var var49: ((Dynamic, Dynamic) -> Int);
-            if (((var0, var1) -> -Reflect.compare(var0.score, var1.score)) == null) {
-                var49 = null;
-            } else {
-                var49 = (var0, var1) -> -Reflect.compare(var0.score, var1.score);
-            }
+            var var49: ((Dynamic, Dynamic) -> Int) = (((var0, var1) -> -Reflect.compare(var0.score, var1.score)) == null ? null : (var0, var1) -> -Reflect.compare(var0.score, var1.score));
             thCurrents.sort(var49);
             var var787: Array<Entity> = ([] : Array<Entity>);
             for (var51 in th.currents) {
@@ -618,12 +608,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         var txr: Float = (x - tcx * 24) / 24.0;
         var tyr: Float = (y - tcy * 24) / 24.0;
         var owner2: en.Hero = this.owner;
-        var dirToE: Int;
-        if (e == null) {
-            dirToE = owner2.dir;
-        } else {
-            dirToE = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
+        var dirToE: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
         var map2: LevelMap = this.owner._level.map;
         var var18: Bool = tcx < 0 || tcx >= map2.wid || tcy < 0 || tcy >= map2.hei || map2.collisions[tcx + tcy * map2.wid] & 1 != 0;
         if (var18) {

@@ -112,29 +112,14 @@ class Worm extends en.Mob {
                 lib3 = gSpr.lib;
                 var groupName2: String;
                 groupName2 = gSpr.groupName;
-                var var36: LibGroup;
-                if (groupName2 == null) {
-                    var36 = lib3.currentGroup;
-                } else {
-                    var36 = lib3.groups.get(groupName2);
-                }
+                var var36: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 gSpr.group = var36;
                 var lib2: SpriteLib;
                 lib2 = gSpr.lib;
                 var groupName3: String;
                 groupName3 = gSpr.groupName;
-                var var99: LibGroup;
-                if (groupName3 == null) {
-                    var99 = lib2.currentGroup;
-                } else {
-                    var99 = lib2.groups.get(groupName3);
-                }
-                var var41: FrameData;
-                if (var99 == null) {
-                    var41 = null;
-                } else {
-                    var41 = var99.frames[0];
-                }
+                var var99: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var41: FrameData = (var99 == null ? null : var99.frames[0]);
                 gSpr.frameData = var41;
                 if (gSpr.frameData == null) {
                     throw 'Unknown frame: ${gSpr.groupName}(${0})';
@@ -372,12 +357,7 @@ class Worm extends en.Mob {
         }
         var spr4: HSprite = this.spr;
         var rotation2: Float = spr4.rotation;
-        var var53: Float;
-        if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-            var53 = 0.0;
-        } else {
-            var53 = -this.dir * 1.6;
-        }
+        var var53: Float = (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab ? 0.0 : -this.dir * 1.6);
         var sprRotation: Float = this.spr.rotation;
         var var55: Float = var53;
         while (var55 < -3.141592653589793) {
@@ -427,12 +407,7 @@ class Worm extends en.Mob {
                     var89 = pf.left + pf.wid - 1;
                     var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
-                    var var92: Int;
-                    if (var89 < aTargetCx) {
-                        var92 = var89;
-                    } else {
-                        var92 = aTargetCx;
-                    }
+                    var var92: Int = (var89 < aTargetCx ? var89 : aTargetCx);
                     var pf2: Platform;
                     pf2 = super.get_pf();
                     move2.goto(var92, pf2.walkY);
@@ -442,19 +417,9 @@ class Worm extends en.Mob {
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
                         if (aTarget2._level != null) {
-                            var var17: LevelMap;
-                            if (aTarget2._level == null) {
-                                var17 = null;
-                            } else {
-                                var17 = aTarget2._level.map;
-                            }
+                            var var17: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                             if (var17 != null) {
-                                var var100: LevelMap;
-                                if (aTarget2._level == null) {
-                                    var100 = null;
-                                } else {
-                                    var100 = aTarget2._level.map;
-                                }
+                                var var100: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                                 var cx3: Int;
                                 cx3 = aTarget2.cx;
                                 var var105: Int;
@@ -465,12 +430,7 @@ class Worm extends en.Mob {
                                 if (cx3 < 0 || cx3 >= var100.wid || var105 < 0 || var105 >= var100.hei || var100.collisions[cx3 + var105 * var100.wid] & 1 != 0) {
                                     var yr2: Float;
                                     yr2 = aTarget2.yr;
-                                    var var18: LevelMap;
-                                    if (aTarget2._level == null) {
-                                        var18 = null;
-                                    } else {
-                                        var18 = aTarget2._level.map;
-                                    }
+                                    var var18: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                                     var groundYr: Float;
                                     groundYr = var18.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                                     if (yr2 >= groundYr && aTarget2.dy == 0.0) {
@@ -543,12 +503,7 @@ class Worm extends en.Mob {
                         if (!Std.is(aTarget4, en.inter.Door) && !Std.is(aTarget4, en.active.EtheralDoorSocle)) {
                             var43 = false;
                         } else {
-                            var var178: LevelMap;
-                            if (this._level == null) {
-                                var178 = null;
-                            } else {
-                                var178 = this._level.map;
-                            }
+                            var var178: LevelMap = (this._level == null ? null : this._level.map);
                             var cx4: Int;
                             cx4 = aTarget4.cx;
                             var cy2: Int;
@@ -575,12 +530,7 @@ class Worm extends en.Mob {
                                 var249 = var233;
                                 var var47: Int;
                                 var47 = var246;
-                                var var251: LevelMap;
-                                if (this._level == null) {
-                                    var251 = null;
-                                } else {
-                                    var251 = this._level.map;
-                                }
+                                var var251: LevelMap = (this._level == null ? null : this._level.map);
                                 var var284: LevelMap;
                                 var var52: Bool;
                                 if (var216 >= 0 && var216 < var251.wid && var224 >= 0 && var224 < var251.hei) {
@@ -636,12 +586,7 @@ class Worm extends en.Mob {
                                 }
                                 var var55: Bool;
                                 if (!var52) {
-                                    var var338: LevelMap;
-                                    if (this._level == null) {
-                                        var338 = null;
-                                    } else {
-                                        var338 = this._level.map;
-                                    }
+                                    var var338: LevelMap = (this._level == null ? null : this._level.map);
                                     var var340: Int;
                                     var340 = cast(null, Int);
                                     var var343: Int;
@@ -652,12 +597,7 @@ class Worm extends en.Mob {
                                         var var56: SpotFlags;
                                         var56 = var338.fastSpots[var343];
                                         if (var56 != null) {
-                                            var var348: Int;
-                                            if (var340 > 31) {
-                                                var348 = var56.high;
-                                            } else {
-                                                var348 = var56.low;
-                                            }
+                                            var var348: Int = (var340 > 31 ? var56.high : var56.low);
                                             var55 = var348 & 1 << var340 != 0;
                                         } else {
                                             var55 = false;
@@ -668,12 +608,7 @@ class Worm extends en.Mob {
                                 }
                                 var var464: Bool;
                                 if (var55) {
-                                    var var354: LevelMap;
-                                    if (this._level == null) {
-                                        var354 = null;
-                                    } else {
-                                        var354 = this._level.map;
-                                    }
+                                    var var354: LevelMap = (this._level == null ? null : this._level.map);
                                     var var30: LevelMap;
                                     var var58: Bool;
                                     if (var233 >= 0 && var233 < var354.wid && var246 >= 0 && var246 < var354.hei) {
@@ -729,12 +664,7 @@ class Worm extends en.Mob {
                                     }
                                     var var59: Bool;
                                     if (!var58) {
-                                        var var445: LevelMap;
-                                        if (this._level == null) {
-                                            var445 = null;
-                                        } else {
-                                            var445 = this._level.map;
-                                        }
+                                        var var445: LevelMap = (this._level == null ? null : this._level.map);
                                         var var447: Int;
                                         var447 = cast(null, Int);
                                         var var450: Int;
@@ -745,12 +675,7 @@ class Worm extends en.Mob {
                                             var var455: SpotFlags;
                                             var455 = var445.fastSpots[var450];
                                             if (var455 != null) {
-                                                var var459: Int;
-                                                if (var447 > 31) {
-                                                    var459 = var455.high;
-                                                } else {
-                                                    var459 = var455.low;
-                                                }
+                                                var var459: Int = (var447 > 31 ? var455.high : var455.low);
                                                 var59 = var459 & 1 << var447 != 0;
                                             } else {
                                                 var59 = false;
@@ -810,12 +735,7 @@ class Worm extends en.Mob {
                                         var var66: Int;
                                         var66 = var249 + 1;
                                         for (var485 in var247...var66) {
-                                            var var487: LevelMap;
-                                            if (this._level == null) {
-                                                var487 = null;
-                                            } else {
-                                                var487 = this._level.map;
-                                            }
+                                            var var487: LevelMap = (this._level == null ? null : this._level.map);
                                             var var520: LevelMap;
                                             var var526: Array<Int>;
                                             var var527: Int;
@@ -897,12 +817,7 @@ class Worm extends en.Mob {
                                             }
                                             var var74: Bool;
                                             if (!var72) {
-                                                var var574: LevelMap;
-                                                if (this._level == null) {
-                                                    var574 = null;
-                                                } else {
-                                                    var574 = this._level.map;
-                                                }
+                                                var var574: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var576: Int;
                                                 var576 = cast(null, Int);
                                                 var wid4: Int;
@@ -917,12 +832,7 @@ class Worm extends en.Mob {
                                                     var var584: SpotFlags;
                                                     var584 = var574.fastSpots[var579];
                                                     if (var584 != null) {
-                                                        var var588: Int;
-                                                        if (var576 > 31) {
-                                                            var588 = var584.high;
-                                                        } else {
-                                                            var588 = var584.low;
-                                                        }
+                                                        var var588: Int = (var576 > 31 ? var584.high : var584.low);
                                                         var74 = var588 & 1 << var576 != 0;
                                                     } else {
                                                         var74 = false;
@@ -947,12 +857,7 @@ class Worm extends en.Mob {
                                         var var600: Int;
                                         var600 = var249 + 1;
                                         for (var601 in var247...var600) {
-                                            var var603: LevelMap;
-                                            if (this._level == null) {
-                                                var603 = null;
-                                            } else {
-                                                var603 = this._level.map;
-                                            }
+                                            var var603: LevelMap = (this._level == null ? null : this._level.map);
                                             var var639: LevelMap;
                                             var var645: Array<Int>;
                                             var var646: Int;
@@ -1034,12 +939,7 @@ class Worm extends en.Mob {
                                             }
                                             var var704: Bool;
                                             if (!var694) {
-                                                var var696: LevelMap;
-                                                if (this._level == null) {
-                                                    var696 = null;
-                                                } else {
-                                                    var696 = this._level.map;
-                                                }
+                                                var var696: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var698: Int;
                                                 var698 = cast(null, Int);
                                                 var wid7: Int;
@@ -1054,12 +954,7 @@ class Worm extends en.Mob {
                                                     var var707: SpotFlags;
                                                     var707 = var696.fastSpots[var701];
                                                     if (var707 != null) {
-                                                        var var711: Int;
-                                                        if (var698 > 31) {
-                                                            var711 = var707.high;
-                                                        } else {
-                                                            var711 = var707.low;
-                                                        }
+                                                        var var711: Int = (var698 > 31 ? var707.high : var707.low);
                                                         var704 = var711 & 1 << var698 != 0;
                                                     } else {
                                                         var704 = false;
@@ -1092,12 +987,7 @@ class Worm extends en.Mob {
                                 var723 = var233;
                                 var var724: Int;
                                 var724 = var246;
-                                var var75: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var75 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var75 = this.isPositionEmpty;
-                                }
+                                var var75: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var75(var216, var224) && var75(var233, var246)) {
                                     var var728: Int;
                                     var728 = var246 - var224;
@@ -1197,12 +1087,7 @@ class Worm extends en.Mob {
                     left2 = super.get_pf().left;
                     var aTargetCx2: Int;
                     aTargetCx2 = this.aTarget.cx;
-                    var var785: Int;
-                    if (aTargetCx2 < left2) {
-                        var785 = left2;
-                    } else {
-                        var785 = aTargetCx2;
-                    }
+                    var var785: Int = (aTargetCx2 < left2 ? left2 : aTargetCx2);
                     var pf4: Platform;
                     pf4 = super.get_pf();
                     move3.goto(var785, pf4.walkY);
@@ -1212,19 +1097,9 @@ class Worm extends en.Mob {
                         var aTarget5: Entity;
                         aTarget5 = this.aTarget;
                         if (aTarget5._level != null) {
-                            var var795: LevelMap;
-                            if (aTarget5._level == null) {
-                                var795 = null;
-                            } else {
-                                var795 = aTarget5._level.map;
-                            }
+                            var var795: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                             if (var795 != null) {
-                                var var798: LevelMap;
-                                if (aTarget5._level == null) {
-                                    var798 = null;
-                                } else {
-                                    var798 = aTarget5._level.map;
-                                }
+                                var var798: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                                 var cx5: Int;
                                 cx5 = aTarget5.cx;
                                 var var803: Int;
@@ -1235,12 +1110,7 @@ class Worm extends en.Mob {
                                 if (cx5 < 0 || cx5 >= var798.wid || var803 < 0 || var803 >= var798.hei || var798.collisions[cx5 + var803 * var798.wid] & 1 != 0) {
                                     var yr3: Float;
                                     yr3 = aTarget5.yr;
-                                    var var823: LevelMap;
-                                    if (aTarget5._level == null) {
-                                        var823 = null;
-                                    } else {
-                                        var823 = aTarget5._level.map;
-                                    }
+                                    var var823: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                                     var27 = var823.getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr);
                                     if (yr3 >= var27 && aTarget5.dy == 0.0) {
                                         var857 = true;
@@ -1313,12 +1183,7 @@ class Worm extends en.Mob {
                         if (!Std.is(aTarget7, en.inter.Door) && !Std.is(aTarget7, en.active.EtheralDoorSocle)) {
                             var921 = false;
                         } else {
-                            var var901: LevelMap;
-                            if (this._level == null) {
-                                var901 = null;
-                            } else {
-                                var901 = this._level.map;
-                            }
+                            var var901: LevelMap = (this._level == null ? null : this._level.map);
                             var cx6: Int;
                             cx6 = aTarget7.cx;
                             var cy3: Int;
@@ -1345,12 +1210,7 @@ class Worm extends en.Mob {
                                 var984 = var968;
                                 var var985: Int;
                                 var985 = var981;
-                                var var987: LevelMap;
-                                if (this._level == null) {
-                                    var987 = null;
-                                } else {
-                                    var987 = this._level.map;
-                                }
+                                var var987: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1023: LevelMap;
                                 var var1078: Bool;
                                 if (var946 >= 0 && var946 < var987.wid && var959 >= 0 && var959 < var987.hei) {
@@ -1406,12 +1266,7 @@ class Worm extends en.Mob {
                                 }
                                 var var1088: Bool;
                                 if (!var1078) {
-                                    var var1080: LevelMap;
-                                    if (this._level == null) {
-                                        var1080 = null;
-                                    } else {
-                                        var1080 = this._level.map;
-                                    }
+                                    var var1080: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1082: Int;
                                     var1082 = cast(null, Int);
                                     var var1085: Int;
@@ -1422,12 +1277,7 @@ class Worm extends en.Mob {
                                         var var1091: SpotFlags;
                                         var1091 = var1080.fastSpots[var1085];
                                         if (var1091 != null) {
-                                            var var1095: Int;
-                                            if (var1082 > 31) {
-                                                var1095 = var1091.high;
-                                            } else {
-                                                var1095 = var1091.low;
-                                            }
+                                            var var1095: Int = (var1082 > 31 ? var1091.high : var1091.low);
                                             var1088 = var1095 & 1 << var1082 != 0;
                                         } else {
                                             var1088 = false;
@@ -1438,12 +1288,7 @@ class Worm extends en.Mob {
                                 }
                                 var var1215: Bool;
                                 if (var1088) {
-                                    var var1101: LevelMap;
-                                    if (this._level == null) {
-                                        var1101 = null;
-                                    } else {
-                                        var1101 = this._level.map;
-                                    }
+                                    var var1101: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1137: LevelMap;
                                     var var1192: Bool;
                                     if (var968 >= 0 && var968 < var1101.wid && var981 >= 0 && var981 < var1101.hei) {
@@ -1499,12 +1344,7 @@ class Worm extends en.Mob {
                                     }
                                     var var1202: Bool;
                                     if (!var1192) {
-                                        var var1194: LevelMap;
-                                        if (this._level == null) {
-                                            var1194 = null;
-                                        } else {
-                                            var1194 = this._level.map;
-                                        }
+                                        var var1194: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1196: Int;
                                         var1196 = cast(null, Int);
                                         var var1199: Int;
@@ -1515,12 +1355,7 @@ class Worm extends en.Mob {
                                             var var1205: SpotFlags;
                                             var1205 = var1194.fastSpots[var1199];
                                             if (var1205 != null) {
-                                                var var1209: Int;
-                                                if (var1196 > 31) {
-                                                    var1209 = var1205.high;
-                                                } else {
-                                                    var1209 = var1205.low;
-                                                }
+                                                var var1209: Int = (var1196 > 31 ? var1205.high : var1205.low);
                                                 var1202 = var1209 & 1 << var1196 != 0;
                                             } else {
                                                 var1202 = false;
@@ -1580,12 +1415,7 @@ class Worm extends en.Mob {
                                         var var1242: Int;
                                         var1242 = var984 + 1;
                                         for (var1243 in var982...var1242) {
-                                            var var1245: LevelMap;
-                                            if (this._level == null) {
-                                                var1245 = null;
-                                            } else {
-                                                var1245 = this._level.map;
-                                            }
+                                            var var1245: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1281: LevelMap;
                                             var var1287: Array<Int>;
                                             var var1288: Int;
@@ -1667,12 +1497,7 @@ class Worm extends en.Mob {
                                             }
                                             var var1346: Bool;
                                             if (!var1336) {
-                                                var var1338: LevelMap;
-                                                if (this._level == null) {
-                                                    var1338 = null;
-                                                } else {
-                                                    var1338 = this._level.map;
-                                                }
+                                                var var1338: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1340: Int;
                                                 var1340 = cast(null, Int);
                                                 var wid10: Int;
@@ -1687,12 +1512,7 @@ class Worm extends en.Mob {
                                                     var var1349: SpotFlags;
                                                     var1349 = var1338.fastSpots[var1343];
                                                     if (var1349 != null) {
-                                                        var var1353: Int;
-                                                        if (var1340 > 31) {
-                                                            var1353 = var1349.high;
-                                                        } else {
-                                                            var1353 = var1349.low;
-                                                        }
+                                                        var var1353: Int = (var1340 > 31 ? var1349.high : var1349.low);
                                                         var1346 = var1353 & 1 << var1340 != 0;
                                                     } else {
                                                         var1346 = false;
@@ -1717,12 +1537,7 @@ class Worm extends en.Mob {
                                         var var1365: Int;
                                         var1365 = var984 + 1;
                                         for (var1366 in var982...var1365) {
-                                            var var1368: LevelMap;
-                                            if (this._level == null) {
-                                                var1368 = null;
-                                            } else {
-                                                var1368 = this._level.map;
-                                            }
+                                            var var1368: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1404: LevelMap;
                                             var var1410: Array<Int>;
                                             var var1411: Int;
@@ -1804,12 +1619,7 @@ class Worm extends en.Mob {
                                             }
                                             var var1469: Bool;
                                             if (!var1459) {
-                                                var var1461: LevelMap;
-                                                if (this._level == null) {
-                                                    var1461 = null;
-                                                } else {
-                                                    var1461 = this._level.map;
-                                                }
+                                                var var1461: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1463: Int;
                                                 var1463 = cast(null, Int);
                                                 var wid13: Int;
@@ -1824,12 +1634,7 @@ class Worm extends en.Mob {
                                                     var var1472: SpotFlags;
                                                     var1472 = var1461.fastSpots[var1466];
                                                     if (var1472 != null) {
-                                                        var var1476: Int;
-                                                        if (var1463 > 31) {
-                                                            var1476 = var1472.high;
-                                                        } else {
-                                                            var1476 = var1472.low;
-                                                        }
+                                                        var var1476: Int = (var1463 > 31 ? var1472.high : var1472.low);
                                                         var1469 = var1476 & 1 << var1463 != 0;
                                                     } else {
                                                         var1469 = false;
@@ -1862,12 +1667,7 @@ class Worm extends en.Mob {
                                 var1488 = var968;
                                 var var1489: Int;
                                 var1489 = var981;
-                                var var1490: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var1490 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var1490 = this.isPositionEmpty;
-                                }
+                                var var1490: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var1490(var946, var959) && var1490(var968, var981)) {
                                     var var1494: Int;
                                     var1494 = var981 - var959;

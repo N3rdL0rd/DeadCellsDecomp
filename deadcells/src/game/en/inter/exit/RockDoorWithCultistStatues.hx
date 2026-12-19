@@ -85,12 +85,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         if (this.isFirstUpdate) {
             this.isFirstUpdate = false;
             var userStory: tool.StoryManager = this._level.game.user.story;
-            var var7: Null<Int>;
-            if (userStory.counters.exists("cliffUnlocked")) {
-                var7 = userStory.counters.get("cliffUnlocked");
-            } else {
-                var7 = 0;
-            }
+            var var7: Null<Int> = (userStory.counters.exists("cliffUnlocked") ? userStory.counters.get("cliffUnlocked") : 0);
             if (var7 == 1) {
                 this.openWithoutCine();
             } else {

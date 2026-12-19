@@ -170,12 +170,7 @@ class BossRushData implements hxbit.Serializable {
         for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; }>)) {
             var count: Int;
             count = 0;
-            var length: Int;
-            if (isShort) {
-                length = 1;
-            } else {
-                length = brData.longModeLength;
-            }
+            var length: Int = (isShort ? 1 : brData.longModeLength);
             for (stage in (cast brData.bosses : Array<{ var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }>)) {
                 var dlc2: String;
                 dlc2 = (stage : Data.BossRush_bosses).boss.dlc;

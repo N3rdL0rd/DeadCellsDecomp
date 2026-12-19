@@ -1963,12 +1963,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var833 = false;
                     } else {
-                        var var67: LevelMap;
-                        if (owner5._level == null) {
-                            var67 = null;
-                        } else {
-                            var67 = owner5._level.map;
-                        }
+                        var var67: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var e1Cx15: Int;
                         e1Cx15 = e1.cx;
                         var e1Cy15: Int;
@@ -2039,12 +2034,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             var77 = var878;
                             var var78: Int;
                             var78 = var891;
-                            var var894: LevelMap;
-                            if (owner5._level == null) {
-                                var894 = null;
-                            } else {
-                                var894 = owner5._level.map;
-                            }
+                            var var894: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var var70: LevelMap;
                             var var932: Array<Int>;
                             var var933: Int;
@@ -2126,12 +2116,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             }
                             var var86: Bool;
                             if (!var84) {
-                                var var980: LevelMap;
-                                if (owner5._level == null) {
-                                    var980 = null;
-                                } else {
-                                    var980 = owner5._level.map;
-                                }
+                                var var980: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var982: Int;
                                 var982 = cast(null, Int);
                                 var wid6: Int;
@@ -2146,12 +2131,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var var87: SpotFlags;
                                     var87 = var980.fastSpots[var985];
                                     if (var87 != null) {
-                                        var var993: Int;
-                                        if (var982 > 31) {
-                                            var993 = var87.high;
-                                        } else {
-                                            var993 = var87.low;
-                                        }
+                                        var var993: Int = (var982 > 31 ? var87.high : var87.low);
                                         var86 = var993 & 1 << var982 != 0;
                                     } else {
                                         var86 = false;
@@ -2162,12 +2142,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             }
                             var var1109: Bool;
                             if (var86) {
-                                var var999: LevelMap;
-                                if (owner5._level == null) {
-                                    var999 = null;
-                                } else {
-                                    var999 = owner5._level.map;
-                                }
+                                var var999: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var82: LevelMap;
                                 var var1040: Array<Int>;
                                 var var1041: Int;
@@ -2249,12 +2224,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                 }
                                 var var89: Bool;
                                 if (!var88) {
-                                    var var1090: LevelMap;
-                                    if (owner5._level == null) {
-                                        var1090 = null;
-                                    } else {
-                                        var1090 = owner5._level.map;
-                                    }
+                                    var var1090: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                     var var1092: Int;
                                     var1092 = cast(null, Int);
                                     var wid9: Int;
@@ -2269,12 +2239,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         var var1100: SpotFlags;
                                         var1100 = var1090.fastSpots[var1095];
                                         if (var1100 != null) {
-                                            var var1104: Int;
-                                            if (var1092 > 31) {
-                                                var1104 = var1100.high;
-                                            } else {
-                                                var1104 = var1100.low;
-                                            }
+                                            var var1104: Int = (var1092 > 31 ? var1100.high : var1100.low);
                                             var89 = var1104 & 1 << var1092 != 0;
                                         } else {
                                             var89 = false;
@@ -2334,12 +2299,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var var96: Int;
                                     var96 = var77 + 1;
                                     for (var1130 in var892...var96) {
-                                        var var1132: LevelMap;
-                                        if (owner5._level == null) {
-                                            var1132 = null;
-                                        } else {
-                                            var1132 = owner5._level.map;
-                                        }
+                                        var var1132: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var1165: LevelMap;
                                         var var1171: Array<Int>;
                                         var var1172: Int;
@@ -2421,12 +2381,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                         var var104: Bool;
                                         if (!var102) {
-                                            var var1219: LevelMap;
-                                            if (owner5._level == null) {
-                                                var1219 = null;
-                                            } else {
-                                                var1219 = owner5._level.map;
-                                            }
+                                            var var1219: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var1221: Int;
                                             var1221 = cast(null, Int);
                                             var wid11: Int;
@@ -2441,12 +2396,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var var1229: SpotFlags;
                                                 var1229 = var1219.fastSpots[var1224];
                                                 if (var1229 != null) {
-                                                    var var1233: Int;
-                                                    if (var1221 > 31) {
-                                                        var1233 = var1229.high;
-                                                    } else {
-                                                        var1233 = var1229.low;
-                                                    }
+                                                    var var1233: Int = (var1221 > 31 ? var1229.high : var1229.low);
                                                     var104 = var1233 & 1 << var1221 != 0;
                                                 } else {
                                                     var104 = false;
@@ -2471,12 +2421,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     var var1245: Int;
                                     var1245 = var77 + 1;
                                     for (var1246 in var892...var1245) {
-                                        var var1248: LevelMap;
-                                        if (owner5._level == null) {
-                                            var1248 = null;
-                                        } else {
-                                            var1248 = owner5._level.map;
-                                        }
+                                        var var1248: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var1284: LevelMap;
                                         var var1290: Array<Int>;
                                         var var1291: Int;
@@ -2558,12 +2503,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                         var var1349: Bool;
                                         if (!var1339) {
-                                            var var1341: LevelMap;
-                                            if (owner5._level == null) {
-                                                var1341 = null;
-                                            } else {
-                                                var1341 = owner5._level.map;
-                                            }
+                                            var var1341: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var1343: Int;
                                             var1343 = cast(null, Int);
                                             var wid14: Int;
@@ -2578,12 +2518,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                                 var var1352: SpotFlags;
                                                 var1352 = var1341.fastSpots[var1346];
                                                 if (var1352 != null) {
-                                                    var var1356: Int;
-                                                    if (var1343 > 31) {
-                                                        var1356 = var1352.high;
-                                                    } else {
-                                                        var1356 = var1352.low;
-                                                    }
+                                                    var var1356: Int = (var1343 > 31 ? var1352.high : var1352.low);
                                                     var1349 = var1356 & 1 << var1343 != 0;
                                                 } else {
                                                     var1349 = false;
@@ -2616,12 +2551,7 @@ class ThunderShield extends tool.weap.BaseShield {
                             var1368 = var878;
                             var var1369: Int;
                             var1369 = var891;
-                            var var105: ((Int, Int) -> Bool);
-                            if (false) {
-                                var105 = owner5.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var105 = owner5.isPositionEmpty;
-                            }
+                            var var105: ((Int, Int) -> Bool) = (false ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                             if (var105(var856, var869) && var105(var878, var891)) {
                                 var var1373: Int;
                                 var1373 = var891 - var869;
@@ -2733,12 +2663,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                     if (var112 != String) {
                                         var1420 = 0.0;
                                     } else {
-                                        var var1540: String;
-                                        if (propsDps == null) {
-                                            var1540 = null;
-                                        } else {
-                                            var1540 = Std.string(propsDps);
-                                        }
+                                        var var1540: String = (propsDps == null ? null : Std.string(propsDps));
                                         var1420 = cast(Std.parseInt("0x" + var1540.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -2765,12 +2690,7 @@ class ThunderShield extends tool.weap.BaseShield {
                                             typeof3 = Type.typeof(var115[0]);
                                             var var117: Type.ValueType;
                                             var117 = Type.ValueType.TInt;
-                                            var var1479: Float;
-                                            if (typeof3 == var117) {
-                                                var1479 = Std.int((var1466 > 0.0 ? var1466 + 0.5 : (var1466 < 0.0 ? var1466 - 0.5 : 0.0)));
-                                            } else {
-                                                var1479 = var1466;
-                                            }
+                                            var var1479: Float = (typeof3 == var117 ? Std.int((var1466 > 0.0 ? var1466 + 0.5 : (var1466 < 0.0 ? var1466 - 0.5 : 0.0))) : var1466);
                                             var1420 = var1479;
                                         } else {
                                             var1420 = var115[0];
@@ -2927,12 +2847,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 owner14 = this.owner;
                 var var1724: Float;
                 var1724 = (owner14.cy + owner14.yr) * 24.0 - owner14.hei * 0.5;
-                var var1727: Float;
-                if (pr.Game.ME == null) {
-                    var1727 = 0.0;
-                } else {
-                    var1727 = pr.Game.ME.ftime;
-                }
+                var var1727: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
                 var var1737: Float;
                 var1737 = var1724 + Math.cos(var1727 * cast(inf.props.speed, Float)) * 6.0;
                 var var1749: Float;
@@ -2983,12 +2898,7 @@ class ThunderShield extends tool.weap.BaseShield {
                 owner19 = this.owner;
                 var var1841: Float;
                 var1841 = (owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5;
-                var var1844: Float;
-                if (pr.Game.ME == null) {
-                    var1844 = 0.0;
-                } else {
-                    var1844 = pr.Game.ME.ftime;
-                }
+                var var1844: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
                 var var1854: Float;
                 var1854 = var1841 + Math.cos(var1844 * cast(inf.props.speed, Float)) * 6.0;
                 var var1866: Float;
@@ -3024,12 +2934,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var var1952: Float = 13.0 + Math.random() * 2.0;
             var owner23: en.Hero = this.owner;
             var var1963: Float = (owner23.cy + owner23.yr) * 24.0 - owner23.hei * 0.5;
-            var var1967: Float;
-            if (pr.Game.ME == null) {
-                var1967 = 0.0;
-            } else {
-                var1967 = pr.Game.ME.ftime;
-            }
+            var var1967: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
             var var1978: Float = var1963 + Math.cos(2.5 + var1967 * cast(inf.props.speed, Float)) * 6.0;
             var var1990: Float = var1978 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
             var owner24: en.Hero = this.owner;

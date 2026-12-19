@@ -61,27 +61,12 @@ class BlobbySpit extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var74: LibGroup;
-            if (groupName3 == null) {
-                var74 = lib2.currentGroup;
-            } else {
-                var74 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var74 == null) {
-                var22 = null;
-            } else {
-                var22 = var74.frames[0];
-            }
+            var var74: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var74 == null ? null : var74.frames[0]);
             spr2.frameData = var22;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -100,12 +85,7 @@ class BlobbySpit extends en.Bullet {
             spr2.setEmptyTexture();
         }
         var spr3: HSprite = this.spr;
-        var var106: Int;
-        if (Std.random(50) > 0) {
-            var106 = Std.random(5);
-        } else {
-            var106 = 5;
-        }
+        var var106: Int = (Std.random(50) > 0 ? Std.random(5) : 5);
         spr3.setFrame(var106);
         this.sprScaleX = this.sprScaleY = 1.5;
         this.subSpr = new Array();
@@ -245,20 +225,10 @@ class BlobbySpit extends en.Bullet {
         spr2.rotation = this.rotation;
         for (sub in this.subSpr) {
             sub.posChanged = true;
-            var var34: Float;
-            if (this.spr != null) {
-                var34 = this.spr.x;
-            } else {
-                var34 = (this.cx + this.xr) * 24.0;
-            }
+            var var34: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             sub.x = var34;
             sub.posChanged = true;
-            var var42: Float;
-            if (this.spr != null) {
-                var42 = this.spr.y;
-            } else {
-                var42 = (this.cy + this.yr) * 24.0;
-            }
+            var var42: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             sub.y = var42;
             var var56: Float;
             var56 = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();

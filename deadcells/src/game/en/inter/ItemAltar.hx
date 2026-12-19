@@ -438,12 +438,7 @@ class ItemAltar extends en.Interactive {
         aLinkGlow2.posChanged = true;
         var var126: Float = (a.cy + a.yr) * 24.0 - a.hei * 0.5 + ((b.cy + b.yr) * 24.0 - b.hei * 0.5);
         aLinkGlow2.y = aLink2.y = var126 * 0.5 - 6.0;
-        var var38: LevelMap;
-        if (this._level == null) {
-            var38 = null;
-        } else {
-            var38 = this._level.map;
-        }
+        var var38: LevelMap = (this._level == null ? null : this._level.map);
         var var40: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var38.infos.flagsProps;
         var var139: Bool;
@@ -476,55 +471,30 @@ class ItemAltar extends en.Interactive {
     }
 
     public function getHighestSellValue(): Int {
-        var highest: Int;
-        if (this.item.canBeSold(null)) {
-            highest = this.item.getSellValue(null);
-        } else {
-            highest = 0;
-        }
+        var highest: Int = (this.item.canBeSold(null) ? this.item.getSellValue(null) : 0);
         for (is in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
             var var28: Int;
             if (this._level == null) {
                 var28 = -1;
             } else {
-                var var14: LevelMap;
-                if (this._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = this._level.map;
-                }
+                var var14: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var37: Int;
-                if (cx2 >= 0 && cx2 < var14.wid && cy2 >= 0 && cy2 < var14.hei) {
-                    var37 = var14.cellToRoom[cx2 + cy2 * var14.wid];
-                } else {
-                    var37 = -1;
-                }
+                var var37: Int = (cx2 >= 0 && cx2 < var14.wid && cy2 >= 0 && cy2 < var14.hei ? var14.cellToRoom[cx2 + cy2 * var14.wid] : -1);
                 var28 = var37;
             }
             var var42: Int;
             if (is._level == null) {
                 var42 = -1;
             } else {
-                var var44: LevelMap;
-                if (is._level == null) {
-                    var44 = null;
-                } else {
-                    var44 = is._level.map;
-                }
+                var var44: LevelMap = (is._level == null ? null : is._level.map);
                 var isCx: Int;
                 isCx = is.cx;
                 var isCy: Int;
                 isCy = is.cy;
-                var var56: Int;
-                if (isCx >= 0 && isCx < var44.wid && isCy >= 0 && isCy < var44.hei) {
-                    var56 = var44.cellToRoom[isCx + isCy * var44.wid];
-                } else {
-                    var56 = -1;
-                }
+                var var56: Int = (isCx >= 0 && isCx < var44.wid && isCy >= 0 && isCy < var44.hei ? var44.cellToRoom[isCx + isCy * var44.wid] : -1);
                 var42 = var56;
             }
             if (var28 == var42 && is.cy == this.cy && is.item.canBeSold(null) && highest < is.item.getSellValue(null)) {
@@ -541,12 +511,7 @@ class ItemAltar extends en.Interactive {
             e.set_uMaxWid(200.0);
             e.clampInScreen = true;
             var item2: tool.InventItem = this.item;
-            var var8: Null<Int>;
-            if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                var8 = this.getHighestSellValue();
-            } else {
-                var8 = null;
-            }
+            var var8: Null<Int> = (this.item.canBeSold(null) && !this._level.game.isScoring() ? this.getHighestSellValue() : null);
             e.newItem(item2, null, var8);
             this._level.game.hud.showCanBeEquippedHighlightFor(this.item);
         }
@@ -1268,12 +1233,7 @@ class ItemAltar extends en.Interactive {
                 var stack: Int;
                 stack = Const.getIdealMobTier(Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))));
                 while (v > 0) {
-                    var var34: Int;
-                    if (v < stack) {
-                        var34 = v;
-                    } else {
-                        var34 = stack;
-                    }
+                    var var34: Int = (v < stack ? v : stack);
                     _createMoney(var34);
                     var var69: Int;
                     var69 = v - stack;
@@ -1414,44 +1374,24 @@ class ItemAltar extends en.Interactive {
                 if (this._level == null) {
                     var186 = -1;
                 } else {
-                    var var65: LevelMap;
-                    if (this._level == null) {
-                        var65 = null;
-                    } else {
-                        var65 = this._level.map;
-                    }
+                    var var65: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var195: Int;
-                    if (cx2 >= 0 && cx2 < var65.wid && cy2 >= 0 && cy2 < var65.hei) {
-                        var195 = var65.cellToRoom[cx2 + cy2 * var65.wid];
-                    } else {
-                        var195 = -1;
-                    }
+                    var var195: Int = (cx2 >= 0 && cx2 < var65.wid && cy2 >= 0 && cy2 < var65.hei ? var65.cellToRoom[cx2 + cy2 * var65.wid] : -1);
                     var186 = var195;
                 }
                 var var200: Int;
                 if (is._level == null) {
                     var200 = -1;
                 } else {
-                    var var202: LevelMap;
-                    if (is._level == null) {
-                        var202 = null;
-                    } else {
-                        var202 = is._level.map;
-                    }
+                    var var202: LevelMap = (is._level == null ? null : is._level.map);
                     var isCx: Int;
                     isCx = is.cx;
                     var isCy: Int;
                     isCy = is.cy;
-                    var var214: Int;
-                    if (isCx >= 0 && isCx < var202.wid && isCy >= 0 && isCy < var202.hei) {
-                        var214 = var202.cellToRoom[isCx + isCy * var202.wid];
-                    } else {
-                        var214 = -1;
-                    }
+                    var var214: Int = (isCx >= 0 && isCx < var202.wid && isCy >= 0 && isCy < var202.hei ? var202.cellToRoom[isCx + isCy * var202.wid] : -1);
                     var200 = var214;
                 }
                 if (var186 == var200 && is.cy == this.cy) {
@@ -1554,12 +1494,7 @@ class ItemAltar extends en.Interactive {
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
             var2 = this._level.game.data.cgData.numRecycling > 0;
         } else {
-            var var10: User;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.game.user;
-            }
+            var var10: User = (this._level == null ? null : this._level.game.user);
             var2 = var10.itemMeta.canRecycle();
         }
         this.needsLongPress = var2;

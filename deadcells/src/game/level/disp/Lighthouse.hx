@@ -676,12 +676,7 @@ class Lighthouse extends DynamicBiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var var16: h2d.Tile = assetsFx.pages[0];
-        var var18: TopFx;
-        if (isFront) {
-            var18 = this.sbTopSmog;
-        } else {
-            var18 = this.sbAddTop;
-        }
+        var var18: TopFx = (isFront ? this.sbTopSmog : this.sbAddTop);
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(var16, var18);
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.alpha = 0.0;
@@ -708,12 +703,7 @@ class Lighthouse extends DynamicBiomeDisp {
         newSmogGradientPivot2.usingFactor = true;
         newSmogGradientPivot2.isUndefined = false;
         newSmogGradient.updateTile();
-        var var68: Int;
-        if (isFront) {
-            var68 = this.smogGradientFrontColor;
-        } else {
-            var68 = this.smogGradientColor;
-        }
+        var var68: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
         var var30: Float = 16777215 >>> 16;
         var var31: Float = var30 + ((var68 >>> 16) - var30) * 1.0;
         newSmogGradient.r = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
@@ -724,12 +714,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var var112: Float = var107 + ((var68 & 255) - var107) * 1.0;
         newSmogGradient.b = Std.int((var112 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
         newSmogGradient.rotation = 1.5707963267948966;
-        var var122: Float;
-        if (isFront) {
-            var122 = this.smogGradientFrontHeight;
-        } else {
-            var122 = this.smogGradientHeight;
-        }
+        var var122: Float = (isFront ? this.smogGradientFrontHeight : this.smogGradientHeight);
         newSmogGradient.scaleX = var122 / this.smogGradientImageWidth;
         if (this.manager.smogGradientInBossFightMode) {
             newSmogGradient.scaleX *= this.smogGradiengBossRoomScale;
@@ -758,12 +743,7 @@ class Lighthouse extends DynamicBiomeDisp {
         newSmogGradientSquarePivot2.usingFactor = true;
         newSmogGradientSquarePivot2.isUndefined = false;
         newSmogGradientSquare.updateTile();
-        var var164: Int;
-        if (isFront) {
-            var164 = this.smogGradientFrontColor;
-        } else {
-            var164 = this.smogGradientColor;
-        }
+        var var164: Int = (isFront ? this.smogGradientFrontColor : this.smogGradientColor);
         var var168: Float = 16777215 >>> 16;
         var var174: Float = var168 + ((var164 >>> 16) - var168) * 1.0;
         newSmogGradientSquare.r = Std.int((var174 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
@@ -774,12 +754,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var var216: Float = var210 + ((var164 & 255) - var210) * 1.0;
         newSmogGradientSquare.b = Std.int((var216 > 0.0 ? var216 + 0.5 : (var216 < 0.0 ? var216 - 0.5 : 0.0))) / 255.0;
         newSmogGradientSquare.scaleX = this.level.viewport.wid * 2;
-        var var232: Float;
-        if (isFront) {
-            var232 = this.smogGradientFrontSquareHeight;
-        } else {
-            var232 = this.smogGradientSquareHeight;
-        }
+        var var232: Float = (isFront ? this.smogGradientFrontSquareHeight : this.smogGradientSquareHeight);
         newSmogGradientSquare.scaleY = var232 / this.smogGradientSquareImageHeight;
         if (isFront) {
             this.smogGradientFrontSquare = newSmogGradientSquare;
@@ -848,12 +823,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx1.a = 0.0;
             var tw3: Tweenie = this.tw;
             var var39: (Void -> Dynamic) = () -> fx1.a;
-            var var40: (Void -> Float);
-            if (var39 == null) {
-                var40 = null;
-            } else {
-                var40 = () -> cast(var39(), Float);
-            }
+            var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
             var var41: ((Dynamic) -> Void) = (_setV) -> fx1.a = cast(_setV, Float);
             var var42: ((Float) -> Void);
             var42 = var41;
@@ -915,12 +885,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx3.a = 0.0;
             var tw4: Tweenie = this.tw;
             var var242: (Void -> Dynamic) = () -> fx3.a;
-            var var243: (Void -> Float);
-            if (var242 == null) {
-                var243 = null;
-            } else {
-                var243 = () -> cast(var242(), Float);
-            }
+            var var243: (Void -> Float) = (var242 == null ? null : () -> cast(var242(), Float));
             var var244: ((Dynamic) -> Void) = (_setV) -> fx3.a = cast(_setV, Float);
             var var245: ((Float) -> Void);
             var245 = var244;
@@ -982,12 +947,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fx2.a = 0.0;
             var tw22: Tweenie = this.tw2;
             var var352: (Void -> Dynamic) = () -> fx2.a;
-            var var353: (Void -> Float);
-            if (var352 == null) {
-                var353 = null;
-            } else {
-                var353 = () -> cast(var352(), Float);
-            }
+            var var353: (Void -> Float) = (var352 == null ? null : () -> cast(var352(), Float));
             var var354: ((Dynamic) -> Void) = (_setV) -> fx2.a = cast(_setV, Float);
             var var355: ((Float) -> Void);
             var355 = var354;
@@ -1003,12 +963,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFx.hbe.a = 0.0;
             var tw5: Tweenie = this.tw;
             var var390: (Void -> Dynamic) = () -> fireFx.hbe.a;
-            var var391: (Void -> Float);
-            if (var390 == null) {
-                var391 = null;
-            } else {
-                var391 = () -> cast(var390(), Float);
-            }
+            var var391: (Void -> Float) = (var390 == null ? null : () -> cast(var390(), Float));
             var var392: ((Dynamic) -> Void) = (_setV) -> fireFx.hbe.a = cast(_setV, Float);
             var var393: ((Float) -> Void);
             var393 = var392;
@@ -1021,12 +976,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFx2.hbe.a = 0.0;
             var tw6: Tweenie = this.tw;
             var var423: (Void -> Dynamic) = () -> fireFx2.hbe.a;
-            var var424: (Void -> Float);
-            if (var423 == null) {
-                var424 = null;
-            } else {
-                var424 = () -> cast(var423(), Float);
-            }
+            var var424: (Void -> Float) = (var423 == null ? null : () -> cast(var423(), Float));
             var var425: ((Dynamic) -> Void) = (_setV) -> fireFx2.hbe.a = cast(_setV, Float);
             var var426: ((Float) -> Void);
             var426 = var425;
@@ -1039,12 +989,7 @@ class Lighthouse extends DynamicBiomeDisp {
             fireFxBack.hbe.a = 0.0;
             var tw23: Tweenie = this.tw2;
             var var460: (Void -> Dynamic) = () -> fireFxBack.hbe.a;
-            var var461: (Void -> Float);
-            if (var460 == null) {
-                var461 = null;
-            } else {
-                var461 = () -> cast(var460(), Float);
-            }
+            var var461: (Void -> Float) = (var460 == null ? null : () -> cast(var460(), Float));
             var var462: ((Dynamic) -> Void) = (_setV) -> fireFxBack.hbe.a = cast(_setV, Float);
             var var463: ((Float) -> Void);
             var463 = var462;
@@ -1129,32 +1074,17 @@ class Lighthouse extends DynamicBiomeDisp {
         this.smogGradientSB.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var10: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-        var var11: (Void -> Float);
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = () -> cast(var10(), Float);
-        }
+        var var11: (Void -> Float) = (var10 == null ? null : () -> cast(var10(), Float));
         var var12: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
         var var13: ((Float) -> Void);
         var13 = var12;
         var smogGradientMaxAlpha2: Float = this.smogGradientMaxAlpha;
-        var var15: Float;
-        if (this.manager.smogGradientInBossFightMode) {
-            var15 = this.smogGradiengBossRoomAlpha;
-        } else {
-            var15 = 1.0;
-        }
+        var var15: Float = (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0);
         var _tween: Tween = tw2.create_(var11, var13, null, smogGradientMaxAlpha2 * var15, TType.TEaseIn, 1500.0);
         this.smogGradientFrontSB.alpha = 0.0;
         var tw3: Tweenie = this.tw;
         var var29: (Void -> Dynamic) = () -> this.smogGradientFrontSB.alpha;
-        var var30: (Void -> Float);
-        if (var29 == null) {
-            var30 = null;
-        } else {
-            var30 = () -> cast(var29(), Float);
-        }
+        var var30: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
         var var31: ((Dynamic) -> Void) = (_setV) -> this.smogGradientFrontSB.alpha = cast(_setV, Float);
         var var32: ((Float) -> Void);
         var32 = var31;
@@ -1170,24 +1100,14 @@ class Lighthouse extends DynamicBiomeDisp {
         if (inBossFight) {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-            var var10: (Void -> Float);
-            if (var9 == null) {
-                var10 = null;
-            } else {
-                var10 = () -> cast(var9(), Float);
-            }
+            var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
             var var11: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
             var var12: ((Float) -> Void);
             var12 = var11;
             _tween = tw2.create_(var10, var12, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
             var tw3: Tweenie = this.tw;
             var var27: (Void -> Dynamic) = () -> this.smogGradient.scaleX;
-            var var28: (Void -> Float);
-            if (var27 == null) {
-                var28 = null;
-            } else {
-                var28 = () -> cast(var27(), Float);
-            }
+            var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
             var var29: ((Dynamic) -> Void) = (_setV) -> this.smogGradient.scaleX = cast(_setV, Float);
             var var30: ((Float) -> Void);
             var30 = var29;
@@ -1195,24 +1115,14 @@ class Lighthouse extends DynamicBiomeDisp {
         } else {
             var tw4: Tweenie = this.tw;
             var var42: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-            var var43: (Void -> Float);
-            if (var42 == null) {
-                var43 = null;
-            } else {
-                var43 = () -> cast(var42(), Float);
-            }
+            var var43: (Void -> Float) = (var42 == null ? null : () -> cast(var42(), Float));
             var var44: ((Dynamic) -> Void) = (_setV) -> this.smogGradientSB.alpha = cast(_setV, Float);
             var var45: ((Float) -> Void);
             var45 = var44;
             _tween = tw4.create_(var43, var45, null, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
             var tw5: Tweenie = this.tw;
             var var53: (Void -> Dynamic) = () -> this.smogGradient.scaleX;
-            var var54: (Void -> Float);
-            if (var53 == null) {
-                var54 = null;
-            } else {
-                var54 = () -> cast(var53(), Float);
-            }
+            var var54: (Void -> Float) = (var53 == null ? null : () -> cast(var53(), Float));
             var var55: ((Dynamic) -> Void) = (_setV) -> this.smogGradient.scaleX = cast(_setV, Float);
             var var56: ((Float) -> Void);
             var56 = var55;
@@ -1414,29 +1324,14 @@ class Lighthouse extends DynamicBiomeDisp {
                     hdir = -1;
                     vdir = -1;
             }
-            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }>;
-            if (vdir > 0) {
-                cornerTiles = topCornerTiles;
-            } else {
-                cornerTiles = botCornerTiles;
-            }
+            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
                 var levelSlib: SpriteLib;
                 levelSlib = this.level.slib;
                 if (ct.tileName != null && 0 >= 0 && levelSlib.groups.exists(ct.tileName) && (levelSlib.groups.get(ct.tileName) : LibGroup).frames.length > 0 && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
                     t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
-                    var dx: Int;
-                    if (hdir > 0) {
-                        dx = -ct.angleSize;
-                    } else {
-                        dx = ct.angleSize;
-                    }
-                    var dy: Int;
-                    if (vdir > 0) {
-                        dy = ct.angleSize;
-                    } else {
-                        dy = -ct.angleSize;
-                    }
+                    var dx: Int = (hdir > 0 ? -ct.angleSize : ct.angleSize);
+                    var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
                     if (hdir < 0) {
                         t1.flipX();
                     }
@@ -1473,30 +1368,10 @@ class Lighthouse extends DynamicBiomeDisp {
                     var71 = var368 + t1.height;
                     var71 /= 24.0;
                     ymax = Math.ceil(var71);
-                    var xminIgnore: Int;
-                    if (hdir > 0) {
-                        xminIgnore = xmin;
-                    } else {
-                        xminIgnore = xmax - ct.angleSize;
-                    }
-                    var xmaxIgnore: Int;
-                    if (hdir > 0) {
-                        xmaxIgnore = xmin + ct.angleSize;
-                    } else {
-                        xmaxIgnore = xmax;
-                    }
-                    var yminIgnore: Int;
-                    if (vdir > 0) {
-                        yminIgnore = ymax - ct.angleSize;
-                    } else {
-                        yminIgnore = ymin;
-                    }
-                    var ymaxIgnore: Int;
-                    if (vdir > 0) {
-                        ymaxIgnore = ymax;
-                    } else {
-                        ymaxIgnore = ymin + ct.angleSize;
-                    }
+                    var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
+                    var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
+                    var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
+                    var ymaxIgnore: Int = (vdir > 0 ? ymax : ymin + ct.angleSize);
                     var valid: Bool;
                     valid = true;
                     for (cy in ymin...ymax) {
@@ -1506,22 +1381,12 @@ class Lighthouse extends DynamicBiomeDisp {
                             }
                             var lmap3: LevelMap;
                             lmap3 = this.lmap;
-                            var var382: Int;
-                            if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                                var382 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                            } else {
-                                var382 = 0;
-                            }
+                            var var382: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                             var var93: Bool;
                             if (var382 & 64 == 0) {
                                 var lmap2: LevelMap;
                                 lmap2 = this.lmap;
-                                var var397: Int;
-                                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                                    var397 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                                } else {
-                                    var397 = 0;
-                                }
+                                var var397: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                                 var93 = var397 & 2 != 0;
                             } else {
                                 var93 = true;
@@ -1531,12 +1396,7 @@ class Lighthouse extends DynamicBiomeDisp {
                                 if (ct.tileName == "convexTop_small") {
                                     var lmap4: LevelMap;
                                     lmap4 = this.lmap;
-                                    var var416: Int;
-                                    if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                                        var416 = lmap4.decoGrid[cx + cy * lmap4.wid];
-                                    } else {
-                                        var416 = 0;
-                                    }
+                                    var var416: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
                                     var95 = var416 & 536870912 != 0;
                                 } else {
                                     var95 = false;
@@ -1601,12 +1461,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     var498 = x - 1;
                     var var501: Int;
                     var501 = r.y + r.hei;
-                    var var92: Bool;
-                    if (var498 >= 0 && var498 < lmap6.wid && var501 >= 0 && var501 < lmap6.hei) {
-                        var92 = lmap6.collisions[var498 + var501 * lmap6.wid] & 225 == 1;
-                    } else {
-                        var92 = true;
-                    }
+                    var var92: Bool = (var498 >= 0 && var498 < lmap6.wid && var501 >= 0 && var501 < lmap6.hei ? lmap6.collisions[var498 + var501 * lmap6.wid] & 225 == 1 : true);
                     var518 = !var92;
                 } else {
                     var518 = false;
@@ -1620,12 +1475,7 @@ class Lighthouse extends DynamicBiomeDisp {
                         var526 = x + 1;
                         var var529: Int;
                         var529 = r.y + r.hei;
-                        var var546: Bool;
-                        if (var526 >= 0 && var526 < lmap7.wid && var529 >= 0 && var529 < lmap7.hei) {
-                            var546 = lmap7.collisions[var526 + var529 * lmap7.wid] & 225 == 1;
-                        } else {
-                            var546 = true;
-                        }
+                        var var546: Bool = (var526 >= 0 && var526 < lmap7.wid && var529 >= 0 && var529 < lmap7.hei ? lmap7.collisions[var526 + var529 * lmap7.wid] & 225 == 1 : true);
                         var547 = !var546;
                     } else {
                         var547 = false;
@@ -1650,24 +1500,14 @@ class Lighthouse extends DynamicBiomeDisp {
             lmap8 = this.lmap;
             var var603: Int;
             var603 = this.horizonCY - 1;
-            var var613: Int;
-            if (x1 >= 0 && x1 < lmap8.wid && var603 >= 0 && var603 < lmap8.hei) {
-                var613 = lmap8.decoGrid[x1 + var603 * lmap8.wid];
-            } else {
-                var613 = 0;
-            }
+            var var613: Int = (x1 >= 0 && x1 < lmap8.wid && var603 >= 0 && var603 < lmap8.hei ? lmap8.decoGrid[x1 + var603 * lmap8.wid] : 0);
             var var640: Bool;
             if (var613 & 256 != 0) {
                 var lmap9: LevelMap;
                 lmap9 = this.lmap;
                 var var623: Int;
                 var623 = this.horizonCY - 1;
-                var var633: Int;
-                if (x1 >= 0 && x1 < lmap9.wid && var623 >= 0 && var623 < lmap9.hei) {
-                    var633 = lmap9.decoGrid[x1 + var623 * lmap9.wid];
-                } else {
-                    var633 = 0;
-                }
+                var var633: Int = (x1 >= 0 && x1 < lmap9.wid && var623 >= 0 && var623 < lmap9.hei ? lmap9.decoGrid[x1 + var623 * lmap9.wid] : 0);
                 var640 = var633 & 65536 != 0;
             } else {
                 var640 = false;
@@ -1678,12 +1518,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 lmap10 = this.lmap;
                 var var644: Int;
                 var644 = this.horizonCY - 1;
-                var var654: Int;
-                if (x1 >= 0 && x1 < lmap10.wid && var644 >= 0 && var644 < lmap10.hei) {
-                    var654 = lmap10.decoGrid[x1 + var644 * lmap10.wid];
-                } else {
-                    var654 = 0;
-                }
+                var var654: Int = (x1 >= 0 && x1 < lmap10.wid && var644 >= 0 && var644 < lmap10.hei ? lmap10.decoGrid[x1 + var644 * lmap10.wid] : 0);
                 var661 = var654 & 512 != 0;
             } else {
                 var661 = false;
@@ -1695,12 +1530,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 var669 = x1 - 1;
                 var var672: Int;
                 var672 = this.horizonCY - 1;
-                var left: Bool;
-                if (var669 >= 0 && var669 < lmap11.wid && var672 >= 0 && var672 < lmap11.hei) {
-                    left = lmap11.collisions[var669 + var672 * lmap11.wid] & 225 == 1;
-                } else {
-                    left = true;
-                }
+                var left: Bool = (var669 >= 0 && var669 < lmap11.wid && var672 >= 0 && var672 < lmap11.hei ? lmap11.collisions[var669 + var672 * lmap11.wid] & 225 == 1 : true);
                 var z: DecoZone;
                 z = new DecoZone(null, null, null, null);
                 z.xmin = (left ? x1 : x1 - 11);
@@ -1721,12 +1551,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 for (var717 in ys) {
                     var lmap12: LevelMap;
                     lmap12 = this.lmap;
-                    var var737: Bool;
-                    if (checkX >= 0 && checkX < lmap12.wid && var717 >= 0 && var717 < lmap12.hei) {
-                        var737 = lmap12.collisions[checkX + var717 * lmap12.wid] & 225 == 1;
-                    } else {
-                        var737 = true;
-                    }
+                    var var737: Bool = (checkX >= 0 && checkX < lmap12.wid && var717 >= 0 && var717 < lmap12.hei ? lmap12.collisions[checkX + var717 * lmap12.wid] & 225 == 1 : true);
                     if (!var737) {
                         ys.push(var717);
                     }
@@ -2072,12 +1897,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 Lib.shuffleArray((cast widths : Array<Dynamic>), this.rng.random);
                 while (widths.length > 0) {
                     w = widths.pop();
-                    var var110: String;
-                    if (w == null) {
-                        var110 = null;
-                    } else {
-                        var110 = Std.string(w);
-                    }
+                    var var110: String = (w == null ? null : Std.string(w));
                     tn = tname + var110;
                     super.addTile(this.groupBackWalls, tn, tx, ty, null, null, null, null, null, null, null, null, null, null);
                     tx += cast(w, Int);
@@ -2104,12 +1924,7 @@ class Lighthouse extends DynamicBiomeDisp {
                 while (heights.length > 0) {
                     var h: Null<Int>;
                     h = heights.pop();
-                    var var93: String;
-                    if (h == null) {
-                        var93 = null;
-                    } else {
-                        var93 = Std.string(h);
-                    }
+                    var var93: String = (h == null ? null : Std.string(h));
                     tn = tname + var93;
                     super.addTile(this.groupBackWalls, tn, tx, ty, null, null, null, null, null, null, null, null, null, null);
                     ty += cast(h, Int);
@@ -2180,12 +1995,7 @@ class Lighthouse extends DynamicBiomeDisp {
                         var19 = x + room.x;
                         var var89: Int;
                         var89 = y + room.y;
-                        var var96: Int;
-                        if (var19 >= 0 && var19 < lmap3.wid && var89 >= 0 && var89 < lmap3.hei) {
-                            var96 = lmap3.decoGrid[var19 + var89 * lmap3.wid];
-                        } else {
-                            var96 = 0;
-                        }
+                        var var96: Int = (var19 >= 0 && var19 < lmap3.wid && var89 >= 0 && var89 < lmap3.hei ? lmap3.decoGrid[var19 + var89 * lmap3.wid] : 0);
                         var hasHole: Bool;
                         hasHole = var96 & 16 != 0;
                         if (hasHole) {
@@ -2268,22 +2078,12 @@ class Lighthouse extends DynamicBiomeDisp {
             for (cx in 0...lmapWid) {
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var df: Int;
-                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                    df = lmap3.decoGrid[cx + cy * lmap3.wid];
-                } else {
-                    df = 0;
-                }
+                var df: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 var var15: Bool;
                 if (df & 16384 != 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var53: Int;
-                    if (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei) {
-                        var53 = lmap2.decoGrid[cx + (cy + 1) * lmap2.wid];
-                    } else {
-                        var53 = 0;
-                    }
+                    var var53: Int = (cx >= 0 && cx < lmap2.wid && cy + 1 >= 0 && cy + 1 < lmap2.hei ? lmap2.decoGrid[cx + (cy + 1) * lmap2.wid] : 0);
                     var15 = var53 & 16384 == 0;
                 } else {
                     var15 = false;
@@ -2315,12 +2115,7 @@ class Lighthouse extends DynamicBiomeDisp {
 
     public override function addWallStamp(cx: Int, cy: Int, size: Int, id: String): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var17: Int;
-        if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-            var17 = lmap2.decoGrid[cx + cy * lmap2.wid];
-        } else {
-            var17 = 0;
-        }
+        var var17: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
         if (var17 & 2 != 0) {
             return false;
         }
@@ -2346,12 +2141,7 @@ class Lighthouse extends DynamicBiomeDisp {
         var p: Parallax = super.createBoundedParallax(super.getDepthFromInfos(inf), limitBounds, inf.scrollX, inf.scrollY);
         p.posChanged = true;
         var var21: Float = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-        var var63: Float;
-        if (cast(inf.props.customCentered, Bool)) {
-            var63 = this.centerX;
-        } else {
-            var63 = 0.0;
-        }
+        var var63: Float = (cast(inf.props.customCentered, Bool) ? this.centerX : 0.0);
         var21 += var63;
         p.x = var21;
         p.posChanged = true;
@@ -2375,22 +2165,12 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             bitmap.posChanged = true;
             var21 = bitmap.scaleX;
-            var var103: Null<Float>;
-            if (cast(inf.scaling.scaleX, Float) > 0.0) {
-                var103 = inf.scaling.scaleX;
-            } else {
-                var103 = cast 1;
-            }
+            var var103: Null<Float> = (cast(inf.scaling.scaleX, Float) > 0.0 ? inf.scaling.scaleX : cast 1);
             var21 *= cast(var103, Float);
             bitmap.scaleX = var21;
             bitmap.posChanged = true;
             var21 = bitmap.scaleY;
-            var var112: Null<Float>;
-            if (cast(inf.scaling.scaleY, Float) > 0.0) {
-                var112 = inf.scaling.scaleY;
-            } else {
-                var112 = cast 1;
-            }
+            var var112: Null<Float> = (cast(inf.scaling.scaleY, Float) > 0.0 ? inf.scaling.scaleY : cast 1);
             var21 *= cast(var112, Float);
             bitmap.scaleY = var21;
         }
@@ -2743,19 +2523,9 @@ class Lighthouse extends DynamicBiomeDisp {
             var var32: Bool;
             if (dist <= 16.0 && Math.abs(hero.dx) > 0.0) {
                 if (hero._level != null) {
-                    var var21: LevelMap;
-                    if (hero._level == null) {
-                        var21 = null;
-                    } else {
-                        var21 = hero._level.map;
-                    }
+                    var var21: LevelMap = (hero._level == null ? null : hero._level.map);
                     if (var21 != null) {
-                        var var72: LevelMap;
-                        if (hero._level == null) {
-                            var72 = null;
-                        } else {
-                            var72 = hero._level.map;
-                        }
+                        var var72: LevelMap = (hero._level == null ? null : hero._level.map);
                         var heroCx: Int;
                         heroCx = hero.cx;
                         var var76: Int;
@@ -2766,12 +2536,7 @@ class Lighthouse extends DynamicBiomeDisp {
                         if (heroCx < 0 || heroCx >= var72.wid || var76 < 0 || var76 >= var72.hei || var72.collisions[heroCx + var76 * var72.wid] & 1 != 0) {
                             var heroYr: Float;
                             heroYr = hero.yr;
-                            var var25: LevelMap;
-                            if (hero._level == null) {
-                                var25 = null;
-                            } else {
-                                var25 = hero._level.map;
-                            }
+                            var var25: LevelMap = (hero._level == null ? null : hero._level.map);
                             var var18: Float;
                             var18 = hero.xr;
                             var18 = var25.getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr);
@@ -2824,12 +2589,7 @@ class Lighthouse extends DynamicBiomeDisp {
                     levelTw = this.level.tw;
                     var var39: (Void -> Dynamic);
                     var39 = () -> e.rotation;
-                    var var40: (Void -> Float);
-                    if (var39 == null) {
-                        var40 = null;
-                    } else {
-                        var40 = () -> cast(var39(), Float);
-                    }
+                    var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
                     var var41: ((Dynamic) -> Void);
                     var41 = (_setV) -> e.rotation = cast(_setV, Float);
                     var var42: ((Float) -> Void);

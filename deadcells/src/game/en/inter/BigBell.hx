@@ -92,12 +92,7 @@ class BigBell extends en.Interactive {
                 if (!e.bellActive) {
                     var eBellId: Int;
                     eBellId = e.bellId;
-                    var var90: Int;
-                    if (nextBellId < eBellId) {
-                        var90 = nextBellId;
-                    } else {
-                        var90 = eBellId;
-                    }
+                    var var90: Int = (nextBellId < eBellId ? nextBellId : eBellId);
                     nextBellId = var90;
                 }
             }

@@ -1300,16 +1300,11 @@ class ShopMimic extends en.Mob {
         }
     };
         this.hook.dynOnExecute = function(_arg: Float) {
-        var ang: Float;
         var arg0NemesisTarget2: Entity;
         var var61: Int;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.hookInf.power, this.brutalityTier);
         var arg0NemesisTarget: Entity = this.nemesisTarget;
-        if (arg0NemesisTarget == null) {
-            ang = 0.0;
-        } else {
-            ang = Math.atan2((arg0NemesisTarget.cy + arg0NemesisTarget.yr) * 24.0 - arg0NemesisTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0NemesisTarget.cx + arg0NemesisTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var ang: Float = (arg0NemesisTarget == null ? 0.0 : Math.atan2((arg0NemesisTarget.cy + arg0NemesisTarget.yr) * 24.0 - arg0NemesisTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0NemesisTarget.cx + arg0NemesisTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         if (!this.isFacing(this.nemesisTarget)) {
             ang = (this.dir == 1 ? 0.0 : 3.14);
         } else {
@@ -2703,12 +2698,7 @@ class ShopMimic extends en.Mob {
             var aSource3: Entity = a.source;
             var aSource: Entity = a.source;
             var propsBump: Float = cast(this.bAtkShieldInf.props.bump, Float);
-            var var51: Int;
-            if (aSource3 == null) {
-                var51 = this.dir;
-            } else {
-                var51 = ((aSource3.cx + aSource3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var51: Int = (aSource3 == null ? this.dir : ((aSource3.cx + aSource3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             aSource.bump(propsBump * var51, -cast(this.bAtkShieldInf.props.bump, Float), null);
         }
         var var85: Bool;
@@ -2884,12 +2874,7 @@ class ShopMimic extends en.Mob {
         var var11: Bool;
         if (!var6) {
             var hook2: OldSkill = (switch (arg0) { case __ClosureCtx_14056.Ctx(__param, _): __param; }).hook;
-            var var17: Float;
-            if (hook2.chargeF > 0.0) {
-                var17 = hook2.framesToSec(hook2.chargeF);
-            } else {
-                var17 = 0.0;
-            }
+            var var17: Float = (hook2.chargeF > 0.0 ? hook2.framesToSec(hook2.chargeF) : 0.0);
             var11 = var17 <= 0.32;
         } else {
             var11 = false;

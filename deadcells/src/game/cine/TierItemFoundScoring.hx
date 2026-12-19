@@ -176,15 +176,10 @@ class TierItemFoundScoring extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -196,15 +191,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -216,15 +206,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -267,15 +252,10 @@ class TierItemFoundScoring extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -287,15 +267,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -307,15 +282,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -406,15 +376,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -426,15 +391,10 @@ class TierItemFoundScoring extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -445,15 +405,10 @@ class TierItemFoundScoring extends GameCinematic {
     
         }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.icon.rotation;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Icon: Icon = this.icon;
         arg0Icon.posChanged = true;

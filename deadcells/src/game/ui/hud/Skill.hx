@@ -2980,12 +2980,7 @@ class Skill extends h2d.Layers {
                 cptTxt2 = this.cptTxt;
                 var text2: String;
                 text2 = cptTxt2.text;
-                var var22: String;
-                if (max == null) {
-                    var22 = null;
-                } else {
-                    var22 = Std.string(max);
-                }
+                var var22: String = (max == null ? null : Std.string(max));
                 cptTxt2.set_text(text2 + "/" + var22);
             }
         }

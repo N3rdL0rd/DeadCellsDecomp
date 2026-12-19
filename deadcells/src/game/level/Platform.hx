@@ -35,20 +35,10 @@ class Platform {
             var x1: Int = x.next();
             var h: Int = this.walkY - this.lMap.getCeilY(x1, this.walkY, false, false) + 1;
             var minHeight2: Int = this.minHeight;
-            var var50: Int;
-            if (h < minHeight2) {
-                var50 = h;
-            } else {
-                var50 = minHeight2;
-            }
+            var var50: Int = (h < minHeight2 ? h : minHeight2);
             this.minHeight = var50;
             var maxHeight2: Int = this.maxHeight;
-            var var20: Int;
-            if (maxHeight2 < h) {
-                var20 = h;
-            } else {
-                var20 = maxHeight2;
-            }
+            var var20: Int = (maxHeight2 < h ? h : maxHeight2);
             this.maxHeight = var20;
             this.heights[x1 - left] = h;
         }
@@ -113,12 +103,7 @@ class Platform {
                     lMap2 = this.lMap;
                     var walkY2: Int;
                     walkY2 = this.walkY;
-                    var var49: Int;
-                    if (cx >= 0 && cx < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei) {
-                        var49 = lMap2.cellToRoom[cx + walkY2 * lMap2.wid];
-                    } else {
-                        var49 = -1;
-                    }
+                    var var49: Int = (cx >= 0 && cx < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei ? lMap2.cellToRoom[cx + walkY2 * lMap2.wid] : -1);
                     var15 = var49 == inRoom.id;
                 } else {
                     var15 = true;
@@ -135,23 +120,13 @@ class Platform {
         var lMap2: LevelMap = this.lMap;
         var left2: Int = this.left;
         var walkY2: Int = this.walkY;
-        var var20: Int;
-        if (left2 >= 0 && left2 < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei) {
-            var20 = lMap2.cellToRoom[left2 + walkY2 * lMap2.wid];
-        } else {
-            var20 = -1;
-        }
+        var var20: Int = (left2 >= 0 && left2 < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei ? lMap2.cellToRoom[left2 + walkY2 * lMap2.wid] : -1);
         var var11: Bool;
         if (var20 == rid) {
             var lMap3: LevelMap = this.lMap;
             var var27: Int = this.left + this.wid - 1;
             var walkY3: Int = this.walkY;
-            var var36: Int;
-            if (var27 >= 0 && var27 < lMap3.wid && walkY3 >= 0 && walkY3 < lMap3.hei) {
-                var36 = lMap3.cellToRoom[var27 + walkY3 * lMap3.wid];
-            } else {
-                var36 = -1;
-            }
+            var var36: Int = (var27 >= 0 && var27 < lMap3.wid && walkY3 >= 0 && walkY3 < lMap3.hei ? lMap3.cellToRoom[var27 + walkY3 * lMap3.wid] : -1);
             var11 = var36 == rid;
         } else {
             var11 = false;
@@ -163,12 +138,7 @@ class Platform {
         while (x < this.left + this.wid - 1) {
             var lMap4: LevelMap = this.lMap;
             var walkY4: Int = this.walkY;
-            var var57: Int;
-            if (x >= 0 && x < lMap4.wid && walkY4 >= 0 && walkY4 < lMap4.hei) {
-                var57 = lMap4.cellToRoom[x + walkY4 * lMap4.wid];
-            } else {
-                var57 = -1;
-            }
+            var var57: Int = (x >= 0 && x < lMap4.wid && walkY4 >= 0 && walkY4 < lMap4.hei ? lMap4.cellToRoom[x + walkY4 * lMap4.wid] : -1);
             if (var57 == rid) {
                 return true;
             }
@@ -177,12 +147,7 @@ class Platform {
         var lMap5: LevelMap = this.lMap;
         var var69: Int = this.left + this.wid - 1;
         var walkY5: Int = this.walkY;
-        var var79: Int;
-        if (var69 >= 0 && var69 < lMap5.wid && walkY5 >= 0 && walkY5 < lMap5.hei) {
-            var79 = lMap5.cellToRoom[var69 + walkY5 * lMap5.wid];
-        } else {
-            var79 = -1;
-        }
+        var var79: Int = (var69 >= 0 && var69 < lMap5.wid && walkY5 >= 0 && walkY5 < lMap5.hei ? lMap5.cellToRoom[var69 + walkY5 * lMap5.wid] : -1);
         return var79 == rid;
     }
 
@@ -204,21 +169,11 @@ class Platform {
         var lMap2: LevelMap = this.lMap;
         var left2: Int = this.left;
         var walkY2: Int = this.walkY;
-        var leftRoomId: Int;
-        if (left2 >= 0 && left2 < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei) {
-            leftRoomId = lMap2.cellToRoom[left2 + walkY2 * lMap2.wid];
-        } else {
-            leftRoomId = -1;
-        }
+        var leftRoomId: Int = (left2 >= 0 && left2 < lMap2.wid && walkY2 >= 0 && walkY2 < lMap2.hei ? lMap2.cellToRoom[left2 + walkY2 * lMap2.wid] : -1);
         var lMap3: LevelMap = this.lMap;
         var var28: Int = this.left + this.wid - 1;
         var walkY3: Int = this.walkY;
-        var rightRoomId: Int;
-        if (var28 >= 0 && var28 < lMap3.wid && walkY3 >= 0 && walkY3 < lMap3.hei) {
-            rightRoomId = lMap3.cellToRoom[var28 + walkY3 * lMap3.wid];
-        } else {
-            rightRoomId = -1;
-        }
+        var rightRoomId: Int = (var28 >= 0 && var28 < lMap3.wid && walkY3 >= 0 && walkY3 < lMap3.hei ? lMap3.cellToRoom[var28 + walkY3 * lMap3.wid] : -1);
         return this.lMap.getRoomById(leftRoomId).rGroup == roomGroup || this.lMap.getRoomById(rightRoomId).rGroup == roomGroup;
     }
 }

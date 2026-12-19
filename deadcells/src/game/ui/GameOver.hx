@@ -27,12 +27,7 @@ class GameOver extends Process {
         var str1: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
         var tw2: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> this.root.alpha;
-        var var23: (Void -> Float);
-        if (var22 == null) {
-            var23 = null;
-        } else {
-            var23 = () -> cast(var22(), Float);
-        }
+        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
         var var24: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
         var var25: ((Float) -> Void);
         var25 = var24;
@@ -76,12 +71,7 @@ class GameOver extends Process {
             }
         }
         if (n > 0) {
-            var msg: String;
-            if (n > 1) {
-                msg = GetText.inlineL113(Lang.t, "Vous avez perdu ::n:: cellules !", { _n: n });
-            } else {
-                msg = GetText.inlineL113(Lang.t, "Vous n'avez perdu qu'une cellule.", null);
-            }
+            var msg: String = (n > 1 ? GetText.inlineL113(Lang.t, "Vous avez perdu ::n:: cellules !", { _n: n }) : GetText.inlineL113(Lang.t, "Vous n'avez perdu qu'une cellule.", null));
             this.cellText = Assets.makeMedievalText(msg, null, this.f, customFont);
             this.cellText.set_textColor(11620660);
         }
@@ -151,21 +141,11 @@ class GameOver extends Process {
         botLine3.scaleY *= -1.0;
         var f3: h2d.Flow = this.f;
         var f2: h2d.Flow = this.f;
-        var var45: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var45 = hxd.Window.getInstance().get_width();
-        }
+        var var45: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         f3.set_minWidth(f2.set_maxWidth(var45));
         this.f.reflow();
         var f4: h2d.Flow = this.f;
-        var var54: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var54 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var54 = hxd.Window.getInstance().get_height();
-        }
+        var var54: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var63: Float = var54 * 0.25 - this.f.get_outerHeight() * 0.5;
         f4.posChanged = true;
         f4.y = var63;

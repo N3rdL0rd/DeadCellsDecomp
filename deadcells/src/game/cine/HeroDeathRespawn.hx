@@ -96,12 +96,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.respawnCx = this.hero.cx;
         this.respawnCy = this.hero.cy;
         this.hero.setPosCase(0, 0, null, null);
-        var var181: Entity;
-        if (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob)) {
-            var181 = this.hero.lastAtkData.source;
-        } else {
-            var181 = null;
-        }
+        var var181: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
         this.attacker = var181;
         if (this.attacker != null) {
             var attacker2: Entity = this.attacker;
@@ -161,15 +156,10 @@ class HeroDeathRespawn extends GameCinematic {
         Audio.ME.stopMusic(cast 2);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.maskBack.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.maskBack.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.6, null, 500.0);
@@ -205,15 +195,10 @@ class HeroDeathRespawn extends GameCinematic {
     
         }, 100, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.maskFront.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.maskFront.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 300.0);
@@ -224,15 +209,10 @@ class HeroDeathRespawn extends GameCinematic {
     
         }, 600, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.maskFront.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.maskFront.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 1, 0.0, null, 300.0);
@@ -262,12 +242,7 @@ class HeroDeathRespawn extends GameCinematic {
                 if (corpse2._level == null) {
                     var23 = null;
                 } else {
-                    var var47: LevelMap;
-                    if (corpse2._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = corpse2._level.map;
-                    }
+                    var var47: LevelMap = (corpse2._level == null ? null : corpse2._level.map);
                     var23 = var47.getRoomAt(corpse2.cx, corpse2.cy);
                 }
                 var rTemplate2: String;

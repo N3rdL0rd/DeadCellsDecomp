@@ -143,12 +143,7 @@ class HookChainTimeKeeper extends Process {
             if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + k;
             }
-            var var154: LibGroup;
-            if (k == null) {
-                var154 = assetsGameElements.currentGroup;
-            } else {
-                var154 = assetsGameElements.groups.get(k);
-            }
+            var var154: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
             var var60: ((Int) -> Int) = (null == null ? Std.random : null);
             var var44: Int = var154.frames.length;
             var44 = var60(var154.frames.length);
@@ -492,12 +487,7 @@ class HookChainTimeKeeper extends Process {
             } else {
                 var354 = true;
             }
-            var var364: Bool;
-            if (!var354) {
-                var364 = !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null);
-            } else {
-                var364 = true;
-            }
+            var var364: Bool = (!var354 ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
             if (var364 || this.hooked != null) {
                 if (this.hooked != null) {
                     this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
@@ -518,12 +508,7 @@ class HookChainTimeKeeper extends Process {
                     var458 = Std.int(this.wx / 24.0);
                     var var462: Int;
                     var462 = Std.int(this.wy / 24.0);
-                    var var490: Bool;
-                    if (!(var458 < 0 || var458 >= map3.wid || var462 < 0 || var462 >= map3.hei || map3.collisions[var458 + var462 * map3.wid] & 1 != 0)) {
-                        var490 = !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null);
-                    } else {
-                        var490 = true;
-                    }
+                    var var490: Bool = (!(var458 < 0 || var458 >= map3.wid || var462 < 0 || var462 >= map3.hei || map3.collisions[var458 + var462 * map3.wid] & 1 != 0) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
                     if (var490) {
                         this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
@@ -652,12 +637,7 @@ class HookChainTimeKeeper extends Process {
             hookedCd3._setF(335544320, 0.1 * this.hooked.cd.baseFps, false);
             this.hooked.setAffectS(16, 0.1);
         }
-        var var888: Null<Float>;
-        if (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null) {
-            var888 = cast 1;
-        } else {
-            var888 = null;
-        }
+        var var888: Null<Float> = (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null ? cast 1 : null);
         this.tensionOverride = var888;
     }
 
@@ -849,29 +829,14 @@ class HookChainTimeKeeper extends Process {
                 spLib2 = sp.lib;
                 var spGroupName: String;
                 spGroupName = sp.groupName;
-                var var400: LibGroup;
-                if (spGroupName == null) {
-                    var400 = spLib2.currentGroup;
-                } else {
-                    var400 = spLib2.groups.get(spGroupName);
-                }
+                var var400: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
                 sp.group = var400;
                 var spLib: SpriteLib;
                 spLib = sp.lib;
                 var spGroupName2: String;
                 spGroupName2 = sp.groupName;
-                var var403: LibGroup;
-                if (spGroupName2 == null) {
-                    var403 = spLib.currentGroup;
-                } else {
-                    var403 = spLib.groups.get(spGroupName2);
-                }
-                var var406: FrameData;
-                if (var403 == null) {
-                    var406 = null;
-                } else {
-                    var406 = var403.frames[grapplingFrame];
-                }
+                var var403: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
+                var var406: FrameData = (var403 == null ? null : var403.frames[grapplingFrame]);
                 sp.frameData = var406;
                 if (sp.frameData == null) {
                     throw 'Unknown frame: ${sp.groupName}($grapplingFrame)';

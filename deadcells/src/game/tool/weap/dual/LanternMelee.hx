@@ -47,19 +47,9 @@ class LanternMelee extends tool.Cooldown.Weapon {
             var owner3: en.Hero = this.owner;
             var var28: Bool;
             if (owner3._level != null) {
-                var var21: LevelMap;
-                if (owner3._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = owner3._level.map;
-                }
+                var var21: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 if (var21 != null) {
-                    var var86: LevelMap;
-                    if (owner3._level == null) {
-                        var86 = null;
-                    } else {
-                        var86 = owner3._level.map;
-                    }
+                    var var86: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var cx2: Int;
                     cx2 = owner3.cx;
                     var var91: Int;
@@ -70,12 +60,7 @@ class LanternMelee extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var86.wid || var91 < 0 || var91 >= var86.hei || var86.collisions[cx2 + var91 * var86.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner3.yr;
-                        var var22: LevelMap;
-                        if (owner3._level == null) {
-                            var22 = null;
-                        } else {
-                            var22 = owner3._level.map;
-                        }
+                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var9 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                         if (yr2 >= var9 && owner3.dy == 0.0) {
                             var28 = true;

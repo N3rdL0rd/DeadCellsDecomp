@@ -215,19 +215,9 @@ class BiomeSelector extends GridSelector {
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
-        var var39: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var39 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var39 = hxd.Window.getInstance().get_width();
-        }
+        var var39: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var44: Float = var39 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
-        var var49: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var49 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var49 = hxd.Window.getInstance().get_height();
-        }
+        var var49: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var58: Float = var49 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
         mainFlow2.posChanged = true;
         mainFlow2.x = var44;

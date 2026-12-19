@@ -76,29 +76,14 @@ class CrossBow extends tool.weap.BaseBow {
                 lib3 = bSpr.lib;
                 var groupName2: String;
                 groupName2 = bSpr.groupName;
-                var var31: LibGroup;
-                if (groupName2 == null) {
-                    var31 = lib3.currentGroup;
-                } else {
-                    var31 = lib3.groups.get(groupName2);
-                }
+                var var31: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bSpr.group = var31;
                 var lib2: SpriteLib;
                 lib2 = bSpr.lib;
                 var groupName3: String;
                 groupName3 = bSpr.groupName;
-                var var95: LibGroup;
-                if (groupName3 == null) {
-                    var95 = lib2.currentGroup;
-                } else {
-                    var95 = lib2.groups.get(groupName3);
-                }
-                var var36: FrameData;
-                if (var95 == null) {
-                    var36 = null;
-                } else {
-                    var36 = var95.frames[0];
-                }
+                var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var36: FrameData = (var95 == null ? null : var95.frames[0]);
                 bSpr.frameData = var36;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}(${0})';
@@ -231,12 +216,7 @@ class CrossBow extends tool.weap.BaseBow {
                         if (var22 != String) {
                             initialDmg = 0.0;
                         } else {
-                            var var36: String;
-                            if (power2 == null) {
-                                var36 = null;
-                            } else {
-                                var36 = Std.string(power2);
-                            }
+                            var var36: String = (power2 == null ? null : Std.string(power2));
                             initialDmg = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
                         }
                     } else {
@@ -257,12 +237,7 @@ class CrossBow extends tool.weap.BaseBow {
                                 }
                                 var var119: Float;
                                 var119 = var97 * var28;
-                                var var132: Float;
-                                if (Type.typeof(var87[0]) == Type.ValueType.TInt) {
-                                    var132 = Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0)));
-                                } else {
-                                    var132 = var119;
-                                }
+                                var var132: Float = (Type.typeof(var87[0]) == Type.ValueType.TInt ? Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0))) : var119);
                                 initialDmg = var132;
                             } else {
                                 initialDmg = var87[0];
@@ -301,12 +276,7 @@ class CrossBow extends tool.weap.BaseBow {
             if (!super.consumeAmmo()) {
                 break;
             }
-            var ang: Float;
-            if (this.owner.dir == 1) {
-                ang = this.angs[i];
-            } else {
-                ang = 3.14 - this.angs[i];
-            }
+            var ang: Float = (this.owner.dir == 1 ? this.angs[i] : 3.14 - this.angs[i]);
             var var232: Null<Float> = 1.2;
             if (var232 == null) {
                 var232 = 1.0;
@@ -353,27 +323,12 @@ class CrossBow extends tool.weap.BaseBow {
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
-                var var288: LibGroup;
-                if (groupName2 == null) {
-                    var288 = lib4.currentGroup;
-                } else {
-                    var288 = lib4.groups.get(groupName2);
-                }
+                var var288: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                 bSpr.group = var288;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
-                var var292: LibGroup;
-                if (groupName3 == null) {
-                    var292 = lib3.currentGroup;
-                } else {
-                    var292 = lib3.groups.get(groupName3);
-                }
-                var var64: FrameData;
-                if (var292 == null) {
-                    var64 = null;
-                } else {
-                    var64 = var292.frames[var262];
-                }
+                var var292: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+                var var64: FrameData = (var292 == null ? null : var292.frames[var262]);
                 bSpr.frameData = var64;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}($var262)';

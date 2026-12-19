@@ -587,88 +587,28 @@ class Options {
                 default: null;
             }
             var name: String = var11.toLowerCase();
-            var var12: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var12 = ctrl.normalBindings;
-            } else {
-                var12 = ctrl.customBindings;
-            }
+            var var12: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var10: Int = var12.padA[idx];
-            var var19: Null<Int>;
-            if (var10 < 0) {
-                var19 = null;
-            } else {
-                var19 = var10;
-            }
-            var var15: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var15 = ctrl.normalBindings;
-            } else {
-                var15 = ctrl.customBindings;
-            }
+            var var19: Null<Int> = (var10 < 0 ? null : var10);
+            var var15: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var43: Int = var15.padB[idx];
-            var var47: Null<Int>;
-            if (var43 < 0) {
-                var47 = null;
-            } else {
-                var47 = var43;
-            }
-            var var21: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var21 = ctrl.normalBindings;
-            } else {
-                var21 = ctrl.customBindings;
-            }
+            var var47: Null<Int> = (var43 < 0 ? null : var43);
+            var var21: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var51: Int = var21.padC[idx];
-            var var55: Null<Int>;
-            if (var51 < 0) {
-                var55 = null;
-            } else {
-                var55 = var51;
-            }
+            var var55: Null<Int> = (var51 < 0 ? null : var51);
             Reflect.setField(_gamepad, name, [var19, var47, var55]);
-            var var24: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var24 = ctrl.normalBindings;
-            } else {
-                var24 = ctrl.customBindings;
-            }
+            var var24: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var63: Int = var24.primary[idx];
-            var var32: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var32 = ctrl.normalBindings;
-            } else {
-                var32 = ctrl.customBindings;
-            }
+            var var32: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var68: Int = var32.secondary[idx];
-            var var33: tool.Controller.BindingProfiles;
-            if (isNormalBindings) {
-                var33 = ctrl.normalBindings;
-            } else {
-                var33 = ctrl.customBindings;
-            }
+            var var33: tool.Controller.BindingProfiles = (isNormalBindings ? ctrl.normalBindings : ctrl.customBindings);
             var var73: Int = var33.third[idx];
             var var79: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(4);
-            var var80: Null<Int>;
-            if (var63 < 0) {
-                var80 = null;
-            } else {
-                var80 = var63;
-            }
+            var var80: Null<Int> = (var63 < 0 ? null : var63);
             var79[0] = var80;
-            var var83: Null<Int>;
-            if (var68 < 0) {
-                var83 = null;
-            } else {
-                var83 = var68;
-            }
+            var var83: Null<Int> = (var68 < 0 ? null : var68);
             var79[1] = var83;
-            var var86: Null<Int>;
-            if (var73 < 0) {
-                var86 = null;
-            } else {
-                var86 = var73;
-            }
+            var var86: Null<Int> = (var73 < 0 ? null : var73);
             var79[2] = var86;
             var79[3] = null;
             Reflect.setField(_keyboard, name, cast hl.types.ArrayDyn.alloc((@:privateAccess (cast cast hl.types.ArrayObj.alloc(var79) : hl.types.ArrayDyn).array), true));
@@ -1331,116 +1271,51 @@ class Options {
     }
 
     public function applyVolumes(): Void {
-        var var1: Float;
-        if (this.mute) {
-            var1 = 0.0;
-        } else {
-            var1 = this.masterVolume;
-        }
+        var var1: Float = (this.mute ? 0.0 : this.masterVolume);
         hxd.snd.Manager.get().masterVolume = var1;
         if (Audio.ME != null) {
             var musicChanGroup2: hxd.snd.ChannelGroup = Audio.ME.musicChanGroup;
-            var var5: Float;
-            if (this.mute) {
-                var5 = 0.0;
-            } else {
-                var5 = this.musicVolume;
-            }
+            var var5: Float = (this.mute ? 0.0 : this.musicVolume);
             musicChanGroup2.set_volume(var5);
             var jingleChanGroup2: hxd.snd.ChannelGroup = Audio.ME.jingleChanGroup;
-            var var18: Float;
-            if (this.mute) {
-                var18 = 0.0;
-            } else {
-                var18 = this.sfxVolume;
-            }
+            var var18: Float = (this.mute ? 0.0 : this.sfxVolume);
             jingleChanGroup2.set_volume(var18);
             var sfxChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxChanGroup;
-            var var24: Float;
-            if (this.mute) {
-                var24 = 0.0;
-            } else {
-                var24 = this.sfxVolume;
-            }
+            var var24: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxChanGroup2.set_volume(var24);
             var uiChanGroup2: hxd.snd.ChannelGroup = Audio.ME.uiChanGroup;
-            var var30: Float;
-            if (this.mute) {
-                var30 = 0.0;
-            } else {
-                var30 = this.sfxVolume;
-            }
+            var var30: Float = (this.mute ? 0.0 : this.sfxVolume);
             uiChanGroup2.set_volume(var30);
             var ambientChanGroup2: hxd.snd.ChannelGroup = Audio.ME.ambientChanGroup;
-            var var36: Float;
-            if (this.mute) {
-                var36 = 0.0;
-            } else {
-                var36 = this.ambientVolume;
-            }
+            var var36: Float = (this.mute ? 0.0 : this.ambientVolume);
             ambientChanGroup2.set_volume(var36);
             var sfxActiveChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxActiveChanGroup;
             var sfxActVolume2: Float = this.sfxActVolume;
-            var var9: Float;
-            if (this.mute) {
-                var9 = 0.0;
-            } else {
-                var9 = this.sfxVolume;
-            }
+            var var9: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxActiveChanGroup2.set_volume(sfxActVolume2 * var9);
             var sfxEnmChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnmChanGroup;
             var sfxEnmVolume2: Float = this.sfxEnmVolume;
-            var var50: Float;
-            if (this.mute) {
-                var50 = 0.0;
-            } else {
-                var50 = this.sfxVolume;
-            }
+            var var50: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxEnmChanGroup2.set_volume(sfxEnmVolume2 * var50);
             var sfxEnvChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnvChanGroup;
             var sfxEnvVolume2: Float = this.sfxEnvVolume;
-            var var58: Float;
-            if (this.mute) {
-                var58 = 0.0;
-            } else {
-                var58 = this.sfxVolume;
-            }
+            var var58: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxEnvChanGroup2.set_volume(sfxEnvVolume2 * var58);
             var sfxHeroChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxHeroChanGroup;
             var sfxHeroVolume2: Float = this.sfxHeroVolume;
-            var var66: Float;
-            if (this.mute) {
-                var66 = 0.0;
-            } else {
-                var66 = this.sfxVolume;
-            }
+            var var66: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxHeroChanGroup2.set_volume(sfxHeroVolume2 * var66);
             var sfxInterChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxInterChanGroup;
             var sfxInterVolume2: Float = this.sfxInterVolume;
-            var var74: Float;
-            if (this.mute) {
-                var74 = 0.0;
-            } else {
-                var74 = this.sfxVolume;
-            }
+            var var74: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxInterChanGroup2.set_volume(sfxInterVolume2 * var74);
             var sfxNpcChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxNpcChanGroup;
             var sfxNpcVolume2: Float = this.sfxNpcVolume;
-            var var82: Float;
-            if (this.mute) {
-                var82 = 0.0;
-            } else {
-                var82 = this.sfxVolume;
-            }
+            var var82: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxNpcChanGroup2.set_volume(sfxNpcVolume2 * var82);
             var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxWeaponChanGroup;
             var sfxWeapVolume2: Float = this.sfxWeapVolume;
-            var var90: Float;
-            if (this.mute) {
-                var90 = 0.0;
-            } else {
-                var90 = this.sfxVolume;
-            }
+            var var90: Float = (this.mute ? 0.0 : this.sfxVolume);
             sfxWeaponChanGroup2.set_volume(sfxWeapVolume2 * var90);
         }
     }
@@ -1909,42 +1784,12 @@ class Options {
 
     public function configController(resetSticksAndDpad: Null<Bool> = false): Void {
         this.resetSticksMapping();
-        var directionBinds0: Array<Null<Int>>;
-        if (this.lstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
-            directionBinds0 = [21, 17, 20, 18];
-        } else {
-            directionBinds0 = [29, 29, 29, 29];
-        }
-        var directionBinds1: Array<Null<Int>>;
-        if (this.rstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
-            directionBinds1 = [27, 23, 26, 24];
-        } else {
-            directionBinds1 = [29, 29, 29, 29];
-        }
-        var directionBinds2: Array<Null<Int>>;
-        if (this.dpadFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
-            directionBinds2 = [12, 14, 13, 15];
-        } else {
-            directionBinds2 = [29, 29, 29, 29];
-        }
-        var cameraBinds0: Array<Null<Int>>;
-        if (this.lstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
-            cameraBinds0 = [21, 17, 20, 18];
-        } else {
-            cameraBinds0 = [29, 29, 29, 29];
-        }
-        var cameraBinds1: Array<Null<Int>>;
-        if (this.rstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
-            cameraBinds1 = [27, 23, 26, 24];
-        } else {
-            cameraBinds1 = [29, 29, 29, 29];
-        }
-        var cameraBinds2: Array<Null<Int>>;
-        if (this.dpadFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
-            cameraBinds2 = [12, 14, 13, 15];
-        } else {
-            cameraBinds2 = [29, 29, 29, 29];
-        }
+        var directionBinds0: Array<Null<Int>> = (this.lstickFunction == 0 && !cast(resetSticksAndDpad, Bool) ? [21, 17, 20, 18] : [29, 29, 29, 29]);
+        var directionBinds1: Array<Null<Int>> = (this.rstickFunction == 0 && !cast(resetSticksAndDpad, Bool) ? [27, 23, 26, 24] : [29, 29, 29, 29]);
+        var directionBinds2: Array<Null<Int>> = (this.dpadFunction == 0 && !cast(resetSticksAndDpad, Bool) ? [12, 14, 13, 15] : [29, 29, 29, 29]);
+        var cameraBinds0: Array<Null<Int>> = (this.lstickFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [21, 17, 20, 18] : [29, 29, 29, 29]);
+        var cameraBinds1: Array<Null<Int>> = (this.rstickFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [27, 23, 26, 24] : [29, 29, 29, 29]);
+        var cameraBinds2: Array<Null<Int>> = (this.dpadFunction == 1 && !cast(resetSticksAndDpad, Bool) ? [12, 14, 13, 15] : [29, 29, 29, 29]);
         this.ctrlBind(0, 0, null, null, 32, Options.convKey(90), 38);
         this.ctrlBind(1, 1, null, null, 16, 17, null);
         this.ctrlBind(2, 2, null, null, 0, 49, null);

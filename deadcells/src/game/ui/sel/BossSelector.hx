@@ -54,12 +54,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function get_maxPixelHei(): Int {
-        var var8: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var8 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var8 = hxd.Window.getInstance().get_height();
-        }
+        var var8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         return Std.int(var8 * 0.75);
     }
 
@@ -163,12 +158,7 @@ class BossSelector extends GridSelector {
             var pickedBoss2: Array<{ var idx: Int; var kind: String; var state: Int; }> = cast this.pickedBoss;
             var var40: { var idx: Int; var kind: String; var state: Int; } = cast {};
             var40.kind = bossId;
-            var var41: Int;
-            if (state != null) {
-                var41 = cast(state, Int);
-            } else {
-                var41 = 1;
-            }
+            var var41: Int = (state != null ? cast(state, Int) : 1);
             var40.state = var41;
             var40.idx = i;
             pickedBoss2.push(var40);
@@ -658,27 +648,12 @@ class BossSelector extends GridSelector {
         if (!bgSpr.destroyed && bgSpr.lib != null && bgSpr.groupName != null) {
             var bgSprLib2: SpriteLib = bgSpr.lib;
             var bgSprGroupName: String = bgSpr.groupName;
-            var var191: LibGroup;
-            if (bgSprGroupName == null) {
-                var191 = bgSprLib2.currentGroup;
-            } else {
-                var191 = bgSprLib2.groups.get(bgSprGroupName);
-            }
+            var var191: LibGroup = (bgSprGroupName == null ? bgSprLib2.currentGroup : bgSprLib2.groups.get(bgSprGroupName));
             bgSpr.group = var191;
             var bgSprLib: SpriteLib = bgSpr.lib;
             var bgSprGroupName2: String = bgSpr.groupName;
-            var var193: LibGroup;
-            if (bgSprGroupName2 == null) {
-                var193 = bgSprLib.currentGroup;
-            } else {
-                var193 = bgSprLib.groups.get(bgSprGroupName2);
-            }
-            var var196: FrameData;
-            if (var193 == null) {
-                var196 = null;
-            } else {
-                var196 = var193.frames[0];
-            }
+            var var193: LibGroup = (bgSprGroupName2 == null ? bgSprLib.currentGroup : bgSprLib.groups.get(bgSprGroupName2));
+            var var196: FrameData = (var193 == null ? null : var193.frames[0]);
             bgSpr.frameData = var196;
             if (bgSpr.frameData == null) {
                 throw 'Unknown frame: ${bgSpr.groupName}(${0})';
@@ -728,27 +703,12 @@ class BossSelector extends GridSelector {
         if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null) {
             var bgFrontSprLib: SpriteLib = bgFrontSpr.lib;
             var bgFrontSprGroupName: String = bgFrontSpr.groupName;
-            var var259: LibGroup;
-            if (bgFrontSprGroupName == null) {
-                var259 = bgFrontSprLib.currentGroup;
-            } else {
-                var259 = bgFrontSprLib.groups.get(bgFrontSprGroupName);
-            }
+            var var259: LibGroup = (bgFrontSprGroupName == null ? bgFrontSprLib.currentGroup : bgFrontSprLib.groups.get(bgFrontSprGroupName));
             bgFrontSpr.group = var259;
             var bgFrontSprLib2: SpriteLib = bgFrontSpr.lib;
             var bgFrontSprGroupName2: String = bgFrontSpr.groupName;
-            var var264: LibGroup;
-            if (bgFrontSprGroupName2 == null) {
-                var264 = bgFrontSprLib2.currentGroup;
-            } else {
-                var264 = bgFrontSprLib2.groups.get(bgFrontSprGroupName2);
-            }
-            var var267: FrameData;
-            if (var264 == null) {
-                var267 = null;
-            } else {
-                var267 = var264.frames[0];
-            }
+            var var264: LibGroup = (bgFrontSprGroupName2 == null ? bgFrontSprLib2.currentGroup : bgFrontSprLib2.groups.get(bgFrontSprGroupName2));
+            var var267: FrameData = (var264 == null ? null : var264.frames[0]);
             bgFrontSpr.frameData = var267;
             if (bgFrontSpr.frameData == null) {
                 throw 'Unknown frame: ${bgFrontSpr.groupName}(${0})';
@@ -867,12 +827,7 @@ class BossSelector extends GridSelector {
 
     public override function onResize(): Void {
         super.onResize();
-        var var22: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var22 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var22 = hxd.Window.getInstance().get_width();
-        }
+        var var22: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var23: Float = var22 * 0.5;
         var totalWidth: Int = Std.int(var23);
         for (s in this.separators) {

@@ -298,23 +298,13 @@ class BreakableGround extends en.Interactive {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
-        var var7: User;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.game.user;
-        }
+        var var7: User = (this._level == null ? null : this._level.game.user);
         if (var7.itemMeta.hasPermanentItem("BreakableGroundKey")) {
             var var11: Room;
             if (this._level == null) {
                 var11 = null;
             } else {
-                var var12: LevelMap;
-                if (this._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = this._level.map;
-                }
+                var var12: LevelMap = (this._level == null ? null : this._level.map);
                 var11 = var12.getRoomAt(this.cx, this.cy);
             }
             if (var11 != null) {
@@ -322,12 +312,7 @@ class BreakableGround extends en.Interactive {
                 if (this._level == null) {
                     var26 = null;
                 } else {
-                    var var28: LevelMap;
-                    if (this._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = this._level.map;
-                    }
+                    var var28: LevelMap = (this._level == null ? null : this._level.map);
                     var26 = var28.getRoomAt(this.cx, this.cy);
                 }
                 if (var26.rType == "BreakableGroundGate") {

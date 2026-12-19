@@ -231,12 +231,7 @@ class S_Cat extends en.pet.PetMob {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var25: Float;
-                if (get2 == null) {
-                    var25 = 0.0;
-                } else {
-                    var25 = get2.frames;
-                }
+                var var25: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2142,12 +2137,7 @@ class S_Cat extends en.pet.PetMob {
             return;
         }
         var parent2: Entity = this.parent;
-        var dirToParent: Int;
-        if (parent2 == null) {
-            dirToParent = this.dir;
-        } else {
-            dirToParent = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var dirToParent: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var parent3: Entity = this.parent;
         var var46: Float = parent3.cx + parent3.xr - (this.cx + this.xr);
         if (this.maxDistFromParent < (var46 < 0.0 ? -var46 : var46) && this.dir != dirToParent) {
@@ -2160,19 +2150,9 @@ class S_Cat extends en.pet.PetMob {
         var parent4: Entity = this.parent;
         var var18: Bool;
         if (parent4._level != null) {
-            var var17: LevelMap;
-            if (parent4._level == null) {
-                var17 = null;
-            } else {
-                var17 = parent4._level.map;
-            }
+            var var17: LevelMap = (parent4._level == null ? null : parent4._level.map);
             if (var17 != null && !parent4.ignoreSlopes) {
-                var var58: LevelMap;
-                if (parent4._level == null) {
-                    var58 = null;
-                } else {
-                    var58 = parent4._level.map;
-                }
+                var var58: LevelMap = (parent4._level == null ? null : parent4._level.map);
                 var cx2: Int;
                 cx2 = parent4.cx;
                 var cy2: Int;
@@ -2188,12 +2168,7 @@ class S_Cat extends en.pet.PetMob {
         if (var18) {
             var var154: Bool;
             if (parent4.yr == 1.0) {
-                var var76: LevelMap;
-                if (parent4._level == null) {
-                    var76 = null;
-                } else {
-                    var76 = parent4._level.map;
-                }
+                var var76: LevelMap = (parent4._level == null ? null : parent4._level.map);
                 var var80: Int;
                 var80 = parent4.cx + parent4.dir;
                 var cy3: Int;
@@ -2226,12 +2201,7 @@ class S_Cat extends en.pet.PetMob {
             }
             var var181: Bool;
             if (!var154) {
-                var var159: LevelMap;
-                if (parent4._level == null) {
-                    var159 = null;
-                } else {
-                    var159 = parent4._level.map;
-                }
+                var var159: LevelMap = (parent4._level == null ? null : parent4._level.map);
                 var var163: Int;
                 var163 = parent4.cx + parent4.dir;
                 var cy4: Int;
@@ -2241,12 +2211,7 @@ class S_Cat extends en.pet.PetMob {
                 var181 = true;
             }
             if (!var181) {
-                var var183: LevelMap;
-                if (parent4._level == null) {
-                    var183 = null;
-                } else {
-                    var183 = parent4._level.map;
-                }
+                var var183: LevelMap = (parent4._level == null ? null : parent4._level.map);
                 var201 = var183.collisions[parent4.cx + (parent4.cy + 1) * var183.wid] & 128 != 0;
             } else {
                 var201 = true;
@@ -2440,12 +2405,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var15 != String) {
                             var8 = 0.0;
                         } else {
-                            var var170: String;
-                            if (furySkillInfPower == null) {
-                                var170 = null;
-                            } else {
-                                var170 = Std.string(furySkillInfPower);
-                            }
+                            var var170: String = (furySkillInfPower == null ? null : Std.string(furySkillInfPower));
                             var30 = var170.substr(1, 999);
                             var8 = cast(Std.parseInt("0x" + var30), Int);
                         }
@@ -2745,12 +2705,7 @@ class S_Cat extends en.pet.PetMob {
         var prevY: Float = (this.cy + this.yr) * 24.0;
         super.postUpdate();
         if ((cast this.parent : en.Hero) != null && (cast this.parent : en.Hero).spr != null) {
-            var var27: Float;
-            if (this.cd.fastCheck.exists(1203765248)) {
-                var27 = 0.0;
-            } else {
-                var27 = (cast this.parent : en.Hero).spr.alpha;
-            }
+            var var27: Float = (this.cd.fastCheck.exists(1203765248) ? 0.0 : (cast this.parent : en.Hero).spr.alpha);
             super.set_sprAlpha(var27);
         }
         if (this.cd.fastCheck.exists(73400320)) {
@@ -2796,12 +2751,7 @@ class S_Cat extends en.pet.PetMob {
                 cd3 = parent2.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = parent2.cd.fastCheck.get(226492416);
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent2.lastSay.hideBg();
                 parent2.lastSay.tf.set_textColor(16777215);
@@ -2821,12 +2771,7 @@ class S_Cat extends en.pet.PetMob {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var21: Float;
-                if (get2 == null) {
-                    var21 = 0.0;
-                } else {
-                    var21 = get2.frames;
-                }
+                var var21: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2912,12 +2857,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
-                            var var32: String;
-                            if (power2 == null) {
-                                var32 = null;
-                            } else {
-                                var32 = Std.string(power2);
-                            }
+                            var var32: String = (power2 == null ? null : Std.string(power2));
                             var10 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
@@ -2938,12 +2878,7 @@ class S_Cat extends en.pet.PetMob {
                                 }
                                 var var84: Float;
                                 var84 = var62 * var24;
-                                var var97: Float;
-                                if (Type.typeof(var20[0]) == Type.ValueType.TInt) {
-                                    var97 = Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0)));
-                                } else {
-                                    var97 = var84;
-                                }
+                                var var97: Float = (Type.typeof(var20[0]) == Type.ValueType.TInt ? Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) : var84);
                                 var10 = var97;
                             } else {
                                 var10 = var20[0];
@@ -3011,12 +2946,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
-                            var var32: String;
-                            if (power2 == null) {
-                                var32 = null;
-                            } else {
-                                var32 = Std.string(power2);
-                            }
+                            var var32: String = (power2 == null ? null : Std.string(power2));
                             var10 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
@@ -3037,12 +2967,7 @@ class S_Cat extends en.pet.PetMob {
                                 }
                                 var var76: Float;
                                 var76 = var54 * var24;
-                                var var89: Float;
-                                if (Type.typeof(var20[0]) == Type.ValueType.TInt) {
-                                    var89 = Std.int((var76 > 0.0 ? var76 + 0.5 : (var76 < 0.0 ? var76 - 0.5 : 0.0)));
-                                } else {
-                                    var89 = var76;
-                                }
+                                var var89: Float = (Type.typeof(var20[0]) == Type.ValueType.TInt ? Std.int((var76 > 0.0 ? var76 + 0.5 : (var76 < 0.0 ? var76 - 0.5 : 0.0))) : var76);
                                 var10 = var89;
                             } else {
                                 var10 = var20[0];
@@ -3120,12 +3045,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
-                            var var159: String;
-                            if (power2 == null) {
-                                var159 = null;
-                            } else {
-                                var159 = Std.string(power2);
-                            }
+                            var var159: String = (power2 == null ? null : Std.string(power2));
                             var32 = var159.substr(1, 999);
                             var10 = cast(Std.parseInt("0x" + var32), Int);
                         }

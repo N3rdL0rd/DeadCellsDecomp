@@ -85,12 +85,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd3 = this.cd;
                                 var get2: tool.Cooldown.CdInst;
                                 get2 = this.cd.fastCheck.get(226492416);
-                                var var25: Float;
-                                if (get2 == null) {
-                                    var25 = 0.0;
-                                } else {
-                                    var25 = get2.frames;
-                                }
+                                var var25: Float = (get2 == null ? 0.0 : get2.frames);
                                 cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
@@ -107,12 +102,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd5 = this.cd;
                                 var get4: tool.Cooldown.CdInst;
                                 get4 = this.cd.fastCheck.get(226492416);
-                                var var166: Float;
-                                if (get4 == null) {
-                                    var166 = 0.0;
-                                } else {
-                                    var166 = get4.frames;
-                                }
+                                var var166: Float = (get4 == null ? 0.0 : get4.frames);
                                 cd4._setF(226492416, var166 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
@@ -129,12 +119,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd7 = this.cd;
                                 var get6: tool.Cooldown.CdInst;
                                 get6 = this.cd.fastCheck.get(226492416);
-                                var var222: Float;
-                                if (get6 == null) {
-                                    var222 = 0.0;
-                                } else {
-                                    var222 = get6.frames;
-                                }
+                                var var222: Float = (get6 == null ? 0.0 : get6.frames);
                                 cd6._setF(226492416, var222 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);

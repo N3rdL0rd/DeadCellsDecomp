@@ -261,24 +261,14 @@ class Zombie extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
-            var var24: Float;
-            if (get3 == null) {
-                var24 = 0.0;
-            } else {
-                var24 = get3.frames;
-            }
+            var var24: Float = (get3 == null ? 0.0 : get3.frames);
             super.lockAiS(var24 / this.cd.baseFps + 0.5);
         }
         if (this.cd.fastCheck.exists(-2015363072)) {
             var cd3: tool.Cooldown = this.cd;
             cd3._unsetK(-2015363072);
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
-            var var49: Float;
-            if (get5 == null) {
-                var49 = 0.0;
-            } else {
-                var49 = get5.frames;
-            }
+            var var49: Float = (get5 == null ? 0.0 : get5.frames);
             super.lockAiS(var49 / this.cd.baseFps + 0.5);
         }
     }
@@ -288,12 +278,7 @@ class Zombie extends en.Mob {
         if (this.cd.fastCheck.exists(1226833920)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
-            var var8: LevelMap;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.map;
-            }
+            var var8: LevelMap = (this._level == null ? null : this._level.map);
             var groundY: Int = var8.getGroundY(this.cx, this.cy);
             lastStablePt2.cx = cx2;
             lastStablePt2.cy = groundY;
@@ -567,12 +552,7 @@ class Zombie extends en.Mob {
             }
             if (var694 && !super.moveBlocked()) {
                 var dir2: Int = this.dir;
-                var var698: Int;
-                if (e1 == null) {
-                    var698 = this.dir;
-                } else {
-                    var698 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var698: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 if (dir2 == var698) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("jump").power, null, e1);

@@ -395,12 +395,7 @@ class AmazonManager extends Entity {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var27: (Void -> Dynamic) = () -> viewport2.zoom;
-            var var28: (Void -> Float);
-            if (var27 == null) {
-                var28 = null;
-            } else {
-                var28 = () -> cast(var27(), Float);
-            }
+            var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
             var var29: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
             var var30: ((Float) -> Void);
             var30 = var29;
@@ -411,12 +406,7 @@ class AmazonManager extends Entity {
             if (hero._level == null) {
                 var40 = null;
             } else {
-                var var42: LevelMap;
-                if (hero._level == null) {
-                    var42 = null;
-                } else {
-                    var42 = hero._level.map;
-                }
+                var var42: LevelMap = (hero._level == null ? null : hero._level.map);
                 var40 = var42.getRoomAt(hero.cx, hero.cy);
             }
             if (StringTools.startsWith(var40.name, "Boss")) {
@@ -442,12 +432,7 @@ class AmazonManager extends Entity {
                 this.fireScroll = false;
             }
         }
-        var var237: Bool;
-        if (this.fireInitDone) {
-            var237 = this.hero.cy > Std.int(this.fireTargetY / 24.0) + this.fireFatalFallOffsetCase;
-        } else {
-            var237 = false;
-        }
+        var var237: Bool = (this.fireInitDone ? this.hero.cy > Std.int(this.fireTargetY / 24.0) + this.fireFatalFallOffsetCase : false);
         if (var237 && this.hero.collisionMode != CollisionMode.Pully && this.hero.dy >= 0.0 && this.hero.cd != null && !this.hero.cd.fastCheck.exists(264241152)) {
             this.hero.cd._setS(836763648, 0.5, false);
             this.hero.cancelSkillControlLock();
@@ -1042,12 +1027,7 @@ class AmazonManager extends Entity {
                         }
                         var var1386: Float;
                         var1386 = var1362 * var1369;
-                        var var1400: Float;
-                        if (Type.typeof(var78[0]) == Type.ValueType.TInt) {
-                            var1400 = Std.int((var1386 > 0.0 ? var1386 + 0.5 : (var1386 < 0.0 ? var1386 - 0.5 : 0.0)));
-                        } else {
-                            var1400 = var1386;
-                        }
+                        var var1400: Float = (Type.typeof(var78[0]) == Type.ValueType.TInt ? Std.int((var1386 > 0.0 ? var1386 + 0.5 : (var1386 < 0.0 ? var1386 - 0.5 : 0.0))) : var1386);
                         var1359 = var1400;
                     }
                 } else {
@@ -1084,12 +1064,7 @@ class AmazonManager extends Entity {
                         }
                         var var1491: Float;
                         var1491 = var1465 * var1474;
-                        var var1507: Float;
-                        if (Type.typeof(var81[0]) == Type.ValueType.TInt) {
-                            var1507 = Std.int((var1491 > 0.0 ? var1491 + 0.5 : (var1491 < 0.0 ? var1491 - 0.5 : 0.0)));
-                        } else {
-                            var1507 = var1491;
-                        }
+                        var var1507: Float = (Type.typeof(var81[0]) == Type.ValueType.TInt ? Std.int((var1491 > 0.0 ? var1491 + 0.5 : (var1491 < 0.0 ? var1491 - 0.5 : 0.0))) : var1491);
                         var1462 = var1507;
                     }
                 } else {
@@ -1308,12 +1283,7 @@ class AmazonManager extends Entity {
                     } else {
                         this.phase = 2;
                     }
-                    var var99: User;
-                    if (this._level == null) {
-                        var99 = null;
-                    } else {
-                        var99 = this._level.game.user;
-                    }
+                    var var99: User = (this._level == null ? null : this._level.game.user);
                     if (var99.br_numActivated() >= 1) {
                         this.phase += 1;
                     }
@@ -1453,12 +1423,7 @@ class AmazonManager extends Entity {
                         amazonCd7._unsetK(-1744830464);
                         this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
                         this.activeAmazon[this.fightAmazonIndex].amazon.tpInsideBossRoom(0.1);
-                        var var411: Int;
-                        if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                            var411 = 0;
-                        } else {
-                            var411 = this.fightAmazonIndex + 1;
-                        }
+                        var var411: Int = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
                         this.fightAmazonIndex = var411;
                     } else {
                         var cd4: tool.Cooldown;
@@ -1559,12 +1524,7 @@ class AmazonManager extends Entity {
                 amazonCd2 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
                 amazonCd2._unsetK(1042284544);
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
-                var var165: Int;
-                if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                    var165 = 0;
-                } else {
-                    var165 = this.fightAmazonIndex + 1;
-                }
+                var var165: Int = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
                 this.fightAmazonIndex = var165;
             }
             for (a in this.activeAmazon) {
@@ -1620,12 +1580,7 @@ class AmazonManager extends Entity {
                 this.phase = 2;
             }
         }
-        var var12: User;
-        if (this._level == null) {
-            var12 = null;
-        } else {
-            var12 = this._level.game.user;
-        }
+        var var12: User = (this._level == null ? null : this._level.game.user);
         if (var12.br_numActivated() >= 1) {
             this.phase += 1;
         }
@@ -1826,12 +1781,7 @@ class AmazonManager extends Entity {
         if (gameHero._level == null) {
             var5 = null;
         } else {
-            var var7: LevelMap;
-            if (gameHero._level == null) {
-                var7 = null;
-            } else {
-                var7 = gameHero._level.map;
-            }
+            var var7: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
             var5 = var7.getRoomAt(gameHero.cx, gameHero.cy);
         }
         if (var5 != null && !pr.Game.ME.isBossRush()) {
@@ -1840,12 +1790,7 @@ class AmazonManager extends Entity {
             if (gameHero2._level == null) {
                 var58 = null;
             } else {
-                var var60: LevelMap;
-                if (gameHero2._level == null) {
-                    var60 = null;
-                } else {
-                    var60 = gameHero2._level.map;
-                }
+                var var60: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
                 var58 = var60.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
             var marker: Marker = var58.getMarker("CustomEntity", "unlockSanic", false);
@@ -1859,12 +1804,7 @@ class AmazonManager extends Entity {
                 if (gameHero3._level == null) {
                     var71 = null;
                 } else {
-                    var var73: LevelMap;
-                    if (gameHero3._level == null) {
-                        var73 = null;
-                    } else {
-                        var73 = gameHero3._level.map;
-                    }
+                    var var73: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map);
                     var71 = var73.getRoomAt(gameHero3.cx, gameHero3.cy);
                 }
                 var17 = heroCx >= var71.x + marker.cx;
@@ -1881,12 +1821,7 @@ class AmazonManager extends Entity {
                 if (gameHero5._level == null) {
                     var87 = null;
                 } else {
-                    var var89: LevelMap;
-                    if (gameHero5._level == null) {
-                        var89 = null;
-                    } else {
-                        var89 = gameHero5._level.map;
-                    }
+                    var var89: LevelMap = (gameHero5._level == null ? null : gameHero5._level.map);
                     var87 = var89.getRoomAt(gameHero5.cx, gameHero5.cy);
                 }
                 var20 = heroCx2 <= var87.x + marker.cx + marker.width;
@@ -1903,12 +1838,7 @@ class AmazonManager extends Entity {
                 if (gameHero6._level == null) {
                     var106 = null;
                 } else {
-                    var var108: LevelMap;
-                    if (gameHero6._level == null) {
-                        var108 = null;
-                    } else {
-                        var108 = gameHero6._level.map;
-                    }
+                    var var108: LevelMap = (gameHero6._level == null ? null : gameHero6._level.map);
                     var106 = var108.getRoomAt(gameHero6.cx, gameHero6.cy);
                 }
                 var21 = heroCy >= var106.y + marker.cy;
@@ -1925,12 +1855,7 @@ class AmazonManager extends Entity {
                 if (gameHero7._level == null) {
                     var123 = null;
                 } else {
-                    var var125: LevelMap;
-                    if (gameHero7._level == null) {
-                        var125 = null;
-                    } else {
-                        var125 = gameHero7._level.map;
-                    }
+                    var var125: LevelMap = (gameHero7._level == null ? null : gameHero7._level.map);
                     var123 = var125.getRoomAt(gameHero7.cx, gameHero7.cy);
                 }
                 var22 = heroCy2 <= var123.y + marker.cy + marker.height;
@@ -1948,12 +1873,7 @@ class AmazonManager extends Entity {
                 if (gameHero8._level == null) {
                     var138 = null;
                 } else {
-                    var var140: LevelMap;
-                    if (gameHero8._level == null) {
-                        var140 = null;
-                    } else {
-                        var140 = gameHero8._level.map;
-                    }
+                    var var140: LevelMap = (gameHero8._level == null ? null : gameHero8._level.map);
                     var138 = var140.getRoomAt(gameHero8.cx, gameHero8.cy);
                 }
                 delayer2.addS(null, () -> __anon_18400(__ClosureCtx_7437.Ctx(dropSanicBlueprint2, var138.x + marker.cx + 12, this.hero.cy)), 0.5);

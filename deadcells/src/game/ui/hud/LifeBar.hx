@@ -311,27 +311,12 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!beLeft2.destroyed && beLeft2.groupName != null && var16) {
             var lib3: SpriteLib = beLeft2.lib;
             var groupName2: String = beLeft2.groupName;
-            var var56: LibGroup;
-            if (groupName2 == null) {
-                var56 = lib3.currentGroup;
-            } else {
-                var56 = lib3.groups.get(groupName2);
-            }
+            var var56: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             beLeft2.group = var56;
             var lib2: SpriteLib = beLeft2.lib;
             var groupName3: String = beLeft2.groupName;
-            var var58: LibGroup;
-            if (groupName3 == null) {
-                var58 = lib2.currentGroup;
-            } else {
-                var58 = lib2.groups.get(groupName3);
-            }
-            var var61: FrameData;
-            if (var58 == null) {
-                var61 = null;
-            } else {
-                var61 = var58.frames[0];
-            }
+            var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var61: FrameData = (var58 == null ? null : var58.frames[0]);
             beLeft2.frameData = var61;
             if (beLeft2.frameData == null) {
                 throw 'Unknown frame: ${beLeft2.groupName}(${0})';
@@ -380,27 +365,12 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!beRight2.destroyed && beRight2.groupName != null && var78) {
             var lib4: SpriteLib = beRight2.lib;
             var groupName4: String = beRight2.groupName;
-            var var108: LibGroup;
-            if (groupName4 == null) {
-                var108 = lib4.currentGroup;
-            } else {
-                var108 = lib4.groups.get(groupName4);
-            }
+            var var108: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             beRight2.group = var108;
             var lib5: SpriteLib = beRight2.lib;
             var groupName5: String = beRight2.groupName;
-            var var113: LibGroup;
-            if (groupName5 == null) {
-                var113 = lib5.currentGroup;
-            } else {
-                var113 = lib5.groups.get(groupName5);
-            }
-            var var116: FrameData;
-            if (var113 == null) {
-                var116 = null;
-            } else {
-                var116 = var113.frames[0];
-            }
+            var var113: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+            var var116: FrameData = (var113 == null ? null : var113.frames[0]);
             beRight2.frameData = var116;
             if (beRight2.frameData == null) {
                 throw 'Unknown frame: ${beRight2.groupName}(${0})';
@@ -449,27 +419,12 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!beFull2.destroyed && beFull2.groupName != null && var139) {
             var lib6: SpriteLib = beFull2.lib;
             var groupName6: String = beFull2.groupName;
-            var var169: LibGroup;
-            if (groupName6 == null) {
-                var169 = lib6.currentGroup;
-            } else {
-                var169 = lib6.groups.get(groupName6);
-            }
+            var var169: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
             beFull2.group = var169;
             var lib7: SpriteLib = beFull2.lib;
             var groupName7: String = beFull2.groupName;
-            var var174: LibGroup;
-            if (groupName7 == null) {
-                var174 = lib7.currentGroup;
-            } else {
-                var174 = lib7.groups.get(groupName7);
-            }
-            var var177: FrameData;
-            if (var174 == null) {
-                var177 = null;
-            } else {
-                var177 = var174.frames[0];
-            }
+            var var174: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+            var var177: FrameData = (var174 == null ? null : var174.frames[0]);
             beFull2.frameData = var177;
             if (beFull2.frameData == null) {
                 throw 'Unknown frame: ${beFull2.groupName}(${0})';
@@ -678,12 +633,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var var79: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
             var oldStateMaxLife: Float = this.oldState.maxLife;
             var var86: Float = (this.curState.maxLife - oldStateMaxLife) * this.stateFade + oldStateMaxLife;
-            var displayedMaxLife: Float;
-            if (var86 < var79) {
-                displayedMaxLife = var79;
-            } else {
-                displayedMaxLife = var86;
-            }
+            var displayedMaxLife: Float = (var86 < var79 ? var79 : var86);
             var p: HParticle = HUD.ME.createPart(Assets.fx.getTile("fxPixelWhite", 0, (null : libs.heaps.slib.TileFlipMode)), null, null, null);
             var oldStateOuterHei: Float = this.oldState.outerHei;
             p.scaleY = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
@@ -886,18 +836,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var var152: Int = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) + this.fInfection.get_outerHeight();
         var oldStateOuterHei4: Float = this.oldState.outerHei;
         var var166: Int = var152 - (Std.int((this.curState.outerHei - oldStateOuterHei4) * this.stateFade + oldStateOuterHei4) - 2 * Std.int(2.0 * this.get_pixelScale()));
-        var var175: Int;
-        if (this.fInfection.get_outerHeight() > 0) {
-            var175 = this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale());
-        } else {
-            var175 = 0;
-        }
-        var var185: Int;
-        if (this.fInfection.get_outerHeight() > 0) {
-            var185 = this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale());
-        } else {
-            var185 = 0;
-        }
+        var var175: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
+        var var185: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
         sb2.posChanged = true;
         sb2.x = var141;
         sb2.posChanged = true;
@@ -945,12 +885,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var var92: Float = (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2 + ((this.curState.recover - oldStateRecover) * this.stateFade + oldStateRecover) + ((this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife);
         var oldStateMaxLife2: Float = this.oldState.maxLife;
         var var99: Float = (this.curState.maxLife - oldStateMaxLife2) * this.stateFade + oldStateMaxLife2;
-        var displayedMaxLife: Float;
-        if (var99 < var92) {
-            displayedMaxLife = var92;
-        } else {
-            displayedMaxLife = var99;
-        }
+        var displayedMaxLife: Float = (var99 < var92 ? var92 : var99);
         var oldStateLife: Float = this.oldState.life;
         var var107: Float;
         if ((this.curState.life - oldStateLife) * this.stateFade + oldStateLife <= 1.0) {

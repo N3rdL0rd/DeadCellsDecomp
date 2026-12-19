@@ -25,21 +25,11 @@ class ExitToAdele extends GameCinematic {
         this.exit = exit;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var var57: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var57 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var57 = hxd.Window.getInstance().get_width();
-        }
+        var var57: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackScreen2.posChanged = true;
         blackScreen2.scaleX = var57;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var var64: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var64 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var64 = hxd.Window.getInstance().get_height();
-        }
+        var var64: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackScreen3.posChanged = true;
         blackScreen3.scaleY = var64;
         this.blackScreen.alpha = 0.0;
@@ -156,15 +146,10 @@ class ExitToAdele extends GameCinematic {
     
         }, 1000, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.blackScreen.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.blackScreen.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseIn, 500.0);
@@ -250,12 +235,7 @@ class ExitToAdele extends GameCinematic {
         gradientColor.z = (var65 & 255) / 255.0;
         gradientColor.w = (var65 >>> 24) / 255.0;
         var gradient3: HSprite = this.gradient;
-        var var93: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var93 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var93 = hxd.Window.getInstance().get_width();
-        }
+        var var93: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var gradient2: HSprite = this.gradient;
         var var39: h2d.col.IPoint;
         if (!gradient2.destroyed && gradient2.lib != null && gradient2.groupName != null && gradient2.frameData != null) {

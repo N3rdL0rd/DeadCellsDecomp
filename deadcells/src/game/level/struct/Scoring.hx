@@ -94,12 +94,7 @@ class Scoring extends level.LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var1;
-        var var15: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var15 = null;
-        } else {
-            var15 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var15: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         sorted.sort(var15);
         for (n in sorted) {
             if (n.children.length > 1 && n.rType == "Corridor" && n.calcTypeDistance("Teleport", false) > 1) {

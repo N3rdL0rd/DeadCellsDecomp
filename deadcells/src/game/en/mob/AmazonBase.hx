@@ -221,12 +221,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     remainingCharge = 0.0;
                     var chargingOldSkill: OldSkill;
                     chargingOldSkill = this.getChargingOldSkill();
-                    var var25: Float;
-                    if (chargingOldSkill.chargeF > 0.0) {
-                        var25 = chargingOldSkill.framesToSec(chargingOldSkill.chargeF);
-                    } else {
-                        var25 = 0.0;
-                    }
+                    var var25: Float = (chargingOldSkill.chargeF > 0.0 ? chargingOldSkill.framesToSec(chargingOldSkill.chargeF) : 0.0);
                     var remainingCharge1: Float;
                     remainingCharge1 = var25 + this.getChargingOldSkill().lockControlsAfterUseS;
                     var cd3: tool.Cooldown;
@@ -246,12 +241,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var1 = null;
         } else {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             var1 = var3.getRoomAt(this.cx, this.cy);
         }
         if (var1 == null) {
@@ -261,12 +251,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var12 = null;
         } else {
-            var var14: LevelMap;
-            if (this._level == null) {
-                var14 = null;
-            } else {
-                var14 = this._level.map;
-            }
+            var var14: LevelMap = (this._level == null ? null : this._level.map);
             var12 = var14.getRoomAt(this.cx, this.cy);
         }
         return var12.rType == "Boss";
@@ -278,12 +263,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (gameHero._level == null) {
             var4 = null;
         } else {
-            var var6: LevelMap;
-            if (gameHero._level == null) {
-                var6 = null;
-            } else {
-                var6 = gameHero._level.map;
-            }
+            var var6: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
             var4 = var6.getRoomAt(gameHero.cx, gameHero.cy);
         }
         if (var4 == null) {
@@ -294,12 +274,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         if (gameHero2._level == null) {
             var26 = null;
         } else {
-            var var28: LevelMap;
-            if (gameHero2._level == null) {
-                var28 = null;
-            } else {
-                var28 = gameHero2._level.map;
-            }
+            var var28: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
             var26 = var28.getRoomAt(gameHero2.cx, gameHero2.cy);
         }
         var mRects: Array<tool.CRect> = var26.getMarkerRects("CustomEntity", "dashMode");
@@ -335,32 +310,17 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             var y: Int;
             y = var18.hero.cy;
             while (y > 0) {
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
+                var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var var104: Bool;
                 if (x < 0 || x >= var22.wid || y < 0 || y >= var22.hei || var22.collisions[x + y * var22.wid] & 1 != 0) {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var104 = !(x < 0 || x >= var25.wid || y - 1 < 0 || y - 1 >= var25.hei || var25.collisions[x + (y - 1) * var25.wid] & 1 != 0);
                 } else {
                     var104 = false;
                 }
                 var var122: Bool;
                 if (var104) {
-                    var var106: LevelMap;
-                    if (this._level == null) {
-                        var106 = null;
-                    } else {
-                        var106 = this._level.map;
-                    }
+                    var var106: LevelMap = (this._level == null ? null : this._level.map);
                     var var111: Int;
                     var111 = x + y * var106.wid;
                     var var32: Bool;
@@ -370,12 +330,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         var var33: SpotFlags;
                         var33 = var106.fastSpots[var111];
                         if (var33 != null) {
-                            var var117: Int;
-                            if (31 < 23) {
-                                var117 = var33.high;
-                            } else {
-                                var117 = var33.low;
-                            }
+                            var var117: Int = (31 < 23 ? var33.high : var33.low);
                             var32 = var117 & 1 << 23 != 0;
                         } else {
                             var32 = false;
@@ -593,12 +548,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (!dh.all[var443].out) {
                 var item6: tool.CPoint;
                 item6 = dh.all[var443].item;
-                var var458: LevelMap;
-                if (this._level == null) {
-                    var458 = null;
-                } else {
-                    var458 = this._level.map;
-                }
+                var var458: LevelMap = (this._level == null ? null : this._level.map);
                 var var64: Platform;
                 var64 = var458.platformGrid[item6.cx + item6.cy * var458.wid];
                 var var471: tool.DecisionHelper.DecisionElement;
@@ -647,7 +597,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     var var514: tool.DecisionHelper.DecisionElement;
                     var514 = dh.all[var505];
                     var514.score += (function(pt: tool.CPoint): Float {
-        var var3: LevelMap;
         var mArray: Array<Dynamic>;
         var ptCx: Int;
         var ptCy: Int;
@@ -656,11 +605,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         var ptCx2: Int;
         var ptCy2: Int;
         var var56: Bool;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var room: Room = var3.getRoomAt(pt.cx, pt.cy);
         if (room != null) {
             if (room.hasMarker("CustomEntity", "noChase")) {
@@ -698,15 +643,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             for (var529 in 0...(dh.elementsCount)) {
                 if (!dh.all[var529].out && (function(pt: tool.CPoint): Bool {
-        var var3: LevelMap;
         var ptCx: Int;
         var ptCy: Int;
         var var12: Bool;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var room: Room = var3.getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "dashMode")) {
             var m: tool.CRect = room.getMarkerRect("CustomEntity", "dashMode");
@@ -729,15 +669,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         } else {
             for (var553 in 0...(dh.elementsCount)) {
                 if (!dh.all[var553].out && (function(pt: tool.CPoint): Bool {
-        var var3: LevelMap;
         var ptCx: Int;
         var ptCy: Int;
         var var15: Bool;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var room: Room = var3.getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "noChase")) {
             var mArray: Array<Dynamic> = room.getMarkerRects("CustomEntity", "noChase");
@@ -762,15 +697,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
         for (var577 in 0...(dh.elementsCount)) {
             if (!dh.all[var577].out && (function(pt: tool.CPoint): Bool {
-        var var3: LevelMap;
         var ptCx: Int;
         var ptCy: Int;
         var var15: Bool;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var room: Room = var3.getRoomAt(pt.cx, pt.cy);
         if (room != null && room.hasMarker("CustomEntity", "noChaseBelow")) {
             var mArray: Array<Dynamic> = room.getMarkerRects("CustomEntity", "noChaseBelow");
@@ -833,12 +763,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }, null, 0.0, TType.TLinear, 200.0);
         var managerTw2: Tweenie = this.manager.tw;
         var var32: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.x;
-        var var33: (Void -> Float);
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
+        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
         var var34: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon.posChanged = true;
@@ -849,12 +774,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         _tween = managerTw2.create_(var33, var35, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
         var managerTw3: Tweenie = this.manager.tw;
         var var49: (Void -> Dynamic) = () -> this.manager.afterImageAmazon.y;
-        var var50: (Void -> Float);
-        if (var49 == null) {
-            var50 = null;
-        } else {
-            var50 = () -> cast(var49(), Float);
-        }
+        var var50: (Void -> Float) = (var49 == null ? null : () -> cast(var49(), Float));
         var var51: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon.posChanged = true;
@@ -1099,12 +1019,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (gameHero._level == null) {
                     var7 = null;
                 } else {
-                    var var8: LevelMap;
-                    if (gameHero._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = gameHero._level.map;
-                    }
+                    var var8: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var7 = var8.getRoomAt(gameHero.cx, gameHero.cy);
                 }
                 var6 = var7 != null;
@@ -1120,12 +1035,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (gameHero2._level == null) {
                 var28 = null;
             } else {
-                var var30: LevelMap;
-                if (gameHero2._level == null) {
-                    var30 = null;
-                } else {
-                    var30 = gameHero2._level.map;
-                }
+                var var30: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
                 var28 = var30.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
             this.fatalFallsMarker = var28.getMarkerRects("CustomEntity", "AmazonFatalFalls");
@@ -1330,12 +1240,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 return;
             }
             var hero: en.Hero = this._level.game.hero;
-            var var22: User;
-            if (this._level == null) {
-                var22 = null;
-            } else {
-                var22 = this._level.game.user;
-            }
+            var var22: User = (this._level == null ? null : this._level.game.user);
             var lootGen: level.LootGen = new level.LootGen(var22, [this._level.map], this._level.map.seed, new tool.TierDistribution(), hero, false, true);
             lootGen.rseed = new Rand(lootGen.baseSeed + 667);
             lootGen.initPools();
@@ -1353,20 +1258,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 Achievements.setAchievement(EAchievement.FIGHT_BEAT_AMAZONS);
                 if (hero != null && !hero.destroyed && hero.shouldGetFlawlessAchievement()) {
                     Achievements.setAchievement(EAchievement.FIGHT_BEAT_AMAZONS_NODAMAGE);
-                    var var106: User;
-                    if (this._level == null) {
-                        var106 = null;
-                    } else {
-                        var106 = this._level.game.user;
-                    }
+                    var var106: User = (this._level == null ? null : this._level.game.user);
                     var106.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, tool.HeadCheckHelper.getBossFlawlessFlagIndex(this.type), true);
                     if (tool.HeadCheckHelper.checkFlawless(null)) {
-                        var var115: User;
-                        if (this._level == null) {
-                            var115 = null;
-                        } else {
-                            var115 = this._level.game.user;
-                        }
+                        var var115: User = (this._level == null ? null : this._level.game.user);
                         var115.itemMeta.unlockItem("Flawless");
                         this._level.game.log.head("Flawless");
                     }
@@ -1390,23 +1285,13 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (this.lastAtkData.sourceWeapon != null && Std.is(this.lastAtkData.sourceWeapon, tool.weap.FlameThrower) && tool.HeadCheckHelper.unlockHead("BlowTorchRed")) {
                     this._level.game.log.head("BlowTorchRed");
                 }
-                var var165: User;
-                if (this._level == null) {
-                    var165 = null;
-                } else {
-                    var165 = this._level.game.user;
-                }
+                var var165: User = (this._level == null ? null : this._level.game.user);
                 var br_getDifficulty2: Int;
                 br_getDifficulty2 = var165.br_getDifficulty();
                 if (br_getDifficulty2 >= 3) {
                     var nbScrolls: Int;
                     nbScrolls = this._level.map.infos.quarterUpsBC3;
-                    var var173: User;
-                    if (this._level == null) {
-                        var173 = null;
-                    } else {
-                        var173 = this._level.game.user;
-                    }
+                    var var173: User = (this._level == null ? null : this._level.game.user);
                     if (var173.br_getDifficulty() >= 4) {
                         nbScrolls += this._level.map.infos.quarterUpsBC4;
                     }
@@ -1427,21 +1312,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     if (this._level == null) {
                         var56 = null;
                     } else {
-                        var var215: LevelMap;
-                        if (this._level == null) {
-                            var215 = null;
-                        } else {
-                            var215 = this._level.map;
-                        }
+                        var var215: LevelMap = (this._level == null ? null : this._level.map);
                         var56 = var215.getRoomAt(this.cx, this.cy);
                     }
                     lootGen.finalizeItem(item, var211, var56, ["boss"]);
-                    var var226: User;
-                    if (this._level == null) {
-                        var226 = null;
-                    } else {
-                        var226 = this._level.game.user;
-                    }
+                    var var226: User = (this._level == null ? null : this._level.game.user);
                     var var231: Int;
                     var231 = var226.itemMeta.f_getMaxUpgradeLevel() + 1;
                     for (up in 1...var231) {
@@ -1464,33 +1339,18 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>;
                 all = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
                 for (var59 in this._infos.blueprints) {
-                    var var265: User;
-                    if (this._level == null) {
-                        var265 = null;
-                    } else {
-                        var265 = this._level.game.user;
-                    }
+                    var var265: User = (this._level == null ? null : this._level.game.user);
                     var hasUnlockedItem2: Bool;
                     hasUnlockedItem2 = var265.itemMeta.hasUnlockedItem(var59.item);
                     if (!hasUnlockedItem2) {
-                        var var272: User;
-                        if (this._level == null) {
-                            var272 = null;
-                        } else {
-                            var272 = this._level.game.user;
-                        }
+                        var var272: User = (this._level == null ? null : this._level.game.user);
                         if (!var272.itemMeta.hasRevealedItem(var59.item)) {
                             all.push(var59);
                         }
                     }
                 }
                 if (all.length != 0) {
-                    var var61: ((Dynamic, Dynamic) -> Int);
-                    if (((a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance)) == null) {
-                        var61 = null;
-                    } else {
-                        var61 = (a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance);
-                    }
+                    var var61: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance)) == null ? null : (a, b) -> -Reflect.compare((a : Data.Mob_blueprints).rarity.chance, (b : Data.Mob_blueprints).rarity.chance));
                     all.sort(var61);
                     var drop: en.Loot;
                     drop = null;
@@ -1558,12 +1418,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         }
                     }
                     if (drop != null) {
-                        var var66: Float;
-                        if (null == null) {
-                            var66 = Math.random();
-                        } else {
-                            var66 = (null : () -> Dynamic)();
-                        }
+                        var var66: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
                         drop.dx = -0.25 + (0.25 - -0.25) * var66;
                     }
                     if (hero.shouldGetFlawlessAchievement()) {
@@ -1571,12 +1426,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             var drop1: en.loot.Blueprint;
                             drop1 = new en.loot.Blueprint(this._level, this.cx, this.cy, "FlawlessServante");
                             drop1.init();
-                            var var375: Float;
-                            if (null == null) {
-                                var375 = Math.random();
-                            } else {
-                                var375 = (null : () -> Dynamic)();
-                            }
+                            var var375: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
                             drop1.dx = -0.25 + (0.25 - -0.25) * var375;
                         }
                     }

@@ -132,12 +132,7 @@ class Section extends h2d.Flow {
     public function addName(str: String, validateStr: String): Void {
         var t: Text = new Text(null, true, false, 1.0, null, null);
         this.texts.push(t);
-        var var14: String;
-        if (str == null) {
-            var14 = validateStr;
-        } else {
-            var14 = str;
-        }
+        var var14: String = (str == null ? validateStr : str);
         t.set_text(var14);
         var tColor: h3d.Vector = t.color;
         tColor.x = 0.7333333333333333;
@@ -617,12 +612,7 @@ class Credits extends GameCinematic {
         var allNames: Array<String> = ["Valentin \"Valeze\" Betrancourt --- Gameplay Programmer", "Joan \"Noja\" Blachère --- Creative Director", "Maxime \"Mante\" Bonin --- Artist", "Marcus \"Solecenso\" Bourguet --- Level Designer", "Sébastien \"Kelda\" Butor --- Gameplay Programmer", "Kévin \"MrTitoo\" Cadars --- Artist", "Marine \"CatLady\" Cario --- Associate Producer", "Alexandre \"RedFox\" Chamoy --- Producer", "Damien \"clerg0\" Clergeaud --- Gameplay Programmer", "Suzanne \"Niwuka\" Dang --- Artist", "Arthur \"Tapmol\" Décamp --- Game Designer", "Marc \"Teddy Beer\" Descourtis --- Engine Programmer", "Guillaume \"Bibu\" Dor --- Tools Programmer", "Yoann \"TurboPleutre\" D’Orlandi --- Artist", "Sophie \"Dabbing Unicorn\" Dosiere --- HR Manager", "Bérenger \"Monsieur Mit\" Dupré --- Brand Manager", "Dylan \"Zeug\" Eurlings --- Artist", "Steve \"Buzzard\" Filby --- CEO", "Adrien \"MadEwink\" Floriant --- Gameplay Programmer", "Sébastien \"Gatlink\" Gatty --- Gameplay Programmer", "Matt \"matt_ee\" Houghton --- Marketing", "Corentin \"Amae\" Jacolot --- QA", "Iliyas \"poppij\" Jorio --- Tools Programmer", "Jérémie \"Early Melon\" Klemke --- Gameplay Programmer", "Uriel \"Fog Ryû\" Lacroix --- Artist", "Benjamin \"indie_Ben\" Laulan --- COO", "Théophile \"LapinLambda\" Lecroart --- Artist", "Steve \"Annecy\" Lejeune --- Video Marketing Specialist", "Léandre \"Youkool\" Le Polles--Potin --- Gameplay Programmer", "Autumn \"Bugsy\" Mackey --- QA & Release Manager", "Dyn \"Midnight\" Mordache --- Artist", "Aurélien \"Nucreum\" Nicoleau --- Game Designer", "Madeline \"VoLo\" Panak --- Assistant QA", "Nolwenn \"BAFRATOR\" Petereau --- Artist", "Thomas \"Kiroukou\" Pfeiffer --- CTO", "Orso \"Orsopidou\" Philipponnat --- Gameplay Programmer", "Guillaume \"Oriik\" Quiniou --- Tools Programmer", "Aurore \"Goupil\" Solé --- Artist", "Maxime \"Maxime Taisant\" Taisant --- Gameplay Programmer", "Dylan \"DxW\" Walker --- Artist", "Xin \"XYZ\" Yang --- Junior Marketing Specialist"];
         var var8: Array<String> = allNames;
         var createEESection2: ((Array<Dynamic>, Array<Dynamic>) -> Void) = cast this.createEESection;
-        var var10: ((Array<Dynamic>, Array<Dynamic>) -> Void);
-        if (createEESection2 == null) {
-            var10 = null;
-        } else {
-            var10 = (var1, var2) -> createEESection2(cast var1, (cast (var2)));
-        }
+        var var10: ((Array<Dynamic>, Array<Dynamic>) -> Void) = (createEESection2 == null ? null : (var1, var2) -> createEESection2(cast var1, (cast (var2))));
         this.createPagedSections(fadeSections, var8, var10, 18);
         this.addEECustomHead(fadeSections[fadeSections.length - 1]);
     }
@@ -709,12 +699,7 @@ class Credits extends GameCinematic {
         var allMentions: Array<{ var characterName: String; var companyName: String; var gameName: String; }> = cast hl.types.ArrayObj.alloc(var3);
         var var9: Array<{ var characterName: String; var companyName: String; var gameName: String; }> = allMentions;
         var createLegalMentionSection2: ((Array<Dynamic>, Array<Dynamic>) -> Void) = cast this.createLegalMentionSection;
-        var var11: ((Array<Dynamic>, Array<Dynamic>) -> Void);
-        if (createLegalMentionSection2 == null) {
-            var11 = null;
-        } else {
-            var11 = (var1, var2) -> createLegalMentionSection2(cast var1, (cast (var2)));
-        }
+        var var11: ((Array<Dynamic>, Array<Dynamic>) -> Void) = (createLegalMentionSection2 == null ? null : (var1, var2) -> createLegalMentionSection2(cast var1, (cast (var2))));
         this.createPagedSections(fadeSections, var9, var11, 5);
     }
 
@@ -821,27 +806,17 @@ class Credits extends GameCinematic {
         this.activeSections.push(s);
         var tw2: Tweenie = this.tw;
         var var11: (Void -> Dynamic) = () -> s.alpha;
-        var var12: (Void -> Float);
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
+        var var12: (Void -> Float) = (var11 == null ? null : () -> cast(var11(), Float));
         var var13: ((Dynamic) -> Void) = (_setV) -> s.alpha = cast(_setV, Float);
         var var14: ((Float) -> Void);
         var14 = var13;
         var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
         this.delayer.addS(null, function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> s.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> s.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
@@ -867,12 +842,7 @@ class Credits extends GameCinematic {
     public function startBullshitSections(): Void {
         this.bullshitCredits = true;
         var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
-        var var14: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var14 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var14 = hxd.Window.getInstance().get_height();
-        }
+        var var14: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         s.posChanged = true;
         s.y = var14;
         this.activeSections.push(s);
@@ -911,12 +881,7 @@ class Credits extends GameCinematic {
             }
             if (!this.waitAndStop) {
                 while (true) {
-                    var var45: Int;
-                    if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                        var45 = Process.CUSTOM_STAGE_HEIGHT;
-                    } else {
-                        var45 = hxd.Window.getInstance().get_height();
-                    }
+                    var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                     if (!(lastY < var45)) {
                         break;
                     }
@@ -962,42 +927,22 @@ class Credits extends GameCinematic {
             this.fg.clear();
             this.fg.beginFill(0);
             var fg2: h2d.Graphics = this.fg;
-            var var41: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var41 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var41 = hxd.Window.getInstance().get_width();
-            }
+            var var41: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var43: Float = var41;
-            var var48: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var48 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var48 = hxd.Window.getInstance().get_height();
-            }
+            var var48: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             fg2.drawRect(0.0, 0.0, var43, var48);
             this.fg.endFill();
         }
         if (this.activeSections != null) {
             for (s in this.activeSections) {
                 s.onResize();
-                var var59: Int;
-                if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var59 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var59 = hxd.Window.getInstance().get_width();
-                }
+                var var59: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var var65: Float;
                 var65 = var59 - s.get_outerWidth() >> 1;
                 s.posChanged = true;
                 s.x = var65;
                 if (!s.scrolling) {
-                    var var71: Int;
-                    if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                        var71 = Process.CUSTOM_STAGE_HEIGHT;
-                    } else {
-                        var71 = hxd.Window.getInstance().get_height();
-                    }
+                    var var71: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                     var var77: Float;
                     var77 = var71 - s.get_outerHeight() >> 1;
                     s.posChanged = true;
@@ -1024,12 +969,7 @@ class Credits extends GameCinematic {
             s.addTitle("Cast");
         }
         var big: Bool = Std.random(100) < 25;
-        var nnames: Int;
-        if (big) {
-            nnames = 4 + Std.random(6);
-        } else {
-            nnames = 1 + Std.random(2);
-        }
+        var nnames: Int = (big ? 4 + Std.random(6) : 1 + Std.random(2));
         s.addRole(this.roleDeck.pop(), nnames > 3);
         var j: Int = 0;
         while (j < nnames) {

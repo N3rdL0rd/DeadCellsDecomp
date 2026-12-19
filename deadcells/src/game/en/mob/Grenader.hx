@@ -401,12 +401,7 @@ class Grenader extends en.Mob {
             if (e._level == null) {
                 var9 = null;
             } else {
-                var var11: LevelMap;
-                if (e._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = e._level.map;
-                }
+                var var11: LevelMap = (e._level == null ? null : e._level.map);
                 var9 = var11.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -417,12 +412,7 @@ class Grenader extends en.Mob {
             if (e._level == null) {
                 var23 = null;
             } else {
-                var var25: LevelMap;
-                if (e._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = e._level.map;
-                }
+                var var25: LevelMap = (e._level == null ? null : e._level.map);
                 var23 = var25.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -432,12 +422,7 @@ class Grenader extends en.Mob {
         if (this._level == null) {
             var14 = null;
         } else {
-            var var31: LevelMap;
-            if (this._level == null) {
-                var31 = null;
-            } else {
-                var31 = this._level.map;
-            }
+            var var31: LevelMap = (this._level == null ? null : this._level.map);
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
         var var36: Room;
@@ -445,12 +430,7 @@ class Grenader extends en.Mob {
             if (e._level == null) {
                 var36 = null;
             } else {
-                var var38: LevelMap;
-                if (e._level == null) {
-                    var38 = null;
-                } else {
-                    var38 = e._level.map;
-                }
+                var var38: LevelMap = (e._level == null ? null : e._level.map);
                 var36 = var38.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -460,12 +440,7 @@ class Grenader extends en.Mob {
         if (this._level == null) {
             var43 = null;
         } else {
-            var var45: LevelMap;
-            if (this._level == null) {
-                var45 = null;
-            } else {
-                var45 = this._level.map;
-            }
+            var var45: LevelMap = (this._level == null ? null : this._level.map);
             var43 = var45.getRoomAt(this.cx, this.cy);
         }
         return var36.isConnected(var43);
@@ -518,12 +493,7 @@ class Grenader extends en.Mob {
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var112: Int;
-                    if (e1 == null) {
-                        var112 = g.dir;
-                    } else {
-                        var112 = ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var112: Int = (e1 == null ? g.dir : ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
                     e1.bump(var112 * 0.3, -0.2, null);
                 }
             }
@@ -545,12 +515,7 @@ class Grenader extends en.Mob {
                         if (var38 != String) {
                             var133 = 0.0;
                         } else {
-                            var var46: String;
-                            if (infPower == null) {
-                                var46 = null;
-                            } else {
-                                var46 = Std.string(infPower);
-                            }
+                            var var46: String = (infPower == null ? null : Std.string(infPower));
                             var133 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
                         }
                     } else {
@@ -571,12 +536,7 @@ class Grenader extends en.Mob {
                                 }
                                 var var177: Float;
                                 var177 = var150 * var159;
-                                var var190: Float;
-                                if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
-                                    var190 = Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0)));
-                                } else {
-                                    var190 = var177;
-                                }
+                                var var190: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
                                 var133 = var190;
                             } else {
                                 var133 = var41[0];

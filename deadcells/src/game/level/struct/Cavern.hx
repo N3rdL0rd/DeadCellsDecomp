@@ -30,12 +30,7 @@ class Cavern extends level.LevelStruct {
             node.branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         }
         var userStory: tool.StoryManager = this.user.story;
-        var var157: Null<Int>;
-        if (userStory.counters.exists("metGardener")) {
-            var157 = userStory.counters.get("metGardener");
-        } else {
-            var157 = 0;
-        }
+        var var157: Null<Int> = (userStory.counters.exists("metGardener") ? userStory.counters.get("metGardener") : 0);
         if (var157 == 1) {
             this.endNode = super.createCross(null).addBefore(this.endNode, null);
             super.createExit("T_GardenerStage", null, null, null).set_parent(this.endNode);

@@ -63,12 +63,7 @@ class LoreDeco {
             if (spriteName2 == null || 0 < 0 || !atlas3.groups.exists(spriteName2) || (atlas3.groups.get(spriteName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + spriteName2;
             }
-            var var126: LibGroup;
-            if (spriteName2 == null) {
-                var126 = atlas3.currentGroup;
-            } else {
-                var126 = atlas3.groups.get(spriteName2);
-            }
+            var var126: LibGroup = (spriteName2 == null ? atlas3.currentGroup : atlas3.groups.get(spriteName2));
             randFrame = (null == null ? Std.random : null)(var126.frames.length);
             if (shouldUseNoBlood) {
                 var atlas2: SpriteLib;
@@ -154,12 +149,7 @@ class LoreDeco {
                                     if (var67 != String) {
                                         var54 = 0.0;
                                     } else {
-                                        var var263: String;
-                                        if (doParse2 == null) {
-                                            var263 = null;
-                                        } else {
-                                            var263 = Std.string(doParse2);
-                                        }
+                                        var var263: String = (doParse2 == null ? null : Std.string(doParse2));
                                         var54 = cast(Std.parseInt("0x" + var263.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -182,12 +172,7 @@ class LoreDeco {
                                             }
                                             var var223: Float;
                                             var223 = var208 * var72;
-                                            var var231: Float;
-                                            if (Type.typeof(var70[0]) == Type.ValueType.TInt) {
-                                                var231 = Std.int((var223 > 0.0 ? var223 + 0.5 : (var223 < 0.0 ? var223 - 0.5 : 0.0)));
-                                            } else {
-                                                var231 = var223;
-                                            }
+                                            var var231: Float = (Type.typeof(var70[0]) == Type.ValueType.TInt ? Std.int((var223 > 0.0 ? var223 + 0.5 : (var223 < 0.0 ? var223 - 0.5 : 0.0))) : var223);
                                             var54 = var231;
                                         } else {
                                             var54 = var70[0];
@@ -343,12 +328,7 @@ class LoreDeco {
                                         if (var355 != String) {
                                             var54 = 0.0;
                                         } else {
-                                            var var476: String;
-                                            if (doParse3 == null) {
-                                                var476 = null;
-                                            } else {
-                                                var476 = Std.string(doParse3);
-                                            }
+                                            var var476: String = (doParse3 == null ? null : Std.string(doParse3));
                                             var54 = cast(Std.parseInt("0x" + var476.substr(1, 999)), Int);
                                         }
                                     } else {
@@ -369,12 +349,7 @@ class LoreDeco {
                                                 }
                                                 var var399: Float;
                                                 var399 = var372 * var381;
-                                                var var415: Float;
-                                                if (Type.typeof(var359[0]) == Type.ValueType.TInt) {
-                                                    var415 = Std.int((var399 > 0.0 ? var399 + 0.5 : (var399 < 0.0 ? var399 - 0.5 : 0.0)));
-                                                } else {
-                                                    var415 = var399;
-                                                }
+                                                var var415: Float = (Type.typeof(var359[0]) == Type.ValueType.TInt ? Std.int((var399 > 0.0 ? var399 + 0.5 : (var399 < 0.0 ? var399 - 0.5 : 0.0))) : var399);
                                                 var54 = var415;
                                             } else {
                                                 var54 = var359[0];
@@ -612,12 +587,7 @@ class LoreDeco {
                             if (var678 != String) {
                                 ang = 0.0;
                             } else {
-                                var var799: String;
-                                if (doParse4 == null) {
-                                    var799 = null;
-                                } else {
-                                    var799 = Std.string(doParse4);
-                                }
+                                var var799: String = (doParse4 == null ? null : Std.string(doParse4));
                                 ang = cast(Std.parseInt("0x" + var799.substr(1, 999)), Int);
                             }
                         } else {
@@ -638,12 +608,7 @@ class LoreDeco {
                                     }
                                     var var722: Float;
                                     var722 = var695 * var704;
-                                    var var738: Float;
-                                    if (Type.typeof(var682[0]) == Type.ValueType.TInt) {
-                                        var738 = Std.int((var722 > 0.0 ? var722 + 0.5 : (var722 < 0.0 ? var722 - 0.5 : 0.0)));
-                                    } else {
-                                        var738 = var722;
-                                    }
+                                    var var738: Float = (Type.typeof(var682[0]) == Type.ValueType.TInt ? Std.int((var722 > 0.0 ? var722 + 0.5 : (var722 < 0.0 ? var722 - 0.5 : 0.0))) : var722);
                                     ang = var738;
                                 } else {
                                     ang = var682[0];
@@ -693,12 +658,7 @@ class LoreDeco {
     }
 
     public function getAtlas(): SpriteLib {
-        var atlas: SpriteLib;
-        if (this.customAtlas != null) {
-            atlas = Assets.lib.get("atlas/" + this.customAtlas + ".atlas");
-        } else {
-            atlas = this.lDisp.level.slib;
-        }
+        var atlas: SpriteLib = (this.customAtlas != null ? Assets.lib.get("atlas/" + this.customAtlas + ".atlas") : this.lDisp.level.slib);
         if (this.spriteName != null && 0 >= 0 && atlas.groups.exists(this.spriteName) && (atlas.groups.get(this.spriteName) : LibGroup).frames.length > 0) {
             return atlas;
         }

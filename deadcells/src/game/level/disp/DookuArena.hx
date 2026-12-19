@@ -262,12 +262,7 @@ class DookuArena extends DynamicBiomeDisp {
             for (cx in 0...lmapWid) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
-                var df: Int;
-                if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                    df = lmap5.decoGrid[cx + cy * lmap5.wid];
-                } else {
-                    df = 0;
-                }
+                var df: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
                 if (df & 24 == 8) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
@@ -473,106 +468,36 @@ class DookuArena extends DynamicBiomeDisp {
             var var37: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var37;
             var var42: Float = ((Std.int(var37) & 1073741823) : Int) % 10007 / 10007.0;
-            var var14: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var14 = null;
-            } else {
-                var14 = Data.truelle.byId.get("DookuLightningFlashes");
-            }
+            var var14: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuLightningFlashes"));
             var var45: Float = thunderCount;
-            var var20: Array<Float>;
-            if (var14 == null) {
-                var20 = null;
-            } else {
-                var20 = var14.value0;
-            }
+            var var20: Array<Float> = (var14 == null ? null : var14.value0);
             var var51: Float = var45 - var20[0];
-            var var21: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var21 = null;
-            } else {
-                var21 = Data.truelle.byId.get("DookuLightningFlashes");
-            }
-            var var59: Array<Float>;
-            if (var21 == null) {
-                var59 = null;
-            } else {
-                var59 = var21.value0;
-            }
+            var var21: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuLightningFlashes"));
+            var var59: Array<Float> = (var21 == null ? null : var21.value0);
             var var63: Float = var59[1];
-            var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            if (Data.truelle == null) {
-                var24 = null;
-            } else {
-                var24 = Data.truelle.byId.get("DookuLightningFlashes");
-            }
-            var var74: Array<Float>;
-            if (var24 == null) {
-                var74 = null;
-            } else {
-                var74 = var24.value0;
-            }
+            var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuLightningFlashes"));
+            var var74: Array<Float> = (var24 == null ? null : var24.value0);
             var var25: Float = var51 / (var63 - var74[0]);
             isLastThunder = var42 < (var25 < 0.0 ? 0.0 : (var25 > 1.0 ? 1.0 : var25));
             var var32: Float;
             if (isLastThunder) {
                 var rng3: Rand = this.rng;
-                var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var27 = null;
-                } else {
-                    var27 = Data.truelle.byId.get("DookuParallaxLightningDelay");
-                }
-                var var90: Array<Float>;
-                if (var27 == null) {
-                    var90 = null;
-                } else {
-                    var90 = var27.value0;
-                }
+                var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxLightningDelay"));
+                var var90: Array<Float> = (var27 == null ? null : var27.value0);
                 var var94: Float = var90[0];
-                var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var30 = null;
-                } else {
-                    var30 = Data.truelle.byId.get("DookuParallaxLightningDelay");
-                }
-                var var105: Array<Float>;
-                if (var30 == null) {
-                    var105 = null;
-                } else {
-                    var105 = var30.value0;
-                }
+                var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxLightningDelay"));
+                var var105: Array<Float> = (var30 == null ? null : var30.value0);
                 var var109: Float = var105[1];
                 var var116: Float = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = var116;
                 var32 = var94 + ((Std.int(var116) & 1073741823) : Int) % 10007 / 10007.0 * (var109 - var94);
             } else {
                 var rng4: Rand = this.rng;
-                var var128: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var128 = null;
-                } else {
-                    var128 = Data.truelle.byId.get("DookuParallaxLightningDelay");
-                }
-                var var134: Array<Float>;
-                if (var128 == null) {
-                    var134 = null;
-                } else {
-                    var134 = var128.value1;
-                }
+                var var128: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxLightningDelay"));
+                var var134: Array<Float> = (var128 == null ? null : var128.value1);
                 var var138: Float = var134[0];
-                var var144: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                if (Data.truelle == null) {
-                    var144 = null;
-                } else {
-                    var144 = Data.truelle.byId.get("DookuParallaxLightningDelay");
-                }
-                var var150: Array<Float>;
-                if (var144 == null) {
-                    var150 = null;
-                } else {
-                    var150 = var144.value1;
-                }
+                var var144: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxLightningDelay"));
+                var var150: Array<Float> = (var144 == null ? null : var144.value1);
                 var var154: Float = var150[1];
                 var var162: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = var162;
@@ -607,12 +532,7 @@ class DookuArena extends DynamicBiomeDisp {
             var baseIntensity: Float = this.level.scroller.lightningAmount;
             var tw2: Tweenie = this.tw;
             var var14: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
-            var var15: (Void -> Float);
-            if (var14 == null) {
-                var15 = null;
-            } else {
-                var15 = () -> cast(var14(), Float);
-            }
+            var var15: (Void -> Float) = (var14 == null ? null : () -> cast(var14(), Float));
             var var16: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
             var var17: ((Float) -> Void);
             var17 = var16;
@@ -621,12 +541,7 @@ class DookuArena extends DynamicBiomeDisp {
         } else {
             var tw3: Tweenie = this.tw;
             var var48: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
-            var var49: (Void -> Float);
-            if (var48 == null) {
-                var49 = null;
-            } else {
-                var49 = () -> cast(var48(), Float);
-            }
+            var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
             var var50: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
             var var51: ((Float) -> Void);
             var51 = var50;
@@ -634,15 +549,10 @@ class DookuArena extends DynamicBiomeDisp {
             this.intensityTween = _tween;
         }
         this.intensityTween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 600.0);
@@ -771,18 +681,8 @@ class DookuArena extends DynamicBiomeDisp {
                         arrayPick2 = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
                         var playEvent2: Event;
                         playEvent2 = this.level.lAudio.playEvent(arrayPick2, var63, null, null);
-                        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                        if (Data.truelle == null) {
-                            var30 = null;
-                        } else {
-                            var30 = Data.truelle.byId.get("DookuParallaxThunderLowPass");
-                        }
-                        var var34: Array<Float>;
-                        if (var30 == null) {
-                            var34 = null;
-                        } else {
-                            var34 = var30.value0;
-                        }
+                        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxThunderLowPass"));
+                        var var34: Array<Float> = (var30 == null ? null : var30.value0);
                         playEvent2.lowPass = var34[thunderDepth];
                     }
                 } else {
@@ -808,18 +708,8 @@ class DookuArena extends DynamicBiomeDisp {
                 break;
             }
         }
-        var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var15 = null;
-        } else {
-            var15 = Data.truelle.byId.get("DookuLightningFlashes");
-        }
-        var var20: Array<Float>;
-        if (var15 == null) {
-            var20 = null;
-        } else {
-            var20 = var15.value0;
-        }
+        var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuLightningFlashes"));
+        var var20: Array<Float> = (var15 == null ? null : var15.value0);
         var var42: Int = Std.int(var20[1] * 2.0);
         for (i in 0...var42) {
             if (this.delayer.hasId("thunder" + i)) {

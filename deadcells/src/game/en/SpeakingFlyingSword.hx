@@ -74,12 +74,7 @@ class SpeakingFlyingSword extends Entity {
         this.anchorPositionX = targetX;
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.cachedPositionX;
-        var var14: (Void -> Float);
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
+        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
         var var15: ((Dynamic) -> Void) = (_setV) -> this.cachedPositionX = cast(_setV, Float);
         var var16: ((Float) -> Void);
         var16 = var15;
@@ -88,12 +83,7 @@ class SpeakingFlyingSword extends Entity {
         var tweenie: Tween = _tween;
         var tw3: Tweenie = this.tw;
         var var63: (Void -> Dynamic) = () -> this.cachedPositionY;
-        var var64: (Void -> Float);
-        if (var63 == null) {
-            var64 = null;
-        } else {
-            var64 = () -> cast(var63(), Float);
-        }
+        var var64: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
         var var65: ((Dynamic) -> Void) = (_setV) -> this.cachedPositionY = cast(_setV, Float);
         var var66: ((Float) -> Void);
         var66 = var65;
@@ -136,12 +126,7 @@ class SpeakingFlyingSword extends Entity {
         var colorless: Bool = true;
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var swordItem: tool.InventItem = tool.InventItem.fromItem("FlyingSword", this._level.map.lootLevel);
-        var var24: User;
-        if (this._level == null) {
-            var24 = null;
-        } else {
-            var24 = this._level.game.user;
-        }
+        var var24: User = (this._level == null ? null : this._level.game.user);
         ig.generateStats(swordItem, var24, up, legendary, colorless, false, 0, null);
         swordItem.addAffix("Colorless");
         this._level.game.hero.inventory.add(swordItem);

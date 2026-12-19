@@ -80,12 +80,7 @@ class CemeteryGraveCave extends en.Interactive {
         this.glow = new GlowKey(colorsData);
         (cast this.spr.addShader(this.glow) : GlowKey);
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var64: Null<Int>;
-        if (userStory.counters.exists("cavernDoorOpened")) {
-            var64 = userStory.counters.get("cavernDoorOpened");
-        } else {
-            var64 = 0;
-        }
+        var var64: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
         if (var64 == 1) {
             var keySpr: h2d.Bitmap = this.getKeySprite();
             this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
@@ -106,12 +101,7 @@ class CemeteryGraveCave extends en.Interactive {
 
     public override function canBeActivated(by: en.Hero): Bool {
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var7: Null<Int>;
-        if (userStory.counters.exists("cavernDoorOpened")) {
-            var7 = userStory.counters.get("cavernDoorOpened");
-        } else {
-            var7 = 0;
-        }
+        var var7: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
         return var7 != 1;
     }
 
@@ -412,12 +402,7 @@ class CemeteryGraveCave extends en.Interactive {
     public static function __anon_23494(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(keySpr: Dynamic) {
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x = cast(keySpr, Float);
@@ -430,12 +415,7 @@ class CemeteryGraveCave extends en.Interactive {
     public static function __anon_23497(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(keySpr: Dynamic) {
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y = cast(keySpr, Float);
@@ -454,12 +434,7 @@ class CemeteryGraveCave extends en.Interactive {
     public static function __anon_23504(keySpr: __ClosureCtx_9691): Void {
         var tw2: Tweenie = (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).posChanged = true;
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x = cast(this_, Float);
@@ -472,12 +447,7 @@ class CemeteryGraveCave extends en.Interactive {
     public static function __anon_23507(keySpr: __ClosureCtx_9691): Void {
         var tw2: Tweenie = (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).y;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).posChanged = true;
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).y = cast(this_, Float);
@@ -493,12 +463,7 @@ class CemeteryGraveCave extends en.Interactive {
     public static function __anon_23515(glowPower: __ClosureCtx_9701): Void {
         var tw2: Tweenie = (switch (glowPower) { case __ClosureCtx_9701.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (glowPower) { case __ClosureCtx_9701.Ctx(__param, _, _): __param; })[0];
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(glowPowerTween: Dynamic) {
         var tw2: Array<Float> = (switch (glowPower) { case __ClosureCtx_9701.Ctx(__param, _, _): __param; });
         tw2[0] = cast(glowPowerTween, Float);

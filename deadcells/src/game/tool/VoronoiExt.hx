@@ -31,18 +31,8 @@ class VoronoiExt {
             return pr_;
         }
         for (he in c.halfedges) {
-            var p1: h2d.col.Point;
-            if (he.edge.lPoint == he.point) {
-                p1 = he.edge.va;
-            } else {
-                p1 = he.edge.vb;
-            }
-            var p2: h2d.col.Point;
-            if (he.edge.lPoint == he.point) {
-                p2 = he.edge.vb;
-            } else {
-                p2 = he.edge.va;
-            }
+            var p1: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.va : he.edge.vb);
+            var p2: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.vb : he.edge.va);
             var v: Float;
             v = p1.x * p2.y - p2.x * p1.y;
             var pr_X: Float;
@@ -65,18 +55,8 @@ class VoronoiExt {
     public static function cellArea(c: h2d.col.Voronoi.Cell): Float {
         var area: Float = 0.0;
         for (he in c.halfedges) {
-            var p1: h2d.col.Point;
-            if (he.edge.lPoint == he.point) {
-                p1 = he.edge.va;
-            } else {
-                p1 = he.edge.vb;
-            }
-            var p2: h2d.col.Point;
-            if (he.edge.lPoint == he.point) {
-                p2 = he.edge.vb;
-            } else {
-                p2 = he.edge.va;
-            }
+            var p1: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.va : he.edge.vb);
+            var p2: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.vb : he.edge.va);
             area += p1.x * p2.y;
             area -= p1.y * p2.x;
         }

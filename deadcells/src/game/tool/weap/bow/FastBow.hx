@@ -66,27 +66,12 @@ class FastBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var35: LibGroup;
-            if (groupName2 == null) {
-                var35 = lib3.currentGroup;
-            } else {
-                var35 = lib3.groups.get(groupName2);
-            }
+            var var35: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var35;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var110: LibGroup;
-            if (groupName3 == null) {
-                var110 = lib2.currentGroup;
-            } else {
-                var110 = lib2.groups.get(groupName3);
-            }
-            var var40: FrameData;
-            if (var110 == null) {
-                var40 = null;
-            } else {
-                var40 = var110.frames[0];
-            }
+            var var110: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var40: FrameData = (var110 == null ? null : var110.frames[0]);
             bSpr.frameData = var40;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

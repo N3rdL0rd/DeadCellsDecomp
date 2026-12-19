@@ -70,12 +70,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
 
     public override function onCancel(): Void {
         super.onCancel();
-        var f: Int;
-        if (this.hero.spr.groupName == "drink") {
-            f = this.hero.spr.frame;
-        } else {
-            f = 13;
-        }
+        var f: Int = (this.hero.spr.groupName == "drink" ? this.hero.spr.frame : 13);
         var hero3: en.Hero = this.hero;
         var hero2: en.Hero = this.hero;
         this.hero._level.fx.chargeCancel((hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5);

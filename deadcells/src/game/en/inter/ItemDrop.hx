@@ -683,19 +683,9 @@ class ItemDrop extends en.Interactive {
         if (k == "itemFloat") {
             this.hasGravity = true;
             this.rspd = (0.01 + Math.random() * 0.019999999999999997) * (Std.random(2) * 2 - 1);
-            var var32: Float;
-            if (this.dxAfterFloat == null) {
-                var32 = (0.01 + Math.random() * 0.03) * (Std.random(2) * 2 - 1);
-            } else {
-                var32 = cast(this.dxAfterFloat, Float);
-            }
+            var var32: Float = (this.dxAfterFloat == null ? (0.01 + Math.random() * 0.03) * (Std.random(2) * 2 - 1) : cast(this.dxAfterFloat, Float));
             this.dx = var32;
-            var var40: Float;
-            if (this.dyAfterFloat == null) {
-                var40 = -(0.1 + Math.random() * 0.1);
-            } else {
-                var40 = cast(this.dyAfterFloat, Float);
-            }
+            var var40: Float = (this.dyAfterFloat == null ? -(0.1 + Math.random() * 0.1) : cast(this.dyAfterFloat, Float));
             this.dy = var40;
         }
     }
@@ -1149,33 +1139,18 @@ class ItemDrop extends en.Interactive {
         var var23: h2d.Tile = cast null;
         var itemKind2: tool.InventItemKind;
         super.minimapTracking();
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var13: Bool;
         if (cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0) {
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             var13 = var9.collisions[this.cx + this.cy * var9.wid] & 128 != 0;
         } else {
             var13 = false;
         }
         if (!var13 || this.cd.fastCheck.exists(234881024)) {
-            var var61: LevelMap;
-            if (this._level == null) {
-                var61 = null;
-            } else {
-                var61 = this._level.map;
-            }
+            var var61: LevelMap = (this._level == null ? null : this._level.map);
             if (!var61.hasMarker("NoMinimap", this.cx, this.cy)) {
                 var minimap2: MiniMap;
                 minimap2 = HUD.ME.minimap;
@@ -3500,12 +3475,7 @@ class ItemDrop extends en.Interactive {
             if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
                 var103 = this._level.game.data.cgData.numRecycling > 0;
             } else {
-                var var11: User;
-                if (this._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = this._level.game.user;
-                }
+                var var11: User = (this._level == null ? null : this._level.game.user);
                 var103 = var11.itemMeta.canRecycle();
             }
             var117 = var103 && !this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle";
@@ -3548,22 +3518,12 @@ class ItemDrop extends en.Interactive {
         }
         var var174: Bool;
         if (this.wasHidden) {
-            var var137: LevelMap;
-            if (this._level == null) {
-                var137 = null;
-            } else {
-                var137 = this._level.map;
-            }
+            var var137: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var var35: Bool;
             if (cx2 < 0 || cx2 >= var137.wid || cy2 < 0 || cy2 >= var137.hei || var137.collisions[cx2 + cy2 * var137.wid] & 1 != 0) {
-                var var31: LevelMap;
-                if (this._level == null) {
-                    var31 = null;
-                } else {
-                    var31 = this._level.map;
-                }
+                var var31: LevelMap = (this._level == null ? null : this._level.map);
                 var35 = var31.collisions[this.cx + this.cy * var31.wid] & 128 != 0;
             } else {
                 var35 = false;

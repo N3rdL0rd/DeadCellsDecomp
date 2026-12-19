@@ -251,12 +251,7 @@ class TimeDistorsion extends Power {
         }
         if (!this.endSfxLaunched) {
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-            var var62: Float;
-            if (get3 == null) {
-                var62 = 0.0;
-            } else {
-                var62 = get3.frames;
-            }
+            var var62: Float = (get3 == null ? 0.0 : get3.frames);
             var remaining: Float = var62 / this.cd.baseFps;
             var duration: Float = (cast hxd.Res.get_loader().loadCache("sfx/active/active_timedist_end.wav", hxd.res.Sound) : hxd.res.Sound).getData().get_duration();
             if (duration >= remaining) {

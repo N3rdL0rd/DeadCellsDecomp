@@ -25,12 +25,7 @@ class ScoreTip extends Process {
         this.e = e;
         this.level = e._level;
         this.fromX = (e.cx + e.xr) * 24.0;
-        var var64: Float;
-        if (cast(isTop, Bool)) {
-            var64 = (e.cy + e.yr) * 24.0 - e.hei;
-        } else {
-            var64 = (e.cy + e.yr) * 24.0;
-        }
+        var var64: Float = (cast(isTop, Bool) ? (e.cy + e.yr) * 24.0 - e.hei : (e.cy + e.yr) * 24.0);
         this.fromY = var64;
         this.isTop = cast(isTop, Bool);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);

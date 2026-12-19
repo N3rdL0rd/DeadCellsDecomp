@@ -578,12 +578,7 @@ class BoneThrower extends en.Mob {
             if (e._level == null) {
                 var9 = null;
             } else {
-                var var11: LevelMap;
-                if (e._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = e._level.map;
-                }
+                var var11: LevelMap = (e._level == null ? null : e._level.map);
                 var9 = var11.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -594,12 +589,7 @@ class BoneThrower extends en.Mob {
             if (e._level == null) {
                 var23 = null;
             } else {
-                var var25: LevelMap;
-                if (e._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = e._level.map;
-                }
+                var var25: LevelMap = (e._level == null ? null : e._level.map);
                 var23 = var25.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -609,12 +599,7 @@ class BoneThrower extends en.Mob {
         if (this._level == null) {
             var14 = null;
         } else {
-            var var31: LevelMap;
-            if (this._level == null) {
-                var31 = null;
-            } else {
-                var31 = this._level.map;
-            }
+            var var31: LevelMap = (this._level == null ? null : this._level.map);
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
         var var36: Room;
@@ -622,12 +607,7 @@ class BoneThrower extends en.Mob {
             if (e._level == null) {
                 var36 = null;
             } else {
-                var var38: LevelMap;
-                if (e._level == null) {
-                    var38 = null;
-                } else {
-                    var38 = e._level.map;
-                }
+                var var38: LevelMap = (e._level == null ? null : e._level.map);
                 var36 = var38.getRoomAt(e.cx, e.cy);
             }
         } else {
@@ -637,12 +617,7 @@ class BoneThrower extends en.Mob {
         if (this._level == null) {
             var43 = null;
         } else {
-            var var45: LevelMap;
-            if (this._level == null) {
-                var45 = null;
-            } else {
-                var45 = this._level.map;
-            }
+            var var45: LevelMap = (this._level == null ? null : this._level.map);
             var43 = var45.getRoomAt(this.cx, this.cy);
         }
         return var36.isConnected(var43);
@@ -759,12 +734,7 @@ class BoneThrower extends en.Mob {
                         if (var155 < jumpDist) {
                             var aTarget3: Entity;
                             aTarget3 = this.aTarget;
-                            var var187: Int;
-                            if (aTarget3 == null) {
-                                var187 = this.dir;
-                            } else {
-                                var187 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var187: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             var var202: Float;
                             if (super.get_pf() == null) {
                                 var202 = 0.0;
@@ -808,12 +778,7 @@ class BoneThrower extends en.Mob {
                             if ((cast 11) < var229) {
                                 var aTarget4: Entity;
                                 aTarget4 = this.aTarget;
-                                var var262: Int;
-                                if (aTarget4 == null) {
-                                    var262 = this.dir;
-                                } else {
-                                    var262 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
+                                var var262: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 var var277: Float;
                                 if (super.get_pf() == null) {
                                     var277 = 0.0;
@@ -842,18 +807,8 @@ class BoneThrower extends en.Mob {
                                     pf4 = super.get_pf();
                                     var aTarget9: Entity;
                                     aTarget9 = this.aTarget;
-                                    var var308: Int;
-                                    if (aTarget9 == null) {
-                                        var308 = this.dir;
-                                    } else {
-                                        var308 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                    }
-                                    var var322: Int;
-                                    if (var308 == -1) {
-                                        var322 = pf4.left;
-                                    } else {
-                                        var322 = pf4.left + pf4.wid - 1;
-                                    }
+                                    var var308: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                                    var var322: Int = (var308 == -1 ? pf4.left : pf4.left + pf4.wid - 1);
                                     var pf: Platform;
                                     pf = super.get_pf();
                                     move2.goto(var322, pf.walkY);
@@ -995,12 +950,7 @@ class BoneThrower extends en.Mob {
     public override function setDirDelayed(d: Int): Bool {
         if (this.cd.fastCheck.exists(1723858944) && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var var11: Int;
-            if (aTarget2 == null) {
-                var11 = this.dir;
-            } else {
-                var11 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var11: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             d = var11;
         }
         return super.setDirDelayed(d);
@@ -1015,12 +965,7 @@ class BoneThrower extends en.Mob {
         this.delayedVolte = null;
         if (this.delayedVolte == null) {
             var aTarget2: Entity = this.aTarget;
-            var var43: Int;
-            if (aTarget2 == null) {
-                var43 = this.dir;
-            } else {
-                var43 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var43: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.setDirDelayed(var43);
             if (this.dir == 1) {
                 this.move.goto(super.get_pf().left + this.pfEndMinDist, super.get_pf().walkY);

@@ -79,12 +79,7 @@ class PopDamage extends Process {
         if (Std.is(e, en.Hero)) {
             var tw2: Tweenie = this.tw;
             var var41: (Void -> Dynamic) = () -> this.flow.alpha;
-            var var106: (Void -> Float);
-            if (var41 == null) {
-                var106 = null;
-            } else {
-                var106 = () -> cast(var41(), Float);
-            }
+            var var106: (Void -> Float) = (var41 == null ? null : () -> cast(var41(), Float));
             var var42: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
             var var43: ((Float) -> Void);
             var43 = var42;
@@ -94,12 +89,7 @@ class PopDamage extends Process {
         } else {
             var tw3: Tweenie = this.tw;
             var var118: (Void -> Dynamic) = () -> this.flow.alpha;
-            var var119: (Void -> Float);
-            if (var118 == null) {
-                var119 = null;
-            } else {
-                var119 = () -> cast(var118(), Float);
-            }
+            var var119: (Void -> Float) = (var118 == null ? null : () -> cast(var118(), Float));
             var var120: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
             var var121: ((Float) -> Void);
             var121 = var120;

@@ -43,12 +43,7 @@ class SlicePart extends Entity {
         this.radius = 3.5999999999999996;
         this.hei = this.radius * 2.0;
         this.inverted = inverted;
-        var var48: Int;
-        if (depth != null) {
-            var48 = cast(depth, Int);
-        } else {
-            var48 = Const.DP_ROOM_MAIN;
-        }
+        var var48: Int = (depth != null ? cast(depth, Int) : Const.DP_ROOM_MAIN);
         this.baseDepth = var48;
         this.isUnderSliceLine = sliceFunc;
         var aliveDuration: Float = 5.0 + Math.random() * 3.0;
@@ -63,12 +58,7 @@ class SlicePart extends Entity {
 
     public override function get_targetSprPosY(): Float {
         var var5: Float = this.cy + this.yr;
-        var var8: Float;
-        if (this.inverted) {
-            var8 = 0.0;
-        } else {
-            var8 = this.hei;
-        }
+        var var8: Float = (this.inverted ? 0.0 : this.hei);
         return var5 * 24.0 + var8;
     }
 
@@ -77,18 +67,8 @@ class SlicePart extends Entity {
         super.initSprite(this.baseSpr.lib, this.baseSpr.groupName, this.baseSpr.pivot.centerFactorX, this.baseSpr.pivot.centerFactorY, this.baseDepth, null, null, null);
         var sprLib3: SpriteLib = this.spr.lib;
         var sprGroupName: String = this.spr.groupName;
-        var var14: LibGroup;
-        if (sprGroupName == null) {
-            var14 = sprLib3.currentGroup;
-        } else {
-            var14 = sprLib3.groups.get(sprGroupName);
-        }
-        var sprFrameData: FrameData;
-        if (var14 == null) {
-            sprFrameData = null;
-        } else {
-            sprFrameData = var14.frames[0];
-        }
+        var var14: LibGroup = (sprGroupName == null ? sprLib3.currentGroup : sprLib3.groups.get(sprGroupName));
+        var sprFrameData: FrameData = (var14 == null ? null : var14.frames[0]);
         var t: h3d.mat.Texture = this.generateSliceMask();
         t.set_wrap(h3d.mat.Wrap.Repeat);
         t.set_filter(h3d.mat.Filter.Nearest);
@@ -148,12 +128,7 @@ class SlicePart extends Entity {
             while (var9 < hei) {
                 var y: Int = var9;
                 var9++;
-                var var24: Bool;
-                if (this.inverted) {
-                    var24 = !this.isUnderSliceLine(y, x);
-                } else {
-                    var24 = this.isUnderSliceLine(y, x);
-                }
+                var var24: Bool = (this.inverted ? !this.isUnderSliceLine(y, x) : this.isUnderSliceLine(y, x));
                 if (var24) {
                     p.setPixel(x, y, en.SlicePart.VISIBLE_COLOR);
                 } else {
@@ -168,19 +143,9 @@ class SlicePart extends Entity {
         super.postUpdate();
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var30: LevelMap;
-                if (this._level == null) {
-                    var30 = null;
-                } else {
-                    var30 = this._level.map;
-                }
+                var var30: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var32: Int;
@@ -191,12 +156,7 @@ class SlicePart extends Entity {
                 if (cx2 < 0 || cx2 >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[cx2 + var32 * var30.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {

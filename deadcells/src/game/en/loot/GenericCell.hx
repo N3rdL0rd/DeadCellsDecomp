@@ -54,12 +54,7 @@ class GenericCell extends en.Loot {
         super.lockFor(0.7);
         this.disableStats = false;
         this.value = 1;
-        var var23: LevelMap;
-        if (this._level == null) {
-            var23 = null;
-        } else {
-            var23 = this._level.map;
-        }
+        var var23: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (cx2 < 0 || cx2 >= var23.wid || cy2 < 0 || cy2 >= var23.hei || var23.collisions[cx2 + cy2 * var23.wid] & 1 != 0) {
@@ -209,12 +204,7 @@ class GenericCell extends en.Loot {
         var fx2: Fx = this._level.fx;
         var cellOutColor: Int = this.cell.outColor;
         var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length;
-        var var48: Null<Int>;
-        if (length2 >= 4) {
-            var48 = 7;
-        } else {
-            var48 = 50;
-        }
+        var var48: Null<Int> = (length2 >= 4 ? 7 : 50);
         fx2.pickUpUpgrade(h, cellOutColor, var48);
         super.destroy();
         if (!this._level.cd.fastCheck.exists(130023424)) {

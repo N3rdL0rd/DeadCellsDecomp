@@ -45,19 +45,9 @@ class BroadSword extends tool.Cooldown.Weapon {
             var owner3: en.Hero = this.owner;
             var var28: Bool;
             if (owner3._level != null) {
-                var var21: LevelMap;
-                if (owner3._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = owner3._level.map;
-                }
+                var var21: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 if (var21 != null) {
-                    var var82: LevelMap;
-                    if (owner3._level == null) {
-                        var82 = null;
-                    } else {
-                        var82 = owner3._level.map;
-                    }
+                    var var82: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var cx2: Int;
                     cx2 = owner3.cx;
                     var var87: Int;
@@ -68,12 +58,7 @@ class BroadSword extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var82.wid || var87 < 0 || var87 >= var82.hei || var82.collisions[cx2 + var87 * var82.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner3.yr;
-                        var var22: LevelMap;
-                        if (owner3._level == null) {
-                            var22 = null;
-                        } else {
-                            var22 = owner3._level.map;
-                        }
+                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var10 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                         if (yr2 >= var10 && owner3.dy == 0.0) {
                             var28 = true;
@@ -123,19 +108,9 @@ class BroadSword extends tool.Cooldown.Weapon {
             var owner6: en.Hero = this.owner;
             var var228: Bool;
             if (owner6._level != null) {
-                var var166: LevelMap;
-                if (owner6._level == null) {
-                    var166 = null;
-                } else {
-                    var166 = owner6._level.map;
-                }
+                var var166: LevelMap = (owner6._level == null ? null : owner6._level.map);
                 if (var166 != null) {
-                    var var169: LevelMap;
-                    if (owner6._level == null) {
-                        var169 = null;
-                    } else {
-                        var169 = owner6._level.map;
-                    }
+                    var var169: LevelMap = (owner6._level == null ? null : owner6._level.map);
                     var cx3: Int;
                     cx3 = owner6.cx;
                     var var174: Int;
@@ -146,12 +121,7 @@ class BroadSword extends tool.Cooldown.Weapon {
                     if (cx3 < 0 || cx3 >= var169.wid || var174 < 0 || var174 >= var169.hei || var169.collisions[cx3 + var174 * var169.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = owner6.yr;
-                        var var194: LevelMap;
-                        if (owner6._level == null) {
-                            var194 = null;
-                        } else {
-                            var194 = owner6._level.map;
-                        }
+                        var var194: LevelMap = (owner6._level == null ? null : owner6._level.map);
                         var13 = var194.getGroundYr(owner6.cx, owner6.cy, owner6.xr, owner6.yr);
                         if (yr3 >= var13 && owner6.dy == 0.0) {
                             var228 = true;

@@ -153,12 +153,7 @@ class Swamp extends level.LevelStruct {
                 cross.addBetween(treeTop.uid, branch.uid, null);
                 room.set_parent(cross);
                 if (cross.parent == treeTop) {
-                    var var34: LinkConstraint;
-                    if (treeId % 2 != 1 && treeId != 0) {
-                        var34 = LinkConstraint.RightOnly;
-                    } else {
-                        var34 = LinkConstraint.LeftOnly;
-                    }
+                    var var34: LinkConstraint = (treeId % 2 != 1 && treeId != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
                     cross.setConstraint(var34);
                 } else {
                     cross.setConstraint(LinkConstraint.NeverDown);
@@ -170,19 +165,9 @@ class Swamp extends level.LevelStruct {
                 cross = super.createNode("Combat", null, 73, "treeTop" + treeId).setConstraint(LinkConstraint.UpOnly);
                 var addAfter2: RoomNode;
                 addAfter2 = room.addAfter(cross, null);
-                var var122: LinkConstraint;
-                if (treeId % 2 != 1 && treeId != 0) {
-                    var122 = LinkConstraint.RightOnly;
-                } else {
-                    var122 = LinkConstraint.LeftOnly;
-                }
+                var var122: LinkConstraint = (treeId % 2 != 1 && treeId != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
                 addAfter2.setConstraint(var122);
-                var treeCross: RoomNode;
-                if (treeId > 0) {
-                    treeCross = super.getId("treeCross" + treeId);
-                } else {
-                    treeCross = this.trees[treeId];
-                }
+                var treeCross: RoomNode = (treeId > 0 ? super.getId("treeCross" + treeId) : this.trees[treeId]);
                 cross.set_parent(treeCross);
             }
         }
@@ -216,12 +201,7 @@ class Swamp extends level.LevelStruct {
                 ids = var7;
             }
             var id: Null<Int> = this.rng.arraySplice((cast ids : Array<Dynamic>));
-            var var50: String;
-            if (id == null) {
-                var50 = null;
-            } else {
-                var50 = Std.string(id);
-            }
+            var var50: String = (id == null ? null : Std.string(id));
             treeTop = super.getId("treeTop" + var50);
             var rng3: Rand = this.rng;
             var var54: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -237,12 +217,7 @@ class Swamp extends level.LevelStruct {
             var room: RoomNode;
             room = createNode2.addBetween(treeTop.uid, branch.uid, null);
             if (room.parent == treeTop) {
-                var var33: LinkConstraint;
-                if ((cast(id, Int) : Int) % 2 != 1 && id != 0) {
-                    var33 = LinkConstraint.RightOnly;
-                } else {
-                    var33 = LinkConstraint.LeftOnly;
-                }
+                var var33: LinkConstraint = ((cast(id, Int) : Int) % 2 != 1 && id != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
                 room.setConstraint(var33);
             }
         }
@@ -310,12 +285,7 @@ class Swamp extends level.LevelStruct {
             room = room_it;
             var tp: RoomNode;
             tp = super.createNode("Teleport", null, null, null);
-            var var18: ((RoomNode, String) -> RoomNode);
-            if (room.rType == "Combat") {
-                var18 = tp.addAfter;
-            } else {
-                var18 = tp.addBefore;
-            }
+            var var18: ((RoomNode, String) -> RoomNode) = (room.rType == "Combat" ? tp.addAfter : tp.addBefore);
             var18(room, null);
             if (room.parentLinkConstraint != LinkConstraint.LeftOnly && room.parentLinkConstraint != LinkConstraint.RightOnly) {
                 continue;

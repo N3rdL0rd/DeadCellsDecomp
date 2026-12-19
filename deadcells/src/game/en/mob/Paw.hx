@@ -104,29 +104,14 @@ class Paw extends tool.Chain {
                         lib4 = segmentSprite.lib;
                         var groupName2: String;
                         groupName2 = segmentSprite.groupName;
-                        var var58: LibGroup;
-                        if (groupName2 == null) {
-                            var58 = lib4.currentGroup;
-                        } else {
-                            var58 = lib4.groups.get(groupName2);
-                        }
+                        var var58: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                         segmentSprite.group = var58;
                         var lib3: SpriteLib;
                         lib3 = segmentSprite.lib;
                         var groupName3: String;
                         groupName3 = segmentSprite.groupName;
-                        var var61: LibGroup;
-                        if (groupName3 == null) {
-                            var61 = lib3.currentGroup;
-                        } else {
-                            var61 = lib3.groups.get(groupName3);
-                        }
-                        var var64: FrameData;
-                        if (var61 == null) {
-                            var64 = null;
-                        } else {
-                            var64 = var61.frames[0];
-                        }
+                        var var61: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+                        var var64: FrameData = (var61 == null ? null : var61.frames[0]);
                         segmentSprite.frameData = var64;
                         if (segmentSprite.frameData == null) {
                             throw 'Unknown frame: ${segmentSprite.groupName}(${0})';
@@ -183,29 +168,14 @@ class Paw extends tool.Chain {
                         lib6 = segmentSprite2.lib;
                         var groupName4: String;
                         groupName4 = segmentSprite2.groupName;
-                        var var122: LibGroup;
-                        if (groupName4 == null) {
-                            var122 = lib6.currentGroup;
-                        } else {
-                            var122 = lib6.groups.get(groupName4);
-                        }
+                        var var122: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
                         segmentSprite2.group = var122;
                         var lib7: SpriteLib;
                         lib7 = segmentSprite2.lib;
                         var groupName5: String;
                         groupName5 = segmentSprite2.groupName;
-                        var var127: LibGroup;
-                        if (groupName5 == null) {
-                            var127 = lib7.currentGroup;
-                        } else {
-                            var127 = lib7.groups.get(groupName5);
-                        }
-                        var var130: FrameData;
-                        if (var127 == null) {
-                            var130 = null;
-                        } else {
-                            var130 = var127.frames[random2];
-                        }
+                        var var127: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
+                        var var130: FrameData = (var127 == null ? null : var127.frames[random2]);
                         segmentSprite2.frameData = var130;
                         if (segmentSprite2.frameData == null) {
                             throw 'Unknown frame: ${segmentSprite2.groupName}($random2)';

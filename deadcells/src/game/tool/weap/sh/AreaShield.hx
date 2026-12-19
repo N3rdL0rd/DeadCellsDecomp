@@ -107,12 +107,7 @@ class AreaShield extends tool.weap.BaseShield {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var38 = false;
                 } else {
-                    var var36: LevelMap;
-                    if (owner6._level == null) {
-                        var36 = null;
-                    } else {
-                        var36 = owner6._level.map;
-                    }
+                    var var36: LevelMap = (owner6._level == null ? null : owner6._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -183,12 +178,7 @@ class AreaShield extends tool.weap.BaseShield {
                         var49 = var198;
                         var var50: Int;
                         var50 = var211;
-                        var var214: LevelMap;
-                        if (owner6._level == null) {
-                            var214 = null;
-                        } else {
-                            var214 = owner6._level.map;
-                        }
+                        var var214: LevelMap = (owner6._level == null ? null : owner6._level.map);
                         var var41: LevelMap;
                         var var56: Bool;
                         if (var176 >= 0 && var176 < var214.wid && var189 >= 0 && var189 < var214.hei) {
@@ -258,12 +248,7 @@ class AreaShield extends tool.weap.BaseShield {
                         }
                         var var59: Bool;
                         if (!var56) {
-                            var var300: LevelMap;
-                            if (owner6._level == null) {
-                                var300 = null;
-                            } else {
-                                var300 = owner6._level.map;
-                            }
+                            var var300: LevelMap = (owner6._level == null ? null : owner6._level.map);
                             var var302: Int;
                             var302 = cast(null, Int);
                             var wid6: Int;
@@ -278,12 +263,7 @@ class AreaShield extends tool.weap.BaseShield {
                                 var var60: SpotFlags;
                                 var60 = var300.fastSpots[var305];
                                 if (var60 != null) {
-                                    var var310: Int;
-                                    if (var302 > 31) {
-                                        var310 = var60.high;
-                                    } else {
-                                        var310 = var60.low;
-                                    }
+                                    var var310: Int = (var302 > 31 ? var60.high : var60.low);
                                     var59 = var310 & 1 << var302 != 0;
                                 } else {
                                     var59 = false;
@@ -294,12 +274,7 @@ class AreaShield extends tool.weap.BaseShield {
                         }
                         var var426: Bool;
                         if (var59) {
-                            var var316: LevelMap;
-                            if (owner6._level == null) {
-                                var316 = null;
-                            } else {
-                                var316 = owner6._level.map;
-                            }
+                            var var316: LevelMap = (owner6._level == null ? null : owner6._level.map);
                             var var54: LevelMap;
                             var var63: Bool;
                             if (var198 >= 0 && var198 < var316.wid && var211 >= 0 && var211 < var316.hei) {
@@ -369,12 +344,7 @@ class AreaShield extends tool.weap.BaseShield {
                             }
                             var var64: Bool;
                             if (!var63) {
-                                var var407: LevelMap;
-                                if (owner6._level == null) {
-                                    var407 = null;
-                                } else {
-                                    var407 = owner6._level.map;
-                                }
+                                var var407: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                 var var409: Int;
                                 var409 = cast(null, Int);
                                 var wid9: Int;
@@ -389,12 +359,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     var var417: SpotFlags;
                                     var417 = var407.fastSpots[var412];
                                     if (var417 != null) {
-                                        var var421: Int;
-                                        if (var409 > 31) {
-                                            var421 = var417.high;
-                                        } else {
-                                            var421 = var417.low;
-                                        }
+                                        var var421: Int = (var409 > 31 ? var417.high : var417.low);
                                         var64 = var421 & 1 << var409 != 0;
                                     } else {
                                         var64 = false;
@@ -454,12 +419,7 @@ class AreaShield extends tool.weap.BaseShield {
                                 var var71: Int;
                                 var71 = var49 + 1;
                                 for (var447 in var212...var71) {
-                                    var var449: LevelMap;
-                                    if (owner6._level == null) {
-                                        var449 = null;
-                                    } else {
-                                        var449 = owner6._level.map;
-                                    }
+                                    var var449: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                     var var482: LevelMap;
                                     var var77: Bool;
                                     if (var68 >= 0 && var68 < var449.wid && var447 >= 0 && var447 < var449.hei) {
@@ -529,12 +489,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     }
                                     var var79: Bool;
                                     if (!var77) {
-                                        var var536: LevelMap;
-                                        if (owner6._level == null) {
-                                            var536 = null;
-                                        } else {
-                                            var536 = owner6._level.map;
-                                        }
+                                        var var536: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                         var var538: Int;
                                         var538 = cast(null, Int);
                                         var wid11: Int;
@@ -549,12 +504,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             var var546: SpotFlags;
                                             var546 = var536.fastSpots[var541];
                                             if (var546 != null) {
-                                                var var550: Int;
-                                                if (var538 > 31) {
-                                                    var550 = var546.high;
-                                                } else {
-                                                    var550 = var546.low;
-                                                }
+                                                var var550: Int = (var538 > 31 ? var546.high : var546.low);
                                                 var79 = var550 & 1 << var538 != 0;
                                             } else {
                                                 var79 = false;
@@ -579,12 +529,7 @@ class AreaShield extends tool.weap.BaseShield {
                                 var var562: Int;
                                 var562 = var49 + 1;
                                 for (var563 in var212...var562) {
-                                    var var565: LevelMap;
-                                    if (owner6._level == null) {
-                                        var565 = null;
-                                    } else {
-                                        var565 = owner6._level.map;
-                                    }
+                                    var var565: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                     var var601: LevelMap;
                                     var var656: Bool;
                                     if (var563 >= 0 && var563 < var565.wid && var68 >= 0 && var68 < var565.hei) {
@@ -654,12 +599,7 @@ class AreaShield extends tool.weap.BaseShield {
                                     }
                                     var var666: Bool;
                                     if (!var656) {
-                                        var var658: LevelMap;
-                                        if (owner6._level == null) {
-                                            var658 = null;
-                                        } else {
-                                            var658 = owner6._level.map;
-                                        }
+                                        var var658: LevelMap = (owner6._level == null ? null : owner6._level.map);
                                         var var660: Int;
                                         var660 = cast(null, Int);
                                         var wid14: Int;
@@ -674,12 +614,7 @@ class AreaShield extends tool.weap.BaseShield {
                                             var var669: SpotFlags;
                                             var669 = var658.fastSpots[var663];
                                             if (var669 != null) {
-                                                var var673: Int;
-                                                if (var660 > 31) {
-                                                    var673 = var669.high;
-                                                } else {
-                                                    var673 = var669.low;
-                                                }
+                                                var var673: Int = (var660 > 31 ? var669.high : var669.low);
                                                 var666 = var673 & 1 << var660 != 0;
                                             } else {
                                                 var666 = false;
@@ -712,12 +647,7 @@ class AreaShield extends tool.weap.BaseShield {
                         var685 = var198;
                         var var686: Int;
                         var686 = var211;
-                        var var80: ((Int, Int) -> Bool);
-                        if (false) {
-                            var80 = owner6.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var80 = owner6.isPositionEmpty;
-                        }
+                        var var80: ((Int, Int) -> Bool) = (false ? owner6.isPositionEmptyWithoutOneWay : owner6.isPositionEmpty);
                         if (var80(var176, var189) && var80(var198, var211)) {
                             var var690: Int;
                             var690 = var211 - var189;
@@ -913,12 +843,7 @@ class AreaShield extends tool.weap.BaseShield {
                 this.owner._level.fx.ceilLightningBolt((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - d * 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 0.5 + Math.random() * 0.5, 33023, 8214950, 0.66, true, null);
             }
         }
-        var var65: Entity;
-        if (sourceAtk != null && (sourceAtk.hasTag(18) || sourceAtk.source != null && sourceAtk.carrier == null && !sourceAtk.hasTag(14) && !sourceAtk.hasTag(29))) {
-            var65 = sourceAtk.source;
-        } else {
-            var65 = null;
-        }
+        var var65: Entity = (sourceAtk != null && (sourceAtk.hasTag(18) || sourceAtk.source != null && sourceAtk.carrier == null && !sourceAtk.hasTag(14) && !sourceAtk.hasTag(29)) ? sourceAtk.source : null);
         this.areaEffect(var65, fullParry);
     }
 

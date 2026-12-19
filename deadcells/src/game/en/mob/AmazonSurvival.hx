@@ -743,12 +743,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var atk2LockControlsAfterUseS: Float = atk2.lockControlsAfterUseS;
-        var var97: Float;
-        if (this.bossRushModifiers.modifiersEnabled) {
-            var97 = this.survivalBossRushModifiers.ccChargeMultiplier;
-        } else {
-            var97 = 1.0;
-        }
+        var var97: Float = (this.bossRushModifiers.modifiersEnabled ? this.survivalBossRushModifiers.ccChargeMultiplier : 1.0);
         atk2.lockControlsAfterUseS = atk2LockControlsAfterUseS * var97;
         if (this.bossRushModifiers.modifiersEnabled) {
             atk2.coolDownMaxF *= this.survivalBossRushModifiers.ccChargeMultiplier;
@@ -905,24 +900,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var45].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var45].item;
-                var var16: LevelMap;
-                if (this._level == null) {
-                    var16 = null;
-                } else {
-                    var16 = this._level.map;
-                }
+                var var16: LevelMap = (this._level == null ? null : this._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var55: Int;
                 var55 = item2.y - 1;
                 var var87: Bool;
                 if (!(x2 < 0 || x2 >= var16.wid || var55 < 0 || var55 >= var16.hei || var16.collisions[x2 + var55 * var16.wid] & 1 != 0)) {
-                    var var20: LevelMap;
-                    if (this._level == null) {
-                        var20 = null;
-                    } else {
-                        var20 = this._level.map;
-                    }
+                    var var20: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -933,12 +918,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
                 var var27: Bool;
                 if (var87) {
-                    var var89: LevelMap;
-                    if (this._level == null) {
-                        var89 = null;
-                    } else {
-                        var89 = this._level.map;
-                    }
+                    var var89: LevelMap = (this._level == null ? null : this._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var94: Int;
@@ -978,24 +958,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var165].out) {
                 var item4: h2d.col.IPoint;
                 item4 = dh.all[var165].item;
-                var var180: LevelMap;
-                if (this._level == null) {
-                    var180 = null;
-                } else {
-                    var180 = this._level.map;
-                }
+                var var180: LevelMap = (this._level == null ? null : this._level.map);
                 var var184: Int;
                 var184 = item4.x - 1;
                 var var187: Int;
                 var187 = item4.y + 1;
                 var var231: Bool;
                 if (var184 < 0 || var184 >= var180.wid || var187 < 0 || var187 >= var180.hei || var180.collisions[var184 + var187 * var180.wid] & 1 != 0) {
-                    var var206: LevelMap;
-                    if (this._level == null) {
-                        var206 = null;
-                    } else {
-                        var206 = this._level.map;
-                    }
+                    var var206: LevelMap = (this._level == null ? null : this._level.map);
                     var var210: Int;
                     var210 = item4.x + 1;
                     var var213: Int;
@@ -1032,12 +1002,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var296].out) {
                 var item6: h2d.col.IPoint;
                 item6 = dh.all[var296].item;
-                var var311: LevelMap;
-                if (this._level == null) {
-                    var311 = null;
-                } else {
-                    var311 = this._level.map;
-                }
+                var var311: LevelMap = (this._level == null ? null : this._level.map);
                 var var315: tool.DecisionHelper.DecisionElement;
                 var315 = dh.all[var296];
                 var315.score += (var311.platformGrid[item6.x + (item6.y + 1) * var311.wid] != super.get_pf() ? 3.0 : 0.0);
@@ -1047,12 +1012,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (!dh.all[var334].out) {
                 var item7: h2d.col.IPoint;
                 item7 = dh.all[var334].item;
-                var var349: LevelMap;
-                if (this._level == null) {
-                    var349 = null;
-                } else {
-                    var349 = this._level.map;
-                }
+                var var349: LevelMap = (this._level == null ? null : this._level.map);
                 var var353: tool.DecisionHelper.DecisionElement;
                 var353 = dh.all[var334];
                 var353.score += (var349.platformGrid[item7.x + (item7.y + 1) * var349.wid] == this.aTarget.get_pf() ? 15.0 : 0.0);
@@ -1066,20 +1026,10 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 score2 = var384.score;
                 var item8: h2d.col.IPoint;
                 item8 = dh.all[var375].item;
-                var var395: LevelMap;
-                if (this._level == null) {
-                    var395 = null;
-                } else {
-                    var395 = this._level.map;
-                }
+                var var395: LevelMap = (this._level == null ? null : this._level.map);
                 var var424: Bool;
                 if (var395.platformGrid[item8.x + (item8.y + 1) * var395.wid] == this.aTarget.get_pf()) {
-                    var var412: LevelMap;
-                    if (this._level == null) {
-                        var412 = null;
-                    } else {
-                        var412 = this._level.map;
-                    }
+                    var var412: LevelMap = (this._level == null ? null : this._level.map);
                     var var421: Int;
                     var421 = item8.x + (item8.y + 1) * var412.wid;
                     if (var421 >= var412.fastSpots.length) {
@@ -1088,12 +1038,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         var var41: SpotFlags;
                         var41 = var412.fastSpots[var421];
                         if (var41 != null) {
-                            var var430: Int;
-                            if (31 < 23) {
-                                var430 = var41.high;
-                            } else {
-                                var430 = var41.low;
-                            }
+                            var var430: Int = (31 < 23 ? var41.high : var41.low);
                             var424 = var430 & 1 << 23 != 0;
                         } else {
                             var424 = false;
@@ -1991,12 +1936,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         if ((var32 < 0.0 ? -var32 : var32) > 2.5 && this.cy - this._level.game.hero.cy > 2) {
             var handLeftX: Float = this.get_handLeftX();
             var handLeftY: Float = this.get_handLeftY();
-            var var46: Float;
-            if (this.dir >= 0) {
-                var46 = -Math.PI / 4.0;
-            } else {
-                var46 = Math.PI / 4.0;
-            }
+            var var46: Float = (this.dir >= 0 ? -Math.PI / 4.0 : Math.PI / 4.0);
             var gameHero3: en.Hero = this._level.game.hero;
             var var57: Float = (gameHero3.cx + gameHero3.xr) * 24.0;
             var gameHero2: en.Hero = this._level.game.hero;
@@ -2329,12 +2269,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (gameHero._level == null) {
                 var33 = null;
             } else {
-                var var35: LevelMap;
-                if (gameHero._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = gameHero._level.map;
-                }
+                var var35: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                 var33 = var35.getRoomAt(gameHero.cx, gameHero.cy);
             }
             var var124: Bool;
@@ -2358,12 +2293,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (gameHero2._level == null) {
                     var132 = null;
                 } else {
-                    var var134: LevelMap;
-                    if (gameHero2._level == null) {
-                        var134 = null;
-                    } else {
-                        var134 = gameHero2._level.map;
-                    }
+                    var var134: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
                     var132 = var134.getRoomAt(gameHero2.cx, gameHero2.cy);
                 }
                 var markerBehindDoor: Marker;
@@ -2377,12 +2307,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (this._level == null) {
                     var145 = null;
                 } else {
-                    var var147: LevelMap;
-                    if (this._level == null) {
-                        var147 = null;
-                    } else {
-                        var147 = this._level.map;
-                    }
+                    var var147: LevelMap = (this._level == null ? null : this._level.map);
                     var145 = var147.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cx = markerBehindDoorCx + var145.x;
@@ -2392,12 +2317,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (this._level == null) {
                     var46 = null;
                 } else {
-                    var var156: LevelMap;
-                    if (this._level == null) {
-                        var156 = null;
-                    } else {
-                        var156 = this._level.map;
-                    }
+                    var var156: LevelMap = (this._level == null ? null : this._level.map);
                     var46 = var156.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cy = markerBehindDoorCy + var46.y;
@@ -2542,16 +2462,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
             gc.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (__anon_27172).bind(viewport2, _);
         var9 = var8;
         tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
@@ -3193,12 +3108,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var cx2: Int;
             cx2 = var170.cx;
             cx = var170.cx + d * shockDir;
-            var var39: LevelMap;
-            if ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null) {
-                var39 = null;
-            } else {
-                var39 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map;
-            }
+            var var39: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
             var var175: en.mob.AmazonSurvival;
             var175 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
             var cy2: Int;
@@ -3207,12 +3117,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var177 = var175.cy + 1;
             var var45: Bool;
             if (cx < 0 || cx >= var39.wid || var177 < 0 || var177 >= var39.hei || var39.collisions[cx + var177 * var39.wid] & 1 != 0) {
-                var var41: LevelMap;
-                if ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null) {
-                    var41 = null;
-                } else {
-                    var41 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map;
-                }
+                var var41: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
                 var cy3: Int;
                 cy3 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy;
                 var45 = cx < 0 || cx >= var41.wid || cy3 < 0 || cy3 >= var41.hei || var41.collisions[cx + cy3 * var41.wid] & 1 != 0;
@@ -3252,12 +3157,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var cx3: Int;
             cx3 = var238.cx;
             cx = var238.cx - d * shockDir;
-            var var243: LevelMap;
-            if ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null) {
-                var243 = null;
-            } else {
-                var243 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map;
-            }
+            var var243: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
             var var246: en.mob.AmazonSurvival;
             var246 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
             var cy5: Int;
@@ -3266,12 +3166,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             var249 = var246.cy + 1;
             var var289: Bool;
             if (cx < 0 || cx >= var243.wid || var249 < 0 || var249 >= var243.hei || var243.collisions[cx + var249 * var243.wid] & 1 != 0) {
-                var var269: LevelMap;
-                if ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null) {
-                    var269 = null;
-                } else {
-                    var269 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map;
-                }
+                var var269: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
                 var cy6: Int;
                 cy6 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy;
                 var289 = cx < 0 || cx >= var269.wid || cy6 < 0 || cy6 >= var269.hei || var269.collisions[cx + cy6 * var269.wid] & 1 != 0;

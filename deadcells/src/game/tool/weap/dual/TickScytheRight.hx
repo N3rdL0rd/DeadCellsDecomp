@@ -29,19 +29,9 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
             owner2 = this.owner;
             var var28: Bool;
             if (owner2._level != null) {
-                var var17: LevelMap;
-                if (owner2._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = owner2._level.map;
-                }
+                var var17: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 if (var17 != null) {
-                    var var78: LevelMap;
-                    if (owner2._level == null) {
-                        var78 = null;
-                    } else {
-                        var78 = owner2._level.map;
-                    }
+                    var var78: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var cx2: Int;
                     cx2 = owner2.cx;
                     var var80: Int;
@@ -52,12 +42,7 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     if (cx2 < 0 || cx2 >= var78.wid || var80 < 0 || var80 >= var78.hei || var78.collisions[cx2 + var80 * var78.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner2.yr;
-                        var var21: LevelMap;
-                        if (owner2._level == null) {
-                            var21 = null;
-                        } else {
-                            var21 = owner2._level.map;
-                        }
+                        var var21: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var var10: Float;
                         var10 = owner2.xr;
                         var10 = var21.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);

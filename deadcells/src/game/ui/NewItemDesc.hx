@@ -716,12 +716,7 @@ class NewItemDesc extends h2d.Layers {
         var var3545: Int;
         var var3547: Bool;
         super.removeChildren();
-        var var329: Float;
-        if (askedWid == -1.0) {
-            var329 = Std.int(this.get_pixelScale() * 214.0);
-        } else {
-            var329 = askedWid;
-        }
+        var var329: Float = (askedWid == -1.0 ? Std.int(this.get_pixelScale() * 214.0) : askedWid);
         this.wid = Std.int(var329);
         this.box = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 0, null);
         if (this.isIngame) {
@@ -3985,13 +3980,8 @@ class NewItemDesc extends h2d.Layers {
         return false;
     };
             var affixPriorityCompare: ((String, String) -> Int) = function(a: String, b: String): Int {
-        var aSortPrio: Int;
         var bSortPrio: Int;
-        if (isLegendaryAffix(a)) {
-            aSortPrio = 999;
-        } else {
-            aSortPrio = (cast Data.affix.byId.get(a) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).sortPriority;
-        }
+        var aSortPrio: Int = (isLegendaryAffix(a) ? 999 : (cast Data.affix.byId.get(a) : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).sortPriority);
         if (isLegendaryAffix(b)) {
             bSortPrio = 999;
         } else {
@@ -4307,12 +4297,7 @@ class NewItemDesc extends h2d.Layers {
         }
         return Std.int((v > 0.0 ? v + 0.5 : (v < 0.0 ? v - 0.5 : 0.0)));
     };
-        var tier: Int;
-        if (pr.Game.ME == null) {
-            tier = tool.InventItem.DEFAULT_TIER_IF_NULL;
-        } else {
-            tier = pr.Game.ME.hero.getRelevantTierFor(this.ii);
-        }
+        var tier: Int = (pr.Game.ME == null ? tool.InventItem.DEFAULT_TIER_IF_NULL : pr.Game.ME.hero.getRelevantTierFor(this.ii));
         var ii3: tool.InventItem = this.ii;
         if (ii3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -4821,18 +4806,8 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

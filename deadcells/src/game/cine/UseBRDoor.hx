@@ -37,15 +37,10 @@ class UseBRDoor extends GameCinematic {
         }, 150, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> (hero.sprScaleX + hero.sprScaleY) * 0.5;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hero.sprScaleX = hero.sprScaleY = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.8, TType.TLinear, 1300.0);
@@ -53,15 +48,10 @@ class UseBRDoor extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero.yr;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hero.yr = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TLinear, 1300.0);
@@ -69,15 +59,10 @@ class UseBRDoor extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero.xr;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hero.xr = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, hero.xr + 1.3, TType.TLinear, 1300.0);
@@ -89,15 +74,10 @@ class UseBRDoor extends GameCinematic {
         }, 300, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero.sprAlpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> hero.set_sprAlpha(cast(this_, Float));
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, null, cast 1000);

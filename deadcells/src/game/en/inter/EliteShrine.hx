@@ -29,12 +29,7 @@ class EliteShrine extends en.Interactive {
         this.used = false;
         super.set_team(this._level.teamHero);
         this.lMob = m;
-        var var15: LevelMap;
-        if (this._level == null) {
-            var15 = null;
-        } else {
-            var15 = this._level.map;
-        }
+        var var15: LevelMap = (this._level == null ? null : this._level.map);
         var var18: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var15.infos.flagsProps;
         var var42: Bool;
@@ -270,39 +265,19 @@ class EliteShrine extends en.Interactive {
             this._level.fx.customMask(5071283, cast(var12, Float), 0.04, cast(var13, Float), cast(var13, Float) * 1.5, null);
             var e: en.Mob = this._level.attachMob(this.lMob);
             if (e != null) {
-                var var23: User;
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = this._level.game.user;
-                }
+                var var23: User = (this._level == null ? null : this._level.game.user);
                 var canSpawnEvents2: Bool;
                 canSpawnEvents2 = var23.game.canSpawnEvents();
                 if (canSpawnEvents2) {
-                    var var49: User;
-                    if (this._level == null) {
-                        var49 = null;
-                    } else {
-                        var49 = this._level.game.user;
-                    }
+                    var var49: User = (this._level == null ? null : this._level.game.user);
                     var hasRevealedItem2: Bool;
                     hasRevealedItem2 = var49.itemMeta.hasRevealedItem("SlayTheSpire");
                     if (!hasRevealedItem2) {
-                        var var54: User;
-                        if (this._level == null) {
-                            var54 = null;
-                        } else {
-                            var54 = this._level.game.user;
-                        }
+                        var var54: User = (this._level == null ? null : this._level.game.user);
                         var hasBlueprint2: Bool;
                         hasBlueprint2 = var54.game.hero.hasBlueprint("SlayTheSpire");
                         if (!hasBlueprint2) {
-                            var var61: User;
-                            if (this._level == null) {
-                                var61 = null;
-                            } else {
-                                var61 = this._level.game.user;
-                            }
+                            var var61: User = (this._level == null ? null : this._level.game.user);
                             if (var61.game.hero.inventory.countItemKind("STSEliteKey") <= 0) {
                                 e.addToLoot(LootType.InvItem(tool.InventItem.fromItem("STSEliteKey", null)));
                             }
@@ -380,12 +355,7 @@ class EliteShrine extends en.Interactive {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var27 = false;
                     } else {
-                        var var25: LevelMap;
-                        if (this._level == null) {
-                            var25 = null;
-                        } else {
-                            var25 = this._level.map;
-                        }
+                        var var25: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -456,12 +426,7 @@ class EliteShrine extends en.Interactive {
                             var38 = var152;
                             var var39: Int;
                             var39 = var165;
-                            var var168: LevelMap;
-                            if (this._level == null) {
-                                var168 = null;
-                            } else {
-                                var168 = this._level.map;
-                            }
+                            var var168: LevelMap = (this._level == null ? null : this._level.map);
                             var var30: LevelMap;
                             var var45: Bool;
                             if (var130 >= 0 && var130 < var168.wid && var143 >= 0 && var143 < var168.hei) {
@@ -531,12 +496,7 @@ class EliteShrine extends en.Interactive {
                             }
                             var var47: Bool;
                             if (!var45) {
-                                var var254: LevelMap;
-                                if (this._level == null) {
-                                    var254 = null;
-                                } else {
-                                    var254 = this._level.map;
-                                }
+                                var var254: LevelMap = (this._level == null ? null : this._level.map);
                                 var var256: Int;
                                 var256 = cast(null, Int);
                                 var wid6: Int;
@@ -549,12 +509,7 @@ class EliteShrine extends en.Interactive {
                                     var var48: SpotFlags;
                                     var48 = var254.fastSpots[var259];
                                     if (var48 != null) {
-                                        var var266: Int;
-                                        if (var256 > 31) {
-                                            var266 = var48.high;
-                                        } else {
-                                            var266 = var48.low;
-                                        }
+                                        var var266: Int = (var256 > 31 ? var48.high : var48.low);
                                         var47 = var266 & 1 << var256 != 0;
                                     } else {
                                         var47 = false;
@@ -565,12 +520,7 @@ class EliteShrine extends en.Interactive {
                             }
                             var var382: Bool;
                             if (var47) {
-                                var var272: LevelMap;
-                                if (this._level == null) {
-                                    var272 = null;
-                                } else {
-                                    var272 = this._level.map;
-                                }
+                                var var272: LevelMap = (this._level == null ? null : this._level.map);
                                 var var43: LevelMap;
                                 var var49: Bool;
                                 if (var152 >= 0 && var152 < var272.wid && var165 >= 0 && var165 < var272.hei) {
@@ -640,12 +590,7 @@ class EliteShrine extends en.Interactive {
                                 }
                                 var var50: Bool;
                                 if (!var49) {
-                                    var var363: LevelMap;
-                                    if (this._level == null) {
-                                        var363 = null;
-                                    } else {
-                                        var363 = this._level.map;
-                                    }
+                                    var var363: LevelMap = (this._level == null ? null : this._level.map);
                                     var var365: Int;
                                     var365 = cast(null, Int);
                                     var wid9: Int;
@@ -658,12 +603,7 @@ class EliteShrine extends en.Interactive {
                                         var var373: SpotFlags;
                                         var373 = var363.fastSpots[var368];
                                         if (var373 != null) {
-                                            var var377: Int;
-                                            if (var365 > 31) {
-                                                var377 = var373.high;
-                                            } else {
-                                                var377 = var373.low;
-                                            }
+                                            var var377: Int = (var365 > 31 ? var373.high : var373.low);
                                             var50 = var377 & 1 << var365 != 0;
                                         } else {
                                             var50 = false;
@@ -723,12 +663,7 @@ class EliteShrine extends en.Interactive {
                                     var var57: Int;
                                     var57 = var38 + 1;
                                     for (var403 in var166...var57) {
-                                        var var405: LevelMap;
-                                        if (this._level == null) {
-                                            var405 = null;
-                                        } else {
-                                            var405 = this._level.map;
-                                        }
+                                        var var405: LevelMap = (this._level == null ? null : this._level.map);
                                         var var438: LevelMap;
                                         var var63: Bool;
                                         if (var54 >= 0 && var54 < var405.wid && var403 >= 0 && var403 < var405.hei) {
@@ -798,12 +733,7 @@ class EliteShrine extends en.Interactive {
                                         }
                                         var var65: Bool;
                                         if (!var63) {
-                                            var var492: LevelMap;
-                                            if (this._level == null) {
-                                                var492 = null;
-                                            } else {
-                                                var492 = this._level.map;
-                                            }
+                                            var var492: LevelMap = (this._level == null ? null : this._level.map);
                                             var var494: Int;
                                             var494 = cast(null, Int);
                                             var wid11: Int;
@@ -816,12 +746,7 @@ class EliteShrine extends en.Interactive {
                                                 var var502: SpotFlags;
                                                 var502 = var492.fastSpots[var497];
                                                 if (var502 != null) {
-                                                    var var506: Int;
-                                                    if (var494 > 31) {
-                                                        var506 = var502.high;
-                                                    } else {
-                                                        var506 = var502.low;
-                                                    }
+                                                    var var506: Int = (var494 > 31 ? var502.high : var502.low);
                                                     var65 = var506 & 1 << var494 != 0;
                                                 } else {
                                                     var65 = false;
@@ -846,12 +771,7 @@ class EliteShrine extends en.Interactive {
                                     var var518: Int;
                                     var518 = var38 + 1;
                                     for (var519 in var166...var518) {
-                                        var var521: LevelMap;
-                                        if (this._level == null) {
-                                            var521 = null;
-                                        } else {
-                                            var521 = this._level.map;
-                                        }
+                                        var var521: LevelMap = (this._level == null ? null : this._level.map);
                                         var var557: LevelMap;
                                         var var612: Bool;
                                         if (var519 >= 0 && var519 < var521.wid && var54 >= 0 && var54 < var521.hei) {
@@ -921,12 +841,7 @@ class EliteShrine extends en.Interactive {
                                         }
                                         var var622: Bool;
                                         if (!var612) {
-                                            var var614: LevelMap;
-                                            if (this._level == null) {
-                                                var614 = null;
-                                            } else {
-                                                var614 = this._level.map;
-                                            }
+                                            var var614: LevelMap = (this._level == null ? null : this._level.map);
                                             var var616: Int;
                                             var616 = cast(null, Int);
                                             var wid14: Int;
@@ -939,12 +854,7 @@ class EliteShrine extends en.Interactive {
                                                 var var625: SpotFlags;
                                                 var625 = var614.fastSpots[var619];
                                                 if (var625 != null) {
-                                                    var var629: Int;
-                                                    if (var616 > 31) {
-                                                        var629 = var625.high;
-                                                    } else {
-                                                        var629 = var625.low;
-                                                    }
+                                                    var var629: Int = (var616 > 31 ? var625.high : var625.low);
                                                     var622 = var629 & 1 << var616 != 0;
                                                 } else {
                                                     var622 = false;
@@ -977,12 +887,7 @@ class EliteShrine extends en.Interactive {
                             var641 = var152;
                             var var642: Int;
                             var642 = var165;
-                            var var66: ((Int, Int) -> Bool);
-                            if (false) {
-                                var66 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var66 = this.isPositionEmpty;
-                            }
+                            var var66: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var66(var130, var143) && var66(var152, var165)) {
                                 var var646: Int;
                                 var646 = var165 - var143;
@@ -1083,12 +988,7 @@ class EliteShrine extends en.Interactive {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var21 = false;
                 } else {
-                    var var19: LevelMap;
-                    if (this._level == null) {
-                        var19 = null;
-                    } else {
-                        var19 = this._level.map;
-                    }
+                    var var19: LevelMap = (this._level == null ? null : this._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
@@ -1160,12 +1060,7 @@ class EliteShrine extends en.Interactive {
                         var38 = var126;
                         var var39: Int;
                         var39 = var137;
-                        var var140: LevelMap;
-                        if (this._level == null) {
-                            var140 = null;
-                        } else {
-                            var140 = this._level.map;
-                        }
+                        var var140: LevelMap = (this._level == null ? null : this._level.map);
                         var var24: LevelMap;
                         var var45: Bool;
                         if (var106 >= 0 && var106 < var140.wid && var117 >= 0 && var117 < var140.hei) {
@@ -1235,12 +1130,7 @@ class EliteShrine extends en.Interactive {
                         }
                         var var47: Bool;
                         if (!var45) {
-                            var var226: LevelMap;
-                            if (this._level == null) {
-                                var226 = null;
-                            } else {
-                                var226 = this._level.map;
-                            }
+                            var var226: LevelMap = (this._level == null ? null : this._level.map);
                             var var228: Int;
                             var228 = cast(null, Int);
                             var wid6: Int;
@@ -1253,12 +1143,7 @@ class EliteShrine extends en.Interactive {
                                 var var48: SpotFlags;
                                 var48 = var226.fastSpots[var231];
                                 if (var48 != null) {
-                                    var var238: Int;
-                                    if (var228 > 31) {
-                                        var238 = var48.high;
-                                    } else {
-                                        var238 = var48.low;
-                                    }
+                                    var var238: Int = (var228 > 31 ? var48.high : var48.low);
                                     var47 = var238 & 1 << var228 != 0;
                                 } else {
                                     var47 = false;
@@ -1269,12 +1154,7 @@ class EliteShrine extends en.Interactive {
                         }
                         var var354: Bool;
                         if (var47) {
-                            var var244: LevelMap;
-                            if (this._level == null) {
-                                var244 = null;
-                            } else {
-                                var244 = this._level.map;
-                            }
+                            var var244: LevelMap = (this._level == null ? null : this._level.map);
                             var var43: LevelMap;
                             var var49: Bool;
                             if (var126 >= 0 && var126 < var244.wid && var137 >= 0 && var137 < var244.hei) {
@@ -1344,12 +1224,7 @@ class EliteShrine extends en.Interactive {
                             }
                             var var50: Bool;
                             if (!var49) {
-                                var var335: LevelMap;
-                                if (this._level == null) {
-                                    var335 = null;
-                                } else {
-                                    var335 = this._level.map;
-                                }
+                                var var335: LevelMap = (this._level == null ? null : this._level.map);
                                 var var337: Int;
                                 var337 = cast(null, Int);
                                 var wid9: Int;
@@ -1362,12 +1237,7 @@ class EliteShrine extends en.Interactive {
                                     var var345: SpotFlags;
                                     var345 = var335.fastSpots[var340];
                                     if (var345 != null) {
-                                        var var349: Int;
-                                        if (var337 > 31) {
-                                            var349 = var345.high;
-                                        } else {
-                                            var349 = var345.low;
-                                        }
+                                        var var349: Int = (var337 > 31 ? var345.high : var345.low);
                                         var50 = var349 & 1 << var337 != 0;
                                     } else {
                                         var50 = false;
@@ -1427,12 +1297,7 @@ class EliteShrine extends en.Interactive {
                                 var var57: Int;
                                 var57 = var38 + 1;
                                 for (var375 in var138...var57) {
-                                    var var377: LevelMap;
-                                    if (this._level == null) {
-                                        var377 = null;
-                                    } else {
-                                        var377 = this._level.map;
-                                    }
+                                    var var377: LevelMap = (this._level == null ? null : this._level.map);
                                     var var410: LevelMap;
                                     var var63: Bool;
                                     if (var54 >= 0 && var54 < var377.wid && var375 >= 0 && var375 < var377.hei) {
@@ -1502,12 +1367,7 @@ class EliteShrine extends en.Interactive {
                                     }
                                     var var65: Bool;
                                     if (!var63) {
-                                        var var464: LevelMap;
-                                        if (this._level == null) {
-                                            var464 = null;
-                                        } else {
-                                            var464 = this._level.map;
-                                        }
+                                        var var464: LevelMap = (this._level == null ? null : this._level.map);
                                         var var466: Int;
                                         var466 = cast(null, Int);
                                         var wid11: Int;
@@ -1520,12 +1380,7 @@ class EliteShrine extends en.Interactive {
                                             var var474: SpotFlags;
                                             var474 = var464.fastSpots[var469];
                                             if (var474 != null) {
-                                                var var478: Int;
-                                                if (var466 > 31) {
-                                                    var478 = var474.high;
-                                                } else {
-                                                    var478 = var474.low;
-                                                }
+                                                var var478: Int = (var466 > 31 ? var474.high : var474.low);
                                                 var65 = var478 & 1 << var466 != 0;
                                             } else {
                                                 var65 = false;
@@ -1550,12 +1405,7 @@ class EliteShrine extends en.Interactive {
                                 var var490: Int;
                                 var490 = var38 + 1;
                                 for (var491 in var138...var490) {
-                                    var var493: LevelMap;
-                                    if (this._level == null) {
-                                        var493 = null;
-                                    } else {
-                                        var493 = this._level.map;
-                                    }
+                                    var var493: LevelMap = (this._level == null ? null : this._level.map);
                                     var var529: LevelMap;
                                     var var584: Bool;
                                     if (var491 >= 0 && var491 < var493.wid && var54 >= 0 && var54 < var493.hei) {
@@ -1625,12 +1475,7 @@ class EliteShrine extends en.Interactive {
                                     }
                                     var var594: Bool;
                                     if (!var584) {
-                                        var var586: LevelMap;
-                                        if (this._level == null) {
-                                            var586 = null;
-                                        } else {
-                                            var586 = this._level.map;
-                                        }
+                                        var var586: LevelMap = (this._level == null ? null : this._level.map);
                                         var var588: Int;
                                         var588 = cast(null, Int);
                                         var wid14: Int;
@@ -1643,12 +1488,7 @@ class EliteShrine extends en.Interactive {
                                             var var597: SpotFlags;
                                             var597 = var586.fastSpots[var591];
                                             if (var597 != null) {
-                                                var var601: Int;
-                                                if (var588 > 31) {
-                                                    var601 = var597.high;
-                                                } else {
-                                                    var601 = var597.low;
-                                                }
+                                                var var601: Int = (var588 > 31 ? var597.high : var597.low);
                                                 var594 = var601 & 1 << var588 != 0;
                                             } else {
                                                 var594 = false;
@@ -1681,12 +1521,7 @@ class EliteShrine extends en.Interactive {
                         var613 = var126;
                         var var614: Int;
                         var614 = var137;
-                        var var66: ((Int, Int) -> Bool);
-                        if (false) {
-                            var66 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var66 = this.isPositionEmpty;
-                        }
+                        var var66: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var66(var106, var117) && var66(var126, var137)) {
                             var var618: Int;
                             var618 = var137 - var117;

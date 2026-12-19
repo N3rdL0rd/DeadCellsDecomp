@@ -709,21 +709,11 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function getNormalTargetSpot(index: Int): h2d.col.Point {
-        var var2: Float;
-        if (pr.Game.ME == null) {
-            var2 = 0.0;
-        } else {
-            var2 = pr.Game.ME.ftime;
-        }
+        var var2: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
         var nucleusAng: Float = Math.cos(var2 * 0.006 * Math.PI);
         var tick: Float = Math.PI * 2.0 / this.souls.length;
         var currentAng: Float = nucleusAng + tick * index;
-        var var36: Float;
-        if (pr.Game.ME == null) {
-            var36 = 0.0;
-        } else {
-            var36 = pr.Game.ME.ftime;
-        }
+        var var36: Float = (pr.Game.ME == null ? 0.0 : pr.Game.ME.ftime);
         var bobRatio: Float = Math.sin(var36 * 0.006 * Math.PI * 2.0 * 1.5 + Math.PI * (index / this.souls.length));
         var owner2: en.Hero = this.owner;
         var centerX: Float = (owner2.cx + owner2.xr) * 24.0 - this.owner.dir * 24 * 1.5;

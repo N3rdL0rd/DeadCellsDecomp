@@ -103,12 +103,7 @@ class Boot extends hxd.App {
             Sys.println("Looked at : " + sys.FileSystem.absolutePath("res.pak"));
             Sys.println("file not found that simply");
             var pgPath: String = Sys.programPath();
-            var exePath: Array<String>;
-            if (pgPath == null) {
-                exePath = null;
-            } else {
-                exePath = pgPath.split("\\").join("/").split("/");
-            }
+            var exePath: Array<String> = (pgPath == null ? null : pgPath.split("\\").join("/").split("/"));
             Sys.println("exePath:" + Std.string(exePath));
             if (exePath != null) {
                 var froot: String;

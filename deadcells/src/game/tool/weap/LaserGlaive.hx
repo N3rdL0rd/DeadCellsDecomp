@@ -97,12 +97,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
             }
         }
         var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
-        var spd: Null<Float>;
-        if (props3.speed == null) {
-            spd = 1.0;
-        } else {
-            spd = super.get_curSkillInf().props.speed;
-        }
+        var spd: Null<Float> = (props3.speed == null ? 1.0 : super.get_curSkillInf().props.speed);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power3: Dynamic = super.get_curSkillInf().power;
         var var114: Float;
@@ -120,12 +115,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                         if (var36 != String) {
                             var114 = 0.0;
                         } else {
-                            var var44: String;
-                            if (power3 == null) {
-                                var44 = null;
-                            } else {
-                                var44 = Std.string(power3);
-                            }
+                            var var44: String = (power3 == null ? null : Std.string(power3));
                             var114 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
                         }
                     } else {
@@ -146,12 +136,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                                 }
                                 var var157: Float;
                                 var157 = var130 * var139;
-                                var var170: Float;
-                                if (Type.typeof(var39[0]) == Type.ValueType.TInt) {
-                                    var170 = Std.int((var157 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0)));
-                                } else {
-                                    var170 = var157;
-                                }
+                                var var170: Float = (Type.typeof(var39[0]) == Type.ValueType.TInt ? Std.int((var157 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0))) : var157);
                                 var114 = var170;
                             } else {
                                 var114 = var39[0];

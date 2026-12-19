@@ -20,22 +20,12 @@ class LevelMob {
         this.mobName = _cdbLevelMob.mob;
         this.quantityFactor = _cdbLevelMob.quantityFactor;
         this.singleRoom = _cdbLevelMob.singleRoom;
-        var var10: Float;
-        if (_cdbLevelMob.singleRoomRatio == null) {
-            var10 = -1.0;
-        } else {
-            var10 = cast(_cdbLevelMob.singleRoomRatio, Float);
-        }
+        var var10: Float = (_cdbLevelMob.singleRoomRatio == null ? -1.0 : cast(_cdbLevelMob.singleRoomRatio, Float));
         this.singleRoomRatio = var10;
         this.minCombatRoomsBefore = _cdbLevelMob.minCombatRoomsBefore;
         this.maxCombatRoomsBefore = cast(_cdbLevelMob.maxCombatRoomsBefore, Int);
         this.minDifficulty = _cdbLevelMob.minDifficulty;
-        var var15: Int;
-        if (_cdbLevelMob.maxDifficulty == null) {
-            var15 = 5;
-        } else {
-            var15 = cast(_cdbLevelMob.maxDifficulty, Int);
-        }
+        var var15: Int = (_cdbLevelMob.maxDifficulty == null ? 5 : cast(_cdbLevelMob.maxDifficulty, Int));
         this.maxDifficulty = var15;
         this.props = _cdbLevelMob.props;
     }

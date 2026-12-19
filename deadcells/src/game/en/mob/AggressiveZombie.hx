@@ -3099,19 +3099,9 @@ class AggressiveZombie extends en.Mob {
             var hero2: en.Hero = pr.Game.ME.hero;
             var var210: Bool;
             if (hero2._level != null) {
-                var var47: LevelMap;
-                if (hero2._level == null) {
-                    var47 = null;
-                } else {
-                    var47 = hero2._level.map;
-                }
+                var var47: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var47 != null) {
-                    var var161: LevelMap;
-                    if (hero2._level == null) {
-                        var161 = null;
-                    } else {
-                        var161 = hero2._level.map;
-                    }
+                    var var161: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2: Int;
                     cx2 = hero2.cx;
                     var var165: Int;
@@ -3122,12 +3112,7 @@ class AggressiveZombie extends en.Mob {
                     if (cx2 < 0 || cx2 >= var161.wid || var165 < 0 || var165 >= var161.hei || var161.collisions[cx2 + var165 * var161.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = hero2.yr;
-                        var var50: LevelMap;
-                        if (hero2._level == null) {
-                            var50 = null;
-                        } else {
-                            var50 = hero2._level.map;
-                        }
+                        var var50: LevelMap = (hero2._level == null ? null : hero2._level.map);
                         var11 = var50.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= var11 && hero2.dy == 0.0) {
                             var210 = true;
@@ -3270,12 +3255,7 @@ class AggressiveZombie extends en.Mob {
             super.getOldSkill("jump").playHitSfx(null, null, false, 0.0, null);
             var fx2: Fx = this._level.fx;
             var var76: Float = this.cx + this.xr;
-            var var25: LevelMap;
-            if (this._level == null) {
-                var25 = null;
-            } else {
-                var25 = this._level.map;
-            }
+            var var25: LevelMap = (this._level == null ? null : this._level.map);
             fx2.landHeavy(var76 * 24.0, (var25.getGroundY(this.cx, this.cy) + 1) * 24, null, null);
         }
     }

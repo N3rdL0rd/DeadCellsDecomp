@@ -212,12 +212,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var4 = null;
         } else {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
+            var var6: LevelMap = (this._level == null ? null : this._level.map);
             var4 = var6.getRoomAt(this.cx, this.cy);
         }
         for (m in var4.getMarkersOfType("CustomSpot")) {
@@ -246,12 +241,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (this._level == null) {
                         var33 = null;
                     } else {
-                        var var35: LevelMap;
-                        if (this._level == null) {
-                            var35 = null;
-                        } else {
-                            var35 = this._level.map;
-                        }
+                        var var35: LevelMap = (this._level == null ? null : this._level.map);
                         var33 = var35.getRoomAt(this.cx, this.cy);
                     }
                     x = var31 + var33.x;
@@ -261,12 +251,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (this._level == null) {
                         var41 = null;
                     } else {
-                        var var43: LevelMap;
-                        if (this._level == null) {
-                            var43 = null;
-                        } else {
-                            var43 = this._level.map;
-                        }
+                        var var43: LevelMap = (this._level == null ? null : this._level.map);
                         var41 = var43.getRoomAt(this.cx, this.cy);
                     }
                     y = var39 + var41.y;
@@ -404,12 +389,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (var51 <= 8.0) {
                 h.setAffectS(8, 1.0);
-                var var81: Int;
-                if (h == null) {
-                    var81 = this.dir;
-                } else {
-                    var81 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var81: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 h.bump(var81 * (0.6 + Math.random() * 0.20000000000000007), 0.0, null);
             }
         }
@@ -1043,12 +1023,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast this.mouth.addShader(new DirLighted()) : DirLighted);
         super.set_easeSpritePos(true);
         var get8: LibGroup = lib.groups.get("beholderChain");
-        var var151: FrameData;
-        if (get8 == null) {
-            var151 = null;
-        } else {
-            var151 = get8.frames[0];
-        }
+        var var151: FrameData = (get8 == null ? null : get8.frames[0]);
         this.heiChain = var151.hei;
         this.contChainTop = new h2d.Object<Dynamic>(this.cont);
         this.contChainLeft = new h2d.Object<Dynamic>(this.cont);
@@ -1164,27 +1139,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!eye2.destroyed && eye2.lib != null && eye2.groupName != null) {
             var lib3: SpriteLib = eye2.lib;
             var groupName2: String = eye2.groupName;
-            var var70: LibGroup;
-            if (groupName2 == null) {
-                var70 = lib3.currentGroup;
-            } else {
-                var70 = lib3.groups.get(groupName2);
-            }
+            var var70: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             eye2.group = var70;
             var lib2: SpriteLib = eye2.lib;
             var groupName3: String = eye2.groupName;
-            var var72: LibGroup;
-            if (groupName3 == null) {
-                var72 = lib2.currentGroup;
-            } else {
-                var72 = lib2.groups.get(groupName3);
-            }
-            var var75: FrameData;
-            if (var72 == null) {
-                var75 = null;
-            } else {
-                var75 = var72.frames[0];
-            }
+            var var72: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var75: FrameData = (var72 == null ? null : var72.frames[0]);
             eye2.frameData = var75;
             if (eye2.frameData == null) {
                 throw 'Unknown frame: ${eye2.groupName}(${0})';
@@ -1249,29 +1209,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib4 = eye3.lib;
                 var groupName4: String;
                 groupName4 = eye3.groupName;
-                var var162: LibGroup;
-                if (groupName4 == null) {
-                    var162 = lib4.currentGroup;
-                } else {
-                    var162 = lib4.groups.get(groupName4);
-                }
+                var var162: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 eye3.group = var162;
                 var lib5: SpriteLib;
                 lib5 = eye3.lib;
                 var groupName5: String;
                 groupName5 = eye3.groupName;
-                var var167: LibGroup;
-                if (groupName5 == null) {
-                    var167 = lib5.currentGroup;
-                } else {
-                    var167 = lib5.groups.get(groupName5);
-                }
-                var var170: FrameData;
-                if (var167 == null) {
-                    var170 = null;
-                } else {
-                    var170 = var167.frames[0];
-                }
+                var var167: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var170: FrameData = (var167 == null ? null : var167.frames[0]);
                 eye3.frameData = var170;
                 if (eye3.frameData == null) {
                     throw 'Unknown frame: ${eye3.groupName}(${0})';
@@ -1334,29 +1279,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib6 = eye4.lib;
                 var groupName6: String;
                 groupName6 = eye4.groupName;
-                var var272: LibGroup;
-                if (groupName6 == null) {
-                    var272 = lib6.currentGroup;
-                } else {
-                    var272 = lib6.groups.get(groupName6);
-                }
+                var var272: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 eye4.group = var272;
                 var lib7: SpriteLib;
                 lib7 = eye4.lib;
                 var groupName7: String;
                 groupName7 = eye4.groupName;
-                var var277: LibGroup;
-                if (groupName7 == null) {
-                    var277 = lib7.currentGroup;
-                } else {
-                    var277 = lib7.groups.get(groupName7);
-                }
-                var var280: FrameData;
-                if (var277 == null) {
-                    var280 = null;
-                } else {
-                    var280 = var277.frames[0];
-                }
+                var var277: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var var280: FrameData = (var277 == null ? null : var277.frames[0]);
                 eye4.frameData = var280;
                 if (eye4.frameData == null) {
                     throw 'Unknown frame: ${eye4.groupName}(${0})';
@@ -1595,12 +1525,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var shockAtk2: OldSkill = this.shockAtk;
         var infCharge: Float = inf.charge;
         var infCoolDown: Float = inf.coolDown;
-        var var111: Float;
-        if (this.bossRushModifiers.enabled) {
-            var111 = this.bossRushModifiers.shockAtkMult;
-        } else {
-            var111 = 1.0;
-        }
+        var var111: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.shockAtkMult : 1.0);
         shockAtk2.setTimers(infCharge, infCoolDown * var111, null);
         this.shockAtk.useSoundsFromMob(inf);
         this.shockAtk.dynOnChargeStart = () -> {
@@ -1881,12 +1806,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
             var var73: Float;
             var73 = Math.PI * 2.0 / num * i;
-            var var80: Float;
-            if (hasOffset) {
-                var80 = Math.PI * 2.0 / num / 2.0;
-            } else {
-                var80 = 0.0;
-            }
+            var var80: Float = (hasOffset ? Math.PI * 2.0 / num / 2.0 : 0.0);
             (new en.bu.BeholderSpike(this, atk, var73 + var80)).init();
         }
         if (this.curNumShootSpikes == 0) {
@@ -1926,29 +1846,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib3 = eye3.lib;
                 var groupName2: String;
                 groupName2 = eye3.groupName;
-                var var110: LibGroup;
-                if (groupName2 == null) {
-                    var110 = lib3.currentGroup;
-                } else {
-                    var110 = lib3.groups.get(groupName2);
-                }
+                var var110: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 eye3.group = var110;
                 var lib2: SpriteLib;
                 lib2 = eye3.lib;
                 var groupName3: String;
                 groupName3 = eye3.groupName;
-                var var113: LibGroup;
-                if (groupName3 == null) {
-                    var113 = lib2.currentGroup;
-                } else {
-                    var113 = lib2.groups.get(groupName3);
-                }
-                var var116: FrameData;
-                if (var113 == null) {
-                    var116 = null;
-                } else {
-                    var116 = var113.frames[0];
-                }
+                var var113: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var116: FrameData = (var113 == null ? null : var113.frames[0]);
                 eye3.frameData = var116;
                 if (eye3.frameData == null) {
                     throw 'Unknown frame: ${eye3.groupName}(${0})';
@@ -2022,29 +1927,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib3 = eye2.lib;
                 var groupName2: String;
                 groupName2 = eye2.groupName;
-                var var113: LibGroup;
-                if (groupName2 == null) {
-                    var113 = lib3.currentGroup;
-                } else {
-                    var113 = lib3.groups.get(groupName2);
-                }
+                var var113: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 eye2.group = var113;
                 var lib2: SpriteLib;
                 lib2 = eye2.lib;
                 var groupName3: String;
                 groupName3 = eye2.groupName;
-                var var116: LibGroup;
-                if (groupName3 == null) {
-                    var116 = lib2.currentGroup;
-                } else {
-                    var116 = lib2.groups.get(groupName3);
-                }
-                var var119: FrameData;
-                if (var116 == null) {
-                    var119 = null;
-                } else {
-                    var119 = var116.frames[0];
-                }
+                var var116: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var119: FrameData = (var116 == null ? null : var116.frames[0]);
                 eye2.frameData = var119;
                 if (eye2.frameData == null) {
                     throw 'Unknown frame: ${eye2.groupName}(${0})';
@@ -2116,29 +2006,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib4 = eye3.lib;
                 var groupName4: String;
                 groupName4 = eye3.groupName;
-                var var214: LibGroup;
-                if (groupName4 == null) {
-                    var214 = lib4.currentGroup;
-                } else {
-                    var214 = lib4.groups.get(groupName4);
-                }
+                var var214: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 eye3.group = var214;
                 var lib5: SpriteLib;
                 lib5 = eye3.lib;
                 var groupName5: String;
                 groupName5 = eye3.groupName;
-                var var219: LibGroup;
-                if (groupName5 == null) {
-                    var219 = lib5.currentGroup;
-                } else {
-                    var219 = lib5.groups.get(groupName5);
-                }
-                var var222: FrameData;
-                if (var219 == null) {
-                    var222 = null;
-                } else {
-                    var222 = var219.frames[2];
-                }
+                var var219: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var222: FrameData = (var219 == null ? null : var219.frames[2]);
                 eye3.frameData = var222;
                 if (eye3.frameData == null) {
                     throw 'Unknown frame: ${eye3.groupName}(${2})';
@@ -2205,29 +2080,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var17: LibGroup;
-                if (groupName2 == null) {
-                    var17 = lib3.currentGroup;
-                } else {
-                    var17 = lib3.groups.get(groupName2);
-                }
+                var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var17;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var64: LibGroup;
-                if (groupName3 == null) {
-                    var64 = lib2.currentGroup;
-                } else {
-                    var64 = lib2.groups.get(groupName3);
-                }
-                var var22: FrameData;
-                if (var64 == null) {
-                    var22 = null;
-                } else {
-                    var22 = var64.frames[0];
-                }
+                var var64: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var22: FrameData = (var64 == null ? null : var64.frames[0]);
                 spr2.frameData = var22;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -2284,27 +2144,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!eye2.destroyed && eye2.lib != null && eye2.groupName != null) {
             var lib4: SpriteLib = eye2.lib;
             var groupName4: String = eye2.groupName;
-            var var175: LibGroup;
-            if (groupName4 == null) {
-                var175 = lib4.currentGroup;
-            } else {
-                var175 = lib4.groups.get(groupName4);
-            }
+            var var175: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             eye2.group = var175;
             var lib5: SpriteLib = eye2.lib;
             var groupName5: String = eye2.groupName;
-            var var180: LibGroup;
-            if (groupName5 == null) {
-                var180 = lib5.currentGroup;
-            } else {
-                var180 = lib5.groups.get(groupName5);
-            }
-            var var183: FrameData;
-            if (var180 == null) {
-                var183 = null;
-            } else {
-                var183 = var180.frames[0];
-            }
+            var var180: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+            var var183: FrameData = (var180 == null ? null : var180.frames[0]);
             eye2.frameData = var183;
             if (eye2.frameData == null) {
                 throw 'Unknown frame: ${eye2.groupName}(${0})';
@@ -2437,12 +2282,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var32: Bool;
         if (this.bossRushModifiers.moreTentacles > 0) {
-            var var249: Bool;
-            if (this.bossRushModifiers.enabled) {
-                var249 = this.bossLevel == 4;
-            } else {
-                var249 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
-            }
+            var var249: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
             if (!var249 && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<Dynamic>).length < this.bossRushModifiers.moreTentacles) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -2559,29 +2399,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     lib3 = eye3.lib;
                                     var groupName2: String;
                                     groupName2 = eye3.groupName;
-                                    var var448: LibGroup;
-                                    if (groupName2 == null) {
-                                        var448 = lib3.currentGroup;
-                                    } else {
-                                        var448 = lib3.groups.get(groupName2);
-                                    }
+                                    var var448: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                                     eye3.group = var448;
                                     var lib2: SpriteLib;
                                     lib2 = eye3.lib;
                                     var groupName3: String;
                                     groupName3 = eye3.groupName;
-                                    var var451: LibGroup;
-                                    if (groupName3 == null) {
-                                        var451 = lib2.currentGroup;
-                                    } else {
-                                        var451 = lib2.groups.get(groupName3);
-                                    }
-                                    var var454: FrameData;
-                                    if (var451 == null) {
-                                        var454 = null;
-                                    } else {
-                                        var454 = var451.frames[2];
-                                    }
+                                    var var451: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                                    var var454: FrameData = (var451 == null ? null : var451.frames[2]);
                                     eye3.frameData = var454;
                                     if (eye3.frameData == null) {
                                         throw 'Unknown frame: ${eye3.groupName}(${2})';
@@ -2769,24 +2594,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (ttcl.hurtParent > 0.0) {
             super.removeAllAffects(5);
             var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(null, ttcl.hurtParent, null, this);
-            var var30: Bool;
-            if (this.bossRushModifiers.enabled) {
-                var30 = this.bossLevel == 4;
-            } else {
-                var30 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
-            }
+            var var30: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
             if (var30) {
                 this.setAffectS(5, 99999.0);
             } else {
                 this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (ttcl.cx + ttcl.xr) * 24.0, (ttcl.cy + ttcl.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
             }
         }
-        var var73: Bool;
-        if (this.bossRushModifiers.enabled) {
-            var73 = this.bossLevel == 4;
-        } else {
-            var73 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
-        }
+        var var73: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
         if (var73) {
             for (ttcl2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
                 if (ttcl2.life > 0 && !ttcl2.destroyed) {
@@ -2984,12 +2799,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var tentacles: Array<en.mob.boss.BeholderTtcl> = pr.Level.inlineL41(this._level.entitiesByClass, 31357);
         var dividedDamage: Float = 0.0;
-        var var55: Bool;
-        if (this.bossRushModifiers.enabled) {
-            var55 = this.bossLevel == 4;
-        } else {
-            var55 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
-        }
+        var var55: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
         if (var55 || this.bossRushModifiers.moreTentacles > 0) {
             var totalDamage: Float = this.maxLife * 0.03 * n;
             dividedDamage = totalDamage / tentacles.length;
@@ -3737,12 +3547,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var1123: Float;
                 var var1128: Float;
                 if (this._level.game.hero.affects[48].length > 0) {
-                    var var1013: Bool;
-                    if (this.bossRushModifiers.enabled) {
-                        var1013 = this.bossLevel == 4;
-                    } else {
-                        var1013 = this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6;
-                    }
+                    var var1013: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
                     if (var1013) {
                         if (!this.cd._hasSetF(-1642070016, (0.3 + Math.random() / 4.0) * this.cd.baseFps, false)) {
                             ang = Math.random() * (Math.PI * 0.2 - Math.PI * 0.8) + Math.PI * 0.8;
@@ -3827,12 +3632,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     tw2 = viewport2.tw;
                     var var88: (Void -> Dynamic);
                     var88 = () -> viewport2.zoom;
-                    var var89: (Void -> Float);
-                    if (var88 == null) {
-                        var89 = null;
-                    } else {
-                        var89 = () -> cast(var88(), Float);
-                    }
+                    var var89: (Void -> Float) = (var88 == null ? null : () -> cast(var88(), Float));
                     var var90: ((Dynamic) -> Void);
                     var90 = (var1) -> viewport2.set_zoom(cast(var1, Float));
                     var var91: ((Float) -> Void);
@@ -3866,12 +3666,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     tw3 = viewport3.tw;
                     var var1233: (Void -> Dynamic);
                     var1233 = () -> viewport3.zoom;
-                    var var1234: (Void -> Float);
-                    if (var1233 == null) {
-                        var1234 = null;
-                    } else {
-                        var1234 = () -> cast(var1233(), Float);
-                    }
+                    var var1234: (Void -> Float) = (var1233 == null ? null : () -> cast(var1233(), Float));
                     var var1235: ((Dynamic) -> Void);
                     var1235 = (var1) -> viewport3.set_zoom(cast(var1, Float));
                     var var1236: ((Float) -> Void);
@@ -4565,12 +4360,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_28993(arg0: __ClosureCtx_14458): Void {
         var eye2: HSprite = (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).eye;
-        var var42: Int;
-        if ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) == (switch (arg0) { case __ClosureCtx_14458.Ctx(_, __param, _): __param; }) - 1) {
-            var42 = 0;
-        } else {
-            var42 = ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) : Int) % 3;
-        }
+        var var42: Int = ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) == (switch (arg0) { case __ClosureCtx_14458.Ctx(_, __param, _): __param; }) - 1 ? 0 : ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) : Int) % 3);
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
@@ -4602,27 +4392,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!eye2.destroyed && eye2.lib != null && eye2.groupName != null) {
             var lib3: SpriteLib = eye2.lib;
             var groupName2: String = eye2.groupName;
-            var var65: LibGroup;
-            if (groupName2 == null) {
-                var65 = lib3.currentGroup;
-            } else {
-                var65 = lib3.groups.get(groupName2);
-            }
+            var var65: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             eye2.group = var65;
             var lib2: SpriteLib = eye2.lib;
             var groupName3: String = eye2.groupName;
-            var var67: LibGroup;
-            if (groupName3 == null) {
-                var67 = lib2.currentGroup;
-            } else {
-                var67 = lib2.groups.get(groupName3);
-            }
-            var var70: FrameData;
-            if (var67 == null) {
-                var70 = null;
-            } else {
-                var70 = var67.frames[var42];
-            }
+            var var67: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var70: FrameData = (var67 == null ? null : var67.frames[var42]);
             eye2.frameData = var70;
             if (eye2.frameData == null) {
                 throw 'Unknown frame: ${eye2.groupName}($var42)';
@@ -4712,27 +4487,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var18: LibGroup;
-            if (groupName2 == null) {
-                var18 = lib3.currentGroup;
-            } else {
-                var18 = lib3.groups.get(groupName2);
-            }
+            var var18: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var18;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var66: LibGroup;
-            if (groupName3 == null) {
-                var66 = lib2.currentGroup;
-            } else {
-                var66 = lib2.groups.get(groupName3);
-            }
-            var var23: FrameData;
-            if (var66 == null) {
-                var23 = null;
-            } else {
-                var23 = var66.frames[0];
-            }
+            var var66: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var23: FrameData = (var66 == null ? null : var66.frames[0]);
             spr2.frameData = var23;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -4770,12 +4530,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; })._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var16: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var17: (Void -> Float);
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
+        var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
         var var18: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var19: ((Float) -> Void);
         var19 = var18;
@@ -4813,27 +4568,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!eye3.destroyed && eye3.lib != null && eye3.groupName != null) {
             var lib3: SpriteLib = eye3.lib;
             var groupName2: String = eye3.groupName;
-            var var95: LibGroup;
-            if (groupName2 == null) {
-                var95 = lib3.currentGroup;
-            } else {
-                var95 = lib3.groups.get(groupName2);
-            }
+            var var95: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             eye3.group = var95;
             var lib2: SpriteLib = eye3.lib;
             var groupName3: String = eye3.groupName;
-            var var97: LibGroup;
-            if (groupName3 == null) {
-                var97 = lib2.currentGroup;
-            } else {
-                var97 = lib2.groups.get(groupName3);
-            }
-            var var100: FrameData;
-            if (var97 == null) {
-                var100 = null;
-            } else {
-                var100 = var97.frames[2];
-            }
+            var var97: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var100: FrameData = (var97 == null ? null : var97.frames[2]);
             eye3.frameData = var100;
             if (eye3.frameData == null) {
                 throw 'Unknown frame: ${eye3.groupName}(${2})';

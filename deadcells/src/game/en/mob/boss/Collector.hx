@@ -101,12 +101,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var24 = null;
         } else {
-            var var25: LevelMap;
-            if (this._level == null) {
-                var25 = null;
-            } else {
-                var25 = this._level.map;
-            }
+            var var25: LevelMap = (this._level == null ? null : this._level.map);
             var24 = var25.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = var24.getMarker("CustomSpot", "battleZone1");
@@ -589,12 +584,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var3 = null;
         } else {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             var3 = var5.getRoomAt(this.cx, this.cy);
         }
         var zone1: Marker = var3.getMarker("CustomSpot", "fioleBombSpawn1");
@@ -602,12 +592,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var54 = null;
         } else {
-            var var56: LevelMap;
-            if (this._level == null) {
-                var56 = null;
-            } else {
-                var56 = this._level.map;
-            }
+            var var56: LevelMap = (this._level == null ? null : this._level.map);
             var54 = var56.getRoomAt(this.cx, this.cy);
         }
         var zone2: Marker = var54.getMarker("CustomSpot", "fioleBombSpawn2");
@@ -615,12 +600,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var64 = null;
         } else {
-            var var66: LevelMap;
-            if (this._level == null) {
-                var66 = null;
-            } else {
-                var66 = this._level.map;
-            }
+            var var66: LevelMap = (this._level == null ? null : this._level.map);
             var64 = var66.getRoomAt(this.cx, this.cy);
         }
         this.cyBomb = var64.y + zone1.cy;
@@ -665,12 +645,7 @@ class Collector extends en.mob.Boss {
                     cd9 = this.cd;
                     var get8: tool.Cooldown.CdInst;
                     get8 = this.cd.fastCheck.get(528482304);
-                    var var229: Float;
-                    if (get8 == null) {
-                        var229 = 0.0;
-                    } else {
-                        var229 = get8.frames;
-                    }
+                    var var229: Float = (get8 == null ? 0.0 : get8.frames);
                     cd8._setF(31457280, var229 / this.cd.baseFps * cd9.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -690,12 +665,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var267 = null;
         } else {
-            var var269: LevelMap;
-            if (this._level == null) {
-                var269 = null;
-            } else {
-                var269 = this._level.map;
-            }
+            var var269: LevelMap = (this._level == null ? null : this._level.map);
             var267 = var269.getRoomAt(this.cx, this.cy);
         }
         this.battleZone = var267.getMarker("CustomSpot", "battleZone" + this.phase);
@@ -728,12 +698,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         var383 = null;
                     } else {
-                        var var385: LevelMap;
-                        if (this._level == null) {
-                            var385 = null;
-                        } else {
-                            var385 = this._level.map;
-                        }
+                        var var385: LevelMap = (this._level == null ? null : this._level.map);
                         var383 = var385.getRoomAt(this.cx, this.cy);
                     }
                     var var397: Int;
@@ -744,12 +709,7 @@ class Collector extends en.mob.Boss {
                         if (this._level == null) {
                             var403 = null;
                         } else {
-                            var var405: LevelMap;
-                            if (this._level == null) {
-                                var405 = null;
-                            } else {
-                                var405 = this._level.map;
-                            }
+                            var var405: LevelMap = (this._level == null ? null : this._level.map);
                             var403 = var405.getRoomAt(this.cx, this.cy);
                         }
                         var fireWall: en.FireWall;
@@ -760,12 +720,7 @@ class Collector extends en.mob.Boss {
                         if (this._level == null) {
                             var420 = null;
                         } else {
-                            var var422: LevelMap;
-                            if (this._level == null) {
-                                var422 = null;
-                            } else {
-                                var422 = this._level.map;
-                            }
+                            var var422: LevelMap = (this._level == null ? null : this._level.map);
                             var420 = var422.getRoomAt(this.cx, this.cy);
                         }
                         var fireWall2: en.FireWall;
@@ -778,12 +733,7 @@ class Collector extends en.mob.Boss {
                             if (this._level == null) {
                                 var446 = null;
                             } else {
-                                var var448: LevelMap;
-                                if (this._level == null) {
-                                    var448 = null;
-                                } else {
-                                    var448 = this._level.map;
-                                }
+                                var var448: LevelMap = (this._level == null ? null : this._level.map);
                                 var446 = var448.getRoomAt(this.cx, this.cy);
                             }
                             (new en.FireWall(this, "fireWalls", var446.x + this.battleZone.cx + 1, var397, this.battleZone.height, 1.0, cast 0)).init();
@@ -791,12 +741,7 @@ class Collector extends en.mob.Boss {
                             if (this._level == null) {
                                 var466 = null;
                             } else {
-                                var var468: LevelMap;
-                                if (this._level == null) {
-                                    var468 = null;
-                                } else {
-                                    var468 = this._level.map;
-                                }
+                                var var468: LevelMap = (this._level == null ? null : this._level.map);
                                 var466 = var468.getRoomAt(this.cx, this.cy);
                             }
                             (new en.FireWall(this, "fireWalls", var466.x + this.battleZone.cx + this.battleZone.width - 1, var397, this.battleZone.height, 1.0, cast 0)).init();
@@ -806,12 +751,7 @@ class Collector extends en.mob.Boss {
                                 if (this._level == null) {
                                     var491 = null;
                                 } else {
-                                    var var493: LevelMap;
-                                    if (this._level == null) {
-                                        var493 = null;
-                                    } else {
-                                        var493 = this._level.map;
-                                    }
+                                    var var493: LevelMap = (this._level == null ? null : this._level.map);
                                     var491 = var493.getRoomAt(this.cx, this.cy);
                                 }
                                 var fireWall3: en.FireWall;
@@ -822,12 +762,7 @@ class Collector extends en.mob.Boss {
                                 if (this._level == null) {
                                     var512 = null;
                                 } else {
-                                    var var514: LevelMap;
-                                    if (this._level == null) {
-                                        var514 = null;
-                                    } else {
-                                        var514 = this._level.map;
-                                    }
+                                    var var514: LevelMap = (this._level == null ? null : this._level.map);
                                     var512 = var514.getRoomAt(this.cx, this.cy);
                                 }
                                 var fireWall4: en.FireWall;
@@ -2206,13 +2141,8 @@ class Collector extends en.mob.Boss {
         this.throwBombSkill = super.createOldSkill("throwBomb", null);
         this.throwBombSkill.useMobSkillInfos(inf5, 1.0);
         this.throwBombSkill.dynOnChargeStart = () -> {
-        var var6: LevelMap;
         var aTargetCx: Int = this.aTarget.cx;
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.map;
-        }
+        var var6: LevelMap = (this._level == null ? null : this._level.map);
         var groundY: Int = var6.getGroundY(this.aTarget.cx, this.aTarget.cy);
         var var9: Array<Int> = var28;
         var9[0] = aTargetCx;
@@ -2995,12 +2925,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 var39 = null;
             } else {
-                var var41: LevelMap;
-                if (this._level == null) {
-                    var41 = null;
-                } else {
-                    var41 = this._level.map;
-                }
+                var var41: LevelMap = (this._level == null ? null : this._level.map);
                 var39 = var41.getRoomAt(this.cx, this.cy);
             }
             var800 = var790 < (battleZoneCx + var39.x) * 24;
@@ -3026,12 +2951,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     var823 = null;
                 } else {
-                    var var825: LevelMap;
-                    if (this._level == null) {
-                        var825 = null;
-                    } else {
-                        var825 = this._level.map;
-                    }
+                    var var825: LevelMap = (this._level == null ? null : this._level.map);
                     var823 = var825.getRoomAt(this.cx, this.cy);
                 }
                 var839 = var821 > (var823.x + this.battleZone.cx + this.battleZone.width) * 24;
@@ -3216,12 +3136,7 @@ class Collector extends en.mob.Boss {
                 cd9 = this.cd;
                 var get8: tool.Cooldown.CdInst;
                 get8 = this.cd.fastCheck.get(528482304);
-                var var214: Float;
-                if (get8 == null) {
-                    var214 = 0.0;
-                } else {
-                    var214 = get8.frames;
-                }
+                var var214: Float = (get8 == null ? 0.0 : get8.frames);
                 cd8._setF(31457280, var214 / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -3419,12 +3334,7 @@ class Collector extends en.mob.Boss {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(528482304);
-                        var var249: Float;
-                        if (get8 == null) {
-                            var249 = 0.0;
-                        } else {
-                            var249 = get8.frames;
-                        }
+                        var var249: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(31457280, var249 / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
                         this.currentSay++;
@@ -3463,12 +3373,7 @@ class Collector extends en.mob.Boss {
                     cd16 = this.cd;
                     var get15: tool.Cooldown.CdInst;
                     get15 = this.cd.fastCheck.get(528482304);
-                    var var463: Float;
-                    if (get15 == null) {
-                        var463 = 0.0;
-                    } else {
-                        var463 = get15.frames;
-                    }
+                    var var463: Float = (get15 == null ? 0.0 : get15.frames);
                     cd15._setF(31457280, var463 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -3521,12 +3426,7 @@ class Collector extends en.mob.Boss {
                 cd9 = this.cd;
                 var get8: tool.Cooldown.CdInst;
                 get8 = this.cd.fastCheck.get(528482304);
-                var var212: Float;
-                if (get8 == null) {
-                    var212 = 0.0;
-                } else {
-                    var212 = get8.frames;
-                }
+                var var212: Float = (get8 == null ? 0.0 : get8.frames);
                 cd8._setF(31457280, var212 / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -3574,12 +3474,7 @@ class Collector extends en.mob.Boss {
                 cd8 = this.cd;
                 var get7: tool.Cooldown.CdInst;
                 get7 = this.cd.fastCheck.get(528482304);
-                var var183: Float;
-                if (get7 == null) {
-                    var183 = 0.0;
-                } else {
-                    var183 = get7.frames;
-                }
+                var var183: Float = (get7 == null ? 0.0 : get7.frames);
                 cd7._setF(31457280, var183 / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -3795,19 +3690,9 @@ class Collector extends en.mob.Boss {
             var var32: Bool;
             if (this.mode == en.mob.boss.BCMode.Idle) {
                 if (this._level != null) {
-                    var var23: LevelMap;
-                    if (this._level == null) {
-                        var23 = null;
-                    } else {
-                        var23 = this._level.map;
-                    }
+                    var var23: LevelMap = (this._level == null ? null : this._level.map);
                     if (var23 != null) {
-                        var var111: LevelMap;
-                        if (this._level == null) {
-                            var111 = null;
-                        } else {
-                            var111 = this._level.map;
-                        }
+                        var var111: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
                         cx2 = this.cx;
                         var var115: Int;
@@ -3818,12 +3703,7 @@ class Collector extends en.mob.Boss {
                         if (cx2 < 0 || cx2 >= var111.wid || var115 < 0 || var115 >= var111.hei || var111.collisions[cx2 + var115 * var111.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var26: LevelMap;
-                            if (this._level == null) {
-                                var26 = null;
-                            } else {
-                                var26 = this._level.map;
-                            }
+                            var var26: LevelMap = (this._level == null ? null : this._level.map);
                             var15 = var26.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= var15 && this.dy == 0.0) {
                                 var32 = true;
@@ -3913,19 +3793,9 @@ class Collector extends en.mob.Boss {
                                     var var42: Bool;
                                     if (this.mode == en.mob.boss.BCMode.Idle) {
                                         if (this._level != null) {
-                                            var var207: LevelMap;
-                                            if (this._level == null) {
-                                                var207 = null;
-                                            } else {
-                                                var207 = this._level.map;
-                                            }
+                                            var var207: LevelMap = (this._level == null ? null : this._level.map);
                                             if (var207 != null) {
-                                                var var210: LevelMap;
-                                                if (this._level == null) {
-                                                    var210 = null;
-                                                } else {
-                                                    var210 = this._level.map;
-                                                }
+                                                var var210: LevelMap = (this._level == null ? null : this._level.map);
                                                 var cx3: Int;
                                                 cx3 = this.cx;
                                                 var var215: Int;
@@ -3936,12 +3806,7 @@ class Collector extends en.mob.Boss {
                                                 if (cx3 < 0 || cx3 >= var210.wid || var215 < 0 || var215 >= var210.hei || var210.collisions[cx3 + var215 * var210.wid] & 1 != 0) {
                                                     var yr3: Float;
                                                     yr3 = this.yr;
-                                                    var var235: LevelMap;
-                                                    if (this._level == null) {
-                                                        var235 = null;
-                                                    } else {
-                                                        var235 = this._level.map;
-                                                    }
+                                                    var var235: LevelMap = (this._level == null ? null : this._level.map);
                                                     var17 = var235.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                                     if (yr3 >= var17 && this.dy == 0.0) {
                                                         var42 = true;
@@ -4111,12 +3976,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 var15 = null;
             } else {
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
+                var var17: LevelMap = (this._level == null ? null : this._level.map);
                 var15 = var17.getRoomAt(this.cx, this.cy);
             }
             lSpot = var15.getMarker("CustomSpot", "spawnMobLeft");
@@ -4127,12 +3987,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     var48 = null;
                 } else {
-                    var var50: LevelMap;
-                    if (this._level == null) {
-                        var50 = null;
-                    } else {
-                        var50 = this._level.map;
-                    }
+                    var var50: LevelMap = (this._level == null ? null : this._level.map);
                     var48 = var50.getRoomAt(this.cx, this.cy);
                 }
                 if (cadCx == var48.x + lSpot.cx) {
@@ -4142,17 +3997,11 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         var58 = null;
                     } else {
-                        var var60: LevelMap;
-                        if (this._level == null) {
-                            var60 = null;
-                        } else {
-                            var60 = this._level.map;
-                        }
+                        var var60: LevelMap = (this._level == null ? null : this._level.map);
                         var58 = var60.getRoomAt(this.cx, this.cy);
                     }
                     if (cadCy == var58.y + lSpot.cy) {
                         cad.open(() -> {
-        var var13: LevelMap;
         var var15: User;
         var var25: (Void -> Float);
         var var27: ((Float) -> Void);
@@ -4160,11 +4009,7 @@ class Collector extends en.mob.Boss {
         var var8: pr.Level = this._level;
         var cx2: Int = cad.cx;
         var cy2: Int = cad.cy;
-        if (this._level == null) {
-            var13 = null;
-        } else {
-            var13 = this._level.map;
-        }
+        var var13: LevelMap = (this._level == null ? null : this._level.map);
         var id2: String = var13.id;
         if (this._level == null) {
             var15 = null;
@@ -4201,12 +4046,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 var73 = null;
             } else {
-                var var75: LevelMap;
-                if (this._level == null) {
-                    var75 = null;
-                } else {
-                    var75 = this._level.map;
-                }
+                var var75: LevelMap = (this._level == null ? null : this._level.map);
                 var73 = var75.getRoomAt(this.cx, this.cy);
             }
             lSpot = var73.getMarker("CustomSpot", "spawnMobMiddle");
@@ -4230,12 +4070,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     var94 = null;
                 } else {
-                    var var96: LevelMap;
-                    if (this._level == null) {
-                        var96 = null;
-                    } else {
-                        var96 = this._level.map;
-                    }
+                    var var96: LevelMap = (this._level == null ? null : this._level.map);
                     var94 = var96.getRoomAt(this.cx, this.cy);
                 }
                 if (cx3 == var94.x + lSpot.cx) {
@@ -4245,12 +4080,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         var105 = null;
                     } else {
-                        var var107: LevelMap;
-                        if (this._level == null) {
-                            var107 = null;
-                        } else {
-                            var107 = this._level.map;
-                        }
+                        var var107: LevelMap = (this._level == null ? null : this._level.map);
                         var105 = var107.getRoomAt(this.cx, this.cy);
                     }
                     if (cy3 == var105.y + lSpot.cy) {
@@ -4265,12 +4095,7 @@ class Collector extends en.mob.Boss {
             if (this._level == null) {
                 var121 = null;
             } else {
-                var var123: LevelMap;
-                if (this._level == null) {
-                    var123 = null;
-                } else {
-                    var123 = this._level.map;
-                }
+                var var123: LevelMap = (this._level == null ? null : this._level.map);
                 var121 = var123.getRoomAt(this.cx, this.cy);
             }
             lSpot = var121.getMarker("CustomSpot", "spawnMobRight");
@@ -4294,12 +4119,7 @@ class Collector extends en.mob.Boss {
                 if (this._level == null) {
                     var142 = null;
                 } else {
-                    var var144: LevelMap;
-                    if (this._level == null) {
-                        var144 = null;
-                    } else {
-                        var144 = this._level.map;
-                    }
+                    var var144: LevelMap = (this._level == null ? null : this._level.map);
                     var142 = var144.getRoomAt(this.cx, this.cy);
                 }
                 if (cx4 == var142.x + lSpot.cx) {
@@ -4309,12 +4129,7 @@ class Collector extends en.mob.Boss {
                     if (this._level == null) {
                         var153 = null;
                     } else {
-                        var var155: LevelMap;
-                        if (this._level == null) {
-                            var155 = null;
-                        } else {
-                            var155 = this._level.map;
-                        }
+                        var var155: LevelMap = (this._level == null ? null : this._level.map);
                         var153 = var155.getRoomAt(this.cx, this.cy);
                     }
                     if (cy4 == var153.y + lSpot.cy) {
@@ -4359,12 +4174,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var2 = null;
         } else {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         var ss: Marker = var2.getMarker("CustomSpot", "spawnMobMiddle");
@@ -4375,12 +4185,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var62 = null;
         } else {
-            var var64: LevelMap;
-            if (this._level == null) {
-                var64 = null;
-            } else {
-                var64 = this._level.map;
-            }
+            var var64: LevelMap = (this._level == null ? null : this._level.map);
             var62 = var64.getRoomAt(this.cx, this.cy);
         }
         var var75: Float = (var62.x + ss.cx + 0.5) * 24.0;
@@ -4388,12 +4193,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var77 = null;
         } else {
-            var var79: LevelMap;
-            if (this._level == null) {
-                var79 = null;
-            } else {
-                var79 = this._level.map;
-            }
+            var var79: LevelMap = (this._level == null ? null : this._level.map);
             var77 = var79.getRoomAt(this.cx, this.cy);
         }
         fx2.entityTeleport(var50 * 24.0, var60, var75, (var77.y + ss.cy + 0.5) * 24.0, 16737792);
@@ -4401,12 +4201,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var93 = null;
         } else {
-            var var95: LevelMap;
-            if (this._level == null) {
-                var95 = null;
-            } else {
-                var95 = this._level.map;
-            }
+            var var95: LevelMap = (this._level == null ? null : this._level.map);
             var93 = var95.getRoomAt(this.cx, this.cy);
         }
         var var101: Int = var93.x + ss.cx;
@@ -4414,12 +4209,7 @@ class Collector extends en.mob.Boss {
         if (this._level == null) {
             var103 = null;
         } else {
-            var var105: LevelMap;
-            if (this._level == null) {
-                var105 = null;
-            } else {
-                var105 = this._level.map;
-            }
+            var var105: LevelMap = (this._level == null ? null : this._level.map);
             var103 = var105.getRoomAt(this.cx, this.cy);
         }
         super.setPosCase(var101, var103.y + ss.cy, null, null);
@@ -4458,12 +4248,7 @@ class Collector extends en.mob.Boss {
                 cd8 = this.cd;
                 var get7: tool.Cooldown.CdInst;
                 get7 = this.cd.fastCheck.get(528482304);
-                var var284: Float;
-                if (get7 == null) {
-                    var284 = 0.0;
-                } else {
-                    var284 = get7.frames;
-                }
+                var var284: Float = (get7 == null ? 0.0 : get7.frames);
                 cd7._setF(31457280, var284 / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -4730,12 +4515,7 @@ class Collector extends en.mob.Boss {
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             en.BodyPart.fromEntity(this, [6843289], 2.0, null, null, null, null, null, null);
             super.giveAchievements();
-            var var31: User;
-            if (this._level == null) {
-                var31 = null;
-            } else {
-                var31 = this._level.game.user;
-            }
+            var var31: User = (this._level == null ? null : this._level.game.user);
             var31.story.counters.set("collectorKilled", 1);
             this._level.game.hero.noDamageDuringBossBattle = null;
             (new en.CollectorCorpse(this._level, this.cx, this.cy, this.dir)).init();
@@ -4777,12 +4557,7 @@ class Collector extends en.mob.Boss {
             this.phaseTimer = 0.0;
         }
         if ((0.0 < this.switchRoomSkill.chargeF || this.cd.fastCheck.exists(526385152)) && !this.cd.fastCheck.exists(-1568669696)) {
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             this.dy = ((var9.getGroundY(this.cx, this.cy) + 1 - 5) * 24 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
         }
         if (!super.isReady()) {
@@ -4793,18 +4568,8 @@ class Collector extends en.mob.Boss {
                 super.lookAt(this.nemesisTarget);
                 var nemesisTarget2: Entity;
                 nemesisTarget2 = this.nemesisTarget;
-                var var114: Float;
-                if (nemesisTarget2.spr != null) {
-                    var114 = nemesisTarget2.spr.x;
-                } else {
-                    var114 = (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0;
-                }
-                var var122: Float;
-                if (this.spr != null) {
-                    var122 = this.spr.x;
-                } else {
-                    var122 = (this.cx + this.xr) * 24.0;
-                }
+                var var114: Float = (nemesisTarget2.spr != null ? nemesisTarget2.spr.x : (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0);
+                var var122: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var var130: Float;
                 var130 = (var114 - var122) / 300.0;
                 var nemesisTargetDx: Float;
@@ -4812,12 +4577,7 @@ class Collector extends en.mob.Boss {
                 this.dx = var130 + nemesisTargetDx;
                 var var19: Bool;
                 if (this.dx > 0.0) {
-                    var var136: LevelMap;
-                    if (this._level == null) {
-                        var136 = null;
-                    } else {
-                        var136 = this._level.map;
-                    }
+                    var var136: LevelMap = (this._level == null ? null : this._level.map);
                     var var140: Int;
                     var140 = this.cx + 1;
                     var cy2: Int;
@@ -4829,12 +4589,7 @@ class Collector extends en.mob.Boss {
                 var var25: Bool;
                 if (!var19) {
                     if (this.dx < 0.0) {
-                        var var156: LevelMap;
-                        if (this._level == null) {
-                            var156 = null;
-                        } else {
-                            var156 = this._level.map;
-                        }
+                        var var156: LevelMap = (this._level == null ? null : this._level.map);
                         var var160: Int;
                         var160 = this.cx - 1;
                         var cy3: Int;
@@ -4849,12 +4604,7 @@ class Collector extends en.mob.Boss {
                 if (var25) {
                     this.dx = 0.0;
                 }
-                var var180: LevelMap;
-                if (this._level == null) {
-                    var180 = null;
-                } else {
-                    var180 = this._level.map;
-                }
+                var var180: LevelMap = (this._level == null ? null : this._level.map);
                 var var186: Int;
                 var186 = var180.getGroundY(this.cx, this.cy) + 1;
                 var var190: Float;
@@ -5729,20 +5479,10 @@ class Collector extends en.mob.Boss {
         if (this.mode == en.mob.boss.BCMode.LaserBeam) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
             fxLaserBeam2.posChanged = true;
-            var var181: Float;
-            if (this.spr != null) {
-                var181 = this.spr.x;
-            } else {
-                var181 = (this.cx + this.xr) * 24.0;
-            }
+            var var181: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             fxLaserBeam2.x = var181;
             fxLaserBeam2.posChanged = true;
-            var var190: Float;
-            if (this.spr != null) {
-                var190 = this.spr.y;
-            } else {
-                var190 = (this.cy + this.yr) * 24.0;
-            }
+            var var190: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fxLaserBeam2.y = var190;
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             var alpha2: Float = fxLaserBeam3.alpha;
@@ -5809,12 +5549,7 @@ class Collector extends en.mob.Boss {
                 var361 = var321 - laserBeamArea5.heiPx * 0.5;
                 var var365: Float;
                 var365 = this.cx + this.xr;
-                var var53: LevelMap;
-                if (this._level == null) {
-                    var53 = null;
-                } else {
-                    var53 = this._level.map;
-                }
+                var var53: LevelMap = (this._level == null ? null : this._level.map);
                 fx2.collectorLaserBeam(this, var305, var361, var365 * 24.0, (var53.getGroundY(this.cx, this.cy) + 1) * 24, 14477078, 16733440);
             }
         } else {
@@ -5849,12 +5584,7 @@ class Collector extends en.mob.Boss {
         super.giveHeads();
         var trueEndingHeadItem: String = "GlitchyHead";
         if (this._level.game.hero.hasSkin("king", null)) {
-            var var10: User;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.game.user;
-            }
+            var var10: User = (this._level == null ? null : this._level.game.user);
             if (!var10.itemMeta.hasUnlockedItem(trueEndingHeadItem)) {
                 this.giveHeadFeedback(trueEndingHeadItem);
             }
@@ -6769,12 +6499,7 @@ class Collector extends en.mob.Boss {
         var var1: en.mob.boss.Collector = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; });
         var var3: en.mob.boss.Collector = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; });
         var var26: Int = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).maxLife - (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).life;
-        var var7: Null<Float>;
-        if ((switch (temp) { case __ClosureCtx_14560.Ctx(__param, _): __param; })) {
-            var7 = cast 5;
-        } else {
-            var7 = cast 2;
-        }
+        var var7: Null<Float> = ((switch (temp) { case __ClosureCtx_14560.Ctx(__param, _): __param; }) ? cast 5 : cast 2);
         var1.powerHeal = new pow.Heal(var3, var26, var7, null);
         (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).cd.fastCheck.exists(29360128), true, 0.25, null);
         (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).powerHeal.onFinish = () -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).endDrinkPhase();
@@ -6785,30 +6510,15 @@ class Collector extends en.mob.Boss {
         var var8: pr.Level = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level;
         var cx2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cx;
         var cy2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cy;
-        var var13: LevelMap;
-        if ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null) {
-            var13 = null;
-        } else {
-            var13 = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map;
-        }
+        var var13: LevelMap = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map);
         var id2: String = var13.id;
-        var var15: User;
-        if ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null) {
-            var15 = null;
-        } else {
-            var15 = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user;
-        }
+        var var15: User = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user);
         var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
         m.spr.alpha = m.set_sprAlpha(0.0);
         m.lockAiS(1.0);
         var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
         var var24: (Void -> Dynamic) = () -> m.sprAlpha;
-        var var25: (Void -> Float);
-        if (var24 == null) {
-            var25 = null;
-        } else {
-            var25 = () -> cast(var24(), Float);
-        }
+        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
         var var26: ((Dynamic) -> Void) = (_setV) -> m.set_sprAlpha(cast(_setV, Float));
         var var27: ((Float) -> Void);
         var27 = var26;
@@ -6821,30 +6531,15 @@ class Collector extends en.mob.Boss {
         var var8: pr.Level = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level;
         var cx2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cx;
         var cy2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cy;
-        var var13: LevelMap;
-        if ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null) {
-            var13 = null;
-        } else {
-            var13 = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map;
-        }
+        var var13: LevelMap = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map);
         var id2: String = var13.id;
-        var var15: User;
-        if ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null) {
-            var15 = null;
-        } else {
-            var15 = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user;
-        }
+        var var15: User = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user);
         var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
         m.spr.alpha = m.set_sprAlpha(0.0);
         m.lockAiS(1.0);
         var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
         var var24: (Void -> Dynamic) = () -> m.sprAlpha;
-        var var25: (Void -> Float);
-        if (var24 == null) {
-            var25 = null;
-        } else {
-            var25 = () -> cast(var24(), Float);
-        }
+        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
         var var26: ((Dynamic) -> Void) = (_setV) -> m.set_sprAlpha(cast(_setV, Float));
         var var27: ((Float) -> Void);
         var27 = var26;

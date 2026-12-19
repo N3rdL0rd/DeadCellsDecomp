@@ -1458,12 +1458,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var var12: Bool;
         if (wid > 4 && hei > 3) {
             var lmap2: LevelMap = this.lmap;
-            var var39: Int;
-            if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                var39 = lmap2.decoGrid[cx + cy * lmap2.wid];
-            } else {
-                var39 = 0;
-            }
+            var var39: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
             var12 = var39 & 8 != 0;
         } else {
             var12 = false;
@@ -1504,12 +1499,7 @@ class Greenhouse extends DynamicBiomeDisp {
             if (var49 == null || 0 < 0 || !levelSlib.groups.exists(var49) || (levelSlib.groups.get(var49) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + var49;
             }
-            var var53: LibGroup;
-            if (var49 == null) {
-                var53 = levelSlib.currentGroup;
-            } else {
-                var53 = levelSlib.groups.get(var49);
-            }
+            var var53: LibGroup = (var49 == null ? levelSlib.currentGroup : levelSlib.groups.get(var49));
             var framesLength: Int = var53.frames.length;
             var var26: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var26;
@@ -1517,22 +1507,12 @@ class Greenhouse extends DynamicBiomeDisp {
         }
         var levelSlib5: SpriteLib = this.level.slib;
         var var60: String = groupName + "_BG";
-        var var61: LibGroup;
-        if (var60 == null) {
-            var61 = levelSlib5.currentGroup;
-        } else {
-            var61 = levelSlib5.groups.get(var60);
-        }
+        var var61: LibGroup = (var60 == null ? levelSlib5.currentGroup : levelSlib5.groups.get(var60));
         var var29: Bool;
         if (var61 != null) {
             var levelSlib2: SpriteLib = this.level.slib;
             var var65: String = groupName + "_BG";
-            var var66: LibGroup;
-            if (var65 == null) {
-                var66 = levelSlib2.currentGroup;
-            } else {
-                var66 = levelSlib2.groups.get(var65);
-            }
+            var var66: LibGroup = (var65 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var65));
             var29 = var66.frames.length > cast(i, Int);
         } else {
             var29 = false;
@@ -1545,22 +1525,12 @@ class Greenhouse extends DynamicBiomeDisp {
         }
         var levelSlib6: SpriteLib = this.level.slib;
         var var79: String = groupName + "_alpha";
-        var var80: LibGroup;
-        if (var79 == null) {
-            var80 = levelSlib6.currentGroup;
-        } else {
-            var80 = levelSlib6.groups.get(var79);
-        }
+        var var80: LibGroup = (var79 == null ? levelSlib6.currentGroup : levelSlib6.groups.get(var79));
         var var43: Bool;
         if (var80 != null) {
             var levelSlib3: SpriteLib = this.level.slib;
             var var84: String = groupName + "_alpha";
-            var var85: LibGroup;
-            if (var84 == null) {
-                var85 = levelSlib3.currentGroup;
-            } else {
-                var85 = levelSlib3.groups.get(var84);
-            }
+            var var85: LibGroup = (var84 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(var84));
             var43 = var85.frames.length > cast(i, Int);
         } else {
             var43 = false;
@@ -1570,21 +1540,11 @@ class Greenhouse extends DynamicBiomeDisp {
             t = super.addPixelTile(this.groupAlpha, tile, px, py, null, null, null, null, null, null);
         }
         var levelSlib7: SpriteLib = this.level.slib;
-        var var104: LibGroup;
-        if (groupName == null) {
-            var104 = levelSlib7.currentGroup;
-        } else {
-            var104 = levelSlib7.groups.get(groupName);
-        }
+        var var104: LibGroup = (groupName == null ? levelSlib7.currentGroup : levelSlib7.groups.get(groupName));
         var var47: Bool;
         if (var104 != null) {
             var levelSlib4: SpriteLib = this.level.slib;
-            var var108: LibGroup;
-            if (groupName == null) {
-                var108 = levelSlib4.currentGroup;
-            } else {
-                var108 = levelSlib4.groups.get(groupName);
-            }
+            var var108: LibGroup = (groupName == null ? levelSlib4.currentGroup : levelSlib4.groups.get(groupName));
             var47 = var108.frames.length > cast(i, Int);
         } else {
             var47 = false;
@@ -1762,22 +1722,12 @@ class Greenhouse extends DynamicBiomeDisp {
                     continue;
                 }
                 remainingWid -= tile.width;
-                var offset: Int;
-                if (flip) {
-                    offset = tile.width;
-                } else {
-                    offset = 0;
-                }
+                var offset: Int = (flip ? tile.width : 0);
                 var t: h2d.Tile;
                 t = super.addPixelTile(this.groupBackWallProps, tile, x1 + offset, this.horizonY, 524288, null, null, null, null, null);
                 if (t == null) {
                 }
-                var var379: Int;
-                if (t != null) {
-                    var379 = t.width;
-                } else {
-                    var379 = 24;
-                }
+                var var379: Int = (t != null ? t.width : 24);
                 x1 += var379;
             }
         } else {
@@ -1847,12 +1797,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var p: Parallax = super.createBoundedParallax(super.getDepthFromInfos(inf), limitBounds, inf.scrollX, inf.scrollY);
         p.posChanged = true;
         var var81: Float = (limitBounds.xMax - limitBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-        var var85: Float;
-        if (cast(inf.props.customCentered, Bool)) {
-            var85 = this.centerX;
-        } else {
-            var85 = 0.0;
-        }
+        var var85: Float = (cast(inf.props.customCentered, Bool) ? this.centerX : 0.0);
         p.x = var81 + var85;
         p.posChanged = true;
         p.y = (limitBounds.yMax - limitBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int) + limitBounds.yMin;
@@ -1880,21 +1825,11 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             var33.posChanged = true;
             var scaleX2: Float = var33.scaleX;
-            var var139: Null<Float>;
-            if (cast(inf.scaling.scaleX, Float) > 0.0) {
-                var139 = inf.scaling.scaleX;
-            } else {
-                var139 = cast 1;
-            }
+            var var139: Null<Float> = (cast(inf.scaling.scaleX, Float) > 0.0 ? inf.scaling.scaleX : cast 1);
             var33.scaleX = scaleX2 * cast(var139, Float);
             var33.posChanged = true;
             var scaleY2: Float = var33.scaleY;
-            var var151: Null<Float>;
-            if (cast(inf.scaling.scaleY, Float) > 0.0) {
-                var151 = inf.scaling.scaleY;
-            } else {
-                var151 = cast 1;
-            }
+            var var151: Null<Float> = (cast(inf.scaling.scaleY, Float) > 0.0 ? inf.scaling.scaleY : cast 1);
             var33.scaleY = scaleY2 * cast(var151, Float);
         }
         if (inf.props.flipY == true) {
@@ -2146,12 +2081,7 @@ class Greenhouse extends DynamicBiomeDisp {
             p.blendMode = h2d.BlendMode.Alpha;
             var var96: String = "bg/" + "cloud";
             var var100: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-            var var39: LibGroup;
-            if (var96 == null) {
-                var39 = atlas.currentGroup;
-            } else {
-                var39 = atlas.groups.get(var96);
-            }
+            var var39: LibGroup = (var96 == null ? atlas.currentGroup : atlas.groups.get(var96));
             for (var103 in var39.anim) {
                 var100.push(atlas.getTile(var96, var103, (null : libs.heaps.slib.TileFlipMode)));
             }
@@ -2395,34 +2325,19 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (groups.exists(k1)) {
                     var framesLength4: Int;
                     framesLength4 = (groups.get(k1) : LibGroup).frames.length;
-                    var var25: Int;
-                    if (framesLength4 < maxFrames) {
-                        var25 = maxFrames;
-                    } else {
-                        var25 = framesLength4;
-                    }
+                    var var25: Int = (framesLength4 < maxFrames ? maxFrames : framesLength4);
                     maxFrames = var25;
                 }
                 if (groups.exists(k1 + "_alpha")) {
                     var framesLength5: Int;
                     framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
-                    var var63: Int;
-                    if (framesLength5 < maxFrames) {
-                        var63 = maxFrames;
-                    } else {
-                        var63 = framesLength5;
-                    }
+                    var var63: Int = (framesLength5 < maxFrames ? maxFrames : framesLength5);
                     maxFrames = var63;
                 }
                 if (groups.exists(k1 + "_BG")) {
                     var framesLength6: Int;
                     framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
-                    var var75: Int;
-                    if (framesLength6 < maxFrames) {
-                        var75 = maxFrames;
-                    } else {
-                        var75 = framesLength6;
-                    }
+                    var var75: Int = (framesLength6 < maxFrames ? maxFrames : framesLength6);
                     maxFrames = var75;
                 }
                 for (i in 0...maxFrames) {

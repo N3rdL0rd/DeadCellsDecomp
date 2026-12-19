@@ -340,12 +340,7 @@ class Castle extends BiomeDisp {
             for (cy in r.y...var179) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var df: Int;
-                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    df = lmap2.decoGrid[cx + cy * lmap2.wid];
-                } else {
-                    df = 0;
-                }
+                var df: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                 var var62: Int;
                 var62 = 0;
                 if (df & 512 != 0 && df & 2097152 == 0) {
@@ -368,36 +363,21 @@ class Castle extends BiomeDisp {
                         if (var62 != 0) {
                             var lmap4: LevelMap;
                             lmap4 = this.lmap;
-                            var var211: Int;
-                            if (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                                var211 = lmap4.decoGrid[cx - 1 + cy * lmap4.wid];
-                            } else {
-                                var211 = 0;
-                            }
+                            var var211: Int = (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx - 1 + cy * lmap4.wid] : 0);
                             hasLeftSpace = var211 & 131072 == 0;
                         } else {
                             hasLeftSpace = false;
                         }
                         var lmap6: LevelMap;
                         lmap6 = this.lmap;
-                        var var229: Int;
-                        if (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                            var229 = lmap6.decoGrid[cx + 1 + cy * lmap6.wid];
-                        } else {
-                            var229 = 0;
-                        }
+                        var var229: Int = (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + 1 + cy * lmap6.wid] : 0);
                         var hasRightSpace: Bool;
                         if (var229 & 512 != 0) {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
                             var var237: Int;
                             var237 = cx + 1;
-                            var var240: Int;
-                            if (var237 >= 0 && var237 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                                var240 = lmap5.decoGrid[var237 + cy * lmap5.wid];
-                            } else {
-                                var240 = 0;
-                            }
+                            var var240: Int = (var237 >= 0 && var237 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[var237 + cy * lmap5.wid] : 0);
                             hasRightSpace = var240 & 131072 == 0;
                         } else {
                             hasRightSpace = false;
@@ -424,24 +404,14 @@ class Castle extends BiomeDisp {
                     } else {
                         var lmap7: LevelMap;
                         lmap7 = this.lmap;
-                        var var266: Int;
-                        if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
-                            var266 = lmap7.decoGrid[cx + cy * lmap7.wid];
-                        } else {
-                            var266 = 0;
-                        }
+                        var var266: Int = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0);
                         var var268: Int;
                         var268 = var266 & 131072;
                         var var276: Bool;
                         if (var268 == 0) {
                             var lmap8: LevelMap;
                             lmap8 = this.lmap;
-                            var var273: Int;
-                            if (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                                var273 = lmap8.decoGrid[cx + cy * lmap8.wid];
-                            } else {
-                                var273 = 0;
-                            }
+                            var var273: Int = (cx >= 0 && cx < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx + cy * lmap8.wid] : 0);
                             var276 = var273 & 2 == 0;
                         } else {
                             var276 = false;
@@ -450,12 +420,7 @@ class Castle extends BiomeDisp {
                         if (var276) {
                             var lmap9: LevelMap;
                             lmap9 = this.lmap;
-                            var var281: Int;
-                            if (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei) {
-                                var281 = lmap9.decoGrid[cx + cy * lmap9.wid];
-                            } else {
-                                var281 = 0;
-                            }
+                            var var281: Int = (cx >= 0 && cx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[cx + cy * lmap9.wid] : 0);
                             var284 = var281 & 262144 == 0;
                         } else {
                             var284 = false;
@@ -464,12 +429,7 @@ class Castle extends BiomeDisp {
                         if (var284) {
                             var lmap10: LevelMap;
                             lmap10 = this.lmap;
-                            var var289: Int;
-                            if (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei) {
-                                var289 = lmap10.decoGrid[cx + cy * lmap10.wid];
-                            } else {
-                                var289 = 0;
-                            }
+                            var var289: Int = (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[cx + cy * lmap10.wid] : 0);
                             var76 = var289 & 32768 == 0;
                         } else {
                             var76 = false;
@@ -478,12 +438,7 @@ class Castle extends BiomeDisp {
                         if (var76) {
                             var lmap11: LevelMap;
                             lmap11 = this.lmap;
-                            var var296: Int;
-                            if (cx >= 0 && cx < lmap11.wid && cy >= 0 && cy < lmap11.hei) {
-                                var296 = lmap11.decoGrid[cx + cy * lmap11.wid];
-                            } else {
-                                var296 = 0;
-                            }
+                            var var296: Int = (cx >= 0 && cx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[cx + cy * lmap11.wid] : 0);
                             var77 = var296 & 524288 == 0;
                         } else {
                             var77 = false;
@@ -492,12 +447,7 @@ class Castle extends BiomeDisp {
                         if (var77) {
                             var lmap12: LevelMap;
                             lmap12 = this.lmap;
-                            var var303: Int;
-                            if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
-                                var303 = lmap12.decoGrid[cx + cy * lmap12.wid];
-                            } else {
-                                var303 = 0;
-                            }
+                            var var303: Int = (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[cx + cy * lmap12.wid] : 0);
                             var78 = var303 & 16384 == 0;
                         } else {
                             var78 = false;
@@ -568,12 +518,7 @@ class Castle extends BiomeDisp {
                     if (specificJunkName == null || 0 < 0 || !levelSlib.groups.exists(specificJunkName) || (levelSlib.groups.get(specificJunkName) : LibGroup).frames.length <= 0) {
                         throw "Unknown group " + specificJunkName;
                     }
-                    var var371: LibGroup;
-                    if (specificJunkName == null) {
-                        var371 = levelSlib.currentGroup;
-                    } else {
-                        var371 = levelSlib.groups.get(specificJunkName);
-                    }
+                    var var371: LibGroup = (specificJunkName == null ? levelSlib.currentGroup : levelSlib.groups.get(specificJunkName));
                     var frame: Int;
                     frame = (rngRandom == null ? Std.random : rngRandom)(var371.frames.length);
                     var t: h2d.Tile;
@@ -725,12 +670,7 @@ class Castle extends BiomeDisp {
                     lmap5 = this.lmap;
                     var var51: Int;
                     var51 = r.x - 1;
-                    var var58: Int;
-                    if (var51 >= 0 && var51 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                        var58 = lmap5.decoGrid[var51 + cy * lmap5.wid];
-                    } else {
-                        var58 = 0;
-                    }
+                    var var58: Int = (var51 >= 0 && var51 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[var51 + cy * lmap5.wid] : 0);
                     if (var58 & 64 != 0) {
                         validLeft = false;
                     }
@@ -738,12 +678,7 @@ class Castle extends BiomeDisp {
                     lmap2 = this.lmap;
                     var var66: Int;
                     var66 = r.x + r.wid;
-                    var var75: Int;
-                    if (var66 >= 0 && var66 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                        var75 = lmap2.decoGrid[var66 + cy * lmap2.wid];
-                    } else {
-                        var75 = 0;
-                    }
+                    var var75: Int = (var66 >= 0 && var66 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[var66 + cy * lmap2.wid] : 0);
                     if (var75 & 64 != 0) {
                         validRight = false;
                     }
@@ -758,12 +693,7 @@ class Castle extends BiomeDisp {
                     var87 = r.x + i;
                     var var90: Int;
                     var90 = r.y - 1;
-                    var var100: Int;
-                    if (var87 >= 0 && var87 < lmap6.wid && var90 >= 0 && var90 < lmap6.hei) {
-                        var100 = lmap6.decoGrid[var87 + var90 * lmap6.wid];
-                    } else {
-                        var100 = 0;
-                    }
+                    var var100: Int = (var87 >= 0 && var87 < lmap6.wid && var90 >= 0 && var90 < lmap6.hei ? lmap6.decoGrid[var87 + var90 * lmap6.wid] : 0);
                     if (var100 & 128 != 0) {
                         validLeft = false;
                     }
@@ -773,12 +703,7 @@ class Castle extends BiomeDisp {
                     var110 = r.x + i;
                     var var113: Int;
                     var113 = r.y + r.hei;
-                    var var122: Int;
-                    if (var110 >= 0 && var110 < lmap7.wid && var113 >= 0 && var113 < lmap7.hei) {
-                        var122 = lmap7.decoGrid[var110 + var113 * lmap7.wid];
-                    } else {
-                        var122 = 0;
-                    }
+                    var var122: Int = (var110 >= 0 && var110 < lmap7.wid && var113 >= 0 && var113 < lmap7.hei ? lmap7.decoGrid[var110 + var113 * lmap7.wid] : 0);
                     if (var122 & 128 != 0) {
                         validLeft = false;
                     }
@@ -788,12 +713,7 @@ class Castle extends BiomeDisp {
                     var135 = r.x + r.wid - i - 1;
                     var var138: Int;
                     var138 = r.y - 1;
-                    var var146: Int;
-                    if (var135 >= 0 && var135 < lmap3.wid && var138 >= 0 && var138 < lmap3.hei) {
-                        var146 = lmap3.decoGrid[var135 + var138 * lmap3.wid];
-                    } else {
-                        var146 = 0;
-                    }
+                    var var146: Int = (var135 >= 0 && var135 < lmap3.wid && var138 >= 0 && var138 < lmap3.hei ? lmap3.decoGrid[var135 + var138 * lmap3.wid] : 0);
                     if (var146 & 128 != 0) {
                         validRight = false;
                     }
@@ -803,12 +723,7 @@ class Castle extends BiomeDisp {
                     var159 = r.x + r.wid - i - 1;
                     var var162: Int;
                     var162 = r.y + r.hei;
-                    var var170: Int;
-                    if (var159 >= 0 && var159 < lmap4.wid && var162 >= 0 && var162 < lmap4.hei) {
-                        var170 = lmap4.decoGrid[var159 + var162 * lmap4.wid];
-                    } else {
-                        var170 = 0;
-                    }
+                    var var170: Int = (var159 >= 0 && var159 < lmap4.wid && var162 >= 0 && var162 < lmap4.hei ? lmap4.decoGrid[var159 + var162 * lmap4.wid] : 0);
                     if (var170 & 128 != 0) {
                         validRight = false;
                     }
@@ -1024,21 +939,11 @@ class Castle extends BiomeDisp {
 
     public function canAddTorch(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
-        var var25: Int;
-        if (cx >= 0 && cx < lmap2.wid && cy + 2 >= 0 && cy + 2 < lmap2.hei) {
-            var25 = lmap2.decoGrid[cx + (cy + 2) * lmap2.wid];
-        } else {
-            var25 = 0;
-        }
+        var var25: Int = (cx >= 0 && cx < lmap2.wid && cy + 2 >= 0 && cy + 2 < lmap2.hei ? lmap2.decoGrid[cx + (cy + 2) * lmap2.wid] : 0);
         var var11: Bool;
         if (var25 & 512 == 0) {
             var lmap3: LevelMap = this.lmap;
-            var var41: Int;
-            if (cx >= 0 && cx < lmap3.wid && cy + 2 >= 0 && cy + 2 < lmap3.hei) {
-                var41 = lmap3.decoGrid[cx + (cy + 2) * lmap3.wid];
-            } else {
-                var41 = 0;
-            }
+            var var41: Int = (cx >= 0 && cx < lmap3.wid && cy + 2 >= 0 && cy + 2 < lmap3.hei ? lmap3.decoGrid[cx + (cy + 2) * lmap3.wid] : 0);
             var11 = var41 & 2048 == 0;
         } else {
             var11 = false;
@@ -1047,112 +952,57 @@ class Castle extends BiomeDisp {
             return false;
         }
         var lmap7: LevelMap = this.lmap;
-        var var59: Int;
-        if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
-            var59 = lmap7.decoGrid[cx + cy * lmap7.wid];
-        } else {
-            var59 = 0;
-        }
+        var var59: Int = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0);
         if (var59 & 262144 != 0) {
             return false;
         }
         var lmap4: LevelMap = this.lmap;
-        var var75: Int;
-        if (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-            var75 = lmap4.decoGrid[cx + cy * lmap4.wid];
-        } else {
-            var75 = 0;
-        }
+        var var75: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
         if (var75 & 16384 != 0) {
             return false;
         }
         var lmap5: LevelMap = this.lmap;
-        var var91: Int;
-        if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-            var91 = lmap5.decoGrid[cx + cy * lmap5.wid];
-        } else {
-            var91 = 0;
-        }
+        var var91: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
         if (var91 & 2 != 0) {
             return false;
         }
         var lmap6: LevelMap = this.lmap;
-        var var107: Int;
-        if (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-            var107 = lmap6.decoGrid[cx + cy * lmap6.wid];
-        } else {
-            var107 = 0;
-        }
+        var var107: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
         if (var107 & 4194304 != 0) {
             return false;
         }
         var lmap8: LevelMap = this.lmap;
-        var var127: Int;
-        if (cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei) {
-            var127 = lmap8.decoGrid[cx + (cy - 1) * lmap8.wid];
-        } else {
-            var127 = 0;
-        }
+        var var127: Int = (cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei ? lmap8.decoGrid[cx + (cy - 1) * lmap8.wid] : 0);
         if (var127 & 262144 != 0) {
             return false;
         }
         var lmap9: LevelMap = this.lmap;
-        var var147: Int;
-        if (cx >= 0 && cx < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei) {
-            var147 = lmap9.decoGrid[cx + (cy - 1) * lmap9.wid];
-        } else {
-            var147 = 0;
-        }
+        var var147: Int = (cx >= 0 && cx < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei ? lmap9.decoGrid[cx + (cy - 1) * lmap9.wid] : 0);
         if (var147 & 16384 != 0) {
             return false;
         }
         var lmap10: LevelMap = this.lmap;
-        var var167: Int;
-        if (cx >= 0 && cx < lmap10.wid && cy - 1 >= 0 && cy - 1 < lmap10.hei) {
-            var167 = lmap10.decoGrid[cx + (cy - 1) * lmap10.wid];
-        } else {
-            var167 = 0;
-        }
+        var var167: Int = (cx >= 0 && cx < lmap10.wid && cy - 1 >= 0 && cy - 1 < lmap10.hei ? lmap10.decoGrid[cx + (cy - 1) * lmap10.wid] : 0);
         if (var167 & 2 != 0) {
             return false;
         }
         var lmap11: LevelMap = this.lmap;
-        var var187: Int;
-        if (cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei) {
-            var187 = lmap11.decoGrid[cx + (cy - 1) * lmap11.wid];
-        } else {
-            var187 = 0;
-        }
+        var var187: Int = (cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei ? lmap11.decoGrid[cx + (cy - 1) * lmap11.wid] : 0);
         if (var187 & 4194304 != 0) {
             return false;
         }
         var lmap12: LevelMap = this.lmap;
-        var var207: Int;
-        if (cx >= 0 && cx < lmap12.wid && cy - 2 >= 0 && cy - 2 < lmap12.hei) {
-            var207 = lmap12.decoGrid[cx + (cy - 2) * lmap12.wid];
-        } else {
-            var207 = 0;
-        }
+        var var207: Int = (cx >= 0 && cx < lmap12.wid && cy - 2 >= 0 && cy - 2 < lmap12.hei ? lmap12.decoGrid[cx + (cy - 2) * lmap12.wid] : 0);
         if (var207 & 262144 != 0) {
             return false;
         }
         var lmap13: LevelMap = this.lmap;
-        var var227: Int;
-        if (cx >= 0 && cx < lmap13.wid && cy - 2 >= 0 && cy - 2 < lmap13.hei) {
-            var227 = lmap13.decoGrid[cx + (cy - 2) * lmap13.wid];
-        } else {
-            var227 = 0;
-        }
+        var var227: Int = (cx >= 0 && cx < lmap13.wid && cy - 2 >= 0 && cy - 2 < lmap13.hei ? lmap13.decoGrid[cx + (cy - 2) * lmap13.wid] : 0);
         if (var227 & 16384 != 0) {
             return false;
         }
         var lmap14: LevelMap = this.lmap;
-        var var247: Int;
-        if (cx >= 0 && cx < lmap14.wid && cy - 2 >= 0 && cy - 2 < lmap14.hei) {
-            var247 = lmap14.decoGrid[cx + (cy - 2) * lmap14.wid];
-        } else {
-            var247 = 0;
-        }
+        var var247: Int = (cx >= 0 && cx < lmap14.wid && cy - 2 >= 0 && cy - 2 < lmap14.hei ? lmap14.decoGrid[cx + (cy - 2) * lmap14.wid] : 0);
         if (var247 & 2 != 0) {
             return false;
         }
@@ -1177,12 +1027,7 @@ class Castle extends BiomeDisp {
             if (var100 == null || 0 < 0 || !levelSlib.groups.exists(var100) || (levelSlib.groups.get(var100) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + var100;
             }
-            var var107: LibGroup;
-            if (var100 == null) {
-                var107 = levelSlib.currentGroup;
-            } else {
-                var107 = levelSlib.groups.get(var100);
-            }
+            var var107: LibGroup = (var100 == null ? levelSlib.currentGroup : levelSlib.groups.get(var100));
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)(var107.frames.length);
             var px: Int = posX * 24;
             tile = this.level.slib.getTile("alcove" + _postFix, frame, 0.0, 1.0, null);

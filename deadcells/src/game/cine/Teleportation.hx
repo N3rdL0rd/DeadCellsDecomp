@@ -55,12 +55,7 @@ class Teleportation extends GameCinematic {
         } else {
             var tw3: Tweenie = curLevelViewport2.tw;
             var var37: (Void -> Dynamic) = () -> curLevelViewport2.zoom;
-            var var38: (Void -> Float);
-            if (var37 == null) {
-                var38 = null;
-            } else {
-                var38 = () -> cast(var37(), Float);
-            }
+            var var38: (Void -> Float) = (var37 == null ? null : () -> cast(var37(), Float));
             var var39: ((Dynamic) -> Void) = (var1) -> curLevelViewport2.set_zoom(cast(var1, Float));
             var var40: ((Float) -> Void);
             var40 = var39;
@@ -77,12 +72,7 @@ class Teleportation extends GameCinematic {
     
         };
         }
-        var var119: ((Float) -> Void);
-        if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
-            var119 = null;
-        } else {
-            var119 = (_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float);
-        }
+        var var119: ((Float) -> Void) = (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null ? null : (_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float));
         var _tween: Tween = curLevelTw.create_(var117, var119, cast 0, 4.0, null, (ds + 0.4) * 1000.0);
         var audioTmp1 = Audio.ME;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -183,12 +173,7 @@ class Teleportation extends GameCinematic {
                     tw4 = curLevelViewport3.tw;
                     var var152: (Void -> Dynamic);
                     var152 = () -> curLevelViewport3.zoom;
-                    var var153: (Void -> Float);
-                    if (var152 == null) {
-                        var153 = null;
-                    } else {
-                        var153 = () -> cast(var152(), Float);
-                    }
+                    var var153: (Void -> Float) = (var152 == null ? null : () -> cast(var152(), Float));
                     var var154: ((Dynamic) -> Void);
                     var154 = (var1) -> curLevelViewport3.set_zoom(cast(var1, Float));
                     var var155: ((Float) -> Void);

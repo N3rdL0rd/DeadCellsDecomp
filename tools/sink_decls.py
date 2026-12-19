@@ -17,6 +17,7 @@ import argparse, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import variants as V
 
+MERGE_INIT = True
 BARE = re.compile(r'[ \t]*var (\w+): ([^\n]*);[ \t]*\n')
 
 
@@ -78,6 +79,7 @@ def sink_body(body: str) -> tuple[str, int]:
         return full[ls:e if e >= 0 else len(full)]
 
     inserts: list[tuple[int, int, str]] = []
+    merges: list[tuple[int, int, str]] = []
     top_back: list[tuple[str, str]] = []
     count = 0
     for name, typ in decls:
@@ -119,11 +121,21 @@ def sink_body(body: str) -> tuple[str, int]:
         if _indent(line_text(ls)) != stmt_indent or ls < after:
             top_back.append((name, typ))
             continue
-        inserts.append((ls, len(inserts), ' ' * stmt_indent + f'var {name}: {typ};\n'))
+        # `x = expr;` as the first statement in the declaring block: declare it right there
+        le = full.find('\n', ls)
+        line = full[ls:le if le >= 0 else len(full)]
+        am = re.match(r'([ \t]*)' + re.escape(name) + r' = (.+);$', line)
+        if MERGE_INIT and am and len(first) == len(common) and ls == line_start(occ[0]) and occ[0] == ls + len(am.group(1)):
+            merges.append((ls, le if le >= 0 else len(full), f'{am.group(1)}var {name}: {typ} = {am.group(2)};'))
+        else:
+            inserts.append((ls, len(inserts), ' ' * stmt_indent + f'var {name}: {typ};\n'))
         count += 1
+    # one descending pass: positions refer to `full`, so later edits go first.
+    # at equal start a merge (line replacement) is applied before inserts, which then land above it.
+    edits = [(m[0], 0, 0, m[1], m[2]) for m in merges] + [(i[0], 1, -i[1], i[0], i[2]) for i in inserts]
     out = full
-    for ls, _, text in sorted(inserts, key=lambda x: (-x[0], -x[1])):
-        out = out[:ls] + text + out[ls:]
+    for start, _, _, end, text in sorted(edits, key=lambda e: (-e[0], e[1], e[2])):
+        out = out[:start] + text + out[end:]
     if top_back:
         ind = body[len(head):len(head) + _indent(body[len(head):])] if False else ''
         first_line = body[len(head):body.find('\n', len(head))] if '\n' in body[len(head):] else ''
@@ -131,6 +143,111 @@ def sink_body(body: str) -> tuple[str, int]:
         hoist = ''.join(f'{ind}var {n}: {t};\n' for n, t in top_back)
         out = out[:off] + hoist + out[off:]
     return out, count
+
+
+_BARE_ANY = re.compile(r'^([ \t]*)var (\w+): ([^\n=]*);[ \t]*\n', re.M)
+
+
+def merge_body(body: str) -> tuple[str, int]:
+    """`var x: T;` + the next statement `x = e;` in the same block  ->  `var x: T = e;`."""
+    pairs = sorted(_blocks(body))
+
+    def chain(p: int):
+        return tuple(pr for pr in pairs if pr[0] < p < pr[1])
+
+    edits, n = [], 0
+    for m in _BARE_ANY.finditer(body):
+        indent, name, typ = m.group(1), m.group(2), m.group(3)
+        occ = re.search(r'\b' + re.escape(name) + r'\b', body[m.end():])
+        if not occ:
+            continue
+        p = m.end() + occ.start()
+        ls = body.rfind('\n', 0, p) + 1
+        le = body.find('\n', p)
+        line = body[ls:le if le >= 0 else len(body)]
+        am = re.match(r'([ \t]*)' + re.escape(name) + r' = (.+);$', line)
+        if not am or am.group(1) != indent or p != ls + len(indent):
+            continue
+        if chain(m.start()) != chain(p):
+            continue
+        edits.append((m.start(), m.end(), ''))
+        edits.append((ls, le, f'{indent}var {name}: {typ} = {am.group(2)};'))
+        n += 1
+    for a, b, text in sorted(edits, reverse=True):
+        body = body[:a] + text + body[b:]
+    return body, n
+
+
+def process_merge(text: str) -> tuple[str, int]:
+    src = V.Source(text)
+    edits, total = [], 0
+    for cls in src.classes:
+        for m in cls.methods:
+            body = text[m.body_start:m.end]
+            nb, n = merge_body(body)
+            if n:
+                edits.append((m.body_start, m.end, nb))
+                total += n
+    for a, b, nb in sorted(edits, reverse=True):
+        text = text[:a] + nb + text[b:]
+    return text, total
+
+
+_TERN = re.compile(
+    r'^(?P<i>[ \t]*)if \((?P<c>[^\n]+)\) \{\n'
+    r'(?P=i)    (?P<n>\w+) = (?P<a>[^\n]+);\n'
+    r'(?P=i)\} else \{\n'
+    r'(?P=i)    (?P=n) = (?P<b>[^\n]+);\n'
+    r'(?P=i)\}\n', re.M)
+
+
+def ternary_body(body: str) -> tuple[str, int]:
+    """`var x: T;` + `if (c) { x = a; } else { x = b; }`  ->  `var x: T = (c ? a : b);`
+
+    The original wrote `var x = c ? a : b`, which allocates x before the condition's temporaries."""
+    edits, n = [], 0
+    for m in _TERN.finditer(body):
+        indent, name = m.group('i'), m.group('n')
+        # the declaration must sit in the run of declaration lines directly above the `if`
+        pos, decl = m.start(), None
+        while True:
+            prev_end = pos - 1
+            if prev_end < 0:
+                break
+            ps = body.rfind('\n', 0, prev_end) + 1
+            line = body[ps:pos]
+            dm = re.match(r'([ \t]*)var (\w+): ([^\n=]*);[ \t]*\n$', line)
+            if dm and dm.group(1) == indent:
+                if dm.group(2) == name:
+                    decl = (ps, pos, dm.group(3))
+                    break
+            elif not re.match(re.escape(indent) + r'var \w+: [^\n]*;[ \t]*\n$', line):
+                break
+            pos = ps
+        if not decl or re.search(r'\b' + re.escape(name) + r'\b', m.group('c')):
+            continue
+        cond = m.group('c')
+        edits.append((decl[0], decl[1], ''))
+        edits.append((m.start(), m.end(), f"{indent}var {name}: {decl[2]} = ({cond} ? {m.group('a')} : {m.group('b')});\n"))
+        n += 1
+    for a, b, text in sorted(edits, reverse=True):
+        body = body[:a] + text + body[b:]
+    return body, n
+
+
+def process_ternary(text: str) -> tuple[str, int]:
+    src = V.Source(text)
+    edits, total = [], 0
+    for cls in src.classes:
+        for m in cls.methods:
+            body = text[m.body_start:m.end]
+            nb, n = ternary_body(body)
+            if n:
+                edits.append((m.body_start, m.end, nb))
+                total += n
+    for a, b, nb in sorted(edits, reverse=True):
+        text = text[:a] + nb + text[b:]
+    return text, total
 
 
 def process_text(text: str, only: set[str] | None = None) -> tuple[str, int]:
@@ -154,11 +271,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
     ap.add_argument('--methods', default='')
+    ap.add_argument('--merge-only', action='store_true', help='only merge `var x: T;` + `x = e;` pairs')
+    ap.add_argument('--ternary', action='store_true', help='turn declaration + two-branch assignment into a ternary initializer')
     a = ap.parse_args()
     only = set(a.methods.split(',')) if a.methods else None
     for f in a.files:
         p = pathlib.Path(f)
-        new, n = process_text(p.read_text(), only)
+        new, n = (process_ternary(p.read_text()) if a.ternary else process_merge(p.read_text()) if a.merge_only else process_text(p.read_text(), only))
         if n:
             p.write_text(new)
         print(f'{p}: moved {n} declarations')

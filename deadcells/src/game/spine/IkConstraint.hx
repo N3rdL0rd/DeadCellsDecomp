@@ -341,12 +341,7 @@ class IkConstraint implements spine.Constraint {
                     r0 = q / c2;
                     var r1: Float;
                     r1 = c / q;
-                    var r: Float;
-                    if (Math.abs(r0) < Math.abs(r1)) {
-                        r = r0;
-                    } else {
-                        r = r1;
-                    }
+                    var r: Float = (Math.abs(r0) < Math.abs(r1) ? r0 : r1);
                     if (dd >= r * r) {
                         y = Math.sqrt(dd - r * r) * bendDir;
                         a1 = ta - Math.atan2(y, r);

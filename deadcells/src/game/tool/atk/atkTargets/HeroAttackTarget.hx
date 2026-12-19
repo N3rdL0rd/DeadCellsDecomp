@@ -107,12 +107,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             if (var42 != String) {
                                 var122 = 0.0;
                             } else {
-                                var var33: String;
-                                if (propsPrct2 == null) {
-                                    var33 = null;
-                                } else {
-                                    var33 = Std.string(propsPrct2);
-                                }
+                                var var33: String = (propsPrct2 == null ? null : Std.string(propsPrct2));
                                 var122 = cast(Std.parseInt("0x" + var33.substr(1, 999)), Int);
                             }
                         } else {
@@ -133,12 +128,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var var161: Float;
                                     var161 = var138 * var144;
-                                    var var174: Float;
-                                    if (Type.typeof(var45[0]) == Type.ValueType.TInt) {
-                                        var174 = Std.int((var161 > 0.0 ? var161 + 0.5 : (var161 < 0.0 ? var161 - 0.5 : 0.0)));
-                                    } else {
-                                        var174 = var161;
-                                    }
+                                    var var174: Float = (Type.typeof(var45[0]) == Type.ValueType.TInt ? Std.int((var161 > 0.0 ? var161 + 0.5 : (var161 < 0.0 ? var161 - 0.5 : 0.0))) : var161);
                                     var122 = var174;
                                 } else {
                                     var122 = var45[0];
@@ -237,12 +227,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             if (var312 != String) {
                                 var304 = 0.0;
                             } else {
-                                var var58: String;
-                                if (propsPrct22 == null) {
-                                    var58 = null;
-                                } else {
-                                    var58 = Std.string(propsPrct22);
-                                }
+                                var var58: String = (propsPrct22 == null ? null : Std.string(propsPrct22));
                                 var304 = cast(Std.parseInt("0x" + var58.substr(1, 999)), Int);
                             }
                         } else {
@@ -263,12 +248,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var var356: Float;
                                     var356 = var329 * var338;
-                                    var var372: Float;
-                                    if (Type.typeof(var316[0]) == Type.ValueType.TInt) {
-                                        var372 = Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0)));
-                                    } else {
-                                        var372 = var356;
-                                    }
+                                    var var372: Float = (Type.typeof(var316[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356);
                                     var304 = var372;
                                 } else {
                                     var304 = var316[0];
@@ -367,12 +347,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                             if (var511 != String) {
                                 var503 = 0.0;
                             } else {
-                                var var61: String;
-                                if (propsPrct23 == null) {
-                                    var61 = null;
-                                } else {
-                                    var61 = Std.string(propsPrct23);
-                                }
+                                var var61: String = (propsPrct23 == null ? null : Std.string(propsPrct23));
                                 var503 = cast(Std.parseInt("0x" + var61.substr(1, 999)), Int);
                             }
                         } else {
@@ -393,12 +368,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var var555: Float;
                                     var555 = var528 * var537;
-                                    var var571: Float;
-                                    if (Type.typeof(var515[0]) == Type.ValueType.TInt) {
-                                        var571 = Std.int((var555 > 0.0 ? var555 + 0.5 : (var555 < 0.0 ? var555 - 0.5 : 0.0)));
-                                    } else {
-                                        var571 = var555;
-                                    }
+                                    var var571: Float = (Type.typeof(var515[0]) == Type.ValueType.TInt ? Std.int((var555 > 0.0 ? var555 + 0.5 : (var555 < 0.0 ? var555 - 0.5 : 0.0))) : var555);
                                     var503 = var571;
                                 } else {
                                     var503 = var515[0];
@@ -437,19 +407,9 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         if (this.parent.affects[53].length > 0) {
             reduce += cast((cast Data.affix.byId.get("DeployedResist") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
         }
-        var var47: Entity;
-        if (atk.carrier != null) {
-            var47 = atk.carrier;
-        } else {
-            var47 = atk.source;
-        }
+        var var47: Entity = (atk.carrier != null ? atk.carrier : atk.source);
         if (var47 != null) {
-            var var49: Entity;
-            if (atk.carrier != null) {
-                var49 = atk.carrier;
-            } else {
-                var49 = atk.source;
-            }
+            var var49: Entity = (atk.carrier != null ? atk.carrier : atk.source);
             if (Std.is(var49, en.Bullet)) {
                 var inventory2: tool.Inventory;
                 inventory2 = this.parent.inventory;
@@ -513,12 +473,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 reduce += cast((cast Data.affix.byId.get("BulletArmor") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float) * n;
             }
         }
-        var var33: Float;
-        if (reduce > 0.3) {
-            var33 = 0.3;
-        } else {
-            var33 = reduce;
-        }
+        var var33: Float = (reduce > 0.3 ? 0.3 : reduce);
         var var106: Float = dmgReduceMul * (1.0 - var33);
         dmgReduceMul = var106;
         if (this.parent.affects[117].length > 0) {
@@ -698,20 +653,10 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 survivalTier3 = parent4.survivalTier;
                 var tacticTier3: Int;
                 tacticTier3 = parent4.tacticTier;
-                var var43: Int;
-                if (tacticTier3 < survivalTier3) {
-                    var43 = survivalTier3;
-                } else {
-                    var43 = tacticTier3;
-                }
+                var var43: Int = (tacticTier3 < survivalTier3 ? survivalTier3 : tacticTier3);
                 var var156: Float;
                 var156 = cast(propsDuration2, Float);
-                var var45: Int;
-                if (var43 < brutalityTier3) {
-                    var45 = brutalityTier3;
-                } else {
-                    var45 = var43;
-                }
+                var var45: Int = (var43 < brutalityTier3 ? brutalityTier3 : var43);
                 var scaleHeroValueToTier2: Float;
                 scaleHeroValueToTier2 = Const.scaleHeroValueToTier(propsDps2, var45);
                 atkSource.setAffectS(90, var156, scaleHeroValueToTier2, null);

@@ -670,12 +670,7 @@ class Tornado extends Power {
         var map2: LevelMap = this.owner._level.map;
         var var158: Int = Std.int(this.curX / 24.0);
         var var165: Int = Std.int((this.curY - 5.0) / 24.0) + 1;
-        var var35: Bool;
-        if (var158 >= 0 && var158 < map2.wid && var165 >= 0 && var165 < map2.hei) {
-            var35 = map2.collisions[var158 + var165 * map2.wid] & 1 != 0;
-        } else {
-            var35 = true;
-        }
+        var var35: Bool = (var158 >= 0 && var158 < map2.wid && var165 >= 0 && var165 < map2.hei ? map2.collisions[var158 + var165 * map2.wid] & 1 != 0 : true);
         if (!var35) {
             this.onGround = false;
         }
@@ -2566,12 +2561,7 @@ class Tornado extends Power {
                                     if (var87 != String) {
                                         var1979 = 0.0;
                                     } else {
-                                        var var2098: String;
-                                        if (propsDps == null) {
-                                            var2098 = null;
-                                        } else {
-                                            var2098 = Std.string(propsDps);
-                                        }
+                                        var var2098: String = (propsDps == null ? null : Std.string(propsDps));
                                         var25 = var2098.substr(1, 999);
                                         var1979 = cast(Std.parseInt("0x" + var25), Int);
                                     }
@@ -2599,12 +2589,7 @@ class Tornado extends Power {
                                             typeof3 = Type.typeof(var90[0]);
                                             var var92: Type.ValueType;
                                             var92 = Type.ValueType.TInt;
-                                            var var2037: Float;
-                                            if (typeof3 == var92) {
-                                                var2037 = Std.int((var2024 > 0.0 ? var2024 + 0.5 : (var2024 < 0.0 ? var2024 - 0.5 : 0.0)));
-                                            } else {
-                                                var2037 = var2024;
-                                            }
+                                            var var2037: Float = (typeof3 == var92 ? Std.int((var2024 > 0.0 ? var2024 + 0.5 : (var2024 < 0.0 ? var2024 - 0.5 : 0.0))) : var2024);
                                             var1979 = var2037;
                                         } else {
                                             var1979 = var90[0];

@@ -29,12 +29,7 @@ class TimedShooter extends en.LevelTrap {
         this.end = new tool.CPoint(this.cx, this.cy);
         var limit: Int = 30;
         while (true) {
-            var var16: LevelMap;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.map;
-            }
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
             var endCx: Int = this.end.cx;
             var endCy: Int = this.end.cy;
             if (endCx < 0 || endCx >= var16.wid || endCy < 0 || endCy >= var16.hei || var16.collisions[endCx + endCy * var16.wid] & 1 != 0) {

@@ -82,12 +82,7 @@ class BossRushZone extends BiomeDisp {
                 lmap2 = this.lmap;
                 var var56: Int;
                 var56 = z.ymin - 1;
-                var var63: Int;
-                if (x >= 0 && x < lmap2.wid && var56 >= 0 && var56 < lmap2.hei) {
-                    var63 = lmap2.decoGrid[x + var56 * lmap2.wid];
-                } else {
-                    var63 = 0;
-                }
+                var var63: Int = (x >= 0 && x < lmap2.wid && var56 >= 0 && var56 < lmap2.hei ? lmap2.decoGrid[x + var56 * lmap2.wid] : 0);
                 var12 = var63 & 128 != 0;
             } else {
                 var12 = true;
@@ -104,12 +99,7 @@ class BossRushZone extends BiomeDisp {
                     var var20: SpotFlags;
                     var20 = lmap4.fastSpots[var74];
                     if (var20 != null) {
-                        var var79: Int;
-                        if (31 < 17) {
-                            var79 = var20.high;
-                        } else {
-                            var79 = var20.low;
-                        }
+                        var var79: Int = (31 < 17 ? var20.high : var20.low);
                         var19 = var79 & 1 << 17 != 0;
                     } else {
                         var19 = false;
@@ -140,24 +130,14 @@ class BossRushZone extends BiomeDisp {
                 lmap5 = this.lmap;
                 var var105: Int;
                 var105 = z.ymin - 1;
-                var var115: Int;
-                if (x >= 0 && x < lmap5.wid && var105 >= 0 && var105 < lmap5.hei) {
-                    var115 = lmap5.decoGrid[x + var105 * lmap5.wid];
-                } else {
-                    var115 = 0;
-                }
+                var var115: Int = (x >= 0 && x < lmap5.wid && var105 >= 0 && var105 < lmap5.hei ? lmap5.decoGrid[x + var105 * lmap5.wid] : 0);
                 var var27: Bool;
                 if (var115 & 64 != 0) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     var var124: Int;
                     var124 = z.ymin - 2;
-                    var var133: Int;
-                    if (x >= 0 && x < lmap3.wid && var124 >= 0 && var124 < lmap3.hei) {
-                        var133 = lmap3.decoGrid[x + var124 * lmap3.wid];
-                    } else {
-                        var133 = 0;
-                    }
+                    var var133: Int = (x >= 0 && x < lmap3.wid && var124 >= 0 && var124 < lmap3.hei ? lmap3.decoGrid[x + var124 * lmap3.wid] : 0);
                     var27 = var133 & 64 == 0;
                 } else {
                     var27 = true;

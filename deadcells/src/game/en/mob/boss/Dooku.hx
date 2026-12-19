@@ -168,12 +168,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var13 = null;
         } else {
-            var var14: LevelMap;
-            if (this._level == null) {
-                var14 = null;
-            } else {
-                var14 = this._level.map;
-            }
+            var var14: LevelMap = (this._level == null ? null : this._level.map);
             var13 = var14.getRoomAt(this.cx, this.cy);
         }
         var middleM: Marker = var13.getMarker("CustomSpot", "middle", false);
@@ -182,12 +177,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var60 = null;
             } else {
-                var var62: LevelMap;
-                if (this._level == null) {
-                    var62 = null;
-                } else {
-                    var62 = this._level.map;
-                }
+                var var62: LevelMap = (this._level == null ? null : this._level.map);
                 var60 = var62.getRoomAt(this.cx, this.cy);
             }
             var var68: Int = var60.x + middleM.cx;
@@ -195,12 +185,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var70 = null;
             } else {
-                var var72: LevelMap;
-                if (this._level == null) {
-                    var72 = null;
-                } else {
-                    var72 = this._level.map;
-                }
+                var var72: LevelMap = (this._level == null ? null : this._level.map);
                 var70 = var72.getRoomAt(this.cx, this.cy);
             }
             this.roomMiddle = new tool.CPoint(var68, var70.y + middleM.cy);
@@ -238,12 +223,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var131 = null;
         } else {
-            var var133: LevelMap;
-            if (this._level == null) {
-                var133 = null;
-            } else {
-                var133 = this._level.map;
-            }
+            var var133: LevelMap = (this._level == null ? null : this._level.map);
             var131 = var133.getRoomAt(this.cx, this.cy);
         }
         var battleZone: Marker = var131.getMarker("CustomSpot", "battleZone", false);
@@ -255,12 +235,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var164 = null;
             } else {
-                var var166: LevelMap;
-                if (this._level == null) {
-                    var166 = null;
-                } else {
-                    var166 = this._level.map;
-                }
+                var var166: LevelMap = (this._level == null ? null : this._level.map);
                 var164 = var166.getRoomAt(this.cx, this.cy);
             }
             this.battleZoneLeftX = (var164.x + battleZone.cx : Float);
@@ -268,12 +243,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var175 = null;
             } else {
-                var var177: LevelMap;
-                if (this._level == null) {
-                    var177 = null;
-                } else {
-                    var177 = this._level.map;
-                }
+                var var177: LevelMap = (this._level == null ? null : this._level.map);
                 var175 = var177.getRoomAt(this.cx, this.cy);
             }
             this.battleZoneGroundY = (var175.y + battleZone.cy + battleZone.height - 1 : Float);
@@ -634,12 +604,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var143 <= 5.0) {
             var gameHero: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var177: Int;
-            if (gameHero == null) {
-                var177 = this.dir;
-            } else {
-                var177 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var177: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var194: Float = Math.random() * 0.19999999999999996;
             gameHero3.bump(var177 * (1.0 + var194), -(0.2 + Math.random() * 0.3), null);
         }
@@ -667,12 +632,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-                var var42: Int;
-                if (e == null) {
-                    var42 = this.dir;
-                } else {
-                    var42 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var42: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 e.openAndUnlock(-var42);
             }
         } else {
@@ -1328,15 +1288,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk8.dynOnAttackAnim = () -> {};
         atk8.dynOnChargeComplete = function(): Void { __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8)); };
         var var46: ((Float) -> Int) = (this_) -> {
-        var var6: Float;
         var var3: en.mob.boss.Dooku = this;
         var var4: Float = inf6.lockAiAfter;
         var bossLevel2: Int = this.bossLevel;
-        if (bossLevel2 >= 3) {
-            var6 = this.speedMultiplier;
-        } else {
-            var6 = 1.0;
-        }
+        var var6: Float = (bossLevel2 >= 3 ? this.speedMultiplier : 1.0);
         var4 *= var6;
         var3.resetAndWait(var4);
         if (this.grabbedHero != null) {
@@ -3164,12 +3119,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29179(arg0: __ClosureCtx_14596): Void {
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14596.Ctx(__param, _): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14596.Ctx(__param, _): __param; }).spr.alpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (gc) -> (switch (arg0) { case __ClosureCtx_14596.Ctx(__param, _): __param; }).spr.alpha = cast(gc, Float);
         var var7: ((Float) -> Void);
         var7 = var6;
@@ -3191,12 +3141,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).dir = var39;
         (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).spr.get_anim().play("atkCoatLoop", null, null).loop(null);
         var dir2: Int = (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).dir;
-        var shootAng: Float;
-        if (dir2 == -1) {
-            shootAng = Math.PI;
-        } else {
-            shootAng = 0.0;
-        }
+        var shootAng: Float = (dir2 == -1 ? Math.PI : 0.0);
         var speed: Null<Float> = (switch (inf) { case __ClosureCtx_14610.Ctx(__param, _, _): __param; }).props.speed;
         var delay: Float;
         var spawnSpeed: Null<Float> = (switch (inf) { case __ClosureCtx_14610.Ctx(__param, _, _): __param; }).props.delay;
@@ -3250,12 +3195,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var18.resetAndWait(var3);
     };
         var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).bossRushModifiers;
-        var var79: Float;
-        if (bossRushModifiers2.enabled) {
-            var79 = (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).bossRushModifiers.fireBallAdditionalDelay;
-        } else {
-            var79 = 0.0;
-        }
+        var var79: Float = (bossRushModifiers2.enabled ? (switch (inf) { case __ClosureCtx_14610.Ctx(_, _, __param): __param; }).bossRushModifiers.fireBallAdditionalDelay : 0.0);
         delayer2.addS("shootBall", var75, maxDelay + var79);
     }
 
@@ -3355,12 +3295,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 tw2 = (switch (arg0) { case __ClosureCtx_14616.Ctx(__param, _, _, _, _, _): __param; }).tw;
                 var var49: (Void -> Dynamic);
                 var49 = () -> b.dx;
-                var var50: (Void -> Float);
-                if (var49 == null) {
-                    var50 = null;
-                } else {
-                    var50 = () -> cast(var49(), Float);
-                }
+                var var50: (Void -> Float) = (var49 == null ? null : () -> cast(var49(), Float));
                 var var51: ((Dynamic) -> Void);
                 var51 = (_setV) -> b.dx = cast(_setV, Float);
                 var var52: ((Float) -> Void);
@@ -3394,12 +3329,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var17: en.mob.boss.Dooku = (switch (arg0) { case __ClosureCtx_14619.Ctx(__param, _): __param; });
         var var3: Float = (switch (arg0) { case __ClosureCtx_14619.Ctx(_, __param): __param; });
         var bossLevel2: Int = (switch (arg0) { case __ClosureCtx_14619.Ctx(__param, _): __param; }).bossLevel;
-        var var9: Float;
-        if (bossLevel2 >= 3) {
-            var9 = (switch (arg0) { case __ClosureCtx_14619.Ctx(__param, _): __param; }).speedMultiplier;
-        } else {
-            var9 = 1.0;
-        }
+        var var9: Float = (bossLevel2 >= 3 ? (switch (arg0) { case __ClosureCtx_14619.Ctx(__param, _): __param; }).speedMultiplier : 1.0);
         var3 *= var9;
         var17.resetAndWait(var3);
     }
@@ -3474,12 +3404,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14621.Ctx(_, _, __param): __param; }).playChargeSfx(null, null, false, 0.0, null);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
         var var11: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha;
-        var var12: (Void -> Float);
-        if (var11 == null) {
-            var12 = null;
-        } else {
-            var12 = () -> cast(var11(), Float);
-        }
+        var var12: (Void -> Float) = (var11 == null ? null : () -> cast(var11(), Float));
         var var13: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float);
         var var14: ((Float) -> Void);
         var14 = var13;
@@ -3495,12 +3420,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static function __anon_29214(arg0: __ClosureCtx_14621, inf: Float): Void {
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
         var var5: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha;
-        var var6: (Void -> Float);
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float);
         var var8: ((Float) -> Void);
         var8 = var7;
@@ -3532,12 +3452,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         FlashLight.create((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; })._level, ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).hei * 0.5, 16777215, 432.0, cast 4, (switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).charge, null);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
         var var28: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha;
-        var var29: (Void -> Float);
-        if (var28 == null) {
-            var29 = null;
-        } else {
-            var29 = () -> cast(var28(), Float);
-        }
+        var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
         var var30: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).spr.alpha = cast(inf, Float);
         var var31: ((Float) -> Void);
         var31 = var30;
@@ -3606,15 +3521,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             delayer2.addS(var50, var31, cast(shootAngInfProps.delay, Float) * (i + 1));
         }
         (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).delayer.addS("shootExploBall", function() {
-        var var6: Float;
         var var2: en.mob.boss.Dooku = (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; });
         var var3: Float = (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).shootAngInf.lockAiAfter;
         var bossLevel2: Int = (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).bossLevel;
-        if (bossLevel2 >= 3) {
-            var6 = (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).speedMultiplier;
-        } else {
-            var6 = 1.0;
-        }
+        var var6: Float = (bossLevel2 >= 3 ? (switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).speedMultiplier : 1.0);
         var3 *= var6;
         var2.resetAndWait(var3);
     }, cast((switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).shootAngInf.props.delay, Float) * (cast((switch (arg0) { case __ClosureCtx_14614.Ctx(__param, _): __param; }).shootAngInf.props.count, Int) + 3));
@@ -3643,12 +3553,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var20 += (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cx;
                 var44 = Std.int(var20);
             }
-            var var55: Int;
-            if ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).battleZoneGroundY != null) {
-                var55 = Std.int(cast((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).battleZoneGroundY, Float));
-            } else {
-                var55 = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cy;
-            }
+            var var55: Int = ((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).battleZoneGroundY != null ? Std.int(cast((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).battleZoneGroundY, Float)) : (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).cy);
             (new en.DookuGroundPillar((switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }), "pillar", var44, var55, cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.height, Float), cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.width, Float), cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.delay, Float))).init();
             baseWidPos += cast((switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).props.distance, Float);
         }
@@ -3671,12 +3576,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14637.Ctx(__param, _, _): __param; }).grabAtkFx = fx2.playDookuAnim(sbDookuFx2, "fxAtkSoulDrain", var45 * 24.0, var52 * 24.0, dir2, true, 1000, 1.0, castSpeed);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14637.Ctx(__param, _, _): __param; }).tw;
         var var27: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14637.Ctx(__param, _, _): __param; }).grabAtkFx.a;
-        var var28: (Void -> Float);
-        if (var27 == null) {
-            var28 = null;
-        } else {
-            var28 = () -> cast(var27(), Float);
-        }
+        var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
         var var29: ((Dynamic) -> Void) = (atk) -> (switch (arg0) { case __ClosureCtx_14637.Ctx(__param, _, _): __param; }).grabAtkFx.a = cast(atk, Float);
         var var30: ((Float) -> Void);
         var30 = var29;
@@ -3694,12 +3594,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).tw;
         var var7: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a;
-        var var8: (Void -> Float);
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (inf) -> (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).grabAtkFx.a = cast(inf, Float);
         var var10: ((Float) -> Void);
         var10 = var9;
@@ -3716,12 +3611,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var60: en.mob.boss.Dooku = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; });
         var var12: Float = (switch (arg0) { case __ClosureCtx_14621.Ctx(_, __param, _): __param; }).lockAiAfter;
         var bossLevel2: Int = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).bossLevel;
-        var var63: Float;
-        if (bossLevel2 >= 3) {
-            var63 = (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).speedMultiplier;
-        } else {
-            var63 = 1.0;
-        }
+        var var63: Float = (bossLevel2 >= 3 ? (switch (arg0) { case __ClosureCtx_14621.Ctx(__param, _, _): __param; }).speedMultiplier : 1.0);
         var12 *= var63;
         var60.resetAndWait(var12);
     }
@@ -3779,12 +3669,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var100: en.mob.boss.Dooku = (switch (comboAttack) { case __ClosureCtx_14651.Ctx(_, _, __param): __param; });
             var10 = (switch (comboAttack) { case __ClosureCtx_14651.Ctx(_, __param, _): __param; }).lockAiAfter;
             var bossLevel2: Int = (switch (comboAttack) { case __ClosureCtx_14651.Ctx(_, _, __param): __param; }).bossLevel;
-            var var106: Float;
-            if (bossLevel2 >= 3) {
-                var106 = (switch (comboAttack) { case __ClosureCtx_14651.Ctx(_, _, __param): __param; }).speedMultiplier;
-            } else {
-                var106 = 1.0;
-            }
+            var var106: Float = (bossLevel2 >= 3 ? (switch (comboAttack) { case __ClosureCtx_14651.Ctx(_, _, __param): __param; }).speedMultiplier : 1.0);
             var10 *= var106;
             var100.resetAndWait(var10, true);
         }

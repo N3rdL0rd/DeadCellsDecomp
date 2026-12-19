@@ -126,24 +126,14 @@ class BibleBullet extends en.Bullet {
         var propsCount: Int = cast(this.itemInf.props.count, Int);
         var atk2: tool.atk.AttackData = this.atk;
         var dmgMultiplier2: Float = atk2.dmgMultiplier;
-        var var21: Int;
-        if (hitCount2 < propsCount) {
-            var21 = hitCount2;
-        } else {
-            var21 = propsCount;
-        }
+        var var21: Int = (hitCount2 < propsCount ? hitCount2 : propsCount);
         atk2.dmgMultiplier = dmgMultiplier2 + var21 * cast(this.itemInf.props.buff, Float);
         if (cast(this.itemInf.props.count, Int) >= this.hitCount) {
             this.rotSpeed *= cast(this.itemInf.props.prct, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(52428800);
-            var var66: Float;
-            if (get2 == null) {
-                var66 = 0.0;
-            } else {
-                var66 = get2.frames;
-            }
+            var var66: Float = (get2 == null ? 0.0 : get2.frames);
             cd2._setF(52428800, (var66 / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
         }
     }
@@ -279,12 +269,7 @@ class BibleBullet extends en.Bullet {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var15 = false;
             } else {
-                var var13: LevelMap;
-                if (parent3._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = parent3._level.map;
-                }
+                var var13: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
@@ -309,12 +294,7 @@ class BibleBullet extends en.Bullet {
             var var31: Int = var115;
             var var32: Int = var124;
             var var33: Int = var135;
-            var var138: LevelMap;
-            if (parent3._level == null) {
-                var138 = null;
-            } else {
-                var138 = parent3._level.map;
-            }
+            var var138: LevelMap = (parent3._level == null ? null : parent3._level.map);
             var var18: LevelMap;
             var var39: Bool;
             if (var104 >= 0 && var104 < var138.wid && var115 >= 0 && var115 < var138.hei) {
@@ -370,12 +350,7 @@ class BibleBullet extends en.Bullet {
             }
             var var42: Bool;
             if (!var39) {
-                var var224: LevelMap;
-                if (parent3._level == null) {
-                    var224 = null;
-                } else {
-                    var224 = parent3._level.map;
-                }
+                var var224: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var var226: Int;
                 var226 = cast(var9, Int);
                 var var229: Int;
@@ -386,12 +361,7 @@ class BibleBullet extends en.Bullet {
                     var var43: SpotFlags;
                     var43 = var224.fastSpots[var229];
                     if (var43 != null) {
-                        var var234: Int;
-                        if (var226 > 31) {
-                            var234 = var43.high;
-                        } else {
-                            var234 = var43.low;
-                        }
+                        var var234: Int = (var226 > 31 ? var43.high : var43.low);
                         var42 = var234 & 1 << var226 != 0;
                     } else {
                         var42 = false;
@@ -402,12 +372,7 @@ class BibleBullet extends en.Bullet {
             }
             var var350: Bool;
             if (var42) {
-                var var240: LevelMap;
-                if (parent3._level == null) {
-                    var240 = null;
-                } else {
-                    var240 = parent3._level.map;
-                }
+                var var240: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var var37: LevelMap;
                 var var45: Bool;
                 if (var124 >= 0 && var124 < var240.wid && var135 >= 0 && var135 < var240.hei) {
@@ -463,12 +428,7 @@ class BibleBullet extends en.Bullet {
                 }
                 var var46: Bool;
                 if (!var45) {
-                    var var331: LevelMap;
-                    if (parent3._level == null) {
-                        var331 = null;
-                    } else {
-                        var331 = parent3._level.map;
-                    }
+                    var var331: LevelMap = (parent3._level == null ? null : parent3._level.map);
                     var var333: Int;
                     var333 = cast(var9, Int);
                     var var336: Int;
@@ -479,12 +439,7 @@ class BibleBullet extends en.Bullet {
                         var var341: SpotFlags;
                         var341 = var331.fastSpots[var336];
                         if (var341 != null) {
-                            var var345: Int;
-                            if (var333 > 31) {
-                                var345 = var341.high;
-                            } else {
-                                var345 = var341.low;
-                            }
+                            var var345: Int = (var333 > 31 ? var341.high : var341.low);
                             var46 = var345 & 1 << var333 != 0;
                         } else {
                             var46 = false;
@@ -532,12 +487,7 @@ class BibleBullet extends en.Bullet {
                 var var53: Int;
                 var53 = var32 + 1;
                 for (var371 in var136...var53) {
-                    var var373: LevelMap;
-                    if (var7._level == null) {
-                        var373 = null;
-                    } else {
-                        var373 = var7._level.map;
-                    }
+                    var var373: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var406: LevelMap;
                     var var59: Bool;
                     if (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) {
@@ -607,12 +557,7 @@ class BibleBullet extends en.Bullet {
                     }
                     var var61: Bool;
                     if (!var59) {
-                        var var460: LevelMap;
-                        if (var7._level == null) {
-                            var460 = null;
-                        } else {
-                            var460 = var7._level.map;
-                        }
+                        var var460: LevelMap = (var7._level == null ? null : var7._level.map);
                         var var462: Int;
                         var462 = cast(var9, Int);
                         var wid4: Int;
@@ -625,12 +570,7 @@ class BibleBullet extends en.Bullet {
                             var var470: SpotFlags;
                             var470 = var460.fastSpots[var465];
                             if (var470 != null) {
-                                var var474: Int;
-                                if (var462 > 31) {
-                                    var474 = var470.high;
-                                } else {
-                                    var474 = var470.low;
-                                }
+                                var var474: Int = (var462 > 31 ? var470.high : var470.low);
                                 var61 = var474 & 1 << var462 != 0;
                             } else {
                                 var61 = false;
@@ -655,12 +595,7 @@ class BibleBullet extends en.Bullet {
                 var var486: Int;
                 var486 = var32 + 1;
                 for (var487 in var136...var486) {
-                    var var489: LevelMap;
-                    if (var7._level == null) {
-                        var489 = null;
-                    } else {
-                        var489 = var7._level.map;
-                    }
+                    var var489: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var525: LevelMap;
                     var var580: Bool;
                     if (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) {
@@ -730,12 +665,7 @@ class BibleBullet extends en.Bullet {
                     }
                     var var590: Bool;
                     if (!var580) {
-                        var var582: LevelMap;
-                        if (var7._level == null) {
-                            var582 = null;
-                        } else {
-                            var582 = var7._level.map;
-                        }
+                        var var582: LevelMap = (var7._level == null ? null : var7._level.map);
                         var var584: Int;
                         var584 = cast(var9, Int);
                         var wid7: Int;
@@ -748,12 +678,7 @@ class BibleBullet extends en.Bullet {
                             var var593: SpotFlags;
                             var593 = var582.fastSpots[var587];
                             if (var593 != null) {
-                                var var597: Int;
-                                if (var584 > 31) {
-                                    var597 = var593.high;
-                                } else {
-                                    var597 = var593.low;
-                                }
+                                var var597: Int = (var584 > 31 ? var593.high : var593.low);
                                 var590 = var597 & 1 << var584 != 0;
                             } else {
                                 var590 = false;
@@ -781,12 +706,7 @@ class BibleBullet extends en.Bullet {
         var var608: Int = var115;
         var var609: Int = var124;
         var var610: Int = var135;
-        var var62: ((Int, Int) -> Bool);
-        if (var69) {
-            var62 = parent3.isPositionEmptyWithoutOneWay;
-        } else {
-            var62 = parent3.isPositionEmpty;
-        }
+        var var62: ((Int, Int) -> Bool) = (var69 ? parent3.isPositionEmptyWithoutOneWay : parent3.isPositionEmpty);
         var var615: Int;
         var var617: Int;
         if (var62(var104, var115) && var62(var124, var135)) {

@@ -288,12 +288,7 @@ class KingsFinger extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var propsRange: Float = cast(inf1.props.range, Int);
         var propsRange2: Null<Int> = inf1.props.range;
-        var var49: Null<Float>;
-        if (propsRange2 != null) {
-            var49 = (cast(propsRange2, Int) : Float);
-        } else {
-            var49 = null;
-        }
+        var var49: Null<Float> = (propsRange2 != null ? (cast(propsRange2, Int) : Float) : null);
         atk1.addFrontRect(propsRange, 3.0, var49, null, null);
         atk1.canUse = function(): Bool {
         if (this.aTarget.get_pf() == this.get_pf()) {
@@ -558,12 +553,7 @@ class KingsFinger extends en.Mob {
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
-                        var var138: Int;
-                        if (e1 == null) {
-                            var138 = this.dir;
-                        } else {
-                            var138 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var138: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         e1.bump(var138 * cast(inf.props.bump, Float), 0.3, null);
                     }
                     if (Std.is(e1, en.Hero)) {
@@ -581,12 +571,7 @@ class KingsFinger extends en.Mob {
             inf = super.getOldSkillInfos("shieldCharge");
             super.removeAllAffects(15);
             if (this.delayedVolte == null) {
-                var var9: LevelMap;
-                if (this._level == null) {
-                    var9 = null;
-                } else {
-                    var9 = this._level.map;
-                }
+                var var9: LevelMap = (this._level == null ? null : this._level.map);
                 var var64: Int;
                 var64 = this.cx + this.dir + this.cy * var9.wid;
                 var var16: Bool;
@@ -596,12 +581,7 @@ class KingsFinger extends en.Mob {
                     var var17: SpotFlags;
                     var17 = var9.fastSpots[var64];
                     if (var17 != null) {
-                        var var69: Int;
-                        if (31 < 17) {
-                            var69 = var17.high;
-                        } else {
-                            var69 = var17.low;
-                        }
+                        var var69: Int = (31 < 17 ? var17.high : var17.low);
                         var16 = var69 & 1 << 17 != 0;
                     } else {
                         var16 = false;
@@ -609,12 +589,7 @@ class KingsFinger extends en.Mob {
                 }
                 var var22: Bool;
                 if (!var16) {
-                    var var14: LevelMap;
-                    if (this._level == null) {
-                        var14 = null;
-                    } else {
-                        var14 = this._level.map;
-                    }
+                    var var14: LevelMap = (this._level == null ? null : this._level.map);
                     var var83: Int;
                     var83 = this.cx + this.dir * 2 + this.cy * var14.wid;
                     if (var83 >= var14.fastSpots.length) {
@@ -623,12 +598,7 @@ class KingsFinger extends en.Mob {
                         var var88: SpotFlags;
                         var88 = var14.fastSpots[var83];
                         if (var88 != null) {
-                            var var92: Int;
-                            if (31 < 17) {
-                                var92 = var88.high;
-                            } else {
-                                var92 = var88.low;
-                            }
+                            var var92: Int = (31 < 17 ? var88.high : var88.low);
                             var22 = var92 & 1 << 17 != 0;
                         } else {
                             var22 = false;
@@ -639,12 +609,7 @@ class KingsFinger extends en.Mob {
                 }
                 var var23: Bool;
                 if (!var22) {
-                    var var98: LevelMap;
-                    if (this._level == null) {
-                        var98 = null;
-                    } else {
-                        var98 = this._level.map;
-                    }
+                    var var98: LevelMap = (this._level == null ? null : this._level.map);
                     var var109: Int;
                     var109 = this.cx + this.dir + (this.cy - 1) * var98.wid;
                     if (var109 >= var98.fastSpots.length) {
@@ -653,12 +618,7 @@ class KingsFinger extends en.Mob {
                         var var114: SpotFlags;
                         var114 = var98.fastSpots[var109];
                         if (var114 != null) {
-                            var var118: Int;
-                            if (31 < 17) {
-                                var118 = var114.high;
-                            } else {
-                                var118 = var114.low;
-                            }
+                            var var118: Int = (31 < 17 ? var114.high : var114.low);
                             var23 = var118 & 1 << 17 != 0;
                         } else {
                             var23 = false;
@@ -669,12 +629,7 @@ class KingsFinger extends en.Mob {
                 }
                 var var24: Bool;
                 if (!var23) {
-                    var var124: LevelMap;
-                    if (this._level == null) {
-                        var124 = null;
-                    } else {
-                        var124 = this._level.map;
-                    }
+                    var var124: LevelMap = (this._level == null ? null : this._level.map);
                     var var137: Int;
                     var137 = this.cx + this.dir * 2 + (this.cy - 1) * var124.wid;
                     if (var137 >= var124.fastSpots.length) {
@@ -683,12 +638,7 @@ class KingsFinger extends en.Mob {
                         var var142: SpotFlags;
                         var142 = var124.fastSpots[var137];
                         if (var142 != null) {
-                            var var146: Int;
-                            if (31 < 17) {
-                                var146 = var142.high;
-                            } else {
-                                var146 = var142.low;
-                            }
+                            var var146: Int = (31 < 17 ? var142.high : var142.low);
                             var24 = var146 & 1 << 17 != 0;
                         } else {
                             var24 = false;
@@ -704,12 +654,7 @@ class KingsFinger extends en.Mob {
                         pf = super.get_pf();
                         var cx2: Int;
                         cx2 = this.cx;
-                        var var156: Int;
-                        if (this.dir == -1) {
-                            var156 = cx2 - pf.left;
-                        } else {
-                            var156 = pf.left + pf.wid - 1 - cx2;
-                        }
+                        var var156: Int = (this.dir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
                         var26 = var156 <= 1;
                     } else {
                         var26 = false;
@@ -742,12 +687,7 @@ class KingsFinger extends en.Mob {
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
                     var dir2: Int;
                     dir2 = this.dir;
-                    var var200: Int;
-                    if (e1 == null) {
-                        var200 = this.dir;
-                    } else {
-                        var200 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var200: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     if (dir2 == var200) {
                         var var223: Float;
                         var223 = (this.cx + this.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
@@ -806,12 +746,7 @@ class KingsFinger extends en.Mob {
                 }
             }
             var aTarget2: Entity = this.aTarget;
-            var var337: Int;
-            if (aTarget2 == null) {
-                var337 = this.dir;
-            } else {
-                var337 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var337: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (var337 != this.dir) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
@@ -852,12 +787,7 @@ class KingsFinger extends en.Mob {
                 this.stompLeft -= cast(inf.props.speed, Float);
                 var var474: Bool;
                 if (!(this.stompStart - cast(inf.props.distance, Float) >= this.stompLeft)) {
-                    var var455: LevelMap;
-                    if (this._level == null) {
-                        var455 = null;
-                    } else {
-                        var455 = this._level.map;
-                    }
+                    var var455: LevelMap = (this._level == null ? null : this._level.map);
                     var stompLeft2: Int;
                     stompLeft2 = Std.int(this.stompLeft);
                     var stompY2: Int;
@@ -868,12 +798,7 @@ class KingsFinger extends en.Mob {
                 }
                 var var500: Bool;
                 if (!var474) {
-                    var var476: LevelMap;
-                    if (this._level == null) {
-                        var476 = null;
-                    } else {
-                        var476 = this._level.map;
-                    }
+                    var var476: LevelMap = (this._level == null ? null : this._level.map);
                     var stompLeft3: Int;
                     stompLeft3 = Std.int(this.stompLeft);
                     var var482: Int;
@@ -890,12 +815,7 @@ class KingsFinger extends en.Mob {
                 this.stompRight += cast(inf.props.speed, Float);
                 var var537: Bool;
                 if (!(this.stompRight >= this.stompStart + cast(inf.props.distance, Float))) {
-                    var var516: LevelMap;
-                    if (this._level == null) {
-                        var516 = null;
-                    } else {
-                        var516 = this._level.map;
-                    }
+                    var var516: LevelMap = (this._level == null ? null : this._level.map);
                     var stompRight2: Int;
                     stompRight2 = Std.int(this.stompRight);
                     var stompY3: Int;
@@ -906,12 +826,7 @@ class KingsFinger extends en.Mob {
                 }
                 var var563: Bool;
                 if (!var537) {
-                    var var539: LevelMap;
-                    if (this._level == null) {
-                        var539 = null;
-                    } else {
-                        var539 = this._level.map;
-                    }
+                    var var539: LevelMap = (this._level == null ? null : this._level.map);
                     var stompRight3: Int;
                     stompRight3 = Std.int(this.stompRight);
                     var var545: Int;

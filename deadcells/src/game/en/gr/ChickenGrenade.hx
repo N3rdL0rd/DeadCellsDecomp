@@ -82,12 +82,7 @@ class ChickenGrenade extends en.Grenade {
                                 if (var39 != String) {
                                     var143 = 0.0;
                                 } else {
-                                    var var51: String;
-                                    if (propsPower == null) {
-                                        var51 = null;
-                                    } else {
-                                        var51 = Std.string(propsPower);
-                                    }
+                                    var var51: String = (propsPower == null ? null : Std.string(propsPower));
                                     var143 = cast(Std.parseInt("0x" + var51.substr(1, 999)), Int);
                                 }
                             } else {
@@ -108,12 +103,7 @@ class ChickenGrenade extends en.Grenade {
                                         }
                                         var var182: Float;
                                         var182 = var159 * var165;
-                                        var var195: Float;
-                                        if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
-                                            var195 = Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0)));
-                                        } else {
-                                            var195 = var182;
-                                        }
+                                        var var195: Float = (Type.typeof(var42[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
                                         var143 = var195;
                                     } else {
                                         var143 = var42[0];
@@ -168,12 +158,7 @@ class ChickenGrenade extends en.Grenade {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var86: Bool;
@@ -243,12 +228,7 @@ class ChickenGrenade extends en.Grenade {
                             if (var35 != String) {
                                 var27 = 0.0;
                             } else {
-                                var var48: String;
-                                if (var65 == null) {
-                                    var48 = null;
-                                } else {
-                                    var48 = Std.string(var65);
-                                }
+                                var var48: String = (var65 == null ? null : Std.string(var65));
                                 var27 = cast(Std.parseInt("0x" + var48.substr(1, 999)), Int);
                             }
                         } else {
@@ -268,12 +248,7 @@ class ChickenGrenade extends en.Grenade {
                                     }
                                     var var104: Float;
                                     var104 = var82 * var41;
-                                    var var117: Float;
-                                    if (Type.typeof(var38[0]) == Type.ValueType.TInt) {
-                                        var117 = Std.int((var104 > 0.0 ? var104 + 0.5 : (var104 < 0.0 ? var104 - 0.5 : 0.0)));
-                                    } else {
-                                        var117 = var104;
-                                    }
+                                    var var117: Float = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var104 > 0.0 ? var104 + 0.5 : (var104 < 0.0 ? var104 - 0.5 : 0.0))) : var104);
                                     var27 = var117;
                                 } else {
                                     var27 = var38[0];

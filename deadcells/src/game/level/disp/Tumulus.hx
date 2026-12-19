@@ -1625,21 +1625,11 @@ class Tumulus extends BiomeDisp {
         var var52: Int = rect.hei * 24;
         e.hei = var52;
         e.padding = 50;
-        var var56: Float;
-        if (isHorizontal) {
-            var56 = tick / rect.wid;
-        } else {
-            var56 = tick / rect.hei;
-        }
+        var var56: Float = (isHorizontal ? tick / rect.wid : tick / rect.hei);
         e.tickS = var56;
         e.tickS += 0.3 * (e.y / (this.lmap.hei * 24));
         var fxWaterRainDrop: ((Emitter, Int, Bool) -> Void) = this.level.fx.waterRainDrop;
-        var var75: Null<Int>;
-        if (this.lmap.biome.waterLight == null) {
-            var75 = Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25);
-        } else {
-            var75 = this.lmap.biome.waterLight;
-        }
+        var var75: Null<Int> = (this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight);
         e.onUpdate = fxWaterRainDrop.bind(e, cast(var75, Int), isHorizontal);
     }
 
@@ -1657,12 +1647,7 @@ class Tumulus extends BiomeDisp {
                 var40 = r.x + cx;
                 var var43: Int;
                 var43 = r.y + r.hei - 1;
-                var var50: Int;
-                if (var40 >= 0 && var40 < lmap2.wid && var43 >= 0 && var43 < lmap2.hei) {
-                    var50 = lmap2.decoGrid[var40 + var43 * lmap2.wid];
-                } else {
-                    var50 = 0;
-                }
+                var var50: Int = (var40 >= 0 && var40 < lmap2.wid && var43 >= 0 && var43 < lmap2.hei ? lmap2.decoGrid[var40 + var43 * lmap2.wid] : 0);
                 if (var50 & 512 == 0) {
                     isOnGround = false;
                     break;
@@ -2008,22 +1993,12 @@ class Tumulus extends BiomeDisp {
                         cy = r.y + y;
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var var81: Int;
-                        if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                            var81 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                        } else {
-                            var81 = 0;
-                        }
+                        var var81: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                         var var24: Bool;
                         if (var81 & 512 != 0) {
                             var lmap3: LevelMap;
                             lmap3 = this.lmap;
-                            var var97: Int;
-                            if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                                var97 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                            } else {
-                                var97 = 0;
-                            }
+                            var var97: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                             var24 = var97 & 2 == 0;
                         } else {
                             var24 = false;
@@ -2107,44 +2082,24 @@ class Tumulus extends BiomeDisp {
                 cy = ry + room.y;
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var19: Bool;
-                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    var19 = lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1;
-                } else {
-                    var19 = true;
-                }
+                var var19: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true);
                 if (var19) {
                     continue;
                 }
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var85: Int;
-                if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                    var85 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                } else {
-                    var85 = 0;
-                }
+                var var85: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 if (var85 & 8 != 0) {
                     continue;
                 }
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                var var109: Bool;
-                if (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                    var109 = lmap4.collisions[cx - 1 + cy * lmap4.wid] & 225 == 1;
-                } else {
-                    var109 = true;
-                }
+                var var109: Bool = (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[cx - 1 + cy * lmap4.wid] & 225 == 1 : true);
                 var var27: Bool;
                 if (!var109) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
-                    var var120: Int;
-                    if (cx - 1 >= 0 && cx - 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                        var120 = lmap5.decoGrid[cx - 1 + cy * lmap5.wid];
-                    } else {
-                        var120 = 0;
-                    }
+                    var var120: Int = (cx - 1 >= 0 && cx - 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx - 1 + cy * lmap5.wid] : 0);
                     var27 = var120 & 131072 != 0;
                 } else {
                     var27 = true;
@@ -2153,12 +2108,7 @@ class Tumulus extends BiomeDisp {
                 if (!var27) {
                     var lmap8: LevelMap;
                     lmap8 = this.lmap;
-                    var var139: Int;
-                    if (cx - 1 >= 0 && cx - 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                        var139 = lmap8.decoGrid[cx - 1 + cy * lmap8.wid];
-                    } else {
-                        var139 = 0;
-                    }
+                    var var139: Int = (cx - 1 >= 0 && cx - 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx - 1 + cy * lmap8.wid] : 0);
                     var30 = var139 & 256 != 0;
                 } else {
                     var30 = true;
@@ -2196,12 +2146,7 @@ class Tumulus extends BiomeDisp {
                     var var34: Bool;
                     if (cx >= 0 && cx < lmap11.wid && cy + 1 >= 0 && cy + 1 < lmap11.hei) {
                         if (lmap11.collisions[cx + var186 * lmap11.wid] & 8 != 0) {
-                            var var220: Bool;
-                            if (cx >= 0 && cx < lmap11.wid && var186 + 1 >= 0 && var186 + 1 < lmap11.hei) {
-                                var220 = lmap11.collisions[cx + (var186 + 1) * lmap11.wid] & 1 != 0;
-                            } else {
-                                var220 = true;
-                            }
+                            var var220: Bool = (cx >= 0 && cx < lmap11.wid && var186 + 1 >= 0 && var186 + 1 < lmap11.hei ? lmap11.collisions[cx + (var186 + 1) * lmap11.wid] & 1 != 0 : true);
                             if (var220) {
                                 var var222: Int;
                                 var222 = var186 - 1;
@@ -2210,12 +2155,7 @@ class Tumulus extends BiomeDisp {
                                     collisions2 = lmap11.collisions;
                                     var var224: Int;
                                     var224 = cx + var222 * lmap11.wid;
-                                    var var225: Int;
-                                    if ((var224 : UInt) >= (collisions2.length : UInt)) {
-                                        var225 = 0;
-                                    } else {
-                                        var225 = collisions2[var224];
-                                    }
+                                    var var225: Int = ((var224 : UInt) >= (collisions2.length : UInt) ? 0 : collisions2[var224]);
                                     var34 = var225 & 512 != 0;
                                 } else {
                                     var34 = false;
@@ -2243,22 +2183,12 @@ class Tumulus extends BiomeDisp {
                 } else {
                     var lmap12: LevelMap;
                     lmap12 = this.lmap;
-                    var var249: Bool;
-                    if (cx + 1 >= 0 && cx + 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
-                        var249 = lmap12.collisions[cx + 1 + cy * lmap12.wid] & 225 == 1;
-                    } else {
-                        var249 = true;
-                    }
+                    var var249: Bool = (cx + 1 >= 0 && cx + 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[cx + 1 + cy * lmap12.wid] & 225 == 1 : true);
                     var var267: Bool;
                     if (!var249) {
                         var lmap6: LevelMap;
                         lmap6 = this.lmap;
-                        var var260: Int;
-                        if (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                            var260 = lmap6.decoGrid[cx + 1 + cy * lmap6.wid];
-                        } else {
-                            var260 = 0;
-                        }
+                        var var260: Int = (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + 1 + cy * lmap6.wid] : 0);
                         var267 = var260 & 131072 != 0;
                     } else {
                         var267 = true;
@@ -2267,12 +2197,7 @@ class Tumulus extends BiomeDisp {
                     if (!var267) {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
-                        var var279: Int;
-                        if (cx + 1 >= 0 && cx + 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei) {
-                            var279 = lmap13.decoGrid[cx + 1 + cy * lmap13.wid];
-                        } else {
-                            var279 = 0;
-                        }
+                        var var279: Int = (cx + 1 >= 0 && cx + 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[cx + 1 + cy * lmap13.wid] : 0);
                         var40 = var279 & 256 != 0;
                     } else {
                         var40 = true;
@@ -2318,12 +2243,7 @@ class Tumulus extends BiomeDisp {
                                     collisions3 = lmap16.collisions;
                                     var var343: Int;
                                     var343 = cx + var341 * lmap16.wid;
-                                    var var344: Int;
-                                    if ((var343 : UInt) >= (collisions3.length : UInt)) {
-                                        var344 = 0;
-                                    } else {
-                                        var344 = collisions3[var343];
-                                    }
+                                    var var344: Int = ((var343 : UInt) >= (collisions3.length : UInt) ? 0 : collisions3[var343]);
                                     var347 = var344 & 1 != 0;
                                 } else {
                                     var347 = true;
@@ -2502,12 +2422,7 @@ class Tumulus extends BiomeDisp {
                             var lmap7: LevelMap;
                             lmap7 = this.lmap;
                             var44 = cx - dx;
-                            var var411: Int;
-                            if (var44 >= 0 && var44 < lmap7.wid && ty >= 0 && ty < lmap7.hei) {
-                                var411 = lmap7.decoGrid[var44 + ty * lmap7.wid];
-                            } else {
-                                var411 = 0;
-                            }
+                            var var411: Int = (var44 >= 0 && var44 < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[var44 + ty * lmap7.wid] : 0);
                             var414 = var411 & 131072 != 0;
                         } else {
                             var414 = true;
@@ -2517,12 +2432,7 @@ class Tumulus extends BiomeDisp {
                             var lmap22: LevelMap;
                             lmap22 = this.lmap;
                             var44 = cx - dx;
-                            var var418: Int;
-                            if (var44 >= 0 && var44 < lmap22.wid && ty >= 0 && ty < lmap22.hei) {
-                                var418 = lmap22.decoGrid[var44 + ty * lmap22.wid];
-                            } else {
-                                var418 = 0;
-                            }
+                            var var418: Int = (var44 >= 0 && var44 < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[var44 + ty * lmap22.wid] : 0);
                             var421 = var418 & 256 != 0;
                         } else {
                             var421 = true;
@@ -2753,12 +2663,7 @@ class Tumulus extends BiomeDisp {
                 var59 = (cast(room.genData.shouldBeFlipped, Bool) ? -1 : 1);
                 var var60: Int;
                 var60 = cx + var59;
-                var var67: Int;
-                if (cx + var59 >= 0 && cx + var59 < lmap2.wid && ry >= 0 && ry < lmap2.hei) {
-                    var67 = lmap2.decoGrid[var60 + ry * lmap2.wid];
-                } else {
-                    var67 = 0;
-                }
+                var var67: Int = (cx + var59 >= 0 && cx + var59 < lmap2.wid && ry >= 0 && ry < lmap2.hei ? lmap2.decoGrid[var60 + ry * lmap2.wid] : 0);
                 if (var67 & 4194304 != 0) {
                     break;
                 }

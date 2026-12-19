@@ -56,12 +56,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
             if (hudSkill == null) {
                 continue;
             }
-            var heartCost: Int;
-            if (this.hero.inventory.getActiveOn(i) != null) {
-                heartCost = this.getHeartsCost(i);
-            } else {
-                heartCost = 0;
-            }
+            var heartCost: Int = (this.hero.inventory.getActiveOn(i) != null ? this.getHeartsCost(i) : 0);
             hudSkill.setHeartsCost(heartCost);
         }
     }
@@ -75,12 +70,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
             if (hudSkill == null) {
                 continue;
             }
-            var heartCost: Int;
-            if (this.hero.inventory.getActiveOn(i) != null) {
-                heartCost = this.getHeartsCost(i);
-            } else {
-                heartCost = 0;
-            }
+            var heartCost: Int = (this.hero.inventory.getActiveOn(i) != null ? this.getHeartsCost(i) : 0);
             if (heartCost > 0) {
                 if (this.hearts < heartCost) {
                     hudSkill.setFade(true);

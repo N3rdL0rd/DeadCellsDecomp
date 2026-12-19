@@ -52,19 +52,9 @@ class GiftSub extends en.Interactive {
             var var7: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
+            var var10: LevelMap = (this._level == null ? null : this._level.map);
             var mobDmgTier2: Int = var10.mobDmgTier;
-            var var43: LevelMap;
-            if (this._level == null) {
-                var43 = null;
-            } else {
-                var43 = this._level.map;
-            }
+            var var43: LevelMap = (this._level == null ? null : this._level.map);
             var zombie: en.mob.Zombie = new en.mob.Zombie(var7, cx2, cy2, mobDmgTier2, var43.mobLifeTier);
             zombie.init();
             zombie.setElite(false);
@@ -79,19 +69,9 @@ class GiftSub extends en.Interactive {
             var var60: pr.Level = this._level;
             var cx3: Int = this.cx;
             var cy3: Int = this.cy;
-            var var64: LevelMap;
-            if (this._level == null) {
-                var64 = null;
-            } else {
-                var64 = this._level.map;
-            }
+            var var64: LevelMap = (this._level == null ? null : this._level.map);
             var mobDmgTier3: Int = var64.mobDmgTier;
-            var var68: LevelMap;
-            if (this._level == null) {
-                var68 = null;
-            } else {
-                var68 = this._level.map;
-            }
+            var var68: LevelMap = (this._level == null ? null : this._level.map);
             var mage360: en.mob.Mage360 = new en.mob.Mage360(var60, cx3, cy3, mobDmgTier3, var68.mobLifeTier);
             mage360.init();
             mage360.setElite(true);
@@ -106,12 +86,7 @@ class GiftSub extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var99: Float = this.cx + this.xr;
             var var110: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-            var var115: Null<Int>;
-            if (this.lastAtkData != null) {
-                var115 = this.lastAtkData.dirSourceToTarget();
-            } else {
-                var115 = 0;
-            }
+            var var115: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
             fx2.giftExplosion(var99 * 24.0, var110, 15523809, 13640757, var115);
             var var30: Null<Float> = 0.15;
             var var31: Null<Float> = 0.6;

@@ -19,12 +19,7 @@ class CombinedTickScythe extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var1: tool.Cooldown.Weapon;
-        if ((this.combo : Int) % 2 != 0) {
-            var1 = this.rightS;
-        } else {
-            var1 = this.leftS;
-        }
+        var var1: tool.Cooldown.Weapon = ((this.combo : Int) % 2 != 0 ? this.rightS : this.leftS);
         this.lastWeap = var1;
         var var19: Int = (this.combo : Int) % 3;
         this.lastWeap.set_cycle((var19 < 0 ? 0 : (var19 > 1 ? 1 : var19)));
@@ -45,12 +40,7 @@ class CombinedTickScythe extends tool.Cooldown.Weapon {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
         var var5: { var inner: Int; @:optional var key: Null<Int>; } = cast {};
         var5.key = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
-        var var12: Int;
-        if (this.lastWeap.get_curSkillInf().glowColor == null) {
-            var12 = 16777215;
-        } else {
-            var12 = cast(this.lastWeap.get_curSkillInf().glowColor, Int);
-        }
+        var var12: Int = (this.lastWeap.get_curSkillInf().glowColor == null ? 16777215 : cast(this.lastWeap.get_curSkillInf().glowColor, Int));
         var5.inner = var12;
         colorsData.push(cast var5);
         this.owner.setGlowDatas(colorsData, null);
@@ -814,12 +804,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var35 = false;
             } else {
-                var var28: LevelMap;
-                if (owner3._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = owner3._level.map;
-                }
+                var var28: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx16: Int;
                 eCx16 = e.cx;
                 var eCy16: Int;
@@ -844,12 +829,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             var var41: Int = var777;
             var var42: Int = var786;
             var var43: Int = var799;
-            var var802: LevelMap;
-            if (owner3._level == null) {
-                var802 = null;
-            } else {
-                var802 = owner3._level.map;
-            }
+            var var802: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var var37: LevelMap;
             var var49: Bool;
             if (var764 >= 0 && var764 < var802.wid && var777 >= 0 && var777 < var802.hei) {
@@ -905,12 +885,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var var51: Bool;
             if (!var49) {
-                var var888: LevelMap;
-                if (owner3._level == null) {
-                    var888 = null;
-                } else {
-                    var888 = owner3._level.map;
-                }
+                var var888: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var890: Int;
                 var890 = cast(var32, Int);
                 var var893: Int;
@@ -921,12 +896,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     var var52: SpotFlags;
                     var52 = var888.fastSpots[var893];
                     if (var52 != null) {
-                        var var901: Int;
-                        if (var890 > 31) {
-                            var901 = var52.high;
-                        } else {
-                            var901 = var52.low;
-                        }
+                        var var901: Int = (var890 > 31 ? var52.high : var52.low);
                         var51 = var901 & 1 << var890 != 0;
                     } else {
                         var51 = false;
@@ -937,12 +907,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var var1017: Bool;
             if (var51) {
-                var var907: LevelMap;
-                if (owner3._level == null) {
-                    var907 = null;
-                } else {
-                    var907 = owner3._level.map;
-                }
+                var var907: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var47: LevelMap;
                 var var53: Bool;
                 if (var786 >= 0 && var786 < var907.wid && var799 >= 0 && var799 < var907.hei) {
@@ -998,12 +963,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 }
                 var var54: Bool;
                 if (!var53) {
-                    var var998: LevelMap;
-                    if (owner3._level == null) {
-                        var998 = null;
-                    } else {
-                        var998 = owner3._level.map;
-                    }
+                    var var998: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var1000: Int;
                     var1000 = cast(var32, Int);
                     var var1003: Int;
@@ -1014,12 +974,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var var1008: SpotFlags;
                         var1008 = var998.fastSpots[var1003];
                         if (var1008 != null) {
-                            var var1012: Int;
-                            if (var1000 > 31) {
-                                var1012 = var1008.high;
-                            } else {
-                                var1012 = var1008.low;
-                            }
+                            var var1012: Int = (var1000 > 31 ? var1008.high : var1008.low);
                             var54 = var1012 & 1 << var1000 != 0;
                         } else {
                             var54 = false;
@@ -1067,12 +1022,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var var61: Int;
                 var61 = var42 + 1;
                 for (var1038 in var800...var61) {
-                    var var1040: LevelMap;
-                    if (var722._level == null) {
-                        var1040 = null;
-                    } else {
-                        var1040 = var722._level.map;
-                    }
+                    var var1040: LevelMap = (var722._level == null ? null : var722._level.map);
                     var var1073: LevelMap;
                     var var1079: Array<Int>;
                     var var1080: Int;
@@ -1154,12 +1104,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     }
                     var var69: Bool;
                     if (!var67) {
-                        var var1127: LevelMap;
-                        if (var722._level == null) {
-                            var1127 = null;
-                        } else {
-                            var1127 = var722._level.map;
-                        }
+                        var var1127: LevelMap = (var722._level == null ? null : var722._level.map);
                         var var1129: Int;
                         var1129 = cast(var32, Int);
                         var wid4: Int;
@@ -1174,12 +1119,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var var1137: SpotFlags;
                             var1137 = var1127.fastSpots[var1132];
                             if (var1137 != null) {
-                                var var1141: Int;
-                                if (var1129 > 31) {
-                                    var1141 = var1137.high;
-                                } else {
-                                    var1141 = var1137.low;
-                                }
+                                var var1141: Int = (var1129 > 31 ? var1137.high : var1137.low);
                                 var69 = var1141 & 1 << var1129 != 0;
                             } else {
                                 var69 = false;
@@ -1204,12 +1144,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var var1153: Int;
                 var1153 = var42 + 1;
                 for (var1154 in var800...var1153) {
-                    var var1156: LevelMap;
-                    if (var722._level == null) {
-                        var1156 = null;
-                    } else {
-                        var1156 = var722._level.map;
-                    }
+                    var var1156: LevelMap = (var722._level == null ? null : var722._level.map);
                     var var1192: LevelMap;
                     var var1198: Array<Int>;
                     var var1199: Int;
@@ -1291,12 +1226,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     }
                     var var1257: Bool;
                     if (!var1247) {
-                        var var1249: LevelMap;
-                        if (var722._level == null) {
-                            var1249 = null;
-                        } else {
-                            var1249 = var722._level.map;
-                        }
+                        var var1249: LevelMap = (var722._level == null ? null : var722._level.map);
                         var var1251: Int;
                         var1251 = cast(var32, Int);
                         var wid7: Int;
@@ -1311,12 +1241,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var var1260: SpotFlags;
                             var1260 = var1249.fastSpots[var1254];
                             if (var1260 != null) {
-                                var var1264: Int;
-                                if (var1251 > 31) {
-                                    var1264 = var1260.high;
-                                } else {
-                                    var1264 = var1260.low;
-                                }
+                                var var1264: Int = (var1251 > 31 ? var1260.high : var1260.low);
                                 var1257 = var1264 & 1 << var1251 != 0;
                             } else {
                                 var1257 = false;
@@ -1344,12 +1269,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         var var1275: Int = var777;
         var var1276: Int = var786;
         var var1277: Int = var799;
-        var var70: ((Int, Int) -> Bool);
-        if (var721) {
-            var70 = owner3.isPositionEmptyWithoutOneWay;
-        } else {
-            var70 = owner3.isPositionEmpty;
-        }
+        var var70: ((Int, Int) -> Bool) = (var721 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
         var var1282: Int;
         var var1284: Int;
         if (var70(var764, var777) && var70(var786, var799)) {
@@ -1470,31 +1390,16 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         var var89: Float = e.cx + e.xr;
         var var99: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
         var propsDistance: Float = cast(this.itemInf.props.distance, Float);
-        var var101: Int;
-        if (e == null) {
-            var101 = owner2.dir;
-        } else {
-            var101 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-        }
+        var var101: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
         fx2.dispShockWaveDir(var89 * 24.0, var99, propsDistance, var101, null, null, null);
         var owner5: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
         var fx3: Fx = this.owner._level.fx;
         var var119: Float = e.cx + e.xr;
         var var131: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-        var var132: Int;
-        if (e == null) {
-            var132 = owner5.dir;
-        } else {
-            var132 = ((e.cx + e.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1);
-        }
+        var var132: Int = (e == null ? owner5.dir : ((e.cx + e.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1));
         var var148: Float = var131 + var132 * e.radius;
-        var var149: Int;
-        if (e == null) {
-            var149 = owner3.dir;
-        } else {
-            var149 = ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-        }
+        var var149: Int = (e == null ? owner3.dir : ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
         fx3.hitLines(var119 * 24.0, var148, var149, cast(super.get_curSkillInf().glowColor, Int), null);
         for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             var var36: Bool;
@@ -1627,12 +1532,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     var46 = false;
                 } else {
-                    var var45: LevelMap;
-                    if (owner7._level == null) {
-                        var45 = null;
-                    } else {
-                        var45 = owner7._level.map;
-                    }
+                    var var45: LevelMap = (owner7._level == null ? null : owner7._level.map);
                     var e2Cx5: Int;
                     e2Cx5 = e2.cx;
                     var e2Cy4: Int;
@@ -1703,12 +1603,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var57 = var301;
                         var var58: Int;
                         var58 = var314;
-                        var var317: LevelMap;
-                        if (owner7._level == null) {
-                            var317 = null;
-                        } else {
-                            var317 = owner7._level.map;
-                        }
+                        var var317: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var var49: LevelMap;
                         var var64: Bool;
                         if (var279 >= 0 && var279 < var317.wid && var292 >= 0 && var292 < var317.hei) {
@@ -1778,12 +1673,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         var var66: Bool;
                         if (!var64) {
-                            var var403: LevelMap;
-                            if (owner7._level == null) {
-                                var403 = null;
-                            } else {
-                                var403 = owner7._level.map;
-                            }
+                            var var403: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var405: Int;
                             var405 = cast(null, Int);
                             var wid6: Int;
@@ -1798,12 +1688,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var var67: SpotFlags;
                                 var67 = var403.fastSpots[var408];
                                 if (var67 != null) {
-                                    var var415: Int;
-                                    if (var405 > 31) {
-                                        var415 = var67.high;
-                                    } else {
-                                        var415 = var67.low;
-                                    }
+                                    var var415: Int = (var405 > 31 ? var67.high : var67.low);
                                     var66 = var415 & 1 << var405 != 0;
                                 } else {
                                     var66 = false;
@@ -1814,12 +1699,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                         var var531: Bool;
                         if (var66) {
-                            var var421: LevelMap;
-                            if (owner7._level == null) {
-                                var421 = null;
-                            } else {
-                                var421 = owner7._level.map;
-                            }
+                            var var421: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var62: LevelMap;
                             var var68: Bool;
                             if (var301 >= 0 && var301 < var421.wid && var314 >= 0 && var314 < var421.hei) {
@@ -1889,12 +1769,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             }
                             var var69: Bool;
                             if (!var68) {
-                                var var512: LevelMap;
-                                if (owner7._level == null) {
-                                    var512 = null;
-                                } else {
-                                    var512 = owner7._level.map;
-                                }
+                                var var512: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                 var var514: Int;
                                 var514 = cast(null, Int);
                                 var wid9: Int;
@@ -1909,12 +1784,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     var var522: SpotFlags;
                                     var522 = var512.fastSpots[var517];
                                     if (var522 != null) {
-                                        var var526: Int;
-                                        if (var514 > 31) {
-                                            var526 = var522.high;
-                                        } else {
-                                            var526 = var522.low;
-                                        }
+                                        var var526: Int = (var514 > 31 ? var522.high : var522.low);
                                         var69 = var526 & 1 << var514 != 0;
                                     } else {
                                         var69 = false;
@@ -1974,12 +1844,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var var76: Int;
                                 var76 = var57 + 1;
                                 for (var552 in var315...var76) {
-                                    var var554: LevelMap;
-                                    if (owner7._level == null) {
-                                        var554 = null;
-                                    } else {
-                                        var554 = owner7._level.map;
-                                    }
+                                    var var554: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var587: LevelMap;
                                     var var82: Bool;
                                     if (var73 >= 0 && var73 < var554.wid && var552 >= 0 && var552 < var554.hei) {
@@ -2049,12 +1914,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     }
                                     var var84: Bool;
                                     if (!var82) {
-                                        var var641: LevelMap;
-                                        if (owner7._level == null) {
-                                            var641 = null;
-                                        } else {
-                                            var641 = owner7._level.map;
-                                        }
+                                        var var641: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var643: Int;
                                         var643 = cast(null, Int);
                                         var wid11: Int;
@@ -2069,12 +1929,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             var var651: SpotFlags;
                                             var651 = var641.fastSpots[var646];
                                             if (var651 != null) {
-                                                var var655: Int;
-                                                if (var643 > 31) {
-                                                    var655 = var651.high;
-                                                } else {
-                                                    var655 = var651.low;
-                                                }
+                                                var var655: Int = (var643 > 31 ? var651.high : var651.low);
                                                 var84 = var655 & 1 << var643 != 0;
                                             } else {
                                                 var84 = false;
@@ -2099,12 +1954,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var var667: Int;
                                 var667 = var57 + 1;
                                 for (var668 in var315...var667) {
-                                    var var670: LevelMap;
-                                    if (owner7._level == null) {
-                                        var670 = null;
-                                    } else {
-                                        var670 = owner7._level.map;
-                                    }
+                                    var var670: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var706: LevelMap;
                                     var var761: Bool;
                                     if (var668 >= 0 && var668 < var670.wid && var73 >= 0 && var73 < var670.hei) {
@@ -2174,12 +2024,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     }
                                     var var771: Bool;
                                     if (!var761) {
-                                        var var763: LevelMap;
-                                        if (owner7._level == null) {
-                                            var763 = null;
-                                        } else {
-                                            var763 = owner7._level.map;
-                                        }
+                                        var var763: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var765: Int;
                                         var765 = cast(null, Int);
                                         var wid14: Int;
@@ -2194,12 +2039,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                             var var774: SpotFlags;
                                             var774 = var763.fastSpots[var768];
                                             if (var774 != null) {
-                                                var var778: Int;
-                                                if (var765 > 31) {
-                                                    var778 = var774.high;
-                                                } else {
-                                                    var778 = var774.low;
-                                                }
+                                                var var778: Int = (var765 > 31 ? var774.high : var774.low);
                                                 var771 = var778 & 1 << var765 != 0;
                                             } else {
                                                 var771 = false;
@@ -2232,12 +2072,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var790 = var301;
                         var var791: Int;
                         var791 = var314;
-                        var var85: ((Int, Int) -> Bool);
-                        if (false) {
-                            var85 = owner7.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var85 = owner7.isPositionEmpty;
-                        }
+                        var var85: ((Int, Int) -> Bool) = (false ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
                         if (var85(var279, var292) && var85(var301, var314)) {
                             var var795: Int;
                             var795 = var314 - var292;

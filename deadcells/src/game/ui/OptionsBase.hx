@@ -60,12 +60,7 @@ class OptionWidget extends h2d.Flow {
             throw "Castle - GUI : there is no float value for " + var11;
         }
         var var38: Float = cast(v02, Float) * 0.01;
-        var var41: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var41 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var41 = hxd.Window.getInstance().get_width();
-        }
+        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         super.set_paddingLeft(Std.int(var38 * var41));
         super.set_verticalAlign(h2d.FlowAlign.Top);
         super.set_enableInteractive(true);
@@ -561,12 +556,7 @@ class OptionsBase extends Process {
                 tw2 = this.tw;
                 var var34: (Void -> Dynamic);
                 var34 = () -> f.y;
-                var var35: (Void -> Float);
-                if (var34 == null) {
-                    var35 = null;
-                } else {
-                    var35 = () -> cast(var34(), Float);
-                }
+                var var35: (Void -> Float) = (var34 == null ? null : () -> cast(var34(), Float));
                 var var36: ((Dynamic) -> Void);
                 var36 = function(_setV: Dynamic) {
         f.posChanged = true;
@@ -589,12 +579,7 @@ class OptionsBase extends Process {
                     tw3 = this.tw;
                     var var168: (Void -> Dynamic);
                     var168 = () -> f.y;
-                    var var169: (Void -> Float);
-                    if (var168 == null) {
-                        var169 = null;
-                    } else {
-                        var169 = () -> cast(var168(), Float);
-                    }
+                    var var169: (Void -> Float) = (var168 == null ? null : () -> cast(var168(), Float));
                     var var170: ((Dynamic) -> Void);
                     var170 = function(_setV: Dynamic) {
         f.posChanged = true;
@@ -614,12 +599,7 @@ class OptionsBase extends Process {
             var hei2: Int = boxScroller2.hei;
             var var186: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
             var var187: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            var var188: (Void -> Float);
-            if (var187 == null) {
-                var188 = null;
-            } else {
-                var188 = () -> cast(var187(), Float);
-            }
+            var var188: (Void -> Float) = (var187 == null ? null : () -> cast(var187(), Float));
             var var189: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -814,29 +794,14 @@ class OptionsBase extends Process {
                     lib3 = selection5.lib;
                     var groupName2: String;
                     groupName2 = selection5.groupName;
-                    var var31: LibGroup;
-                    if (groupName2 == null) {
-                        var31 = lib3.currentGroup;
-                    } else {
-                        var31 = lib3.groups.get(groupName2);
-                    }
+                    var var31: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                     selection5.group = var31;
                     var lib2: SpriteLib;
                     lib2 = selection5.lib;
                     var groupName3: String;
                     groupName3 = selection5.groupName;
-                    var var129: LibGroup;
-                    if (groupName3 == null) {
-                        var129 = lib2.currentGroup;
-                    } else {
-                        var129 = lib2.groups.get(groupName3);
-                    }
-                    var var36: FrameData;
-                    if (var129 == null) {
-                        var36 = null;
-                    } else {
-                        var36 = var129.frames[0];
-                    }
+                    var var129: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                    var var36: FrameData = (var129 == null ? null : var129.frames[0]);
                     selection5.frameData = var36;
                     if (selection5.frameData == null) {
                         throw 'Unknown frame: ${selection5.groupName}(${0})';
@@ -947,18 +912,8 @@ class OptionsBase extends Process {
     }
 
     public function createScroller(numberOfElementOutsideTheScroller: Float): h2d.Graphics {
-        var var65: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var65 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var65 = hxd.Window.getInstance().get_width();
-        }
-        var var69: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var69 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var69 = hxd.Window.getInstance().get_height();
-        }
+        var var65: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var var69: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var71: Float = var69 - this.mainFlow.y;
         var bg2: BG = this.bg;
         var var12: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
@@ -967,12 +922,7 @@ class OptionsBase extends Process {
             throw "Castle - GUI : there is no float value for " + var12;
         }
         var process2: Process = bg2.process;
-        var var77: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var77 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var77 = hxd.Window.getInstance().get_height();
-        }
+        var var77: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var81: Int = Std.int(this.get_pixelScale() * 20.0);
         var var84: Float = this.get_pixelScale() * 12.0;
         this.cbmpScroller = new h2d.Mask(var65, Std.int(var71 - cast(v02, Float) * 0.01 * var77 - numberOfElementOutsideTheScroller * (var81 + Std.int(var84))), null);
@@ -1160,12 +1110,7 @@ class OptionsBase extends Process {
         parentFlow.getProperties(line).paddingLeft = var52;
         var var31: Int = Std.int(this.get_pixelScale() * (mainStr != null ? -5.0 : 5.0));
         parentFlow.getProperties(line).paddingTop = var31;
-        var var60: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var60 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var60 = hxd.Window.getInstance().get_width();
-        }
+        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var64: Int = parentFlow.getProperties(line).paddingLeft * 2;
         line.posChanged = true;
         line.scaleX = var60 - var64;
@@ -1175,12 +1120,7 @@ class OptionsBase extends Process {
     }
 
     public function addSimpleWidget(mainStr: String, subStr: String, onVal: (Void -> Void), offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
-        var var9: h2d.Object<Dynamic>;
-        if (parentFlow == null) {
-            var9 = this.mainFlow;
-        } else {
-            var9 = parentFlow;
-        }
+        var var9: h2d.Object<Dynamic> = (parentFlow == null ? this.mainFlow : parentFlow);
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, var9);
         optionWidget.isInScroller = parentFlow != null;
         this.widgets.push(optionWidget);
@@ -1198,12 +1138,7 @@ class OptionsBase extends Process {
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
-            var var50: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var50 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var50 = hxd.Window.getInstance().get_width();
-            }
+            var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             st.maxWidthWanted = Std.int(var50 * 0.75);
             st.onResize();
         }
@@ -1508,14 +1443,9 @@ class OptionsBase extends Process {
     };
         ow.interactive.propagateEvents = true;
         ow.onAfterReflow = function() {
-        var var10: Int;
         var var17: Int;
         var outerWidth: Int = ow.get_outerWidth();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var10 = hxd.Window.getInstance().get_width();
-        }
+        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         if (outerWidth < var10 >> 1) {
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var17 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -1536,22 +1466,12 @@ class OptionsBase extends Process {
         ow.set_minHeight(Std.int(this.get_pixelScale() * 18.0));
         var fName: h2d.Flow = new h2d.Flow(ow);
         fName.set_horizontalAlign(h2d.FlowAlign.Right);
-        var var54: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var54 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var54 = hxd.Window.getInstance().get_width();
-        }
+        var var54: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fName.set_minWidth(fName.set_maxWidth(var54 >> 1));
         fName.set_paddingRight(Std.int(this.get_pixelScale() * 30.0));
         var text: Text = Assets.makeText(str, null, true, fName);
         var fIcon: h2d.Flow = new h2d.Flow(ow);
-        var var71: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var71 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var71 = hxd.Window.getInstance().get_width();
-        }
+        var var71: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fIcon.set_minWidth(fIcon.set_maxWidth(var71 >> 1));
         fIcon.set_paddingLeft(Std.int(this.get_pixelScale() * 40.0));
         var controller4: tool.Controller = Boot.ME.controller;
@@ -1566,12 +1486,7 @@ class OptionsBase extends Process {
             }
         }
         var var86: Int = var26.padA[action];
-        var cur: Null<Int>;
-        if (var86 < 0) {
-            cur = null;
-        } else {
-            cur = var86;
-        }
+        var cur: Null<Int> = (var86 < 0 ? null : var86);
         var icon: ControlIcon = new ControlIcon(0.5, cast 0, fIcon);
         icon.setKey(tool.MainKey.MK_Gamepad(cur));
         ow.getGlobalX = () -> this.selection.parent.globalToLocal(icon.localToGlobal(null)).x;
@@ -1726,12 +1641,7 @@ class OptionsBase extends Process {
             }
         }
         var var63: Int = var25.primary[action];
-        var var66: Null<Int>;
-        if (var63 < 0) {
-            var66 = null;
-        } else {
-            var66 = var63;
-        }
+        var var66: Null<Int> = (var63 < 0 ? null : var63);
         createSub(var66);
         var controller4: tool.Controller = Boot.ME.controller;
         var var29: tool.Controller.BindingProfiles;
@@ -1745,12 +1655,7 @@ class OptionsBase extends Process {
             }
         }
         var var72: Int = var29.secondary[action];
-        var var76: Null<Int>;
-        if (var72 < 0) {
-            var76 = null;
-        } else {
-            var76 = var72;
-        }
+        var var76: Null<Int> = (var72 < 0 ? null : var72);
         createSub(var76);
         var controller5: tool.Controller = Boot.ME.controller;
         var var35: tool.Controller.BindingProfiles;
@@ -1764,12 +1669,7 @@ class OptionsBase extends Process {
             }
         }
         var var82: Int = var35.third[action];
-        var var86: Null<Int>;
-        if (var82 < 0) {
-            var86 = null;
-        } else {
-            var86 = var82;
-        }
+        var var86: Null<Int> = (var82 < 0 ? null : var82);
         createSub(var86);
         ow.getGlobalX = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).x + (subs[this.curSubKeyboard].f.get_outerWidth() >> 1);
         ow.getGlobalY = () -> this.selection.parent.globalToLocal(subs[this.curSubKeyboard].f.localToGlobal(null)).y + (subs[this.curSubKeyboard].f.get_outerHeight() >> 1);
@@ -2151,12 +2051,7 @@ class OptionsBase extends Process {
         var d: Float = 0.0;
         var buttonOff: String = "" + button + "Off";
         var buttonOn: String = "" + button + "On";
-        var var28: h2d.Object<Dynamic>;
-        if (parentFlow == null) {
-            var28 = this.mainFlow;
-        } else {
-            var28 = parentFlow;
-        }
+        var var28: h2d.Object<Dynamic> = (parentFlow == null ? this.mainFlow : parentFlow);
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, var28);
         optionWidget.isSlider = true;
         optionWidget.isInScroller = parentFlow != null;
@@ -2751,12 +2646,7 @@ class OptionsBase extends Process {
 
     public function addHSVColorWidget(str: String, subStr: String, onVal: (Void -> Bool), enabled: Bool, onUpdate: ((Int) -> Void), defaultValue: Int, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
         var enabled1: Array<Dynamic> = [enabled];
-        var flow: h2d.Flow;
-        if (parentFlow == null) {
-            flow = this.mainFlow;
-        } else {
-            flow = parentFlow;
-        }
+        var flow: h2d.Flow = (parentFlow == null ? this.mainFlow : parentFlow);
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, flow);
         ow.isInScroller = parentFlow != null;
         this.widgets.push(ow);
@@ -2815,12 +2705,7 @@ class OptionsBase extends Process {
 
     public function addListWidget(mainStr: String, subStr: String, onUpdate: ((Int) -> Void), curEntry: Int, entryCount: Int, texts: Array<String>, offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
         var i: Array<Int> = [curEntry];
-        var var17: h2d.Object<Dynamic>;
-        if (parentFlow == null) {
-            var17 = this.mainFlow;
-        } else {
-            var17 = parentFlow;
-        }
+        var var17: h2d.Object<Dynamic> = (parentFlow == null ? this.mainFlow : parentFlow);
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, var17);
         optionWidget.isList = true;
         optionWidget.set_verticalAlign(h2d.FlowAlign.Middle);
@@ -3293,12 +3178,7 @@ class OptionsBase extends Process {
     }
 
     public override function onResize(): Void {
-        var scrollY: Float;
-        if (this.scrollerFlow != null) {
-            scrollY = this.scrollerFlow.y;
-        } else {
-            scrollY = 0.0;
-        }
+        var scrollY: Float = (this.scrollerFlow != null ? this.scrollerFlow.y : 0.0);
         super.onResize();
         this.bg.onResize();
         var selection2: HSprite = this.selection;
@@ -3322,12 +3202,7 @@ class OptionsBase extends Process {
             sliderScroller2.x = var40;
             var tw2: Tweenie = this.tw;
             var var19: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            var var42: (Void -> Float);
-            if (var19 == null) {
-                var42 = null;
-            } else {
-                var42 = () -> cast(var19(), Float);
-            }
+            var var42: (Void -> Float) = (var19 == null ? null : () -> cast(var19(), Float));
             var var20: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -3371,12 +3246,7 @@ class OptionsBase extends Process {
                         if (!parent2.padIsDown(parent2.get_bindings().padA[actDown]) && !parent2.padIsDown(parent2.get_bindings().padB[actDown]) && !parent2.padIsDown(parent2.get_bindings().padC[actDown])) {
                             var var83: Int;
                             var83 = parent2.get_bindings().primary[actDown];
-                            var var92: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var83 >= 0) {
-                                var92 = hxd.Key.isDown(var83);
-                            } else {
-                                var92 = false;
-                            }
+                            var var92: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var83 >= 0 ? hxd.Key.isDown(var83) : false);
                             var var22: Bool;
                             if (!var92) {
                                 var var96: Int;
@@ -3392,12 +3262,7 @@ class OptionsBase extends Process {
                             if (!var22) {
                                 var var108: Int;
                                 var108 = parent2.get_bindings().third[actDown];
-                                var var24: Bool;
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
-                                    var24 = hxd.Key.isDown(var108);
-                                } else {
-                                    var24 = false;
-                                }
+                                var var24: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0 ? hxd.Key.isDown(var108) : false);
                                 var118 = var24;
                             } else {
                                 var118 = true;
@@ -3420,12 +3285,7 @@ class OptionsBase extends Process {
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[actDown]) && !parent3.padIsPressed(parent3.get_bindings().padB[actDown]) && !parent3.padIsPressed(parent3.get_bindings().padC[actDown])) {
                             var var186: Int;
                             var186 = parent3.get_bindings().primary[actDown];
-                            var var196: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
-                                var196 = hxd.Key.isPressed(var186);
-                            } else {
-                                var196 = false;
-                            }
+                            var var196: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0 ? hxd.Key.isPressed(var186) : false);
                             var var210: Bool;
                             if (!var196) {
                                 var var200: Int;
@@ -3441,12 +3301,7 @@ class OptionsBase extends Process {
                             if (!var210) {
                                 var var214: Int;
                                 var214 = parent3.get_bindings().third[actDown];
-                                var var25: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var214 >= 0) {
-                                    var25 = hxd.Key.isPressed(var214);
-                                } else {
-                                    var25 = false;
-                                }
+                                var var25: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var214 >= 0 ? hxd.Key.isPressed(var214) : false);
                                 var224 = var25;
                             } else {
                                 var224 = true;
@@ -3487,12 +3342,7 @@ class OptionsBase extends Process {
                         if (!parent4.padIsDown(parent4.get_bindings().padA[actUp]) && !parent4.padIsDown(parent4.get_bindings().padB[actUp]) && !parent4.padIsDown(parent4.get_bindings().padC[actUp])) {
                             var var391: Int;
                             var391 = parent4.get_bindings().primary[actUp];
-                            var var401: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var391 >= 0) {
-                                var401 = hxd.Key.isDown(var391);
-                            } else {
-                                var401 = false;
-                            }
+                            var var401: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var391 >= 0 ? hxd.Key.isDown(var391) : false);
                             var var415: Bool;
                             if (!var401) {
                                 var var405: Int;
@@ -3508,12 +3358,7 @@ class OptionsBase extends Process {
                             if (!var415) {
                                 var var419: Int;
                                 var419 = parent4.get_bindings().third[actUp];
-                                var var429: Bool;
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var419 >= 0) {
-                                    var429 = hxd.Key.isDown(var419);
-                                } else {
-                                    var429 = false;
-                                }
+                                var var429: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var419 >= 0 ? hxd.Key.isDown(var419) : false);
                                 var430 = var429;
                             } else {
                                 var430 = true;
@@ -3536,12 +3381,7 @@ class OptionsBase extends Process {
                         if (!parent5.padIsPressed(parent5.get_bindings().padA[actUp]) && !parent5.padIsPressed(parent5.get_bindings().padB[actUp]) && !parent5.padIsPressed(parent5.get_bindings().padC[actUp])) {
                             var var498: Int;
                             var498 = parent5.get_bindings().primary[actUp];
-                            var var508: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var498 >= 0) {
-                                var508 = hxd.Key.isPressed(var498);
-                            } else {
-                                var508 = false;
-                            }
+                            var var508: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var498 >= 0 ? hxd.Key.isPressed(var498) : false);
                             var var522: Bool;
                             if (!var508) {
                                 var var512: Int;
@@ -3557,12 +3397,7 @@ class OptionsBase extends Process {
                             if (!var522) {
                                 var var526: Int;
                                 var526 = parent5.get_bindings().third[actUp];
-                                var var38: Bool;
-                                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var526 >= 0) {
-                                    var38 = hxd.Key.isPressed(var526);
-                                } else {
-                                    var38 = false;
-                                }
+                                var var38: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var526 >= 0 ? hxd.Key.isPressed(var526) : false);
                                 var536 = var38;
                             } else {
                                 var536 = true;
@@ -3601,12 +3436,7 @@ class OptionsBase extends Process {
                     if (!parent6.padIsDown(parent6.get_bindings().padA[actDown]) && !parent6.padIsDown(parent6.get_bindings().padB[actDown]) && !parent6.padIsDown(parent6.get_bindings().padC[actDown])) {
                         var var713: Int;
                         var713 = parent6.get_bindings().primary[actDown];
-                        var var723: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var713 >= 0) {
-                            var723 = hxd.Key.isDown(var713);
-                        } else {
-                            var723 = false;
-                        }
+                        var var723: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var713 >= 0 ? hxd.Key.isDown(var713) : false);
                         var var737: Bool;
                         if (!var723) {
                             var var727: Int;
@@ -3622,12 +3452,7 @@ class OptionsBase extends Process {
                         if (!var737) {
                             var var741: Int;
                             var741 = parent6.get_bindings().third[actDown];
-                            var var751: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var741 >= 0) {
-                                var751 = hxd.Key.isDown(var741);
-                            } else {
-                                var751 = false;
-                            }
+                            var var751: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var741 >= 0 ? hxd.Key.isDown(var741) : false);
                             var752 = var751;
                         } else {
                             var752 = true;
@@ -3651,12 +3476,7 @@ class OptionsBase extends Process {
                         if (!parent7.padIsDown(parent7.get_bindings().padA[actUp]) && !parent7.padIsDown(parent7.get_bindings().padB[actUp]) && !parent7.padIsDown(parent7.get_bindings().padC[actUp])) {
                             var var813: Int;
                             var813 = parent7.get_bindings().primary[actUp];
-                            var var823: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var813 >= 0) {
-                                var823 = hxd.Key.isDown(var813);
-                            } else {
-                                var823 = false;
-                            }
+                            var var823: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var813 >= 0 ? hxd.Key.isDown(var813) : false);
                             var var837: Bool;
                             if (!var823) {
                                 var var827: Int;
@@ -3672,12 +3492,7 @@ class OptionsBase extends Process {
                             if (!var837) {
                                 var var841: Int;
                                 var841 = parent7.get_bindings().third[actUp];
-                                var var39: Bool;
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var841 >= 0) {
-                                    var39 = hxd.Key.isDown(var841);
-                                } else {
-                                    var39 = false;
-                                }
+                                var var39: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var841 >= 0 ? hxd.Key.isDown(var841) : false);
                                 var851 = var39;
                             } else {
                                 var851 = true;
@@ -3719,12 +3534,7 @@ class OptionsBase extends Process {
                     if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
                         var var933: Int;
                         var933 = parent8.get_bindings().primary[14];
-                        var var943: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var933 >= 0) {
-                            var943 = hxd.Key.isPressed(var933);
-                        } else {
-                            var943 = false;
-                        }
+                        var var943: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var933 >= 0 ? hxd.Key.isPressed(var933) : false);
                         var var956: Bool;
                         if (!var943) {
                             var var947: Int;
@@ -3740,12 +3550,7 @@ class OptionsBase extends Process {
                         if (!var956) {
                             var var960: Int;
                             var960 = parent8.get_bindings().third[14];
-                            var var42: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var960 >= 0) {
-                                var42 = hxd.Key.isPressed(var960);
-                            } else {
-                                var42 = false;
-                            }
+                            var var42: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var960 >= 0 ? hxd.Key.isPressed(var960) : false);
                             var970 = var42;
                         } else {
                             var970 = true;
@@ -3774,12 +3579,7 @@ class OptionsBase extends Process {
                         if (!parent9.padIsPressed(parent9.get_bindings().padA[20]) && !parent9.padIsPressed(parent9.get_bindings().padB[20]) && !parent9.padIsPressed(parent9.get_bindings().padC[20])) {
                             var var1024: Int;
                             var1024 = parent9.get_bindings().primary[20];
-                            var var1034: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1024 >= 0) {
-                                var1034 = hxd.Key.isPressed(var1024);
-                            } else {
-                                var1034 = false;
-                            }
+                            var var1034: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1024 >= 0 ? hxd.Key.isPressed(var1024) : false);
                             var var1048: Bool;
                             if (!var1034) {
                                 var var1038: Int;
@@ -3795,12 +3595,7 @@ class OptionsBase extends Process {
                             if (!var1048) {
                                 var var1052: Int;
                                 var1052 = parent9.get_bindings().third[20];
-                                var var1062: Bool;
-                                if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1052 >= 0) {
-                                    var1062 = hxd.Key.isPressed(var1052);
-                                } else {
-                                    var1062 = false;
-                                }
+                                var var1062: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1052 >= 0 ? hxd.Key.isPressed(var1052) : false);
                                 var1063 = var1062;
                             } else {
                                 var1063 = true;
@@ -3824,12 +3619,7 @@ class OptionsBase extends Process {
                 if (!parent10.padIsPressed(parent10.get_bindings().padA[16]) && !parent10.padIsPressed(parent10.get_bindings().padB[16]) && !parent10.padIsPressed(parent10.get_bindings().padC[16])) {
                     var var1109: Int;
                     var1109 = parent10.get_bindings().primary[16];
-                    var var1119: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1109 >= 0) {
-                        var1119 = hxd.Key.isPressed(var1109);
-                    } else {
-                        var1119 = false;
-                    }
+                    var var1119: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1109 >= 0 ? hxd.Key.isPressed(var1109) : false);
                     var var1133: Bool;
                     if (!var1119) {
                         var var1123: Int;
@@ -3845,12 +3635,7 @@ class OptionsBase extends Process {
                     if (!var1133) {
                         var var1137: Int;
                         var1137 = parent10.get_bindings().third[16];
-                        var var1147: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1137 >= 0) {
-                            var1147 = hxd.Key.isPressed(var1137);
-                        } else {
-                            var1147 = false;
-                        }
+                        var var1147: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1137 >= 0 ? hxd.Key.isPressed(var1137) : false);
                         var1148 = var1147;
                     } else {
                         var1148 = true;
@@ -3932,57 +3717,27 @@ class OptionsBase extends Process {
 
     public static function __anon_36417(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
         var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var10 = hxd.Window.getInstance().get_width();
-        }
+        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         if (outerWidth < var10 >> 1) {
-            var var17: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var17 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var17 = hxd.Window.getInstance().get_width();
-            }
+            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             ow.interactive.width = var17 >> 1;
         }
     }
 
     public static function __anon_36421(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
         var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var10 = hxd.Window.getInstance().get_width();
-        }
+        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         if (outerWidth < var10 >> 1) {
-            var var17: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var17 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var17 = hxd.Window.getInstance().get_width();
-            }
+            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             ow.interactive.width = var17 >> 1;
         }
     }
 
     public static function __anon_36425(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
         var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var10 = hxd.Window.getInstance().get_width();
-        }
+        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         if (outerWidth < var10 >> 1) {
-            var var17: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var17 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var17 = hxd.Window.getInstance().get_width();
-            }
+            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             ow.interactive.width = var17 >> 1;
         }
     }

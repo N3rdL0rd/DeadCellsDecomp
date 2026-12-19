@@ -950,12 +950,7 @@ class CellFlask extends en.deco.Pendulum {
         if (this._level == null) {
             r = null;
         } else {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             r = var5.getRoomAt(cx2, this.cy);
         }
@@ -988,18 +983,8 @@ class CellFlask extends en.deco.Pendulum {
         if (fromHero) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var52: hxd.res.Sound = en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)];
-            var var26: Float;
-            if (this.spr != null) {
-                var26 = this.spr.x;
-            } else {
-                var26 = (this.cx + this.xr) * 24.0;
-            }
-            var var61: Float;
-            if (this.spr != null) {
-                var61 = this.spr.y;
-            } else {
-                var61 = (this.cy + this.yr) * 24.0;
-            }
+            var var26: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var61: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             lAudio2.playEventAt(var52, var26, var61, null, null, null);
         }
     }

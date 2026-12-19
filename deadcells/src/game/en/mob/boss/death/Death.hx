@@ -401,14 +401,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
         this.bigScytheAtkDown.dynOnChargeStart = function(): Void { __anon_30110(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1)); };
         this.bigScytheAtkDown.dynOnCharging = function(r: Float) {
-        var var5: String;
         var var26: Int;
         var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            var5 = anim.stack[0].group;
-        } else {
-            var5 = null;
-        }
+        var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (var5 == "invocation_start" && this.spr.get_anim().getPlayRatio() >= 0.95) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
@@ -1197,12 +1192,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.phases[this.bossLevel] == 0) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var88: Int;
-            if (gameHero == null) {
-                var88 = this.dir;
-            } else {
-                var88 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var88: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var101: Int = (var88 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var101) {
                 this.onDirChange(var101);
@@ -1213,12 +1203,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.sicklesEnabled) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var var117: Float;
-            if (this.phases[this.bossLevel] == 0) {
-                var117 = 5.0 + Math.random() * 3.0;
-            } else {
-                var117 = 10.0 + Math.random() * 4.0;
-            }
+            var var117: Float = (this.phases[this.bossLevel] == 0 ? 5.0 + Math.random() * 3.0 : 10.0 + Math.random() * 4.0);
             var var123: Float = var117 * cd2.baseFps;
             var var30: Bool;
             if (cd3.fastCheck.exists(717225984)) {
@@ -1236,12 +1221,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.cd.fastCheck.exists(184549376)) {
             var scythe2: en.mob.boss.death.DeathScythe = this.scythe;
-            var var152: Int;
-            if (scythe2 == null) {
-                var152 = this.dir;
-            } else {
-                var152 = ((scythe2.cx + scythe2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var152: Int = (scythe2 == null ? this.dir : ((scythe2.cx + scythe2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var166: Int = (var152 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var166) {
                 this.onDirChange(var166);
@@ -1252,12 +1232,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData;
         if (this.cd.fastCheck.exists(763363328)) {
             if (!this.cd._hasSetF(1600126976, 0.19 / this.speedMul * this.cd.baseFps, false)) {
-                var shootAng: Float;
-                if (this.dir > 0) {
-                    shootAng = Math.PI / 8.0 - this.shotSouls * Math.PI / 12.0;
-                } else {
-                    shootAng = Math.PI - Math.PI / 8.0 + this.shotSouls * Math.PI / 12.0;
-                }
+                var shootAng: Float = (this.dir > 0 ? Math.PI / 8.0 - this.shotSouls * Math.PI / 12.0 : Math.PI - Math.PI / 8.0 + this.shotSouls * Math.PI / 12.0);
                 a = tool.atk.AttackUtils.createFromMob(this, this.soulShot.infos.power, null);
                 a.addTag(14);
                 var b: en.bu.HomingSoul;
@@ -1355,19 +1330,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.postUpdate();
         if (this.scytheComboFx != null) {
             var scytheComboFx2: HParticle = this.scytheComboFx;
-            var var3: Float;
-            if (this.spr != null) {
-                var3 = this.spr.x;
-            } else {
-                var3 = (this.cx + this.xr) * 24.0;
-            }
+            var var3: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             scytheComboFx2.x = var3;
-            var var27: Float;
-            if (this.spr != null) {
-                var27 = this.spr.y;
-            } else {
-                var27 = (this.cy + this.yr) * 24.0;
-            }
+            var var27: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             scytheComboFx2.y = var27;
         }
         var var52: Bool;
@@ -1774,16 +1739,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(() -> this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true), 0, null);
         gc.cm.__add(() -> this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_death_die2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null), 0, null);
         gc.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (__anon_30174).bind(viewport2, _);
         var9 = var8;
         tw2.create_(var7, var9, null, 0.85, null, 4000.0).update(viewport2.updateSizes);
@@ -1793,15 +1753,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(__anon_30177, 1000, null);
         gc.cm.__add(() -> this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0 + 96.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 192.0), 0, null);
         gc.cm.__add(function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var var4: (Void -> Dynamic) = () -> this._level.scroller.lightningAmount;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (_setV) -> this._level.scroller.lightningAmount = cast(_setV, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, TType.TEaseIn, 1000.0);
@@ -1940,12 +1895,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 distToDest = Math.sqrt((var142 - tx2) * (var142 - tx2) + (var152 - ty2) * (var152 - ty2));
                 var maxDist: Int;
                 maxDist = 240;
-                var var161: Float;
-                if (distToDest < maxDist) {
-                    var161 = distToDest;
-                } else {
-                    var161 = maxDist;
-                }
+                var var161: Float = (distToDest < maxDist ? distToDest : maxDist);
                 var normalizedDist: Float;
                 normalizedDist = var161 / maxDist;
                 var factor: Float;
@@ -1981,12 +1931,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.frict = 0.97;
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var var232: Int;
-                if (gameHero == null) {
-                    var232 = this.dir;
-                } else {
-                    var232 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var232: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var246: Int;
                 var246 = (var232 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var246) {
@@ -2355,12 +2300,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.resetMove();
         this.nextAction = en.mob.boss.death.DeathAction.SoulUltimate;
         var gameHero: en.Hero = this._level.game.hero;
-        var dirToHero: Int;
-        if (gameHero == null) {
-            dirToHero = this.dir;
-        } else {
-            dirToHero = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var dirToHero: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var gameHero5: en.Hero = this._level.game.hero;
         var xDest: Float = (gameHero5.cx + gameHero5.xr) * 24.0 - dirToHero * 4.9 * 24.0;
         if (dirToHero < 0 && (this.arenaRight.cx + 1) * 24 < xDest || dirToHero > 0 && xDest < this.arenaLeft.cx * 24) {
@@ -3053,12 +2993,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).scytheThrow.playReleaseSfx(null, null, false, 0.0, null);
         var gameHero: en.Hero = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; })._level.game.hero;
         var dir2: Int = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir;
-        var var37: Int;
-        if (dir2 == -1) {
-            var37 = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaLeft.cx;
-        } else {
-            var37 = (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaRight.cx;
-        }
+        var var37: Int = (dir2 == -1 ? (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaLeft.cx : (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).arenaRight.cx);
         var var48: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
         var fPoint: tool.FPoint = new tool.FPoint(var37 * 24, var48 - 24.0);
         var deathScythe: en.mob.boss.death.DeathScythe = new en.mob.boss.death.DeathScythe((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; })._level, ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).xr) * 24.0 + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).dir * 25, ((switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).hei * 0.5 + 24.0, (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }), fPoint, (switch (arg0) { case __ClosureCtx_15279.Ctx(_, __param): __param; }).power, (switch (arg0) { case __ClosureCtx_15279.Ctx(__param, _): __param; }).speedMul);

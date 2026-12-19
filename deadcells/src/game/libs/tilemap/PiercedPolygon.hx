@@ -22,12 +22,7 @@ class PiercedPolygon {
 
     public function new(shape: Polygon, holes: Array<Polygon>) {
         this.shape = shape;
-        var var3: Array<Polygon>;
-        if (holes == null) {
-            var3 = ([] : Array<Polygon>);
-        } else {
-            var3 = holes;
-        }
+        var var3: Array<Polygon> = (holes == null ? ([] : Array<Polygon>) : holes);
         this.holes = var3;
     }
 

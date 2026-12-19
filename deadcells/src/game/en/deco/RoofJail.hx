@@ -87,12 +87,7 @@ class RoofJail extends en.deco.Pendulum {
         }
         if (var5 < 2.5 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var var78: Int;
-            if (gameHero2 == null) {
-                var78 = this.dir;
-            } else {
-                var78 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var78: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.initTingle(var78, true);
         }
         super.postUpdate();

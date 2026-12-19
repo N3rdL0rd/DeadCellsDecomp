@@ -99,18 +99,8 @@ class LevelCard {
         var var9: Int = LevelCard.CARD_MAX_WIDTH;
         var var11: Int = LevelCard.CARD_MAX_HEIGHT;
         var levelLogoBitmapTile: h2d.Tile = this.levelLogoBitmap.tile;
-        var var14: Int;
-        if (width < var9) {
-            var14 = width;
-        } else {
-            var14 = var9;
-        }
-        var var15: Int;
-        if (height < var11) {
-            var15 = height;
-        } else {
-            var15 = var11;
-        }
+        var var14: Int = (width < var9 ? width : var9);
+        var var15: Int = (height < var11 ? height : var11);
         levelLogoBitmapTile.setSize(var14, var15);
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {

@@ -59,12 +59,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[0]) && !parent3.padIsPressed(parent3.get_bindings().padB[0]) && !parent3.padIsPressed(parent3.get_bindings().padC[0])) {
                         var var78: Int;
                         var78 = parent3.get_bindings().primary[0];
-                        var var86: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                            var86 = hxd.Key.isPressed(var78);
-                        } else {
-                            var86 = false;
-                        }
+                        var var86: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0 ? hxd.Key.isPressed(var78) : false);
                         var var24: Bool;
                         if (!var86) {
                             var var90: Int;
@@ -80,12 +75,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (!var24) {
                             var var102: Int;
                             var102 = parent3.get_bindings().third[0];
-                            var var26: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0) {
-                                var26 = hxd.Key.isPressed(var102);
-                            } else {
-                                var26 = false;
-                            }
+                            var var26: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0 ? hxd.Key.isPressed(var102) : false);
                             var112 = var26;
                         } else {
                             var112 = true;
@@ -110,12 +100,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         parent4 = heroController2.parent;
                         var var140: Int;
                         var140 = parent4.get_bindings().primary[12];
-                        var var149: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var140 >= 0) {
-                            var149 = hxd.Key.isDown(var140);
-                        } else {
-                            var149 = false;
-                        }
+                        var var149: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var140 >= 0 ? hxd.Key.isDown(var140) : false);
                         var var162: Bool;
                         if (!var149) {
                             var var153: Int;
@@ -147,12 +132,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             parent2 = heroController2.parent;
                             var var204: Int;
                             var204 = parent2.get_bindings().primary[10];
-                            var var214: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var204 >= 0) {
-                                var214 = hxd.Key.isDown(var204);
-                            } else {
-                                var214 = false;
-                            }
+                            var var214: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var204 >= 0 ? hxd.Key.isDown(var204) : false);
                             var var35: Bool;
                             if (!var214) {
                                 var var218: Int;
@@ -208,12 +188,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         parent5 = heroController3.parent;
                         var var301: Int;
                         var301 = parent5.get_bindings().primary[12];
-                        var var311: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var301 >= 0) {
-                            var311 = hxd.Key.isDown(var301);
-                        } else {
-                            var311 = false;
-                        }
+                        var var311: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var301 >= 0 ? hxd.Key.isDown(var301) : false);
                         var var325: Bool;
                         if (!var311) {
                             var var315: Int;
@@ -245,12 +220,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             parent6 = heroController3.parent;
                             var var370: Int;
                             var370 = parent6.get_bindings().primary[10];
-                            var var380: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var370 >= 0) {
-                                var380 = hxd.Key.isDown(var370);
-                            } else {
-                                var380 = false;
-                            }
+                            var var380: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var370 >= 0 ? hxd.Key.isDown(var370) : false);
                             var var394: Bool;
                             if (!var380) {
                                 var var384: Int;
@@ -290,12 +260,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         } else {
                             var get3: tool.Cooldown.CdInst;
                             get3 = this.hero.cd.fastCheck.get(731906048);
-                            var var474: Float;
-                            if (get3 == null) {
-                                var474 = 0.0;
-                            } else {
-                                var474 = get3.frames;
-                            }
+                            var var474: Float = (get3 == null ? 0.0 : get3.frames);
                             if (var474 / this.hero.cd.baseFps <= 0.1) {
                                 this.hero.cd._setS(729808896, 0.2, false);
                                 return true;
@@ -317,12 +282,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     if (!parent7.padIsPressed(parent7.get_bindings().padA[12]) && !parent7.padIsPressed(parent7.get_bindings().padB[12]) && !parent7.padIsPressed(parent7.get_bindings().padC[12])) {
                         var var570: Int;
                         var570 = parent7.get_bindings().primary[12];
-                        var var580: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var570 >= 0) {
-                            var580 = hxd.Key.isPressed(var570);
-                        } else {
-                            var580 = false;
-                        }
+                        var var580: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var570 >= 0 ? hxd.Key.isPressed(var570) : false);
                         var var594: Bool;
                         if (!var580) {
                             var var584: Int;
@@ -338,12 +298,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (!var594) {
                             var var598: Int;
                             var598 = parent7.get_bindings().third[12];
-                            var var608: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var598 >= 0) {
-                                var608 = hxd.Key.isPressed(var598);
-                            } else {
-                                var608 = false;
-                            }
+                            var var608: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var598 >= 0 ? hxd.Key.isPressed(var598) : false);
                             var609 = var608;
                         } else {
                             var609 = true;
@@ -368,12 +323,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     if (!parent8.padIsPressed(parent8.get_bindings().padA[36]) && !parent8.padIsPressed(parent8.get_bindings().padB[36]) && !parent8.padIsPressed(parent8.get_bindings().padC[36])) {
                         var var692: Int;
                         var692 = parent8.get_bindings().primary[36];
-                        var var702: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var692 >= 0) {
-                            var702 = hxd.Key.isPressed(var692);
-                        } else {
-                            var702 = false;
-                        }
+                        var var702: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var692 >= 0 ? hxd.Key.isPressed(var692) : false);
                         var var716: Bool;
                         if (!var702) {
                             var var706: Int;
@@ -389,12 +339,7 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (!var716) {
                             var var720: Int;
                             var720 = parent8.get_bindings().third[36];
-                            var var730: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var720 >= 0) {
-                                var730 = hxd.Key.isPressed(var720);
-                            } else {
-                                var730 = false;
-                            }
+                            var var730: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var720 >= 0 ? hxd.Key.isPressed(var720) : false);
                             var731 = var730;
                         } else {
                             var731 = true;

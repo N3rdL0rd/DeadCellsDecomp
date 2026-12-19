@@ -53,21 +53,11 @@ class EnterLighthouse extends GameCinematic {
         var name: String = Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var130: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var130 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var130 = hxd.Window.getInstance().get_width();
-        }
+        var var130: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var138: Int = Std.int(var130 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var138;
-        var var144: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var144 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var144 = hxd.Window.getInstance().get_height();
-        }
+        var var144: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
         nameBossTxt.y = var144 * 0.18;
         nameBossTxt.alpha = 0.0;
@@ -86,16 +76,11 @@ class EnterLighthouse extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
@@ -106,16 +91,11 @@ class EnterLighthouse extends GameCinematic {
     
         }, 150, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -154,15 +134,10 @@ class EnterLighthouse extends GameCinematic {
         }, 260, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
@@ -177,15 +152,10 @@ class EnterLighthouse extends GameCinematic {
         this.cm.__add(function(): Void {
 
         x[0].onEnd = function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw4: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
@@ -196,15 +166,10 @@ class EnterLighthouse extends GameCinematic {
         var var15: Array<Dynamic> = x;
         var15[0] = _tween;
         x[0].onEnd = function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw3: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> lustre.spr.rotation;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.posChanged = true;
@@ -265,15 +230,10 @@ class EnterLighthouse extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 1.0, null, 400.0);
@@ -315,15 +275,10 @@ class EnterLighthouse extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.manager.fireAmbientChannel.volume;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.manager.fireAmbientChannel.set_volume(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, cast 1000);
@@ -344,15 +299,10 @@ class EnterLighthouse extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.0, null, 600.0);
@@ -360,16 +310,11 @@ class EnterLighthouse extends GameCinematic {
     
         }, 0, null);
         this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));

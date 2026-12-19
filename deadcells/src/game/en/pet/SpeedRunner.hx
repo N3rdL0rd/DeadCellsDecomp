@@ -106,12 +106,7 @@ class SpeedRunner extends en.Pet {
         var var51: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 2.0;
         spr4.posChanged = true;
         spr4.y = var51;
-        var c: Int;
-        if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
-            c = 16728064;
-        } else {
-            c = this.color;
-        }
+        var c: Int = (this.cd != null && this.cd.fastCheck.exists(230686720) ? 16728064 : this.color);
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
         if (this.isBuffingHero() && !this.cd._hasSetF(692060160, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);

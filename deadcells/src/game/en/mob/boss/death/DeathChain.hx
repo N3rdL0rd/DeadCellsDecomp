@@ -112,12 +112,7 @@ class DeathChain extends Entity {
         this.chain.mode = tool.ChainMode.InverseKinematic;
         var chain2: en.mob.boss.death.DeathChain.DeathCustomChain = this.chain;
         var var6: pr.Level = this._level;
-        var var9: Null<Int>;
-        if (this.gameCine != null) {
-            var9 = Const.DP_FOREGROUND_FX;
-        } else {
-            var9 = Const.DP_ROOM_MAIN;
-        }
+        var var9: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
         chain2.init(var6, 1, this, var9);
         this.chain.getEndX = () -> this.originX;
         this.chain.getEndY = () -> this.originY;
@@ -140,12 +135,7 @@ class DeathChain extends Entity {
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var6: Null<Float> = 0.5;
         var var7: Null<Float> = 0.5;
-        var var8: Null<Int>;
-        if (this.gameCine != null) {
-            var8 = Const.DP_FOREGROUND_FX;
-        } else {
-            var8 = Const.DP_ROOM_MAIN;
-        }
+        var var8: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
         super.initSprite(assetsGameElements, "RottingHand", var6, var7, var8, null, null, null);
         this._level.scroller.under(this.spr);
     }
@@ -239,12 +229,7 @@ class DeathChain extends Entity {
                     scroller2 = this._level.scroller;
                     var chainGrabSprite4: HSprite;
                     chainGrabSprite4 = this.chainGrabSprite;
-                    var var191: Int;
-                    if (this.gameCine != null) {
-                        var191 = Const.DP_FOREGROUND_FX;
-                    } else {
-                        var191 = Const.DP_ROOM_MAIN_FX;
-                    }
+                    var var191: Int = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN_FX);
                     scroller2.addChildAt(chainGrabSprite4, var191);
                 }
             } else {

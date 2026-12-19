@@ -224,12 +224,7 @@ class Rampart extends tool.weap.BaseShield {
         }
         if (var71) {
             var get3: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1501560832);
-            var var79: Float;
-            if (get3 == null) {
-                var79 = 0.0;
-            } else {
-                var79 = get3.frames;
-            }
+            var var79: Float = (get3 == null ? 0.0 : get3.frames);
             var var83: Float = var79 / this.owner.cd.baseFps;
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {

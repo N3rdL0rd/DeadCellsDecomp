@@ -173,25 +173,10 @@ class Greenhouse extends level.LevelStruct {
             rng2.seed = var38;
             var taller: Bool = ((Std.int(var38) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
             var lastRoomUid: String = lastRoom.uid;
-            var var47: Int;
-            if (taller) {
-                var47 = dimensions.small;
-            } else {
-                var47 = dimensions.big;
-            }
-            var var48: Int;
-            if (taller) {
-                var48 = dimensions.big;
-            } else {
-                var48 = dimensions.small;
-            }
+            var var47: Int = (taller ? dimensions.small : dimensions.big);
+            var var48: Int = (taller ? dimensions.big : dimensions.small);
             var ghData: Pkg_level_struct_Greenhouse_GreenhouseData = this.buildGreenhouse(lastRoomUid, var47, var48, depth, -1, toLeft, toLeft);
-            var var10: Array<Pkg_level_struct_Greenhouse_GreenhouseData>;
-            if (toLeft) {
-                var10 = cast this.leftGreenhouses;
-            } else {
-                var10 = cast this.rightGreenhouses;
-            }
+            var var10: Array<Pkg_level_struct_Greenhouse_GreenhouseData> = (toLeft ? cast this.leftGreenhouses : cast this.rightGreenhouses);
             var10.push(ghData);
             lastRoom = ghData.defaultExit;
             if (sizes.length > 0) {
@@ -571,12 +556,7 @@ class Greenhouse extends level.LevelStruct {
                 item4 = dh.all[var135].item;
                 var nodeParentLinkConstraint: LinkConstraint;
                 nodeParentLinkConstraint = item4.node.parentLinkConstraint;
-                var var29: LinkConstraint;
-                if (item4.toRight) {
-                    var29 = LinkConstraint.LeftOnly;
-                } else {
-                    var29 = LinkConstraint.RightOnly;
-                }
+                var var29: LinkConstraint = (item4.toRight ? LinkConstraint.LeftOnly : LinkConstraint.RightOnly);
                 var151 = nodeParentLinkConstraint == var29;
             } else {
                 var151 = false;
@@ -671,23 +651,13 @@ class Greenhouse extends level.LevelStruct {
     }
 
     public override function addLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }, overrideStructMode: Null<Int>): Void {
-        var structMode: Null<Int>;
-        if (overrideStructMode == null) {
-            structMode = lore.structMode;
-        } else {
-            structMode = overrideStructMode;
-        }
+        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode : overrideStructMode);
         var lr: RoomNode;
         if (lore.room == "GreenhouseLoreQueen") {
             var parentNode: { var gh: Pkg_level_struct_Greenhouse_GreenhouseData; var node: RoomNode; var toRight: Bool; } = this.getParentQueenLore();
             if (parentNode != null) {
                 lr = super.createNode(null, lore.room, null, null);
-                var var14: LinkConstraint;
-                if (parentNode.toRight) {
-                    var14 = LinkConstraint.RightOnly;
-                } else {
-                    var14 = LinkConstraint.LeftOnly;
-                }
+                var var14: LinkConstraint = (parentNode.toRight ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
                 lr.setConstraint(var14);
                 lr.set_parent(parentNode.node);
             } else {

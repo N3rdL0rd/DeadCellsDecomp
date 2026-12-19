@@ -135,12 +135,7 @@ class Scarf {
         for (i in 0...infosCount) {
             var manager2: tool.ScarfSegment.ScarfManager;
             manager2 = this.manager;
-            var var19: tool.Cooldown.ScarfSegment;
-            if (i > 0) {
-                var19 = this.segs[this.segs.length - 1];
-            } else {
-                var19 = null;
-            }
+            var var19: tool.Cooldown.ScarfSegment = (i > 0 ? this.segs[this.segs.length - 1] : null);
             var scarfSegment: tool.Cooldown.ScarfSegment;
             scarfSegment = new tool.Cooldown.ScarfSegment(manager2, this, var19, i / (this.infos.count - 1), this.infos);
             if (this.linkedScarf != null) {
@@ -151,12 +146,7 @@ class Scarf {
     }
 
     public function init(): Void {
-        var var1: tool.ScarfSegment.Scarf;
-        if (this.infos.props.linkTo != null) {
-            var1 = this.manager.scarfs[cast(this.infos.props.linkTo, Int)];
-        } else {
-            var1 = null;
-        }
+        var var1: tool.ScarfSegment.Scarf = (this.infos.props.linkTo != null ? this.manager.scarfs[cast(this.infos.props.linkTo, Int)] : null);
         this.linkedScarf = var1;
         var infosCount: Int = this.infos.count;
         for (i in 0...infosCount) {

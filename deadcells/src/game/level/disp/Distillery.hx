@@ -232,12 +232,7 @@ class Distillery extends BiomeDisp {
             for (cy in r.y...var310) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var df: Int;
-                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                    df = lmap2.decoGrid[cx + cy * lmap2.wid];
-                } else {
-                    df = 0;
-                }
+                var df: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                 if (df & 512 != 0 && df & 2097152 == 0) {
                     var px: Float;
                     px = 0.0;
@@ -248,44 +243,24 @@ class Distillery extends BiomeDisp {
                     if (df & 49152 != 0) {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var342: Int;
-                        if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                            var342 = lmap3.decoGrid[cx - 1 + cy * lmap3.wid];
-                        } else {
-                            var342 = 0;
-                        }
+                        var var342: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
                         var hasLeftSpace: Bool;
                         if (var342 & 512 != 0) {
                             var lmap4: LevelMap;
                             lmap4 = this.lmap;
-                            var var360: Int;
-                            if (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                                var360 = lmap4.decoGrid[cx - 1 + cy * lmap4.wid];
-                            } else {
-                                var360 = 0;
-                            }
+                            var var360: Int = (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx - 1 + cy * lmap4.wid] : 0);
                             hasLeftSpace = var360 & 131072 == 0;
                         } else {
                             hasLeftSpace = false;
                         }
                         var lmap6: LevelMap;
                         lmap6 = this.lmap;
-                        var var380: Int;
-                        if (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                            var380 = lmap6.decoGrid[cx + 1 + cy * lmap6.wid];
-                        } else {
-                            var380 = 0;
-                        }
+                        var var380: Int = (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + 1 + cy * lmap6.wid] : 0);
                         var hasRightSpace: Bool;
                         if (var380 & 512 != 0) {
                             var lmap5: LevelMap;
                             lmap5 = this.lmap;
-                            var var398: Int;
-                            if (cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                                var398 = lmap5.decoGrid[cx + 1 + cy * lmap5.wid];
-                            } else {
-                                var398 = 0;
-                            }
+                            var var398: Int = (cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + 1 + cy * lmap5.wid] : 0);
                             hasRightSpace = var398 & 131072 == 0;
                         } else {
                             hasRightSpace = false;
@@ -990,12 +965,7 @@ class Distillery extends BiomeDisp {
         } catch (e:String) {
             return;
         }
-        var var25: StaticGeometryGroup;
-        if (front) {
-            var25 = this.groupFrontAdd;
-        } else {
-            var25 = this.groupMiddleAdd;
-        }
+        var var25: StaticGeometryGroup = (front ? this.groupFrontAdd : this.groupMiddleAdd);
         super.addPixelTile(var25, lightTile, x, y, null, null, null, null, null, null);
         super.addDecoLight(x, y, "DistilleryLamp");
     }

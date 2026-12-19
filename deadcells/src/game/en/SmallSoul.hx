@@ -74,12 +74,7 @@ class SmallSoul extends Entity {
     public function overrideColor(color: Int, offColor: Null<Int>): Void {
         this.mainColor = color;
         var b: Bool = (cast offColor : Dynamic) != null;
-        var var3: Int;
-        if (b) {
-            var3 = cast(offColor, Int);
-        } else {
-            var3 = color;
-        }
+        var var3: Int = (b ? cast(offColor, Int) : color);
         this.sideColor = var3;
         super.setGlowColor(color, this.sideColor, null, null);
         var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
@@ -234,12 +229,7 @@ class SmallSoul extends Entity {
                     p.rotation = rnd(0.0, 6.28);
                     p.setScale((even ? 0.0 : 0.11));
                     p.ds = (even ? 0.015 : -0.015);
-                    var var265: Float;
-                    if (charged && !even) {
-                        var265 = rnd(0.9, 1.0);
-                    } else {
-                        var265 = rnd(0.8, 0.9);
-                    }
+                    var var265: Float = (charged && !even ? rnd(0.9, 1.0) : rnd(0.8, 0.9));
                     p.dsFrict = var265;
                     p.alphaFlicker = 0.05;
                     p.set_lifeS(0.8);
@@ -299,22 +289,12 @@ class SmallSoul extends Entity {
                 ang = rnd(0.0, 6.28);
                 var dist1: Int;
                 dist1 = 2;
-                var var457: Float;
-                if (entity.spr != null) {
-                    var457 = entity.spr.x;
-                } else {
-                    var457 = (entity.cx + entity.xr) * 24.0;
-                }
+                var var457: Float = (entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0);
                 var var462: Float;
                 var462 = cos(ang);
                 var var465: Float;
                 var465 = var457 + var462 * dist1;
-                var var468: Float;
-                if (entity.spr != null) {
-                    var468 = entity.spr.y;
-                } else {
-                    var468 = (entity.cy + entity.yr) * 24.0;
-                }
+                var var468: Float = (entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0);
                 var var474: Float;
                 var474 = sin(ang);
                 p = fx.allocBg(assetFlame, var465, var468 + var474 * dist1, (null : { var __alloc: Int; }));

@@ -273,14 +273,9 @@ class Hurler extends en.Mob {
         var10 = var8;
         melee.dynOnAttackAnim = var10;
         melee.dynOnExecute = function(_arg: Float) {
-        var var8: LevelMap;
         var var2: Bool = this.barrelSpr.set_visible(false);
         var x: Int = this.cx + this.dir * 2;
-        if (this._level == null) {
-            var8 = null;
-        } else {
-            var8 = this._level.map;
-        }
+        var var8: LevelMap = (this._level == null ? null : this._level.map);
         var arg0Cy: Int = this.cy;
         var2 = x < 0 || x >= var8.wid || arg0Cy < 0 || arg0Cy >= var8.hei || var8.collisions[x + arg0Cy * var8.wid] & 1 != 0;
         if (var2) {
@@ -324,12 +319,7 @@ class Hurler extends en.Mob {
                 if (e._level == null) {
                     var5 = null;
                 } else {
-                    var var7: LevelMap;
-                    if (e._level == null) {
-                        var7 = null;
-                    } else {
-                        var7 = e._level.map;
-                    }
+                    var var7: LevelMap = (e._level == null ? null : e._level.map);
                     var5 = var7.getRoomAt(e.cx, e.cy);
                 }
             } else {
@@ -340,12 +330,7 @@ class Hurler extends en.Mob {
                 if (e._level == null) {
                     var14 = null;
                 } else {
-                    var var16: LevelMap;
-                    if (e._level == null) {
-                        var16 = null;
-                    } else {
-                        var16 = e._level.map;
-                    }
+                    var var16: LevelMap = (e._level == null ? null : e._level.map);
                     var14 = var16.getRoomAt(e.cx, e.cy);
                 }
             } else {
@@ -355,12 +340,7 @@ class Hurler extends en.Mob {
             if (this._level == null) {
                 var10 = null;
             } else {
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
+                var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var10 = var22.getRoomAt(this.cx, this.cy);
             }
             var var27: Room;
@@ -368,12 +348,7 @@ class Hurler extends en.Mob {
                 if (e._level == null) {
                     var27 = null;
                 } else {
-                    var var29: LevelMap;
-                    if (e._level == null) {
-                        var29 = null;
-                    } else {
-                        var29 = e._level.map;
-                    }
+                    var var29: LevelMap = (e._level == null ? null : e._level.map);
                     var27 = var29.getRoomAt(e.cx, e.cy);
                 }
             } else {
@@ -383,12 +358,7 @@ class Hurler extends en.Mob {
             if (this._level == null) {
                 var34 = null;
             } else {
-                var var36: LevelMap;
-                if (this._level == null) {
-                    var36 = null;
-                } else {
-                    var36 = this._level.map;
-                }
+                var var36: LevelMap = (this._level == null ? null : this._level.map);
                 var34 = var36.getRoomAt(this.cx, this.cy);
             }
             return var27.isConnected(var34);

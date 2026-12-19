@@ -81,22 +81,12 @@ class DookuBatBullet extends en.Bullet {
         this.activated = true;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.sprite.a;
-        var var25: (Void -> Float);
-        if (var24 == null) {
-            var25 = null;
-        } else {
-            var25 = () -> cast(var24(), Float);
-        }
+        var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
         var var26: ((Dynamic) -> Void) = (_setV) -> this.sprite.a = cast(_setV, Float);
         var var27: ((Float) -> Void);
         var27 = var26;
         var var28: Null<Float> = cast 0;
-        var var31: Float;
-        if (null == null) {
-            var31 = Math.random();
-        } else {
-            var31 = (null : () -> Dynamic)();
-        }
+        var var31: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, var28, 1.0, (0.25 + 0.09999999999999998 * var31) * 1000.0);
         this.alphaTween = _tween;
         this.detectsWater = false;

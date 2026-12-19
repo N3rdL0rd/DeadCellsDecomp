@@ -89,12 +89,7 @@ class HiddenTrigger extends en.Interactive {
                             if (var18._level == null) {
                                 var173 = -1;
                             } else {
-                                var var21: LevelMap;
-                                if (var18._level == null) {
-                                    var21 = null;
-                                } else {
-                                    var21 = var18._level.map;
-                                }
+                                var var21: LevelMap = (var18._level == null ? null : var18._level.map);
                                 var cx3: Int;
                                 cx3 = var18.cx;
                                 var cy2: Int;
@@ -113,12 +108,7 @@ class HiddenTrigger extends en.Interactive {
                             if (this._level == null) {
                                 var187 = -1;
                             } else {
-                                var var189: LevelMap;
-                                if (this._level == null) {
-                                    var189 = null;
-                                } else {
-                                    var189 = this._level.map;
-                                }
+                                var var189: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx4: Int;
                                 cx4 = this.cx;
                                 var cy3: Int;
@@ -483,12 +473,7 @@ class HiddenTrigger extends en.Interactive {
                                 if (hero.hasSkin(null, "PrisonerGold")) {
                                     var userStory: tool.StoryManager;
                                     userStory = this._level.game.user.story;
-                                    var var655: Null<Int>;
-                                    if (userStory.counters.exists("BankFirstTimeGoldenSkin")) {
-                                        var655 = userStory.counters.get("BankFirstTimeGoldenSkin");
-                                    } else {
-                                        var655 = 0;
-                                    }
+                                    var var655: Null<Int> = (userStory.counters.exists("BankFirstTimeGoldenSkin") ? userStory.counters.get("BankFirstTimeGoldenSkin") : 0);
                                     var659 = var655 != 1;
                                 } else {
                                     var659 = false;
@@ -584,23 +569,13 @@ class HiddenTrigger extends en.Interactive {
                                     if (ff._level == null) {
                                         var71 = null;
                                     } else {
-                                        var var737: LevelMap;
-                                        if (ff._level == null) {
-                                            var737 = null;
-                                        } else {
-                                            var737 = ff._level.map;
-                                        }
+                                        var var737: LevelMap = (ff._level == null ? null : ff._level.map);
                                         var71 = var737.getRoomAt(ff.cx, ff.cy);
                                     }
                                     if (this._level == null) {
                                         var72 = null;
                                     } else {
-                                        var var743: LevelMap;
-                                        if (this._level == null) {
-                                            var743 = null;
-                                        } else {
-                                            var743 = this._level.map;
-                                        }
+                                        var var743: LevelMap = (this._level == null ? null : this._level.map);
                                         var72 = var743.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var71 == var72) {
@@ -622,24 +597,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ms._level == null) {
                                         var758 = null;
                                     } else {
-                                        var var760: LevelMap;
-                                        if (ms._level == null) {
-                                            var760 = null;
-                                        } else {
-                                            var760 = ms._level.map;
-                                        }
+                                        var var760: LevelMap = (ms._level == null ? null : ms._level.map);
                                         var758 = var760.getRoomAt(ms.cx, ms.cy);
                                     }
                                     var var765: Room;
                                     if (this._level == null) {
                                         var765 = null;
                                     } else {
-                                        var var767: LevelMap;
-                                        if (this._level == null) {
-                                            var767 = null;
-                                        } else {
-                                            var767 = this._level.map;
-                                        }
+                                        var var767: LevelMap = (this._level == null ? null : this._level.map);
                                         var765 = var767.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var758 == var765) {
@@ -654,12 +619,7 @@ class HiddenTrigger extends en.Interactive {
                                 if (this._level == null) {
                                     var772 = null;
                                 } else {
-                                    var var774: LevelMap;
-                                    if (this._level == null) {
-                                        var774 = null;
-                                    } else {
-                                        var774 = this._level.map;
-                                    }
+                                    var var774: LevelMap = (this._level == null ? null : this._level.map);
                                     var772 = var774.getRoomAt(this.cx, this.cy);
                                 }
                                 this.spotCastleEliteRoom = var772.getMarker("CustomSpot", "castleEliteRoom");
@@ -674,39 +634,19 @@ class HiddenTrigger extends en.Interactive {
                             }
                             hasUnlockedItem2 = var783.itemMeta.hasUnlockedItem("KingDefault");
                             if (!hasUnlockedItem2) {
-                                var var790: User;
-                                if (this._level == null) {
-                                    var790 = null;
-                                } else {
-                                    var790 = this._level.game.user;
-                                }
+                                var var790: User = (this._level == null ? null : this._level.game.user);
                                 var story3: tool.StoryManager;
                                 story3 = var790.story;
-                                var var800: Null<Int>;
-                                if (story3.counters.exists("kickedBackByBerserk")) {
-                                    var800 = story3.counters.get("kickedBackByBerserk");
-                                } else {
-                                    var800 = 0;
-                                }
+                                var var800: Null<Int> = (story3.counters.exists("kickedBackByBerserk") ? story3.counters.get("kickedBackByBerserk") : 0);
                                 var804 = var800 != 1;
                             } else {
                                 var804 = false;
                             }
                             if (var804) {
-                                var var806: User;
-                                if (this._level == null) {
-                                    var806 = null;
-                                } else {
-                                    var806 = this._level.game.user;
-                                }
+                                var var806: User = (this._level == null ? null : this._level.game.user);
                                 var story4: tool.StoryManager;
                                 story4 = var806.story;
-                                var var816: Null<Int>;
-                                if (story4.counters.exists("collectorKilled")) {
-                                    var816 = story4.counters.get("collectorKilled");
-                                } else {
-                                    var816 = 0;
-                                }
+                                var var816: Null<Int> = (story4.counters.exists("collectorKilled") ? story4.counters.get("collectorKilled") : 0);
                                 var820 = var816 == 1;
                             } else {
                                 var820 = false;
@@ -718,12 +658,7 @@ class HiddenTrigger extends en.Interactive {
                             if (this._level.game.hero.hasSkin(null, "Cultist")) {
                                 var userStory2: tool.StoryManager;
                                 userStory2 = this._level.game.user.story;
-                                var var838: Null<Int>;
-                                if (userStory2.counters.exists("cliffUnlocked")) {
-                                    var838 = userStory2.counters.get("cliffUnlocked");
-                                } else {
-                                    var838 = 0;
-                                }
+                                var var838: Null<Int> = (userStory2.counters.exists("cliffUnlocked") ? userStory2.counters.get("cliffUnlocked") : 0);
                                 var842 = var838 != 1;
                             } else {
                                 var842 = false;
@@ -749,12 +684,7 @@ class HiddenTrigger extends en.Interactive {
                                 if (this._level.game.hero.hasSkin(null, "Cultist")) {
                                     var userStory3: tool.StoryManager;
                                     userStory3 = this._level.game.user.story;
-                                    var var878: Null<Int>;
-                                    if (userStory3.counters.exists("cliffUnlocked")) {
-                                        var878 = userStory3.counters.get("cliffUnlocked");
-                                    } else {
-                                        var878 = 0;
-                                    }
+                                    var var878: Null<Int> = (userStory3.counters.exists("cliffUnlocked") ? userStory3.counters.get("cliffUnlocked") : 0);
                                     var882 = var878 == 1;
                                 } else {
                                     var882 = false;
@@ -783,24 +713,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (door._level == null) {
                                     var899 = null;
                                 } else {
-                                    var var901: LevelMap;
-                                    if (door._level == null) {
-                                        var901 = null;
-                                    } else {
-                                        var901 = door._level.map;
-                                    }
+                                    var var901: LevelMap = (door._level == null ? null : door._level.map);
                                     var899 = var901.getRoomAt(door.cx, door.cy);
                                 }
                                 var var906: Room;
                                 if (this._level == null) {
                                     var906 = null;
                                 } else {
-                                    var var908: LevelMap;
-                                    if (this._level == null) {
-                                        var908 = null;
-                                    } else {
-                                        var908 = this._level.map;
-                                    }
+                                    var var908: LevelMap = (this._level == null ? null : this._level.map);
                                     var906 = var908.getRoomAt(this.cx, this.cy);
                                 }
                                 if (var899 == var906) {
@@ -864,12 +784,7 @@ class HiddenTrigger extends en.Interactive {
                             if (this._level == null) {
                                 var957 = null;
                             } else {
-                                var var959: LevelMap;
-                                if (this._level == null) {
-                                    var959 = null;
-                                } else {
-                                    var959 = this._level.map;
-                                }
+                                var var959: LevelMap = (this._level == null ? null : this._level.map);
                                 var957 = var959.getRoomAt(this.cx, this.cy);
                             }
                             new cine.FirstCastleScreamerMeeting(var957);
@@ -904,24 +819,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (e1._level == null) {
                                         var1028 = null;
                                     } else {
-                                        var var1030: LevelMap;
-                                        if (e1._level == null) {
-                                            var1030 = null;
-                                        } else {
-                                            var1030 = e1._level.map;
-                                        }
+                                        var var1030: LevelMap = (e1._level == null ? null : e1._level.map);
                                         var1028 = var1030.getRoomAt(e1.cx, e1.cy);
                                     }
                                     var var1035: Room;
                                     if (this._level == null) {
                                         var1035 = null;
                                     } else {
-                                        var var1037: LevelMap;
-                                        if (this._level == null) {
-                                            var1037 = null;
-                                        } else {
-                                            var1037 = this._level.map;
-                                        }
+                                        var var1037: LevelMap = (this._level == null ? null : this._level.map);
                                         var1035 = var1037.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1028 != var1035) {
@@ -978,39 +883,19 @@ class HiddenTrigger extends en.Interactive {
                                 var1076 = 0;
                             }
                             if (var1076 == 1) {
-                                var var1081: User;
-                                if (this._level == null) {
-                                    var1081 = null;
-                                } else {
-                                    var1081 = this._level.game.user;
-                                }
+                                var var1081: User = (this._level == null ? null : this._level.game.user);
                                 var story7: tool.StoryManager;
                                 story7 = var1081.story;
-                                var var1091: Null<Int>;
-                                if (story7.counters.exists("heardGiantNoise")) {
-                                    var1091 = story7.counters.get("heardGiantNoise");
-                                } else {
-                                    var1091 = 0;
-                                }
+                                var var1091: Null<Int> = (story7.counters.exists("heardGiantNoise") ? story7.counters.get("heardGiantNoise") : 0);
                                 var1095 = var1091 != 1;
                             } else {
                                 var1095 = false;
                             }
                             if (var1095) {
-                                var var1097: User;
-                                if (this._level == null) {
-                                    var1097 = null;
-                                } else {
-                                    var1097 = this._level.game.user;
-                                }
+                                var var1097: User = (this._level == null ? null : this._level.game.user);
                                 var story8: tool.StoryManager;
                                 story8 = var1097.story;
-                                var var1107: Null<Int>;
-                                if (story8.counters.exists("cavernDoorOpened")) {
-                                    var1107 = story8.counters.get("cavernDoorOpened");
-                                } else {
-                                    var1107 = 0;
-                                }
+                                var var1107: Null<Int> = (story8.counters.exists("cavernDoorOpened") ? story8.counters.get("cavernDoorOpened") : 0);
                                 var1111 = var1107 != 1;
                             } else {
                                 var1111 = false;
@@ -1044,19 +929,9 @@ class HiddenTrigger extends en.Interactive {
                                 hero1 = (cast by : en.Hero);
                                 var var1215: Bool;
                                 if (hero1._level != null) {
-                                    var var1158: LevelMap;
-                                    if (hero1._level == null) {
-                                        var1158 = null;
-                                    } else {
-                                        var1158 = hero1._level.map;
-                                    }
+                                    var var1158: LevelMap = (hero1._level == null ? null : hero1._level.map);
                                     if (var1158 != null) {
-                                        var var1161: LevelMap;
-                                        if (hero1._level == null) {
-                                            var1161 = null;
-                                        } else {
-                                            var1161 = hero1._level.map;
-                                        }
+                                        var var1161: LevelMap = (hero1._level == null ? null : hero1._level.map);
                                         var hero1Cx: Int;
                                         hero1Cx = hero1.cx;
                                         var var1166: Int;
@@ -1067,12 +942,7 @@ class HiddenTrigger extends en.Interactive {
                                         if (hero1Cx < 0 || hero1Cx >= var1161.wid || var1166 < 0 || var1166 >= var1161.hei || var1161.collisions[hero1Cx + var1166 * var1161.wid] & 1 != 0) {
                                             var hero1Yr: Float;
                                             hero1Yr = hero1.yr;
-                                            var var25: LevelMap;
-                                            if (hero1._level == null) {
-                                                var25 = null;
-                                            } else {
-                                                var25 = hero1._level.map;
-                                            }
+                                            var var25: LevelMap = (hero1._level == null ? null : hero1._level.map);
                                             var36 = var25.getGroundYr(hero1.cx, hero1.cy, hero1.xr, hero1.yr);
                                             if (hero1Yr >= var36 && hero1.dy == 0.0) {
                                                 var1215 = true;
@@ -1134,24 +1004,14 @@ class HiddenTrigger extends en.Interactive {
                                         if (ht._level == null) {
                                             var1240 = null;
                                         } else {
-                                            var var1242: LevelMap;
-                                            if (ht._level == null) {
-                                                var1242 = null;
-                                            } else {
-                                                var1242 = ht._level.map;
-                                            }
+                                            var var1242: LevelMap = (ht._level == null ? null : ht._level.map);
                                             var1240 = var1242.getRoomAt(ht.cx, ht.cy);
                                         }
                                         var var1247: Room;
                                         if (this._level == null) {
                                             var1247 = null;
                                         } else {
-                                            var var1249: LevelMap;
-                                            if (this._level == null) {
-                                                var1249 = null;
-                                            } else {
-                                                var1249 = this._level.map;
-                                            }
+                                            var var1249: LevelMap = (this._level == null ? null : this._level.map);
                                             var1247 = var1249.getRoomAt(this.cx, this.cy);
                                         }
                                         if (var1240 == var1247 && ht.genericEventId == this.genericEventId) {
@@ -1170,19 +1030,9 @@ class HiddenTrigger extends en.Interactive {
                                 hero2 = (cast by : en.Hero);
                                 var var1324: Bool;
                                 if (hero2._level != null) {
-                                    var var1262: LevelMap;
-                                    if (hero2._level == null) {
-                                        var1262 = null;
-                                    } else {
-                                        var1262 = hero2._level.map;
-                                    }
+                                    var var1262: LevelMap = (hero2._level == null ? null : hero2._level.map);
                                     if (var1262 != null) {
-                                        var var1265: LevelMap;
-                                        if (hero2._level == null) {
-                                            var1265 = null;
-                                        } else {
-                                            var1265 = hero2._level.map;
-                                        }
+                                        var var1265: LevelMap = (hero2._level == null ? null : hero2._level.map);
                                         var hero2Cx: Int;
                                         hero2Cx = hero2.cx;
                                         var var1270: Int;
@@ -1193,12 +1043,7 @@ class HiddenTrigger extends en.Interactive {
                                         if (hero2Cx < 0 || hero2Cx >= var1265.wid || var1270 < 0 || var1270 >= var1265.hei || var1265.collisions[hero2Cx + var1270 * var1265.wid] & 1 != 0) {
                                             var hero2Yr: Float;
                                             hero2Yr = hero2.yr;
-                                            var var1290: LevelMap;
-                                            if (hero2._level == null) {
-                                                var1290 = null;
-                                            } else {
-                                                var1290 = hero2._level.map;
-                                            }
+                                            var var1290: LevelMap = (hero2._level == null ? null : hero2._level.map);
                                             var38 = var1290.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                                             if (hero2Yr >= var38 && hero2.dy == 0.0) {
                                                 var1324 = true;
@@ -1260,24 +1105,14 @@ class HiddenTrigger extends en.Interactive {
                                         if (ht._level == null) {
                                             var1354 = null;
                                         } else {
-                                            var var1356: LevelMap;
-                                            if (ht._level == null) {
-                                                var1356 = null;
-                                            } else {
-                                                var1356 = ht._level.map;
-                                            }
+                                            var var1356: LevelMap = (ht._level == null ? null : ht._level.map);
                                             var1354 = var1356.getRoomAt(ht.cx, ht.cy);
                                         }
                                         var var1361: Room;
                                         if (this._level == null) {
                                             var1361 = null;
                                         } else {
-                                            var var1363: LevelMap;
-                                            if (this._level == null) {
-                                                var1363 = null;
-                                            } else {
-                                                var1363 = this._level.map;
-                                            }
+                                            var var1363: LevelMap = (this._level == null ? null : this._level.map);
                                             var1361 = var1363.getRoomAt(this.cx, this.cy);
                                         }
                                         if (var1354 == var1361 && ht.genericEventId == this.genericEventId) {
@@ -1365,24 +1200,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (door1._level == null) {
                                     var1436 = null;
                                 } else {
-                                    var var1438: LevelMap;
-                                    if (door1._level == null) {
-                                        var1438 = null;
-                                    } else {
-                                        var1438 = door1._level.map;
-                                    }
+                                    var var1438: LevelMap = (door1._level == null ? null : door1._level.map);
                                     var1436 = var1438.getRoomAt(door1.cx, door1.cy);
                                 }
                                 var var1443: Room;
                                 if (this._level == null) {
                                     var1443 = null;
                                 } else {
-                                    var var1445: LevelMap;
-                                    if (this._level == null) {
-                                        var1445 = null;
-                                    } else {
-                                        var1445 = this._level.map;
-                                    }
+                                    var var1445: LevelMap = (this._level == null ? null : this._level.map);
                                     var1443 = var1445.getRoomAt(this.cx, this.cy);
                                 }
                                 if (var1436 != var1443) {
@@ -1425,12 +1250,7 @@ class HiddenTrigger extends en.Interactive {
                                 var door2: en.inter.Door;
                                 door2 = var1474[var1469];
                                 var1469++;
-                                var var1480: LevelMap;
-                                if (this._level == null) {
-                                    var1480 = null;
-                                } else {
-                                    var1480 = this._level.map;
-                                }
+                                var var1480: LevelMap = (this._level == null ? null : this._level.map);
                                 var door2Cy: Int;
                                 door2Cy = door2.cy;
                                 if (var1480.getRoomAt(door2.cx, door2.cy) == room && door2.broken) {
@@ -1471,20 +1291,10 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "purpleBridge":
                             if (Std.is(by, en.Hero)) {
-                                var var1514: User;
-                                if (this._level == null) {
-                                    var1514 = null;
-                                } else {
-                                    var1514 = this._level.game.user;
-                                }
+                                var var1514: User = (this._level == null ? null : this._level.game.user);
                                 var story9: tool.StoryManager;
                                 story9 = var1514.story;
-                                var var1524: Null<Int>;
-                                if (story9.counters.exists("activatedGardenBridge")) {
-                                    var1524 = story9.counters.get("activatedGardenBridge");
-                                } else {
-                                    var1524 = 0;
-                                }
+                                var var1524: Null<Int> = (story9.counters.exists("activatedGardenBridge") ? story9.counters.get("activatedGardenBridge") : 0);
                                 var1528 = var1524 != 1;
                             } else {
                                 var1528 = false;
@@ -1494,69 +1304,34 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "roomBehemoth", "roomBeholder", "roomBerserk":
                             if (this.genericEventId == "roomBerserk") {
-                                var var1538: User;
-                                if (this._level == null) {
-                                    var1538 = null;
-                                } else {
-                                    var1538 = this._level.game.user;
-                                }
+                                var var1538: User = (this._level == null ? null : this._level.game.user);
                                 var story10: tool.StoryManager;
                                 story10 = var1538.story;
-                                var var1548: Null<Int>;
-                                if (story10.counters.exists("kingKilled")) {
-                                    var1548 = story10.counters.get("kingKilled");
-                                } else {
-                                    var1548 = 0;
-                                }
+                                var var1548: Null<Int> = (story10.counters.exists("kingKilled") ? story10.counters.get("kingKilled") : 0);
                                 var1552 = var1548 == 1;
                             } else {
                                 var1552 = false;
                             }
                             if (var1552) {
-                                var var1554: User;
-                                if (this._level == null) {
-                                    var1554 = null;
-                                } else {
-                                    var1554 = this._level.game.user;
-                                }
+                                var var1554: User = (this._level == null ? null : this._level.game.user);
                                 var story11: tool.StoryManager;
                                 story11 = var1554.story;
-                                var var1564: Null<Int>;
-                                if (story11.counters.exists("collectorKilled")) {
-                                    var1564 = story11.counters.get("collectorKilled");
-                                } else {
-                                    var1564 = 0;
-                                }
+                                var var1564: Null<Int> = (story11.counters.exists("collectorKilled") ? story11.counters.get("collectorKilled") : 0);
                                 var1568 = var1564 == 1;
                             } else {
                                 var1568 = false;
                             }
                             if (var1568) {
-                                var var1570: User;
-                                if (this._level == null) {
-                                    var1570 = null;
-                                } else {
-                                    var1570 = this._level.game.user;
-                                }
+                                var var1570: User = (this._level == null ? null : this._level.game.user);
                                 var story12: tool.StoryManager;
                                 story12 = var1570.story;
-                                var var1579: Null<Int>;
-                                if (story12.counters.exists("kickedBackByBerserk")) {
-                                    var1579 = story12.counters.get("kickedBackByBerserk");
-                                } else {
-                                    var1579 = 0;
-                                }
+                                var var1579: Null<Int> = (story12.counters.exists("kickedBackByBerserk") ? story12.counters.get("kickedBackByBerserk") : 0);
                                 var1583 = var1579 != 1;
                             } else {
                                 var1583 = false;
                             }
                             if (var1583) {
-                                var var1585: User;
-                                if (this._level == null) {
-                                    var1585 = null;
-                                } else {
-                                    var1585 = this._level.game.user;
-                                }
+                                var var1585: User = (this._level == null ? null : this._level.game.user);
                                 if (!var1585.itemMeta.hasUnlockedItem("KingDefault")) {
                                     if (Std.is(by, en.Hero)) {
                                         var hero3: en.Hero;
@@ -1576,24 +1351,14 @@ class HiddenTrigger extends en.Interactive {
                                             if (ht._level == null) {
                                                 var1604 = null;
                                             } else {
-                                                var var1606: LevelMap;
-                                                if (ht._level == null) {
-                                                    var1606 = null;
-                                                } else {
-                                                    var1606 = ht._level.map;
-                                                }
+                                                var var1606: LevelMap = (ht._level == null ? null : ht._level.map);
                                                 var1604 = var1606.getRoomAt(ht.cx, ht.cy);
                                             }
                                             var var1611: Room;
                                             if (this._level == null) {
                                                 var1611 = null;
                                             } else {
-                                                var var1613: LevelMap;
-                                                if (this._level == null) {
-                                                    var1613 = null;
-                                                } else {
-                                                    var1613 = this._level.map;
-                                                }
+                                                var var1613: LevelMap = (this._level == null ? null : this._level.map);
                                                 var1611 = var1613.getRoomAt(this.cx, this.cy);
                                             }
                                             if (var1604 == var1611 && ht.genericEventId == this.genericEventId) {
@@ -1743,20 +1508,10 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "roomCollectorBoss":
                             if (Std.is(by, en.Hero)) {
-                                var var1676: User;
-                                if (this._level == null) {
-                                    var1676 = null;
-                                } else {
-                                    var1676 = this._level.game.user;
-                                }
+                                var var1676: User = (this._level == null ? null : this._level.game.user);
                                 var story13: tool.StoryManager;
                                 story13 = var1676.story;
-                                var var1686: Null<Int>;
-                                if (story13.counters.exists("collectorMet")) {
-                                    var1686 = story13.counters.get("collectorMet");
-                                } else {
-                                    var1686 = 0;
-                                }
+                                var var1686: Null<Int> = (story13.counters.exists("collectorMet") ? story13.counters.get("collectorMet") : 0);
                                 if (var1686 == 1) {
                                     new StartCollectorFightAlt((cast by : en.Hero));
                                 } else {
@@ -1779,24 +1534,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (boss2._level == null) {
                                     var1702 = null;
                                 } else {
-                                    var var1704: LevelMap;
-                                    if (boss2._level == null) {
-                                        var1704 = null;
-                                    } else {
-                                        var1704 = boss2._level.map;
-                                    }
+                                    var var1704: LevelMap = (boss2._level == null ? null : boss2._level.map);
                                     var1702 = var1704.getRoomAt(boss2.cx, boss2.cy);
                                 }
                                 var var1709: Room;
                                 if (this._level == null) {
                                     var1709 = null;
                                 } else {
-                                    var var1711: LevelMap;
-                                    if (this._level == null) {
-                                        var1711 = null;
-                                    } else {
-                                        var1711 = this._level.map;
-                                    }
+                                    var var1711: LevelMap = (this._level == null ? null : this._level.map);
                                     var1709 = var1711.getRoomAt(this.cx, this.cy);
                                 }
                                 var1715 = var1702 == var1709;
@@ -1819,24 +1564,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var1728 = null;
                                     } else {
-                                        var var1730: LevelMap;
-                                        if (ht._level == null) {
-                                            var1730 = null;
-                                        } else {
-                                            var1730 = ht._level.map;
-                                        }
+                                        var var1730: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var1728 = var1730.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var1735: Room;
                                     if (this._level == null) {
                                         var1735 = null;
                                     } else {
-                                        var var1737: LevelMap;
-                                        if (this._level == null) {
-                                            var1737 = null;
-                                        } else {
-                                            var1737 = this._level.map;
-                                        }
+                                        var var1737: LevelMap = (this._level == null ? null : this._level.map);
                                         var1735 = var1737.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1728 == var1735 && ht.genericEventId == this.genericEventId) {
@@ -1854,24 +1589,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (boss3._level == null) {
                                     var1750 = null;
                                 } else {
-                                    var var1752: LevelMap;
-                                    if (boss3._level == null) {
-                                        var1752 = null;
-                                    } else {
-                                        var1752 = boss3._level.map;
-                                    }
+                                    var var1752: LevelMap = (boss3._level == null ? null : boss3._level.map);
                                     var1750 = var1752.getRoomAt(boss3.cx, boss3.cy);
                                 }
                                 var var1757: Room;
                                 if (this._level == null) {
                                     var1757 = null;
                                 } else {
-                                    var var1759: LevelMap;
-                                    if (this._level == null) {
-                                        var1759 = null;
-                                    } else {
-                                        var1759 = this._level.map;
-                                    }
+                                    var var1759: LevelMap = (this._level == null ? null : this._level.map);
                                     var1757 = var1759.getRoomAt(this.cx, this.cy);
                                 }
                                 var1763 = var1750 == var1757;
@@ -1894,24 +1619,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var1776 = null;
                                     } else {
-                                        var var1778: LevelMap;
-                                        if (ht._level == null) {
-                                            var1778 = null;
-                                        } else {
-                                            var1778 = ht._level.map;
-                                        }
+                                        var var1778: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var1776 = var1778.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var1783: Room;
                                     if (this._level == null) {
                                         var1783 = null;
                                     } else {
-                                        var var1785: LevelMap;
-                                        if (this._level == null) {
-                                            var1785 = null;
-                                        } else {
-                                            var1785 = this._level.map;
-                                        }
+                                        var var1785: LevelMap = (this._level == null ? null : this._level.map);
                                         var1783 = var1785.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1776 == var1783 && ht.genericEventId == this.genericEventId) {
@@ -1929,24 +1644,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (boss4._level == null) {
                                     var1798 = null;
                                 } else {
-                                    var var1800: LevelMap;
-                                    if (boss4._level == null) {
-                                        var1800 = null;
-                                    } else {
-                                        var1800 = boss4._level.map;
-                                    }
+                                    var var1800: LevelMap = (boss4._level == null ? null : boss4._level.map);
                                     var1798 = var1800.getRoomAt(boss4.cx, boss4.cy);
                                 }
                                 var var1805: Room;
                                 if (this._level == null) {
                                     var1805 = null;
                                 } else {
-                                    var var1807: LevelMap;
-                                    if (this._level == null) {
-                                        var1807 = null;
-                                    } else {
-                                        var1807 = this._level.map;
-                                    }
+                                    var var1807: LevelMap = (this._level == null ? null : this._level.map);
                                     var1805 = var1807.getRoomAt(this.cx, this.cy);
                                 }
                                 var1811 = var1798 == var1805;
@@ -1973,24 +1678,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var1831 = null;
                                     } else {
-                                        var var1833: LevelMap;
-                                        if (ht._level == null) {
-                                            var1833 = null;
-                                        } else {
-                                            var1833 = ht._level.map;
-                                        }
+                                        var var1833: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var1831 = var1833.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var1838: Room;
                                     if (this._level == null) {
                                         var1838 = null;
                                     } else {
-                                        var var1840: LevelMap;
-                                        if (this._level == null) {
-                                            var1840 = null;
-                                        } else {
-                                            var1840 = this._level.map;
-                                        }
+                                        var var1840: LevelMap = (this._level == null ? null : this._level.map);
                                         var1838 = var1840.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1831 == var1838 && ht.genericEventId == this.genericEventId) {
@@ -2060,24 +1755,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (boss5._level == null) {
                                     var1894 = null;
                                 } else {
-                                    var var1896: LevelMap;
-                                    if (boss5._level == null) {
-                                        var1896 = null;
-                                    } else {
-                                        var1896 = boss5._level.map;
-                                    }
+                                    var var1896: LevelMap = (boss5._level == null ? null : boss5._level.map);
                                     var1894 = var1896.getRoomAt(boss5.cx, boss5.cy);
                                 }
                                 var var1901: Room;
                                 if (this._level == null) {
                                     var1901 = null;
                                 } else {
-                                    var var1903: LevelMap;
-                                    if (this._level == null) {
-                                        var1903 = null;
-                                    } else {
-                                        var1903 = this._level.map;
-                                    }
+                                    var var1903: LevelMap = (this._level == null ? null : this._level.map);
                                     var1901 = var1903.getRoomAt(this.cx, this.cy);
                                 }
                                 var1907 = var1894 == var1901;
@@ -2108,24 +1793,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var1931 = null;
                                     } else {
-                                        var var1933: LevelMap;
-                                        if (ht._level == null) {
-                                            var1933 = null;
-                                        } else {
-                                            var1933 = ht._level.map;
-                                        }
+                                        var var1933: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var1931 = var1933.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var1938: Room;
                                     if (this._level == null) {
                                         var1938 = null;
                                     } else {
-                                        var var1940: LevelMap;
-                                        if (this._level == null) {
-                                            var1940 = null;
-                                        } else {
-                                            var1940 = this._level.map;
-                                        }
+                                        var var1940: LevelMap = (this._level == null ? null : this._level.map);
                                         var1938 = var1940.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1931 == var1938 && ht.genericEventId == this.genericEventId) {
@@ -2154,24 +1829,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (e2._level == null) {
                                         var1961 = null;
                                     } else {
-                                        var var1963: LevelMap;
-                                        if (e2._level == null) {
-                                            var1963 = null;
-                                        } else {
-                                            var1963 = e2._level.map;
-                                        }
+                                        var var1963: LevelMap = (e2._level == null ? null : e2._level.map);
                                         var1961 = var1963.getRoomAt(e2.cx, e2.cy);
                                     }
                                     var var1968: Room;
                                     if (this._level == null) {
                                         var1968 = null;
                                     } else {
-                                        var var1970: LevelMap;
-                                        if (this._level == null) {
-                                            var1970 = null;
-                                        } else {
-                                            var1970 = this._level.map;
-                                        }
+                                        var var1970: LevelMap = (this._level == null ? null : this._level.map);
                                         var1968 = var1970.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var1961 == var1968) {
@@ -2193,24 +1858,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (boss6._level == null) {
                                     var1981 = null;
                                 } else {
-                                    var var1983: LevelMap;
-                                    if (boss6._level == null) {
-                                        var1983 = null;
-                                    } else {
-                                        var1983 = boss6._level.map;
-                                    }
+                                    var var1983: LevelMap = (boss6._level == null ? null : boss6._level.map);
                                     var1981 = var1983.getRoomAt(boss6.cx, boss6.cy);
                                 }
                                 var var1988: Room;
                                 if (this._level == null) {
                                     var1988 = null;
                                 } else {
-                                    var var1990: LevelMap;
-                                    if (this._level == null) {
-                                        var1990 = null;
-                                    } else {
-                                        var1990 = this._level.map;
-                                    }
+                                    var var1990: LevelMap = (this._level == null ? null : this._level.map);
                                     var1988 = var1990.getRoomAt(this.cx, this.cy);
                                 }
                                 var1994 = var1981 == var1988;
@@ -2233,24 +1888,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var2006 = null;
                                     } else {
-                                        var var2008: LevelMap;
-                                        if (ht._level == null) {
-                                            var2008 = null;
-                                        } else {
-                                            var2008 = ht._level.map;
-                                        }
+                                        var var2008: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var2006 = var2008.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var2013: Room;
                                     if (this._level == null) {
                                         var2013 = null;
                                     } else {
-                                        var var2015: LevelMap;
-                                        if (this._level == null) {
-                                            var2015 = null;
-                                        } else {
-                                            var2015 = this._level.map;
-                                        }
+                                        var var2015: LevelMap = (this._level == null ? null : this._level.map);
                                         var2013 = var2015.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var2006 == var2013 && ht.genericEventId == this.genericEventId) {
@@ -2304,24 +1949,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var2108 = null;
                                     } else {
-                                        var var2110: LevelMap;
-                                        if (ht._level == null) {
-                                            var2110 = null;
-                                        } else {
-                                            var2110 = ht._level.map;
-                                        }
+                                        var var2110: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var2108 = var2110.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var2115: Room;
                                     if (this._level == null) {
                                         var2115 = null;
                                     } else {
-                                        var var2117: LevelMap;
-                                        if (this._level == null) {
-                                            var2117 = null;
-                                        } else {
-                                            var2117 = this._level.map;
-                                        }
+                                        var var2117: LevelMap = (this._level == null ? null : this._level.map);
                                         var2115 = var2117.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var2108 == var2115 && ht.genericEventId == this.genericEventId) {
@@ -2349,24 +1984,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var2151 = null;
                                     } else {
-                                        var var2153: LevelMap;
-                                        if (ht._level == null) {
-                                            var2153 = null;
-                                        } else {
-                                            var2153 = ht._level.map;
-                                        }
+                                        var var2153: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var2151 = var2153.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var2158: Room;
                                     if (this._level == null) {
                                         var2158 = null;
                                     } else {
-                                        var var2160: LevelMap;
-                                        if (this._level == null) {
-                                            var2160 = null;
-                                        } else {
-                                            var2160 = this._level.map;
-                                        }
+                                        var var2160: LevelMap = (this._level == null ? null : this._level.map);
                                         var2158 = var2160.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var2151 == var2158 && ht.genericEventId == this.genericEventId) {
@@ -2395,24 +2020,14 @@ class HiddenTrigger extends en.Interactive {
                                     if (ht._level == null) {
                                         var2206 = null;
                                     } else {
-                                        var var2208: LevelMap;
-                                        if (ht._level == null) {
-                                            var2208 = null;
-                                        } else {
-                                            var2208 = ht._level.map;
-                                        }
+                                        var var2208: LevelMap = (ht._level == null ? null : ht._level.map);
                                         var2206 = var2208.getRoomAt(ht.cx, ht.cy);
                                     }
                                     var var2213: Room;
                                     if (this._level == null) {
                                         var2213 = null;
                                     } else {
-                                        var var2215: LevelMap;
-                                        if (this._level == null) {
-                                            var2215 = null;
-                                        } else {
-                                            var2215 = this._level.map;
-                                        }
+                                        var var2215: LevelMap = (this._level == null ? null : this._level.map);
                                         var2213 = var2215.getRoomAt(this.cx, this.cy);
                                     }
                                     if (var2206 == var2213 && ht.genericEventId == this.genericEventId) {
@@ -2428,12 +2043,7 @@ class HiddenTrigger extends en.Interactive {
                             if (this._level.game.canSpawnEvents()) {
                                 var userStory6: tool.StoryManager;
                                 userStory6 = this._level.game.user.story;
-                                var var2247: Null<Int>;
-                                if (userStory6.counters.exists("seenStaphyCine")) {
-                                    var2247 = userStory6.counters.get("seenStaphyCine");
-                                } else {
-                                    var2247 = 0;
-                                }
+                                var var2247: Null<Int> = (userStory6.counters.exists("seenStaphyCine") ? userStory6.counters.get("seenStaphyCine") : 0);
                                 var2251 = var2247 == 1;
                             } else {
                                 var2251 = false;
@@ -2441,12 +2051,7 @@ class HiddenTrigger extends en.Interactive {
                             if (var2251) {
                                 var userStory7: tool.StoryManager;
                                 userStory7 = this._level.game.user.story;
-                                var var2262: Null<Int>;
-                                if (userStory7.counters.exists("hasUnlockedShipwreck")) {
-                                    var2262 = userStory7.counters.get("hasUnlockedShipwreck");
-                                } else {
-                                    var2262 = 0;
-                                }
+                                var var2262: Null<Int> = (userStory7.counters.exists("hasUnlockedShipwreck") ? userStory7.counters.get("hasUnlockedShipwreck") : 0);
                                 var2266 = var2262 != 1;
                             } else {
                                 var2266 = false;
@@ -2525,24 +2130,14 @@ class HiddenTrigger extends en.Interactive {
                                 if (pressurePlate._level == null) {
                                     var2356 = null;
                                 } else {
-                                    var var2358: LevelMap;
-                                    if (pressurePlate._level == null) {
-                                        var2358 = null;
-                                    } else {
-                                        var2358 = pressurePlate._level.map;
-                                    }
+                                    var var2358: LevelMap = (pressurePlate._level == null ? null : pressurePlate._level.map);
                                     var2356 = var2358.getRoomAt(pressurePlate.cx, pressurePlate.cy);
                                 }
                                 var var2363: Room;
                                 if (this._level == null) {
                                     var2363 = null;
                                 } else {
-                                    var var2365: LevelMap;
-                                    if (this._level == null) {
-                                        var2365 = null;
-                                    } else {
-                                        var2365 = this._level.map;
-                                    }
+                                    var var2365: LevelMap = (this._level == null ? null : this._level.map);
                                     var2363 = var2365.getRoomAt(this.cx, this.cy);
                                 }
                                 if (var2356 != var2363) {
@@ -2599,12 +2194,7 @@ class HiddenTrigger extends en.Interactive {
                             if (var2371) {
                                 var userStory8: tool.StoryManager;
                                 userStory8 = this._level.game.user.story;
-                                var var2432: Null<Int>;
-                                if (userStory8.counters.exists("hasUnlockedShipwreck")) {
-                                    var2432 = userStory8.counters.get("hasUnlockedShipwreck");
-                                } else {
-                                    var2432 = 0;
-                                }
+                                var var2432: Null<Int> = (userStory8.counters.exists("hasUnlockedShipwreck") ? userStory8.counters.get("hasUnlockedShipwreck") : 0);
                                 var2436 = var2432 != 1;
                             } else {
                                 var2436 = false;
@@ -2612,12 +2202,7 @@ class HiddenTrigger extends en.Interactive {
                             if (var2436) {
                                 var userStory9: tool.StoryManager;
                                 userStory9 = this._level.game.user.story;
-                                var var2447: Null<Int>;
-                                if (userStory9.counters.exists("seenStaphyCine")) {
-                                    var2447 = userStory9.counters.get("seenStaphyCine");
-                                } else {
-                                    var2447 = 0;
-                                }
+                                var var2447: Null<Int> = (userStory9.counters.exists("seenStaphyCine") ? userStory9.counters.get("seenStaphyCine") : 0);
                                 var2451 = var2447 == 1;
                             } else {
                                 var2451 = false;
@@ -2638,24 +2223,14 @@ class HiddenTrigger extends en.Interactive {
             if (ms._level == null) {
                 var11 = null;
             } else {
-                var var12: LevelMap;
-                if (ms._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = ms._level.map;
-                }
+                var var12: LevelMap = (ms._level == null ? null : ms._level.map);
                 var11 = var12.getRoomAt(ms.cx, ms.cy);
             }
             var var13: Room;
             if (this._level == null) {
                 var13 = null;
             } else {
-                var var32: LevelMap;
-                if (this._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = this._level.map;
-                }
+                var var32: LevelMap = (this._level == null ? null : this._level.map);
                 var13 = var32.getRoomAt(this.cx, this.cy);
             }
             if (var11 == var13) {
@@ -2671,12 +2246,7 @@ class HiddenTrigger extends en.Interactive {
                 if (this._level == null) {
                     var50 = null;
                 } else {
-                    var var52: LevelMap;
-                    if (this._level == null) {
-                        var52 = null;
-                    } else {
-                        var52 = this._level.map;
-                    }
+                    var var52: LevelMap = (this._level == null ? null : this._level.map);
                     var50 = var52.getRoomAt(this.cx, this.cy);
                 }
                 var mCx: Int;
@@ -2696,24 +2266,14 @@ class HiddenTrigger extends en.Interactive {
             if (ff._level == null) {
                 var83 = null;
             } else {
-                var var85: LevelMap;
-                if (ff._level == null) {
-                    var85 = null;
-                } else {
-                    var85 = ff._level.map;
-                }
+                var var85: LevelMap = (ff._level == null ? null : ff._level.map);
                 var83 = var85.getRoomAt(ff.cx, ff.cy);
             }
             var var90: Room;
             if (this._level == null) {
                 var90 = null;
             } else {
-                var var92: LevelMap;
-                if (this._level == null) {
-                    var92 = null;
-                } else {
-                    var92 = this._level.map;
-                }
+                var var92: LevelMap = (this._level == null ? null : this._level.map);
                 var90 = var92.getRoomAt(this.cx, this.cy);
             }
             if (var83 == var90) {
@@ -3055,12 +2615,7 @@ class HiddenTrigger extends en.Interactive {
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(function() {}, 300, null);
         gc.cm.__add(function() {
-        var var4: User;
-        if ((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level == null) {
-            var4 = null;
-        } else {
-            var4 = (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.game.user;
-        }
+        var var4: User = ((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level == null ? null : (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.game.user);
         var4.story.counters.set("cursedLevelDoorSurprise", 1);
     }, 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);

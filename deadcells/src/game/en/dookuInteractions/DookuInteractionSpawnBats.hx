@@ -36,12 +36,7 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
             if (parentHero._level == null) {
                 var5 = null;
             } else {
-                var var7: LevelMap;
-                if (parentHero._level == null) {
-                    var7 = null;
-                } else {
-                    var7 = parentHero._level.map;
-                }
+                var var7: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
                 var5 = var7.getRoomAt(parentHero.cx, parentHero.cy);
             }
             var4 = var5 != null;
@@ -54,12 +49,7 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
             if (parentHero2._level == null) {
                 var20 = null;
             } else {
-                var var22: LevelMap;
-                if (parentHero2._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = parentHero2._level.map;
-                }
+                var var22: LevelMap = (parentHero2._level == null ? null : parentHero2._level.map);
                 var20 = var22.getRoomAt(parentHero2.cx, parentHero2.cy);
             }
         } else {

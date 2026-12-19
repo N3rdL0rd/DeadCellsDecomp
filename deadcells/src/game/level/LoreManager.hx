@@ -197,14 +197,9 @@ class LoreManager implements hxbit.Serializable {
                     e.onUpdate = (function(): Void { __anon_32462(x, y, this); });
                 case "flies":
                     e.onUpdate = () -> {
-        var var5: Float;
         var var33: Float;
         var fx: Fx = this.get_fx();
-        if (eInf.wid == null) {
-            var5 = 20.0;
-        } else {
-            var5 = cast(eInf.wid, Float) * 0.5 * 24.0;
-        }
+        var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
         if (eInf.hei == null) {
             var33 = 20.0;
@@ -216,14 +211,9 @@ class LoreManager implements hxbit.Serializable {
     };
                 case "hollowKnightFireflies":
                     e.onUpdate = () -> {
-        var var5: Float;
         var var33: Float;
         var fx: Fx = this.get_fx();
-        if (eInf.wid == null) {
-            var5 = 20.0;
-        } else {
-            var5 = cast(eInf.wid, Float) * 0.5 * 24.0;
-        }
+        var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
         if (eInf.hei == null) {
             var33 = 20.0;
@@ -261,14 +251,9 @@ class LoreManager implements hxbit.Serializable {
                     e.onUpdate = () -> this.get_fx().riskOfRainTPDots(e.x, e.y);
                 case "smoke":
                     e.onUpdate = () -> {
-        var var5: Float;
         var var34: Float;
         var fx: Fx = this.get_fx();
-        if (eInf.wid == null) {
-            var5 = 40.0;
-        } else {
-            var5 = cast(eInf.wid, Float) * 0.5 * 24.0;
-        }
+        var var5: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var31: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
         if (eInf.hei == null) {
             var34 = 20.0;
@@ -979,12 +964,7 @@ class LoreManager implements hxbit.Serializable {
                             } else {
                                 aid = event.anim.split(":")[0];
                             }
-                            var spd: Float;
-                            if (event.anim.indexOf(":", null) < 0) {
-                                spd = 1.0;
-                            } else {
-                                spd = Std.parseFloat(event.anim.split(":")[1]);
-                            }
+                            var spd: Float = (event.anim.indexOf(":", null) < 0 ? 1.0 : Std.parseFloat(event.anim.split(":")[1]));
                             if (event.animMode == null) {
                                 events.push(LoreEvent.LE_Anim(aid, spd, false, false));
                             } else {
@@ -1010,12 +990,7 @@ class LoreManager implements hxbit.Serializable {
                                     }
                                     var heroLib: SpriteLib;
                                     heroLib = Assets.getHeroLib(pr.Game.ME.hero.getSkinInfo());
-                                    var var37: LibGroup;
-                                    if (aid == null) {
-                                        var37 = heroLib.currentGroup;
-                                    } else {
-                                        var37 = heroLib.groups.get(aid);
-                                    }
+                                    var var37: LibGroup = (aid == null ? heroLib.currentGroup : heroLib.groups.get(aid));
                                     events.push(LoreEvent.LE_Pause(var37.anim.length / 30.0));
                                 } else {
                                     if (event.anim != null && event.animMode == 0) {
@@ -1048,12 +1023,7 @@ class LoreManager implements hxbit.Serializable {
                 if (e._level == null) {
                     var41 = null;
                 } else {
-                    var var42: LevelMap;
-                    if (e._level == null) {
-                        var42 = null;
-                    } else {
-                        var42 = e._level.map;
-                    }
+                    var var42: LevelMap = (e._level == null ? null : e._level.map);
                     var41 = var42.getRoomAt(e.cx, e.cy);
                 }
                 if (var41 == this.r && !this.allEvents.exists(e.customId)) {
@@ -1090,12 +1060,7 @@ class LoreManager implements hxbit.Serializable {
         if (e._level == null) {
             var11 = null;
         } else {
-            var var13: LevelMap;
-            if (e._level == null) {
-                var13 = null;
-            } else {
-                var13 = e._level.map;
-            }
+            var var13: LevelMap = (e._level == null ? null : e._level.map);
             var11 = var13.getRoomAt(e.cx, e.cy);
         }
         userStory.markLoreRoomAsVisited(var11.rTemplate);
@@ -1117,12 +1082,7 @@ class LoreManager implements hxbit.Serializable {
         }
         var lMap4: LevelMap = this.get_lMap();
         var var128: Int = e.cx + 1;
-        var var145: Bool;
-        if (var128 >= 0 && var128 < lMap4.wid && gy >= 0 && gy < lMap4.hei) {
-            var145 = lMap4.collisions[var128 + gy * lMap4.wid] & 1 != 0;
-        } else {
-            var145 = true;
-        }
+        var var145: Bool = (var128 >= 0 && var128 < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[var128 + gy * lMap4.wid] & 1 != 0 : true);
         var var28: Bool;
         if (!var145) {
             var lMap2: LevelMap = this.get_lMap();
@@ -1641,12 +1601,7 @@ class LoreManager implements hxbit.Serializable {
                     gcTw2 = this.gc.tw;
                     var var844: (Void -> Dynamic);
                     var844 = () -> this.level.scroller.glitchAmount;
-                    var var845: (Void -> Float);
-                    if (var844 == null) {
-                        var845 = null;
-                    } else {
-                        var845 = () -> cast(var844(), Float);
-                    }
+                    var var845: (Void -> Float) = (var844 == null ? null : () -> cast(var844(), Float));
                     var var846: ((Dynamic) -> Void);
                     var846 = (_setV) -> this.level.scroller.glitchAmount = cast(_setV, Float);
                     var var847: ((Float) -> Void);
@@ -1889,12 +1844,7 @@ class LoreManager implements hxbit.Serializable {
             if (e._level == null) {
                 var11 = null;
             } else {
-                var var12: LevelMap;
-                if (e._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = e._level.map;
-                }
+                var var12: LevelMap = (e._level == null ? null : e._level.map);
                 var11 = var12.getRoomAt(e.cx, e.cy);
             }
             if (var11 == this.r && e.customId == custId) {

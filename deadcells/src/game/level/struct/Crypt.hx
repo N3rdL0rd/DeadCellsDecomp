@@ -16,12 +16,7 @@ class Crypt extends level.LevelStruct {
         var createNode2: RoomNode = super.createNode("Entrance", null, 44, "start");
         super.createExit("T_TopClockTower", null, null, "exit").set_parent(createNode2);
         var userStory: tool.StoryManager = this.user.story;
-        var var50: Null<Int>;
-        if (userStory.counters.exists("giantKilled")) {
-            var50 = userStory.counters.get("giantKilled");
-        } else {
-            var50 = 0;
-        }
+        var var50: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
         if (var50 == 1) {
             var id: RoomNode = super.getId("exit");
             super.createRunicZDoor(null, super.createExit("T_Giant", null, null, null), 2, null, 0, null, null).set_parent(id);
@@ -181,12 +176,7 @@ class Crypt extends level.LevelStruct {
             }
         }
         var rooms: Array<RoomNode> = var61;
-        var var19: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var19 = null;
-        } else {
-            var19 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var19: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         rooms.sort(var19);
         for (r in rooms) {
             if (r.calcTypeDistance("Teleport", true) <= 2) {
@@ -215,12 +205,7 @@ class Crypt extends level.LevelStruct {
         }
         if (!this.user.itemMeta.hasPermanentItem("ExploKey")) {
             var exit: RoomNode = super.getId("exit");
-            var cross: RoomNode;
-            if (exit.parent.children.length == 1 && (exit.parent.rType == "Corridor" || exit.parent.rType == "Teleport")) {
-                cross = exit.parent;
-            } else {
-                cross = super.createNode("Corridor", null, null, null).addBefore(exit, null);
-            }
+            var cross: RoomNode = (exit.parent.children.length == 1 && (exit.parent.rType == "Corridor" || exit.parent.rType == "Teleport") ? exit.parent : super.createNode("Corridor", null, null, null).addBefore(exit, null));
             var n: RoomNode = super.createNode(null, "CryptBoss", null, null);
             n.set_parent(cross);
             super.createTeleportAfter(n, null);

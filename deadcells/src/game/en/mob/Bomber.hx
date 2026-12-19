@@ -1712,12 +1712,7 @@ class Bomber extends en.Mob {
         super.onDamage(a);
         var var34: Bool;
         if (this.isFlying) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var34 = !(cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0);
@@ -1757,20 +1752,10 @@ class Bomber extends en.Mob {
             if (!this.cd._hasSetF(-1549795328, 0.03 * this.cd.baseFps, false)) {
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var var120: Float;
-                if (this.spr != null) {
-                    var120 = this.spr.x;
-                } else {
-                    var120 = (this.cx + this.xr) * 24.0;
-                }
+                var var120: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var var130: Float;
                 var130 = var120 - this.dir * 13;
-                var var133: Float;
-                if (this.spr != null) {
-                    var133 = this.spr.y;
-                } else {
-                    var133 = (this.cy + this.yr) * 24.0;
-                }
+                var var133: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 fx2.bomberJetpack(this, var130, var133 - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
             var var37: Bool;
@@ -1790,20 +1775,10 @@ class Bomber extends en.Mob {
             if (var37) {
                 var fx3: Fx;
                 fx3 = this._level.fx;
-                var var202: Float;
-                if (this.spr != null) {
-                    var202 = this.spr.x;
-                } else {
-                    var202 = (this.cx + this.xr) * 24.0;
-                }
+                var var202: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var var212: Float;
                 var212 = var202 - this.dir * 13;
-                var var215: Float;
-                if (this.spr != null) {
-                    var215 = this.spr.y;
-                } else {
-                    var215 = (this.cy + this.yr) * 24.0;
-                }
+                var var215: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 fx3.bomberJetpackSmoke(this, var212, var215 - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1);
             }
         }
@@ -1855,12 +1830,7 @@ class Bomber extends en.Mob {
             if (this._level == null) {
                 var11 = null;
             } else {
-                var var13: LevelMap;
-                if (this._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = this._level.map;
-                }
+                var var13: LevelMap = (this._level == null ? null : this._level.map);
                 var11 = var13.getRoomAt(this.cx, this.cy);
             }
         } else {
@@ -1870,12 +1840,7 @@ class Bomber extends en.Mob {
         if (e._level == null) {
             var14 = null;
         } else {
-            var var40: LevelMap;
-            if (e._level == null) {
-                var40 = null;
-            } else {
-                var40 = e._level.map;
-            }
+            var var40: LevelMap = (e._level == null ? null : e._level.map);
             var14 = var40.getRoomAt(e.cx, e.cy);
         }
         var var45: Float;

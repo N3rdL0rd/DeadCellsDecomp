@@ -26,12 +26,7 @@ class DookuArena extends level.LevelStruct {
         var var28: Bool;
         if (this.user != null && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 4) {
             var userStory: tool.StoryManager = this.user.story;
-            var var25: Null<Int>;
-            if (userStory.counters.exists("killedDookuBeast")) {
-                var25 = userStory.counters.get("killedDookuBeast");
-            } else {
-                var25 = 0;
-            }
+            var var25: Null<Int> = (userStory.counters.exists("killedDookuBeast") ? userStory.counters.get("killedDookuBeast") : 0);
             var28 = var25 != 1;
         } else {
             var28 = false;

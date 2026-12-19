@@ -78,12 +78,7 @@ class CustomItemManager extends Process {
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);
         var title2: Text = this.title;
-        var var96: String;
-        if (group != null) {
-            var96 = Lang.getGroupName(cast(group, Int), true);
-        } else {
-            var96 = Lang.getGroupName(9);
-        }
+        var var96: String = (group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9));
         title2.set_text(var96);
         this.root.addChildAt(this.title, 1);
         this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
@@ -370,31 +365,16 @@ class CustomItemManager extends Process {
         selectionSG5.posChanged = true;
         selectionSG5.y = var75;
         var itemDesc2: NewItemDesc = this.itemDesc;
-        var var29: tool.InventItem;
-        if (this.getItemAt(this.curX, this.curY).isLocked) {
-            var29 = null;
-        } else {
-            var29 = tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null);
-        }
+        var var29: tool.InventItem = (this.getItemAt(this.curX, this.curY).isLocked ? null : tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null));
         itemDesc2.setItem(var29);
         var itemDesc3: NewItemDesc = this.itemDesc;
-        var var88: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var88 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var88 = hxd.Window.getInstance().get_width();
-        }
+        var var88: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var92: Float = this.get_pixelScale() * 20.0;
         var var99: Int = Std.int(var88 * 0.5 + Std.int(var92));
         itemDesc3.posChanged = true;
         itemDesc3.x = var99;
         var itemDesc4: NewItemDesc = this.itemDesc;
-        var var107: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var107 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var107 = hxd.Window.getInstance().get_height();
-        }
+        var var107: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var111: Float = var107 - this.itemDesc.hei;
         var var114: Int = Std.int(var111) >> 1;
         itemDesc4.posChanged = true;
@@ -1172,18 +1152,8 @@ class CustomItemManager extends Process {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 

@@ -21,12 +21,7 @@ class BulletBlade extends tool.Cooldown.Weapon {
         var var14: Float = (owner2.cx + owner2.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
-        var var18: Null<Float>;
-        if (props2.bump == null) {
-            var18 = cast 0;
-        } else {
-            var18 = super.get_curSkillInf().props.bump;
-        }
+        var var18: Null<Float> = (props2.bump == null ? cast 0 : super.get_curSkillInf().props.bump);
         return var14 + ownerDir * (10.0 + 50.0 * cast(var18, Float));
     }
 

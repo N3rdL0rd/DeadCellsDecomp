@@ -31,12 +31,7 @@ class BossRushTierButton extends en.inter.button.Button {
     }
 
     public function getActivatedGlowColor(): Int {
-        var _tier: String;
-        if (this.tier != null) {
-            _tier = this.tier;
-        } else {
-            _tier = this._level.game.hero.inventory.getMainTier(false);
-        }
+        var _tier: String = (this.tier != null ? this.tier : this._level.game.hero.inventory.getMainTier(false));
         return -16777216 | Main.ME.options.getTierColor(_tier);
     }
 

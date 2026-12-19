@@ -3122,15 +3122,10 @@ class TierSelect extends Process {
         }
         var _tween: Tween = tw2.create_(var86, var88, null, fbY + var369, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -3209,12 +3204,7 @@ class TierSelect extends Process {
 
     public function get_tiersHei(): Int {
         var var18: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y - Std.int(this.get_pixelScale() * 30.0) * 2;
-        var var19: Int;
-        if (this.hasPerkAffected) {
-            var19 = 0;
-        } else {
-            var19 = Std.int(this.get_pixelScale() * 40.0);
-        }
+        var var19: Int = (this.hasPerkAffected ? 0 : Std.int(this.get_pixelScale() * 40.0));
         return Std.int(var18 - var19);
     }
 
@@ -3283,12 +3273,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var43: (Void -> Dynamic) = () -> this.selection.x;
-            var var133: (Void -> Float);
-            if (var43 == null) {
-                var133 = null;
-            } else {
-                var133 = () -> cast(var43(), Float);
-            }
+            var var133: (Void -> Float) = (var43 == null ? null : () -> cast(var43(), Float));
             var var44: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Selection: h2d.TileGroup.ScaleGrid = this.selection;
         arg0Selection.posChanged = true;
@@ -3304,12 +3289,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var162: (Void -> Dynamic) = () -> this.selection.y;
-            var var163: (Void -> Float);
-            if (var162 == null) {
-                var163 = null;
-            } else {
-                var163 = () -> cast(var162(), Float);
-            }
+            var var163: (Void -> Float) = (var162 == null ? null : () -> cast(var162(), Float));
             var var164: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Selection: h2d.TileGroup.ScaleGrid = this.selection;
         arg0Selection.posChanged = true;
@@ -3328,12 +3308,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var199: (Void -> Dynamic) = () -> this.selection.width;
-            var var200: (Void -> Float);
-            if (var199 == null) {
-                var200 = null;
-            } else {
-                var200 = () -> cast(var199(), Float);
-            }
+            var var200: (Void -> Float) = (var199 == null ? null : () -> cast(var199(), Float));
             var var201: ((Dynamic) -> Void) = (_setV) -> this.selection.set_width(cast(_setV, Int));
             var var202: ((Float) -> Void);
             var202 = var201;
@@ -3348,12 +3323,7 @@ class TierSelect extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var236: (Void -> Dynamic) = () -> this.selection.height;
-            var var237: (Void -> Float);
-            if (var236 == null) {
-                var237 = null;
-            } else {
-                var237 = () -> cast(var236(), Float);
-            }
+            var var237: (Void -> Float) = (var236 == null ? null : () -> cast(var236(), Float));
             var var238: ((Dynamic) -> Void) = (_setV) -> this.selection.set_height(cast(_setV, Int));
             var var239: ((Float) -> Void);
             var239 = var238;
@@ -3559,12 +3529,7 @@ class TierSelect extends Process {
         line4.scaleY = pixelScale;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
-        var var135: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var135 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var135 = hxd.Window.getInstance().get_width();
-        }
+        var var135: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbBox: UIBox = this.fb.box;
         var var148: Float = Std.int(var135 - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
         var y2: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y;
@@ -3597,12 +3562,7 @@ class TierSelect extends Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
                         var var68: Int;
                         var68 = parent2.get_bindings().primary[13];
-                        var var76: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var68 >= 0) {
-                            var76 = hxd.Key.isDown(var68);
-                        } else {
-                            var76 = false;
-                        }
+                        var var76: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var68 >= 0 ? hxd.Key.isDown(var68) : false);
                         var var18: Bool;
                         if (!var76) {
                             var var80: Int;
@@ -3618,12 +3578,7 @@ class TierSelect extends Process {
                         if (!var18) {
                             var var92: Int;
                             var92 = parent2.get_bindings().third[13];
-                            var var20: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var92 >= 0) {
-                                var20 = hxd.Key.isDown(var92);
-                            } else {
-                                var20 = false;
-                            }
+                            var var20: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var92 >= 0 ? hxd.Key.isDown(var92) : false);
                             var102 = var20;
                         } else {
                             var102 = true;
@@ -3658,12 +3613,7 @@ class TierSelect extends Process {
                     if (!parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11]) && !parent3.padIsDown(parent3.get_bindings().padC[11])) {
                         var var268: Int;
                         var268 = parent3.get_bindings().primary[11];
-                        var var278: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var268 >= 0) {
-                            var278 = hxd.Key.isDown(var268);
-                        } else {
-                            var278 = false;
-                        }
+                        var var278: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var268 >= 0 ? hxd.Key.isDown(var268) : false);
                         var var292: Bool;
                         if (!var278) {
                             var var282: Int;
@@ -3679,12 +3629,7 @@ class TierSelect extends Process {
                         if (!var292) {
                             var var296: Int;
                             var296 = parent3.get_bindings().third[11];
-                            var var33: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var296 >= 0) {
-                                var33 = hxd.Key.isDown(var296);
-                            } else {
-                                var33 = false;
-                            }
+                            var var33: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var296 >= 0 ? hxd.Key.isDown(var296) : false);
                             var306 = var33;
                         } else {
                             var306 = true;
@@ -3717,12 +3662,7 @@ class TierSelect extends Process {
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[14]) && !parent4.padIsPressed(parent4.get_bindings().padB[14]) && !parent4.padIsPressed(parent4.get_bindings().padC[14])) {
                     var var482: Int;
                     var482 = parent4.get_bindings().primary[14];
-                    var var492: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var482 >= 0) {
-                        var492 = hxd.Key.isPressed(var482);
-                    } else {
-                        var492 = false;
-                    }
+                    var var492: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var482 >= 0 ? hxd.Key.isPressed(var482) : false);
                     var var506: Bool;
                     if (!var492) {
                         var var496: Int;
@@ -3738,12 +3678,7 @@ class TierSelect extends Process {
                     if (!var506) {
                         var var510: Int;
                         var510 = parent4.get_bindings().third[14];
-                        var var34: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
-                            var34 = hxd.Key.isPressed(var510);
-                        } else {
-                            var34 = false;
-                        }
+                        var var34: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0 ? hxd.Key.isPressed(var510) : false);
                         var520 = var34;
                     } else {
                         var520 = true;
@@ -3896,12 +3831,7 @@ class TierSelect extends Process {
         (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.removeChildren();
         var fTier3: h2d.Flow = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier;
         var fTier2: h2d.Flow = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier;
-        var var42: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var42 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var42 = hxd.Window.getInstance().get_width();
-        }
+        var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";

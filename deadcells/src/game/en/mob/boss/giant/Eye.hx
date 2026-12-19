@@ -62,20 +62,10 @@ class Eye extends en.Mob {
         this.giant.rightHand.resetAction();
         this.giant.leftHand.setAffectS(5, 99999.0);
         this.giant.rightHand.setAffectS(5, 99999.0);
-        var var11: User;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.game.user;
-        }
+        var var11: User = (this._level == null ? null : this._level.game.user);
         var br_numActivated2: Int = var11.br_numActivated();
         if (br_numActivated2 == 4) {
-            var var40: User;
-            if (this._level == null) {
-                var40 = null;
-            } else {
-                var40 = this._level.game.user;
-            }
+            var var40: User = (this._level == null ? null : this._level.game.user);
             if (!var40.itemMeta.hasPermanentItem("BossRune5") && !this._level.game.hero.inventory.hasAspect() && !this._level.game.get_isInSubMode()) {
                 new GiantDeath4(this._level.game.hero);
             } else {
@@ -181,12 +171,7 @@ class Eye extends en.Mob {
         this.right = right;
         this.poppedOut = true;
         super.set_targetable(true);
-        var orig: h2d.col.Point;
-        if (right) {
-            orig = this.giant.rightEyePoint;
-        } else {
-            orig = this.giant.leftEyePoint;
-        }
+        var orig: h2d.col.Point = (right ? this.giant.rightEyePoint : this.giant.leftEyePoint);
         super.setPosPixel(orig.x, orig.y + this.hei * 0.5);
         super.removeAllAffects(5);
         this.stableTime = 0.0;
@@ -210,12 +195,7 @@ class Eye extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var orig: h2d.col.Point;
-        if (this.right) {
-            orig = this.giant.rightEyePoint;
-        } else {
-            orig = this.giant.leftEyePoint;
-        }
+        var orig: h2d.col.Point = (this.right ? this.giant.rightEyePoint : this.giant.leftEyePoint);
         if (!this.poppedOut && this.poppingIn) {
             if (this.smoothMove(orig.x, orig.y, 0.15)) {
                 this.poppingIn = false;

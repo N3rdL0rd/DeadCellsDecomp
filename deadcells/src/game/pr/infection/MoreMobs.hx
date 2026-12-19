@@ -138,22 +138,12 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public function findMobSpawningSpot(hero: en.Hero): tool.CPoint {
-        var lMap: LevelMap;
-        if (hero._level == null) {
-            lMap = null;
-        } else {
-            lMap = hero._level.map;
-        }
+        var lMap: LevelMap = (hero._level == null ? null : hero._level.map);
         var heroRoom: Room;
         if (hero._level == null) {
             heroRoom = null;
         } else {
-            var var6: LevelMap;
-            if (hero._level == null) {
-                var6 = null;
-            } else {
-                var6 = hero._level.map;
-            }
+            var var6: LevelMap = (hero._level == null ? null : hero._level.map);
             heroRoom = var6.getRoomAt(hero.cx, hero.cy);
         }
         var var60: Bool;
@@ -190,12 +180,7 @@ class MoreMobs extends pr.InfectionRule {
                 if (!dh.all[var77].out) {
                     var item2: h2d.col.IPoint;
                     item2 = dh.all[var77].item;
-                    var var86: LevelMap;
-                    if (hero._level == null) {
-                        var86 = null;
-                    } else {
-                        var86 = hero._level.map;
-                    }
+                    var var86: LevelMap = (hero._level == null ? null : hero._level.map);
                     var var90: Int;
                     var90 = item2.x + item2.y * var86.wid;
                     var var32: Bool;
@@ -205,12 +190,7 @@ class MoreMobs extends pr.InfectionRule {
                         var var33: SpotFlags;
                         var33 = var86.fastSpots[var90];
                         if (var33 != null) {
-                            var var98: Int;
-                            if (31 < 11) {
-                                var98 = var33.high;
-                            } else {
-                                var98 = var33.low;
-                            }
+                            var var98: Int = (31 < 11 ? var33.high : var33.low);
                             var32 = var98 & 1 << 11 != 0;
                         } else {
                             var32 = false;
@@ -230,12 +210,7 @@ class MoreMobs extends pr.InfectionRule {
                 if (!dh.all[var113].out) {
                     var item3: h2d.col.IPoint;
                     item3 = dh.all[var113].item;
-                    var var128: LevelMap;
-                    if (hero._level == null) {
-                        var128 = null;
-                    } else {
-                        var128 = hero._level.map;
-                    }
+                    var var128: LevelMap = (hero._level == null ? null : hero._level.map);
                     var var135: Int;
                     var135 = item3.x + item3.y * var128.wid;
                     var var138: Bool;
@@ -245,12 +220,7 @@ class MoreMobs extends pr.InfectionRule {
                         var var141: SpotFlags;
                         var141 = var128.fastSpots[var135];
                         if (var141 != null) {
-                            var var145: Int;
-                            if (31 < 26) {
-                                var145 = var141.high;
-                            } else {
-                                var145 = var141.low;
-                            }
+                            var var145: Int = (31 < 26 ? var141.high : var141.low);
                             var138 = var145 & 1 << 26 != 0;
                         } else {
                             var138 = false;
@@ -272,12 +242,7 @@ class MoreMobs extends pr.InfectionRule {
                 if (!dh.all[var162].out) {
                     var item4: h2d.col.IPoint;
                     item4 = dh.all[var162].item;
-                    var var177: LevelMap;
-                    if (hero._level == null) {
-                        var177 = null;
-                    } else {
-                        var177 = hero._level.map;
-                    }
+                    var var177: LevelMap = (hero._level == null ? null : hero._level.map);
                     var var184: Int;
                     var184 = item4.x + item4.y * var177.wid;
                     var var187: Bool;
@@ -287,12 +252,7 @@ class MoreMobs extends pr.InfectionRule {
                         var var190: SpotFlags;
                         var190 = var177.fastSpots[var184];
                         if (var190 != null) {
-                            var var194: Int;
-                            if (31 < 17) {
-                                var194 = var190.high;
-                            } else {
-                                var194 = var190.low;
-                            }
+                            var var194: Int = (31 < 17 ? var190.high : var190.low);
                             var187 = var194 & 1 << 17 != 0;
                         } else {
                             var187 = false;
@@ -340,12 +300,7 @@ class MoreMobs extends pr.InfectionRule {
                 if (!dh.all[var258].out) {
                     var item6: h2d.col.IPoint;
                     item6 = dh.all[var258].item;
-                    var var273: LevelMap;
-                    if (hero._level == null) {
-                        var273 = null;
-                    } else {
-                        var273 = hero._level.map;
-                    }
+                    var var273: LevelMap = (hero._level == null ? null : hero._level.map);
                     var roomAt: Room;
                     roomAt = var273.getRoomAt(item6.x, item6.y);
                     var282 = !(roomAt != null && (roomAt.rType == "Combat" || roomAt.rType == "Corridor"));
@@ -543,12 +498,7 @@ class MoreMobs extends pr.InfectionRule {
                         mobCd5 = mob.cd;
                         var get5: tool.Cooldown.CdInst;
                         get5 = mob.cd.fastCheck.get(226492416);
-                        var var176: Float;
-                        if (get5 == null) {
-                            var176 = 0.0;
-                        } else {
-                            var176 = get5.frames;
-                        }
+                        var var176: Float = (get5 == null ? 0.0 : get5.frames);
                         var var188: Float;
                         var188 = Math.ffloor(var176 / mob.cd.baseFps * 0.7 * mobCd5.baseFps * 1000.0) / 1000.0;
                         var get6: tool.Cooldown.CdInst;

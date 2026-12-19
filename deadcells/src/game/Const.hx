@@ -80,12 +80,7 @@ class Const {
     }
 
     public static function getArray0(k: String): Array<Float> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -93,12 +88,7 @@ class Const {
     }
 
     public static function getArray1(k: String): Array<Float> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -106,52 +96,27 @@ class Const {
     }
 
     public static function getString0(k: String): String {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
         var cValue0: Dynamic = c.value0;
-        var var10: String;
-        if (cValue0 == null) {
-            var10 = null;
-        } else {
-            var10 = Std.string(cValue0);
-        }
+        var var10: String = (cValue0 == null ? null : Std.string(cValue0));
         return var10;
     }
 
     public static function getString1(k: String): String {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
         var cValue1: Dynamic = c.value1;
-        var var10: String;
-        if (cValue1 == null) {
-            var10 = null;
-        } else {
-            var10 = Std.string(cValue1);
-        }
+        var var10: String = (cValue1 == null ? null : Std.string(cValue1));
         return var10;
     }
 
     public static function getSubArray0(k: String): Array<Array<Float>> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -159,12 +124,7 @@ class Const {
     }
 
     public static function getSubArray1(k: String): Array<Array<Float>> {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return null;
         }
@@ -180,12 +140,7 @@ class Const {
     }
 
     public static function getAverage0(k: String, rseed: Rand): Float {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return 0.0;
         }
@@ -203,12 +158,7 @@ class Const {
                     if (var13 != String) {
                         return 0.0;
                     }
-                    var var21: String;
-                    if (cValue0 == null) {
-                        var21 = null;
-                    } else {
-                        var21 = Std.string(cValue0);
-                    }
+                    var var21: String = (cValue0 == null ? null : Std.string(cValue0));
                     return cast(Std.parseInt("0x" + var21.substr(1, 999)), Int);
                 }
                 var var16: Array<Float> = cValue0;
@@ -223,12 +173,7 @@ class Const {
     }
 
     public static function getAverage1(k: String, rseed: Rand): Float {
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            c = null;
-        } else {
-            c = Data.truelle.byId.get(k);
-        }
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get(k));
         if (c == null) {
             return 0.0;
         }
@@ -246,12 +191,7 @@ class Const {
                     if (var13 != String) {
                         return 0.0;
                     }
-                    var var21: String;
-                    if (cValue1 == null) {
-                        var21 = null;
-                    } else {
-                        var21 = Std.string(cValue1);
-                    }
+                    var var21: String = (cValue1 == null ? null : Std.string(cValue1));
                     return cast(Std.parseInt("0x" + var21.substr(1, 999)), Int);
                 }
                 var var16: Array<Float> = cValue1;
@@ -296,12 +236,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
-                            var var27: String;
-                            if (base == null) {
-                                var27 = null;
-                            } else {
-                                var27 = Std.string(base);
-                            }
+                            var var27: String = (base == null ? null : Std.string(base));
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
@@ -322,12 +257,7 @@ class Const {
                                 }
                                 var var63: Float;
                                 var63 = var41 * var19;
-                                var var76: Float;
-                                if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
-                                    var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
-                                } else {
-                                    var76 = var63;
-                                }
+                                var var76: Float = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
                                 var5 = var76;
                             } else {
                                 var5 = var15[0];
@@ -374,12 +304,7 @@ class Const {
                         if (var13 != String) {
                             var6 = 0.0;
                         } else {
-                            var var28: String;
-                            if (base == null) {
-                                var28 = null;
-                            } else {
-                                var28 = Std.string(base);
-                            }
+                            var var28: String = (base == null ? null : Std.string(base));
                             var6 = cast(Std.parseInt("0x" + var28.substr(1, 999)), Int);
                         }
                     } else {
@@ -400,12 +325,7 @@ class Const {
                                 }
                                 var var64: Float;
                                 var64 = var42 * var20;
-                                var var77: Float;
-                                if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
-                                    var77 = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0)));
-                                } else {
-                                    var77 = var64;
-                                }
+                                var var77: Float = (Type.typeof(var16[0]) == Type.ValueType.TInt ? Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) : var64);
                                 var6 = var77;
                             } else {
                                 var6 = var16[0];
@@ -452,12 +372,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
-                            var var27: String;
-                            if (base == null) {
-                                var27 = null;
-                            } else {
-                                var27 = Std.string(base);
-                            }
+                            var var27: String = (base == null ? null : Std.string(base));
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
@@ -478,12 +393,7 @@ class Const {
                                 }
                                 var var63: Float;
                                 var63 = var41 * var19;
-                                var var76: Float;
-                                if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
-                                    var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
-                                } else {
-                                    var76 = var63;
-                                }
+                                var var76: Float = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
                                 var5 = var76;
                             } else {
                                 var5 = var15[0];
@@ -530,12 +440,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
-                            var var27: String;
-                            if (base == null) {
-                                var27 = null;
-                            } else {
-                                var27 = Std.string(base);
-                            }
+                            var var27: String = (base == null ? null : Std.string(base));
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
@@ -556,12 +461,7 @@ class Const {
                                 }
                                 var var63: Float;
                                 var63 = var41 * var19;
-                                var var76: Float;
-                                if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
-                                    var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
-                                } else {
-                                    var76 = var63;
-                                }
+                                var var76: Float = (Type.typeof(var15[0]) == Type.ValueType.TInt ? Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0))) : var63);
                                 var5 = var76;
                             } else {
                                 var5 = var15[0];

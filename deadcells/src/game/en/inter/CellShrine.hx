@@ -102,12 +102,7 @@ class CellShrine extends en.Interactive {
         if (this.pText != null) {
             var pText2: Text = this.pText;
             var langT: GetText = Lang.t;
-            var var71: Dynamic;
-            if (this.cells > 0) {
-                var71 = this.cells;
-            } else {
-                var71 = "";
-            }
+            var var71: Dynamic = (this.cells > 0 ? this.cells : "");
             pText2.set_text(langT.untranslated(var71));
         }
     }
@@ -1091,27 +1086,12 @@ class CellShrine extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var36: LibGroup;
-            if (groupName2 == null) {
-                var36 = lib3.currentGroup;
-            } else {
-                var36 = lib3.groups.get(groupName2);
-            }
+            var var36: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var36;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var117: LibGroup;
-            if (groupName3 == null) {
-                var117 = lib2.currentGroup;
-            } else {
-                var117 = lib2.groups.get(groupName3);
-            }
-            var var41: FrameData;
-            if (var117 == null) {
-                var41 = null;
-            } else {
-                var41 = var117.frames[0];
-            }
+            var var117: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var41: FrameData = (var117 == null ? null : var117.frames[0]);
             spr2.frameData = var41;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -1138,12 +1118,7 @@ class CellShrine extends en.Interactive {
                 if (var54._level == null) {
                     var55 = null;
                 } else {
-                    var var56: LevelMap;
-                    if (var54._level == null) {
-                        var56 = null;
-                    } else {
-                        var56 = var54._level.map;
-                    }
+                    var var56: LevelMap = (var54._level == null ? null : var54._level.map);
                     var55 = var56.getRoomAt(var54.cx, var54.cy);
                 }
                 if (var55.rType == "Entrance") {
@@ -1167,23 +1142,13 @@ class CellShrine extends en.Interactive {
             off = this.cellIcons[i].off;
             var r: Float;
             r = off * 2.0 + pr.Game.ME.ftime * (0.06 + 0.06 * off);
-            var var46: Float;
-            if (this.spr != null) {
-                var46 = this.spr.x;
-            } else {
-                var46 = (this.cx + this.xr) * 24.0;
-            }
+            var var46: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var var51: Float;
             var51 = Math.cos(r);
             e.posChanged = true;
             e.x = var46 + var51 * 5.0;
             e.posChanged = true;
-            var var57: Float;
-            if (this.spr != null) {
-                var57 = this.spr.y;
-            } else {
-                var57 = (this.cy + this.yr) * 24.0;
-            }
+            var var57: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             e.y = var57 - 33.599999999999994 - 16.799999999999997 * i / this.cellIcons.length;
             var var81: Float;
             var81 = (0.3 + 0.3 * off) * (0.8 + 0.2 * Math.sin(r));

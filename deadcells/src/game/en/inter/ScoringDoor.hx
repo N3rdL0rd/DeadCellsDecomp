@@ -351,43 +351,28 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() { this.isOpening = true; }, 0, null);
             gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.circleClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.circleClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, cast 1000);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.minutesClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.minutesClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, cast 1000);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hourClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.hourClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, cast 1000);
@@ -395,15 +380,10 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 1000, null);
             gc.cm.__add(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron2.wav", hxd.res.Sound) : hxd.res.Sound), null), 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.leftTriangle.scaleY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0LeftTriangle: HSprite = this.leftTriangle;
         arg0LeftTriangle.posChanged = true;
@@ -413,15 +393,10 @@ class ScoringDoor extends en.Interactive {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.rightTriangle.scaleY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0RightTriangle: HSprite = this.rightTriangle;
         arg0RightTriangle.posChanged = true;
@@ -431,15 +406,10 @@ class ScoringDoor extends en.Interactive {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.rightDoor.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0RightDoor: HSprite = this.rightDoor;
         arg0RightDoor.posChanged = true;
@@ -458,15 +428,10 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("walkOut", null, null); }, 0, null);
             gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var byTw: Tweenie = by.tw;
         var var3: (Void -> Dynamic) = () -> by.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> by.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(byTw, var4, var6, cast 1, 0.0, cast 1000);
@@ -476,15 +441,10 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> gc.cm.__addParallel(() -> Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/daily_doorclose.wav", hxd.res.Sound) : hxd.res.Sound), null), 300, null), 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.leftTriangle.scaleY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0LeftTriangle: HSprite = this.leftTriangle;
         arg0LeftTriangle.posChanged = true;
@@ -494,15 +454,10 @@ class ScoringDoor extends en.Interactive {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.rightTriangle.scaleY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0RightTriangle: HSprite = this.rightTriangle;
         arg0RightTriangle.posChanged = true;
@@ -512,15 +467,10 @@ class ScoringDoor extends en.Interactive {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.rightDoor.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0RightDoor: HSprite = this.rightDoor;
         arg0RightDoor.posChanged = true;
@@ -533,43 +483,28 @@ class ScoringDoor extends en.Interactive {
             gc.cm.__add(function() {}, 0, "endOpening");
             gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.circleClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.circleClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, TType.TBurnOut, cast 1000);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.minutesClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.minutesClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, TType.TBurnOut, cast 1000);
     }, 0, null);
             gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hourClock.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.hourClock.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, TType.TBurnOut, cast 1000);
@@ -613,20 +548,10 @@ class ScoringDoor extends en.Interactive {
         super.postUpdate();
         var glowDoor2: HSprite = this.glowDoor;
         glowDoor2.posChanged = true;
-        var var5: Float;
-        if (this.spr != null) {
-            var5 = this.spr.x;
-        } else {
-            var5 = (this.cx + this.xr) * 24.0;
-        }
+        var var5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glowDoor2.x = var5;
         glowDoor2.posChanged = true;
-        var var36: Float;
-        if (this.spr != null) {
-            var36 = this.spr.y;
-        } else {
-            var36 = (this.cy + this.yr) * 24.0;
-        }
+        var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         glowDoor2.y = var36;
         if (!this.isOpening) {
             var var45: Float = 1.0 - this.offsetDoorGlowAlpha;
@@ -795,12 +720,7 @@ class ScoringDoor extends en.Interactive {
         rightTriangle2.posChanged = true;
         rightTriangle2.y = -rightDoor5.rawTile.height;
         var leftDoor2: HSprite = this.leftDoor;
-        var var435: Float;
-        if (this.spr != null) {
-            var435 = this.spr.x;
-        } else {
-            var435 = (this.cx + this.xr) * 24.0;
-        }
+        var var435: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var leftDoor3: HSprite = this.leftDoor;
         var var461: h2d.col.IPoint;
         if (!leftDoor3.destroyed && leftDoor3.lib != null && leftDoor3.groupName != null && leftDoor3.frameData != null) {
@@ -840,20 +760,10 @@ class ScoringDoor extends en.Interactive {
         leftDoor2.posChanged = true;
         leftDoor2.x = var435 - leftDoor3.rawTile.width;
         leftDoor2.posChanged = true;
-        var var536: Float;
-        if (this.spr != null) {
-            var536 = this.spr.y;
-        } else {
-            var536 = (this.cy + this.yr) * 24.0;
-        }
+        var var536: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         leftDoor2.y = var536;
         var rightDoor6: HSprite = this.rightDoor;
-        var var545: Float;
-        if (this.spr != null) {
-            var545 = this.spr.x;
-        } else {
-            var545 = (this.cx + this.xr) * 24.0;
-        }
+        var var545: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var rightDoor7: HSprite = this.rightDoor;
         var var571: h2d.col.IPoint;
         if (!rightDoor7.destroyed && rightDoor7.lib != null && rightDoor7.groupName != null && rightDoor7.frameData != null) {
@@ -893,12 +803,7 @@ class ScoringDoor extends en.Interactive {
         rightDoor6.posChanged = true;
         rightDoor6.x = var545 + rightDoor7.rawTile.width;
         rightDoor6.posChanged = true;
-        var var646: Float;
-        if (this.spr != null) {
-            var646 = this.spr.y;
-        } else {
-            var646 = (this.cy + this.yr) * 24.0;
-        }
+        var var646: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         rightDoor6.y = var646;
         var circleClock2: HSprite = this.circleClock;
         circleClock2.posChanged = true;
@@ -1014,12 +919,7 @@ class ScoringDoor extends en.Interactive {
     public static function __anon_24482(gc: __ClosureCtx_10467): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
         leftDoor2.posChanged = true;
@@ -1052,12 +952,7 @@ class ScoringDoor extends en.Interactive {
     public static function __anon_24511(gc: __ClosureCtx_10467): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
         leftDoor2.posChanged = true;

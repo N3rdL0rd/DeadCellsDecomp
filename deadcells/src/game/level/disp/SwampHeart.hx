@@ -547,12 +547,7 @@ class SwampHeart extends BiomeDisp {
             this.spawnPirates();
         }
     };
-                var var116: Float;
-                if (null == null) {
-                    var116 = Math.random();
-                } else {
-                    var116 = (null : () -> Dynamic)();
-                }
+                var var116: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
                 delayer2.addS(null, var113, 10.0 + 10.0 * var116);
             }
         }
@@ -644,12 +639,7 @@ class SwampHeart extends BiomeDisp {
         if (!var11) {
             var var111: Int = this.swampSeq + 1;
             this.swampSeq = var111;
-            var z: Float;
-            if (var111 % 2 == 0) {
-                z = 0.3 + Math.random() * 0.2;
-            } else {
-                z = 0.1 + Math.random() * 0.1;
-            }
+            var z: Float = (var111 % 2 == 0 ? 0.3 + Math.random() * 0.2 : 0.1 + Math.random() * 0.1);
             var levelFx: Fx = this.level.fx;
             var var26: Null<Float> = cast 24;
             if (var26 == null) {
@@ -1068,12 +1058,7 @@ class SwampHeart extends BiomeDisp {
                 levelSlib2 = __cx3.level.slib;
                 var var68: Array<h2d.Tile>;
                 var68 = ([] : Array<h2d.Tile>);
-                var var29: LibGroup;
-                if (var62 == null) {
-                    var29 = levelSlib2.currentGroup;
-                } else {
-                    var29 = levelSlib2.groups.get(var62);
-                }
+                var var29: LibGroup = (var62 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var62));
                 for (var33 in var29.anim) {
                     var68.push(var63.level.slib.getTile(var62, var33, 0.0, 1.0, null));
                 }
@@ -1081,12 +1066,7 @@ class SwampHeart extends BiomeDisp {
             }
         }
         var props3: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = __cx2.props;
-        var xOffset: Float;
-        if (props3.vFillAngle != null) {
-            xOffset = -__cx1[this_].height * Math.tan(cast(__cx2.props.vFillAngle, Float) * 0.01745329238);
-        } else {
-            xOffset = 0.0;
-        }
+        var xOffset: Float = (props3.vFillAngle != null ? -__cx1[this_].height * Math.tan(cast(__cx2.props.vFillAngle, Float) * 0.01745329238) : 0.0);
         p.vfill(vTiles, tiles, inf - __cx1[this_].height, p.bounds.yMin, null, __cx3.rng.random, null, xOffset);
     }
 }

@@ -210,20 +210,10 @@ class BleedAxeBullet extends en.Bullet {
             var var31: HSprite;
             var31 = this.retinas[i];
             var31.posChanged = true;
-            var var34: Float;
-            if (this.spr != null) {
-                var34 = this.spr.x;
-            } else {
-                var34 = (this.cx + this.xr) * 24.0;
-            }
+            var var34: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var31.x = var34;
             var31.posChanged = true;
-            var var42: Float;
-            if (this.spr != null) {
-                var42 = this.spr.y;
-            } else {
-                var42 = (this.cy + this.yr) * 24.0;
-            }
+            var var42: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var31.y = var42;
             var var50: HSprite;
             var50 = this.retinas[i];

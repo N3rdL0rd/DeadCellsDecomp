@@ -278,12 +278,7 @@ class Defender extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var2: Null<Float>;
-        if (this.cd.fastCheck.exists(199229440)) {
-            var2 = this.runInfos.props.speed;
-        } else {
-            var2 = cast 1;
-        }
+        var var2: Null<Float> = (this.cd.fastCheck.exists(199229440) ? this.runInfos.props.speed : cast 1);
         return moveSpeedMul * cast(var2, Float);
     }
 
@@ -374,19 +369,9 @@ class Defender extends en.Mob {
         }
         var var42: Bool;
         if (this._level != null) {
-            var var33: LevelMap;
-            if (this._level == null) {
-                var33 = null;
-            } else {
-                var33 = this._level.map;
-            }
+            var var33: LevelMap = (this._level == null ? null : this._level.map);
             if (var33 != null) {
-                var var204: LevelMap;
-                if (this._level == null) {
-                    var204 = null;
-                } else {
-                    var204 = this._level.map;
-                }
+                var var204: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var208: Int;
@@ -397,12 +382,7 @@ class Defender extends en.Mob {
                 if (cx2 < 0 || cx2 >= var204.wid || var208 < 0 || var208 >= var204.hei || var204.collisions[cx2 + var208 * var204.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var36: LevelMap;
-                    if (this._level == null) {
-                        var36 = null;
-                    } else {
-                        var36 = this._level.map;
-                    }
+                    var var36: LevelMap = (this._level == null ? null : this._level.map);
                     var7 = var36.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var7 && this.dy == 0.0) {
                         var42 = true;
@@ -559,12 +539,7 @@ class Defender extends en.Mob {
                         if (!is2 && !Std.is(aTarget4, en.active.EtheralDoorSocle)) {
                             var59 = false;
                         } else {
-                            var var427: LevelMap;
-                            if (this._level == null) {
-                                var427 = null;
-                            } else {
-                                var427 = this._level.map;
-                            }
+                            var var427: LevelMap = (this._level == null ? null : this._level.map);
                             var cx3: Int;
                             cx3 = aTarget4.cx;
                             var cy2: Int;
@@ -635,12 +610,7 @@ class Defender extends en.Mob {
                                 var67 = var487;
                                 var var68: Int;
                                 var68 = var499;
-                                var var502: LevelMap;
-                                if (this._level == null) {
-                                    var502 = null;
-                                } else {
-                                    var502 = this._level.map;
-                                }
+                                var var502: LevelMap = (this._level == null ? null : this._level.map);
                                 var var535: LevelMap;
                                 var var541: Array<Int>;
                                 var var542: Int;
@@ -722,12 +692,7 @@ class Defender extends en.Mob {
                                 }
                                 var var75: Bool;
                                 if (!var73) {
-                                    var var589: LevelMap;
-                                    if (this._level == null) {
-                                        var589 = null;
-                                    } else {
-                                        var589 = this._level.map;
-                                    }
+                                    var var589: LevelMap = (this._level == null ? null : this._level.map);
                                     var var591: Int;
                                     var591 = cast(null, Int);
                                     var wid6: Int;
@@ -742,12 +707,7 @@ class Defender extends en.Mob {
                                         var var76: SpotFlags;
                                         var76 = var589.fastSpots[var594];
                                         if (var76 != null) {
-                                            var var602: Int;
-                                            if (var591 > 31) {
-                                                var602 = var76.high;
-                                            } else {
-                                                var602 = var76.low;
-                                            }
+                                            var var602: Int = (var591 > 31 ? var76.high : var76.low);
                                             var75 = var602 & 1 << var591 != 0;
                                         } else {
                                             var75 = false;
@@ -758,12 +718,7 @@ class Defender extends en.Mob {
                                 }
                                 var var718: Bool;
                                 if (var75) {
-                                    var var608: LevelMap;
-                                    if (this._level == null) {
-                                        var608 = null;
-                                    } else {
-                                        var608 = this._level.map;
-                                    }
+                                    var var608: LevelMap = (this._level == null ? null : this._level.map);
                                     var var44: LevelMap;
                                     var var649: Array<Int>;
                                     var var650: Int;
@@ -845,12 +800,7 @@ class Defender extends en.Mob {
                                     }
                                     var var78: Bool;
                                     if (!var77) {
-                                        var var699: LevelMap;
-                                        if (this._level == null) {
-                                            var699 = null;
-                                        } else {
-                                            var699 = this._level.map;
-                                        }
+                                        var var699: LevelMap = (this._level == null ? null : this._level.map);
                                         var var701: Int;
                                         var701 = cast(null, Int);
                                         var wid9: Int;
@@ -865,12 +815,7 @@ class Defender extends en.Mob {
                                             var var709: SpotFlags;
                                             var709 = var699.fastSpots[var704];
                                             if (var709 != null) {
-                                                var var713: Int;
-                                                if (var701 > 31) {
-                                                    var713 = var709.high;
-                                                } else {
-                                                    var713 = var709.low;
-                                                }
+                                                var var713: Int = (var701 > 31 ? var709.high : var709.low);
                                                 var78 = var713 & 1 << var701 != 0;
                                             } else {
                                                 var78 = false;
@@ -930,12 +875,7 @@ class Defender extends en.Mob {
                                         var var85: Int;
                                         var85 = var67 + 1;
                                         for (var739 in var500...var85) {
-                                            var var741: LevelMap;
-                                            if (this._level == null) {
-                                                var741 = null;
-                                            } else {
-                                                var741 = this._level.map;
-                                            }
+                                            var var741: LevelMap = (this._level == null ? null : this._level.map);
                                             var var774: LevelMap;
                                             var var780: Array<Int>;
                                             var var781: Int;
@@ -1017,12 +957,7 @@ class Defender extends en.Mob {
                                             }
                                             var var93: Bool;
                                             if (!var91) {
-                                                var var828: LevelMap;
-                                                if (this._level == null) {
-                                                    var828 = null;
-                                                } else {
-                                                    var828 = this._level.map;
-                                                }
+                                                var var828: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var830: Int;
                                                 var830 = cast(null, Int);
                                                 var wid11: Int;
@@ -1037,12 +972,7 @@ class Defender extends en.Mob {
                                                     var var838: SpotFlags;
                                                     var838 = var828.fastSpots[var833];
                                                     if (var838 != null) {
-                                                        var var842: Int;
-                                                        if (var830 > 31) {
-                                                            var842 = var838.high;
-                                                        } else {
-                                                            var842 = var838.low;
-                                                        }
+                                                        var var842: Int = (var830 > 31 ? var838.high : var838.low);
                                                         var93 = var842 & 1 << var830 != 0;
                                                     } else {
                                                         var93 = false;
@@ -1067,12 +997,7 @@ class Defender extends en.Mob {
                                         var var854: Int;
                                         var854 = var67 + 1;
                                         for (var855 in var500...var854) {
-                                            var var857: LevelMap;
-                                            if (this._level == null) {
-                                                var857 = null;
-                                            } else {
-                                                var857 = this._level.map;
-                                            }
+                                            var var857: LevelMap = (this._level == null ? null : this._level.map);
                                             var var893: LevelMap;
                                             var var899: Array<Int>;
                                             var var900: Int;
@@ -1154,12 +1079,7 @@ class Defender extends en.Mob {
                                             }
                                             var var958: Bool;
                                             if (!var948) {
-                                                var var950: LevelMap;
-                                                if (this._level == null) {
-                                                    var950 = null;
-                                                } else {
-                                                    var950 = this._level.map;
-                                                }
+                                                var var950: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var952: Int;
                                                 var952 = cast(null, Int);
                                                 var wid14: Int;
@@ -1174,12 +1094,7 @@ class Defender extends en.Mob {
                                                     var var961: SpotFlags;
                                                     var961 = var950.fastSpots[var955];
                                                     if (var961 != null) {
-                                                        var var965: Int;
-                                                        if (var952 > 31) {
-                                                            var965 = var961.high;
-                                                        } else {
-                                                            var965 = var961.low;
-                                                        }
+                                                        var var965: Int = (var952 > 31 ? var961.high : var961.low);
                                                         var958 = var965 & 1 << var952 != 0;
                                                     } else {
                                                         var958 = false;
@@ -1212,12 +1127,7 @@ class Defender extends en.Mob {
                                 var977 = var487;
                                 var var978: Int;
                                 var978 = var499;
-                                var var94: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var94 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var94 = this.isPositionEmpty;
-                                }
+                                var var94: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var94(var465, var478) && var94(var487, var499)) {
                                     var var982: Int;
                                     var982 = var499 - var478;
@@ -1481,12 +1391,7 @@ class Defender extends en.Mob {
                 if (!Std.is(protege2, en.inter.Door) && !Std.is(protege2, en.active.EtheralDoorSocle)) {
                     var19 = false;
                 } else {
-                    var var17: LevelMap;
-                    if (this._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = this._level.map;
-                    }
+                    var var17: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = protege2.cx;
                     var cy2: Int;
@@ -1514,12 +1419,7 @@ class Defender extends en.Mob {
                         var35 = var146;
                         var var36: Int;
                         var36 = var157;
-                        var var160: LevelMap;
-                        if (this._level == null) {
-                            var160 = null;
-                        } else {
-                            var160 = this._level.map;
-                        }
+                        var var160: LevelMap = (this._level == null ? null : this._level.map);
                         var var22: LevelMap;
                         var var42: Bool;
                         if (var126 >= 0 && var126 < var160.wid && var137 >= 0 && var137 < var160.hei) {
@@ -1575,12 +1475,7 @@ class Defender extends en.Mob {
                         }
                         var var45: Bool;
                         if (!var42) {
-                            var var246: LevelMap;
-                            if (this._level == null) {
-                                var246 = null;
-                            } else {
-                                var246 = this._level.map;
-                            }
+                            var var246: LevelMap = (this._level == null ? null : this._level.map);
                             var var248: Int;
                             var248 = cast(null, Int);
                             var var251: Int;
@@ -1591,12 +1486,7 @@ class Defender extends en.Mob {
                                 var var46: SpotFlags;
                                 var46 = var246.fastSpots[var251];
                                 if (var46 != null) {
-                                    var var256: Int;
-                                    if (var248 > 31) {
-                                        var256 = var46.high;
-                                    } else {
-                                        var256 = var46.low;
-                                    }
+                                    var var256: Int = (var248 > 31 ? var46.high : var46.low);
                                     var45 = var256 & 1 << var248 != 0;
                                 } else {
                                     var45 = false;
@@ -1607,12 +1497,7 @@ class Defender extends en.Mob {
                         }
                         var var372: Bool;
                         if (var45) {
-                            var var262: LevelMap;
-                            if (this._level == null) {
-                                var262 = null;
-                            } else {
-                                var262 = this._level.map;
-                            }
+                            var var262: LevelMap = (this._level == null ? null : this._level.map);
                             var var40: LevelMap;
                             var var49: Bool;
                             if (var146 >= 0 && var146 < var262.wid && var157 >= 0 && var157 < var262.hei) {
@@ -1668,12 +1553,7 @@ class Defender extends en.Mob {
                             }
                             var var50: Bool;
                             if (!var49) {
-                                var var353: LevelMap;
-                                if (this._level == null) {
-                                    var353 = null;
-                                } else {
-                                    var353 = this._level.map;
-                                }
+                                var var353: LevelMap = (this._level == null ? null : this._level.map);
                                 var var355: Int;
                                 var355 = cast(null, Int);
                                 var var358: Int;
@@ -1684,12 +1564,7 @@ class Defender extends en.Mob {
                                     var var363: SpotFlags;
                                     var363 = var353.fastSpots[var358];
                                     if (var363 != null) {
-                                        var var367: Int;
-                                        if (var355 > 31) {
-                                            var367 = var363.high;
-                                        } else {
-                                            var367 = var363.low;
-                                        }
+                                        var var367: Int = (var355 > 31 ? var363.high : var363.low);
                                         var50 = var367 & 1 << var355 != 0;
                                     } else {
                                         var50 = false;
@@ -1749,12 +1624,7 @@ class Defender extends en.Mob {
                                 var var57: Int;
                                 var57 = var35 + 1;
                                 for (var393 in var158...var57) {
-                                    var var395: LevelMap;
-                                    if (this._level == null) {
-                                        var395 = null;
-                                    } else {
-                                        var395 = this._level.map;
-                                    }
+                                    var var395: LevelMap = (this._level == null ? null : this._level.map);
                                     var var428: LevelMap;
                                     var var434: Array<Int>;
                                     var var435: Int;
@@ -1836,12 +1706,7 @@ class Defender extends en.Mob {
                                     }
                                     var var65: Bool;
                                     if (!var63) {
-                                        var var482: LevelMap;
-                                        if (this._level == null) {
-                                            var482 = null;
-                                        } else {
-                                            var482 = this._level.map;
-                                        }
+                                        var var482: LevelMap = (this._level == null ? null : this._level.map);
                                         var var484: Int;
                                         var484 = cast(null, Int);
                                         var wid4: Int;
@@ -1856,12 +1721,7 @@ class Defender extends en.Mob {
                                             var var492: SpotFlags;
                                             var492 = var482.fastSpots[var487];
                                             if (var492 != null) {
-                                                var var496: Int;
-                                                if (var484 > 31) {
-                                                    var496 = var492.high;
-                                                } else {
-                                                    var496 = var492.low;
-                                                }
+                                                var var496: Int = (var484 > 31 ? var492.high : var492.low);
                                                 var65 = var496 & 1 << var484 != 0;
                                             } else {
                                                 var65 = false;
@@ -1886,12 +1746,7 @@ class Defender extends en.Mob {
                                 var var508: Int;
                                 var508 = var35 + 1;
                                 for (var509 in var158...var508) {
-                                    var var511: LevelMap;
-                                    if (this._level == null) {
-                                        var511 = null;
-                                    } else {
-                                        var511 = this._level.map;
-                                    }
+                                    var var511: LevelMap = (this._level == null ? null : this._level.map);
                                     var var547: LevelMap;
                                     var var553: Array<Int>;
                                     var var554: Int;
@@ -1973,12 +1828,7 @@ class Defender extends en.Mob {
                                     }
                                     var var612: Bool;
                                     if (!var602) {
-                                        var var604: LevelMap;
-                                        if (this._level == null) {
-                                            var604 = null;
-                                        } else {
-                                            var604 = this._level.map;
-                                        }
+                                        var var604: LevelMap = (this._level == null ? null : this._level.map);
                                         var var606: Int;
                                         var606 = cast(null, Int);
                                         var wid7: Int;
@@ -1993,12 +1843,7 @@ class Defender extends en.Mob {
                                             var var615: SpotFlags;
                                             var615 = var604.fastSpots[var609];
                                             if (var615 != null) {
-                                                var var619: Int;
-                                                if (var606 > 31) {
-                                                    var619 = var615.high;
-                                                } else {
-                                                    var619 = var615.low;
-                                                }
+                                                var var619: Int = (var606 > 31 ? var615.high : var615.low);
                                                 var612 = var619 & 1 << var606 != 0;
                                             } else {
                                                 var612 = false;
@@ -2031,12 +1876,7 @@ class Defender extends en.Mob {
                         var631 = var146;
                         var var632: Int;
                         var632 = var157;
-                        var var66: ((Int, Int) -> Bool);
-                        if (false) {
-                            var66 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var66 = this.isPositionEmpty;
-                        }
+                        var var66: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var66(var126, var137) && var66(var146, var157)) {
                             var var636: Int;
                             var636 = var157 - var137;
@@ -2220,12 +2060,7 @@ class Defender extends en.Mob {
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var802 = false;
                     } else {
-                        var var782: LevelMap;
-                        if (this._level == null) {
-                            var782 = null;
-                        } else {
-                            var782 = this._level.map;
-                        }
+                        var var782: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -2297,12 +2132,7 @@ class Defender extends en.Mob {
                             var865 = var849;
                             var var866: Int;
                             var866 = var862;
-                            var var868: LevelMap;
-                            if (this._level == null) {
-                                var868 = null;
-                            } else {
-                                var868 = this._level.map;
-                            }
+                            var var868: LevelMap = (this._level == null ? null : this._level.map);
                             var var904: LevelMap;
                             var var910: Array<Int>;
                             var var911: Int;
@@ -2384,12 +2214,7 @@ class Defender extends en.Mob {
                             }
                             var var968: Bool;
                             if (!var959) {
-                                var var961: LevelMap;
-                                if (this._level == null) {
-                                    var961 = null;
-                                } else {
-                                    var961 = this._level.map;
-                                }
+                                var var961: LevelMap = (this._level == null ? null : this._level.map);
                                 var var963: Int;
                                 var963 = cast(null, Int);
                                 var wid11: Int;
@@ -2404,12 +2229,7 @@ class Defender extends en.Mob {
                                     var var971: SpotFlags;
                                     var971 = var961.fastSpots[var966];
                                     if (var971 != null) {
-                                        var var975: Int;
-                                        if (var963 > 31) {
-                                            var975 = var971.high;
-                                        } else {
-                                            var975 = var971.low;
-                                        }
+                                        var var975: Int = (var963 > 31 ? var971.high : var971.low);
                                         var968 = var975 & 1 << var963 != 0;
                                     } else {
                                         var968 = false;
@@ -2420,12 +2240,7 @@ class Defender extends en.Mob {
                             }
                             var var1094: Bool;
                             if (var968) {
-                                var var981: LevelMap;
-                                if (this._level == null) {
-                                    var981 = null;
-                                } else {
-                                    var981 = this._level.map;
-                                }
+                                var var981: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1017: LevelMap;
                                 var var1023: Array<Int>;
                                 var var1024: Int;
@@ -2507,12 +2322,7 @@ class Defender extends en.Mob {
                                 }
                                 var var1082: Bool;
                                 if (!var1072) {
-                                    var var1074: LevelMap;
-                                    if (this._level == null) {
-                                        var1074 = null;
-                                    } else {
-                                        var1074 = this._level.map;
-                                    }
+                                    var var1074: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1076: Int;
                                     var1076 = cast(null, Int);
                                     var wid14: Int;
@@ -2527,12 +2337,7 @@ class Defender extends en.Mob {
                                         var var1085: SpotFlags;
                                         var1085 = var1074.fastSpots[var1079];
                                         if (var1085 != null) {
-                                            var var1089: Int;
-                                            if (var1076 > 31) {
-                                                var1089 = var1085.high;
-                                            } else {
-                                                var1089 = var1085.low;
-                                            }
+                                            var var1089: Int = (var1076 > 31 ? var1085.high : var1085.low);
                                             var1082 = var1089 & 1 << var1076 != 0;
                                         } else {
                                             var1082 = false;
@@ -2592,12 +2397,7 @@ class Defender extends en.Mob {
                                     var var1121: Int;
                                     var1121 = var865 + 1;
                                     for (var1122 in var863...var1121) {
-                                        var var1124: LevelMap;
-                                        if (this._level == null) {
-                                            var1124 = null;
-                                        } else {
-                                            var1124 = this._level.map;
-                                        }
+                                        var var1124: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1160: LevelMap;
                                         var var1166: Array<Int>;
                                         var var1167: Int;
@@ -2679,12 +2479,7 @@ class Defender extends en.Mob {
                                         }
                                         var var80: Bool;
                                         if (!var78) {
-                                            var var1215: LevelMap;
-                                            if (this._level == null) {
-                                                var1215 = null;
-                                            } else {
-                                                var1215 = this._level.map;
-                                            }
+                                            var var1215: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1217: Int;
                                             var1217 = cast(null, Int);
                                             var wid17: Int;
@@ -2699,12 +2494,7 @@ class Defender extends en.Mob {
                                                 var var1225: SpotFlags;
                                                 var1225 = var1215.fastSpots[var1220];
                                                 if (var1225 != null) {
-                                                    var var1229: Int;
-                                                    if (var1217 > 31) {
-                                                        var1229 = var1225.high;
-                                                    } else {
-                                                        var1229 = var1225.low;
-                                                    }
+                                                    var var1229: Int = (var1217 > 31 ? var1225.high : var1225.low);
                                                     var80 = var1229 & 1 << var1217 != 0;
                                                 } else {
                                                     var80 = false;
@@ -2729,12 +2519,7 @@ class Defender extends en.Mob {
                                     var var1241: Int;
                                     var1241 = var865 + 1;
                                     for (var1242 in var863...var1241) {
-                                        var var1244: LevelMap;
-                                        if (this._level == null) {
-                                            var1244 = null;
-                                        } else {
-                                            var1244 = this._level.map;
-                                        }
+                                        var var1244: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1280: LevelMap;
                                         var var1286: Array<Int>;
                                         var var1287: Int;
@@ -2816,12 +2601,7 @@ class Defender extends en.Mob {
                                         }
                                         var var1345: Bool;
                                         if (!var1335) {
-                                            var var1337: LevelMap;
-                                            if (this._level == null) {
-                                                var1337 = null;
-                                            } else {
-                                                var1337 = this._level.map;
-                                            }
+                                            var var1337: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1339: Int;
                                             var1339 = cast(null, Int);
                                             var wid20: Int;
@@ -2836,12 +2616,7 @@ class Defender extends en.Mob {
                                                 var var1348: SpotFlags;
                                                 var1348 = var1337.fastSpots[var1342];
                                                 if (var1348 != null) {
-                                                    var var1352: Int;
-                                                    if (var1339 > 31) {
-                                                        var1352 = var1348.high;
-                                                    } else {
-                                                        var1352 = var1348.low;
-                                                    }
+                                                    var var1352: Int = (var1339 > 31 ? var1348.high : var1348.low);
                                                     var1345 = var1352 & 1 << var1339 != 0;
                                                 } else {
                                                     var1345 = false;
@@ -2874,12 +2649,7 @@ class Defender extends en.Mob {
                             var1364 = var849;
                             var var1365: Int;
                             var1365 = var862;
-                            var var1366: ((Int, Int) -> Bool);
-                            if (false) {
-                                var1366 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var1366 = this.isPositionEmpty;
-                            }
+                            var var1366: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var1366(var827, var840) && var1366(var849, var862)) {
                                 var var1370: Int;
                                 var1370 = var862 - var840;

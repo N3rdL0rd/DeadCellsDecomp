@@ -31,12 +31,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
             var e1CanBeHitBy: Bool = e1.canBeHitBy(this.owner);
             var var80: Bool;
             if (e1CanBeHitBy) {
-                var var10: tool.Area;
-                if (this.areas != null) {
-                    var10 = this.areas[super.get_cycle()];
-                } else {
-                    var10 = null;
-                }
+                var var10: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                 if (e1.life > 0 && !e1.destroyed) {
                     if (e1.useRectHitbox) {
                         if (var10.isCircle) {
@@ -717,12 +712,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var720 = false;
                 } else {
-                    var var31: LevelMap;
-                    if (owner4._level == null) {
-                        var31 = null;
-                    } else {
-                        var31 = owner4._level.map;
-                    }
+                    var var31: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var e1Cx15: Int;
                     e1Cx15 = e1.cx;
                     var e1Cy15: Int;
@@ -793,12 +783,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         var43 = var764;
                         var var44: Int;
                         var44 = var777;
-                        var var780: LevelMap;
-                        if (owner4._level == null) {
-                            var780 = null;
-                        } else {
-                            var780 = owner4._level.map;
-                        }
+                        var var780: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var35: LevelMap;
                         var var818: Array<Int>;
                         var var819: Int;
@@ -880,12 +865,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         }
                         var var52: Bool;
                         if (!var50) {
-                            var var866: LevelMap;
-                            if (owner4._level == null) {
-                                var866 = null;
-                            } else {
-                                var866 = owner4._level.map;
-                            }
+                            var var866: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var868: Int;
                             var868 = cast(null, Int);
                             var wid6: Int;
@@ -900,12 +880,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 var var53: SpotFlags;
                                 var53 = var866.fastSpots[var871];
                                 if (var53 != null) {
-                                    var var879: Int;
-                                    if (var868 > 31) {
-                                        var879 = var53.high;
-                                    } else {
-                                        var879 = var53.low;
-                                    }
+                                    var var879: Int = (var868 > 31 ? var53.high : var53.low);
                                     var52 = var879 & 1 << var868 != 0;
                                 } else {
                                     var52 = false;
@@ -916,12 +891,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         }
                         var var995: Bool;
                         if (var52) {
-                            var var885: LevelMap;
-                            if (owner4._level == null) {
-                                var885 = null;
-                            } else {
-                                var885 = owner4._level.map;
-                            }
+                            var var885: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var48: LevelMap;
                             var var926: Array<Int>;
                             var var927: Int;
@@ -1003,12 +973,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             }
                             var var55: Bool;
                             if (!var54) {
-                                var var976: LevelMap;
-                                if (owner4._level == null) {
-                                    var976 = null;
-                                } else {
-                                    var976 = owner4._level.map;
-                                }
+                                var var976: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var978: Int;
                                 var978 = cast(null, Int);
                                 var wid9: Int;
@@ -1023,12 +988,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     var var986: SpotFlags;
                                     var986 = var976.fastSpots[var981];
                                     if (var986 != null) {
-                                        var var990: Int;
-                                        if (var978 > 31) {
-                                            var990 = var986.high;
-                                        } else {
-                                            var990 = var986.low;
-                                        }
+                                        var var990: Int = (var978 > 31 ? var986.high : var986.low);
                                         var55 = var990 & 1 << var978 != 0;
                                     } else {
                                         var55 = false;
@@ -1088,12 +1048,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 var var62: Int;
                                 var62 = var43 + 1;
                                 for (var1016 in var778...var62) {
-                                    var var1018: LevelMap;
-                                    if (owner4._level == null) {
-                                        var1018 = null;
-                                    } else {
-                                        var1018 = owner4._level.map;
-                                    }
+                                    var var1018: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var1051: LevelMap;
                                     var var1057: Array<Int>;
                                     var var1058: Int;
@@ -1175,12 +1130,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                     var var70: Bool;
                                     if (!var68) {
-                                        var var1105: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1105 = null;
-                                        } else {
-                                            var1105 = owner4._level.map;
-                                        }
+                                        var var1105: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1107: Int;
                                         var1107 = cast(null, Int);
                                         var wid11: Int;
@@ -1195,12 +1145,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             var var1115: SpotFlags;
                                             var1115 = var1105.fastSpots[var1110];
                                             if (var1115 != null) {
-                                                var var1119: Int;
-                                                if (var1107 > 31) {
-                                                    var1119 = var1115.high;
-                                                } else {
-                                                    var1119 = var1115.low;
-                                                }
+                                                var var1119: Int = (var1107 > 31 ? var1115.high : var1115.low);
                                                 var70 = var1119 & 1 << var1107 != 0;
                                             } else {
                                                 var70 = false;
@@ -1225,12 +1170,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 var var1131: Int;
                                 var1131 = var43 + 1;
                                 for (var1132 in var778...var1131) {
-                                    var var1134: LevelMap;
-                                    if (owner4._level == null) {
-                                        var1134 = null;
-                                    } else {
-                                        var1134 = owner4._level.map;
-                                    }
+                                    var var1134: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var1170: LevelMap;
                                     var var1176: Array<Int>;
                                     var var1177: Int;
@@ -1312,12 +1252,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                     var var1235: Bool;
                                     if (!var1225) {
-                                        var var1227: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1227 = null;
-                                        } else {
-                                            var1227 = owner4._level.map;
-                                        }
+                                        var var1227: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1229: Int;
                                         var1229 = cast(null, Int);
                                         var wid14: Int;
@@ -1332,12 +1267,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             var var1238: SpotFlags;
                                             var1238 = var1227.fastSpots[var1232];
                                             if (var1238 != null) {
-                                                var var1242: Int;
-                                                if (var1229 > 31) {
-                                                    var1242 = var1238.high;
-                                                } else {
-                                                    var1242 = var1238.low;
-                                                }
+                                                var var1242: Int = (var1229 > 31 ? var1238.high : var1238.low);
                                                 var1235 = var1242 & 1 << var1229 != 0;
                                             } else {
                                                 var1235 = false;
@@ -1370,12 +1300,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         var1254 = var764;
                         var var1255: Int;
                         var1255 = var777;
-                        var var71: ((Int, Int) -> Bool);
-                        if (false) {
-                            var71 = owner4.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var71 = owner4.isPositionEmpty;
-                        }
+                        var var71: ((Int, Int) -> Bool) = (false ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                         if (var71(var742, var755) && var71(var764, var777)) {
                             var var1259: Int;
                             var1259 = var777 - var755;
@@ -1479,13 +1404,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
     }
 
     public override function incrementCycle(): Void {
-        var var4: Float;
         var cycle: Float = super.get_cycle();
-        if (this.skills == null) {
-            var4 = 0.0;
-        } else {
-            var4 = this.skills.length - 2;
-        }
+        var var4: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (cycle >= var4) {
             super.set_cycle(0);
         } else {
@@ -1540,20 +1460,10 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 anyHit = true;
             }
         }
-        var var81: Float;
-        if (this.skills == null) {
-            var81 = 0.0;
-        } else {
-            var81 = this.skills.length - 2;
-        }
+        var var81: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (var81 == super.get_cycle()) {
             var owner4: en.Hero = this.owner;
-            var var93: tool.Area;
-            if (this.areas != null) {
-                var93 = this.areas[super.get_cycle()];
-            } else {
-                var93 = null;
-            }
+            var var93: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             owner4.tryToKickGrenades(var93, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, () -> this.owner._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null));
         }
         return anyHit;
@@ -1562,28 +1472,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var shouldCrit: Bool;
-        if (!super.isLastCycle()) {
-            shouldCrit = e.affects[8].length > 0 || e.affects[15].length > 0;
-        } else {
-            shouldCrit = true;
-        }
+        var shouldCrit: Bool = (!super.isLastCycle() ? e.affects[8].length > 0 || e.affects[15].length > 0 : true);
         atk.setTag(2, shouldCrit);
         tool.atk.AttackUtils.hit(atk, e);
-        var var15: Float;
-        if (this.skills == null) {
-            var15 = 0.0;
-        } else {
-            var15 = this.skills.length - 2;
-        }
+        var var15: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (var15 == super.get_cycle()) {
             var owner2: en.Hero = this.owner;
-            var var58: Int;
-            if (e == null) {
-                var58 = owner2.dir;
-            } else {
-                var58 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-            }
+            var var58: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
             var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
             e.bump(var58 * propsScale, 0.0, null);
         }

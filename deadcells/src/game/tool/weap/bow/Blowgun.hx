@@ -22,12 +22,7 @@ class Blowgun extends tool.Cooldown.Weapon {
     }
 
     public function getAnimRatioFromAng(ang: Float): Float {
-        var var3: Float;
-        if (this.owner.dir == 1) {
-            var3 = 0.0;
-        } else {
-            var3 = Math.PI;
-        }
+        var var3: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
         var var8: Float = ang;
         while (var8 < -3.141592653589793) {
             var8 += 6.283185307179586;
@@ -112,12 +107,7 @@ class Blowgun extends tool.Cooldown.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var var88: Float;
-            if (t == null) {
-                var88 = 0.0;
-            } else {
-                var88 = Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX());
-            }
+            var var88: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
             ang = var88;
         }
         var owner4: en.Hero = this.owner;
@@ -158,27 +148,12 @@ class Blowgun extends tool.Cooldown.Weapon {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var40: LibGroup;
-            if (groupName2 == null) {
-                var40 = lib3.currentGroup;
-            } else {
-                var40 = lib3.groups.get(groupName2);
-            }
+            var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var40;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var144: LibGroup;
-            if (groupName3 == null) {
-                var144 = lib2.currentGroup;
-            } else {
-                var144 = lib2.groups.get(groupName3);
-            }
-            var var45: FrameData;
-            if (var144 == null) {
-                var45 = null;
-            } else {
-                var45 = var144.frames[0];
-            }
+            var var144: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var45: FrameData = (var144 == null ? null : var144.frames[0]);
             bSpr.frameData = var45;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

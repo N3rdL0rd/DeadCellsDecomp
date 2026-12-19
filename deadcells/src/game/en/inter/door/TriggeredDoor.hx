@@ -32,22 +32,12 @@ class TriggeredDoor extends en.inter.Door {
         if (this._level == null) {
             var15 = null;
         } else {
-            var var16: LevelMap;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.map;
-            }
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
             var15 = var16.getRoomAt(this.cx, this.cy);
         }
         if (var15.rTemplate == "CemCavernExit") {
             var userStory: tool.StoryManager = this._level.game.user.story;
-            var var21: Null<Int>;
-            if (userStory.counters.exists("cavernDoorOpened")) {
-                var21 = userStory.counters.get("cavernDoorOpened");
-            } else {
-                var21 = 0;
-            }
+            var var21: Null<Int> = (userStory.counters.exists("cavernDoorOpened") ? userStory.counters.get("cavernDoorOpened") : 0);
             if (var21 == 1) {
                 super.set_closed(false);
             }
@@ -56,24 +46,14 @@ class TriggeredDoor extends en.inter.Door {
         if (this._level == null) {
             var45 = null;
         } else {
-            var var47: LevelMap;
-            if (this._level == null) {
-                var47 = null;
-            } else {
-                var47 = this._level.map;
-            }
+            var var47: LevelMap = (this._level == null ? null : this._level.map);
             var45 = var47.getRoomAt(this.cx, this.cy);
         }
         if (var45.rType == "Collector") {
             super.initLife(Std.int(cast 2), null);
             super.setAffectS(26, 99999.0);
             super.set_breakable(true);
-            var var63: User;
-            if (this._level == null) {
-                var63 = null;
-            } else {
-                var63 = this._level.game.user;
-            }
+            var var63: User = (this._level == null ? null : this._level.game.user);
             if (var63.br_numActivated() == 5) {
                 this.broken = true;
                 super.set_closed(false);
@@ -85,12 +65,7 @@ class TriggeredDoor extends en.inter.Door {
     public override function minimapTracking(): Void {
         super.minimapTracking();
         if (this._closed) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (!var3.hasMarker("NoMinimap", this.cx, this.cy)) {
                 HUD.ME.minimap.track(this, 14300965, "minimapMagicGate", null, null, null, null, null);
             }
@@ -139,27 +114,12 @@ class TriggeredDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             face2.group = var16;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
-            var var50: LibGroup;
-            if (groupName3 == null) {
-                var50 = lib2.currentGroup;
-            } else {
-                var50 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var50 == null) {
-                var21 = null;
-            } else {
-                var21 = var50.frames[0];
-            }
+            var var50: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var50 == null ? null : var50.frames[0]);
             face2.frameData = var21;
             if (face2.frameData == null) {
                 throw 'Unknown frame: ${face2.groupName}(${0})';

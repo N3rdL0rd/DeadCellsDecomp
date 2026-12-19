@@ -28,12 +28,7 @@ class ParallaxBatch extends HSpriteBatch {
         l.scrollY = cast(scrollY, Float);
         this.layers.push(l);
         var layers2: Array<ParallaxLayer> = cast this.layers;
-        var var10: ((Dynamic, Dynamic) -> Int);
-        if (ParallaxBatch.sortLayers == null) {
-            var10 = null;
-        } else {
-            var10 = ParallaxBatch.sortLayers;
-        }
+        var var10: ((Dynamic, Dynamic) -> Int) = (ParallaxBatch.sortLayers == null ? null : ParallaxBatch.sortLayers);
         layers2.sort(var10);
         return l;
     }
@@ -317,12 +312,7 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         while (true) {
-            var var26: Bool;
-            if (dx > 0) {
-                var26 = cast(curX, Float) < cast(to, Float);
-            } else {
-                var26 = cast(curX, Float) > cast(to, Float);
-            }
+            var var26: Bool = (dx > 0 ? cast(curX, Float) < cast(to, Float) : cast(curX, Float) > cast(to, Float));
             if (!var26) {
                 break;
             }

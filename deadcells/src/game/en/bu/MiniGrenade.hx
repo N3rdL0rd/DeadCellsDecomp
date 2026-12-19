@@ -172,19 +172,9 @@ class MiniGrenade extends en.Bullet {
         var var19: Bool;
         if (this.dy == 0.0) {
             if (this._level != null) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
+                var var5: LevelMap = (this._level == null ? null : this._level.map);
                 if (var5 != null) {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var27: Int;
@@ -195,12 +185,7 @@ class MiniGrenade extends en.Bullet {
                     if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
+                        var var11: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {

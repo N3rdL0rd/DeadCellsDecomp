@@ -254,12 +254,7 @@ class JavelinSnake extends en.Mob {
         if (this._level == null) {
             var2 = null;
         } else {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         var var123: Bool;
@@ -268,12 +263,7 @@ class JavelinSnake extends en.Mob {
             if (e._level == null) {
                 var69 = null;
             } else {
-                var var71: LevelMap;
-                if (e._level == null) {
-                    var71 = null;
-                } else {
-                    var71 = e._level.map;
-                }
+                var var71: LevelMap = (e._level == null ? null : e._level.map);
                 var69 = var71.getRoomAt(e.cx, e.cy);
             }
             if (var69 != null) {
@@ -281,44 +271,24 @@ class JavelinSnake extends en.Mob {
                 if (this._level == null) {
                     var77 = -1;
                 } else {
-                    var var79: LevelMap;
-                    if (this._level == null) {
-                        var79 = null;
-                    } else {
-                        var79 = this._level.map;
-                    }
+                    var var79: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var87: Int;
-                    if (cx2 >= 0 && cx2 < var79.wid && cy2 >= 0 && cy2 < var79.hei) {
-                        var87 = var79.cellToRoom[cx2 + cy2 * var79.wid];
-                    } else {
-                        var87 = -1;
-                    }
+                    var var87: Int = (cx2 >= 0 && cx2 < var79.wid && cy2 >= 0 && cy2 < var79.hei ? var79.cellToRoom[cx2 + cy2 * var79.wid] : -1);
                     var77 = var87;
                 }
                 var var92: Int;
                 if (e._level == null) {
                     var92 = -1;
                 } else {
-                    var var94: LevelMap;
-                    if (e._level == null) {
-                        var94 = null;
-                    } else {
-                        var94 = e._level.map;
-                    }
+                    var var94: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var106: Int;
-                    if (eCx >= 0 && eCx < var94.wid && eCy >= 0 && eCy < var94.hei) {
-                        var106 = var94.cellToRoom[eCx + eCy * var94.wid];
-                    } else {
-                        var106 = -1;
-                    }
+                    var var106: Int = (eCx >= 0 && eCx < var94.wid && eCy >= 0 && eCy < var94.hei ? var94.cellToRoom[eCx + eCy * var94.wid] : -1);
                     var92 = var106;
                 }
                 if (var77 != var92) {
@@ -326,24 +296,14 @@ class JavelinSnake extends en.Mob {
                     if (this._level == null) {
                         var111 = null;
                     } else {
-                        var var113: LevelMap;
-                        if (this._level == null) {
-                            var113 = null;
-                        } else {
-                            var113 = this._level.map;
-                        }
+                        var var113: LevelMap = (this._level == null ? null : this._level.map);
                         var111 = var113.getRoomAt(this.cx, this.cy);
                     }
                     var var17: Room;
                     if (e._level == null) {
                         var17 = null;
                     } else {
-                        var var119: LevelMap;
-                        if (e._level == null) {
-                            var119 = null;
-                        } else {
-                            var119 = e._level.map;
-                        }
+                        var var119: LevelMap = (e._level == null ? null : e._level.map);
                         var17 = var119.getRoomAt(e.cx, e.cy);
                     }
                     var123 = var111.isConnected(var17);
@@ -380,12 +340,7 @@ class JavelinSnake extends en.Mob {
         }
         var var180: Bool;
         if (var26) {
-            var var160: LevelMap;
-            if (this._level == null) {
-                var160 = null;
-            } else {
-                var160 = this._level.map;
-            }
+            var var160: LevelMap = (this._level == null ? null : this._level.map);
             var eCx2: Int = e.cx;
             var eCy2: Int = e.cy;
             var180 = !(eCx2 < 0 || eCx2 >= var160.wid || eCy2 < 0 || eCy2 >= var160.hei || var160.collisions[eCx2 + eCy2 * var160.wid] & 1 != 0);
@@ -403,12 +358,7 @@ class JavelinSnake extends en.Mob {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var35 = false;
             } else {
-                var var184: LevelMap;
-                if (this._level == null) {
-                    var184 = null;
-                } else {
-                    var184 = this._level.map;
-                }
+                var var184: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx3: Int;
                 eCx3 = e.cx;
                 var eCy3: Int;
@@ -433,12 +383,7 @@ class JavelinSnake extends en.Mob {
             var var262: Int = var238;
             var var263: Int = var247;
             var var38: Int = var260;
-            var var265: LevelMap;
-            if (this._level == null) {
-                var265 = null;
-            } else {
-                var265 = this._level.map;
-            }
+            var var265: LevelMap = (this._level == null ? null : this._level.map);
             var var11: LevelMap;
             var var44: Bool;
             if (var225 >= 0 && var225 < var265.wid && var238 >= 0 && var238 < var265.hei) {
@@ -494,12 +439,7 @@ class JavelinSnake extends en.Mob {
             }
             var var46: Bool;
             if (!var44) {
-                var var351: LevelMap;
-                if (this._level == null) {
-                    var351 = null;
-                } else {
-                    var351 = this._level.map;
-                }
+                var var351: LevelMap = (this._level == null ? null : this._level.map);
                 var var353: Int;
                 var353 = cast(var31, Int);
                 var var356: Int;
@@ -510,12 +450,7 @@ class JavelinSnake extends en.Mob {
                     var var47: SpotFlags;
                     var47 = var351.fastSpots[var356];
                     if (var47 != null) {
-                        var var364: Int;
-                        if (var353 > 31) {
-                            var364 = var47.high;
-                        } else {
-                            var364 = var47.low;
-                        }
+                        var var364: Int = (var353 > 31 ? var47.high : var47.low);
                         var46 = var364 & 1 << var353 != 0;
                     } else {
                         var46 = false;
@@ -526,12 +461,7 @@ class JavelinSnake extends en.Mob {
             }
             var var480: Bool;
             if (var46) {
-                var var370: LevelMap;
-                if (this._level == null) {
-                    var370 = null;
-                } else {
-                    var370 = this._level.map;
-                }
+                var var370: LevelMap = (this._level == null ? null : this._level.map);
                 var var42: LevelMap;
                 var var48: Bool;
                 if (var247 >= 0 && var247 < var370.wid && var260 >= 0 && var260 < var370.hei) {
@@ -587,12 +517,7 @@ class JavelinSnake extends en.Mob {
                 }
                 var var49: Bool;
                 if (!var48) {
-                    var var461: LevelMap;
-                    if (this._level == null) {
-                        var461 = null;
-                    } else {
-                        var461 = this._level.map;
-                    }
+                    var var461: LevelMap = (this._level == null ? null : this._level.map);
                     var var463: Int;
                     var463 = cast(var31, Int);
                     var var466: Int;
@@ -603,12 +528,7 @@ class JavelinSnake extends en.Mob {
                         var var471: SpotFlags;
                         var471 = var461.fastSpots[var466];
                         if (var471 != null) {
-                            var var475: Int;
-                            if (var463 > 31) {
-                                var475 = var471.high;
-                            } else {
-                                var475 = var471.low;
-                            }
+                            var var475: Int = (var463 > 31 ? var471.high : var471.low);
                             var49 = var475 & 1 << var463 != 0;
                         } else {
                             var49 = false;
@@ -656,12 +576,7 @@ class JavelinSnake extends en.Mob {
                 var var56: Int;
                 var56 = var263 + 1;
                 for (var501 in var261...var56) {
-                    var var503: LevelMap;
-                    if (var7._level == null) {
-                        var503 = null;
-                    } else {
-                        var503 = var7._level.map;
-                    }
+                    var var503: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var536: LevelMap;
                     var var62: Bool;
                     if (var53 >= 0 && var53 < var503.wid && var501 >= 0 && var501 < var503.hei) {
@@ -731,12 +646,7 @@ class JavelinSnake extends en.Mob {
                     }
                     var var64: Bool;
                     if (!var62) {
-                        var var590: LevelMap;
-                        if (var7._level == null) {
-                            var590 = null;
-                        } else {
-                            var590 = var7._level.map;
-                        }
+                        var var590: LevelMap = (var7._level == null ? null : var7._level.map);
                         var var592: Int;
                         var592 = cast(var31, Int);
                         var wid4: Int;
@@ -749,12 +659,7 @@ class JavelinSnake extends en.Mob {
                             var var600: SpotFlags;
                             var600 = var590.fastSpots[var595];
                             if (var600 != null) {
-                                var var604: Int;
-                                if (var592 > 31) {
-                                    var604 = var600.high;
-                                } else {
-                                    var604 = var600.low;
-                                }
+                                var var604: Int = (var592 > 31 ? var600.high : var600.low);
                                 var64 = var604 & 1 << var592 != 0;
                             } else {
                                 var64 = false;
@@ -779,12 +684,7 @@ class JavelinSnake extends en.Mob {
                 var var616: Int;
                 var616 = var263 + 1;
                 for (var617 in var261...var616) {
-                    var var619: LevelMap;
-                    if (var7._level == null) {
-                        var619 = null;
-                    } else {
-                        var619 = var7._level.map;
-                    }
+                    var var619: LevelMap = (var7._level == null ? null : var7._level.map);
                     var var655: LevelMap;
                     var var710: Bool;
                     if (var617 >= 0 && var617 < var619.wid && var53 >= 0 && var53 < var619.hei) {
@@ -854,12 +754,7 @@ class JavelinSnake extends en.Mob {
                     }
                     var var720: Bool;
                     if (!var710) {
-                        var var712: LevelMap;
-                        if (var7._level == null) {
-                            var712 = null;
-                        } else {
-                            var712 = var7._level.map;
-                        }
+                        var var712: LevelMap = (var7._level == null ? null : var7._level.map);
                         var var714: Int;
                         var714 = cast(var31, Int);
                         var wid7: Int;
@@ -872,12 +767,7 @@ class JavelinSnake extends en.Mob {
                             var var723: SpotFlags;
                             var723 = var712.fastSpots[var717];
                             if (var723 != null) {
-                                var var727: Int;
-                                if (var714 > 31) {
-                                    var727 = var723.high;
-                                } else {
-                                    var727 = var723.low;
-                                }
+                                var var727: Int = (var714 > 31 ? var723.high : var723.low);
                                 var720 = var727 & 1 << var714 != 0;
                             } else {
                                 var720 = false;
@@ -905,12 +795,7 @@ class JavelinSnake extends en.Mob {
         var var738: Int = var238;
         var var739: Int = var247;
         var var740: Int = var260;
-        var var65: ((Int, Int) -> Bool);
-        if (var181) {
-            var65 = this.isPositionEmptyWithoutOneWay;
-        } else {
-            var65 = this.isPositionEmpty;
-        }
+        var var65: ((Int, Int) -> Bool) = (var181 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
         var var745: Int;
         var var747: Int;
         if (var65(var225, var238) && var65(var247, var260)) {
@@ -1081,12 +966,7 @@ class JavelinSnake extends en.Mob {
                         }
                         var aTarget6: Entity;
                         aTarget6 = this.aTarget;
-                        var var168: Int;
-                        if (aTarget6 == null) {
-                            var168 = this.dir;
-                        } else {
-                            var168 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var168: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var177: Float;
                         if (super.get_pf() == null) {
                             var177 = 0.0;
@@ -1114,18 +994,8 @@ class JavelinSnake extends en.Mob {
                             pf3 = super.get_pf();
                             var aTarget2: Entity;
                             aTarget2 = this.aTarget;
-                            var var196: Int;
-                            if (aTarget2 == null) {
-                                var196 = this.dir;
-                            } else {
-                                var196 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
-                            var var205: Int;
-                            if (var196 == -1) {
-                                var205 = pf3.left;
-                            } else {
-                                var205 = pf3.left + pf3.wid - 1;
-                            }
+                            var var196: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            var var205: Int = (var196 == -1 ? pf3.left : pf3.left + pf3.wid - 1);
                             var pf4: Platform;
                             pf4 = super.get_pf();
                             move2.goto(var205, pf4.walkY);
@@ -1139,12 +1009,7 @@ class JavelinSnake extends en.Mob {
                                 if (!Std.is(aTarget7, en.inter.Door) && !Std.is(aTarget7, en.active.EtheralDoorSocle)) {
                                     var234 = false;
                                 } else {
-                                    var var28: LevelMap;
-                                    if (this._level == null) {
-                                        var28 = null;
-                                    } else {
-                                        var28 = this._level.map;
-                                    }
+                                    var var28: LevelMap = (this._level == null ? null : this._level.map);
                                     var cx2: Int;
                                     cx2 = aTarget7.cx;
                                     var cy2: Int;
@@ -1171,12 +1036,7 @@ class JavelinSnake extends en.Mob {
                                         var39 = var265;
                                         var var40: Int;
                                         var40 = var278;
-                                        var var281: LevelMap;
-                                        if (this._level == null) {
-                                            var281 = null;
-                                        } else {
-                                            var281 = this._level.map;
-                                        }
+                                        var var281: LevelMap = (this._level == null ? null : this._level.map);
                                         var var31: LevelMap;
                                         var var46: Bool;
                                         if (var252 >= 0 && var252 < var281.wid && var260 >= 0 && var260 < var281.hei) {
@@ -1232,12 +1092,7 @@ class JavelinSnake extends en.Mob {
                                         }
                                         var var49: Bool;
                                         if (!var46) {
-                                            var var367: LevelMap;
-                                            if (this._level == null) {
-                                                var367 = null;
-                                            } else {
-                                                var367 = this._level.map;
-                                            }
+                                            var var367: LevelMap = (this._level == null ? null : this._level.map);
                                             var var369: Int;
                                             var369 = cast(null, Int);
                                             var var372: Int;
@@ -1248,12 +1103,7 @@ class JavelinSnake extends en.Mob {
                                                 var var50: SpotFlags;
                                                 var50 = var367.fastSpots[var372];
                                                 if (var50 != null) {
-                                                    var var377: Int;
-                                                    if (var369 > 31) {
-                                                        var377 = var50.high;
-                                                    } else {
-                                                        var377 = var50.low;
-                                                    }
+                                                    var var377: Int = (var369 > 31 ? var50.high : var50.low);
                                                     var49 = var377 & 1 << var369 != 0;
                                                 } else {
                                                     var49 = false;
@@ -1264,12 +1114,7 @@ class JavelinSnake extends en.Mob {
                                         }
                                         var var493: Bool;
                                         if (var49) {
-                                            var var383: LevelMap;
-                                            if (this._level == null) {
-                                                var383 = null;
-                                            } else {
-                                                var383 = this._level.map;
-                                            }
+                                            var var383: LevelMap = (this._level == null ? null : this._level.map);
                                             var var44: LevelMap;
                                             var var52: Bool;
                                             if (var265 >= 0 && var265 < var383.wid && var278 >= 0 && var278 < var383.hei) {
@@ -1325,12 +1170,7 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var var53: Bool;
                                             if (!var52) {
-                                                var var474: LevelMap;
-                                                if (this._level == null) {
-                                                    var474 = null;
-                                                } else {
-                                                    var474 = this._level.map;
-                                                }
+                                                var var474: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var476: Int;
                                                 var476 = cast(null, Int);
                                                 var var479: Int;
@@ -1341,12 +1181,7 @@ class JavelinSnake extends en.Mob {
                                                     var var484: SpotFlags;
                                                     var484 = var474.fastSpots[var479];
                                                     if (var484 != null) {
-                                                        var var488: Int;
-                                                        if (var476 > 31) {
-                                                            var488 = var484.high;
-                                                        } else {
-                                                            var488 = var484.low;
-                                                        }
+                                                        var var488: Int = (var476 > 31 ? var484.high : var484.low);
                                                         var53 = var488 & 1 << var476 != 0;
                                                     } else {
                                                         var53 = false;
@@ -1406,12 +1241,7 @@ class JavelinSnake extends en.Mob {
                                                 var var60: Int;
                                                 var60 = var39 + 1;
                                                 for (var514 in var279...var60) {
-                                                    var var516: LevelMap;
-                                                    if (this._level == null) {
-                                                        var516 = null;
-                                                    } else {
-                                                        var516 = this._level.map;
-                                                    }
+                                                    var var516: LevelMap = (this._level == null ? null : this._level.map);
                                                     var var549: LevelMap;
                                                     var var555: Array<Int>;
                                                     var var556: Int;
@@ -1493,12 +1323,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     var var68: Bool;
                                                     if (!var66) {
-                                                        var var603: LevelMap;
-                                                        if (this._level == null) {
-                                                            var603 = null;
-                                                        } else {
-                                                            var603 = this._level.map;
-                                                        }
+                                                        var var603: LevelMap = (this._level == null ? null : this._level.map);
                                                         var var605: Int;
                                                         var605 = cast(null, Int);
                                                         var wid4: Int;
@@ -1513,12 +1338,7 @@ class JavelinSnake extends en.Mob {
                                                             var var613: SpotFlags;
                                                             var613 = var603.fastSpots[var608];
                                                             if (var613 != null) {
-                                                                var var617: Int;
-                                                                if (var605 > 31) {
-                                                                    var617 = var613.high;
-                                                                } else {
-                                                                    var617 = var613.low;
-                                                                }
+                                                                var var617: Int = (var605 > 31 ? var613.high : var613.low);
                                                                 var68 = var617 & 1 << var605 != 0;
                                                             } else {
                                                                 var68 = false;
@@ -1543,12 +1363,7 @@ class JavelinSnake extends en.Mob {
                                                 var var629: Int;
                                                 var629 = var39 + 1;
                                                 for (var630 in var279...var629) {
-                                                    var var632: LevelMap;
-                                                    if (this._level == null) {
-                                                        var632 = null;
-                                                    } else {
-                                                        var632 = this._level.map;
-                                                    }
+                                                    var var632: LevelMap = (this._level == null ? null : this._level.map);
                                                     var var668: LevelMap;
                                                     var var674: Array<Int>;
                                                     var var675: Int;
@@ -1630,12 +1445,7 @@ class JavelinSnake extends en.Mob {
                                                     }
                                                     var var733: Bool;
                                                     if (!var723) {
-                                                        var var725: LevelMap;
-                                                        if (this._level == null) {
-                                                            var725 = null;
-                                                        } else {
-                                                            var725 = this._level.map;
-                                                        }
+                                                        var var725: LevelMap = (this._level == null ? null : this._level.map);
                                                         var var727: Int;
                                                         var727 = cast(null, Int);
                                                         var wid7: Int;
@@ -1650,12 +1460,7 @@ class JavelinSnake extends en.Mob {
                                                             var var736: SpotFlags;
                                                             var736 = var725.fastSpots[var730];
                                                             if (var736 != null) {
-                                                                var var740: Int;
-                                                                if (var727 > 31) {
-                                                                    var740 = var736.high;
-                                                                } else {
-                                                                    var740 = var736.low;
-                                                                }
+                                                                var var740: Int = (var727 > 31 ? var736.high : var736.low);
                                                                 var733 = var740 & 1 << var727 != 0;
                                                             } else {
                                                                 var733 = false;
@@ -1688,12 +1493,7 @@ class JavelinSnake extends en.Mob {
                                         var752 = var265;
                                         var var753: Int;
                                         var753 = var278;
-                                        var var69: ((Int, Int) -> Bool);
-                                        if (false) {
-                                            var69 = this.isPositionEmptyWithoutOneWay;
-                                        } else {
-                                            var69 = this.isPositionEmpty;
-                                        }
+                                        var var69: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                         if (var69(var252, var260) && var69(var265, var278)) {
                                             var var757: Int;
                                             var757 = var278 - var260;
@@ -1784,12 +1584,7 @@ class JavelinSnake extends en.Mob {
                             if (var247) {
                                 var aTarget8: Entity;
                                 aTarget8 = this.aTarget;
-                                var var801: Int;
-                                if (aTarget8 == null) {
-                                    var801 = this.dir;
-                                } else {
-                                    var801 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
+                                var var801: Int = (aTarget8 == null ? this.dir : ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 if (var801 != this.dir) {
                                     var var813: Int;
                                     var813 = (-this.dir >= 0 ? 1 : -1);
@@ -1808,12 +1603,7 @@ class JavelinSnake extends en.Mob {
                         if (walkY3 < super.get_pf().walkY) {
                             var aTarget9: Entity;
                             aTarget9 = this.aTarget;
-                            var var822: Int;
-                            if (aTarget9 == null) {
-                                var822 = this.dir;
-                            } else {
-                                var822 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var822: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             var var831: Float;
                             if (super.get_pf() == null) {
                                 var831 = 0.0;
@@ -1842,12 +1632,7 @@ class JavelinSnake extends en.Mob {
                                     if (!Std.is(aTarget10, en.inter.Door) && !Std.is(aTarget10, en.active.EtheralDoorSocle)) {
                                         var878 = false;
                                     } else {
-                                        var var858: LevelMap;
-                                        if (this._level == null) {
-                                            var858 = null;
-                                        } else {
-                                            var858 = this._level.map;
-                                        }
+                                        var var858: LevelMap = (this._level == null ? null : this._level.map);
                                         var cx3: Int;
                                         cx3 = aTarget10.cx;
                                         var cy3: Int;
@@ -1874,12 +1659,7 @@ class JavelinSnake extends en.Mob {
                                             var928 = var912;
                                             var var929: Int;
                                             var929 = var925;
-                                            var var931: LevelMap;
-                                            if (this._level == null) {
-                                                var931 = null;
-                                            } else {
-                                                var931 = this._level.map;
-                                            }
+                                            var var931: LevelMap = (this._level == null ? null : this._level.map);
                                             var var967: LevelMap;
                                             var var1022: Bool;
                                             if (var899 >= 0 && var899 < var931.wid && var907 >= 0 && var907 < var931.hei) {
@@ -1935,12 +1715,7 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var var1032: Bool;
                                             if (!var1022) {
-                                                var var1024: LevelMap;
-                                                if (this._level == null) {
-                                                    var1024 = null;
-                                                } else {
-                                                    var1024 = this._level.map;
-                                                }
+                                                var var1024: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1026: Int;
                                                 var1026 = cast(null, Int);
                                                 var var1029: Int;
@@ -1951,12 +1726,7 @@ class JavelinSnake extends en.Mob {
                                                     var var1035: SpotFlags;
                                                     var1035 = var1024.fastSpots[var1029];
                                                     if (var1035 != null) {
-                                                        var var1039: Int;
-                                                        if (var1026 > 31) {
-                                                            var1039 = var1035.high;
-                                                        } else {
-                                                            var1039 = var1035.low;
-                                                        }
+                                                        var var1039: Int = (var1026 > 31 ? var1035.high : var1035.low);
                                                         var1032 = var1039 & 1 << var1026 != 0;
                                                     } else {
                                                         var1032 = false;
@@ -1967,12 +1737,7 @@ class JavelinSnake extends en.Mob {
                                             }
                                             var var1159: Bool;
                                             if (var1032) {
-                                                var var1045: LevelMap;
-                                                if (this._level == null) {
-                                                    var1045 = null;
-                                                } else {
-                                                    var1045 = this._level.map;
-                                                }
+                                                var var1045: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var1081: LevelMap;
                                                 var var1136: Bool;
                                                 if (var912 >= 0 && var912 < var1045.wid && var925 >= 0 && var925 < var1045.hei) {
@@ -2028,12 +1793,7 @@ class JavelinSnake extends en.Mob {
                                                 }
                                                 var var1146: Bool;
                                                 if (!var1136) {
-                                                    var var1138: LevelMap;
-                                                    if (this._level == null) {
-                                                        var1138 = null;
-                                                    } else {
-                                                        var1138 = this._level.map;
-                                                    }
+                                                    var var1138: LevelMap = (this._level == null ? null : this._level.map);
                                                     var var1140: Int;
                                                     var1140 = cast(null, Int);
                                                     var var1143: Int;
@@ -2044,12 +1804,7 @@ class JavelinSnake extends en.Mob {
                                                         var var1149: SpotFlags;
                                                         var1149 = var1138.fastSpots[var1143];
                                                         if (var1149 != null) {
-                                                            var var1153: Int;
-                                                            if (var1140 > 31) {
-                                                                var1153 = var1149.high;
-                                                            } else {
-                                                                var1153 = var1149.low;
-                                                            }
+                                                            var var1153: Int = (var1140 > 31 ? var1149.high : var1149.low);
                                                             var1146 = var1153 & 1 << var1140 != 0;
                                                         } else {
                                                             var1146 = false;
@@ -2109,12 +1864,7 @@ class JavelinSnake extends en.Mob {
                                                     var var1186: Int;
                                                     var1186 = var928 + 1;
                                                     for (var1187 in var926...var1186) {
-                                                        var var1189: LevelMap;
-                                                        if (this._level == null) {
-                                                            var1189 = null;
-                                                        } else {
-                                                            var1189 = this._level.map;
-                                                        }
+                                                        var var1189: LevelMap = (this._level == null ? null : this._level.map);
                                                         var var1225: LevelMap;
                                                         var var1231: Array<Int>;
                                                         var var1232: Int;
@@ -2196,12 +1946,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         var var1290: Bool;
                                                         if (!var1280) {
-                                                            var var1282: LevelMap;
-                                                            if (this._level == null) {
-                                                                var1282 = null;
-                                                            } else {
-                                                                var1282 = this._level.map;
-                                                            }
+                                                            var var1282: LevelMap = (this._level == null ? null : this._level.map);
                                                             var var1284: Int;
                                                             var1284 = cast(null, Int);
                                                             var wid10: Int;
@@ -2216,12 +1961,7 @@ class JavelinSnake extends en.Mob {
                                                                 var var1293: SpotFlags;
                                                                 var1293 = var1282.fastSpots[var1287];
                                                                 if (var1293 != null) {
-                                                                    var var1297: Int;
-                                                                    if (var1284 > 31) {
-                                                                        var1297 = var1293.high;
-                                                                    } else {
-                                                                        var1297 = var1293.low;
-                                                                    }
+                                                                    var var1297: Int = (var1284 > 31 ? var1293.high : var1293.low);
                                                                     var1290 = var1297 & 1 << var1284 != 0;
                                                                 } else {
                                                                     var1290 = false;
@@ -2246,12 +1986,7 @@ class JavelinSnake extends en.Mob {
                                                     var var1309: Int;
                                                     var1309 = var928 + 1;
                                                     for (var1310 in var926...var1309) {
-                                                        var var1312: LevelMap;
-                                                        if (this._level == null) {
-                                                            var1312 = null;
-                                                        } else {
-                                                            var1312 = this._level.map;
-                                                        }
+                                                        var var1312: LevelMap = (this._level == null ? null : this._level.map);
                                                         var var1348: LevelMap;
                                                         var var1354: Array<Int>;
                                                         var var1355: Int;
@@ -2333,12 +2068,7 @@ class JavelinSnake extends en.Mob {
                                                         }
                                                         var var1413: Bool;
                                                         if (!var1403) {
-                                                            var var1405: LevelMap;
-                                                            if (this._level == null) {
-                                                                var1405 = null;
-                                                            } else {
-                                                                var1405 = this._level.map;
-                                                            }
+                                                            var var1405: LevelMap = (this._level == null ? null : this._level.map);
                                                             var var1407: Int;
                                                             var1407 = cast(null, Int);
                                                             var wid13: Int;
@@ -2353,12 +2083,7 @@ class JavelinSnake extends en.Mob {
                                                                 var var1416: SpotFlags;
                                                                 var1416 = var1405.fastSpots[var1410];
                                                                 if (var1416 != null) {
-                                                                    var var1420: Int;
-                                                                    if (var1407 > 31) {
-                                                                        var1420 = var1416.high;
-                                                                    } else {
-                                                                        var1420 = var1416.low;
-                                                                    }
+                                                                    var var1420: Int = (var1407 > 31 ? var1416.high : var1416.low);
                                                                     var1413 = var1420 & 1 << var1407 != 0;
                                                                 } else {
                                                                     var1413 = false;
@@ -2391,12 +2116,7 @@ class JavelinSnake extends en.Mob {
                                             var1432 = var912;
                                             var var1433: Int;
                                             var1433 = var925;
-                                            var var1434: ((Int, Int) -> Bool);
-                                            if (false) {
-                                                var1434 = this.isPositionEmptyWithoutOneWay;
-                                            } else {
-                                                var1434 = this.isPositionEmpty;
-                                            }
+                                            var var1434: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                             if (var1434(var899, var907) && var1434(var912, var925)) {
                                                 var var1438: Int;
                                                 var1438 = var925 - var907;
@@ -2488,12 +2208,7 @@ class JavelinSnake extends en.Mob {
                                     this.isRunning = false;
                                     var aTarget11: Entity;
                                     aTarget11 = this.aTarget;
-                                    var var1483: Int;
-                                    if (aTarget11 == null) {
-                                        var1483 = this.dir;
-                                    } else {
-                                        var1483 = ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                    }
+                                    var var1483: Int = (aTarget11 == null ? this.dir : ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                     if (var1483 != this.dir) {
                                         var var1495: Int;
                                         var1495 = (-this.dir >= 0 ? 1 : -1);
@@ -2511,18 +2226,8 @@ class JavelinSnake extends en.Mob {
                                 pf6 = super.get_pf();
                                 var aTarget12: Entity;
                                 aTarget12 = this.aTarget;
-                                var var1503: Int;
-                                if (aTarget12 == null) {
-                                    var1503 = this.dir;
-                                } else {
-                                    var1503 = ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
-                                var var1513: Int;
-                                if (-var1503 == -1) {
-                                    var1513 = pf6.left;
-                                } else {
-                                    var1513 = pf6.left + pf6.wid - 1;
-                                }
+                                var var1503: Int = (aTarget12 == null ? this.dir : ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                                var var1513: Int = (-var1503 == -1 ? pf6.left : pf6.left + pf6.wid - 1);
                                 var pf7: Platform;
                                 pf7 = super.get_pf();
                                 move3.goto(var1513, pf7.walkY);
@@ -2539,19 +2244,9 @@ class JavelinSnake extends en.Mob {
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
             var var1585: Bool;
             if (this._level != null) {
-                var var1527: LevelMap;
-                if (this._level == null) {
-                    var1527 = null;
-                } else {
-                    var1527 = this._level.map;
-                }
+                var var1527: LevelMap = (this._level == null ? null : this._level.map);
                 if (var1527 != null) {
-                    var var1530: LevelMap;
-                    if (this._level == null) {
-                        var1530 = null;
-                    } else {
-                        var1530 = this._level.map;
-                    }
+                    var var1530: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = this.cx;
                     var var1535: Int;
@@ -2562,12 +2257,7 @@ class JavelinSnake extends en.Mob {
                     if (cx4 < 0 || cx4 >= var1530.wid || var1535 < 0 || var1535 >= var1530.hei || var1530.collisions[cx4 + var1535 * var1530.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var1555: LevelMap;
-                        if (this._level == null) {
-                            var1555 = null;
-                        } else {
-                            var1555 = this._level.map;
-                        }
+                        var var1555: LevelMap = (this._level == null ? null : this._level.map);
                         var9 = var1555.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var9 && this.dy == 0.0) {
                             var1585 = true;
@@ -2612,19 +2302,9 @@ class JavelinSnake extends en.Mob {
                 var aTarget13: Entity;
                 aTarget13 = this.aTarget;
                 if (aTarget13._level != null) {
-                    var var1591: LevelMap;
-                    if (aTarget13._level == null) {
-                        var1591 = null;
-                    } else {
-                        var1591 = aTarget13._level.map;
-                    }
+                    var var1591: LevelMap = (aTarget13._level == null ? null : aTarget13._level.map);
                     if (var1591 != null) {
-                        var var1594: LevelMap;
-                        if (aTarget13._level == null) {
-                            var1594 = null;
-                        } else {
-                            var1594 = aTarget13._level.map;
-                        }
+                        var var1594: LevelMap = (aTarget13._level == null ? null : aTarget13._level.map);
                         var cx5: Int;
                         cx5 = aTarget13.cx;
                         var var1599: Int;
@@ -2635,12 +2315,7 @@ class JavelinSnake extends en.Mob {
                         if (cx5 < 0 || cx5 >= var1594.wid || var1599 < 0 || var1599 >= var1594.hei || var1594.collisions[cx5 + var1599 * var1594.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = aTarget13.yr;
-                            var var1619: LevelMap;
-                            if (aTarget13._level == null) {
-                                var1619 = null;
-                            } else {
-                                var1619 = aTarget13._level.map;
-                            }
+                            var var1619: LevelMap = (aTarget13._level == null ? null : aTarget13._level.map);
                             var11 = var1619.getGroundYr(aTarget13.cx, aTarget13.cy, aTarget13.xr, aTarget13.yr);
                             if (yr3 >= var11 && aTarget13.dy == 0.0) {
                                 var1653 = true;

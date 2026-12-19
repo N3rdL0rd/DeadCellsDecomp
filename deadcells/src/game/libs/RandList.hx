@@ -95,12 +95,7 @@ class RandList {
     }
 
     public function draw<T>(rndFunc: ((Int) -> Int)): T {
-        var n: Int;
-        if (rndFunc == null) {
-            n = this.defaultRandom(this.totalProba);
-        } else {
-            n = rndFunc(this.totalProba);
-        }
+        var n: Int = (rndFunc == null ? this.defaultRandom(this.totalProba) : rndFunc(this.totalProba));
         var accu: Int = 0;
         for (e in this.drawList) {
             if (n < accu + e.proba) {
@@ -125,12 +120,7 @@ class RandList {
             e = e_it;
             total += e.proba;
         }
-        var n: Int;
-        if (rndFunc == null) {
-            n = this.defaultRandom(total);
-        } else {
-            n = rndFunc(total);
-        }
+        var n: Int = (rndFunc == null ? this.defaultRandom(total) : rndFunc(total));
         var accu: Int = 0;
         for (e in fList) {
             if (n < accu + e.proba) {

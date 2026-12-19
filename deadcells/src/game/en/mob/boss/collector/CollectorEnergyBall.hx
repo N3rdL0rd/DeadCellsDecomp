@@ -22,12 +22,7 @@ class CollectorEnergyBall extends Entity {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
-        var var14: LevelMap;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var14 = this._level.map;
-        }
+        var var14: LevelMap = (this._level == null ? null : this._level.map);
         this.inWall = cx < 0 || cx >= var14.wid || cy < 0 || cy >= var14.hei || var14.collisions[cx + cy * var14.wid] & 1 != 0;
     }
 
@@ -50,19 +45,9 @@ class CollectorEnergyBall extends Entity {
     }
 
     public function launchTo(e: Entity): Void {
-        var var2: Float;
-        if (e == null) {
-            var2 = 0.0;
-        } else {
-            var2 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var var2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         this.dx = Math.cos(var2) * cast(this.inf.props.speed, Float);
-        var var44: Float;
-        if (e == null) {
-            var44 = 0.0;
-        } else {
-            var44 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var var44: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         this.dy = Math.sin(var44) * cast(this.inf.props.speed, Float);
     }
 
@@ -107,12 +92,7 @@ class CollectorEnergyBall extends Entity {
     public override function fixedUpdate(): Void {
         var var25: Bool;
         if (this.inWall) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var25 = !(cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0);
@@ -129,12 +109,7 @@ class CollectorEnergyBall extends Entity {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.y;
-        } else {
-            var4 = (this.cy + this.yr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         spr2.y = var4 - this.radius;
         if (this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);

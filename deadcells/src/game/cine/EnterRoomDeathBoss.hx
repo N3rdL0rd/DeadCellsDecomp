@@ -88,21 +88,11 @@ class EnterRoomDeathBoss extends GameCinematic {
             var name: String = langT.get(boss._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var141: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var141 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var141 = hxd.Window.getInstance().get_width();
-            }
+            var var141: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var149: Int = Std.int(var141 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var149;
-            var var155: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var155 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var155 = hxd.Window.getInstance().get_height();
-            }
+            var var155: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             nameBossTxt.posChanged = true;
             nameBossTxt.y = var155 * 0.18;
             nameBossTxt.alpha = 0.0;
@@ -111,12 +101,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 var65 = null;
             } else {
-                var var66: LevelMap;
-                if (hero._level == null) {
-                    var66 = null;
-                } else {
-                    var66 = hero._level.map;
-                }
+                var var66: LevelMap = (hero._level == null ? null : hero._level.map);
                 var65 = var66.getRoomAt(hero.cx, hero.cy);
             }
             var m: Marker = var65.getMarker("BossSpot", null, false);
@@ -124,12 +109,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 var174 = null;
             } else {
-                var var176: LevelMap;
-                if (hero._level == null) {
-                    var176 = null;
-                } else {
-                    var176 = hero._level.map;
-                }
+                var var176: LevelMap = (hero._level == null ? null : hero._level.map);
                 var174 = var176.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestX: Int = var174.x + m.cx;
@@ -137,12 +117,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (hero._level == null) {
                 var183 = null;
             } else {
-                var var185: LevelMap;
-                if (hero._level == null) {
-                    var185 = null;
-                } else {
-                    var185 = hero._level.map;
-                }
+                var var185: LevelMap = (hero._level == null ? null : hero._level.map);
                 var183 = var185.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestY: Int = var183.y + m.cy;
@@ -197,16 +172,11 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var10: (Void -> Float);
         var var12: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
         var var9: (Void -> Dynamic) = () -> shadowSprBack.x;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
+        var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
         var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
         shadowSprBack.posChanged = true;
         shadowSprBack.x = cast(this_, Float);
@@ -244,16 +214,11 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var10: (Void -> Float);
         var var12: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
         var var9: (Void -> Dynamic) = () -> shadowSprFront.x;
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
+        var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
         var var11: ((Dynamic) -> Void) = function(this_: Dynamic) {
         shadowSprFront.posChanged = true;
         shadowSprFront.x = cast(this_, Float);
@@ -309,15 +274,10 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -373,15 +333,10 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
@@ -401,16 +356,11 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));

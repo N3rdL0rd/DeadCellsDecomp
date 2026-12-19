@@ -40,23 +40,13 @@ class EnterModifiedGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
-            var var81: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var81 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var81 = hxd.Window.getInstance().get_width();
-            }
+            var var81: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var nameBossTxt3: Text = this.nameBossTxt;
             var var89: Int = Std.int(var81 - Std.int(nameBossTxt3.get_textWidth() * nameBossTxt3.scaleX)) >> 1;
             nameBossTxt4.posChanged = true;
             nameBossTxt4.x = var89;
             var nameBossTxt5: Text = this.nameBossTxt;
-            var var96: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var96 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var96 = hxd.Window.getInstance().get_height();
-            }
+            var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             nameBossTxt5.posChanged = true;
             nameBossTxt5.y = var96 * 0.18;
             this.nameBossTxt.alpha = 0.0;
@@ -148,16 +138,11 @@ class EnterModifiedGiantRoom extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
@@ -314,15 +299,10 @@ class EnterModifiedGiantRoom extends GameCinematic {
     
         }, 1000, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var boss3: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.nameBossTxt.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.nameBossTxt.alpha = cast(_setV, Float);
         boss3 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, boss3, null, 1.0, 400.0);
@@ -341,16 +321,11 @@ class EnterModifiedGiantRoom extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function() {
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -374,15 +349,10 @@ class EnterModifiedGiantRoom extends GameCinematic {
         }, 500, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = () -> this.nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> this.nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);

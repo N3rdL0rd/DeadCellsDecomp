@@ -34,19 +34,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var hero2: en.Hero = this.hero;
         var var20: Bool;
         if (hero2._level != null) {
-            var var4: LevelMap;
-            if (hero2._level == null) {
-                var4 = null;
-            } else {
-                var4 = hero2._level.map;
-            }
+            var var4: LevelMap = (hero2._level == null ? null : hero2._level.map);
             if (var4 != null) {
-                var var26: LevelMap;
-                if (hero2._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = hero2._level.map;
-                }
+                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var cx2: Int;
                 cx2 = hero2.cx;
                 var var28: Int;
@@ -57,12 +47,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = hero2.yr;
-                    var var10: LevelMap;
-                    if (hero2._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = hero2._level.map;
-                    }
+                    var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var groundYr: Float;
                     groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                     if (yr2 >= groundYr && hero2.dy == 0.0) {
@@ -146,12 +131,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
     public override function onStart(): Void {
         super.onStart();
         var hero2: en.Hero = this.hero;
-        var var5: User;
-        if (hero2._level == null) {
-            var5 = null;
-        } else {
-            var5 = hero2._level.game.user;
-        }
+        var var5: User = (hero2._level == null ? null : hero2._level.game.user);
         if (var5.tutorial.complete("RichterDodge") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
@@ -164,12 +144,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent3: tool.Controller = heroController.parent;
             var var30: Int = parent3.get_bindings().primary[11];
-            var var113: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0) {
-                var113 = hxd.Key.isDown(var30);
-            } else {
-                var113 = false;
-            }
+            var var113: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0 ? hxd.Key.isDown(var30) : false);
             var var35: Bool;
             if (!var113) {
                 var var117: Int;
@@ -201,12 +176,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 parent2 = heroController.parent;
                 var var168: Int;
                 var168 = parent2.get_bindings().primary[13];
-                var var178: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0) {
-                    var178 = hxd.Key.isDown(var168);
-                } else {
-                    var178 = false;
-                }
+                var var178: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0 ? hxd.Key.isDown(var168) : false);
                 var var40: Bool;
                 if (!var178) {
                     var var182: Int;
@@ -263,12 +233,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                                 } else {
                                     var253 = 0.0;
                                 }
-                                var var258: Float;
-                                if (var39 < 0.0) {
-                                    var258 = parentGc.deadZone;
-                                } else {
-                                    var258 = var39;
-                                }
+                                var var258: Float = (var39 < 0.0 ? parentGc.deadZone : var39);
                                 var259 = (-var258 < var253 && var253 < var258 ? 0.0 : var253);
                             } else {
                                 var259 = 0.0;
@@ -299,12 +264,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 parent5 = heroController2.parent;
                 var var291: Int;
                 var291 = parent5.get_bindings().primary[11];
-                var var301: Bool;
-                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var291 >= 0) {
-                    var301 = hxd.Key.isDown(var291);
-                } else {
-                    var301 = false;
-                }
+                var var301: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var291 >= 0 ? hxd.Key.isDown(var291) : false);
                 var var315: Bool;
                 if (!var301) {
                     var var305: Int;
@@ -336,12 +296,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                     parent6 = heroController2.parent;
                     var var359: Int;
                     var359 = parent6.get_bindings().primary[13];
-                    var var369: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var359 >= 0) {
-                        var369 = hxd.Key.isDown(var359);
-                    } else {
-                        var369 = false;
-                    }
+                    var var369: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var359 >= 0 ? hxd.Key.isDown(var359) : false);
                     var var382: Bool;
                     if (!var369) {
                         var var373: Int;
@@ -398,12 +353,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                                     } else {
                                         var452 = 0.0;
                                     }
-                                    var var457: Float;
-                                    if (var434 < 0.0) {
-                                        var457 = parentGc2.deadZone;
-                                    } else {
-                                        var457 = var434;
-                                    }
+                                    var var457: Float = (var434 < 0.0 ? parentGc2.deadZone : var434);
                                     var459 = (-var457 < var452 && var452 < var457 ? 0.0 : var452);
                                 } else {
                                     var459 = 0.0;
@@ -449,12 +399,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                     parent8 = heroController3.parent;
                     var var507: Int;
                     var507 = parent8.get_bindings().primary[12];
-                    var var517: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0) {
-                        var517 = hxd.Key.isDown(var507);
-                    } else {
-                        var517 = false;
-                    }
+                    var var517: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0 ? hxd.Key.isDown(var507) : false);
                     var var531: Bool;
                     if (!var517) {
                         var var521: Int;
@@ -486,12 +431,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                         parent9 = heroController3.parent;
                         var var575: Int;
                         var575 = parent9.get_bindings().primary[10];
-                        var var585: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var575 >= 0) {
-                            var585 = hxd.Key.isDown(var575);
-                        } else {
-                            var585 = false;
-                        }
+                        var var585: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var575 >= 0 ? hxd.Key.isDown(var575) : false);
                         var var599: Bool;
                         if (!var585) {
                             var var589: Int;
@@ -540,12 +480,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 var var72: SpotFlags;
                 var72 = map2.fastSpots[var652];
                 if (var72 != null) {
-                    var var660: Int;
-                    if (31 < 1) {
-                        var660 = var72.high;
-                    } else {
-                        var660 = var72.low;
-                    }
+                    var var660: Int = (31 < 1 ? var72.high : var72.low);
                     var655 = var660 & 1 << 1 != 0;
                 } else {
                     var655 = false;
@@ -567,12 +502,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 var var689: SpotFlags;
                 var689 = map3.fastSpots[var683];
                 if (var689 != null) {
-                    var var693: Int;
-                    if (31 < 1) {
-                        var693 = var689.high;
-                    } else {
-                        var693 = var689.low;
-                    }
+                    var var693: Int = (31 < 1 ? var689.high : var689.low);
                     var686 = var693 & 1 << 1 != 0;
                 } else {
                     var686 = false;
@@ -595,19 +525,9 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var hero11: en.Hero = this.hero;
         var var789: Bool;
         if (hero11._level != null) {
-            var var729: LevelMap;
-            if (hero11._level == null) {
-                var729 = null;
-            } else {
-                var729 = hero11._level.map;
-            }
+            var var729: LevelMap = (hero11._level == null ? null : hero11._level.map);
             if (var729 != null) {
-                var var732: LevelMap;
-                if (hero11._level == null) {
-                    var732 = null;
-                } else {
-                    var732 = hero11._level.map;
-                }
+                var var732: LevelMap = (hero11._level == null ? null : hero11._level.map);
                 var cx2: Int;
                 cx2 = hero11.cx;
                 var var737: Int;
@@ -618,12 +538,7 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 if (cx2 < 0 || cx2 >= var732.wid || var737 < 0 || var737 >= var732.hei || var732.collisions[cx2 + var737 * var732.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = hero11.yr;
-                    var var757: LevelMap;
-                    if (hero11._level == null) {
-                        var757 = null;
-                    } else {
-                        var757 = hero11._level.map;
-                    }
+                    var var757: LevelMap = (hero11._level == null ? null : hero11._level.map);
                     var39 = var757.getGroundYr(hero11.cx, hero11.cy, hero11.xr, hero11.yr);
                     if (yr2 >= var39 && hero11.dy == 0.0) {
                         var789 = true;
@@ -875,25 +790,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var var7: Float = heroDir;
         var spdComboKills2: Float = hero2.spdComboKills;
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero2.get_infos().props;
-        var var35: Float;
-        if (spdComboKills2 >= props2.speedComboMaxMobs) {
-            var35 = 1.0;
-        } else {
-            var35 = (hero2.spdComboKills >= hero2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-        }
+        var var35: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (hero2.spdComboKills >= hero2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         var var42: Float = 1.0 + propsSpeedComboRoll * var35;
-        var var50: Float;
-        if (this.hero.affects[116].length > 0) {
-            var50 = this.hero.getHighestAffectValue(116);
-        } else {
-            var50 = 0.0;
-        }
-        var var19: Null<Float>;
-        if (this.hero.affects[72].length > 0) {
-            var19 = (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2;
-        } else {
-            var19 = 0.0;
-        }
+        var var50: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
+        var var19: Null<Float> = (this.hero.affects[72].length > 0 ? (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2 : 0.0);
         var var102: Float = var7 * (var42 + 0.33 * (var50 + cast(var19, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
         var propsSpeed: Float = cast(this.skillInfos.props.speed, Float);
         var var113: Float = cast(this.skillInfos.props.speed, Float) * cast(this.skillInfos.props.pct, Float);

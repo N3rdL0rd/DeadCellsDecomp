@@ -1927,12 +1927,7 @@ class AnathemaProjectile extends Entity {
         for (target in targets) {
             tool.atk.AttackUtils.hit(a, target);
             attacks.push({ a: a, target: target });
-            var var134: Int;
-            if (target == null) {
-                var134 = this.dir;
-            } else {
-                var134 = ((target.cx + target.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var134: Int = (target == null ? this.dir : ((target.cx + target.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var147: Float;
             var147 = var134;
             var var149: Float;

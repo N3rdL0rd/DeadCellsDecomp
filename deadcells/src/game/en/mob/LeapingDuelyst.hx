@@ -547,18 +547,8 @@ class LeapingDuelyst extends en.Mob {
             gSpr.group = var19;
             var lib2: SpriteLib = gSpr.lib;
             var groupName3: String = gSpr.groupName;
-            var var71: LibGroup;
-            if (groupName3 == null) {
-                var71 = lib2.currentGroup;
-            } else {
-                var71 = lib2.groups.get(groupName3);
-            }
-            var var24: FrameData;
-            if (var71 == null) {
-                var24 = null;
-            } else {
-                var24 = var71.frames[0];
-            }
+            var var71: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var24: FrameData = (var71 == null ? null : var71.frames[0]);
             gSpr.frameData = var24;
             if (gSpr.frameData == null) {
                 throw 'Unknown frame: ${gSpr.groupName}(${0})';
@@ -1800,12 +1790,7 @@ class LeapingDuelyst extends en.Mob {
             cd2._setF(2107637760, 0.15 * this.cd.baseFps, false);
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
-            var var16: LevelMap;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.map;
-            }
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
             var groundY: Int = var16.getGroundY(this.cx, this.cy);
             lastStablePt2.cx = cx2;
             lastStablePt2.cy = groundY;

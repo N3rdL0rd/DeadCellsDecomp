@@ -33,12 +33,7 @@ class TimedDoor extends en.inter.Door {
         super.set_breakable(false);
         this.autoClose = false;
         super.set_closed(true);
-        var var11: LevelMap;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.map;
-        }
+        var var11: LevelMap = (this._level == null ? null : this._level.map);
         var var14: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var11.infos.flagsProps;
         var var42: Bool;
@@ -173,12 +168,7 @@ class TimedDoor extends en.inter.Door {
                     byCd2 = by.cd;
                     var get3: tool.Cooldown.CdInst;
                     get3 = by.cd.fastCheck.get(226492416);
-                    var var84: Float;
-                    if (get3 == null) {
-                        var84 = 0.0;
-                    } else {
-                        var84 = get3.frames;
-                    }
+                    var var84: Float = (get3 == null ? 0.0 : get3.frames);
                     byCd._setF(226492416, var84 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
@@ -199,12 +189,7 @@ class TimedDoor extends en.inter.Door {
         super.onCooldownEnd(k, idx);
         if (k == "autoOpen") {
             var gameHero: en.Hero = this._level.game.hero;
-            var var5: Int;
-            if (gameHero == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var5: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             super.openFast(-var5, null);
             super.applyPermanentlyOpen();
         }
@@ -281,29 +266,14 @@ class TimedDoor extends en.inter.Door {
                 lib3 = dLight2.lib;
                 var groupName2: String;
                 groupName2 = dLight2.groupName;
-                var var21: LibGroup;
-                if (groupName2 == null) {
-                    var21 = lib3.currentGroup;
-                } else {
-                    var21 = lib3.groups.get(groupName2);
-                }
+                var var21: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 dLight2.group = var21;
                 var lib2: SpriteLib;
                 lib2 = dLight2.lib;
                 var groupName3: String;
                 groupName3 = dLight2.groupName;
-                var var59: LibGroup;
-                if (groupName3 == null) {
-                    var59 = lib2.currentGroup;
-                } else {
-                    var59 = lib2.groups.get(groupName3);
-                }
-                var var26: FrameData;
-                if (var59 == null) {
-                    var26 = null;
-                } else {
-                    var26 = var59.frames[0];
-                }
+                var var59: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var26: FrameData = (var59 == null ? null : var59.frames[0]);
                 dLight2.frameData = var26;
                 if (dLight2.frameData == null) {
                     throw 'Unknown frame: ${dLight2.groupName}(${0})';
@@ -350,29 +320,14 @@ class TimedDoor extends en.inter.Door {
                 lib4 = dGlow2.lib;
                 var groupName4: String;
                 groupName4 = dGlow2.groupName;
-                var var128: LibGroup;
-                if (groupName4 == null) {
-                    var128 = lib4.currentGroup;
-                } else {
-                    var128 = lib4.groups.get(groupName4);
-                }
+                var var128: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 dGlow2.group = var128;
                 var lib5: SpriteLib;
                 lib5 = dGlow2.lib;
                 var groupName5: String;
                 groupName5 = dGlow2.groupName;
-                var var133: LibGroup;
-                if (groupName5 == null) {
-                    var133 = lib5.currentGroup;
-                } else {
-                    var133 = lib5.groups.get(groupName5);
-                }
-                var var136: FrameData;
-                if (var133 == null) {
-                    var136 = null;
-                } else {
-                    var136 = var133.frames[0];
-                }
+                var var133: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var136: FrameData = (var133 == null ? null : var133.frames[0]);
                 dGlow2.frameData = var136;
                 if (dGlow2.frameData == null) {
                     throw 'Unknown frame: ${dGlow2.groupName}(${0})';
@@ -420,29 +375,14 @@ class TimedDoor extends en.inter.Door {
                 lib6 = dLight3.lib;
                 var groupName6: String;
                 groupName6 = dLight3.groupName;
-                var var213: LibGroup;
-                if (groupName6 == null) {
-                    var213 = lib6.currentGroup;
-                } else {
-                    var213 = lib6.groups.get(groupName6);
-                }
+                var var213: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 dLight3.group = var213;
                 var lib7: SpriteLib;
                 lib7 = dLight3.lib;
                 var groupName7: String;
                 groupName7 = dLight3.groupName;
-                var var218: LibGroup;
-                if (groupName7 == null) {
-                    var218 = lib7.currentGroup;
-                } else {
-                    var218 = lib7.groups.get(groupName7);
-                }
-                var var221: FrameData;
-                if (var218 == null) {
-                    var221 = null;
-                } else {
-                    var221 = var218.frames[0];
-                }
+                var var218: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var var221: FrameData = (var218 == null ? null : var218.frames[0]);
                 dLight3.frameData = var221;
                 if (dLight3.frameData == null) {
                     throw 'Unknown frame: ${dLight3.groupName}(${0})';
@@ -489,29 +429,14 @@ class TimedDoor extends en.inter.Door {
                 lib8 = dGlow3.lib;
                 var groupName8: String;
                 groupName8 = dGlow3.groupName;
-                var var298: LibGroup;
-                if (groupName8 == null) {
-                    var298 = lib8.currentGroup;
-                } else {
-                    var298 = lib8.groups.get(groupName8);
-                }
+                var var298: LibGroup = (groupName8 == null ? lib8.currentGroup : lib8.groups.get(groupName8));
                 dGlow3.group = var298;
                 var lib9: SpriteLib;
                 lib9 = dGlow3.lib;
                 var groupName9: String;
                 groupName9 = dGlow3.groupName;
-                var var303: LibGroup;
-                if (groupName9 == null) {
-                    var303 = lib9.currentGroup;
-                } else {
-                    var303 = lib9.groups.get(groupName9);
-                }
-                var var306: FrameData;
-                if (var303 == null) {
-                    var306 = null;
-                } else {
-                    var306 = var303.frames[0];
-                }
+                var var303: LibGroup = (groupName9 == null ? lib9.currentGroup : lib9.groups.get(groupName9));
+                var var306: FrameData = (var303 == null ? null : var303.frames[0]);
                 dGlow3.frameData = var306;
                 if (dGlow3.frameData == null) {
                     throw 'Unknown frame: ${dGlow3.groupName}(${0})';
@@ -547,12 +472,7 @@ class TimedDoor extends en.inter.Door {
                     tw2 = this.tw;
                     var var30: (Void -> Dynamic);
                     var30 = () -> this.fxOpenFactor;
-                    var var31: (Void -> Float);
-                    if (var30 == null) {
-                        var31 = null;
-                    } else {
-                        var31 = () -> cast(var30(), Float);
-                    }
+                    var var31: (Void -> Float) = (var30 == null ? null : () -> cast(var30(), Float));
                     var var32: ((Dynamic) -> Void);
                     var32 = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
                     var var33: ((Float) -> Void);

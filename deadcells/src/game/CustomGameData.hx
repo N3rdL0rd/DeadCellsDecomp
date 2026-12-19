@@ -427,35 +427,15 @@ class CustomGameData implements hxbit.Serializable {
     public function save(slot: Null<Int>): Void {
         var json: String = haxe.format.JsonPrinter.print(this, null, "\t");
         var bytes: haxe.io.Bytes = haxe.io.Bytes.ofString(json, null);
-        var var8: Null<Int>;
-        if (Main.ME.options == null) {
-            var8 = 0;
-        } else {
-            var8 = Main.ME.options.curSlot;
-        }
+        var var8: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
         var var19: String;
         if (slot == null) {
-            var var13: String;
-            if (var8 == null) {
-                var13 = null;
-            } else {
-                var13 = Std.string(var8);
-            }
+            var var13: String = (var8 == null ? null : Std.string(var8));
             var19 = "customGameData_" + var13 + ".json";
         } else {
-            var var21: String;
-            if (var8 == null) {
-                var21 = null;
-            } else {
-                var21 = Std.string(var8);
-            }
+            var var21: String = (var8 == null ? null : Std.string(var8));
             var var24: String = "customGameData_" + var21 + "_customPreset_";
-            var var25: String;
-            if (slot == null) {
-                var25 = null;
-            } else {
-                var25 = Std.string(slot);
-            }
+            var var25: String = (slot == null ? null : Std.string(slot));
             var var26: String = var24 + var25;
             var19 = var26 + ".json";
         }
@@ -587,12 +567,7 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public function computeLockedItemsStatus(user: User): Void {
-        var usr: User;
-        if (user == null) {
-            usr = Main.ME.user;
-        } else {
-            usr = user;
-        }
+        var usr: User = (user == null ? Main.ME.user : user);
         if (usr == null) {
             return;
         }
@@ -662,12 +637,7 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public function setPreset(id: CGPreset): Void {
-        var var2: Int;
-        if (id == null) {
-            var2 = -1;
-        } else {
-            var2 = Type.enumIndex(id);
-        }
+        var var2: Int = (id == null ? -1 : Type.enumIndex(id));
         this.preset = var2;
     }
 
@@ -3190,18 +3160,8 @@ class CustomGameData implements hxbit.Serializable {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

@@ -77,12 +77,7 @@ class HookChain extends Process {
             if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + k;
             }
-            var var82: LibGroup;
-            if (k == null) {
-                var82 = assetsGameElements.currentGroup;
-            } else {
-                var82 = assetsGameElements.groups.get(k);
-            }
+            var var82: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
             var var36: ((Int) -> Int) = (null == null ? Std.random : null);
             var var30: Int = var82.frames.length;
             var30 = var36(var82.frames.length);
@@ -269,12 +264,7 @@ class HookChain extends Process {
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var var120: CdInst = this.cd._getCdObject(633339904);
-        var var17: Float;
-        if (var120 == null) {
-            var17 = 0.0;
-        } else {
-            var17 = var120.frames;
-        }
+        var var17: Float = (var120 == null ? 0.0 : var120.frames);
         var17 /= this.cd.baseFps;
         var17 += 0.2;
         var17 *= cd7.baseFps;
@@ -485,29 +475,14 @@ class HookChain extends Process {
                     spLib2 = sp.lib;
                     var spGroupName: String;
                     spGroupName = sp.groupName;
-                    var var343: LibGroup;
-                    if (spGroupName == null) {
-                        var343 = spLib2.currentGroup;
-                    } else {
-                        var343 = spLib2.groups.get(spGroupName);
-                    }
+                    var var343: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
                     sp.group = var343;
                     var spLib: SpriteLib;
                     spLib = sp.lib;
                     var spGroupName2: String;
                     spGroupName2 = sp.groupName;
-                    var var346: LibGroup;
-                    if (spGroupName2 == null) {
-                        var346 = spLib.currentGroup;
-                    } else {
-                        var346 = spLib.groups.get(spGroupName2);
-                    }
-                    var var349: FrameData;
-                    if (var346 == null) {
-                        var349 = null;
-                    } else {
-                        var349 = var346.frames[grapplingFrame];
-                    }
+                    var var346: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
+                    var var349: FrameData = (var346 == null ? null : var346.frames[grapplingFrame]);
                     sp.frameData = var349;
                     if (sp.frameData == null) {
                         throw 'Unknown frame: ${sp.groupName}($grapplingFrame)';
@@ -1027,12 +1002,7 @@ class HookChain extends Process {
             }
         }
         if (this.hooked != null) {
-            var hookedMob: en.Mob;
-            if (Std.is(this.hooked, en.Mob)) {
-                hookedMob = (cast this.hooked : en.Mob);
-            } else {
-                hookedMob = null;
-            }
+            var hookedMob: en.Mob = (Std.is(this.hooked, en.Mob) ? (cast this.hooked : en.Mob) : null);
             var var901: Bool;
             if (!(0.0 >= this.ratio)) {
                 var owner19: Entity;
@@ -1108,12 +1078,7 @@ class HookChain extends Process {
                 }
             }
         }
-        var var1028: Null<Float>;
-        if (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null) {
-            var1028 = cast 1;
-        } else {
-            var1028 = null;
-        }
+        var var1028: Null<Float> = (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null ? cast 1 : null);
         this.tensionOverride = var1028;
     }
 

@@ -229,12 +229,7 @@ class HoldShield extends tool.weap.BaseShield {
                     super.playReleaseSfx(null, null, false, null, null);
                 }
                 this.owner.setAffectS(28, 0.1);
-                var var156: Float;
-                if (pr.Game.ME == null) {
-                    var156 = 1.0;
-                } else {
-                    var156 = pr.Game.ME.tmod;
-                }
+                var var156: Float = (pr.Game.ME == null ? 1.0 : pr.Game.ME.tmod);
                 this.addFrames(-1.0 * var156 * this.getRatioLoss());
                 this.owner.cd._setS(1488977920, cast(inf.props.lock, Float), false);
                 this.owner.onInvisibilityBreakingAction();

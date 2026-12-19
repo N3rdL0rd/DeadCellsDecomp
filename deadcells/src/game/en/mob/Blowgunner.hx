@@ -2083,12 +2083,7 @@ class Blowgunner extends en.Mob {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var45 = false;
                 } else {
-                    var var43: LevelMap;
-                    if (this._level == null) {
-                        var43 = null;
-                    } else {
-                        var43 = this._level.map;
-                    }
+                    var var43: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -2159,12 +2154,7 @@ class Blowgunner extends en.Mob {
                         var53 = var239;
                         var var54: Int;
                         var54 = var252;
-                        var var255: LevelMap;
-                        if (this._level == null) {
-                            var255 = null;
-                        } else {
-                            var255 = this._level.map;
-                        }
+                        var var255: LevelMap = (this._level == null ? null : this._level.map);
                         var var46: LevelMap;
                         var var60: Bool;
                         if (var217 >= 0 && var217 < var255.wid && var230 >= 0 && var230 < var255.hei) {
@@ -2234,12 +2224,7 @@ class Blowgunner extends en.Mob {
                         }
                         var var62: Bool;
                         if (!var60) {
-                            var var341: LevelMap;
-                            if (this._level == null) {
-                                var341 = null;
-                            } else {
-                                var341 = this._level.map;
-                            }
+                            var var341: LevelMap = (this._level == null ? null : this._level.map);
                             var var343: Int;
                             var343 = cast(null, Int);
                             var wid6: Int;
@@ -2252,12 +2237,7 @@ class Blowgunner extends en.Mob {
                                 var var63: SpotFlags;
                                 var63 = var341.fastSpots[var346];
                                 if (var63 != null) {
-                                    var var353: Int;
-                                    if (var343 > 31) {
-                                        var353 = var63.high;
-                                    } else {
-                                        var353 = var63.low;
-                                    }
+                                    var var353: Int = (var343 > 31 ? var63.high : var63.low);
                                     var62 = var353 & 1 << var343 != 0;
                                 } else {
                                     var62 = false;
@@ -2268,12 +2248,7 @@ class Blowgunner extends en.Mob {
                         }
                         var var469: Bool;
                         if (var62) {
-                            var var359: LevelMap;
-                            if (this._level == null) {
-                                var359 = null;
-                            } else {
-                                var359 = this._level.map;
-                            }
+                            var var359: LevelMap = (this._level == null ? null : this._level.map);
                             var var58: LevelMap;
                             var var65: Bool;
                             if (var239 >= 0 && var239 < var359.wid && var252 >= 0 && var252 < var359.hei) {
@@ -2343,12 +2318,7 @@ class Blowgunner extends en.Mob {
                             }
                             var var66: Bool;
                             if (!var65) {
-                                var var450: LevelMap;
-                                if (this._level == null) {
-                                    var450 = null;
-                                } else {
-                                    var450 = this._level.map;
-                                }
+                                var var450: LevelMap = (this._level == null ? null : this._level.map);
                                 var var452: Int;
                                 var452 = cast(null, Int);
                                 var wid9: Int;
@@ -2361,12 +2331,7 @@ class Blowgunner extends en.Mob {
                                     var var460: SpotFlags;
                                     var460 = var450.fastSpots[var455];
                                     if (var460 != null) {
-                                        var var464: Int;
-                                        if (var452 > 31) {
-                                            var464 = var460.high;
-                                        } else {
-                                            var464 = var460.low;
-                                        }
+                                        var var464: Int = (var452 > 31 ? var460.high : var460.low);
                                         var66 = var464 & 1 << var452 != 0;
                                     } else {
                                         var66 = false;
@@ -2426,12 +2391,7 @@ class Blowgunner extends en.Mob {
                                 var var73: Int;
                                 var73 = var53 + 1;
                                 for (var490 in var253...var73) {
-                                    var var492: LevelMap;
-                                    if (this._level == null) {
-                                        var492 = null;
-                                    } else {
-                                        var492 = this._level.map;
-                                    }
+                                    var var492: LevelMap = (this._level == null ? null : this._level.map);
                                     var var525: LevelMap;
                                     var var79: Bool;
                                     if (var70 >= 0 && var70 < var492.wid && var490 >= 0 && var490 < var492.hei) {
@@ -2501,12 +2461,7 @@ class Blowgunner extends en.Mob {
                                     }
                                     var var81: Bool;
                                     if (!var79) {
-                                        var var579: LevelMap;
-                                        if (this._level == null) {
-                                            var579 = null;
-                                        } else {
-                                            var579 = this._level.map;
-                                        }
+                                        var var579: LevelMap = (this._level == null ? null : this._level.map);
                                         var var581: Int;
                                         var581 = cast(null, Int);
                                         var wid11: Int;
@@ -2519,12 +2474,7 @@ class Blowgunner extends en.Mob {
                                             var var589: SpotFlags;
                                             var589 = var579.fastSpots[var584];
                                             if (var589 != null) {
-                                                var var593: Int;
-                                                if (var581 > 31) {
-                                                    var593 = var589.high;
-                                                } else {
-                                                    var593 = var589.low;
-                                                }
+                                                var var593: Int = (var581 > 31 ? var589.high : var589.low);
                                                 var81 = var593 & 1 << var581 != 0;
                                             } else {
                                                 var81 = false;
@@ -2549,12 +2499,7 @@ class Blowgunner extends en.Mob {
                                 var var605: Int;
                                 var605 = var53 + 1;
                                 for (var606 in var253...var605) {
-                                    var var608: LevelMap;
-                                    if (this._level == null) {
-                                        var608 = null;
-                                    } else {
-                                        var608 = this._level.map;
-                                    }
+                                    var var608: LevelMap = (this._level == null ? null : this._level.map);
                                     var var644: LevelMap;
                                     var var699: Bool;
                                     if (var606 >= 0 && var606 < var608.wid && var70 >= 0 && var70 < var608.hei) {
@@ -2624,12 +2569,7 @@ class Blowgunner extends en.Mob {
                                     }
                                     var var709: Bool;
                                     if (!var699) {
-                                        var var701: LevelMap;
-                                        if (this._level == null) {
-                                            var701 = null;
-                                        } else {
-                                            var701 = this._level.map;
-                                        }
+                                        var var701: LevelMap = (this._level == null ? null : this._level.map);
                                         var var703: Int;
                                         var703 = cast(null, Int);
                                         var wid14: Int;
@@ -2642,12 +2582,7 @@ class Blowgunner extends en.Mob {
                                             var var712: SpotFlags;
                                             var712 = var701.fastSpots[var706];
                                             if (var712 != null) {
-                                                var var716: Int;
-                                                if (var703 > 31) {
-                                                    var716 = var712.high;
-                                                } else {
-                                                    var716 = var712.low;
-                                                }
+                                                var var716: Int = (var703 > 31 ? var712.high : var712.low);
                                                 var709 = var716 & 1 << var703 != 0;
                                             } else {
                                                 var709 = false;
@@ -2680,12 +2615,7 @@ class Blowgunner extends en.Mob {
                         var728 = var239;
                         var var729: Int;
                         var729 = var252;
-                        var var82: ((Int, Int) -> Bool);
-                        if (false) {
-                            var82 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var82 = this.isPositionEmpty;
-                        }
+                        var var82: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var82(var217, var230) && var82(var239, var252)) {
                             var var733: Int;
                             var733 = var252 - var230;
@@ -2899,12 +2829,7 @@ class Blowgunner extends en.Mob {
                     aTarget4 = this.aTarget;
                     var aTargetDir: Int;
                     aTargetDir = this.aTarget.dir;
-                    var var173: Int;
-                    if (this == null) {
-                        var173 = aTarget4.dir;
-                    } else {
-                        var173 = ((this.cx + this.xr) * 24.0 < (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var173: Int = (this == null ? aTarget4.dir : ((this.cx + this.xr) * 24.0 < (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1));
                     var185 = aTargetDir == var173;
                 } else {
                     var185 = false;
@@ -2930,30 +2855,15 @@ class Blowgunner extends en.Mob {
                 var222 = cx2 - pf.left;
                 var var227: Int;
                 var227 = pf.left + pf.wid - 1 - cx2;
-                var var228: Int;
-                if (var222 < var227) {
-                    var228 = var222;
-                } else {
-                    var228 = var227;
-                }
+                var var228: Int = (var222 < var227 ? var222 : var227);
                 var var243: Bool;
                 if (var228 == 0) {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = item5.cx;
                     var cy2: Int;
                     cy2 = item5.cy;
-                    var var237: Int;
-                    if (cx3 >= 0 && cx3 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
-                        var237 = var40.decoGrid[cx3 + cy2 * var40.wid];
-                    } else {
-                        var237 = 0;
-                    }
+                    var var237: Int = (cx3 >= 0 && cx3 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.decoGrid[cx3 + cy2 * var40.wid] : 0);
                     var243 = var237 & 65536 != 0;
                 } else {
                     var243 = false;
@@ -2998,19 +2908,9 @@ class Blowgunner extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var88: LevelMap;
-                if (this._level == null) {
-                    var88 = null;
-                } else {
-                    var88 = this._level.map;
-                }
+                var var88: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var90: Int;
@@ -3021,12 +2921,7 @@ class Blowgunner extends en.Mob {
                 if (cx2 < 0 || cx2 >= var88.wid || var90 < 0 || var90 >= var88.hei || var88.collisions[cx2 + var90 * var88.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -3118,12 +3013,7 @@ class Blowgunner extends en.Mob {
                         rightCx = pf.left + pf.wid - 1;
                         var var202: Float;
                         var202 = Math.abs(this.aTarget.cx - leftCx);
-                        var tx: Int;
-                        if (Math.abs(this.aTarget.cx - rightCx) < var202) {
-                            tx = leftCx;
-                        } else {
-                            tx = rightCx;
-                        }
+                        var tx: Int = (Math.abs(this.aTarget.cx - rightCx) < var202 ? leftCx : rightCx);
                         if (this.cx != tx) {
                             this.move.goto(tx, super.get_pf().walkY);
                         }
@@ -3156,12 +3046,7 @@ class Blowgunner extends en.Mob {
                     if (!Std.is(aTarget6, en.inter.Door) && !Std.is(aTarget6, en.active.EtheralDoorSocle)) {
                         var273 = false;
                     } else {
-                        var var253: LevelMap;
-                        if (this._level == null) {
-                            var253 = null;
-                        } else {
-                            var253 = this._level.map;
-                        }
+                        var var253: LevelMap = (this._level == null ? null : this._level.map);
                         var cx3: Int;
                         cx3 = aTarget6.cx;
                         var cy2: Int;
@@ -3188,12 +3073,7 @@ class Blowgunner extends en.Mob {
                             var333 = var317;
                             var var50: Int;
                             var50 = var330;
-                            var var335: LevelMap;
-                            if (this._level == null) {
-                                var335 = null;
-                            } else {
-                                var335 = this._level.map;
-                            }
+                            var var335: LevelMap = (this._level == null ? null : this._level.map);
                             var var368: LevelMap;
                             var var55: Bool;
                             if (var295 >= 0 && var295 < var335.wid && var308 >= 0 && var308 < var335.hei) {
@@ -3241,12 +3121,7 @@ class Blowgunner extends en.Mob {
                             }
                             var var58: Bool;
                             if (!var55) {
-                                var var422: LevelMap;
-                                if (this._level == null) {
-                                    var422 = null;
-                                } else {
-                                    var422 = this._level.map;
-                                }
+                                var var422: LevelMap = (this._level == null ? null : this._level.map);
                                 var var424: Int;
                                 var424 = cast(null, Int);
                                 var var427: Int;
@@ -3257,12 +3132,7 @@ class Blowgunner extends en.Mob {
                                     var var59: SpotFlags;
                                     var59 = var422.fastSpots[var427];
                                     if (var59 != null) {
-                                        var var432: Int;
-                                        if (var424 > 31) {
-                                            var432 = var59.high;
-                                        } else {
-                                            var432 = var59.low;
-                                        }
+                                        var var432: Int = (var424 > 31 ? var59.high : var59.low);
                                         var58 = var432 & 1 << var424 != 0;
                                     } else {
                                         var58 = false;
@@ -3273,12 +3143,7 @@ class Blowgunner extends en.Mob {
                             }
                             var var548: Bool;
                             if (var58) {
-                                var var438: LevelMap;
-                                if (this._level == null) {
-                                    var438 = null;
-                                } else {
-                                    var438 = this._level.map;
-                                }
+                                var var438: LevelMap = (this._level == null ? null : this._level.map);
                                 var var21: LevelMap;
                                 var var61: Bool;
                                 if (var317 >= 0 && var317 < var438.wid && var330 >= 0 && var330 < var438.hei) {
@@ -3326,12 +3191,7 @@ class Blowgunner extends en.Mob {
                                 }
                                 var var62: Bool;
                                 if (!var61) {
-                                    var var529: LevelMap;
-                                    if (this._level == null) {
-                                        var529 = null;
-                                    } else {
-                                        var529 = this._level.map;
-                                    }
+                                    var var529: LevelMap = (this._level == null ? null : this._level.map);
                                     var var531: Int;
                                     var531 = cast(null, Int);
                                     var var534: Int;
@@ -3342,12 +3202,7 @@ class Blowgunner extends en.Mob {
                                         var var539: SpotFlags;
                                         var539 = var529.fastSpots[var534];
                                         if (var539 != null) {
-                                            var var543: Int;
-                                            if (var531 > 31) {
-                                                var543 = var539.high;
-                                            } else {
-                                                var543 = var539.low;
-                                            }
+                                            var var543: Int = (var531 > 31 ? var539.high : var539.low);
                                             var62 = var543 & 1 << var531 != 0;
                                         } else {
                                             var62 = false;
@@ -3407,12 +3262,7 @@ class Blowgunner extends en.Mob {
                                     var var69: Int;
                                     var69 = var333 + 1;
                                     for (var569 in var331...var69) {
-                                        var var571: LevelMap;
-                                        if (this._level == null) {
-                                            var571 = null;
-                                        } else {
-                                            var571 = this._level.map;
-                                        }
+                                        var var571: LevelMap = (this._level == null ? null : this._level.map);
                                         var var604: LevelMap;
                                         var var75: Bool;
                                         if (var66 >= 0 && var66 < var571.wid && var569 >= 0 && var569 < var571.hei) {
@@ -3474,12 +3324,7 @@ class Blowgunner extends en.Mob {
                                         }
                                         var var77: Bool;
                                         if (!var75) {
-                                            var var658: LevelMap;
-                                            if (this._level == null) {
-                                                var658 = null;
-                                            } else {
-                                                var658 = this._level.map;
-                                            }
+                                            var var658: LevelMap = (this._level == null ? null : this._level.map);
                                             var var660: Int;
                                             var660 = cast(null, Int);
                                             var wid4: Int;
@@ -3494,12 +3339,7 @@ class Blowgunner extends en.Mob {
                                                 var var668: SpotFlags;
                                                 var668 = var658.fastSpots[var663];
                                                 if (var668 != null) {
-                                                    var var672: Int;
-                                                    if (var660 > 31) {
-                                                        var672 = var668.high;
-                                                    } else {
-                                                        var672 = var668.low;
-                                                    }
+                                                    var var672: Int = (var660 > 31 ? var668.high : var668.low);
                                                     var77 = var672 & 1 << var660 != 0;
                                                 } else {
                                                     var77 = false;
@@ -3524,12 +3364,7 @@ class Blowgunner extends en.Mob {
                                     var var684: Int;
                                     var684 = var333 + 1;
                                     for (var685 in var331...var684) {
-                                        var var687: LevelMap;
-                                        if (this._level == null) {
-                                            var687 = null;
-                                        } else {
-                                            var687 = this._level.map;
-                                        }
+                                        var var687: LevelMap = (this._level == null ? null : this._level.map);
                                         var var723: LevelMap;
                                         var var778: Bool;
                                         if (var685 >= 0 && var685 < var687.wid && var66 >= 0 && var66 < var687.hei) {
@@ -3591,12 +3426,7 @@ class Blowgunner extends en.Mob {
                                         }
                                         var var788: Bool;
                                         if (!var778) {
-                                            var var780: LevelMap;
-                                            if (this._level == null) {
-                                                var780 = null;
-                                            } else {
-                                                var780 = this._level.map;
-                                            }
+                                            var var780: LevelMap = (this._level == null ? null : this._level.map);
                                             var var782: Int;
                                             var782 = cast(null, Int);
                                             var wid7: Int;
@@ -3611,12 +3441,7 @@ class Blowgunner extends en.Mob {
                                                 var var791: SpotFlags;
                                                 var791 = var780.fastSpots[var785];
                                                 if (var791 != null) {
-                                                    var var795: Int;
-                                                    if (var782 > 31) {
-                                                        var795 = var791.high;
-                                                    } else {
-                                                        var795 = var791.low;
-                                                    }
+                                                    var var795: Int = (var782 > 31 ? var791.high : var791.low);
                                                     var788 = var795 & 1 << var782 != 0;
                                                 } else {
                                                     var788 = false;
@@ -3736,12 +3561,7 @@ class Blowgunner extends en.Mob {
                 }
                 var var879: Bool;
                 if (var286) {
-                    var var856: LevelMap;
-                    if (this._level == null) {
-                        var856 = null;
-                    } else {
-                        var856 = this._level.map;
-                    }
+                    var var856: LevelMap = (this._level == null ? null : this._level.map);
                     var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
                     var aTargetCy: Int;
@@ -3758,20 +3578,10 @@ class Blowgunner extends en.Mob {
                     } else {
                         var aTarget7: Entity;
                         aTarget7 = this.aTarget;
-                        var var904: Float;
-                        if (aTarget7 == null) {
-                            var904 = 0.0;
-                        } else {
-                            var904 = Math.atan2((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget7.cx + aTarget7.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                        }
+                        var var904: Float = (aTarget7 == null ? 0.0 : Math.atan2((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget7.cx + aTarget7.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
-                        var var939: Int;
-                        if (aTarget2 == null) {
-                            var939 = this.dir;
-                        } else {
-                            var939 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var939: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var953: Float;
                         var953 = (var939 == 1 ? 0.0 : 3.14);
                         var var954: Float;
@@ -3945,12 +3755,7 @@ class Blowgunner extends en.Mob {
             ang = null;
         } else {
             var aTarget3: Entity = (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).aTarget;
-            var var77: Float;
-            if (aTarget3 == null) {
-                var77 = 0.0;
-            } else {
-                var77 = Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - (((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - ((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).xr) * 24.0);
-            }
+            var var77: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - (((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - ((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).xr) * 24.0));
             var aTarget4: Entity = (switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; }).aTarget;
             var var119: Int;
             if (aTarget4 == null) {
@@ -4026,12 +3831,7 @@ class Blowgunner extends en.Mob {
             } else {
                 var aTarget3: Entity;
                 aTarget3 = (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).aTarget;
-                var var76: Float;
-                if (aTarget3 == null) {
-                    var76 = 0.0;
-                } else {
-                    var76 = Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - (((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).cy + (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - ((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).cx + (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).xr) * 24.0);
-                }
+                var var76: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - (((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).cy + (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - ((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).cx + (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).xr) * 24.0));
                 var aTarget4: Entity;
                 aTarget4 = (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).aTarget;
                 var var118: Int;
@@ -4078,12 +3878,7 @@ class Blowgunner extends en.Mob {
             var var184: Null<Float> = (ang != null ? ang : (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).shootAng);
             var156.shootAng = var184;
             var shoot2: tool.skill.OldMobSkill = (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).shoot;
-            var var161: Float;
-            if (shoot2.chargeF > 0.0) {
-                var161 = shoot2.framesToSec(shoot2.chargeF);
-            } else {
-                var161 = 0.0;
-            }
+            var var161: Float = (shoot2.chargeF > 0.0 ? shoot2.framesToSec(shoot2.chargeF) : 0.0);
             var timeBeforeAnnouce: Float = var161 - 0.32;
             var ratio: Float = 1.0 - timeBeforeAnnouce / (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, __param, _): __param; });
             var shootAng2: Float = cast((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).shootAng, Float);

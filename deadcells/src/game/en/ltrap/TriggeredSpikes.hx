@@ -65,26 +65,11 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             var16 = true;
         }
         if (var16) {
-            var var18: LevelMap;
-            if (this._level == null) {
-                var18 = null;
-            } else {
-                var18 = this._level.map;
-            }
+            var var18: LevelMap = (this._level == null ? null : this._level.map);
             var18.removeSpot(21, this.cx, this.cy);
-            var var66: LevelMap;
-            if (this._level == null) {
-                var66 = null;
-            } else {
-                var66 = this._level.map;
-            }
+            var var66: LevelMap = (this._level == null ? null : this._level.map);
             var66.removeSpot(21, this.cx, this.cy + 1);
-            var var73: LevelMap;
-            if (this._level == null) {
-                var73 = null;
-            } else {
-                var73 = this._level.map;
-            }
+            var var73: LevelMap = (this._level == null ? null : this._level.map);
             var73.removeSpot(21, this.cx, this.cy + 2);
         }
     }
@@ -140,26 +125,11 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             var19 = true;
         }
         if (var19) {
-            var var21: LevelMap;
-            if (this._level == null) {
-                var21 = null;
-            } else {
-                var21 = this._level.map;
-            }
+            var var21: LevelMap = (this._level == null ? null : this._level.map);
             var21.addSpot(21, this.cx, this.cy);
-            var var71: LevelMap;
-            if (this._level == null) {
-                var71 = null;
-            } else {
-                var71 = this._level.map;
-            }
+            var var71: LevelMap = (this._level == null ? null : this._level.map);
             var71.addSpot(21, this.cx, this.cy + 1);
-            var var80: LevelMap;
-            if (this._level == null) {
-                var80 = null;
-            } else {
-                var80 = this._level.map;
-            }
+            var var80: LevelMap = (this._level == null ? null : this._level.map);
             var80.addSpot(21, this.cx, this.cy + 2);
         }
     }

@@ -225,12 +225,7 @@ class TrainingArmoryButton extends en.Interactive {
         if (this._level == null) {
             var20 = null;
         } else {
-            var var21: LevelMap;
-            if (this._level == null) {
-                var21 = null;
-            } else {
-                var21 = this._level.map;
-            }
+            var var21: LevelMap = (this._level == null ? null : this._level.map);
             var20 = var21.getRoomAt(this.cx, this.cy);
         }
         if (var20 == null) {
@@ -242,24 +237,14 @@ class TrainingArmoryButton extends en.Interactive {
             if (item._level == null) {
                 var64 = null;
             } else {
-                var var66: LevelMap;
-                if (item._level == null) {
-                    var66 = null;
-                } else {
-                    var66 = item._level.map;
-                }
+                var var66: LevelMap = (item._level == null ? null : item._level.map);
                 var64 = var66.getRoomAt(item.cx, item.cy);
             }
             var var31: Room;
             if (this._level == null) {
                 var31 = null;
             } else {
-                var var72: LevelMap;
-                if (this._level == null) {
-                    var72 = null;
-                } else {
-                    var72 = this._level.map;
-                }
+                var var72: LevelMap = (this._level == null ? null : this._level.map);
                 var31 = var72.getRoomAt(this.cx, this.cy);
             }
             if (var64 == var31) {

@@ -61,19 +61,9 @@ class BreakableTile extends en.Interactive {
     public override function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
         this.cx = x;
         this.cy = y;
-        var var10: Float;
-        if (xr == null) {
-            var10 = 0.3 + Math.random() * 0.39999999999999997;
-        } else {
-            var10 = cast(xr, Float);
-        }
+        var var10: Float = (xr == null ? 0.3 + Math.random() * 0.39999999999999997 : cast(xr, Float));
         this.xr = var10;
-        var var11: Float;
-        if (yr == null) {
-            var11 = 1.0;
-        } else {
-            var11 = cast(yr, Float);
-        }
+        var var11: Float = (yr == null ? 1.0 : cast(yr, Float));
         this.yr = var11;
         super.updateLastSprPos();
     }
@@ -115,12 +105,7 @@ class BreakableTile extends en.Interactive {
         if (name == null || 0 < 0 || !slib2.groups.exists(name) || (slib2.groups.get(name) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + name;
         }
-        var var93: LibGroup;
-        if (name == null) {
-            var93 = slib2.currentGroup;
-        } else {
-            var93 = slib2.groups.get(name);
-        }
+        var var93: LibGroup = (name == null ? slib2.currentGroup : slib2.groups.get(name));
         var var31: Null<Int> = (null == null ? Std.random : null)(var93.frames.length);
         if (var31 == null) {
             var31 = 0;
@@ -340,12 +325,7 @@ class BreakableTile extends en.Interactive {
         super.onDamage(a);
         var var3: Int;
         if (a.carrier != null) {
-            var var6: Entity;
-            if (a.carrier != null) {
-                var6 = a.carrier;
-            } else {
-                var6 = a.source;
-            }
+            var var6: Entity = (a.carrier != null ? a.carrier : a.source);
             var3 = var6.dir;
         } else {
             var3 = a.dirSourceToTarget();
@@ -357,12 +337,7 @@ class BreakableTile extends en.Interactive {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         var aSource: Entity = a.source;
-        var dirTo: Int;
-        if (aSource == null) {
-            dirTo = this.dir;
-        } else {
-            dirTo = ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var dirTo: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.shake = 1.5;
         this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null, 5, 7);
         var var58: Null<Bool> = true;
@@ -474,12 +449,7 @@ class BreakableTile extends en.Interactive {
         var map7: LevelMap = this._level.map;
         var var193: Int = this.cx - 1;
         var cy2: Int = this.cy;
-        var var197: Bool;
-        if (var193 >= 0 && var193 < map7.wid && cy2 >= 0 && cy2 < map7.hei) {
-            var197 = map7.collisions[var193 + cy2 * map7.wid] & 1 != 0;
-        } else {
-            var197 = true;
-        }
+        var var197: Bool = (var193 >= 0 && var193 < map7.wid && cy2 >= 0 && cy2 < map7.hei ? map7.collisions[var193 + cy2 * map7.wid] & 1 != 0 : true);
         if (var197) {
             this.removeSpotLogic(this.cx - 1, this.cy);
             this.setColSpotLogic(this._level, this.cx - 1, this.cy);
@@ -487,12 +457,7 @@ class BreakableTile extends en.Interactive {
         var map4: LevelMap = this._level.map;
         var var203: Int = this.cx + 1;
         var cy3: Int = this.cy;
-        var var207: Bool;
-        if (var203 >= 0 && var203 < map4.wid && cy3 >= 0 && cy3 < map4.hei) {
-            var207 = map4.collisions[var203 + cy3 * map4.wid] & 1 != 0;
-        } else {
-            var207 = true;
-        }
+        var var207: Bool = (var203 >= 0 && var203 < map4.wid && cy3 >= 0 && cy3 < map4.hei ? map4.collisions[var203 + cy3 * map4.wid] & 1 != 0 : true);
         if (var207) {
             this.removeSpotLogic(this.cx + 1, this.cy);
             this.setColSpotLogic(this._level, this.cx + 1, this.cy);
@@ -500,12 +465,7 @@ class BreakableTile extends en.Interactive {
         var map5: LevelMap = this._level.map;
         var cx2: Int = this.cx;
         var var213: Int = this.cy - 1;
-        var var216: Bool;
-        if (cx2 >= 0 && cx2 < map5.wid && var213 >= 0 && var213 < map5.hei) {
-            var216 = map5.collisions[cx2 + var213 * map5.wid] & 1 != 0;
-        } else {
-            var216 = true;
-        }
+        var var216: Bool = (cx2 >= 0 && cx2 < map5.wid && var213 >= 0 && var213 < map5.hei ? map5.collisions[cx2 + var213 * map5.wid] & 1 != 0 : true);
         if (var216) {
             this.removeSpotLogic(this.cx, this.cy - 1);
             this.setColSpotLogic(this._level, this.cx, this.cy - 1);
@@ -513,12 +473,7 @@ class BreakableTile extends en.Interactive {
         var map6: LevelMap = this._level.map;
         var cx3: Int = this.cx;
         var var224: Int = this.cy + 1;
-        var var227: Bool;
-        if (cx3 >= 0 && cx3 < map6.wid && var224 >= 0 && var224 < map6.hei) {
-            var227 = map6.collisions[cx3 + var224 * map6.wid] & 1 != 0;
-        } else {
-            var227 = true;
-        }
+        var var227: Bool = (cx3 >= 0 && cx3 < map6.wid && var224 >= 0 && var224 < map6.hei ? map6.collisions[cx3 + var224 * map6.wid] & 1 != 0 : true);
         if (var227) {
             this.removeSpotLogic(this.cx, this.cy + 1);
             this.setColSpotLogic(this._level, this.cx, this.cy + 1);

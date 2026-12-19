@@ -37,12 +37,7 @@ class RollingBomb extends en.Grenade {
         }
         this.dir = var27;
         this.dx = cast(initSpeed, Float);
-        var var33: Float;
-        if (Math.abs(this.dx) > 0.25) {
-            var33 = cast(friction, Float);
-        } else {
-            var33 = 1.0;
-        }
+        var var33: Float = (Math.abs(this.dx) > 0.25 ? cast(friction, Float) : 1.0);
         this.frict = var33;
         if (!cast(isFromHero, Bool)) {
             this.dy = -0.35;
@@ -640,12 +635,7 @@ class RollingBomb extends en.Grenade {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var16: Float;
-        if (Math.abs(this.dx) > 0.25) {
-            var16 = this.friction;
-        } else {
-            var16 = 1.0;
-        }
+        var var16: Float = (Math.abs(this.dx) > 0.25 ? this.friction : 1.0);
         this.frict = var16;
         var var18: Float = Math.abs(this.dx);
         if (var18 < 0.25) {
@@ -654,12 +644,7 @@ class RollingBomb extends en.Grenade {
         var var10: Bool;
         if (!this.announced) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(1551892480);
-            var var24: Float;
-            if (get2 == null) {
-                var24 = 0.0;
-            } else {
-                var24 = get2.frames;
-            }
+            var var24: Float = (get2 == null ? 0.0 : get2.frames);
             var10 = var24 / this.cd.baseFps <= this.announcedTime;
         } else {
             var10 = false;
@@ -725,12 +710,7 @@ class RollingBomb extends en.Grenade {
                                     if (var34 != String) {
                                         var138 = 0.0;
                                     } else {
-                                        var var46: String;
-                                        if (propsPower == null) {
-                                            var46 = null;
-                                        } else {
-                                            var46 = Std.string(propsPower);
-                                        }
+                                        var var46: String = (propsPower == null ? null : Std.string(propsPower));
                                         var138 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -751,12 +731,7 @@ class RollingBomb extends en.Grenade {
                                             }
                                             var var177: Float;
                                             var177 = var154 * var160;
-                                            var var190: Float;
-                                            if (Type.typeof(var37[0]) == Type.ValueType.TInt) {
-                                                var190 = Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0)));
-                                            } else {
-                                                var190 = var177;
-                                            }
+                                            var var190: Float = (Type.typeof(var37[0]) == Type.ValueType.TInt ? Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) : var177);
                                             var138 = var190;
                                         } else {
                                             var138 = var37[0];
@@ -830,22 +805,12 @@ class RollingBomb extends en.Grenade {
         reflectLight2.posChanged = true;
         reflectLight2.y = this.spr.y;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(1551892480);
-        var var32: Float;
-        if (get2 == null) {
-            var32 = 0.0;
-        } else {
-            var32 = get2.frames;
-        }
+        var var32: Float = (get2 == null ? 0.0 : get2.frames);
         if (var32 / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd._hasSetS(1514143744, 0.1, false)) {
             super.colorBlink(16777215, null, null);
         } else {
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(1551892480);
-            var var74: Float;
-            if (get4 == null) {
-                var74 = 0.0;
-            } else {
-                var74 = get4.frames;
-            }
+            var var74: Float = (get4 == null ? 0.0 : get4.frames);
             if (var74 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd._hasSetS(1514143744, 0.3, false)) {
                 super.colorBlink(16777215, null, null);
             }

@@ -23,12 +23,7 @@ class BossRushNPC extends en.inter.Npc {
         super(lvl, NpcId.BossRushNPC);
         this.onScreenPadding = 144;
         super.autoPlace(r, "bossRushNPC", null);
-        var var11: User;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.game.user;
-        }
+        var var11: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var11.story.getNpcProgress(NpcId.BossRushNPC), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush() || this.progress == 1 && pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.currentStage == 0) {
             var cd2: tool.Cooldown = this.cd;
@@ -91,22 +86,12 @@ class BossRushNPC extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var doLoad: (Void -> Void) = () -> pr.Game.ME.subLevels[0].quitBossRush(!pr.Game.ME.bossRush.isOver());
-        var text: String;
-        if (pr.Game.ME.bossRush.isOver()) {
-            text = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_END || Quit after winning or losing", null);
-        } else {
-            text = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_QUIT", null);
-        }
+        var text: String = (pr.Game.ME.bossRush.isOver() ? GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_END || Quit after winning or losing", null) : GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_QUIT", null));
         new Confirmation(null, text, doLoad, function() {}, null, null, null);
     }
 
     public function checkForCine(hero: en.Hero): Void {
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var4.story.getNpcProgress(NpcId.BossRushNPC), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush()) {
             new BrNpcFirstMet(this, hero);
@@ -137,19 +122,9 @@ class BossRushNPC extends en.inter.Npc {
         if (!cd2.fastCheck.exists(520093696)) {
             cd2._setF(520093696, var21, false);
         }
-        var var16: User;
-        if (this._level == null) {
-            var16 = null;
-        } else {
-            var16 = this._level.game.user;
-        }
+        var var16: User = (this._level == null ? null : this._level.game.user);
         var16.story.incNpcProgress(NpcId.BossRushNPC);
-        var var42: User;
-        if (this._level == null) {
-            var42 = null;
-        } else {
-            var42 = this._level.game.user;
-        }
+        var var42: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var42.story.getNpcProgress(NpcId.BossRushNPC), Int);
     }
 
@@ -170,12 +145,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -192,12 +162,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -214,12 +179,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -236,12 +196,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -258,12 +213,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -289,12 +239,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -311,12 +256,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -333,12 +273,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -355,12 +290,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -377,12 +307,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -408,12 +333,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -430,12 +350,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -452,12 +367,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -474,12 +384,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -496,12 +401,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -527,12 +427,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -549,12 +444,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -571,12 +461,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -593,12 +478,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -615,12 +495,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -646,12 +521,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -668,12 +538,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -690,12 +555,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -712,12 +572,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -734,12 +589,7 @@ class BossRushNPC extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -776,12 +626,7 @@ class BossRushNPC extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var76: Int;
-            if (gameHero == null) {
-                var76 = this.dir;
-            } else {
-                var76 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var76: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var14: Bool;
             if (var76 != this.dir) {
                 var var91: Float;
@@ -816,12 +661,7 @@ class BossRushNPC extends en.inter.Npc {
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var25 = false;
             } else {
-                var var24: LevelMap;
-                if (this._level == null) {
-                    var24 = null;
-                } else {
-                    var24 = this._level.map;
-                }
+                var var24: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
@@ -848,12 +688,7 @@ class BossRushNPC extends en.inter.Npc {
                     var36 = var175;
                     var var37: Int;
                     var37 = var188;
-                    var var191: LevelMap;
-                    if (this._level == null) {
-                        var191 = null;
-                    } else {
-                        var191 = this._level.map;
-                    }
+                    var var191: LevelMap = (this._level == null ? null : this._level.map);
                     var var28: LevelMap;
                     var var43: Bool;
                     if (var158 >= 0 && var158 < var191.wid && var166 >= 0 && var166 < var191.hei) {
@@ -909,12 +744,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                     var var46: Bool;
                     if (!var43) {
-                        var var277: LevelMap;
-                        if (this._level == null) {
-                            var277 = null;
-                        } else {
-                            var277 = this._level.map;
-                        }
+                        var var277: LevelMap = (this._level == null ? null : this._level.map);
                         var var279: Int;
                         var279 = cast(null, Int);
                         var var282: Int;
@@ -925,12 +755,7 @@ class BossRushNPC extends en.inter.Npc {
                             var var47: SpotFlags;
                             var47 = var277.fastSpots[var282];
                             if (var47 != null) {
-                                var var287: Int;
-                                if (var279 > 31) {
-                                    var287 = var47.high;
-                                } else {
-                                    var287 = var47.low;
-                                }
+                                var var287: Int = (var279 > 31 ? var47.high : var47.low);
                                 var46 = var287 & 1 << var279 != 0;
                             } else {
                                 var46 = false;
@@ -941,12 +766,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                     var var403: Bool;
                     if (var46) {
-                        var var293: LevelMap;
-                        if (this._level == null) {
-                            var293 = null;
-                        } else {
-                            var293 = this._level.map;
-                        }
+                        var var293: LevelMap = (this._level == null ? null : this._level.map);
                         var var41: LevelMap;
                         var var50: Bool;
                         if (var175 >= 0 && var175 < var293.wid && var188 >= 0 && var188 < var293.hei) {
@@ -1002,12 +822,7 @@ class BossRushNPC extends en.inter.Npc {
                         }
                         var var51: Bool;
                         if (!var50) {
-                            var var384: LevelMap;
-                            if (this._level == null) {
-                                var384 = null;
-                            } else {
-                                var384 = this._level.map;
-                            }
+                            var var384: LevelMap = (this._level == null ? null : this._level.map);
                             var var386: Int;
                             var386 = cast(null, Int);
                             var var389: Int;
@@ -1018,12 +833,7 @@ class BossRushNPC extends en.inter.Npc {
                                 var var394: SpotFlags;
                                 var394 = var384.fastSpots[var389];
                                 if (var394 != null) {
-                                    var var398: Int;
-                                    if (var386 > 31) {
-                                        var398 = var394.high;
-                                    } else {
-                                        var398 = var394.low;
-                                    }
+                                    var var398: Int = (var386 > 31 ? var394.high : var394.low);
                                     var51 = var398 & 1 << var386 != 0;
                                 } else {
                                     var51 = false;
@@ -1083,12 +893,7 @@ class BossRushNPC extends en.inter.Npc {
                             var var58: Int;
                             var58 = var36 + 1;
                             for (var424 in var189...var58) {
-                                var var426: LevelMap;
-                                if (this._level == null) {
-                                    var426 = null;
-                                } else {
-                                    var426 = this._level.map;
-                                }
+                                var var426: LevelMap = (this._level == null ? null : this._level.map);
                                 var var459: LevelMap;
                                 var var64: Bool;
                                 if (var55 >= 0 && var55 < var426.wid && var424 >= 0 && var424 < var426.hei) {
@@ -1158,12 +963,7 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var513: LevelMap;
-                                    if (this._level == null) {
-                                        var513 = null;
-                                    } else {
-                                        var513 = this._level.map;
-                                    }
+                                    var var513: LevelMap = (this._level == null ? null : this._level.map);
                                     var var515: Int;
                                     var515 = cast(null, Int);
                                     var wid4: Int;
@@ -1176,12 +976,7 @@ class BossRushNPC extends en.inter.Npc {
                                         var var523: SpotFlags;
                                         var523 = var513.fastSpots[var518];
                                         if (var523 != null) {
-                                            var var527: Int;
-                                            if (var515 > 31) {
-                                                var527 = var523.high;
-                                            } else {
-                                                var527 = var523.low;
-                                            }
+                                            var var527: Int = (var515 > 31 ? var523.high : var523.low);
                                             var66 = var527 & 1 << var515 != 0;
                                         } else {
                                             var66 = false;
@@ -1206,12 +1001,7 @@ class BossRushNPC extends en.inter.Npc {
                             var var539: Int;
                             var539 = var36 + 1;
                             for (var540 in var189...var539) {
-                                var var542: LevelMap;
-                                if (this._level == null) {
-                                    var542 = null;
-                                } else {
-                                    var542 = this._level.map;
-                                }
+                                var var542: LevelMap = (this._level == null ? null : this._level.map);
                                 var var578: LevelMap;
                                 var var633: Bool;
                                 if (var540 >= 0 && var540 < var542.wid && var55 >= 0 && var55 < var542.hei) {
@@ -1281,12 +1071,7 @@ class BossRushNPC extends en.inter.Npc {
                                 }
                                 var var643: Bool;
                                 if (!var633) {
-                                    var var635: LevelMap;
-                                    if (this._level == null) {
-                                        var635 = null;
-                                    } else {
-                                        var635 = this._level.map;
-                                    }
+                                    var var635: LevelMap = (this._level == null ? null : this._level.map);
                                     var var637: Int;
                                     var637 = cast(null, Int);
                                     var wid7: Int;
@@ -1299,12 +1084,7 @@ class BossRushNPC extends en.inter.Npc {
                                         var var646: SpotFlags;
                                         var646 = var635.fastSpots[var640];
                                         if (var646 != null) {
-                                            var var650: Int;
-                                            if (var637 > 31) {
-                                                var650 = var646.high;
-                                            } else {
-                                                var650 = var646.low;
-                                            }
+                                            var var650: Int = (var637 > 31 ? var646.high : var646.low);
                                             var643 = var650 & 1 << var637 != 0;
                                         } else {
                                             var643 = false;
@@ -1337,12 +1117,7 @@ class BossRushNPC extends en.inter.Npc {
                     var662 = var175;
                     var var663: Int;
                     var663 = var188;
-                    var var67: ((Int, Int) -> Bool);
-                    if (false) {
-                        var67 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var67 = this.isPositionEmpty;
-                    }
+                    var var67: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var67(var158, var166) && var67(var175, var188)) {
                         var var667: Int;
                         var667 = var188 - var166;
@@ -1429,19 +1204,9 @@ class BossRushNPC extends en.inter.Npc {
         var var772: Bool;
         if (var152) {
             if (h._level != null) {
-                var var712: LevelMap;
-                if (h._level == null) {
-                    var712 = null;
-                } else {
-                    var712 = h._level.map;
-                }
+                var var712: LevelMap = (h._level == null ? null : h._level.map);
                 if (var712 != null) {
-                    var var715: LevelMap;
-                    if (h._level == null) {
-                        var715 = null;
-                    } else {
-                        var715 = h._level.map;
-                    }
+                    var var715: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx2: Int;
                     hCx2 = h.cx;
                     var var720: Int;
@@ -1452,12 +1217,7 @@ class BossRushNPC extends en.inter.Npc {
                     if (hCx2 < 0 || hCx2 >= var715.wid || var720 < 0 || var720 >= var715.hei || var715.collisions[hCx2 + var720 * var715.wid] & 1 != 0) {
                         var hYr: Float;
                         hYr = h.yr;
-                        var var740: LevelMap;
-                        if (h._level == null) {
-                            var740 = null;
-                        } else {
-                            var740 = h._level.map;
-                        }
+                        var var740: LevelMap = (h._level == null ? null : h._level.map);
                         var groundYr: Float;
                         groundYr = var740.getGroundYr(h.cx, h.cy, h.xr, h.yr);
                         if (hYr >= groundYr && h.dy == 0.0) {

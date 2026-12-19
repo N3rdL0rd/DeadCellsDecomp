@@ -148,12 +148,7 @@ class DeathArena extends BiomeDisp {
                 }
                 var lmap14: LevelMap;
                 lmap14 = this.lmap;
-                var var292: Int;
-                if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
-                    var292 = lmap14.decoGrid[cx + cy * lmap14.wid];
-                } else {
-                    var292 = 0;
-                }
+                var var292: Int = (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei ? lmap14.decoGrid[cx + cy * lmap14.wid] : 0);
                 var isLadder: Bool;
                 isLadder = var292 & 16384 != 0;
                 var lmap5: LevelMap;
@@ -175,12 +170,7 @@ class DeathArena extends BiomeDisp {
                 if (!var46 && !isLadder) {
                     var lmap6: LevelMap;
                     lmap6 = this.lmap;
-                    var var361: Int;
-                    if (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                        var361 = lmap6.decoGrid[cx + cy * lmap6.wid];
-                    } else {
-                        var361 = 0;
-                    }
+                    var var361: Int = (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + cy * lmap6.wid] : 0);
                     if (var361 & 16777216 == 0) {
                         var t: String;
                         t = "dirt";
@@ -191,12 +181,7 @@ class DeathArena extends BiomeDisp {
                         if (this.useStonePlatform) {
                             var lmap7: LevelMap;
                             lmap7 = this.lmap;
-                            var var379: Int;
-                            if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
-                                var379 = lmap7.decoGrid[cx + cy * lmap7.wid];
-                            } else {
-                                var379 = 0;
-                            }
+                            var var379: Int = (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid] : 0);
                             var47 = var379 & 1048576 != 0;
                         } else {
                             var47 = false;
@@ -253,12 +238,7 @@ class DeathArena extends BiomeDisp {
                             if (this.useStonePlatform) {
                                 var lmap19: LevelMap;
                                 lmap19 = this.lmap;
-                                var var548: Int;
-                                if (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei) {
-                                    var548 = lmap19.decoGrid[cx + cy * lmap19.wid];
-                                } else {
-                                    var548 = 0;
-                                }
+                                var var548: Int = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid] : 0);
                                 var55 = var548 & 1048576 == 0;
                             } else {
                                 var55 = true;

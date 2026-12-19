@@ -108,19 +108,9 @@ class Gift extends en.Interactive {
         super.colorBlink(16708028, cast 1, 0.25);
         var var22: Bool;
         if (this._level != null) {
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             if (var9 != null) {
-                var var32: LevelMap;
-                if (this._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = this._level.map;
-                }
+                var var32: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var36: Int;
@@ -131,12 +121,7 @@ class Gift extends en.Interactive {
                 if (cx2 < 0 || cx2 >= var32.wid || var36 < 0 || var36 >= var32.hei || var32.collisions[cx2 + var36 * var32.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var13: LevelMap;
-                    if (this._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = this._level.map;
-                    }
+                    var var13: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -203,23 +188,13 @@ class Gift extends en.Interactive {
         e.xr = this.xr;
         e.yr = this.yr;
         e.dy = -0.3;
-        var var38: Int;
-        if (this.lastAtkData != null) {
-            var38 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var38 = Std.random(2) * 2 - 1;
-        }
+        var var38: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
         var var45: Float = Math.random() * 0.2;
         e.dx = var38 * (0.2 + var45);
         var fx2: Fx = this._level.fx;
         var var52: Float = this.cx + this.xr;
         var var65: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var18: Null<Int>;
-        if (this.lastAtkData != null) {
-            var18 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var18 = 0;
-        }
+        var var18: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         fx2.giftExplosion(var52 * 24.0, var65, 15523809, 13640757, var18);
         var var20: Null<Float> = 0.15;
         var var21: Null<Float> = 0.3;

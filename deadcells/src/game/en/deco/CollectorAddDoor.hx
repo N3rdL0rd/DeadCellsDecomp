@@ -158,40 +158,20 @@ class CollectorAddDoor extends en.Deco {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsFront2.x = var4;
         hsFront2.posChanged = true;
-        var var15: Float;
-        if (this.spr != null) {
-            var15 = this.spr.y;
-        } else {
-            var15 = (this.cy + this.yr) * 24.0;
-        }
+        var var15: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsFront2.y = var15;
         var hsFront3: HSprite = this.hsFront;
         hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDarkDoor2: HSprite = this.hsDarkDoor;
         hsDarkDoor2.posChanged = true;
-        var var29: Float;
-        if (this.spr != null) {
-            var29 = this.spr.x;
-        } else {
-            var29 = (this.cx + this.xr) * 24.0;
-        }
+        var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsDarkDoor2.x = var29;
         hsDarkDoor2.posChanged = true;
-        var var38: Float;
-        if (this.spr != null) {
-            var38 = this.spr.y;
-        } else {
-            var38 = (this.cy + this.yr) * 24.0;
-        }
+        var var38: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsDarkDoor2.y = var38 + this.offY;
     }
 

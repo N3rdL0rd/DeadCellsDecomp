@@ -46,12 +46,7 @@ class Castle extends level.LevelStruct {
         var id: RoomNode = super.getId("end");
         super.createNode(null, "CastleExitLoot", null, null).set_parent(id);
         var userStory: tool.StoryManager = this.user.story;
-        var var165: Null<Int>;
-        if (userStory.counters.exists("killedDookuBeast")) {
-            var165 = userStory.counters.get("killedDookuBeast");
-        } else {
-            var165 = 0;
-        }
+        var var165: Null<Int> = (userStory.counters.exists("killedDookuBeast") ? userStory.counters.get("killedDookuBeast") : 0);
         if (var165 == 1) {
             var id2: RoomNode = super.getId("end");
             super.createExit("T_DookuArena", "CastleExitToDooku", null, null).set_parent(id2);
@@ -79,12 +74,7 @@ class Castle extends level.LevelStruct {
                 }
                 rooms.push(var55);
             }
-            var to: RoomNode;
-            if (rooms.length > 0) {
-                to = rooms[0];
-            } else {
-                to = this.rng.arraySplice((cast targets : Array<Dynamic>));
-            }
+            var to: RoomNode = (rooms.length > 0 ? rooms[0] : this.rng.arraySplice((cast targets : Array<Dynamic>)));
             targets.remove(to);
             var e: RoomNode;
             e = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);

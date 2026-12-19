@@ -366,16 +366,11 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public function shouldOneShot(a: tool.atk.AttackData): Bool {
-        var var10: Entity;
         var var12: Entity;
         var var14: Entity;
         var var5: en.Bullet;
         var trueSource: Entity;
-        if (a.carrier != null) {
-            var10 = a.carrier;
-        } else {
-            var10 = a.source;
-        }
+        var var10: Entity = (a.carrier != null ? a.carrier : a.source);
         if (var10 != null) {
             if (a.carrier != null) {
                 var12 = a.carrier;
@@ -488,12 +483,7 @@ class EtheralDoor extends en.inter.Door {
         }
         active.setPosCase(this.cx, this.cy, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var89: Int;
-            if (e == null) {
-                var89 = this.dir;
-            } else {
-                var89 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var89: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var29: Bool;
             if (var89 == this.lastHitDir) {
                 var var102: Float;
@@ -879,24 +869,14 @@ class EtheralDoor extends en.inter.Door {
         for (e in entities2) {
             if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && this.cy - chei < e.cy && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
-                    var var47: Int;
-                    if (e == null) {
-                        var47 = this.dir;
-                    } else {
-                        var47 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var47: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.lastHitDir = -var47;
                     this.onDie();
                     return;
                 }
                 var tDir: Int;
                 tDir = (e.dx == 0.0 ? (e.xr >= 0.5 ? 1 : -1) : (e.dx > 0.0 ? 1 : -1));
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
+                var var22: LevelMap = (this._level == null ? null : this._level.map);
                 var var68: Int;
                 var68 = e.cx + tDir;
                 var eCy: Int;
@@ -905,12 +885,7 @@ class EtheralDoor extends en.inter.Door {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var var88: Int;
                     var88 = e.cx - tDir;
                     var eCy2: Int;
@@ -920,12 +895,7 @@ class EtheralDoor extends en.inter.Door {
                         e.cx -= tDir;
                         var108 = (tDir == 1 ? 0.9 : 0.1);
                     } else {
-                        var var109: Int;
-                        if (e == null) {
-                            var109 = this.dir;
-                        } else {
-                            var109 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var109: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         this.lastHitDir = -var109;
                         this.onDie();
                         return;

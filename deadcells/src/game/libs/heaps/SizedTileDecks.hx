@@ -9,12 +9,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array<SizedTileDeck> {
     public static function fromGroup(slib: SpriteLib, k: String, px: Null<Float>, py: Null<Float>, rnd: ((Int) -> Int)): Array<SizedTileDeck> {
         var map: haxe.ds.IntMap<SizedTileDeck> = new haxe.ds.IntMap<SizedTileDeck>();
-        var group: LibGroup;
-        if (k == null) {
-            group = slib.currentGroup;
-        } else {
-            group = slib.groups.get(k);
-        }
+        var group: LibGroup = (k == null ? slib.currentGroup : slib.groups.get(k));
         if (group == null) {
             return ([] : Array<SizedTileDeck>);
         }

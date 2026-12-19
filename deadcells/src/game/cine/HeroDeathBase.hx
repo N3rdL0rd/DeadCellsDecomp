@@ -33,12 +33,7 @@ class HeroDeathBase extends GameCinematic {
         if (!lostBody) {
             pr.Game.ME.curLevel.viewport.track(this.corpse, null);
         }
-        var var84: Entity;
-        if (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob)) {
-            var84 = this.hero.lastAtkData.source;
-        } else {
-            var84 = null;
-        }
+        var var84: Entity = (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob) ? this.hero.lastAtkData.source : null);
         this.attacker = var84;
         if (this.attacker != null) {
             var attacker2: Entity = this.attacker;

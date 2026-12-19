@@ -128,19 +128,9 @@ class PureNail extends tool.Cooldown.Weapon {
         if (this.owner != null) {
             var owner2: en.Hero = this.owner;
             if (owner2._level != null) {
-                var var4: LevelMap;
-                if (owner2._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = owner2._level.map;
-                }
+                var var4: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 if (var4 != null) {
-                    var var27: LevelMap;
-                    if (owner2._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = owner2._level.map;
-                    }
+                    var var27: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var cx2: Int;
                     cx2 = owner2.cx;
                     var var29: Int;
@@ -151,12 +141,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[cx2 + var29 * var27.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner2.yr;
-                        var var10: LevelMap;
-                        if (owner2._level == null) {
-                            var10 = null;
-                        } else {
-                            var10 = owner2._level.map;
-                        }
+                        var var10: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var groundYr: Float;
                         groundYr = var10.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                         if (yr2 >= groundYr && owner2.dy == 0.0) {
@@ -204,12 +189,7 @@ class PureNail extends tool.Cooldown.Weapon {
     }
 
     public function checkLevelTrapsHit(): Void {
-        var area: tool.Area;
-        if (this.areas != null) {
-            area = this.areas[super.get_cycle()];
-        } else {
-            area = null;
-        }
+        var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 41441) : Array<en.LevelTrap>)) {
             var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
             curSkillInf = super.get_curSkillInf();
@@ -926,12 +906,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var760 = false;
                     } else {
-                        var var36: LevelMap;
-                        if (owner4._level == null) {
-                            var36 = null;
-                        } else {
-                            var36 = owner4._level.map;
-                        }
+                        var var36: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var eCx16: Int;
                         eCx16 = e.cx;
                         var eCy16: Int;
@@ -1002,12 +977,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             var50 = var803;
                             var var51: Int;
                             var51 = var816;
-                            var var819: LevelMap;
-                            if (owner4._level == null) {
-                                var819 = null;
-                            } else {
-                                var819 = owner4._level.map;
-                            }
+                            var var819: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var44: LevelMap;
                             var var857: Array<Int>;
                             var var858: Int;
@@ -1089,12 +1059,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             }
                             var var59: Bool;
                             if (!var57) {
-                                var var905: LevelMap;
-                                if (owner4._level == null) {
-                                    var905 = null;
-                                } else {
-                                    var905 = owner4._level.map;
-                                }
+                                var var905: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var907: Int;
                                 var907 = cast(null, Int);
                                 var wid7: Int;
@@ -1109,12 +1074,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                     var var60: SpotFlags;
                                     var60 = var905.fastSpots[var910];
                                     if (var60 != null) {
-                                        var var918: Int;
-                                        if (var907 > 31) {
-                                            var918 = var60.high;
-                                        } else {
-                                            var918 = var60.low;
-                                        }
+                                        var var918: Int = (var907 > 31 ? var60.high : var60.low);
                                         var59 = var918 & 1 << var907 != 0;
                                     } else {
                                         var59 = false;
@@ -1125,12 +1085,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             }
                             var var1034: Bool;
                             if (var59) {
-                                var var924: LevelMap;
-                                if (owner4._level == null) {
-                                    var924 = null;
-                                } else {
-                                    var924 = owner4._level.map;
-                                }
+                                var var924: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var55: LevelMap;
                                 var var965: Array<Int>;
                                 var var966: Int;
@@ -1212,12 +1167,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                 }
                                 var var62: Bool;
                                 if (!var61) {
-                                    var var1015: LevelMap;
-                                    if (owner4._level == null) {
-                                        var1015 = null;
-                                    } else {
-                                        var1015 = owner4._level.map;
-                                    }
+                                    var var1015: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var1017: Int;
                                     var1017 = cast(null, Int);
                                     var wid10: Int;
@@ -1232,12 +1182,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         var var1025: SpotFlags;
                                         var1025 = var1015.fastSpots[var1020];
                                         if (var1025 != null) {
-                                            var var1029: Int;
-                                            if (var1017 > 31) {
-                                                var1029 = var1025.high;
-                                            } else {
-                                                var1029 = var1025.low;
-                                            }
+                                            var var1029: Int = (var1017 > 31 ? var1025.high : var1025.low);
                                             var62 = var1029 & 1 << var1017 != 0;
                                         } else {
                                             var62 = false;
@@ -1297,12 +1242,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                     var var69: Int;
                                     var69 = var50 + 1;
                                     for (var1055 in var817...var69) {
-                                        var var1057: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1057 = null;
-                                        } else {
-                                            var1057 = owner4._level.map;
-                                        }
+                                        var var1057: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1090: LevelMap;
                                         var var1096: Array<Int>;
                                         var var1097: Int;
@@ -1384,12 +1324,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         }
                                         var var77: Bool;
                                         if (!var75) {
-                                            var var1144: LevelMap;
-                                            if (owner4._level == null) {
-                                                var1144 = null;
-                                            } else {
-                                                var1144 = owner4._level.map;
-                                            }
+                                            var var1144: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                             var var1146: Int;
                                             var1146 = cast(null, Int);
                                             var wid12: Int;
@@ -1404,12 +1339,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                 var var1154: SpotFlags;
                                                 var1154 = var1144.fastSpots[var1149];
                                                 if (var1154 != null) {
-                                                    var var1158: Int;
-                                                    if (var1146 > 31) {
-                                                        var1158 = var1154.high;
-                                                    } else {
-                                                        var1158 = var1154.low;
-                                                    }
+                                                    var var1158: Int = (var1146 > 31 ? var1154.high : var1154.low);
                                                     var77 = var1158 & 1 << var1146 != 0;
                                                 } else {
                                                     var77 = false;
@@ -1434,12 +1364,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                     var var1170: Int;
                                     var1170 = var50 + 1;
                                     for (var1171 in var817...var1170) {
-                                        var var1173: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1173 = null;
-                                        } else {
-                                            var1173 = owner4._level.map;
-                                        }
+                                        var var1173: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1209: LevelMap;
                                         var var1215: Array<Int>;
                                         var var1216: Int;
@@ -1521,12 +1446,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                         }
                                         var var1274: Bool;
                                         if (!var1264) {
-                                            var var1266: LevelMap;
-                                            if (owner4._level == null) {
-                                                var1266 = null;
-                                            } else {
-                                                var1266 = owner4._level.map;
-                                            }
+                                            var var1266: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                             var var1268: Int;
                                             var1268 = cast(null, Int);
                                             var wid15: Int;
@@ -1541,12 +1461,7 @@ class PureNail extends tool.Cooldown.Weapon {
                                                 var var1277: SpotFlags;
                                                 var1277 = var1266.fastSpots[var1271];
                                                 if (var1277 != null) {
-                                                    var var1281: Int;
-                                                    if (var1268 > 31) {
-                                                        var1281 = var1277.high;
-                                                    } else {
-                                                        var1281 = var1277.low;
-                                                    }
+                                                    var var1281: Int = (var1268 > 31 ? var1277.high : var1277.low);
                                                     var1274 = var1281 & 1 << var1268 != 0;
                                                 } else {
                                                     var1274 = false;
@@ -1579,12 +1494,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             var1293 = var803;
                             var var1294: Int;
                             var1294 = var816;
-                            var var78: ((Int, Int) -> Bool);
-                            if (throughOneWays) {
-                                var78 = owner4.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var78 = owner4.isPositionEmpty;
-                            }
+                            var var78: ((Int, Int) -> Bool) = (throughOneWays ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                             if (var78(var781, var794) && var78(var803, var816)) {
                                 var var1298: Int;
                                 var1298 = var816 - var794;
@@ -1731,12 +1641,7 @@ class PureNail extends tool.Cooldown.Weapon {
         var var32: Bool;
         var var183: Bool;
         var sfx: hxd.res.Sound;
-        var area: tool.Area;
-        if (this.areas != null) {
-            area = this.areas[super.get_cycle()];
-        } else {
-            area = null;
-        }
+        var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         var var42: Int = Type.enumIndex(this.currentNailAttackType);
         switch (var42) {
             case 0:
@@ -1834,12 +1739,7 @@ class PureNail extends tool.Cooldown.Weapon {
 
     public override function canHit(e: Entity, area: tool.Area): Bool {
         if (area == null) {
-            var var3: tool.Area;
-            if (this.areas != null) {
-                var3 = this.areas[super.get_cycle()];
-            } else {
-                var3 = null;
-            }
+            var var3: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             area = var3;
         }
         var throughOneWays: Bool = cast(super.get_curSkillInf().props.limit, Float) > 0.0;
@@ -2100,12 +2000,7 @@ class PureNail extends tool.Cooldown.Weapon {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var747 = false;
             } else {
-                var var33: LevelMap;
-                if (owner3._level == null) {
-                    var33 = null;
-                } else {
-                    var33 = owner3._level.map;
-                }
+                var var33: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy2: Int;
@@ -2130,12 +2025,7 @@ class PureNail extends tool.Cooldown.Weapon {
             var var45: Int = var782;
             var var46: Int = var791;
             var var47: Int = var804;
-            var var807: LevelMap;
-            if (owner3._level == null) {
-                var807 = null;
-            } else {
-                var807 = owner3._level.map;
-            }
+            var var807: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var var41: LevelMap;
             var var53: Bool;
             if (var769 >= 0 && var769 < var807.wid && var782 >= 0 && var782 < var807.hei) {
@@ -2191,12 +2081,7 @@ class PureNail extends tool.Cooldown.Weapon {
             }
             var var55: Bool;
             if (!var53) {
-                var var893: LevelMap;
-                if (owner3._level == null) {
-                    var893 = null;
-                } else {
-                    var893 = owner3._level.map;
-                }
+                var var893: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var895: Int;
                 var895 = cast(var37, Int);
                 var var898: Int;
@@ -2207,12 +2092,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     var var56: SpotFlags;
                     var56 = var893.fastSpots[var898];
                     if (var56 != null) {
-                        var var906: Int;
-                        if (var895 > 31) {
-                            var906 = var56.high;
-                        } else {
-                            var906 = var56.low;
-                        }
+                        var var906: Int = (var895 > 31 ? var56.high : var56.low);
                         var55 = var906 & 1 << var895 != 0;
                     } else {
                         var55 = false;
@@ -2223,12 +2103,7 @@ class PureNail extends tool.Cooldown.Weapon {
             }
             var var1022: Bool;
             if (var55) {
-                var var912: LevelMap;
-                if (owner3._level == null) {
-                    var912 = null;
-                } else {
-                    var912 = owner3._level.map;
-                }
+                var var912: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var51: LevelMap;
                 var var57: Bool;
                 if (var791 >= 0 && var791 < var912.wid && var804 >= 0 && var804 < var912.hei) {
@@ -2284,12 +2159,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 }
                 var var58: Bool;
                 if (!var57) {
-                    var var1003: LevelMap;
-                    if (owner3._level == null) {
-                        var1003 = null;
-                    } else {
-                        var1003 = owner3._level.map;
-                    }
+                    var var1003: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var1005: Int;
                     var1005 = cast(var37, Int);
                     var var1008: Int;
@@ -2300,12 +2170,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         var var1013: SpotFlags;
                         var1013 = var1003.fastSpots[var1008];
                         if (var1013 != null) {
-                            var var1017: Int;
-                            if (var1005 > 31) {
-                                var1017 = var1013.high;
-                            } else {
-                                var1017 = var1013.low;
-                            }
+                            var var1017: Int = (var1005 > 31 ? var1013.high : var1013.low);
                             var58 = var1017 & 1 << var1005 != 0;
                         } else {
                             var58 = false;
@@ -2353,12 +2218,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var65: Int;
                 var65 = var46 + 1;
                 for (var1043 in var805...var65) {
-                    var var1045: LevelMap;
-                    if (var726._level == null) {
-                        var1045 = null;
-                    } else {
-                        var1045 = var726._level.map;
-                    }
+                    var var1045: LevelMap = (var726._level == null ? null : var726._level.map);
                     var var1078: LevelMap;
                     var var1084: Array<Int>;
                     var var1085: Int;
@@ -2440,12 +2300,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     }
                     var var73: Bool;
                     if (!var71) {
-                        var var1132: LevelMap;
-                        if (var726._level == null) {
-                            var1132 = null;
-                        } else {
-                            var1132 = var726._level.map;
-                        }
+                        var var1132: LevelMap = (var726._level == null ? null : var726._level.map);
                         var var1134: Int;
                         var1134 = cast(var37, Int);
                         var wid4: Int;
@@ -2460,12 +2315,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             var var1142: SpotFlags;
                             var1142 = var1132.fastSpots[var1137];
                             if (var1142 != null) {
-                                var var1146: Int;
-                                if (var1134 > 31) {
-                                    var1146 = var1142.high;
-                                } else {
-                                    var1146 = var1142.low;
-                                }
+                                var var1146: Int = (var1134 > 31 ? var1142.high : var1142.low);
                                 var73 = var1146 & 1 << var1134 != 0;
                             } else {
                                 var73 = false;
@@ -2490,12 +2340,7 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var1158: Int;
                 var1158 = var46 + 1;
                 for (var1159 in var805...var1158) {
-                    var var1161: LevelMap;
-                    if (var726._level == null) {
-                        var1161 = null;
-                    } else {
-                        var1161 = var726._level.map;
-                    }
+                    var var1161: LevelMap = (var726._level == null ? null : var726._level.map);
                     var var1197: LevelMap;
                     var var1203: Array<Int>;
                     var var1204: Int;
@@ -2577,12 +2422,7 @@ class PureNail extends tool.Cooldown.Weapon {
                     }
                     var var1262: Bool;
                     if (!var1252) {
-                        var var1254: LevelMap;
-                        if (var726._level == null) {
-                            var1254 = null;
-                        } else {
-                            var1254 = var726._level.map;
-                        }
+                        var var1254: LevelMap = (var726._level == null ? null : var726._level.map);
                         var var1256: Int;
                         var1256 = cast(var37, Int);
                         var wid7: Int;
@@ -2597,12 +2437,7 @@ class PureNail extends tool.Cooldown.Weapon {
                             var var1265: SpotFlags;
                             var1265 = var1254.fastSpots[var1259];
                             if (var1265 != null) {
-                                var var1269: Int;
-                                if (var1256 > 31) {
-                                    var1269 = var1265.high;
-                                } else {
-                                    var1269 = var1265.low;
-                                }
+                                var var1269: Int = (var1256 > 31 ? var1265.high : var1265.low);
                                 var1262 = var1269 & 1 << var1256 != 0;
                             } else {
                                 var1262 = false;
@@ -2630,12 +2465,7 @@ class PureNail extends tool.Cooldown.Weapon {
         var var1280: Int = var782;
         var var1281: Int = var791;
         var var1282: Int = var804;
-        var var74: ((Int, Int) -> Bool);
-        if (throughOneWays) {
-            var74 = owner3.isPositionEmptyWithoutOneWay;
-        } else {
-            var74 = owner3.isPositionEmpty;
-        }
+        var var74: ((Int, Int) -> Bool) = (throughOneWays ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
         var var1287: Int;
         var var1289: Int;
         if (var74(var769, var782) && var74(var791, var804)) {
@@ -2716,19 +2546,9 @@ class PureNail extends tool.Cooldown.Weapon {
             case 0:
                 var owner2: en.Hero = this.owner;
                 if (owner2._level != null) {
-                    var var10: LevelMap;
-                    if (owner2._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = owner2._level.map;
-                    }
+                    var var10: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     if (var10 != null) {
-                        var var52: LevelMap;
-                        if (owner2._level == null) {
-                            var52 = null;
-                        } else {
-                            var52 = owner2._level.map;
-                        }
+                        var var52: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var cx2: Int;
                         cx2 = owner2.cx;
                         var var55: Int;
@@ -2739,12 +2559,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         if (cx2 < 0 || cx2 >= var52.wid || var55 < 0 || var55 >= var52.hei || var52.collisions[cx2 + var55 * var52.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = owner2.yr;
-                            var var15: LevelMap;
-                            if (owner2._level == null) {
-                                var15 = null;
-                            } else {
-                                var15 = owner2._level.map;
-                            }
+                            var var15: LevelMap = (owner2._level == null ? null : owner2._level.map);
                             var groundYr: Float;
                             groundYr = var15.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                             if (yr2 >= groundYr && owner2.dy == 0.0) {
@@ -2795,19 +2610,9 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var108: String = "" + cinf.animId + "_";
                 var owner3: en.Hero = this.owner;
                 if (owner3._level != null) {
-                    var var112: LevelMap;
-                    if (owner3._level == null) {
-                        var112 = null;
-                    } else {
-                        var112 = owner3._level.map;
-                    }
+                    var var112: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     if (var112 != null) {
-                        var var115: LevelMap;
-                        if (owner3._level == null) {
-                            var115 = null;
-                        } else {
-                            var115 = owner3._level.map;
-                        }
+                        var var115: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var cx3: Int;
                         cx3 = owner3.cx;
                         var var120: Int;
@@ -2818,12 +2623,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         if (cx3 < 0 || cx3 >= var115.wid || var120 < 0 || var120 >= var115.hei || var115.collisions[cx3 + var120 * var115.wid] & 1 != 0) {
                             var yr3: Float;
                             yr3 = owner3.yr;
-                            var var140: LevelMap;
-                            if (owner3._level == null) {
-                                var140 = null;
-                            } else {
-                                var140 = owner3._level.map;
-                            }
+                            var var140: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var groundYr2: Float;
                             groundYr2 = var140.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                             if (yr3 >= groundYr2 && owner3.dy == 0.0) {
@@ -3328,19 +3128,9 @@ class PureNail extends tool.Cooldown.Weapon {
                 owner2 = this.owner;
                 var var28: Bool;
                 if (owner2._level != null) {
-                    var var15: LevelMap;
-                    if (owner2._level == null) {
-                        var15 = null;
-                    } else {
-                        var15 = owner2._level.map;
-                    }
+                    var var15: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     if (var15 != null) {
-                        var var34: LevelMap;
-                        if (owner2._level == null) {
-                            var34 = null;
-                        } else {
-                            var34 = owner2._level.map;
-                        }
+                        var var34: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var cx2: Int;
                         cx2 = owner2.cx;
                         var var36: Int;
@@ -3351,12 +3141,7 @@ class PureNail extends tool.Cooldown.Weapon {
                         if (cx2 < 0 || cx2 >= var34.wid || var36 < 0 || var36 >= var34.hei || var34.collisions[cx2 + var36 * var34.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = owner2.yr;
-                            var var20: LevelMap;
-                            if (owner2._level == null) {
-                                var20 = null;
-                            } else {
-                                var20 = owner2._level.map;
-                            }
+                            var var20: LevelMap = (owner2._level == null ? null : owner2._level.map);
                             var groundYr: Float;
                             groundYr = var20.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                             if (yr2 >= groundYr && owner2.dy == 0.0) {

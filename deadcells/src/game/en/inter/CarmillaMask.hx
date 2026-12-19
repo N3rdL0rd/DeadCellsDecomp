@@ -146,28 +146,13 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(() -> __anon_23448(__ClosureCtx_9656.Ctx(h, gc)), 0, null);
         gc.cm.__add(function() {}, 0, "anim1");
-        var var40: User;
-        if (this._level == null) {
-            var40 = null;
-        } else {
-            var40 = this._level.game.user;
-        }
+        var var40: User = (this._level == null ? null : this._level.game.user);
         var hasRevealedItem2: Bool = var40.itemMeta.hasRevealedItem("Simon");
         if (!hasRevealedItem2) {
-            var var154: User;
-            if (this._level == null) {
-                var154 = null;
-            } else {
-                var154 = this._level.game.user;
-            }
+            var var154: User = (this._level == null ? null : this._level.game.user);
             if (!var154.itemMeta.hasUnlockedItem("Simon")) {
                 gc.cm.__add(function() {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.itemMeta.revealItem("Simon", true);
     }, 0, null);
                 gc.cm.__add(() -> this._level.game.log.blueprint("Simon", "Always", true, false), 0, null);
@@ -242,20 +227,10 @@ class CarmillaMask extends en.Interactive {
             bloodPivot3.isUndefined = false;
             blood.setFrame(blood.group.frames.length - 1);
             blood.posChanged = true;
-            var var86: Float;
-            if (this.spr != null) {
-                var86 = this.spr.x;
-            } else {
-                var86 = (this.cx + this.xr) * 24.0;
-            }
+            var var86: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             blood.x = var86;
             blood.posChanged = true;
-            var var94: Float;
-            if (this.spr != null) {
-                var94 = this.spr.y;
-            } else {
-                var94 = (this.cy + this.yr) * 24.0;
-            }
+            var var94: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             blood.y = var94;
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
             this.startBloodLoop(loreAtlas);
@@ -314,20 +289,10 @@ class CarmillaMask extends en.Interactive {
         bloodPivot3.isUndefined = false;
         blood.get_anim().stack[0].speed = 0.1;
         blood.posChanged = true;
-        var var80: Float;
-        if (this.spr != null) {
-            var80 = this.spr.x;
-        } else {
-            var80 = (this.cx + this.xr) * 24.0;
-        }
+        var var80: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         blood.x = var80;
         blood.posChanged = true;
-        var var88: Float;
-        if (this.spr != null) {
-            var88 = this.spr.y;
-        } else {
-            var88 = (this.cy + this.yr) * 24.0;
-        }
+        var var88: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         blood.y = var88;
         this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
     }
@@ -387,18 +352,8 @@ class CarmillaMask extends en.Interactive {
     }
 
     public static function __anon_23438(blood: __ClosureCtx_9654): Void {
-        var var1: Float;
-        if ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null) {
-            var1 = (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.x;
-        } else {
-            var1 = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cx + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).xr) * 24.0;
-        }
-        var var20: Float;
-        if ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null) {
-            var20 = (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.y;
-        } else {
-            var20 = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cy + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).yr) * 24.0;
-        }
+        var var1: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.x : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cx + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).xr) * 24.0);
+        var var20: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.y : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cy + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).yr) * 24.0);
         (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).posChanged = true;
         (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).x = var1;
         (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).posChanged = true;

@@ -127,15 +127,10 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Bonne chance... NYAH AH AH AH AH AH AH", null), 12589080, null, null), 0, null);
         gc.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 500.0);
@@ -151,23 +146,13 @@ class ChallengeGuy extends en.inter.Npc {
 
     public function onComplete(): Void {
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
-        var var8: User;
-        if (this._level == null) {
-            var8 = null;
-        } else {
-            var8 = this._level.game.user;
-        }
+        var var8: User = (this._level == null ? null : this._level.game.user);
         var8.story.incNpcProgress(this.npcId);
         var tw2: Tweenie = this.tw;
         var var12: (Void -> Float) = () -> this.sprAlpha;
         var var14: ((Float) -> Void) = (_setV) -> this.set_sprAlpha(_setV);
         var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, null, 0.0, 300.0);
-        var var30: User;
-        if (this._level == null) {
-            var30 = null;
-        } else {
-            var30 = this._level.game.user;
-        }
+        var var30: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var30.story.getNpcProgress(this.npcId), Int);
         super.closeAllSays();
         super.stopTalking();
@@ -200,12 +185,7 @@ class ChallengeGuy extends en.inter.Npc {
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var22 = false;
             } else {
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
@@ -232,12 +212,7 @@ class ChallengeGuy extends en.inter.Npc {
                     var33 = var144;
                     var var34: Int;
                     var34 = var157;
-                    var var160: LevelMap;
-                    if (this._level == null) {
-                        var160 = null;
-                    } else {
-                        var160 = this._level.map;
-                    }
+                    var var160: LevelMap = (this._level == null ? null : this._level.map);
                     var var25: LevelMap;
                     var var40: Bool;
                     if (var127 >= 0 && var127 < var160.wid && var135 >= 0 && var135 < var160.hei) {
@@ -293,12 +268,7 @@ class ChallengeGuy extends en.inter.Npc {
                     }
                     var var43: Bool;
                     if (!var40) {
-                        var var246: LevelMap;
-                        if (this._level == null) {
-                            var246 = null;
-                        } else {
-                            var246 = this._level.map;
-                        }
+                        var var246: LevelMap = (this._level == null ? null : this._level.map);
                         var var248: Int;
                         var248 = cast(null, Int);
                         var var251: Int;
@@ -309,12 +279,7 @@ class ChallengeGuy extends en.inter.Npc {
                             var var44: SpotFlags;
                             var44 = var246.fastSpots[var251];
                             if (var44 != null) {
-                                var var256: Int;
-                                if (var248 > 31) {
-                                    var256 = var44.high;
-                                } else {
-                                    var256 = var44.low;
-                                }
+                                var var256: Int = (var248 > 31 ? var44.high : var44.low);
                                 var43 = var256 & 1 << var248 != 0;
                             } else {
                                 var43 = false;
@@ -325,12 +290,7 @@ class ChallengeGuy extends en.inter.Npc {
                     }
                     var var372: Bool;
                     if (var43) {
-                        var var262: LevelMap;
-                        if (this._level == null) {
-                            var262 = null;
-                        } else {
-                            var262 = this._level.map;
-                        }
+                        var var262: LevelMap = (this._level == null ? null : this._level.map);
                         var var38: LevelMap;
                         var var47: Bool;
                         if (var144 >= 0 && var144 < var262.wid && var157 >= 0 && var157 < var262.hei) {
@@ -386,12 +346,7 @@ class ChallengeGuy extends en.inter.Npc {
                         }
                         var var48: Bool;
                         if (!var47) {
-                            var var353: LevelMap;
-                            if (this._level == null) {
-                                var353 = null;
-                            } else {
-                                var353 = this._level.map;
-                            }
+                            var var353: LevelMap = (this._level == null ? null : this._level.map);
                             var var355: Int;
                             var355 = cast(null, Int);
                             var var358: Int;
@@ -402,12 +357,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 var var363: SpotFlags;
                                 var363 = var353.fastSpots[var358];
                                 if (var363 != null) {
-                                    var var367: Int;
-                                    if (var355 > 31) {
-                                        var367 = var363.high;
-                                    } else {
-                                        var367 = var363.low;
-                                    }
+                                    var var367: Int = (var355 > 31 ? var363.high : var363.low);
                                     var48 = var367 & 1 << var355 != 0;
                                 } else {
                                     var48 = false;
@@ -467,12 +417,7 @@ class ChallengeGuy extends en.inter.Npc {
                             var var55: Int;
                             var55 = var33 + 1;
                             for (var393 in var158...var55) {
-                                var var395: LevelMap;
-                                if (this._level == null) {
-                                    var395 = null;
-                                } else {
-                                    var395 = this._level.map;
-                                }
+                                var var395: LevelMap = (this._level == null ? null : this._level.map);
                                 var var428: LevelMap;
                                 var var61: Bool;
                                 if (var52 >= 0 && var52 < var395.wid && var393 >= 0 && var393 < var395.hei) {
@@ -542,12 +487,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                                 var var63: Bool;
                                 if (!var61) {
-                                    var var482: LevelMap;
-                                    if (this._level == null) {
-                                        var482 = null;
-                                    } else {
-                                        var482 = this._level.map;
-                                    }
+                                    var var482: LevelMap = (this._level == null ? null : this._level.map);
                                     var var484: Int;
                                     var484 = cast(null, Int);
                                     var wid4: Int;
@@ -560,12 +500,7 @@ class ChallengeGuy extends en.inter.Npc {
                                         var var492: SpotFlags;
                                         var492 = var482.fastSpots[var487];
                                         if (var492 != null) {
-                                            var var496: Int;
-                                            if (var484 > 31) {
-                                                var496 = var492.high;
-                                            } else {
-                                                var496 = var492.low;
-                                            }
+                                            var var496: Int = (var484 > 31 ? var492.high : var492.low);
                                             var63 = var496 & 1 << var484 != 0;
                                         } else {
                                             var63 = false;
@@ -590,12 +525,7 @@ class ChallengeGuy extends en.inter.Npc {
                             var var508: Int;
                             var508 = var33 + 1;
                             for (var509 in var158...var508) {
-                                var var511: LevelMap;
-                                if (this._level == null) {
-                                    var511 = null;
-                                } else {
-                                    var511 = this._level.map;
-                                }
+                                var var511: LevelMap = (this._level == null ? null : this._level.map);
                                 var var547: LevelMap;
                                 var var602: Bool;
                                 if (var509 >= 0 && var509 < var511.wid && var52 >= 0 && var52 < var511.hei) {
@@ -665,12 +595,7 @@ class ChallengeGuy extends en.inter.Npc {
                                 }
                                 var var612: Bool;
                                 if (!var602) {
-                                    var var604: LevelMap;
-                                    if (this._level == null) {
-                                        var604 = null;
-                                    } else {
-                                        var604 = this._level.map;
-                                    }
+                                    var var604: LevelMap = (this._level == null ? null : this._level.map);
                                     var var606: Int;
                                     var606 = cast(null, Int);
                                     var wid7: Int;
@@ -683,12 +608,7 @@ class ChallengeGuy extends en.inter.Npc {
                                         var var615: SpotFlags;
                                         var615 = var604.fastSpots[var609];
                                         if (var615 != null) {
-                                            var var619: Int;
-                                            if (var606 > 31) {
-                                                var619 = var615.high;
-                                            } else {
-                                                var619 = var615.low;
-                                            }
+                                            var var619: Int = (var606 > 31 ? var615.high : var615.low);
                                             var612 = var619 & 1 << var606 != 0;
                                         } else {
                                             var612 = false;
@@ -721,12 +641,7 @@ class ChallengeGuy extends en.inter.Npc {
                     var631 = var144;
                     var var632: Int;
                     var632 = var157;
-                    var var64: ((Int, Int) -> Bool);
-                    if (false) {
-                        var64 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var64 = this.isPositionEmpty;
-                    }
+                    var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var64(var127, var135) && var64(var144, var157)) {
                         var var636: Int;
                         var636 = var157 - var135;
@@ -813,19 +728,9 @@ class ChallengeGuy extends en.inter.Npc {
         var var741: Bool;
         if (var121) {
             if (h._level != null) {
-                var var681: LevelMap;
-                if (h._level == null) {
-                    var681 = null;
-                } else {
-                    var681 = h._level.map;
-                }
+                var var681: LevelMap = (h._level == null ? null : h._level.map);
                 if (var681 != null) {
-                    var var684: LevelMap;
-                    if (h._level == null) {
-                        var684 = null;
-                    } else {
-                        var684 = h._level.map;
-                    }
+                    var var684: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx2: Int;
                     hCx2 = h.cx;
                     var var689: Int;
@@ -836,12 +741,7 @@ class ChallengeGuy extends en.inter.Npc {
                     if (hCx2 < 0 || hCx2 >= var684.wid || var689 < 0 || var689 >= var684.hei || var684.collisions[hCx2 + var689 * var684.wid] & 1 != 0) {
                         var hYr: Float;
                         hYr = h.yr;
-                        var var709: LevelMap;
-                        if (h._level == null) {
-                            var709 = null;
-                        } else {
-                            var709 = h._level.map;
-                        }
+                        var var709: LevelMap = (h._level == null ? null : h._level.map);
                         var groundYr: Float;
                         groundYr = var709.getGroundYr(h.cx, h.cy, h.xr, h.yr);
                         if (hYr >= groundYr && h.dy == 0.0) {
@@ -941,27 +841,12 @@ class ChallengeGuy extends en.inter.Npc {
         if (!glowSpr4.destroyed && glowSpr4.lib != null && glowSpr4.groupName != null) {
             var lib3: SpriteLib = glowSpr4.lib;
             var groupName2: String = glowSpr4.groupName;
-            var var64: LibGroup;
-            if (groupName2 == null) {
-                var64 = lib3.currentGroup;
-            } else {
-                var64 = lib3.groups.get(groupName2);
-            }
+            var var64: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             glowSpr4.group = var64;
             var lib2: SpriteLib = glowSpr4.lib;
             var groupName3: String = glowSpr4.groupName;
-            var var66: LibGroup;
-            if (groupName3 == null) {
-                var66 = lib2.currentGroup;
-            } else {
-                var66 = lib2.groups.get(groupName3);
-            }
-            var var69: FrameData;
-            if (var66 == null) {
-                var69 = null;
-            } else {
-                var69 = var66.frames[sprFrame];
-            }
+            var var66: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var69: FrameData = (var66 == null ? null : var66.frames[sprFrame]);
             glowSpr4.frameData = var69;
             if (glowSpr4.frameData == null) {
                 throw 'Unknown frame: ${glowSpr4.groupName}($sprFrame)';
@@ -993,12 +878,7 @@ class ChallengeGuy extends en.inter.Npc {
     public static function __anon_25410(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
         var var7: ((Float) -> Void);
         var7 = var6;
@@ -1031,12 +911,7 @@ class ChallengeGuy extends en.inter.Npc {
     public static function __anon_25431(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
         var var7: ((Float) -> Void);
         var7 = var6;
@@ -1054,12 +929,7 @@ class ChallengeGuy extends en.inter.Npc {
     public static function __anon_25440(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
         var var7: ((Float) -> Void);
         var7 = var6;
@@ -1085,12 +955,7 @@ class ChallengeGuy extends en.inter.Npc {
     public static function __anon_25455(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
         var var7: ((Float) -> Void);
         var7 = var6;
@@ -1108,12 +973,7 @@ class ChallengeGuy extends en.inter.Npc {
     public static function __anon_25464(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
         var var7: ((Float) -> Void);
         var7 = var6;

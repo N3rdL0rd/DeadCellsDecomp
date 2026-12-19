@@ -36,12 +36,7 @@ class PopText extends Process {
             default: 15.0;
         }
         var var29: (Void -> Dynamic) = () -> this.text.x;
-        var var58: (Void -> Float);
-        if (var29 == null) {
-            var58 = null;
-        } else {
-            var58 = () -> cast(var29(), Float);
-        }
+        var var58: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
         var var30: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
@@ -55,12 +50,7 @@ class PopText extends Process {
         var random2: Int = Std.random(11);
         var var72: Float = this.get_pixelScale() * (25 + random2);
         var var73: (Void -> Dynamic) = () -> this.text.y;
-        var var74: (Void -> Float);
-        if (var73 == null) {
-            var74 = null;
-        } else {
-            var74 = () -> cast(var73(), Float);
-        }
+        var var74: (Void -> Float) = (var73 == null ? null : () -> cast(var73(), Float));
         var var75: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
@@ -71,12 +61,7 @@ class PopText extends Process {
         _tween = Tweenie.inlineL357(tw3, var74, var76, null, textY - Std.int(var72), 200.0);
         var tw4: Tweenie = this.tw;
         var var85: (Void -> Dynamic) = () -> this.text.alpha;
-        var var86: (Void -> Float);
-        if (var85 == null) {
-            var86 = null;
-        } else {
-            var86 = () -> cast(var85(), Float);
-        }
+        var var86: (Void -> Float) = (var85 == null ? null : () -> cast(var85(), Float));
         var var87: ((Dynamic) -> Void) = (_setV) -> this.text.alpha = cast(_setV, Float);
         var var88: ((Float) -> Void);
         var88 = var87;

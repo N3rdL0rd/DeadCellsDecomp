@@ -507,12 +507,7 @@ class Prison extends BiomeDisp {
         if (r == null) {
             return;
         }
-        var d: { var space: Int; var tile: String; };
-        if (r.rType == "Boss") {
-            d = { tile: "alcovePillar", space: 8 };
-        } else {
-            d = this.rng.arrayPick((cast this.bigDoorTiles : Array<Dynamic>));
-        }
+        var d: { var space: Int; var tile: String; } = (r.rType == "Boss" ? { tile: "alcovePillar", space: 8 } : this.rng.arrayPick((cast this.bigDoorTiles : Array<Dynamic>)));
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
             return;
@@ -947,12 +942,7 @@ class Prison extends BiomeDisp {
                     var var17: SpotFlags;
                     var17 = lmap2.fastSpots[var9];
                     if (var17 != null) {
-                        var var39: Int;
-                        if (31 < 5) {
-                            var39 = var17.high;
-                        } else {
-                            var39 = var17.low;
-                        }
+                        var var39: Int = (31 < 5 ? var17.high : var17.low);
                         var16 = var39 & 1 << 5 != 0;
                     } else {
                         var16 = false;

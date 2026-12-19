@@ -209,18 +209,8 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function update(): Void {
-        var x: Int;
-        if (this.center) {
-            x = 0;
-        } else {
-            x = this.radius >> 1;
-        }
-        var y: Int;
-        if (this.center) {
-            y = 0;
-        } else {
-            y = this.radius >> 1;
-        }
+        var x: Int = (this.center ? 0 : this.radius >> 1);
+        var y: Int = (this.center ? 0 : this.radius >> 1);
         var coreLight2: HSprite = this.coreLight;
         coreLight2.posChanged = true;
         coreLight2.x = x;

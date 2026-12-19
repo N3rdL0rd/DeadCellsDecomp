@@ -187,12 +187,7 @@ class ThrowingAxeEntity extends Entity {
     public function updateStatus(): Void {
         this.lastCx = this.cx;
         this.lastCy = this.cy;
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var hardColl: Bool;
@@ -231,22 +226,12 @@ class ThrowingAxeEntity extends Entity {
                 var125 = this.cx;
                 var var126: Int;
                 var126 = this.cy;
-                var var8: LevelMap;
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
+                var var8: LevelMap = (this._level == null ? null : this._level.map);
                 var var130: Bool;
                 if (var8 == null) {
                     var130 = true;
                 } else {
-                    var var132: LevelMap;
-                    if (this._level == null) {
-                        var132 = null;
-                    } else {
-                        var132 = this._level.map;
-                    }
+                    var var132: LevelMap = (this._level == null ? null : this._level.map);
                     var var20: LevelMap;
                     var var23: Bool;
                     if (var123 >= 0 && var123 < var132.wid && var124 >= 0 && var124 < var132.hei) {
@@ -294,12 +279,7 @@ class ThrowingAxeEntity extends Entity {
                     }
                     if (!var23) {
                         if (null != null) {
-                            var var219: LevelMap;
-                            if (this._level == null) {
-                                var219 = null;
-                            } else {
-                                var219 = this._level.map;
-                            }
+                            var var219: LevelMap = (this._level == null ? null : this._level.map);
                             var var221: Int;
                             var221 = cast(null, Int);
                             var var224: Int;
@@ -311,12 +291,7 @@ class ThrowingAxeEntity extends Entity {
                                 var26 = var219.fastSpots[var224];
                                 var var235: Bool;
                                 if (var26 != null) {
-                                    var var230: Int;
-                                    if (var221 > 31) {
-                                        var230 = var26.high;
-                                    } else {
-                                        var230 = var26.low;
-                                    }
+                                    var var230: Int = (var221 > 31 ? var26.high : var26.low);
                                     var235 = var230 & 1 << var221 != 0;
                                 } else {
                                     var235 = false;
@@ -332,22 +307,12 @@ class ThrowingAxeEntity extends Entity {
                 }
                 var var360: Bool;
                 if (var130) {
-                    var var239: LevelMap;
-                    if (this._level == null) {
-                        var239 = null;
-                    } else {
-                        var239 = this._level.map;
-                    }
+                    var var239: LevelMap = (this._level == null ? null : this._level.map);
                     var var242: Bool;
                     if (var239 == null) {
                         var242 = true;
                     } else {
-                        var var244: LevelMap;
-                        if (this._level == null) {
-                            var244 = null;
-                        } else {
-                            var244 = this._level.map;
-                        }
+                        var var244: LevelMap = (this._level == null ? null : this._level.map);
                         var var280: LevelMap;
                         var var29: Bool;
                         if (var125 >= 0 && var125 < var244.wid && var126 >= 0 && var126 < var244.hei) {
@@ -395,12 +360,7 @@ class ThrowingAxeEntity extends Entity {
                         }
                         if (!var29) {
                             if (null != null) {
-                                var var336: LevelMap;
-                                if (this._level == null) {
-                                    var336 = null;
-                                } else {
-                                    var336 = this._level.map;
-                                }
+                                var var336: LevelMap = (this._level == null ? null : this._level.map);
                                 var var338: Int;
                                 var338 = cast(null, Int);
                                 var var341: Int;
@@ -412,12 +372,7 @@ class ThrowingAxeEntity extends Entity {
                                     var347 = var336.fastSpots[var341];
                                     var var356: Bool;
                                     if (var347 != null) {
-                                        var var351: Int;
-                                        if (var338 > 31) {
-                                            var351 = var347.high;
-                                        } else {
-                                            var351 = var347.low;
-                                        }
+                                        var var351: Int = (var338 > 31 ? var347.high : var347.low);
                                         var356 = var351 & 1 << var338 != 0;
                                     } else {
                                         var356 = false;
@@ -487,22 +442,12 @@ class ThrowingAxeEntity extends Entity {
                         var var39: Int;
                         var39 = var125 + 1;
                         for (var381 in var123...var39) {
-                            var var383: LevelMap;
-                            if (this._level == null) {
-                                var383 = null;
-                            } else {
-                                var383 = this._level.map;
-                            }
+                            var var383: LevelMap = (this._level == null ? null : this._level.map);
                             var var38: Bool;
                             if (var383 == null) {
                                 var38 = true;
                             } else {
-                                var var386: LevelMap;
-                                if (this._level == null) {
-                                    var386 = null;
-                                } else {
-                                    var386 = this._level.map;
-                                }
+                                var var386: LevelMap = (this._level == null ? null : this._level.map);
                                 var var419: LevelMap;
                                 var var46: Bool;
                                 if (var35 >= 0 && var35 < var386.wid && var381 >= 0 && var381 < var386.hei) {
@@ -550,12 +495,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 if (!var46) {
                                     if (null != null) {
-                                        var var473: LevelMap;
-                                        if (this._level == null) {
-                                            var473 = null;
-                                        } else {
-                                            var473 = this._level.map;
-                                        }
+                                        var var473: LevelMap = (this._level == null ? null : this._level.map);
                                         var var475: Int;
                                         var475 = cast(null, Int);
                                         var var478: Int;
@@ -567,12 +507,7 @@ class ThrowingAxeEntity extends Entity {
                                             var484 = var473.fastSpots[var478];
                                             var var493: Bool;
                                             if (var484 != null) {
-                                                var var488: Int;
-                                                if (var475 > 31) {
-                                                    var488 = var484.high;
-                                                } else {
-                                                    var488 = var484.low;
-                                                }
+                                                var var488: Int = (var475 > 31 ? var484.high : var484.low);
                                                 var493 = var488 & 1 << var475 != 0;
                                             } else {
                                                 var493 = false;
@@ -602,22 +537,12 @@ class ThrowingAxeEntity extends Entity {
                         var var503: Int;
                         var503 = var125 + 1;
                         for (var504 in var123...var503) {
-                            var var506: LevelMap;
-                            if (this._level == null) {
-                                var506 = null;
-                            } else {
-                                var506 = this._level.map;
-                            }
+                            var var506: LevelMap = (this._level == null ? null : this._level.map);
                             var var509: Bool;
                             if (var506 == null) {
                                 var509 = true;
                             } else {
-                                var var511: LevelMap;
-                                if (this._level == null) {
-                                    var511 = null;
-                                } else {
-                                    var511 = this._level.map;
-                                }
+                                var var511: LevelMap = (this._level == null ? null : this._level.map);
                                 var var547: LevelMap;
                                 var var602: Bool;
                                 if (var504 >= 0 && var504 < var511.wid && var35 >= 0 && var35 < var511.hei) {
@@ -665,12 +590,7 @@ class ThrowingAxeEntity extends Entity {
                                 }
                                 if (!var602) {
                                     if (null != null) {
-                                        var var604: LevelMap;
-                                        if (this._level == null) {
-                                            var604 = null;
-                                        } else {
-                                            var604 = this._level.map;
-                                        }
+                                        var var604: LevelMap = (this._level == null ? null : this._level.map);
                                         var var606: Int;
                                         var606 = cast(null, Int);
                                         var var609: Int;
@@ -682,12 +602,7 @@ class ThrowingAxeEntity extends Entity {
                                             var615 = var604.fastSpots[var609];
                                             var var624: Bool;
                                             if (var615 != null) {
-                                                var var619: Int;
-                                                if (var606 > 31) {
-                                                    var619 = var615.high;
-                                                } else {
-                                                    var619 = var615.low;
-                                                }
+                                                var var619: Int = (var606 > 31 ? var615.high : var615.low);
                                                 var624 = var619 & 1 << var606 != 0;
                                             } else {
                                                 var624 = false;

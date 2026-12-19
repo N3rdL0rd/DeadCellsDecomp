@@ -24,12 +24,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
     public override function playShootAnim(): Void {
         var sprLib: SpriteLib = this.owner.spr.lib;
         var shootAnimId: String = super.getShootAnimId();
-        var var7: LibGroup;
-        if (shootAnimId == null) {
-            var7 = sprLib.currentGroup;
-        } else {
-            var7 = sprLib.groups.get(shootAnimId);
-        }
+        var var7: LibGroup = (shootAnimId == null ? sprLib.currentGroup : sprLib.groups.get(shootAnimId));
         var a: Array<Int> = var7.anim;
         this.owner.spr.get_anim().playCustomSequence(super.getShootAnimId(), a[a.length - (4 + Std.random(3))], a[a.length - 1], null);
     }
@@ -163,27 +158,12 @@ class MultiCrossBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib4: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var123: LibGroup;
-            if (groupName2 == null) {
-                var123 = lib4.currentGroup;
-            } else {
-                var123 = lib4.groups.get(groupName2);
-            }
+            var var123: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
             bSpr.group = var123;
             var lib3: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var127: LibGroup;
-            if (groupName3 == null) {
-                var127 = lib3.currentGroup;
-            } else {
-                var127 = lib3.groups.get(groupName3);
-            }
-            var var48: FrameData;
-            if (var127 == null) {
-                var48 = null;
-            } else {
-                var48 = var127.frames[var97];
-            }
+            var var127: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+            var var48: FrameData = (var127 == null ? null : var127.frames[var97]);
             bSpr.frameData = var48;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}($var97)';

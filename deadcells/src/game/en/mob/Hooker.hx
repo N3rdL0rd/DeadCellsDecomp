@@ -407,12 +407,7 @@ class Hooker extends en.Mob {
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e);
-                        var var69: Int;
-                        if (e == null) {
-                            var69 = this.dir;
-                        } else {
-                            var69 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var69: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         e.bump(var69 * cast(inf.props.bump, Float), -0.1, null);
                         e.setAffectS(8, cast(inf.props.duration, Float));
                     }

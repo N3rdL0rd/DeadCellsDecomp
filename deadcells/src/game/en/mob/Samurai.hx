@@ -1183,12 +1183,7 @@ class Samurai extends en.Mob {
                             var var103: Int;
                             var var117: Int;
                             if (chargingSkill != null) {
-                                var var101: Float;
-                                if (chargingSkill.chargeF > 0.0) {
-                                    var101 = chargingSkill.framesToSec(chargingSkill.chargeF);
-                                } else {
-                                    var101 = 0.0;
-                                }
+                                var var101: Float = (chargingSkill.chargeF > 0.0 ? chargingSkill.framesToSec(chargingSkill.chargeF) : 0.0);
                                 if (var101 > 0.32) {
                                     if (chargingSkill != null) {
                                         chargingSkill.interrupt();
@@ -1238,12 +1233,7 @@ class Samurai extends en.Mob {
             if (this.affects[8].length <= 0) {
                 var bulletProtec2: en.Bullet;
                 bulletProtec2 = this.bulletProtec;
-                var var142: Int;
-                if (bulletProtec2 == null) {
-                    var142 = this.dir;
-                } else {
-                    var142 = ((bulletProtec2.cx + bulletProtec2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var142: Int = (bulletProtec2 == null ? this.dir : ((bulletProtec2.cx + bulletProtec2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var156: Int;
                 var156 = (var142 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var156) {
@@ -1328,12 +1318,7 @@ class Samurai extends en.Mob {
         var var8: Bool;
         if (k == "turnAround" && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var var5: Int;
-            if (aTarget2 == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var5: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var8 = var5 == -this.dir;
         } else {
             var8 = false;

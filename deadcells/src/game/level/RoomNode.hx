@@ -367,21 +367,11 @@ class RoomNode {
         var a: Array<RoomNode> = this.struct.listBetween(start, ends, minSpawnDist);
         if (a.length == 0) {
             var var22: String = "No node between " + start + " and ";
-            var var23: String;
-            if (ends == null) {
-                var23 = null;
-            } else {
-                var23 = Std.string(ends);
-            }
+            var var23: String = (ends == null ? null : Std.string(ends));
             var var24: String = var22 + var23;
             var var28: String;
             if (cast(minSpawnDist, Int) > 0) {
-                var var11: String;
-                if (minSpawnDist == null) {
-                    var11 = null;
-                } else {
-                    var11 = Std.string(minSpawnDist);
-                }
+                var var11: String = (minSpawnDist == null ? null : Std.string(minSpawnDist));
                 var28 = " with minDist=" + var11;
             } else {
                 var28 = "";

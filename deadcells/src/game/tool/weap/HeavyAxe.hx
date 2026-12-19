@@ -99,12 +99,7 @@ class HeavyAxe extends tool.Cooldown.Weapon {
         var totalFrames: Int = this.owner.spr.group.frames.length;
         var ratioOfImpact: Float = cinf.hitFrame / totalFrames;
         var timeBeforeAnimImpact: Float = ratioOfImpact * totalAnimTime;
-        var timeBeforeSkillImpact: Float;
-        if (s.chargeF > 0.0) {
-            timeBeforeSkillImpact = s.framesToSec(s.chargeF);
-        } else {
-            timeBeforeSkillImpact = 0.0;
-        }
+        var timeBeforeSkillImpact: Float = (s.chargeF > 0.0 ? s.framesToSec(s.chargeF) : 0.0);
         if (timeBeforeAnimImpact >= timeBeforeSkillImpact) {
             var diffTime: Float = timeBeforeAnimImpact - timeBeforeSkillImpact;
             this.owner.spr.get_anim().setPlayRatio(diffTime / totalAnimTime);
@@ -134,19 +129,9 @@ class HeavyAxe extends tool.Cooldown.Weapon {
         var owner3: en.Hero = this.owner;
         var var30: Bool;
         if (owner3._level != null) {
-            var var17: LevelMap;
-            if (owner3._level == null) {
-                var17 = null;
-            } else {
-                var17 = owner3._level.map;
-            }
+            var var17: LevelMap = (owner3._level == null ? null : owner3._level.map);
             if (var17 != null) {
-                var var86: LevelMap;
-                if (owner3._level == null) {
-                    var86 = null;
-                } else {
-                    var86 = owner3._level.map;
-                }
+                var var86: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var cx2: Int;
                 cx2 = owner3.cx;
                 var var89: Int;
@@ -157,12 +142,7 @@ class HeavyAxe extends tool.Cooldown.Weapon {
                 if (cx2 < 0 || cx2 >= var86.wid || var89 < 0 || var89 >= var86.hei || var86.collisions[cx2 + var89 * var86.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = owner3.yr;
-                    var var22: LevelMap;
-                    if (owner3._level == null) {
-                        var22 = null;
-                    } else {
-                        var22 = owner3._level.map;
-                    }
+                    var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var groundYr: Float;
                     groundYr = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                     if (yr2 >= groundYr && owner3.dy == 0.0) {

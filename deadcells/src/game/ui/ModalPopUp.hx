@@ -155,40 +155,20 @@ class ModalPopUp extends Process {
         }
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
         var fb2: FlowBox = this.fb;
-        var var41: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var41 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var41 = hxd.Window.getInstance().get_width();
-        }
+        var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fb2.set_maxWidth(Std.int(var41 * 0.5));
         var fb3: FlowBox = this.fb;
-        var var50: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var50 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var50 = hxd.Window.getInstance().get_height();
-        }
+        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.set_minHeight(Std.int(var50 * 0.4));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
-        var var62: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var62 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var62 = hxd.Window.getInstance().get_width();
-        }
+        var var62: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var66: Float = var62 - this.fb.get_outerWidth();
         var var69: Int = Std.int(var66) >> 1;
         fb4.posChanged = true;
         fb4.x = var69;
         var fb5: FlowBox = this.fb;
-        var var76: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var76 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var76 = hxd.Window.getInstance().get_height();
-        }
+        var var76: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var81: Float = var76 - this.fb.get_outerHeight();
         var var84: Int = Std.int(var81) >> 1;
         fb5.posChanged = true;
@@ -205,12 +185,7 @@ class ModalPopUp extends Process {
             this.root.set_visible(true);
             var tw2: Tweenie = this.tw;
             var var6: (Void -> Dynamic) = () -> this.root.y;
-            var var7: (Void -> Float);
-            if (var6 == null) {
-                var7 = null;
-            } else {
-                var7 = () -> cast(var6(), Float);
-            }
+            var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
             var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.posChanged = true;
@@ -218,12 +193,7 @@ class ModalPopUp extends Process {
     };
             var var9: ((Float) -> Void);
             var9 = var8;
-            var var43: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var43 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var43 = hxd.Window.getInstance().get_height();
-            }
+            var var43: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var _tween: Tween = tw2.create_(var7, var9, (var43 : Float), this.root.y, TType.TElasticEnd, 200.0);
         }
         var var196: Bool;
@@ -236,12 +206,7 @@ class ModalPopUp extends Process {
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
                     var var81: Int;
                     var81 = parent2.get_bindings().primary[14];
-                    var var89: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var81 >= 0) {
-                        var89 = hxd.Key.isPressed(var81);
-                    } else {
-                        var89 = false;
-                    }
+                    var var89: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var81 >= 0 ? hxd.Key.isPressed(var81) : false);
                     var var33: Bool;
                     if (!var89) {
                         var var93: Int;
@@ -257,12 +222,7 @@ class ModalPopUp extends Process {
                     if (!var33) {
                         var var105: Int;
                         var105 = parent2.get_bindings().third[14];
-                        var var35: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var105 >= 0) {
-                            var35 = hxd.Key.isPressed(var105);
-                        } else {
-                            var35 = false;
-                        }
+                        var var35: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var105 >= 0 ? hxd.Key.isPressed(var105) : false);
                         var115 = var35;
                     } else {
                         var115 = true;
@@ -282,12 +242,7 @@ class ModalPopUp extends Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
                         var var159: Int;
                         var159 = parent3.get_bindings().primary[16];
-                        var var169: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var159 >= 0) {
-                            var169 = hxd.Key.isPressed(var159);
-                        } else {
-                            var169 = false;
-                        }
+                        var var169: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var159 >= 0 ? hxd.Key.isPressed(var159) : false);
                         var var182: Bool;
                         if (!var169) {
                             var var173: Int;
@@ -303,12 +258,7 @@ class ModalPopUp extends Process {
                         if (!var182) {
                             var var186: Int;
                             var186 = parent3.get_bindings().third[16];
-                            var var37: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
-                                var37 = hxd.Key.isPressed(var186);
-                            } else {
-                                var37 = false;
-                            }
+                            var var37: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0 ? hxd.Key.isPressed(var186) : false);
                             var196 = var37;
                         } else {
                             var196 = true;

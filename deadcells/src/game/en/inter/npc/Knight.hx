@@ -63,12 +63,7 @@ class Knight extends en.inter.Npc {
         if (this.gotKilled()) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(GetText.inlineL113(Lang.t, "Examiner", null), null, null);
-            var var12: User;
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                var12 = this._level.game.user;
-            }
+            var var12: User = (this._level == null ? null : this._level.game.user);
             if (!var12.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
                 var e1: en.inter.ItemDrop;
                 e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
@@ -99,12 +94,7 @@ class Knight extends en.inter.Npc {
                         cd4 = h2.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = h2.cd.fastCheck.get(226492416);
-                        var var21: Float;
-                        if (get4 == null) {
-                            var21 = 0.0;
-                        } else {
-                            var21 = get4.frames;
-                        }
+                        var var21: Float = (get4 == null ? 0.0 : get4.frames);
                         cd5._setF(226492416, var21 / h2.cd.baseFps * 0.7 * cd4.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
@@ -122,12 +112,7 @@ class Knight extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var95: Float;
-                        if (get6 == null) {
-                            var95 = 0.0;
-                        } else {
-                            var95 = get6.frames;
-                        }
+                        var var95: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var95 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -511,12 +496,7 @@ class Knight extends en.inter.Npc {
         if (this.cd._hasSetF(889192448, 99999.0 * this.cd.baseFps, false)) {
             return;
         }
-        var var17: User;
-        if (this._level == null) {
-            var17 = null;
-        } else {
-            var17 = this._level.game.user;
-        }
+        var var17: User = (this._level == null ? null : this._level.game.user);
         if (!var17.itemMeta.hasRevealedItem("BroadSword")) {
             var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy, "BroadSword");
             e.init();

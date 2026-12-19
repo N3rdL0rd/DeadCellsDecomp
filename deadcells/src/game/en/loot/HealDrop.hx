@@ -57,12 +57,7 @@ class HealDrop extends en.Loot {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var55: LibGroup;
-            if (groupName2 == null) {
-                var55 = lib2.currentGroup;
-            } else {
-                var55 = lib2.groups.get(groupName2);
-            }
+            var var55: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var60: Int = (var17 == null ? Std.random : var17)(var55.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -97,29 +92,14 @@ class HealDrop extends en.Loot {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var84: LibGroup;
-                if (groupName3 == null) {
-                    var84 = lib4.currentGroup;
-                } else {
-                    var84 = lib4.groups.get(groupName3);
-                }
+                var var84: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var84;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var88: LibGroup;
-                if (groupName4 == null) {
-                    var88 = lib3.currentGroup;
-                } else {
-                    var88 = lib3.groups.get(groupName4);
-                }
-                var var91: FrameData;
-                if (var88 == null) {
-                    var91 = null;
-                } else {
-                    var91 = var88.frames[var60];
-                }
+                var var88: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var91: FrameData = (var88 == null ? null : var88.frames[var60]);
                 spr2.frameData = var91;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var60)';

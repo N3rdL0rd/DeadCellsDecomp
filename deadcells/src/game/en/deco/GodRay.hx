@@ -55,12 +55,7 @@ class GodRay extends en.Deco {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = (this.cx + this.xr) * 24.0;
-        var var28: LevelMap;
-        if (this._level == null) {
-            var28 = null;
-        } else {
-            var28 = this._level.map;
-        }
+        var var28: LevelMap = (this._level == null ? null : this._level.map);
         var var60: Float = var28.getCeilY(this.cx, this.cy, null, null) - 1.5;
         this.godRays.y = var60 * 24.0;
     }

@@ -749,12 +749,7 @@ class ClusterGrenader extends en.Mob {
             if (this._level == null) {
                 var9 = null;
             } else {
-                var var11: LevelMap;
-                if (this._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = this._level.map;
-                }
+                var var11: LevelMap = (this._level == null ? null : this._level.map);
                 var9 = var11.getRoomAt(this.cx, this.cy);
             }
         } else {
@@ -765,12 +760,7 @@ class ClusterGrenader extends en.Mob {
             if (e._level == null) {
                 var30 = null;
             } else {
-                var var32: LevelMap;
-                if (e._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = e._level.map;
-                }
+                var var32: LevelMap = (e._level == null ? null : e._level.map);
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
@@ -778,44 +768,24 @@ class ClusterGrenader extends en.Mob {
                 if (this._level == null) {
                     var38 = -1;
                 } else {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int;
-                    if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
-                        var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
-                    } else {
-                        var48 = -1;
-                    }
+                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
                     var38 = var48;
                 }
                 var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
-                    var var55: LevelMap;
-                    if (e._level == null) {
-                        var55 = null;
-                    } else {
-                        var55 = e._level.map;
-                    }
+                    var var55: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int;
-                    if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
-                        var67 = var55.cellToRoom[eCx + eCy * var55.wid];
-                    } else {
-                        var67 = -1;
-                    }
+                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
                 var var72: Room;
@@ -823,12 +793,7 @@ class ClusterGrenader extends en.Mob {
                     if (this._level == null) {
                         var72 = null;
                     } else {
-                        var var74: LevelMap;
-                        if (this._level == null) {
-                            var74 = null;
-                        } else {
-                            var74 = this._level.map;
-                        }
+                        var var74: LevelMap = (this._level == null ? null : this._level.map);
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
                 } else {
@@ -838,12 +803,7 @@ class ClusterGrenader extends en.Mob {
                 if (e._level == null) {
                     var21 = null;
                 } else {
-                    var var80: LevelMap;
-                    if (e._level == null) {
-                        var80 = null;
-                    } else {
-                        var80 = e._level.map;
-                    }
+                    var var80: LevelMap = (e._level == null ? null : e._level.map);
                     var21 = var80.getRoomAt(e.cx, e.cy);
                 }
                 return var72.isConnected(var21);
@@ -899,12 +859,7 @@ class ClusterGrenader extends en.Mob {
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var122: Int;
-                    if (e1 == null) {
-                        var122 = g.dir;
-                    } else {
-                        var122 = ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var122: Int = (e1 == null ? g.dir : ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
                     e1.bump(var122 * 0.3, -0.2, null);
                 }
             }
@@ -926,12 +881,7 @@ class ClusterGrenader extends en.Mob {
                         if (var38 != String) {
                             var143 = 0.0;
                         } else {
-                            var var46: String;
-                            if (infPower == null) {
-                                var46 = null;
-                            } else {
-                                var46 = Std.string(infPower);
-                            }
+                            var var46: String = (infPower == null ? null : Std.string(infPower));
                             var143 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
                         }
                     } else {
@@ -952,12 +902,7 @@ class ClusterGrenader extends en.Mob {
                                 }
                                 var var187: Float;
                                 var187 = var160 * var169;
-                                var var200: Float;
-                                if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
-                                    var200 = Std.int((var187 > 0.0 ? var187 + 0.5 : (var187 < 0.0 ? var187 - 0.5 : 0.0)));
-                                } else {
-                                    var200 = var187;
-                                }
+                                var var200: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var187 > 0.0 ? var187 + 0.5 : (var187 < 0.0 ? var187 - 0.5 : 0.0))) : var187);
                                 var143 = var200;
                             } else {
                                 var143 = var41[0];

@@ -91,18 +91,8 @@ class ElevatorDoor extends en.inter.Door {
         super.onFocus();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator2: en.inter.Elevator = this.elevator;
-        var var6: Int;
-        if (gameHero == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var10: Int;
-        if (elevator2 == null) {
-            var10 = this.dir;
-        } else {
-            var10 = ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var10: Int = (elevator2 == null ? this.dir : ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var6 != var10) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(GetText.inlineL113(Lang.t, "U28_CALL_ELEVATOR", null), null, null);
@@ -111,18 +101,8 @@ class ElevatorDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var elevator2: en.inter.Elevator = this.elevator;
-        var var5: Int;
-        if (by == null) {
-            var5 = this.dir;
-        } else {
-            var5 = ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var9: Int;
-        if (elevator2 == null) {
-            var9 = this.dir;
-        } else {
-            var9 = ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var5: Int = (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var9: Int = (elevator2 == null ? this.dir : ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var5 != var9) {
             var elevator3: en.inter.Elevator = this.elevator;
             var var33: Int = Type.enumIndex(elevator3.triggerability);
@@ -141,18 +121,8 @@ class ElevatorDoor extends en.inter.Door {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator2: en.inter.Elevator = this.elevator;
-        var var6: Int;
-        if (gameHero == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var10: Int;
-        if (elevator2 == null) {
-            var10 = this.dir;
-        } else {
-            var10 = ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var10: Int = (elevator2 == null ? this.dir : ((elevator2.cx + elevator2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var6 == var10 && this.elevator.cy < this._level.game.hero.cy && this._level.game.hero.cx >= this.elevator.cx - this.elevator.cWid / 2.0 && this.elevator.cx + this.elevator.cWid / 2.0 >= this._level.game.hero.cx && Math.abs(this.cy - this._level.game.hero.cy) < 5.0) {
             var elevator3: en.inter.Elevator = this.elevator;
             super.open(((this.cx + this.xr) * 24.0 < (elevator3.cx + elevator3.xr) * 24.0 ? -1 : 1), 400, 0.8);

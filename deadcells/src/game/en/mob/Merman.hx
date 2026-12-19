@@ -81,12 +81,7 @@ class Merman extends en.mob.Archer {
             b.init();
             var var22: Float;
             var22 = i * 22;
-            var var49: Float;
-            if ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).elite) {
-                var49 = 8.0 * (1.0 + ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).sprScaleY - 1.0) * 4.0);
-            } else {
-                var49 = 0.0;
-            }
+            var var49: Float = ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).elite ? 8.0 * (1.0 + ((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }).sprScaleY - 1.0) * 4.0) : 0.0);
             var diffHeight: Float;
             diffHeight = var22 - var49;
             var bCx: Int;

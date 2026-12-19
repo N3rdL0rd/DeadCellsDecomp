@@ -40,12 +40,7 @@ class ModEventManager extends Process {
             if (hero4._level == null) {
                 var5 = null;
             } else {
-                var var8: LevelMap;
-                if (hero4._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = hero4._level.map;
-                }
+                var var8: LevelMap = (hero4._level == null ? null : hero4._level.map);
                 var5 = var8.getRoomAt(hero4.cx, hero4.cy);
             }
             if (var5 != null) {
@@ -55,12 +50,7 @@ class ModEventManager extends Process {
                 if (hero2._level == null) {
                     var26 = null;
                 } else {
-                    var var28: LevelMap;
-                    if (hero2._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = hero2._level.map;
-                    }
+                    var var28: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var26 = var28.getRoomAt(hero2.cx, hero2.cy);
                 }
                 var roomName: String;
@@ -72,12 +62,7 @@ class ModEventManager extends Process {
                     if (hero3._level == null) {
                         var35 = null;
                     } else {
-                        var var37: LevelMap;
-                        if (hero3._level == null) {
-                            var37 = null;
-                        } else {
-                            var37 = hero3._level.map;
-                        }
+                        var var37: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var35 = var37.getRoomAt(hero3.cx, hero3.cy);
                     }
                     if (var35.rType == "Exit" && this.lastRoom != roomName) {

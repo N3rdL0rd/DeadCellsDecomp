@@ -221,40 +221,15 @@ class Rat extends en.Mob {
         var pf2: Platform = super.get_pf();
         var aTarget4: Entity = this.aTarget;
         var aTarget2: Entity = this.aTarget;
-        var var5: Int;
-        if (aTarget4 == null) {
-            var5 = this.dir;
-        } else {
-            var5 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var31: Int;
-        if (var5 == -1) {
-            var31 = pf2.left;
-        } else {
-            var31 = pf2.left + pf2.wid - 1;
-        }
-        var var36: Int;
-        if (aTarget2 == null) {
-            var36 = this.dir;
-        } else {
-            var36 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var5: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var31: Int = (var5 == -1 ? pf2.left : pf2.left + pf2.wid - 1);
+        var var36: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var cxEnd: Int = var31 + var36;
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget3: Entity = this.aTarget;
-        var var12: Int;
-        if (aTarget3 == null) {
-            var12 = this.dir;
-        } else {
-            var12 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var63: Int;
-        if (var12 == -1) {
-            var63 = cx2 - pf.left;
-        } else {
-            var63 = pf.left + pf.wid - 1 - cx2;
-        }
+        var var12: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var63: Int = (var12 == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
         var var14: LevelMap;
         if (var63 <= 2) {
             if (this._level == null) {
@@ -361,19 +336,9 @@ class Rat extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var46: LevelMap;
-                if (this._level == null) {
-                    var46 = null;
-                } else {
-                    var46 = this._level.map;
-                }
+                var var46: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var48: Int;
@@ -384,12 +349,7 @@ class Rat extends en.Mob {
                 if (cx2 < 0 || cx2 >= var46.wid || var48 < 0 || var48 >= var46.hei || var46.collisions[cx2 + var48 * var46.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -457,12 +417,7 @@ class Rat extends en.Mob {
                 if (this.aTarget != null && tooClose) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var var119: Int;
-                    if (aTarget3 == null) {
-                        var119 = this.dir;
-                    } else {
-                        var119 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var119: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     dirTo = -var119;
                 } else {
                     dirTo = -this.dir;
@@ -485,12 +440,7 @@ class Rat extends en.Mob {
                 pf = super.get_pf();
                 var cx3: Int;
                 cx3 = this.cx;
-                var var165: Int;
-                if (dirTo == -1) {
-                    var165 = cx3 - pf.left;
-                } else {
-                    var165 = pf.left + pf.wid - 1 - cx3;
-                }
+                var var165: Int = (dirTo == -1 ? cx3 - pf.left : pf.left + pf.wid - 1 - cx3);
                 var dist: Float;
                 dist = Math.min(var146, var165);
                 if (dirTo != this.dir) {
@@ -580,12 +530,7 @@ class Rat extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
-            var var24: Float;
-            if (get3 == null) {
-                var24 = 0.0;
-            } else {
-                var24 = get3.frames;
-            }
+            var var24: Float = (get3 == null ? 0.0 : get3.frames);
             super.lockAiS(var24 / this.cd.baseFps + 0.5);
         }
     }
@@ -879,12 +824,7 @@ class Rat extends en.Mob {
             }
             if (var693 && !super.moveBlocked()) {
                 var dir2: Int = this.dir;
-                var var697: Int;
-                if (e1 == null) {
-                    var697 = this.dir;
-                } else {
-                    var697 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var697: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 if (dir2 == var697) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("nibble").power, null, e1);

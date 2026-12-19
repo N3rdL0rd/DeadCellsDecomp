@@ -204,12 +204,7 @@ class S_LilStaphy extends en.pet.PetMob {
         }
         this.grownUpHeight = 42.0;
         this.wasGrouwnUpBefore = this.get_isGrownUp();
-        var var26: Float;
-        if (this.get_isGrownUp()) {
-            var26 = this.grownUpHeight;
-        } else {
-            var26 = this.hei;
-        }
+        var var26: Float = (this.get_isGrownUp() ? this.grownUpHeight : this.hei);
         this.hei = var26;
         this.initPaws(this.get_isGrownUp());
         var audioTmp1 = this._level.lAudio;
@@ -3291,12 +3286,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd3 = parent2.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = parent2.cd.fastCheck.get(226492416);
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent2.lastSay.hideBg();
                 parent2.lastSay.tf.set_textColor(16777215);
@@ -3316,12 +3306,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd3 = parent2.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = parent2.cd.fastCheck.get(226492416);
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent2.lastSay.hideBg();
                 parent2.lastSay.tf.set_textColor(16777215);
@@ -4072,12 +4057,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 if (var35 != String) {
                                     var566 = 0.0;
                                 } else {
-                                    var var43: String;
-                                    if (power3 == null) {
-                                        var43 = null;
-                                    } else {
-                                        var43 = Std.string(power3);
-                                    }
+                                    var var43: String = (power3 == null ? null : Std.string(power3));
                                     var566 = cast(Std.parseInt("0x" + var43.substr(1, 999)), Int);
                                 }
                             } else {
@@ -4103,12 +4083,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         typeof3 = Type.typeof(var38[0]);
                                         var var41: Type.ValueType;
                                         var41 = Type.ValueType.TInt;
-                                        var var623: Float;
-                                        if (typeof3 == var41) {
-                                            var623 = Std.int((var610 > 0.0 ? var610 + 0.5 : (var610 < 0.0 ? var610 - 0.5 : 0.0)));
-                                        } else {
-                                            var623 = var610;
-                                        }
+                                        var var623: Float = (typeof3 == var41 ? Std.int((var610 > 0.0 ? var610 + 0.5 : (var610 < 0.0 ? var610 - 0.5 : 0.0))) : var610);
                                         var566 = var623;
                                     } else {
                                         var566 = var38[0];
@@ -4901,12 +4876,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     if (var1400 != String) {
                                         var1392 = 0.0;
                                     } else {
-                                        var var1521: String;
-                                        if (power4 == null) {
-                                            var1521 = null;
-                                        } else {
-                                            var1521 = Std.string(power4);
-                                        }
+                                        var var1521: String = (power4 == null ? null : Std.string(power4));
                                         var1392 = cast(Std.parseInt("0x" + var1521.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -4933,12 +4903,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                             typeof5 = Type.typeof(var1404[0]);
                                             var var1453: Type.ValueType;
                                             var1453 = Type.ValueType.TInt;
-                                            var var1460: Float;
-                                            if (typeof5 == var1453) {
-                                                var1460 = Std.int((var1444 > 0.0 ? var1444 + 0.5 : (var1444 < 0.0 ? var1444 - 0.5 : 0.0)));
-                                            } else {
-                                                var1460 = var1444;
-                                            }
+                                            var var1460: Float = (typeof5 == var1453 ? Std.int((var1444 > 0.0 ? var1444 + 0.5 : (var1444 < 0.0 ? var1444 - 0.5 : 0.0))) : var1444);
                                             var1392 = var1460;
                                         } else {
                                             var1392 = var1404[0];

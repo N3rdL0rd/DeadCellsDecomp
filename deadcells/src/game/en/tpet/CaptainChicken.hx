@@ -65,12 +65,7 @@ class CaptainChicken extends en.TwitchPet {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
-            var var16: Float;
-            if (get2 == null) {
-                var16 = 0.0;
-            } else {
-                var16 = get2.frames;
-            }
+            var var16: Float = (get2 == null ? 0.0 : get2.frames);
             cd2._setF(226492416, (var16 / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }

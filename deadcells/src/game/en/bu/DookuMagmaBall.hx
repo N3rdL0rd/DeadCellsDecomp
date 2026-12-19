@@ -170,23 +170,13 @@ class DookuMagmaBall extends en.Bullet {
     public override dynamic function onCountered(): Void {
         var gameHero: en.Hero = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
-        var var6: Int;
-        if (gameHero2 == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var6: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var26: Float = Math.abs(this.dx / 5.0);
         gameHero.bump(var6 * (var26 < 0.0 ? 0.0 : (var26 > 2.0 ? 2.0 : var26)), 0.0, null);
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var var3: Int;
-        if (e == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var28: Float = Math.abs(this.dx / 5.0);
         e.bump(var3 * (var28 < 0.0 ? 0.0 : (var28 > 1.0 ? 1.0 : var28)), 0.0, null);
         this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4.800000000000001 * this.baseSpd, null, null);

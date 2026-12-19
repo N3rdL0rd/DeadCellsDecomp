@@ -57,27 +57,12 @@ class DookuExplosiveFireBall extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var61: LibGroup;
-            if (groupName3 == null) {
-                var61 = lib2.currentGroup;
-            } else {
-                var61 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var61 == null) {
-                var21 = null;
-            } else {
-                var21 = var61.frames[0];
-            }
+            var var61: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var61 == null ? null : var61.frames[0]);
             spr2.frameData = var21;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -166,12 +151,7 @@ class DookuExplosiveFireBall extends en.Bullet {
                 this.atk.addTag(9);
                 tool.atk.AttackUtils.hit(this.atk, e1);
                 if (this.atk.isSuccess()) {
-                    var var127: Int;
-                    if (e1 == null) {
-                        var127 = this.dir;
-                    } else {
-                        var127 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var127: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     e1.bump(var127 * 0.3, -0.2, null);
                 }
             }
@@ -284,11 +264,11 @@ class DookuExplosiveFireBall extends en.Bullet {
         this.explosionRadius = float2;
     }
 
-    public override dynamic function onBlock(byEnt: Bool): Void {
-        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
-    }
-
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {
         e.setAffectS(6, 0.1);
+    }
+
+    public override dynamic function onBlock(byEnt: Bool): Void {
+        this._level.fx.dotsExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24.0, this.color);
     }
 }

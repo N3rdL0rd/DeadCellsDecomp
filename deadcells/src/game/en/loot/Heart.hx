@@ -127,12 +127,7 @@ class Heart extends en.Loot {
                 if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                     var27 = false;
                 } else {
-                    var var26: LevelMap;
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
+                    var var26: LevelMap = (this._level == null ? null : this._level.map);
                     var6 = h.cx;
                     var hCy: Int;
                     hCy = h.cy;
@@ -204,12 +199,7 @@ class Heart extends en.Loot {
                         var40 = var188;
                         var var41: Int;
                         var41 = var199;
-                        var var202: LevelMap;
-                        if (this._level == null) {
-                            var202 = null;
-                        } else {
-                            var202 = this._level.map;
-                        }
+                        var var202: LevelMap = (this._level == null ? null : this._level.map);
                         var var30: LevelMap;
                         var var240: Array<Int>;
                         var var243: Int;
@@ -327,12 +317,7 @@ class Heart extends en.Loot {
                         }
                         var var49: Bool;
                         if (!var47) {
-                            var var288: LevelMap;
-                            if (this._level == null) {
-                                var288 = null;
-                            } else {
-                                var288 = this._level.map;
-                            }
+                            var var288: LevelMap = (this._level == null ? null : this._level.map);
                             var var290: Int;
                             var290 = cast(null, Int);
                             var wid6: Int;
@@ -345,12 +330,7 @@ class Heart extends en.Loot {
                                 var var50: SpotFlags;
                                 var50 = var288.fastSpots[var293];
                                 if (var50 != null) {
-                                    var var300: Int;
-                                    if (var290 > 31) {
-                                        var300 = var50.high;
-                                    } else {
-                                        var300 = var50.low;
-                                    }
+                                    var var300: Int = (var290 > 31 ? var50.high : var50.low);
                                     var49 = var300 & 1 << var290 != 0;
                                 } else {
                                     var49 = false;
@@ -361,12 +341,7 @@ class Heart extends en.Loot {
                         }
                         var var416: Bool;
                         if (var49) {
-                            var var306: LevelMap;
-                            if (this._level == null) {
-                                var306 = null;
-                            } else {
-                                var306 = this._level.map;
-                            }
+                            var var306: LevelMap = (this._level == null ? null : this._level.map);
                             var var45: LevelMap;
                             var var51: Bool;
                             if (var188 >= 0 && var188 < var306.wid && var199 >= 0 && var199 < var306.hei) {
@@ -436,12 +411,7 @@ class Heart extends en.Loot {
                             }
                             var var52: Bool;
                             if (!var51) {
-                                var var397: LevelMap;
-                                if (this._level == null) {
-                                    var397 = null;
-                                } else {
-                                    var397 = this._level.map;
-                                }
+                                var var397: LevelMap = (this._level == null ? null : this._level.map);
                                 var var399: Int;
                                 var399 = cast(null, Int);
                                 var wid9: Int;
@@ -454,12 +424,7 @@ class Heart extends en.Loot {
                                     var var407: SpotFlags;
                                     var407 = var397.fastSpots[var402];
                                     if (var407 != null) {
-                                        var var411: Int;
-                                        if (var399 > 31) {
-                                            var411 = var407.high;
-                                        } else {
-                                            var411 = var407.low;
-                                        }
+                                        var var411: Int = (var399 > 31 ? var407.high : var407.low);
                                         var52 = var411 & 1 << var399 != 0;
                                     } else {
                                         var52 = false;
@@ -519,12 +484,7 @@ class Heart extends en.Loot {
                                 var var59: Int;
                                 var59 = var40 + 1;
                                 for (var437 in var200...var59) {
-                                    var var439: LevelMap;
-                                    if (this._level == null) {
-                                        var439 = null;
-                                    } else {
-                                        var439 = this._level.map;
-                                    }
+                                    var var439: LevelMap = (this._level == null ? null : this._level.map);
                                     var var472: LevelMap;
                                     var var65: Bool;
                                     if (var56 >= 0 && var56 < var439.wid && var437 >= 0 && var437 < var439.hei) {
@@ -594,12 +554,7 @@ class Heart extends en.Loot {
                                     }
                                     var var67: Bool;
                                     if (!var65) {
-                                        var var526: LevelMap;
-                                        if (this._level == null) {
-                                            var526 = null;
-                                        } else {
-                                            var526 = this._level.map;
-                                        }
+                                        var var526: LevelMap = (this._level == null ? null : this._level.map);
                                         var var528: Int;
                                         var528 = cast(null, Int);
                                         var wid11: Int;
@@ -612,12 +567,7 @@ class Heart extends en.Loot {
                                             var var536: SpotFlags;
                                             var536 = var526.fastSpots[var531];
                                             if (var536 != null) {
-                                                var var540: Int;
-                                                if (var528 > 31) {
-                                                    var540 = var536.high;
-                                                } else {
-                                                    var540 = var536.low;
-                                                }
+                                                var var540: Int = (var528 > 31 ? var536.high : var536.low);
                                                 var67 = var540 & 1 << var528 != 0;
                                             } else {
                                                 var67 = false;
@@ -642,12 +592,7 @@ class Heart extends en.Loot {
                                 var var552: Int;
                                 var552 = var40 + 1;
                                 for (var553 in var200...var552) {
-                                    var var555: LevelMap;
-                                    if (this._level == null) {
-                                        var555 = null;
-                                    } else {
-                                        var555 = this._level.map;
-                                    }
+                                    var var555: LevelMap = (this._level == null ? null : this._level.map);
                                     var var591: LevelMap;
                                     var var646: Bool;
                                     if (var553 >= 0 && var553 < var555.wid && var56 >= 0 && var56 < var555.hei) {
@@ -717,12 +662,7 @@ class Heart extends en.Loot {
                                     }
                                     var var656: Bool;
                                     if (!var646) {
-                                        var var648: LevelMap;
-                                        if (this._level == null) {
-                                            var648 = null;
-                                        } else {
-                                            var648 = this._level.map;
-                                        }
+                                        var var648: LevelMap = (this._level == null ? null : this._level.map);
                                         var var650: Int;
                                         var650 = cast(null, Int);
                                         var wid14: Int;
@@ -735,12 +675,7 @@ class Heart extends en.Loot {
                                             var var659: SpotFlags;
                                             var659 = var648.fastSpots[var653];
                                             if (var659 != null) {
-                                                var var663: Int;
-                                                if (var650 > 31) {
-                                                    var663 = var659.high;
-                                                } else {
-                                                    var663 = var659.low;
-                                                }
+                                                var var663: Int = (var650 > 31 ? var659.high : var659.low);
                                                 var656 = var663 & 1 << var650 != 0;
                                             } else {
                                                 var656 = false;
@@ -773,12 +708,7 @@ class Heart extends en.Loot {
                         var675 = var188;
                         var var676: Int;
                         var676 = var199;
-                        var var68: ((Int, Int) -> Bool);
-                        if (false) {
-                            var68 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var68 = this.isPositionEmpty;
-                        }
+                        var var68: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         var var677: Bool;
                         var677 = var68(var6, var179);
                         if (var677 && var68(var188, var199)) {

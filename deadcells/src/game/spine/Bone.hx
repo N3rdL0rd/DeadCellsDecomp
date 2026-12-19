@@ -211,12 +211,7 @@ class Bone implements spine.Updatable {
                         lb = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
                         lc = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
                         ld = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        var var234: Bool;
-                        if (this.data.transformMode != 4) {
-                            var234 = pa * pd - pb * pc < 0.0;
-                        } else {
-                            var234 = this.skeleton.flipX != this.skeleton.flipY;
-                        }
+                        var var234: Bool = (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY);
                         var var2810: Float;
                         var var2910: Float;
                         if (var234) {
@@ -254,12 +249,7 @@ class Bone implements spine.Updatable {
                         lb = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
                         lc = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
                         ld = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        var var306: Bool;
-                        if (this.data.transformMode != 4) {
-                            var306 = pa * pd - pb * pc < 0.0;
-                        } else {
-                            var306 = this.skeleton.flipX != this.skeleton.flipY;
-                        }
+                        var var306: Bool = (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY);
                         if (var306) {
                             zb = -zb;
                             zd = -zd;

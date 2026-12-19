@@ -23,12 +23,7 @@ class Spawnling extends en.Mob {
         this.radius = 16.799999999999997;
         this.cd._setS(125829120, 0.3, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(125829120);
-        var var56: Float;
-        if (get3 == null) {
-            var56 = 0.0;
-        } else {
-            var56 = get3.frames;
-        }
+        var var56: Float = (get3 == null ? 0.0 : get3.frames);
         super.lockAiS(var56 / this.cd.baseFps);
         this.oldDir = this.dir;
         this._level.lAudio.playEventOn((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_spawner_pop.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);

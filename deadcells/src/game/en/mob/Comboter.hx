@@ -2648,12 +2648,7 @@ class Comboter extends en.Mob {
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var dir2: Int = this.dir;
-            var var5: Int;
-            if (aTarget2 == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var5: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var3 = dir2 == var5;
         } else {
             var3 = false;

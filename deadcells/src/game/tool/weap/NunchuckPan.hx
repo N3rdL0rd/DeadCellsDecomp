@@ -414,12 +414,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var52 = false;
                 } else {
-                    var var46: LevelMap;
-                    if (owner3._level == null) {
-                        var46 = null;
-                    } else {
-                        var46 = owner3._level.map;
-                    }
+                    var var46: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx2: Int;
                     eCx2 = e.cx;
                     var eCy2: Int;
@@ -446,12 +441,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         var59 = var824;
                         var var60: Int;
                         var60 = var837;
-                        var var840: LevelMap;
-                        if (owner3._level == null) {
-                            var840 = null;
-                        } else {
-                            var840 = owner3._level.map;
-                        }
+                        var var840: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var54: LevelMap;
                         var var66: Bool;
                         if (var802 >= 0 && var802 < var840.wid && var815 >= 0 && var815 < var840.hei) {
@@ -507,12 +497,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         }
                         var var68: Bool;
                         if (!var66) {
-                            var var926: LevelMap;
-                            if (owner3._level == null) {
-                                var926 = null;
-                            } else {
-                                var926 = owner3._level.map;
-                            }
+                            var var926: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var928: Int;
                             var928 = cast(null, Int);
                             var var931: Int;
@@ -523,12 +508,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 var var69: SpotFlags;
                                 var69 = var926.fastSpots[var931];
                                 if (var69 != null) {
-                                    var var939: Int;
-                                    if (var928 > 31) {
-                                        var939 = var69.high;
-                                    } else {
-                                        var939 = var69.low;
-                                    }
+                                    var var939: Int = (var928 > 31 ? var69.high : var69.low);
                                     var68 = var939 & 1 << var928 != 0;
                                 } else {
                                     var68 = false;
@@ -539,12 +519,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         }
                         var var1055: Bool;
                         if (var68) {
-                            var var945: LevelMap;
-                            if (owner3._level == null) {
-                                var945 = null;
-                            } else {
-                                var945 = owner3._level.map;
-                            }
+                            var var945: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var64: LevelMap;
                             var var70: Bool;
                             if (var824 >= 0 && var824 < var945.wid && var837 >= 0 && var837 < var945.hei) {
@@ -600,12 +575,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             }
                             var var71: Bool;
                             if (!var70) {
-                                var var1036: LevelMap;
-                                if (owner3._level == null) {
-                                    var1036 = null;
-                                } else {
-                                    var1036 = owner3._level.map;
-                                }
+                                var var1036: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1038: Int;
                                 var1038 = cast(null, Int);
                                 var var1041: Int;
@@ -616,12 +586,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     var var1046: SpotFlags;
                                     var1046 = var1036.fastSpots[var1041];
                                     if (var1046 != null) {
-                                        var var1050: Int;
-                                        if (var1038 > 31) {
-                                            var1050 = var1046.high;
-                                        } else {
-                                            var1050 = var1046.low;
-                                        }
+                                        var var1050: Int = (var1038 > 31 ? var1046.high : var1046.low);
                                         var71 = var1050 & 1 << var1038 != 0;
                                     } else {
                                         var71 = false;
@@ -681,12 +646,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 var var78: Int;
                                 var78 = var59 + 1;
                                 for (var1076 in var838...var78) {
-                                    var var1078: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1078 = null;
-                                    } else {
-                                        var1078 = owner3._level.map;
-                                    }
+                                    var var1078: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1111: LevelMap;
                                     var var1117: Array<Int>;
                                     var var1118: Int;
@@ -768,12 +728,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     }
                                     var var86: Bool;
                                     if (!var84) {
-                                        var var1165: LevelMap;
-                                        if (owner3._level == null) {
-                                            var1165 = null;
-                                        } else {
-                                            var1165 = owner3._level.map;
-                                        }
+                                        var var1165: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var1167: Int;
                                         var1167 = cast(null, Int);
                                         var wid4: Int;
@@ -788,12 +743,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                             var var1175: SpotFlags;
                                             var1175 = var1165.fastSpots[var1170];
                                             if (var1175 != null) {
-                                                var var1179: Int;
-                                                if (var1167 > 31) {
-                                                    var1179 = var1175.high;
-                                                } else {
-                                                    var1179 = var1175.low;
-                                                }
+                                                var var1179: Int = (var1167 > 31 ? var1175.high : var1175.low);
                                                 var86 = var1179 & 1 << var1167 != 0;
                                             } else {
                                                 var86 = false;
@@ -818,12 +768,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 var var1191: Int;
                                 var1191 = var59 + 1;
                                 for (var1192 in var838...var1191) {
-                                    var var1194: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1194 = null;
-                                    } else {
-                                        var1194 = owner3._level.map;
-                                    }
+                                    var var1194: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1230: LevelMap;
                                     var var1236: Array<Int>;
                                     var var1237: Int;
@@ -905,12 +850,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                     }
                                     var var1295: Bool;
                                     if (!var1285) {
-                                        var var1287: LevelMap;
-                                        if (owner3._level == null) {
-                                            var1287 = null;
-                                        } else {
-                                            var1287 = owner3._level.map;
-                                        }
+                                        var var1287: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var1289: Int;
                                         var1289 = cast(null, Int);
                                         var wid7: Int;
@@ -925,12 +865,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                             var var1298: SpotFlags;
                                             var1298 = var1287.fastSpots[var1292];
                                             if (var1298 != null) {
-                                                var var1302: Int;
-                                                if (var1289 > 31) {
-                                                    var1302 = var1298.high;
-                                                } else {
-                                                    var1302 = var1298.low;
-                                                }
+                                                var var1302: Int = (var1289 > 31 ? var1298.high : var1298.low);
                                                 var1295 = var1302 & 1 << var1289 != 0;
                                             } else {
                                                 var1295 = false;
@@ -963,12 +898,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         var1314 = var824;
                         var var1315: Int;
                         var1315 = var837;
-                        var var87: ((Int, Int) -> Bool);
-                        if (false) {
-                            var87 = owner3.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var87 = owner3.isPositionEmpty;
-                        }
+                        var var87: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                         if (var87(var802, var815) && var87(var824, var837)) {
                             var var1319: Int;
                             var1319 = var837 - var815;

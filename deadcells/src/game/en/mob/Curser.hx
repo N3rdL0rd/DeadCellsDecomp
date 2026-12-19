@@ -213,12 +213,7 @@ class Curser extends en.Mob {
         if (this._level == null) {
             var2 = null;
         } else {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         var var84: Bool;
@@ -227,12 +222,7 @@ class Curser extends en.Mob {
             if (e._level == null) {
                 var30 = null;
             } else {
-                var var32: LevelMap;
-                if (e._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = e._level.map;
-                }
+                var var32: LevelMap = (e._level == null ? null : e._level.map);
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
@@ -240,44 +230,24 @@ class Curser extends en.Mob {
                 if (this._level == null) {
                     var38 = -1;
                 } else {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int;
-                    if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
-                        var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
-                    } else {
-                        var48 = -1;
-                    }
+                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
                     var38 = var48;
                 }
                 var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
-                    var var55: LevelMap;
-                    if (e._level == null) {
-                        var55 = null;
-                    } else {
-                        var55 = e._level.map;
-                    }
+                    var var55: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int;
-                    if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
-                        var67 = var55.cellToRoom[eCx + eCy * var55.wid];
-                    } else {
-                        var67 = -1;
-                    }
+                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
                 if (var38 != var53) {
@@ -285,24 +255,14 @@ class Curser extends en.Mob {
                     if (this._level == null) {
                         var72 = null;
                     } else {
-                        var var74: LevelMap;
-                        if (this._level == null) {
-                            var74 = null;
-                        } else {
-                            var74 = this._level.map;
-                        }
+                        var var74: LevelMap = (this._level == null ? null : this._level.map);
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
                     var var15: Room;
                     if (e._level == null) {
                         var15 = null;
                     } else {
-                        var var80: LevelMap;
-                        if (e._level == null) {
-                            var80 = null;
-                        } else {
-                            var80 = e._level.map;
-                        }
+                        var var80: LevelMap = (e._level == null ? null : e._level.map);
                         var15 = var80.getRoomAt(e.cx, e.cy);
                     }
                     var84 = var72.isConnected(var15);

@@ -266,41 +266,21 @@ class BipartiteGraph {
             var u1: Null<Int> = queue.shift();
             var var55: Int = cast(u1, Int);
             var var57: Int = libs.graph.BipartiteGraph.NIL;
-            var var6: Int;
-            if (var55 < 0) {
-                var6 = this._maxDist;
-            } else {
-                var6 = this._dist[var55];
-            }
-            var var65: Int;
-            if (var57 < 0) {
-                var65 = this._maxDist;
-            } else {
-                var65 = this._dist[var57];
-            }
+            var var6: Int = (var55 < 0 ? this._maxDist : this._dist[var55]);
+            var var65: Int = (var57 < 0 ? this._maxDist : this._dist[var57]);
             if (var6 >= var65) {
                 continue;
             }
             for (v in (cast this.adj[cast(u1, Int)] : Array<Int>)) {
                 var var81: Int;
                 var81 = this.pairV[v];
-                var var86: Int;
-                if (var81 < 0) {
-                    var86 = this._maxDist;
-                } else {
-                    var86 = this._dist[var81];
-                }
+                var var86: Int = (var81 < 0 ? this._maxDist : this._dist[var81]);
                 if (var86 == libs.graph.BipartiteGraph.INF) {
                     var var96: Int;
                     var96 = this.pairV[v];
                     var var100: Int;
                     var100 = cast(u1, Int);
-                    var var18: Int;
-                    if (var100 < 0) {
-                        var18 = this._maxDist;
-                    } else {
-                        var18 = this._dist[var100];
-                    }
+                    var var18: Int = (var100 < 0 ? this._maxDist : this._dist[var100]);
                     var var107: Int;
                     var107 = var18 + 1;
                     if (var96 < 0) {
@@ -313,12 +293,7 @@ class BipartiteGraph {
             }
         }
         var var119: Int = libs.graph.BipartiteGraph.NIL;
-        var var121: Int;
-        if (var119 < 0) {
-            var121 = this._maxDist;
-        } else {
-            var121 = this._dist[var119];
-        }
+        var var121: Int = (var119 < 0 ? this._maxDist : this._dist[var119]);
         return var121 != libs.graph.BipartiteGraph.INF;
     }
 

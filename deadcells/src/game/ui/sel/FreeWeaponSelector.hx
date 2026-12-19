@@ -21,12 +21,7 @@ class FreeWeaponSelector extends TieredItemSelector {
         super([4, 5, 6, 0, 1, 3], validateCb, tier);
         this.level = level_;
         this.colorless = colorless;
-        var var49: Int;
-        if (legendary) {
-            var49 = this.maxQuality + 1;
-        } else {
-            var49 = quality;
-        }
+        var var49: Int = (legendary ? this.maxQuality + 1 : quality);
         this.quality = var49;
         this.weaponSpawner = weaponSpawner;
         this.onUpdateWeaponProperties();

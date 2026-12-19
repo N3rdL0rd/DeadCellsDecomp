@@ -891,12 +891,7 @@ class U28_Steal extends en.Mob {
             var fx2: Fx = this._level.fx;
             var var43: Float = aTarget2.cx + aTarget2.xr;
             var var53: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
-            var var54: Int;
-            if (aTarget4 == null) {
-                var54 = this.dir;
-            } else {
-                var54 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var54: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             fx2.hitLooseGold(var43 * 24.0, var53, var54, Std.int(loosedGoldFact * 7.0), Std.int(loosedGoldFact * 20.0));
         }
     }
@@ -2018,12 +2013,7 @@ class U28_Steal extends en.Mob {
         var var7: Bool;
         if (this.cd.fastCheck.exists(140509184) && this.cd.fastCheck.exists(1744830464) && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var var19: Int;
-            if (aTarget2 == null) {
-                var19 = this.dir;
-            } else {
-                var19 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var19: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var7 = var19 != this.dir;
         } else {
             var7 = false;
@@ -2048,12 +2038,7 @@ class U28_Steal extends en.Mob {
             var fx2: Fx = this._level.fx;
             var var85: Float = goldPile2.cx + goldPile2.xr;
             var var97: Float = (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5;
-            var var98: Int;
-            if (goldPile4 == null) {
-                var98 = this.dir;
-            } else {
-                var98 = ((goldPile4.cx + goldPile4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var98: Int = (goldPile4 == null ? this.dir : ((goldPile4.cx + goldPile4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             fx2.hitLooseGold(var85 * 24.0, var97, -var98, 5, 10);
         }
         if (this.aTarget != null) {

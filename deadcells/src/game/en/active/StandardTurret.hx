@@ -281,12 +281,7 @@ class StandardTurret extends en.active.Turret {
         var kind10: tool.InventItemKind;
         var var644: Float;
         super.shoot(e);
-        var sdir: Int;
-        if (e == null) {
-            sdir = this.dir;
-        } else {
-            sdir = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var sdir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var7: Int = (sdir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var7) {
             this.onDirChange(var7);
@@ -837,12 +832,7 @@ class StandardTurret extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var d: Float;
-        if (this.cd.fastCheck.exists(413138944)) {
-            d = -(Math.random() * 2.0);
-        } else {
-            d = 0.0;
-        }
+        var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.y += d;

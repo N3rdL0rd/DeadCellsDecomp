@@ -111,12 +111,7 @@ class TwitchIrc {
     }
 
     public function __ircConnect(): Void {
-        var var1: sys.net.Socket;
-        if (this.tls) {
-            var1 = new sys.ssl.Socket();
-        } else {
-            var1 = new sys.net.Socket();
-        }
+        var var1: sys.net.Socket = (this.tls ? new sys.ssl.Socket() : new sys.net.Socket());
         this.sock = var1;
         this.sock.setBlocking(false);
         this.sock.setFastSend(true);
@@ -316,12 +311,7 @@ class TwitchIrc {
                         k = cmd.substr(p1, kp - p1);
                         var vp: Int;
                         vp = cmd.indexOf(";", kp);
-                        var v: String;
-                        if (vp < 0) {
-                            v = cmd.substr(kp + 1, null);
-                        } else {
-                            v = cmd.substr(kp + 1, vp - kp - 1);
-                        }
+                        var v: String = (vp < 0 ? cmd.substr(kp + 1, null) : cmd.substr(kp + 1, vp - kp - 1));
                         tags.set(k, v);
                         if (vp < 0) {
                             break;

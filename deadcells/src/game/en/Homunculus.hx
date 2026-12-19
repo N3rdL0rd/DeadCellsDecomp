@@ -114,18 +114,8 @@ class Homunculus extends Entity {
             var heroBrutalityTier: Int = this._level.game.hero.brutalityTier;
             var heroTacticTier: Int = this._level.game.hero.tacticTier;
             var heroSurvivalTier: Int = this._level.game.hero.survivalTier;
-            var var17: Int;
-            if (heroSurvivalTier < heroTacticTier) {
-                var17 = heroTacticTier;
-            } else {
-                var17 = heroSurvivalTier;
-            }
-            var var18: Int;
-            if (var17 < heroBrutalityTier) {
-                var18 = heroBrutalityTier;
-            } else {
-                var18 = var17;
-            }
+            var var17: Int = (heroSurvivalTier < heroTacticTier ? heroTacticTier : heroSurvivalTier);
+            var var18: Int = (var17 < heroBrutalityTier ? heroBrutalityTier : var17);
             super.setBrutalityTier(var18);
             super.setSurvivalTier(var18);
             super.setTacticTier(var18);
@@ -246,12 +236,7 @@ class Homunculus extends Entity {
             if (null != null) {
                 e11.smooth = null;
             }
-            var var163: Int;
-            if (i % 3 == 0) {
-                var163 = 5189122;
-            } else {
-                var163 = this.color;
-            }
+            var var163: Int = (i % 3 == 0 ? 5189122 : this.color);
             var e11Color: h3d.Vector;
             e11Color = e11.color;
             var var166: Null<Float>;
@@ -537,12 +522,7 @@ class Homunculus extends Entity {
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(1170210816);
         var gameHero: en.Hero = this._level.game.hero;
-        var a: Float;
-        if (gameHero == null) {
-            a = 0.0;
-        } else {
-            a = Math.atan2(gameHero.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), gameHero.get_headX() - (this.cx + this.xr) * 24.0);
-        }
+        var a: Float = (gameHero == null ? 0.0 : Math.atan2(gameHero.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), gameHero.get_headX() - (this.cx + this.xr) * 24.0));
         super.bump(-Math.cos(a) * 0.5, -Math.sin(a) * 0.5, null);
         var cd4: tool.Cooldown = this.cd;
         cd4._setF(1172307968, 0.3 * this.cd.baseFps, false);
@@ -651,12 +631,7 @@ class Homunculus extends Entity {
     }
 
     public override function canCrawlThrought(x: Int, y: Int): Bool {
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var var17: Int;
         if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
             var17 = var3.collisions[x + y * var3.wid];
@@ -774,12 +749,7 @@ class Homunculus extends Entity {
             if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
                 var var52: Int;
                 var52 = parent2.get_bindings().primary[0];
-                var var60: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var52 >= 0) {
-                    var60 = hxd.Key.isPressed(var52);
-                } else {
-                    var60 = false;
-                }
+                var var60: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var52 >= 0 ? hxd.Key.isPressed(var52) : false);
                 var var17: Bool;
                 if (!var60) {
                     var var64: Int;
@@ -795,12 +765,7 @@ class Homunculus extends Entity {
                 if (!var17) {
                     var var76: Int;
                     var76 = parent2.get_bindings().third[0];
-                    var var19: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0) {
-                        var19 = hxd.Key.isPressed(var76);
-                    } else {
-                        var19 = false;
-                    }
+                    var var19: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0 ? hxd.Key.isPressed(var76) : false);
                     var86 = var19;
                 } else {
                     var86 = true;
@@ -828,12 +793,7 @@ class Homunculus extends Entity {
                 if (!padIsDown2 && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
                     var var131: Int;
                     var131 = parent3.get_bindings().primary[0];
-                    var var141: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var131 >= 0) {
-                        var141 = hxd.Key.isDown(var131);
-                    } else {
-                        var141 = false;
-                    }
+                    var var141: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var131 >= 0 ? hxd.Key.isDown(var131) : false);
                     var var154: Bool;
                     if (!var141) {
                         var var145: Int;
@@ -898,12 +858,7 @@ class Homunculus extends Entity {
                     parent3 = controller5.parent;
                     var var33: Int;
                     var33 = parent3.get_bindings().primary[11];
-                    var var191: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var33 >= 0) {
-                        var191 = hxd.Key.isDown(var33);
-                    } else {
-                        var191 = false;
-                    }
+                    var var191: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var33 >= 0 ? hxd.Key.isDown(var33) : false);
                     var var38: Bool;
                     if (!var191) {
                         var var195: Int;
@@ -936,12 +891,7 @@ class Homunculus extends Entity {
                         parent2 = controller5.parent;
                         var var244: Int;
                         var244 = parent2.get_bindings().primary[13];
-                        var var254: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var244 >= 0) {
-                            var254 = hxd.Key.isDown(var244);
-                        } else {
-                            var254 = false;
-                        }
+                        var var254: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var244 >= 0 ? hxd.Key.isDown(var244) : false);
                         var var43: Bool;
                         if (!var254) {
                             var var258: Int;
@@ -998,12 +948,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var48 = 0.0;
                                         }
-                                        var var328: Float;
-                                        if (var314 < 0.0) {
-                                            var328 = parentGc.deadZone;
-                                        } else {
-                                            var328 = var314;
-                                        }
+                                        var var328: Float = (var314 < 0.0 ? parentGc.deadZone : var314);
                                         var50 = (-var328 < var48 && var48 < var328 ? 0.0 : var48);
                                     } else {
                                         var50 = 0.0;
@@ -1040,12 +985,7 @@ class Homunculus extends Entity {
                         parent5 = controller3.parent;
                         var var360: Int;
                         var360 = parent5.get_bindings().primary[11];
-                        var var370: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var360 >= 0) {
-                            var370 = hxd.Key.isDown(var360);
-                        } else {
-                            var370 = false;
-                        }
+                        var var370: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var360 >= 0 ? hxd.Key.isDown(var360) : false);
                         var var384: Bool;
                         if (!var370) {
                             var var374: Int;
@@ -1077,12 +1017,7 @@ class Homunculus extends Entity {
                             parent6 = controller3.parent;
                             var var429: Int;
                             var429 = parent6.get_bindings().primary[13];
-                            var var439: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var429 >= 0) {
-                                var439 = hxd.Key.isDown(var429);
-                            } else {
-                                var439 = false;
-                            }
+                            var var439: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var429 >= 0 ? hxd.Key.isDown(var429) : false);
                             var var452: Bool;
                             if (!var439) {
                                 var var443: Int;
@@ -1175,12 +1110,7 @@ class Homunculus extends Entity {
                     parent8 = controller6.parent;
                     var var559: Int;
                     var559 = parent8.get_bindings().primary[11];
-                    var var569: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0) {
-                        var569 = hxd.Key.isDown(var559);
-                    } else {
-                        var569 = false;
-                    }
+                    var var569: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0 ? hxd.Key.isDown(var559) : false);
                     var var583: Bool;
                     if (!var569) {
                         var var573: Int;
@@ -1212,12 +1142,7 @@ class Homunculus extends Entity {
                         parent9 = controller6.parent;
                         var var628: Int;
                         var628 = parent9.get_bindings().primary[13];
-                        var var638: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0) {
-                            var638 = hxd.Key.isDown(var628);
-                        } else {
-                            var638 = false;
-                        }
+                        var var638: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0 ? hxd.Key.isDown(var628) : false);
                         var var652: Bool;
                         if (!var638) {
                             var var642: Int;
@@ -1317,12 +1242,7 @@ class Homunculus extends Entity {
                         parent11 = controller4.parent;
                         var var766: Int;
                         var766 = parent11.get_bindings().primary[11];
-                        var var776: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var766 >= 0) {
-                            var776 = hxd.Key.isDown(var766);
-                        } else {
-                            var776 = false;
-                        }
+                        var var776: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var766 >= 0 ? hxd.Key.isDown(var766) : false);
                         var var790: Bool;
                         if (!var776) {
                             var var780: Int;
@@ -1355,12 +1275,7 @@ class Homunculus extends Entity {
                             parent12 = controller4.parent;
                             var var834: Int;
                             var834 = parent12.get_bindings().primary[13];
-                            var var844: Bool;
-                            if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var834 >= 0) {
-                                var844 = hxd.Key.isDown(var834);
-                            } else {
-                                var844 = false;
-                            }
+                            var var844: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var834 >= 0 ? hxd.Key.isDown(var834) : false);
                             var var857: Bool;
                             if (!var844) {
                                 var var848: Int;
@@ -1417,12 +1332,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var50 = 0.0;
                                             }
-                                            var var926: Float;
-                                            if (var908 < 0.0) {
-                                                var926 = parentGc4.deadZone;
-                                            } else {
-                                                var926 = var908;
-                                            }
+                                            var var926: Float = (var908 < 0.0 ? parentGc4.deadZone : var908);
                                             var57 = (-var926 < var50 && var50 < var926 ? 0.0 : var50);
                                         } else {
                                             var57 = 0.0;
@@ -1457,12 +1367,7 @@ class Homunculus extends Entity {
                     parent14 = controller7.parent;
                     var var958: Int;
                     var958 = parent14.get_bindings().primary[12];
-                    var var968: Bool;
-                    if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var958 >= 0) {
-                        var968 = hxd.Key.isDown(var958);
-                    } else {
-                        var968 = false;
-                    }
+                    var var968: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var958 >= 0 ? hxd.Key.isDown(var958) : false);
                     var var982: Bool;
                     if (!var968) {
                         var var972: Int;
@@ -1494,12 +1399,7 @@ class Homunculus extends Entity {
                         parent15 = controller7.parent;
                         var var1026: Int;
                         var1026 = parent15.get_bindings().primary[10];
-                        var var1036: Bool;
-                        if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1026 >= 0) {
-                            var1036 = hxd.Key.isDown(var1026);
-                        } else {
-                            var1036 = false;
-                        }
+                        var var1036: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1026 >= 0 ? hxd.Key.isDown(var1026) : false);
                         var var1050: Bool;
                         if (!var1036) {
                             var var1040: Int;
@@ -1555,12 +1455,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var48 = 0.0;
                                         }
-                                        var var1121: Float;
-                                        if (var1101 < 0.0) {
-                                            var1121 = parentGc5.deadZone;
-                                        } else {
-                                            var1121 = var1101;
-                                        }
+                                        var var1121: Float = (var1101 < 0.0 ? parentGc5.deadZone : var1101);
                                         var50 = (-var1121 < var48 && var48 < var1121 ? 0.0 : var48);
                                     } else {
                                         var50 = 0.0;
@@ -1589,12 +1484,7 @@ class Homunculus extends Entity {
                     if (!parent17.padIsPressed(parent17.get_bindings().padA[0]) && !parent17.padIsPressed(parent17.get_bindings().padB[0]) && !parent17.padIsPressed(parent17.get_bindings().padC[0])) {
                         var var1166: Int;
                         var1166 = parent17.get_bindings().primary[0];
-                        var var1176: Bool;
-                        if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1166 >= 0) {
-                            var1176 = hxd.Key.isPressed(var1166);
-                        } else {
-                            var1176 = false;
-                        }
+                        var var1176: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1166 >= 0 ? hxd.Key.isPressed(var1166) : false);
                         var var1190: Bool;
                         if (!var1176) {
                             var var1180: Int;
@@ -1610,12 +1500,7 @@ class Homunculus extends Entity {
                         if (!var1190) {
                             var var1194: Int;
                             var1194 = parent17.get_bindings().third[0];
-                            var var1204: Bool;
-                            if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1194 >= 0) {
-                                var1204 = hxd.Key.isPressed(var1194);
-                            } else {
-                                var1204 = false;
-                            }
+                            var var1204: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1194 >= 0 ? hxd.Key.isPressed(var1194) : false);
                             var1205 = var1204;
                         } else {
                             var1205 = true;
@@ -1631,12 +1516,7 @@ class Homunculus extends Entity {
             }
             var var1232: Bool;
             if (var1205) {
-                var var71: LevelMap;
-                if (this._level == null) {
-                    var71 = null;
-                } else {
-                    var71 = this._level.map;
-                }
+                var var71: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var1215: Int;
@@ -1647,12 +1527,7 @@ class Homunculus extends Entity {
             }
             var var1293: Bool;
             if (var1232) {
-                var var1234: LevelMap;
-                if (this._level == null) {
-                    var1234 = null;
-                } else {
-                    var1234 = this._level.map;
-                }
+                var var1234: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var1239: Int;
@@ -1677,19 +1552,9 @@ class Homunculus extends Entity {
                 super.cancelVelocities();
                 var var75: Bool;
                 if (this._level != null) {
-                    var var1296: LevelMap;
-                    if (this._level == null) {
-                        var1296 = null;
-                    } else {
-                        var1296 = this._level.map;
-                    }
+                    var var1296: LevelMap = (this._level == null ? null : this._level.map);
                     if (var1296 != null) {
-                        var var1299: LevelMap;
-                        if (this._level == null) {
-                            var1299 = null;
-                        } else {
-                            var1299 = this._level.map;
-                        }
+                        var var1299: LevelMap = (this._level == null ? null : this._level.map);
                         var cx4: Int;
                         cx4 = this.cx;
                         var var1304: Int;
@@ -1700,12 +1565,7 @@ class Homunculus extends Entity {
                         if (cx4 < 0 || cx4 >= var1299.wid || var1304 < 0 || var1304 >= var1299.hei || var1299.collisions[cx4 + var1304 * var1299.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var72: LevelMap;
-                            if (this._level == null) {
-                                var72 = null;
-                            } else {
-                                var72 = this._level.map;
-                            }
+                            var var72: LevelMap = (this._level == null ? null : this._level.map);
                             var22 = var72.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= var22 && this.dy == 0.0) {
                                 var75 = true;
@@ -1803,19 +1663,9 @@ class Homunculus extends Entity {
             }
             var var1471: Bool;
             if (this._level != null) {
-                var var1411: LevelMap;
-                if (this._level == null) {
-                    var1411 = null;
-                } else {
-                    var1411 = this._level.map;
-                }
+                var var1411: LevelMap = (this._level == null ? null : this._level.map);
                 if (var1411 != null) {
-                    var var1414: LevelMap;
-                    if (this._level == null) {
-                        var1414 = null;
-                    } else {
-                        var1414 = this._level.map;
-                    }
+                    var var1414: LevelMap = (this._level == null ? null : this._level.map);
                     var cx5: Int;
                     cx5 = this.cx;
                     var var1419: Int;
@@ -1826,12 +1676,7 @@ class Homunculus extends Entity {
                     if (cx5 < 0 || cx5 >= var1414.wid || var1419 < 0 || var1419 >= var1414.hei || var1414.collisions[cx5 + var1419 * var1414.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var1439: LevelMap;
-                        if (this._level == null) {
-                            var1439 = null;
-                        } else {
-                            var1439 = this._level.map;
-                        }
+                        var var1439: LevelMap = (this._level == null ? null : this._level.map);
                         var48 = var1439.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= var48 && this.dy == 0.0) {
                             var1471 = true;
@@ -1904,19 +1749,9 @@ class Homunculus extends Entity {
                 if (this.isUsingJumpInputs()) {
                     var var83: Bool;
                     if (this._level != null) {
-                        var var1507: LevelMap;
-                        if (this._level == null) {
-                            var1507 = null;
-                        } else {
-                            var1507 = this._level.map;
-                        }
+                        var var1507: LevelMap = (this._level == null ? null : this._level.map);
                         if (var1507 != null) {
-                            var var1510: LevelMap;
-                            if (this._level == null) {
-                                var1510 = null;
-                            } else {
-                                var1510 = this._level.map;
-                            }
+                            var var1510: LevelMap = (this._level == null ? null : this._level.map);
                             var cx6: Int;
                             cx6 = this.cx;
                             var var1515: Int;
@@ -1927,12 +1762,7 @@ class Homunculus extends Entity {
                             if (cx6 < 0 || cx6 >= var1510.wid || var1515 < 0 || var1515 >= var1510.hei || var1510.collisions[cx6 + var1515 * var1510.wid] & 1 != 0) {
                                 var yr4: Float;
                                 yr4 = this.yr;
-                                var var1535: LevelMap;
-                                if (this._level == null) {
-                                    var1535 = null;
-                                } else {
-                                    var1535 = this._level.map;
-                                }
+                                var var1535: LevelMap = (this._level == null ? null : this._level.map);
                                 var50 = var1535.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr4 >= var50 && this.dy == 0.0) {
                                     var83 = true;
@@ -1990,12 +1820,7 @@ class Homunculus extends Entity {
                             parent18 = controller9.parent;
                             var var1601: Int;
                             var1601 = parent18.get_bindings().primary[12];
-                            var var1611: Bool;
-                            if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1601 >= 0) {
-                                var1611 = hxd.Key.isDown(var1601);
-                            } else {
-                                var1611 = false;
-                            }
+                            var var1611: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1601 >= 0 ? hxd.Key.isDown(var1601) : false);
                             var var1625: Bool;
                             if (!var1611) {
                                 var var1615: Int;
@@ -2027,12 +1852,7 @@ class Homunculus extends Entity {
                                 parent19 = controller9.parent;
                                 var var1668: Int;
                                 var1668 = parent19.get_bindings().primary[10];
-                                var var1678: Bool;
-                                if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1668 >= 0) {
-                                    var1678 = hxd.Key.isDown(var1668);
-                                } else {
-                                    var1678 = false;
-                                }
+                                var var1678: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1668 >= 0 ? hxd.Key.isDown(var1668) : false);
                                 var var86: Bool;
                                 if (!var1678) {
                                     var var1682: Int;
@@ -2088,12 +1908,7 @@ class Homunculus extends Entity {
                                                 } else {
                                                     var70 = 0.0;
                                                 }
-                                                var var1760: Float;
-                                                if (var1741 < 0.0) {
-                                                    var1760 = parentGc6.deadZone;
-                                                } else {
-                                                    var1760 = var1741;
-                                                }
+                                                var var1760: Float = (var1741 < 0.0 ? parentGc6.deadZone : var1741);
                                                 var89 = (-var1760 < var70 && var70 < var1760 ? 0.0 : var70);
                                             } else {
                                                 var89 = 0.0;
@@ -2192,19 +2007,9 @@ class Homunculus extends Entity {
                 if (this.ignoreGround == null && !this.wallClimbing) {
                     var var1955: Bool;
                     if (this._level != null) {
-                        var var1895: LevelMap;
-                        if (this._level == null) {
-                            var1895 = null;
-                        } else {
-                            var1895 = this._level.map;
-                        }
+                        var var1895: LevelMap = (this._level == null ? null : this._level.map);
                         if (var1895 != null) {
-                            var var1898: LevelMap;
-                            if (this._level == null) {
-                                var1898 = null;
-                            } else {
-                                var1898 = this._level.map;
-                            }
+                            var var1898: LevelMap = (this._level == null ? null : this._level.map);
                             var cx7: Int;
                             cx7 = this.cx;
                             var var1903: Int;
@@ -2215,12 +2020,7 @@ class Homunculus extends Entity {
                             if (cx7 < 0 || cx7 >= var1898.wid || var1903 < 0 || var1903 >= var1898.hei || var1898.collisions[cx7 + var1903 * var1898.wid] & 1 != 0) {
                                 var yr5: Float;
                                 yr5 = this.yr;
-                                var var1923: LevelMap;
-                                if (this._level == null) {
-                                    var1923 = null;
-                                } else {
-                                    var1923 = this._level.map;
-                                }
+                                var var1923: LevelMap = (this._level == null ? null : this._level.map);
                                 var57 = var1923.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr5 >= var57 && this.dy == 0.0) {
                                     var1955 = true;
@@ -2278,12 +2078,7 @@ class Homunculus extends Entity {
                         parent21 = controller10.parent;
                         var var1991: Int;
                         var1991 = parent21.get_bindings().primary[12];
-                        var var2001: Bool;
-                        if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var1991 >= 0) {
-                            var2001 = hxd.Key.isDown(var1991);
-                        } else {
-                            var2001 = false;
-                        }
+                        var var2001: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var1991 >= 0 ? hxd.Key.isDown(var1991) : false);
                         var var2015: Bool;
                         if (!var2001) {
                             var var2005: Int;
@@ -2315,12 +2110,7 @@ class Homunculus extends Entity {
                             parent22 = controller10.parent;
                             var var2059: Int;
                             var2059 = parent22.get_bindings().primary[10];
-                            var var2069: Bool;
-                            if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var2059 >= 0) {
-                                var2069 = hxd.Key.isDown(var2059);
-                            } else {
-                                var2069 = false;
-                            }
+                            var var2069: Bool = (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var2059 >= 0 ? hxd.Key.isDown(var2059) : false);
                             var var2083: Bool;
                             if (!var2069) {
                                 var var2073: Int;
@@ -2376,12 +2166,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var89 = 0.0;
                                             }
-                                            var var2153: Float;
-                                            if (var2133 < 0.0) {
-                                                var2153 = parentGc7.deadZone;
-                                            } else {
-                                                var2153 = var2133;
-                                            }
+                                            var var2153: Float = (var2133 < 0.0 ? parentGc7.deadZone : var2133);
                                             var91 = (-var2153 < var89 && var89 < var2153 ? 0.0 : var89);
                                         } else {
                                             var91 = 0.0;
@@ -2435,19 +2220,9 @@ class Homunculus extends Entity {
             }
             var var2269: Bool;
             if (this._level != null) {
-                var var2209: LevelMap;
-                if (this._level == null) {
-                    var2209 = null;
-                } else {
-                    var2209 = this._level.map;
-                }
+                var var2209: LevelMap = (this._level == null ? null : this._level.map);
                 if (var2209 != null) {
-                    var var2212: LevelMap;
-                    if (this._level == null) {
-                        var2212 = null;
-                    } else {
-                        var2212 = this._level.map;
-                    }
+                    var var2212: LevelMap = (this._level == null ? null : this._level.map);
                     var cx8: Int;
                     cx8 = this.cx;
                     var var2217: Int;
@@ -2458,12 +2233,7 @@ class Homunculus extends Entity {
                     if (cx8 < 0 || cx8 >= var2212.wid || var2217 < 0 || var2217 >= var2212.hei || var2212.collisions[cx8 + var2217 * var2212.wid] & 1 != 0) {
                         var yr6: Float;
                         yr6 = this.yr;
-                        var var2237: LevelMap;
-                        if (this._level == null) {
-                            var2237 = null;
-                        } else {
-                            var2237 = this._level.map;
-                        }
+                        var var2237: LevelMap = (this._level == null ? null : this._level.map);
                         var70 = var2237.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr6 >= var70 && this.dy == 0.0) {
                             var2269 = true;
@@ -2508,19 +2278,9 @@ class Homunculus extends Entity {
             }
             var var2347: Bool;
             if (this._level != null) {
-                var var2287: LevelMap;
-                if (this._level == null) {
-                    var2287 = null;
-                } else {
-                    var2287 = this._level.map;
-                }
+                var var2287: LevelMap = (this._level == null ? null : this._level.map);
                 if (var2287 != null) {
-                    var var2290: LevelMap;
-                    if (this._level == null) {
-                        var2290 = null;
-                    } else {
-                        var2290 = this._level.map;
-                    }
+                    var var2290: LevelMap = (this._level == null ? null : this._level.map);
                     var cx9: Int;
                     cx9 = this.cx;
                     var var2295: Int;
@@ -2531,12 +2291,7 @@ class Homunculus extends Entity {
                     if (cx9 < 0 || cx9 >= var2290.wid || var2295 < 0 || var2295 >= var2290.hei || var2290.collisions[cx9 + var2295 * var2290.wid] & 1 != 0) {
                         var yr7: Float;
                         yr7 = this.yr;
-                        var var2315: LevelMap;
-                        if (this._level == null) {
-                            var2315 = null;
-                        } else {
-                            var2315 = this._level.map;
-                        }
+                        var var2315: LevelMap = (this._level == null ? null : this._level.map);
                         var89 = var2315.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr7 >= var89 && this.dy == 0.0) {
                             var2347 = true;
@@ -2593,12 +2348,7 @@ class Homunculus extends Entity {
                     parent24 = controller11.parent;
                     var var2383: Int;
                     var2383 = parent24.get_bindings().primary[12];
-                    var var2393: Bool;
-                    if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2383 >= 0) {
-                        var2393 = hxd.Key.isDown(var2383);
-                    } else {
-                        var2393 = false;
-                    }
+                    var var2393: Bool = (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2383 >= 0 ? hxd.Key.isDown(var2383) : false);
                     var var2407: Bool;
                     if (!var2393) {
                         var var2397: Int;
@@ -2630,12 +2380,7 @@ class Homunculus extends Entity {
                         parent25 = controller11.parent;
                         var var2451: Int;
                         var2451 = parent25.get_bindings().primary[10];
-                        var var2461: Bool;
-                        if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2451 >= 0) {
-                            var2461 = hxd.Key.isDown(var2451);
-                        } else {
-                            var2461 = false;
-                        }
+                        var var2461: Bool = (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2451 >= 0 ? hxd.Key.isDown(var2451) : false);
                         var var2475: Bool;
                         if (!var2461) {
                             var var2465: Int;
@@ -2691,12 +2436,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var109 = 0.0;
                                         }
-                                        var var2545: Float;
-                                        if (var2526 < 0.0) {
-                                            var2545 = parentGc8.deadZone;
-                                        } else {
-                                            var2545 = var2526;
-                                        }
+                                        var var2545: Float = (var2526 < 0.0 ? parentGc8.deadZone : var2526);
                                         var112 = (-var2545 < var109 && var109 < var2545 ? 0.0 : var109);
                                         var111 = var112;
                                     } else {
@@ -2726,12 +2466,7 @@ class Homunculus extends Entity {
                     if (!parent27.padIsPressed(parent27.get_bindings().padA[0]) && !parent27.padIsPressed(parent27.get_bindings().padB[0]) && !parent27.padIsPressed(parent27.get_bindings().padC[0])) {
                         var var2589: Int;
                         var2589 = parent27.get_bindings().primary[0];
-                        var var2599: Bool;
-                        if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2589 >= 0) {
-                            var2599 = hxd.Key.isPressed(var2589);
-                        } else {
-                            var2599 = false;
-                        }
+                        var var2599: Bool = (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2589 >= 0 ? hxd.Key.isPressed(var2589) : false);
                         var var2613: Bool;
                         if (!var2599) {
                             var var2603: Int;
@@ -2747,12 +2482,7 @@ class Homunculus extends Entity {
                         if (!var2613) {
                             var var2617: Int;
                             var2617 = parent27.get_bindings().third[0];
-                            var var2627: Bool;
-                            if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2617 >= 0) {
-                                var2627 = hxd.Key.isPressed(var2617);
-                            } else {
-                                var2627 = false;
-                            }
+                            var var2627: Bool = (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2617 >= 0 ? hxd.Key.isPressed(var2617) : false);
                             var2628 = var2627;
                         } else {
                             var2628 = true;
@@ -2832,19 +2562,9 @@ class Homunculus extends Entity {
             }
             var var2768: Bool;
             if (this._level != null) {
-                var var2708: LevelMap;
-                if (this._level == null) {
-                    var2708 = null;
-                } else {
-                    var2708 = this._level.map;
-                }
+                var var2708: LevelMap = (this._level == null ? null : this._level.map);
                 if (var2708 != null) {
-                    var var2711: LevelMap;
-                    if (this._level == null) {
-                        var2711 = null;
-                    } else {
-                        var2711 = this._level.map;
-                    }
+                    var var2711: LevelMap = (this._level == null ? null : this._level.map);
                     var cx10: Int;
                     cx10 = this.cx;
                     var var2716: Int;
@@ -2855,12 +2575,7 @@ class Homunculus extends Entity {
                     if (cx10 < 0 || cx10 >= var2711.wid || var2716 < 0 || var2716 >= var2711.hei || var2711.collisions[cx10 + var2716 * var2711.wid] & 1 != 0) {
                         var yr8: Float;
                         yr8 = this.yr;
-                        var var2736: LevelMap;
-                        if (this._level == null) {
-                            var2736 = null;
-                        } else {
-                            var2736 = this._level.map;
-                        }
+                        var var2736: LevelMap = (this._level == null ? null : this._level.map);
                         var91 = var2736.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr8 >= var91 && this.dy == 0.0) {
                             var2768 = true;
@@ -2905,12 +2620,7 @@ class Homunculus extends Entity {
             }
             var var2810: Bool;
             if (!this.cd.fastCheck.exists(1166016512)) {
-                var var2789: LevelMap;
-                if (this._level == null) {
-                    var2789 = null;
-                } else {
-                    var2789 = this._level.map;
-                }
+                var var2789: LevelMap = (this._level == null ? null : this._level.map);
                 var cx11: Int;
                 cx11 = this.cx;
                 var cy2: Int;
@@ -2930,12 +2640,7 @@ class Homunculus extends Entity {
                     if (!parent28.padIsPressed(parent28.get_bindings().padA[16]) && !parent28.padIsPressed(parent28.get_bindings().padB[16]) && !parent28.padIsPressed(parent28.get_bindings().padC[16])) {
                         var var2851: Int;
                         var2851 = parent28.get_bindings().primary[16];
-                        var var2861: Bool;
-                        if (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2851 >= 0) {
-                            var2861 = hxd.Key.isPressed(var2851);
-                        } else {
-                            var2861 = false;
-                        }
+                        var var2861: Bool = (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2851 >= 0 ? hxd.Key.isPressed(var2851) : false);
                         var var115: Bool;
                         if (!var2861) {
                             var var2865: Int;
@@ -2951,12 +2656,7 @@ class Homunculus extends Entity {
                         if (!var115) {
                             var var2878: Int;
                             var2878 = parent28.get_bindings().third[16];
-                            var var116: Bool;
-                            if (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2878 >= 0) {
-                                var116 = hxd.Key.isPressed(var2878);
-                            } else {
-                                var116 = false;
-                            }
+                            var var116: Bool = (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2878 >= 0 ? hxd.Key.isPressed(var2878) : false);
                             var2888 = var116;
                         } else {
                             var2888 = true;
@@ -2976,12 +2676,7 @@ class Homunculus extends Entity {
                         if (!parent29.padIsPressed(parent29.get_bindings().padA[1]) && !parent29.padIsPressed(parent29.get_bindings().padB[1]) && !parent29.padIsPressed(parent29.get_bindings().padC[1])) {
                             var var2932: Int;
                             var2932 = parent29.get_bindings().primary[1];
-                            var var2942: Bool;
-                            if (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2932 >= 0) {
-                                var2942 = hxd.Key.isPressed(var2932);
-                            } else {
-                                var2942 = false;
-                            }
+                            var var2942: Bool = (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2932 >= 0 ? hxd.Key.isPressed(var2932) : false);
                             var var2956: Bool;
                             if (!var2942) {
                                 var var2946: Int;
@@ -2997,12 +2692,7 @@ class Homunculus extends Entity {
                             if (!var2956) {
                                 var var2960: Int;
                                 var2960 = parent29.get_bindings().third[1];
-                                var var117: Bool;
-                                if (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2960 >= 0) {
-                                    var117 = hxd.Key.isPressed(var2960);
-                                } else {
-                                    var117 = false;
-                                }
+                                var var117: Bool = (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2960 >= 0 ? hxd.Key.isPressed(var2960) : false);
                                 var2970 = var117;
                             } else {
                                 var2970 = true;
@@ -3024,12 +2714,7 @@ class Homunculus extends Entity {
             }
             var var3004: Bool;
             if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
-                var var2983: LevelMap;
-                if (this._level == null) {
-                    var2983 = null;
-                } else {
-                    var2983 = this._level.map;
-                }
+                var var2983: LevelMap = (this._level == null ? null : this._level.map);
                 var cx12: Int;
                 cx12 = this.cx;
                 var cy3: Int;
@@ -3043,19 +2728,9 @@ class Homunculus extends Entity {
             if (var3004) {
                 var var3067: Bool;
                 if (this._level != null) {
-                    var var3007: LevelMap;
-                    if (this._level == null) {
-                        var3007 = null;
-                    } else {
-                        var3007 = this._level.map;
-                    }
+                    var var3007: LevelMap = (this._level == null ? null : this._level.map);
                     if (var3007 != null) {
-                        var var3010: LevelMap;
-                        if (this._level == null) {
-                            var3010 = null;
-                        } else {
-                            var3010 = this._level.map;
-                        }
+                        var var3010: LevelMap = (this._level == null ? null : this._level.map);
                         var cx13: Int;
                         cx13 = this.cx;
                         var var3015: Int;
@@ -3066,12 +2741,7 @@ class Homunculus extends Entity {
                         if (cx13 < 0 || cx13 >= var3010.wid || var3015 < 0 || var3015 >= var3010.hei || var3010.collisions[cx13 + var3015 * var3010.wid] & 1 != 0) {
                             var yr9: Float;
                             yr9 = this.yr;
-                            var var3035: LevelMap;
-                            if (this._level == null) {
-                                var3035 = null;
-                            } else {
-                                var3035 = this._level.map;
-                            }
+                            var var3035: LevelMap = (this._level == null ? null : this._level.map);
                             var109 = var3035.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr9 >= var109 && this.dy == 0.0) {
                                 var3067 = true;
@@ -3124,12 +2794,7 @@ class Homunculus extends Entity {
                         parent30 = controller15.parent;
                         var var3095: Int;
                         var3095 = parent30.get_bindings().primary[12];
-                        var var3105: Bool;
-                        if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3095 >= 0) {
-                            var3105 = hxd.Key.isDown(var3095);
-                        } else {
-                            var3105 = false;
-                        }
+                        var var3105: Bool = (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3095 >= 0 ? hxd.Key.isDown(var3095) : false);
                         var var118: Bool;
                         if (!var3105) {
                             var var3109: Int;
@@ -3163,12 +2828,7 @@ class Homunculus extends Entity {
                             parent31 = controller15.parent;
                             var var3160: Int;
                             var3160 = parent31.get_bindings().primary[10];
-                            var var3170: Bool;
-                            if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3160 >= 0) {
-                                var3170 = hxd.Key.isDown(var3160);
-                            } else {
-                                var3170 = false;
-                            }
+                            var var3170: Bool = (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3160 >= 0 ? hxd.Key.isDown(var3160) : false);
                             var var120: Bool;
                             if (!var3170) {
                                 var var3174: Int;
@@ -3226,12 +2886,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var3249 = 0.0;
                                             }
-                                            var var3253: Float;
-                                            if (var112 < 0.0) {
-                                                var3253 = parentGc9.deadZone;
-                                            } else {
-                                                var3253 = var112;
-                                            }
+                                            var var3253: Float = (var112 < 0.0 ? parentGc9.deadZone : var112);
                                             var123 = (-var3253 < var3249 && var3249 < var3253 ? 0.0 : var3249);
                                         } else {
                                             var123 = 0.0;
@@ -3267,12 +2922,7 @@ class Homunculus extends Entity {
                     parent33 = controller16.parent;
                     var var3287: Int;
                     var3287 = parent33.get_bindings().primary[11];
-                    var var3297: Bool;
-                    if (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3287 >= 0) {
-                        var3297 = hxd.Key.isDown(var3287);
-                    } else {
-                        var3297 = false;
-                    }
+                    var var3297: Bool = (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3287 >= 0 ? hxd.Key.isDown(var3287) : false);
                     var var3311: Bool;
                     if (!var3297) {
                         var var3301: Int;
@@ -3305,12 +2955,7 @@ class Homunculus extends Entity {
                         parent34 = controller16.parent;
                         var var3354: Int;
                         var3354 = parent34.get_bindings().primary[13];
-                        var var3364: Bool;
-                        if (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3354 >= 0) {
-                            var3364 = hxd.Key.isDown(var3354);
-                        } else {
-                            var3364 = false;
-                        }
+                        var var3364: Bool = (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3354 >= 0 ? hxd.Key.isDown(var3354) : false);
                         var var3378: Bool;
                         if (!var3364) {
                             var var3368: Int;
@@ -3367,12 +3012,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var3446 = 0.0;
                                         }
-                                        var var3450: Float;
-                                        if (var112 < 0.0) {
-                                            var3450 = parentGc10.deadZone;
-                                        } else {
-                                            var3450 = var112;
-                                        }
+                                        var var3450: Float = (var112 < 0.0 ? parentGc10.deadZone : var112);
                                         var123 = (-var3450 < var3446 && var3446 < var3450 ? 0.0 : var3446);
                                     } else {
                                         var123 = 0.0;
@@ -3388,12 +3028,7 @@ class Homunculus extends Entity {
                 }
                 var var3479: Bool;
                 if (var3282 < 0.0) {
-                    var var3457: LevelMap;
-                    if (this._level == null) {
-                        var3457 = null;
-                    } else {
-                        var3457 = this._level.map;
-                    }
+                    var var3457: LevelMap = (this._level == null ? null : this._level.map);
                     var var3461: Int;
                     var3461 = this.cx + this.dir;
                     var cy4: Int;
@@ -3404,12 +3039,7 @@ class Homunculus extends Entity {
                 }
                 var var3504: Bool;
                 if (var3479) {
-                    var var3481: LevelMap;
-                    if (this._level == null) {
-                        var3481 = null;
-                    } else {
-                        var3481 = this._level.map;
-                    }
+                    var var3481: LevelMap = (this._level == null ? null : this._level.map);
                     var var3485: Int;
                     var3485 = this.cx + this.dir;
                     var cy5: Int;
@@ -3422,19 +3052,9 @@ class Homunculus extends Entity {
                     this.startClimbing();
                     var var3565: Bool;
                     if (this._level != null) {
-                        var var3507: LevelMap;
-                        if (this._level == null) {
-                            var3507 = null;
-                        } else {
-                            var3507 = this._level.map;
-                        }
+                        var var3507: LevelMap = (this._level == null ? null : this._level.map);
                         if (var3507 != null) {
-                            var var3510: LevelMap;
-                            if (this._level == null) {
-                                var3510 = null;
-                            } else {
-                                var3510 = this._level.map;
-                            }
+                            var var3510: LevelMap = (this._level == null ? null : this._level.map);
                             var cx14: Int;
                             cx14 = this.cx;
                             var var3515: Int;
@@ -3444,12 +3064,7 @@ class Homunculus extends Entity {
                             var var3548: Int;
                             if (cx14 < 0 || cx14 >= var3510.wid || var3515 < 0 || var3515 >= var3510.hei || var3510.collisions[cx14 + var3515 * var3510.wid] & 1 != 0) {
                                 var111 = this.yr;
-                                var var3534: LevelMap;
-                                if (this._level == null) {
-                                    var3534 = null;
-                                } else {
-                                    var3534 = this._level.map;
-                                }
+                                var var3534: LevelMap = (this._level == null ? null : this._level.map);
                                 var112 = var3534.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (var111 >= var112 && this.dy == 0.0) {
                                     var3565 = true;
@@ -3504,12 +3119,7 @@ class Homunculus extends Entity {
                         parent36 = controller17.parent;
                         var var3592: Int;
                         var3592 = parent36.get_bindings().primary[11];
-                        var var3602: Bool;
-                        if (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var3592 >= 0) {
-                            var3602 = hxd.Key.isDown(var3592);
-                        } else {
-                            var3602 = false;
-                        }
+                        var var3602: Bool = (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var3592 >= 0 ? hxd.Key.isDown(var3592) : false);
                         var var3616: Bool;
                         if (!var3602) {
                             var var3606: Int;
@@ -3541,12 +3151,7 @@ class Homunculus extends Entity {
                             parent37 = controller17.parent;
                             var var3661: Int;
                             var3661 = parent37.get_bindings().primary[13];
-                            var var3671: Bool;
-                            if (parent37.mode & tool.Controller.ENABLE_KEY != 0 && var3661 >= 0) {
-                                var3671 = hxd.Key.isDown(var3661);
-                            } else {
-                                var3671 = false;
-                            }
+                            var var3671: Bool = (parent37.mode & tool.Controller.ENABLE_KEY != 0 && var3661 >= 0 ? hxd.Key.isDown(var3661) : false);
                             var var126: Bool;
                             if (!var3671) {
                                 var var3675: Int;
@@ -3603,12 +3208,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var3756 = 0.0;
                                             }
-                                            var var3761: Float;
-                                            if (var123 < 0.0) {
-                                                var3761 = parentGc11.deadZone;
-                                            } else {
-                                                var3761 = var123;
-                                            }
+                                            var var3761: Float = (var123 < 0.0 ? parentGc11.deadZone : var123);
                                             var3762 = (-var3761 < var3756 && var3756 < var3761 ? 0.0 : var3756);
                                         } else {
                                             var3762 = 0.0;
@@ -3624,12 +3224,7 @@ class Homunculus extends Entity {
                     }
                     var var3789: Bool;
                     if (var111 > 0.0) {
-                        var var3767: LevelMap;
-                        if (this._level == null) {
-                            var3767 = null;
-                        } else {
-                            var3767 = this._level.map;
-                        }
+                        var var3767: LevelMap = (this._level == null ? null : this._level.map);
                         var var3771: Int;
                         var3771 = this.cx + this.dir;
                         var cy6: Int;
@@ -3640,12 +3235,7 @@ class Homunculus extends Entity {
                     }
                     var var3814: Bool;
                     if (var3789) {
-                        var var3791: LevelMap;
-                        if (this._level == null) {
-                            var3791 = null;
-                        } else {
-                            var3791 = this._level.map;
-                        }
+                        var var3791: LevelMap = (this._level == null ? null : this._level.map);
                         var var3795: Int;
                         var3795 = this.cx + this.dir;
                         var cy7: Int;
@@ -3658,19 +3248,9 @@ class Homunculus extends Entity {
                         this.startClimbing();
                         var var3880: Bool;
                         if (this._level != null) {
-                            var var3818: LevelMap;
-                            if (this._level == null) {
-                                var3818 = null;
-                            } else {
-                                var3818 = this._level.map;
-                            }
+                            var var3818: LevelMap = (this._level == null ? null : this._level.map);
                             if (var3818 != null) {
-                                var var3821: LevelMap;
-                                if (this._level == null) {
-                                    var3821 = null;
-                                } else {
-                                    var3821 = this._level.map;
-                                }
+                                var var3821: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx15: Int;
                                 cx15 = this.cx;
                                 var var3826: Int;
@@ -3681,12 +3261,7 @@ class Homunculus extends Entity {
                                 if (cx15 < 0 || cx15 >= var3821.wid || var3826 < 0 || var3826 >= var3821.hei || var3821.collisions[cx15 + var3826 * var3821.wid] & 1 != 0) {
                                     var yr10: Float;
                                     yr10 = this.yr;
-                                    var var3846: LevelMap;
-                                    if (this._level == null) {
-                                        var3846 = null;
-                                    } else {
-                                        var3846 = this._level.map;
-                                    }
+                                    var var3846: LevelMap = (this._level == null ? null : this._level.map);
                                     var123 = var3846.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                     if (yr10 >= var123 && this.dy == 0.0) {
                                         var3880 = true;
@@ -3746,12 +3321,7 @@ class Homunculus extends Entity {
                     parent39 = controller18.parent;
                     var var3914: Int;
                     var3914 = parent39.get_bindings().primary[12];
-                    var var3924: Bool;
-                    if (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3914 >= 0) {
-                        var3924 = hxd.Key.isDown(var3914);
-                    } else {
-                        var3924 = false;
-                    }
+                    var var3924: Bool = (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3914 >= 0 ? hxd.Key.isDown(var3914) : false);
                     var var3938: Bool;
                     if (!var3924) {
                         var var3928: Int;
@@ -3784,12 +3354,7 @@ class Homunculus extends Entity {
                         parent40 = controller18.parent;
                         var var3982: Int;
                         var3982 = parent40.get_bindings().primary[10];
-                        var var3992: Bool;
-                        if (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3982 >= 0) {
-                            var3992 = hxd.Key.isDown(var3982);
-                        } else {
-                            var3992 = false;
-                        }
+                        var var3992: Bool = (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3982 >= 0 ? hxd.Key.isDown(var3982) : false);
                         var var4006: Bool;
                         if (!var3992) {
                             var var3996: Int;
@@ -3847,12 +3412,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var4078 = 0.0;
                                         }
-                                        var var4083: Float;
-                                        if (var4058 < 0.0) {
-                                            var4083 = parentGc12.deadZone;
-                                        } else {
-                                            var4083 = var4058;
-                                        }
+                                        var var4083: Float = (var4058 < 0.0 ? parentGc12.deadZone : var4058);
                                         var4085 = (-var4083 < var4078 && var4078 < var4083 ? 0.0 : var4078);
                                     } else {
                                         var4085 = 0.0;
@@ -3871,12 +3431,7 @@ class Homunculus extends Entity {
                 var4091 = false;
             }
             if (var4091) {
-                var var4093: LevelMap;
-                if (this._level == null) {
-                    var4093 = null;
-                } else {
-                    var4093 = this._level.map;
-                }
+                var var4093: LevelMap = (this._level == null ? null : this._level.map);
                 var var4102: Int;
                 var4102 = this.cx + -1 + this.cy * var4093.wid;
                 var var4105: Bool;
@@ -3886,12 +3441,7 @@ class Homunculus extends Entity {
                     var var132: SpotFlags;
                     var132 = var4093.fastSpots[var4102];
                     if (var132 != null) {
-                        var var4111: Int;
-                        if (31 < 0) {
-                            var4111 = var132.high;
-                        } else {
-                            var4111 = var132.low;
-                        }
+                        var var4111: Int = (31 < 0 ? var132.high : var132.low);
                         var4105 = var4111 & 1 << 0 != 0;
                     } else {
                         var4105 = false;
@@ -3901,12 +3451,7 @@ class Homunculus extends Entity {
                     this.cx += -1;
                     this.startClimbing();
                 }
-                var var4120: LevelMap;
-                if (this._level == null) {
-                    var4120 = null;
-                } else {
-                    var4120 = this._level.map;
-                }
+                var var4120: LevelMap = (this._level == null ? null : this._level.map);
                 var var4127: Int;
                 var4127 = this.cx + this.cy * var4120.wid;
                 var var4130: Bool;
@@ -3916,12 +3461,7 @@ class Homunculus extends Entity {
                     var var4133: SpotFlags;
                     var4133 = var4120.fastSpots[var4127];
                     if (var4133 != null) {
-                        var var4137: Int;
-                        if (31 < 0) {
-                            var4137 = var4133.high;
-                        } else {
-                            var4137 = var4133.low;
-                        }
+                        var var4137: Int = (31 < 0 ? var4133.high : var4133.low);
                         var4130 = var4137 & 1 << 0 != 0;
                     } else {
                         var4130 = false;
@@ -3931,12 +3471,7 @@ class Homunculus extends Entity {
                     this.cx += 0;
                     this.startClimbing();
                 }
-                var var76: LevelMap;
-                if (this._level == null) {
-                    var76 = null;
-                } else {
-                    var76 = this._level.map;
-                }
+                var var76: LevelMap = (this._level == null ? null : this._level.map);
                 var var4154: Int;
                 var4154 = this.cx + 1 + this.cy * var76.wid;
                 var var4157: Bool;
@@ -3946,12 +3481,7 @@ class Homunculus extends Entity {
                     var var4160: SpotFlags;
                     var4160 = var76.fastSpots[var4154];
                     if (var4160 != null) {
-                        var var4164: Int;
-                        if (31 < 0) {
-                            var4164 = var4160.high;
-                        } else {
-                            var4164 = var4160.low;
-                        }
+                        var var4164: Int = (31 < 0 ? var4160.high : var4160.low);
                         var4157 = var4164 & 1 << 0 != 0;
                     } else {
                         var4157 = false;
@@ -3978,12 +3508,7 @@ class Homunculus extends Entity {
                     parent42 = controller19.parent;
                     var var4204: Int;
                     var4204 = parent42.get_bindings().primary[12];
-                    var var4214: Bool;
-                    if (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var4204 >= 0) {
-                        var4214 = hxd.Key.isDown(var4204);
-                    } else {
-                        var4214 = false;
-                    }
+                    var var4214: Bool = (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var4204 >= 0 ? hxd.Key.isDown(var4204) : false);
                     var var4228: Bool;
                     if (!var4214) {
                         var var4218: Int;
@@ -4016,12 +3541,7 @@ class Homunculus extends Entity {
                         parent43 = controller19.parent;
                         var var4272: Int;
                         var4272 = parent43.get_bindings().primary[10];
-                        var var4282: Bool;
-                        if (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var4272 >= 0) {
-                            var4282 = hxd.Key.isDown(var4272);
-                        } else {
-                            var4282 = false;
-                        }
+                        var var4282: Bool = (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var4272 >= 0 ? hxd.Key.isDown(var4272) : false);
                         var var4296: Bool;
                         if (!var4282) {
                             var var4286: Int;
@@ -4079,12 +3599,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var4368 = 0.0;
                                         }
-                                        var var4373: Float;
-                                        if (var4348 < 0.0) {
-                                            var4373 = parentGc13.deadZone;
-                                        } else {
-                                            var4373 = var4348;
-                                        }
+                                        var var4373: Float = (var4348 < 0.0 ? parentGc13.deadZone : var4348);
                                         var4376 = (-var4373 < var4368 && var4368 < var4373 ? 0.0 : var4368);
                                     } else {
                                         var4376 = 0.0;
@@ -4103,12 +3618,7 @@ class Homunculus extends Entity {
                 var4382 = false;
             }
             if (var4382) {
-                var var4384: LevelMap;
-                if (this._level == null) {
-                    var4384 = null;
-                } else {
-                    var4384 = this._level.map;
-                }
+                var var4384: LevelMap = (this._level == null ? null : this._level.map);
                 var var4393: Int;
                 var4393 = this.cx + -1 + this.cy * var4384.wid;
                 var var4396: Bool;
@@ -4118,12 +3628,7 @@ class Homunculus extends Entity {
                     var var4399: SpotFlags;
                     var4399 = var4384.fastSpots[var4393];
                     if (var4399 != null) {
-                        var var4403: Int;
-                        if (31 < 1) {
-                            var4403 = var4399.high;
-                        } else {
-                            var4403 = var4399.low;
-                        }
+                        var var4403: Int = (31 < 1 ? var4399.high : var4399.low);
                         var4396 = var4403 & 1 << 1 != 0;
                     } else {
                         var4396 = false;
@@ -4161,12 +3666,7 @@ class Homunculus extends Entity {
                     }
                     this.startClimbing();
                 }
-                var var4442: LevelMap;
-                if (this._level == null) {
-                    var4442 = null;
-                } else {
-                    var4442 = this._level.map;
-                }
+                var var4442: LevelMap = (this._level == null ? null : this._level.map);
                 var var4449: Int;
                 var4449 = this.cx + this.cy * var4442.wid;
                 var var4452: Bool;
@@ -4176,12 +3676,7 @@ class Homunculus extends Entity {
                     var var4455: SpotFlags;
                     var4455 = var4442.fastSpots[var4449];
                     if (var4455 != null) {
-                        var var4459: Int;
-                        if (31 < 1) {
-                            var4459 = var4455.high;
-                        } else {
-                            var4459 = var4455.low;
-                        }
+                        var var4459: Int = (31 < 1 ? var4455.high : var4455.low);
                         var4452 = var4459 & 1 << 1 != 0;
                     } else {
                         var4452 = false;
@@ -4219,12 +3714,7 @@ class Homunculus extends Entity {
                     }
                     this.startClimbing();
                 }
-                var var4498: LevelMap;
-                if (this._level == null) {
-                    var4498 = null;
-                } else {
-                    var4498 = this._level.map;
-                }
+                var var4498: LevelMap = (this._level == null ? null : this._level.map);
                 var var4507: Int;
                 var4507 = this.cx + 1 + this.cy * var4498.wid;
                 var var4510: Bool;
@@ -4234,12 +3724,7 @@ class Homunculus extends Entity {
                     var var4513: SpotFlags;
                     var4513 = var4498.fastSpots[var4507];
                     if (var4513 != null) {
-                        var var4517: Int;
-                        if (31 < 1) {
-                            var4517 = var4513.high;
-                        } else {
-                            var4517 = var4513.low;
-                        }
+                        var var4517: Int = (31 < 1 ? var4513.high : var4513.low);
                         var4510 = var4517 & 1 << 1 != 0;
                     } else {
                         var4510 = false;
@@ -4280,12 +3765,7 @@ class Homunculus extends Entity {
             }
             var var4569: Bool;
             if (this.wallClimbing) {
-                var var4557: LevelMap;
-                if (this._level == null) {
-                    var4557 = null;
-                } else {
-                    var4557 = this._level.map;
-                }
+                var var4557: LevelMap = (this._level == null ? null : this._level.map);
                 var var4566: Int;
                 var4566 = this.cx + (this.cy - 2) * var4557.wid;
                 if (var4566 >= var4557.fastSpots.length) {
@@ -4294,12 +3774,7 @@ class Homunculus extends Entity {
                     var var4572: SpotFlags;
                     var4572 = var4557.fastSpots[var4566];
                     if (var4572 != null) {
-                        var var4576: Int;
-                        if (31 < 1) {
-                            var4576 = var4572.high;
-                        } else {
-                            var4576 = var4572.low;
-                        }
+                        var var4576: Int = (31 < 1 ? var4572.high : var4572.low);
                         var4569 = var4576 & 1 << 1 != 0;
                     } else {
                         var4569 = false;
@@ -4324,12 +3799,7 @@ class Homunculus extends Entity {
                     parent45 = controller20.parent;
                     var var4608: Int;
                     var4608 = parent45.get_bindings().primary[12];
-                    var var4618: Bool;
-                    if (parent45.mode & tool.Controller.ENABLE_KEY != 0 && var4608 >= 0) {
-                        var4618 = hxd.Key.isDown(var4608);
-                    } else {
-                        var4618 = false;
-                    }
+                    var var4618: Bool = (parent45.mode & tool.Controller.ENABLE_KEY != 0 && var4608 >= 0 ? hxd.Key.isDown(var4608) : false);
                     var var4632: Bool;
                     if (!var4618) {
                         var var4622: Int;
@@ -4362,12 +3832,7 @@ class Homunculus extends Entity {
                         parent46 = controller20.parent;
                         var var4676: Int;
                         var4676 = parent46.get_bindings().primary[10];
-                        var var4686: Bool;
-                        if (parent46.mode & tool.Controller.ENABLE_KEY != 0 && var4676 >= 0) {
-                            var4686 = hxd.Key.isDown(var4676);
-                        } else {
-                            var4686 = false;
-                        }
+                        var var4686: Bool = (parent46.mode & tool.Controller.ENABLE_KEY != 0 && var4676 >= 0 ? hxd.Key.isDown(var4676) : false);
                         var var4700: Bool;
                         if (!var4686) {
                             var var4690: Int;
@@ -4425,12 +3890,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var4771 = 0.0;
                                         }
-                                        var var4776: Float;
-                                        if (var4751 < 0.0) {
-                                            var4776 = parentGc14.deadZone;
-                                        } else {
-                                            var4776 = var4751;
-                                        }
+                                        var var4776: Float = (var4751 < 0.0 ? parentGc14.deadZone : var4751);
                                         var4779 = (-var4776 < var4771 && var4771 < var4776 ? 0.0 : var4771);
                                     } else {
                                         var4779 = 0.0;
@@ -4456,12 +3916,7 @@ class Homunculus extends Entity {
             }
             var var4803: Bool;
             if (this.wallClimbing) {
-                var var4793: LevelMap;
-                if (this._level == null) {
-                    var4793 = null;
-                } else {
-                    var4793 = this._level.map;
-                }
+                var var4793: LevelMap = (this._level == null ? null : this._level.map);
                 var var4800: Int;
                 var4800 = this.cx + this.cy * var4793.wid;
                 if (var4800 >= var4793.fastSpots.length) {
@@ -4470,12 +3925,7 @@ class Homunculus extends Entity {
                     var var4806: SpotFlags;
                     var4806 = var4793.fastSpots[var4800];
                     if (var4806 != null) {
-                        var var4810: Int;
-                        if (31 < 0) {
-                            var4810 = var4806.high;
-                        } else {
-                            var4810 = var4806.low;
-                        }
+                        var var4810: Int = (31 < 0 ? var4806.high : var4806.low);
                         var4803 = var4810 & 1 << 0 != 0;
                     } else {
                         var4803 = false;
@@ -4488,35 +3938,20 @@ class Homunculus extends Entity {
                 this.xr = 0.5;
             }
             if (this.wallClimbing) {
-                var var4818: LevelMap;
-                if (this._level == null) {
-                    var4818 = null;
-                } else {
-                    var4818 = this._level.map;
-                }
+                var var4818: LevelMap = (this._level == null ? null : this._level.map);
                 var cx16: Int;
                 cx16 = this.cx;
                 var var4823: Int;
                 var4823 = this.cy - 1;
                 var var4878: Bool;
                 if (!(cx16 < 0 || cx16 >= var4818.wid || var4823 < 0 || var4823 >= var4818.hei || var4818.collisions[cx16 + var4823 * var4818.wid] & 1 != 0)) {
-                    var var4842: LevelMap;
-                    if (this._level == null) {
-                        var4842 = null;
-                    } else {
-                        var4842 = this._level.map;
-                    }
+                    var var4842: LevelMap = (this._level == null ? null : this._level.map);
                     var var4846: Int;
                     var4846 = this.cx + this.dir;
                     var var4849: Int;
                     var4849 = this.cy - 1;
                     if (!(var4846 < 0 || var4846 >= var4842.wid || var4849 < 0 || var4849 >= var4842.hei || var4842.collisions[var4846 + var4849 * var4842.wid] & 1 != 0)) {
-                        var var4868: LevelMap;
-                        if (this._level == null) {
-                            var4868 = null;
-                        } else {
-                            var4868 = this._level.map;
-                        }
+                        var var4868: LevelMap = (this._level == null ? null : this._level.map);
                         var var4875: Int;
                         var4875 = this.cx + this.cy * var4868.wid;
                         if (var4875 >= var4868.fastSpots.length) {
@@ -4525,12 +3960,7 @@ class Homunculus extends Entity {
                             var var4881: SpotFlags;
                             var4881 = var4868.fastSpots[var4875];
                             if (var4881 != null) {
-                                var var4885: Int;
-                                if (31 < 0) {
-                                    var4885 = var4881.high;
-                                } else {
-                                    var4885 = var4881.low;
-                                }
+                                var var4885: Int = (31 < 0 ? var4881.high : var4881.low);
                                 var4878 = var4885 & 1 << 0 != 0;
                             } else {
                                 var4878 = false;
@@ -4557,12 +3987,7 @@ class Homunculus extends Entity {
                         parent48 = controller21.parent;
                         var var4917: Int;
                         var4917 = parent48.get_bindings().primary[12];
-                        var var4927: Bool;
-                        if (parent48.mode & tool.Controller.ENABLE_KEY != 0 && var4917 >= 0) {
-                            var4927 = hxd.Key.isDown(var4917);
-                        } else {
-                            var4927 = false;
-                        }
+                        var var4927: Bool = (parent48.mode & tool.Controller.ENABLE_KEY != 0 && var4917 >= 0 ? hxd.Key.isDown(var4917) : false);
                         var var4941: Bool;
                         if (!var4927) {
                             var var4931: Int;
@@ -4595,12 +4020,7 @@ class Homunculus extends Entity {
                             parent49 = controller21.parent;
                             var var4984: Int;
                             var4984 = parent49.get_bindings().primary[10];
-                            var var4994: Bool;
-                            if (parent49.mode & tool.Controller.ENABLE_KEY != 0 && var4984 >= 0) {
-                                var4994 = hxd.Key.isDown(var4984);
-                            } else {
-                                var4994 = false;
-                            }
+                            var var4994: Bool = (parent49.mode & tool.Controller.ENABLE_KEY != 0 && var4984 >= 0 ? hxd.Key.isDown(var4984) : false);
                             var var135: Bool;
                             if (!var4994) {
                                 var var4998: Int;
@@ -4658,12 +4078,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var5078 = 0.0;
                                             }
-                                            var var5083: Float;
-                                            if (var5058 < 0.0) {
-                                                var5083 = parentGc15.deadZone;
-                                            } else {
-                                                var5083 = var5058;
-                                            }
+                                            var var5083: Float = (var5058 < 0.0 ? parentGc15.deadZone : var5058);
                                             var5086 = (-var5083 < var5078 && var5078 < var5083 ? 0.0 : var5078);
                                         } else {
                                             var5086 = 0.0;
@@ -4691,12 +4106,7 @@ class Homunculus extends Entity {
                             parent51 = controller22.parent;
                             var var5119: Int;
                             var5119 = parent51.get_bindings().primary[12];
-                            var var5129: Bool;
-                            if (parent51.mode & tool.Controller.ENABLE_KEY != 0 && var5119 >= 0) {
-                                var5129 = hxd.Key.isDown(var5119);
-                            } else {
-                                var5129 = false;
-                            }
+                            var var5129: Bool = (parent51.mode & tool.Controller.ENABLE_KEY != 0 && var5119 >= 0 ? hxd.Key.isDown(var5119) : false);
                             var var5143: Bool;
                             if (!var5129) {
                                 var var5133: Int;
@@ -4728,12 +4138,7 @@ class Homunculus extends Entity {
                                 parent52 = controller22.parent;
                                 var var5189: Int;
                                 var5189 = parent52.get_bindings().primary[10];
-                                var var5199: Bool;
-                                if (parent52.mode & tool.Controller.ENABLE_KEY != 0 && var5189 >= 0) {
-                                    var5199 = hxd.Key.isDown(var5189);
-                                } else {
-                                    var5199 = false;
-                                }
+                                var var5199: Bool = (parent52.mode & tool.Controller.ENABLE_KEY != 0 && var5189 >= 0 ? hxd.Key.isDown(var5189) : false);
                                 var var5213: Bool;
                                 if (!var5199) {
                                     var var5203: Int;
@@ -4791,12 +4196,7 @@ class Homunculus extends Entity {
                                                 } else {
                                                     var5289 = 0.0;
                                                 }
-                                                var var5294: Float;
-                                                if (var5269 < 0.0) {
-                                                    var5294 = parentGc16.deadZone;
-                                                } else {
-                                                    var5294 = var5269;
-                                                }
+                                                var var5294: Float = (var5269 < 0.0 ? parentGc16.deadZone : var5269);
                                                 var5296 = (-var5294 < var5289 && var5289 < var5294 ? 0.0 : var5289);
                                             } else {
                                                 var5296 = 0.0;
@@ -4827,12 +4227,7 @@ class Homunculus extends Entity {
                                 parent54 = controller23.parent;
                                 var var5332: Int;
                                 var5332 = parent54.get_bindings().primary[11];
-                                var var5342: Bool;
-                                if (parent54.mode & tool.Controller.ENABLE_KEY != 0 && var5332 >= 0) {
-                                    var5342 = hxd.Key.isDown(var5332);
-                                } else {
-                                    var5342 = false;
-                                }
+                                var var5342: Bool = (parent54.mode & tool.Controller.ENABLE_KEY != 0 && var5332 >= 0 ? hxd.Key.isDown(var5332) : false);
                                 var var5356: Bool;
                                 if (!var5342) {
                                     var var5346: Int;
@@ -4864,12 +4259,7 @@ class Homunculus extends Entity {
                                     parent55 = controller23.parent;
                                     var var5402: Int;
                                     var5402 = parent55.get_bindings().primary[13];
-                                    var var5412: Bool;
-                                    if (parent55.mode & tool.Controller.ENABLE_KEY != 0 && var5402 >= 0) {
-                                        var5412 = hxd.Key.isDown(var5402);
-                                    } else {
-                                        var5412 = false;
-                                    }
+                                    var var5412: Bool = (parent55.mode & tool.Controller.ENABLE_KEY != 0 && var5402 >= 0 ? hxd.Key.isDown(var5402) : false);
                                     var var5426: Bool;
                                     if (!var5412) {
                                         var var5416: Int;
@@ -4927,12 +4317,7 @@ class Homunculus extends Entity {
                                                     } else {
                                                         var5502 = 0.0;
                                                     }
-                                                    var var5507: Float;
-                                                    if (var5482 < 0.0) {
-                                                        var5507 = parentGc17.deadZone;
-                                                    } else {
-                                                        var5507 = var5482;
-                                                    }
+                                                    var var5507: Float = (var5482 < 0.0 ? parentGc17.deadZone : var5482);
                                                     var5510 = (-var5507 < var5502 && var5502 < var5507 ? 0.0 : var5502);
                                                 } else {
                                                     var5510 = 0.0;
@@ -4966,12 +4351,7 @@ class Homunculus extends Entity {
                                     parent57 = controller24.parent;
                                     var var5545: Int;
                                     var5545 = parent57.get_bindings().primary[11];
-                                    var var5555: Bool;
-                                    if (parent57.mode & tool.Controller.ENABLE_KEY != 0 && var5545 >= 0) {
-                                        var5555 = hxd.Key.isDown(var5545);
-                                    } else {
-                                        var5555 = false;
-                                    }
+                                    var var5555: Bool = (parent57.mode & tool.Controller.ENABLE_KEY != 0 && var5545 >= 0 ? hxd.Key.isDown(var5545) : false);
                                     var var5569: Bool;
                                     if (!var5555) {
                                         var var5559: Int;
@@ -5003,12 +4383,7 @@ class Homunculus extends Entity {
                                         parent58 = controller24.parent;
                                         var var5615: Int;
                                         var5615 = parent58.get_bindings().primary[13];
-                                        var var5625: Bool;
-                                        if (parent58.mode & tool.Controller.ENABLE_KEY != 0 && var5615 >= 0) {
-                                            var5625 = hxd.Key.isDown(var5615);
-                                        } else {
-                                            var5625 = false;
-                                        }
+                                        var var5625: Bool = (parent58.mode & tool.Controller.ENABLE_KEY != 0 && var5615 >= 0 ? hxd.Key.isDown(var5615) : false);
                                         var var5639: Bool;
                                         if (!var5625) {
                                             var var5629: Int;
@@ -5066,12 +4441,7 @@ class Homunculus extends Entity {
                                                         } else {
                                                             var5714 = 0.0;
                                                         }
-                                                        var var5719: Float;
-                                                        if (var5694 < 0.0) {
-                                                            var5719 = parentGc18.deadZone;
-                                                        } else {
-                                                            var5719 = var5694;
-                                                        }
+                                                        var var5719: Float = (var5694 < 0.0 ? parentGc18.deadZone : var5694);
                                                         var5722 = (-var5719 < var5714 && var5714 < var5719 ? 0.0 : var5714);
                                                     } else {
                                                         var5722 = 0.0;
@@ -5106,12 +4476,7 @@ class Homunculus extends Entity {
                                 parent60 = controller25.parent;
                                 var var5755: Int;
                                 var5755 = parent60.get_bindings().primary[11];
-                                var var5765: Bool;
-                                if (parent60.mode & tool.Controller.ENABLE_KEY != 0 && var5755 >= 0) {
-                                    var5765 = hxd.Key.isDown(var5755);
-                                } else {
-                                    var5765 = false;
-                                }
+                                var var5765: Bool = (parent60.mode & tool.Controller.ENABLE_KEY != 0 && var5755 >= 0 ? hxd.Key.isDown(var5755) : false);
                                 var var5779: Bool;
                                 if (!var5765) {
                                     var var5769: Int;
@@ -5143,12 +4508,7 @@ class Homunculus extends Entity {
                                     parent61 = controller25.parent;
                                     var var5825: Int;
                                     var5825 = parent61.get_bindings().primary[13];
-                                    var var5835: Bool;
-                                    if (parent61.mode & tool.Controller.ENABLE_KEY != 0 && var5825 >= 0) {
-                                        var5835 = hxd.Key.isDown(var5825);
-                                    } else {
-                                        var5835 = false;
-                                    }
+                                    var var5835: Bool = (parent61.mode & tool.Controller.ENABLE_KEY != 0 && var5825 >= 0 ? hxd.Key.isDown(var5825) : false);
                                     var var5849: Bool;
                                     if (!var5835) {
                                         var var5839: Int;
@@ -5206,12 +4566,7 @@ class Homunculus extends Entity {
                                                     } else {
                                                         var5924 = 0.0;
                                                     }
-                                                    var var5929: Float;
-                                                    if (var5904 < 0.0) {
-                                                        var5929 = parentGc19.deadZone;
-                                                    } else {
-                                                        var5929 = var5904;
-                                                    }
+                                                    var var5929: Float = (var5904 < 0.0 ? parentGc19.deadZone : var5904);
                                                     var5932 = (-var5929 < var5924 && var5924 < var5929 ? 0.0 : var5924);
                                                 } else {
                                                     var5932 = 0.0;
@@ -5245,12 +4600,7 @@ class Homunculus extends Entity {
                     parent63 = controller26.parent;
                     var var5969: Int;
                     var5969 = parent63.get_bindings().primary[12];
-                    var var5979: Bool;
-                    if (parent63.mode & tool.Controller.ENABLE_KEY != 0 && var5969 >= 0) {
-                        var5979 = hxd.Key.isDown(var5969);
-                    } else {
-                        var5979 = false;
-                    }
+                    var var5979: Bool = (parent63.mode & tool.Controller.ENABLE_KEY != 0 && var5969 >= 0 ? hxd.Key.isDown(var5969) : false);
                     var var5993: Bool;
                     if (!var5979) {
                         var var5983: Int;
@@ -5283,12 +4633,7 @@ class Homunculus extends Entity {
                         parent64 = controller26.parent;
                         var var6037: Int;
                         var6037 = parent64.get_bindings().primary[10];
-                        var var6047: Bool;
-                        if (parent64.mode & tool.Controller.ENABLE_KEY != 0 && var6037 >= 0) {
-                            var6047 = hxd.Key.isDown(var6037);
-                        } else {
-                            var6047 = false;
-                        }
+                        var var6047: Bool = (parent64.mode & tool.Controller.ENABLE_KEY != 0 && var6037 >= 0 ? hxd.Key.isDown(var6037) : false);
                         var var6061: Bool;
                         if (!var6047) {
                             var var6051: Int;
@@ -5346,12 +4691,7 @@ class Homunculus extends Entity {
                                         } else {
                                             var6133 = 0.0;
                                         }
-                                        var var6138: Float;
-                                        if (var6113 < 0.0) {
-                                            var6138 = parentGc20.deadZone;
-                                        } else {
-                                            var6138 = var6113;
-                                        }
+                                        var var6138: Float = (var6113 < 0.0 ? parentGc20.deadZone : var6113);
                                         var6141 = (-var6138 < var6133 && var6133 < var6138 ? 0.0 : var6133);
                                     } else {
                                         var6141 = 0.0;
@@ -5367,23 +4707,13 @@ class Homunculus extends Entity {
                 }
                 var var6184: Bool;
                 if (var5964 < 0.0) {
-                    var var6148: LevelMap;
-                    if (this._level == null) {
-                        var6148 = null;
-                    } else {
-                        var6148 = this._level.map;
-                    }
+                    var var6148: LevelMap = (this._level == null ? null : this._level.map);
                     var var6152: Int;
                     var6152 = this.cx + this.dir;
                     var var6155: Int;
                     var6155 = this.cy + 1;
                     if (!(var6152 < 0 || var6152 >= var6148.wid || var6155 < 0 || var6155 >= var6148.hei || var6148.collisions[var6152 + var6155 * var6148.wid] & 1 != 0)) {
-                        var var6174: LevelMap;
-                        if (this._level == null) {
-                            var6174 = null;
-                        } else {
-                            var6174 = this._level.map;
-                        }
+                        var var6174: LevelMap = (this._level == null ? null : this._level.map);
                         var var6181: Int;
                         var6181 = this.cx + this.cy * var6174.wid;
                         if (var6181 >= var6174.fastSpots.length) {
@@ -5392,12 +4722,7 @@ class Homunculus extends Entity {
                             var var6187: SpotFlags;
                             var6187 = var6174.fastSpots[var6181];
                             if (var6187 != null) {
-                                var var6191: Int;
-                                if (31 < 0) {
-                                    var6191 = var6187.high;
-                                } else {
-                                    var6191 = var6187.low;
-                                }
+                                var var6191: Int = (31 < 0 ? var6187.high : var6187.low);
                                 var6184 = var6191 & 1 << 0 != 0;
                             } else {
                                 var6184 = false;
@@ -5423,12 +4748,7 @@ class Homunculus extends Entity {
                         parent66 = controller27.parent;
                         var var6223: Int;
                         var6223 = parent66.get_bindings().primary[12];
-                        var var6233: Bool;
-                        if (parent66.mode & tool.Controller.ENABLE_KEY != 0 && var6223 >= 0) {
-                            var6233 = hxd.Key.isDown(var6223);
-                        } else {
-                            var6233 = false;
-                        }
+                        var var6233: Bool = (parent66.mode & tool.Controller.ENABLE_KEY != 0 && var6223 >= 0 ? hxd.Key.isDown(var6223) : false);
                         var var6247: Bool;
                         if (!var6233) {
                             var var6237: Int;
@@ -5460,12 +4780,7 @@ class Homunculus extends Entity {
                             parent67 = controller27.parent;
                             var var6293: Int;
                             var6293 = parent67.get_bindings().primary[10];
-                            var var6303: Bool;
-                            if (parent67.mode & tool.Controller.ENABLE_KEY != 0 && var6293 >= 0) {
-                                var6303 = hxd.Key.isDown(var6293);
-                            } else {
-                                var6303 = false;
-                            }
+                            var var6303: Bool = (parent67.mode & tool.Controller.ENABLE_KEY != 0 && var6293 >= 0 ? hxd.Key.isDown(var6293) : false);
                             var var6317: Bool;
                             if (!var6303) {
                                 var var6307: Int;
@@ -5523,12 +4838,7 @@ class Homunculus extends Entity {
                                             } else {
                                                 var6393 = 0.0;
                                             }
-                                            var var6398: Float;
-                                            if (var6373 < 0.0) {
-                                                var6398 = parentGc21.deadZone;
-                                            } else {
-                                                var6398 = var6373;
-                                            }
+                                            var var6398: Float = (var6373 < 0.0 ? parentGc21.deadZone : var6373);
                                             var6401 = (-var6398 < var6393 && var6393 < var6398 ? 0.0 : var6393);
                                         } else {
                                             var6401 = 0.0;
@@ -5548,19 +4858,9 @@ class Homunculus extends Entity {
             var var6474: Bool;
             if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                 if (this._level != null) {
-                    var var6412: LevelMap;
-                    if (this._level == null) {
-                        var6412 = null;
-                    } else {
-                        var6412 = this._level.map;
-                    }
+                    var var6412: LevelMap = (this._level == null ? null : this._level.map);
                     if (var6412 != null) {
-                        var var6415: LevelMap;
-                        if (this._level == null) {
-                            var6415 = null;
-                        } else {
-                            var6415 = this._level.map;
-                        }
+                        var var6415: LevelMap = (this._level == null ? null : this._level.map);
                         var cx17: Int;
                         cx17 = this.cx;
                         var var6420: Int;
@@ -5571,12 +4871,7 @@ class Homunculus extends Entity {
                         if (cx17 < 0 || cx17 >= var6415.wid || var6420 < 0 || var6420 >= var6415.hei || var6415.collisions[cx17 + var6420 * var6415.wid] & 1 != 0) {
                             var yr11: Float;
                             yr11 = this.yr;
-                            var var6440: LevelMap;
-                            if (this._level == null) {
-                                var6440 = null;
-                            } else {
-                                var6440 = this._level.map;
-                            }
+                            var var6440: LevelMap = (this._level == null ? null : this._level.map);
                             var111 = var6440.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr11 >= var111 && this.dy == 0.0) {
                                 var6474 = true;
@@ -5627,12 +4922,7 @@ class Homunculus extends Entity {
                     if (!parent69.padIsPressed(parent69.get_bindings().padA[6]) && !parent69.padIsPressed(parent69.get_bindings().padB[6]) && !parent69.padIsPressed(parent69.get_bindings().padC[6])) {
                         var var6520: Int;
                         var6520 = parent69.get_bindings().primary[6];
-                        var var6530: Bool;
-                        if (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6520 >= 0) {
-                            var6530 = hxd.Key.isPressed(var6520);
-                        } else {
-                            var6530 = false;
-                        }
+                        var var6530: Bool = (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6520 >= 0 ? hxd.Key.isPressed(var6520) : false);
                         var var6544: Bool;
                         if (!var6530) {
                             var var6534: Int;
@@ -5648,12 +4938,7 @@ class Homunculus extends Entity {
                         if (!var6544) {
                             var var6548: Int;
                             var6548 = parent69.get_bindings().third[6];
-                            var var6558: Bool;
-                            if (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6548 >= 0) {
-                                var6558 = hxd.Key.isPressed(var6548);
-                            } else {
-                                var6558 = false;
-                            }
+                            var var6558: Bool = (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6548 >= 0 ? hxd.Key.isPressed(var6548) : false);
                             var6559 = var6558;
                         } else {
                             var6559 = true;
@@ -5857,12 +5142,7 @@ class Homunculus extends Entity {
                     var21 = this._level.map;
                 }
                 if (var21 != null) {
-                    var var192: LevelMap;
-                    if (this._level == null) {
-                        var192 = null;
-                    } else {
-                        var192 = this._level.map;
-                    }
+                    var var192: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var196: Int;
@@ -5873,12 +5153,7 @@ class Homunculus extends Entity {
                     if (cx2 < 0 || cx2 >= var192.wid || var196 < 0 || var196 >= var192.hei || var192.collisions[cx2 + var196 * var192.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var24: LevelMap;
-                        if (this._level == null) {
-                            var24 = null;
-                        } else {
-                            var24 = this._level.map;
-                        }
+                        var var24: LevelMap = (this._level == null ? null : this._level.map);
                         var8 = var24.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var8 && this.dy == 0.0) {
                             var30 = true;
@@ -6074,19 +5349,9 @@ class Homunculus extends Entity {
         var var357: Bool;
         if (this.hasMoveSounds) {
             if (this._level != null) {
-                var var298: LevelMap;
-                if (this._level == null) {
-                    var298 = null;
-                } else {
-                    var298 = this._level.map;
-                }
+                var var298: LevelMap = (this._level == null ? null : this._level.map);
                 if (var298 != null) {
-                    var var301: LevelMap;
-                    if (this._level == null) {
-                        var301 = null;
-                    } else {
-                        var301 = this._level.map;
-                    }
+                    var var301: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var306: Int;
@@ -6097,12 +5362,7 @@ class Homunculus extends Entity {
                     if (cx3 < 0 || cx3 >= var301.wid || var306 < 0 || var306 >= var301.hei || var301.collisions[cx3 + var306 * var301.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var326: LevelMap;
-                        if (this._level == null) {
-                            var326 = null;
-                        } else {
-                            var326 = this._level.map;
-                        }
+                        var var326: LevelMap = (this._level == null ? null : this._level.map);
                         var10 = var326.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= var10 && this.dy == 0.0) {
                             var357 = true;
@@ -6292,12 +5552,7 @@ class Homunculus extends Entity {
             }
             fx3.homunculusWalk(this, var412 << 16 | var411 << 8 | var410);
             var lAudio2: LevelAudio = this._level.lAudio;
-            var var73: hxd.res.Sound;
-            if (this.moveSoundToggle) {
-                var73 = (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound);
-            } else {
-                var73 = (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound);
-            }
+            var var73: hxd.res.Sound = (this.moveSoundToggle ? (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound) : hxd.res.Sound) : (cast hxd.Res.get_loader().loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound) : hxd.res.Sound));
             lAudio2.playEvent(var73, 0.5, null, null);
             var moveSoundToggle2: Bool = this.moveSoundToggle;
             this.moveSoundToggle = !moveSoundToggle2;
@@ -6318,31 +5573,16 @@ class Homunculus extends Entity {
                 fx4 = this._level.fx;
                 var color4: Int;
                 color4 = this.color;
-                var var495: Null<Float>;
-                if (this.wallClimbing) {
-                    var495 = (this.dir * 5 : Float);
-                } else {
-                    var495 = cast 0;
-                }
+                var var495: Null<Float> = (this.wallClimbing ? (this.dir * 5 : Float) : cast 0);
                 fx4.tailHomunculus(this, color4, var495, cast 0);
             }
         }
         var var564: Bool;
         if (this.visible && this.hasMoveSounds) {
             if (this._level != null) {
-                var var503: LevelMap;
-                if (this._level == null) {
-                    var503 = null;
-                } else {
-                    var503 = this._level.map;
-                }
+                var var503: LevelMap = (this._level == null ? null : this._level.map);
                 if (var503 != null) {
-                    var var506: LevelMap;
-                    if (this._level == null) {
-                        var506 = null;
-                    } else {
-                        var506 = this._level.map;
-                    }
+                    var var506: LevelMap = (this._level == null ? null : this._level.map);
                     var cx4: Int;
                     cx4 = this.cx;
                     var var511: Int;
@@ -6353,12 +5593,7 @@ class Homunculus extends Entity {
                     if (cx4 < 0 || cx4 >= var506.wid || var511 < 0 || var511 >= var506.hei || var506.collisions[cx4 + var511 * var506.wid] & 1 != 0) {
                         var yr4: Float;
                         yr4 = this.yr;
-                        var var531: LevelMap;
-                        if (this._level == null) {
-                            var531 = null;
-                        } else {
-                            var531 = this._level.map;
-                        }
+                        var var531: LevelMap = (this._level == null ? null : this._level.map);
                         var12 = var531.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr4 >= var12 && this.dy == 0.0) {
                             var564 = true;
@@ -6497,19 +5732,9 @@ class Homunculus extends Entity {
             if (this.forCinematic) {
                 var var84: Bool;
                 if (this._level != null) {
-                    var var630: LevelMap;
-                    if (this._level == null) {
-                        var630 = null;
-                    } else {
-                        var630 = this._level.map;
-                    }
+                    var var630: LevelMap = (this._level == null ? null : this._level.map);
                     if (var630 != null) {
-                        var var633: LevelMap;
-                        if (this._level == null) {
-                            var633 = null;
-                        } else {
-                            var633 = this._level.map;
-                        }
+                        var var633: LevelMap = (this._level == null ? null : this._level.map);
                         var cx5: Int;
                         cx5 = this.cx;
                         var var638: Int;
@@ -6519,12 +5744,7 @@ class Homunculus extends Entity {
                         var var668: Int;
                         if (cx5 < 0 || cx5 >= var633.wid || var638 < 0 || var638 >= var633.hei || var633.collisions[cx5 + var638 * var633.wid] & 1 != 0) {
                             var44 = this.yr;
-                            var var657: LevelMap;
-                            if (this._level == null) {
-                                var657 = null;
-                            } else {
-                                var657 = this._level.map;
-                            }
+                            var var657: LevelMap = (this._level == null ? null : this._level.map);
                             var45 = var657.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var44 >= var45 && this.dy == 0.0) {
                                 var84 = true;
@@ -6571,19 +5791,9 @@ class Homunculus extends Entity {
             } else {
                 var var742: Bool;
                 if (this._level != null) {
-                    var var687: LevelMap;
-                    if (this._level == null) {
-                        var687 = null;
-                    } else {
-                        var687 = this._level.map;
-                    }
+                    var var687: LevelMap = (this._level == null ? null : this._level.map);
                     if (var687 != null) {
-                        var var690: LevelMap;
-                        if (this._level == null) {
-                            var690 = null;
-                        } else {
-                            var690 = this._level.map;
-                        }
+                        var var690: LevelMap = (this._level == null ? null : this._level.map);
                         var cx6: Int;
                         cx6 = this.cx;
                         var var695: Int;
@@ -6593,12 +5803,7 @@ class Homunculus extends Entity {
                         var var725: Int;
                         if (cx6 < 0 || cx6 >= var690.wid || var695 < 0 || var695 >= var690.hei || var690.collisions[cx6 + var695 * var690.wid] & 1 != 0) {
                             var47 = this.yr;
-                            var var714: LevelMap;
-                            if (this._level == null) {
-                                var714 = null;
-                            } else {
-                                var714 = this._level.map;
-                            }
+                            var var714: LevelMap = (this._level == null ? null : this._level.map);
                             var48 = var714.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var47 >= var48 && this.dy == 0.0) {
                                 var742 = true;
@@ -6649,19 +5854,9 @@ class Homunculus extends Entity {
             var var745: Float = this.dx + this.bdx;
             var var803: Bool;
             if (this._level != null) {
-                var var748: LevelMap;
-                if (this._level == null) {
-                    var748 = null;
-                } else {
-                    var748 = this._level.map;
-                }
+                var var748: LevelMap = (this._level == null ? null : this._level.map);
                 if (var748 != null) {
-                    var var751: LevelMap;
-                    if (this._level == null) {
-                        var751 = null;
-                    } else {
-                        var751 = this._level.map;
-                    }
+                    var var751: LevelMap = (this._level == null ? null : this._level.map);
                     var cx7: Int;
                     cx7 = this.cx;
                     var var756: Int;
@@ -6671,12 +5866,7 @@ class Homunculus extends Entity {
                     var var786: Int;
                     if (cx7 < 0 || cx7 >= var751.wid || var756 < 0 || var756 >= var751.hei || var751.collisions[cx7 + var756 * var751.wid] & 1 != 0) {
                         var44 = this.yr;
-                        var var775: LevelMap;
-                        if (this._level == null) {
-                            var775 = null;
-                        } else {
-                            var775 = this._level.map;
-                        }
+                        var var775: LevelMap = (this._level == null ? null : this._level.map);
                         var47 = var775.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (var44 >= var47 && this.dy == 0.0) {
                             var803 = true;
@@ -6719,19 +5909,9 @@ class Homunculus extends Entity {
             var44 += var51;
             var var861: Bool;
             if (this._level != null) {
-                var var806: LevelMap;
-                if (this._level == null) {
-                    var806 = null;
-                } else {
-                    var806 = this._level.map;
-                }
+                var var806: LevelMap = (this._level == null ? null : this._level.map);
                 if (var806 != null) {
-                    var var809: LevelMap;
-                    if (this._level == null) {
-                        var809 = null;
-                    } else {
-                        var809 = this._level.map;
-                    }
+                    var var809: LevelMap = (this._level == null ? null : this._level.map);
                     var cx8: Int;
                     cx8 = this.cx;
                     var var814: Int;
@@ -6741,12 +5921,7 @@ class Homunculus extends Entity {
                     var var844: Int;
                     if (cx8 < 0 || cx8 >= var809.wid || var814 < 0 || var814 >= var809.hei || var809.collisions[cx8 + var814 * var809.wid] & 1 != 0) {
                         var51 = this.yr;
-                        var var833: LevelMap;
-                        if (this._level == null) {
-                            var833 = null;
-                        } else {
-                            var833 = this._level.map;
-                        }
+                        var var833: LevelMap = (this._level == null ? null : this._level.map);
                         var53 = var833.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (var51 >= var53 && this.dy == 0.0) {
                             var861 = true;
@@ -6787,19 +5962,9 @@ class Homunculus extends Entity {
             if (this.forCinematic) {
                 var var86: Bool;
                 if (this._level != null) {
-                    var var868: LevelMap;
-                    if (this._level == null) {
-                        var868 = null;
-                    } else {
-                        var868 = this._level.map;
-                    }
+                    var var868: LevelMap = (this._level == null ? null : this._level.map);
                     if (var868 != null) {
-                        var var871: LevelMap;
-                        if (this._level == null) {
-                            var871 = null;
-                        } else {
-                            var871 = this._level.map;
-                        }
+                        var var871: LevelMap = (this._level == null ? null : this._level.map);
                         var cx9: Int;
                         cx9 = this.cx;
                         var var876: Int;
@@ -6809,12 +5974,7 @@ class Homunculus extends Entity {
                         var var908: Int;
                         if (cx9 < 0 || cx9 >= var871.wid || var876 < 0 || var876 >= var871.hei || var871.collisions[cx9 + var876 * var871.wid] & 1 != 0) {
                             var51 = this.yr;
-                            var var895: LevelMap;
-                            if (this._level == null) {
-                                var895 = null;
-                            } else {
-                                var895 = this._level.map;
-                            }
+                            var var895: LevelMap = (this._level == null ? null : this._level.map);
                             var55 = var895.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (var51 >= var55 && this.dy == 0.0) {
                                 var86 = true;
@@ -6852,29 +6012,14 @@ class Homunculus extends Entity {
                 } else {
                     var86 = false;
                 }
-                var var927: Float;
-                if (var86) {
-                    var927 = 0.75 + 0.25 * Math.cos(this.moveCos * 0.4);
-                } else {
-                    var927 = 1.0;
-                }
+                var var927: Float = (var86 ? 0.75 + 0.25 * Math.cos(this.moveCos * 0.4) : 1.0);
                 var51 = var927;
             } else {
                 var var991: Bool;
                 if (this._level != null) {
-                    var var930: LevelMap;
-                    if (this._level == null) {
-                        var930 = null;
-                    } else {
-                        var930 = this._level.map;
-                    }
+                    var var930: LevelMap = (this._level == null ? null : this._level.map);
                     if (var930 != null) {
-                        var var933: LevelMap;
-                        if (this._level == null) {
-                            var933 = null;
-                        } else {
-                            var933 = this._level.map;
-                        }
+                        var var933: LevelMap = (this._level == null ? null : this._level.map);
                         var cx10: Int;
                         cx10 = this.cx;
                         var var938: Int;
@@ -6885,12 +6030,7 @@ class Homunculus extends Entity {
                         if (cx10 < 0 || cx10 >= var933.wid || var938 < 0 || var938 >= var933.hei || var933.collisions[cx10 + var938 * var933.wid] & 1 != 0) {
                             var yr5: Float;
                             yr5 = this.yr;
-                            var var958: LevelMap;
-                            if (this._level == null) {
-                                var958 = null;
-                            } else {
-                                var958 = this._level.map;
-                            }
+                            var var958: LevelMap = (this._level == null ? null : this._level.map);
                             var groundYr: Float;
                             groundYr = var958.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr5 >= groundYr && this.dy == 0.0) {
@@ -6929,12 +6069,7 @@ class Homunculus extends Entity {
                 } else {
                     var991 = false;
                 }
-                var var998: Float;
-                if (var991) {
-                    var998 = 0.9 + 0.1 * Math.cos(this.moveCos * 0.4);
-                } else {
-                    var998 = 1.0;
-                }
+                var var998: Float = (var991 ? 0.9 + 0.1 * Math.cos(this.moveCos * 0.4) : 1.0);
                 var51 = var998;
             }
             this.rotation = rotation3 + var44 * (var861 ? 1.0 : 0.5) * var51 * super.get_tmod();
@@ -6959,19 +6094,9 @@ class Homunculus extends Entity {
             if (collisionMode2 != var89) {
                 var var1075: Bool;
                 if (this._level != null) {
-                    var var1016: LevelMap;
-                    if (this._level == null) {
-                        var1016 = null;
-                    } else {
-                        var1016 = this._level.map;
-                    }
+                    var var1016: LevelMap = (this._level == null ? null : this._level.map);
                     if (var1016 != null) {
-                        var var1019: LevelMap;
-                        if (this._level == null) {
-                            var1019 = null;
-                        } else {
-                            var1019 = this._level.map;
-                        }
+                        var var1019: LevelMap = (this._level == null ? null : this._level.map);
                         var cx11: Int;
                         cx11 = this.cx;
                         var cy2: Int;
@@ -6992,12 +6117,7 @@ class Homunculus extends Entity {
                         if (var1041) {
                             var yr6: Float;
                             yr6 = this.yr;
-                            var var1044: LevelMap;
-                            if (this._level == null) {
-                                var1044 = null;
-                            } else {
-                                var1044 = this._level.map;
-                            }
+                            var var1044: LevelMap = (this._level == null ? null : this._level.map);
                             var44 = this.xr;
                             var51 = this.yr;
                             var44 = var1044.getGroundYr(this.cx, this.cy, var44, var51);
@@ -7076,12 +6196,7 @@ class Homunculus extends Entity {
             ty = sprY + var1099 * this.bodyScale;
             pcx = Std.int(tx / 24.0);
             pcy = Std.int(ty / 24.0);
-            var var1109: LevelMap;
-            if (this._level == null) {
-                var1109 = null;
-            } else {
-                var1109 = this._level.map;
-            }
+            var var1109: LevelMap = (this._level == null ? null : this._level.map);
             var var1127: Bool;
             if (pcx >= 0 && pcx < var1109.wid && pcy >= 0 && pcy < var1109.hei) {
                 var wid3: Int;
@@ -7092,12 +6207,7 @@ class Homunculus extends Entity {
             }
             var var1148: Bool;
             if (var1127) {
-                var var1129: LevelMap;
-                if (this._level == null) {
-                    var1129 = null;
-                } else {
-                    var1129 = this._level.map;
-                }
+                var var1129: LevelMap = (this._level == null ? null : this._level.map);
                 var var1147: Bool;
                 if (pcx >= 0 && pcx < var1129.wid && pcy >= 0 && pcy < var1129.hei) {
                     var wid4: Int;
@@ -7112,12 +6222,7 @@ class Homunculus extends Entity {
             }
             var var1205: Bool;
             if (var1148) {
-                var var1150: LevelMap;
-                if (this._level == null) {
-                    var1150 = null;
-                } else {
-                    var1150 = this._level.map;
-                }
+                var var1150: LevelMap = (this._level == null ? null : this._level.map);
                 var var93: Bool;
                 if (pcx >= 0 && pcx < var1150.wid && pcy >= 0 && pcy < var1150.hei) {
                     var wid5: Int;
@@ -7232,12 +6337,7 @@ class Homunculus extends Entity {
             ty1 = sprY2 + var1282 * this.bodyScale;
             pcx = Std.int(tx1 / 24.0);
             pcy = Std.int(ty1 / 24.0);
-            var var1292: LevelMap;
-            if (this._level == null) {
-                var1292 = null;
-            } else {
-                var1292 = this._level.map;
-            }
+            var var1292: LevelMap = (this._level == null ? null : this._level.map);
             var var1310: Bool;
             if (pcx >= 0 && pcx < var1292.wid && pcy >= 0 && pcy < var1292.hei) {
                 var wid8: Int;
@@ -7248,12 +6348,7 @@ class Homunculus extends Entity {
             }
             var var1330: Bool;
             if (var1310) {
-                var var32: LevelMap;
-                if (this._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = this._level.map;
-                }
+                var var32: LevelMap = (this._level == null ? null : this._level.map);
                 var var1329: Bool;
                 if (pcx >= 0 && pcx < var32.wid && pcy >= 0 && pcy < var32.hei) {
                     var wid9: Int;
@@ -7268,12 +6363,7 @@ class Homunculus extends Entity {
             }
             var var1387: Bool;
             if (var1330) {
-                var var1332: LevelMap;
-                if (this._level == null) {
-                    var1332 = null;
-                } else {
-                    var1332 = this._level.map;
-                }
+                var var1332: LevelMap = (this._level == null ? null : this._level.map);
                 var var99: Bool;
                 if (pcx >= 0 && pcx < var1332.wid && pcy >= 0 && pcy < var1332.hei) {
                     var wid10: Int;
@@ -7576,12 +6666,7 @@ class Homunculus extends Entity {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var26 = false;
             } else {
-                var var24: LevelMap;
-                if (this._level == null) {
-                    var24 = null;
-                } else {
-                    var24 = this._level.map;
-                }
+                var var24: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
@@ -7609,12 +6694,7 @@ class Homunculus extends Entity {
                     var37 = var197;
                     var var38: Int;
                     var38 = var210;
-                    var var213: LevelMap;
-                    if (this._level == null) {
-                        var213 = null;
-                    } else {
-                        var213 = this._level.map;
-                    }
+                    var var213: LevelMap = (this._level == null ? null : this._level.map);
                     var var29: LevelMap;
                     var var44: Bool;
                     if (var175 >= 0 && var175 < var213.wid && var188 >= 0 && var188 < var213.hei) {
@@ -7670,12 +6750,7 @@ class Homunculus extends Entity {
                     }
                     var var47: Bool;
                     if (!var44) {
-                        var var299: LevelMap;
-                        if (this._level == null) {
-                            var299 = null;
-                        } else {
-                            var299 = this._level.map;
-                        }
+                        var var299: LevelMap = (this._level == null ? null : this._level.map);
                         var var301: Int;
                         var301 = cast(null, Int);
                         var var304: Int;
@@ -7686,12 +6761,7 @@ class Homunculus extends Entity {
                             var var48: SpotFlags;
                             var48 = var299.fastSpots[var304];
                             if (var48 != null) {
-                                var var309: Int;
-                                if (var301 > 31) {
-                                    var309 = var48.high;
-                                } else {
-                                    var309 = var48.low;
-                                }
+                                var var309: Int = (var301 > 31 ? var48.high : var48.low);
                                 var47 = var309 & 1 << var301 != 0;
                             } else {
                                 var47 = false;
@@ -7702,12 +6772,7 @@ class Homunculus extends Entity {
                     }
                     var var425: Bool;
                     if (var47) {
-                        var var315: LevelMap;
-                        if (this._level == null) {
-                            var315 = null;
-                        } else {
-                            var315 = this._level.map;
-                        }
+                        var var315: LevelMap = (this._level == null ? null : this._level.map);
                         var var42: LevelMap;
                         var var50: Bool;
                         if (var197 >= 0 && var197 < var315.wid && var210 >= 0 && var210 < var315.hei) {
@@ -7763,12 +6828,7 @@ class Homunculus extends Entity {
                         }
                         var var51: Bool;
                         if (!var50) {
-                            var var406: LevelMap;
-                            if (this._level == null) {
-                                var406 = null;
-                            } else {
-                                var406 = this._level.map;
-                            }
+                            var var406: LevelMap = (this._level == null ? null : this._level.map);
                             var var408: Int;
                             var408 = cast(null, Int);
                             var var411: Int;
@@ -7779,12 +6839,7 @@ class Homunculus extends Entity {
                                 var var416: SpotFlags;
                                 var416 = var406.fastSpots[var411];
                                 if (var416 != null) {
-                                    var var420: Int;
-                                    if (var408 > 31) {
-                                        var420 = var416.high;
-                                    } else {
-                                        var420 = var416.low;
-                                    }
+                                    var var420: Int = (var408 > 31 ? var416.high : var416.low);
                                     var51 = var420 & 1 << var408 != 0;
                                 } else {
                                     var51 = false;
@@ -7844,12 +6899,7 @@ class Homunculus extends Entity {
                             var var58: Int;
                             var58 = var37 + 1;
                             for (var446 in var211...var58) {
-                                var var448: LevelMap;
-                                if (this._level == null) {
-                                    var448 = null;
-                                } else {
-                                    var448 = this._level.map;
-                                }
+                                var var448: LevelMap = (this._level == null ? null : this._level.map);
                                 var var481: LevelMap;
                                 var var64: Bool;
                                 if (var55 >= 0 && var55 < var448.wid && var446 >= 0 && var446 < var448.hei) {
@@ -7919,12 +6969,7 @@ class Homunculus extends Entity {
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var535: LevelMap;
-                                    if (this._level == null) {
-                                        var535 = null;
-                                    } else {
-                                        var535 = this._level.map;
-                                    }
+                                    var var535: LevelMap = (this._level == null ? null : this._level.map);
                                     var var537: Int;
                                     var537 = cast(null, Int);
                                     var wid4: Int;
@@ -7937,12 +6982,7 @@ class Homunculus extends Entity {
                                         var var545: SpotFlags;
                                         var545 = var535.fastSpots[var540];
                                         if (var545 != null) {
-                                            var var549: Int;
-                                            if (var537 > 31) {
-                                                var549 = var545.high;
-                                            } else {
-                                                var549 = var545.low;
-                                            }
+                                            var var549: Int = (var537 > 31 ? var545.high : var545.low);
                                             var66 = var549 & 1 << var537 != 0;
                                         } else {
                                             var66 = false;
@@ -7967,12 +7007,7 @@ class Homunculus extends Entity {
                             var var561: Int;
                             var561 = var37 + 1;
                             for (var562 in var211...var561) {
-                                var var564: LevelMap;
-                                if (this._level == null) {
-                                    var564 = null;
-                                } else {
-                                    var564 = this._level.map;
-                                }
+                                var var564: LevelMap = (this._level == null ? null : this._level.map);
                                 var var600: LevelMap;
                                 var var655: Bool;
                                 if (var562 >= 0 && var562 < var564.wid && var55 >= 0 && var55 < var564.hei) {
@@ -8042,12 +7077,7 @@ class Homunculus extends Entity {
                                 }
                                 var var665: Bool;
                                 if (!var655) {
-                                    var var657: LevelMap;
-                                    if (this._level == null) {
-                                        var657 = null;
-                                    } else {
-                                        var657 = this._level.map;
-                                    }
+                                    var var657: LevelMap = (this._level == null ? null : this._level.map);
                                     var var659: Int;
                                     var659 = cast(null, Int);
                                     var wid7: Int;
@@ -8060,12 +7090,7 @@ class Homunculus extends Entity {
                                         var var668: SpotFlags;
                                         var668 = var657.fastSpots[var662];
                                         if (var668 != null) {
-                                            var var672: Int;
-                                            if (var659 > 31) {
-                                                var672 = var668.high;
-                                            } else {
-                                                var672 = var668.low;
-                                            }
+                                            var var672: Int = (var659 > 31 ? var668.high : var668.low);
                                             var665 = var672 & 1 << var659 != 0;
                                         } else {
                                             var665 = false;
@@ -8098,12 +7123,7 @@ class Homunculus extends Entity {
                     var684 = var197;
                     var var685: Int;
                     var685 = var210;
-                    var var67: ((Int, Int) -> Bool);
-                    if (false) {
-                        var67 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var67 = this.isPositionEmpty;
-                    }
+                    var var67: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var67(var175, var188) && var67(var197, var210)) {
                         var var689: Int;
                         var689 = var210 - var188;

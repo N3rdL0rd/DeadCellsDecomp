@@ -237,24 +237,14 @@ class FlyingShooter extends en.Mob {
                 if (!dh.all[var206].out) {
                     var item2: h2d.col.IPoint;
                     item2 = dh.all[var206].item;
-                    var var39: LevelMap;
-                    if (this._level == null) {
-                        var39 = null;
-                    } else {
-                        var39 = this._level.map;
-                    }
+                    var var39: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var var217: Int;
                     var217 = item2.y + 1;
                     var var250: Bool;
                     if (x3 < 0 || x3 >= var39.wid || var217 < 0 || var217 >= var39.hei || var39.collisions[x3 + var217 * var39.wid] & 1 != 0) {
-                        var var43: LevelMap;
-                        if (this._level == null) {
-                            var43 = null;
-                        } else {
-                            var43 = this._level.map;
-                        }
+                        var var43: LevelMap = (this._level == null ? null : this._level.map);
                         var x7: Int;
                         x7 = item2.x;
                         var y6: Int;
@@ -378,12 +368,7 @@ class FlyingShooter extends en.Mob {
                 targetPt4.y = (pt.y + 0.5) * 24.0;
                 var var524: Int;
                 var524 = Std.int(this.targetPt.y / 24.0);
-                var var526: LevelMap;
-                if (this._level == null) {
-                    var526 = null;
-                } else {
-                    var526 = this._level.map;
-                }
+                var var526: LevelMap = (this._level == null ? null : this._level.map);
                 var h: Int;
                 h = var524 - var526.getCeilY(Std.int(this.targetPt.x / 24.0), Std.int(this.targetPt.y / 24.0), null, null) + 1;
                 var var544: Int;
@@ -494,12 +479,7 @@ class FlyingShooter extends en.Mob {
 
     public static function __anon_27946(inf: __ClosureCtx_13024, this_: Float): Void {
         var aTarget2: Entity = (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).aTarget;
-        var a: Float;
-        if (aTarget2 == null) {
-            a = 0.0;
-        } else {
-            a = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootX());
-        }
+        var a: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootX()));
         var dist: Int = 15;
         var propsCount: Null<Int> = (switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; }).props.count;
         for (i in 0...cast(propsCount, Int)) {

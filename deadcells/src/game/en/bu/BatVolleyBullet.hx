@@ -85,27 +85,12 @@ class BatVolleyBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var17: LibGroup;
-            if (groupName2 == null) {
-                var17 = lib3.currentGroup;
-            } else {
-                var17 = lib3.groups.get(groupName2);
-            }
+            var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var67: LibGroup;
-            if (groupName3 == null) {
-                var67 = lib2.currentGroup;
-            } else {
-                var67 = lib2.groups.get(groupName3);
-            }
-            var var22: FrameData;
-            if (var67 == null) {
-                var22 = null;
-            } else {
-                var22 = var67.frames[0];
-            }
+            var var67: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var22: FrameData = (var67 == null ? null : var67.frames[0]);
             spr2.frameData = var22;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -132,22 +117,12 @@ class BatVolleyBullet extends en.Bullet {
         this.sprScaleX = this.sprScaleY = 1.0;
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.spr.alpha;
-        var var39: (Void -> Float);
-        if (var38 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var38(), Float);
-        }
+        var var39: (Void -> Float) = (var38 == null ? null : () -> cast(var38(), Float));
         var var40: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
         var var41: ((Float) -> Void);
         var41 = var40;
         var var112: Null<Float> = cast 0;
-        var var45: Float;
-        if (null == null) {
-            var45 = Math.random();
-        } else {
-            var45 = (null : () -> Dynamic)();
-        }
+        var var45: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
         var _tween: Tween = Tweenie.inlineL357(tw2, var39, var41, var112, 1.0, (0.15 + 0.1 * var45) * 1000.0);
         this.alphaTween = _tween;
     }
@@ -318,10 +293,10 @@ class BatVolleyBullet extends en.Bullet {
         this.hitWallCount = var22;
     }
 
-    public override dynamic function onCountered(): Void {
-        this.blockOnCollision();
+    public override dynamic function onBlock(byEntity: Bool): Void {
     }
 
-    public override dynamic function onBlock(byEntity: Bool): Void {
+    public override dynamic function onCountered(): Void {
+        this.blockOnCollision();
     }
 }

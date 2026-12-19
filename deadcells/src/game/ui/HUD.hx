@@ -100,12 +100,7 @@ class HUD extends Process {
         this.tmpPoint = new h2d.col.Point();
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_HUD);
         this.alpha = this.get_maxAlpha();
-        var var103: Float;
-        if (ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
-            var103 = 0.0;
-        } else {
-            var103 = this.alpha;
-        }
+        var var103: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
         this.root.alpha = var103;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -131,12 +126,7 @@ class HUD extends Process {
         this.perkStock.set_verticalAlign(h2d.FlowAlign.Middle);
         var perkStock2: h2d.Flow = this.perkStock;
         var perkStock3: h2d.Flow = this.perkStock;
-        var var148: Null<Int>;
-        if (game.hero.inventory.hasPerk()) {
-            var148 = 24;
-        } else {
-            var148 = 0;
-        }
+        var var148: Null<Int> = (game.hero.inventory.hasPerk() ? 24 : 0);
         perkStock2.set_minWidth(perkStock3.set_minHeight(var148));
         this.initLeftFlowT();
         this.topRightFlow = new h2d.Flow(this.root);
@@ -190,12 +180,7 @@ class HUD extends Process {
         var var280: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text2: Text = bossCellCount2.text;
         var var285: Float = Std.int(text2.get_textHeight() * text2.scaleY);
-        var var76: Float;
-        if (var285 < var280) {
-            var76 = var280;
-        } else {
-            var76 = var285;
-        }
+        var var76: Float = (var285 < var280 ? var280 : var285);
         this.bossCellBG = UIBox.drawBoxHud(var274, Std.int(var76), 2, 2, null);
         var v05: Null<Float> = (cast Data.gui.byId.get("hud_minimapOpacity") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v05 == null) {
@@ -398,12 +383,7 @@ class HUD extends Process {
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.FlowAlign.Left);
                     parentFlow.set_verticalAlign(h2d.FlowAlign.Middle);
-                    var var109: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var109 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var109 = hxd.Window.getInstance().get_width();
-                    }
+                    var var109: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui = Data.gui;
                     var byId3: haxe.ds.StringMap<Dynamic>;
@@ -442,12 +422,7 @@ class HUD extends Process {
                     textF1.set_isVertical(false);
                     textF1.set_horizontalAlign(h2d.FlowAlign.Left);
                     textF1.set_verticalAlign(h2d.FlowAlign.Middle);
-                    var var141: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var141 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var141 = hxd.Window.getInstance().get_width();
-                    }
+                    var var141: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui3 = Data.gui;
                     var byId5: haxe.ds.StringMap<Dynamic>;
@@ -478,24 +453,14 @@ class HUD extends Process {
                     var t: Text;
                     t = new Text(textF1, null, null, var47, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                     t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
-                    var var175: Int;
-                    if (i % 2 == 0) {
-                        var175 = Cdb.getGUIColor("shp_levelColorEven");
-                    } else {
-                        var175 = Cdb.getGUIColor("shp_levelColorOdd");
-                    }
+                    var var175: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
                     t.set_textColor(var175);
                     var textDelta: h2d.Flow;
                     textDelta = new h2d.Flow(parentFlow);
                     textDelta.set_isVertical(false);
                     textDelta.set_horizontalAlign(h2d.FlowAlign.Left);
                     textDelta.set_verticalAlign(h2d.FlowAlign.Middle);
-                    var var186: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var186 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var186 = hxd.Window.getInstance().get_width();
-                    }
+                    var var186: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui5 = Data.gui;
                     var byId7: haxe.ds.StringMap<Dynamic>;
@@ -549,12 +514,7 @@ class HUD extends Process {
                     textF2.set_isVertical(false);
                     textF2.set_horizontalAlign(h2d.FlowAlign.Right);
                     textF2.set_verticalAlign(h2d.FlowAlign.Middle);
-                    var var241: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var241 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var241 = hxd.Window.getInstance().get_width();
-                    }
+                    var var241: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui7 = Data.gui;
                     var byId9: haxe.ds.StringMap<Dynamic>;
@@ -606,21 +566,11 @@ class HUD extends Process {
             timeFlowP.set_verticalAlign(h2d.FlowAlign.Middle);
             timeFlowP.set_horizontalAlign(h2d.FlowAlign.Right);
             if (i > 0) {
-                var var303: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var303 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var303 = hxd.Window.getInstance().get_width();
-                }
+                var var303: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 timeFlowP.set_minWidth(timeFlowP.set_maxWidth(Std.int(var303 * 0.17)));
                 timeFlowP.set_paddingTop(Std.int(this.get_pixelScale() * 2.0));
             } else {
-                var var322: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var322 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var322 = hxd.Window.getInstance().get_width();
-                }
+                var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 timeFlowP.set_minWidth(Std.int(var322 * 0.09));
             }
             this.speedrunLastTime = new Text(timeFlowP, true, null, 1.0, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
@@ -902,12 +852,7 @@ class HUD extends Process {
 
     public function initBossBar(e: en.Mob, _additionnalBoss: Array<en.Mob>): Void {
         this.currentBoss = e;
-        var life: Int;
-        if (this.currentBoss != null) {
-            life = e.life;
-        } else {
-            life = 0;
-        }
+        var life: Int = (this.currentBoss != null ? e.life : 0);
         this.additionnalBoss = _additionnalBoss;
         if (this.additionnalBoss != null) {
             for (e2 in this.additionnalBoss) {
@@ -1122,20 +1067,10 @@ class HUD extends Process {
                 if (k == null || 0 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + k;
                 }
-                var var39: LibGroup;
-                if (k == null) {
-                    var39 = assetsUi2.currentGroup;
-                } else {
-                    var39 = assetsUi2.groups.get(k);
-                }
+                var var39: LibGroup = (k == null ? assetsUi2.currentGroup : assetsUi2.groups.get(k));
                 var var44: Int;
                 var44 = var39.frames.length - 1;
-                var var18: Int;
-                if (cur < var44) {
-                    var18 = cur;
-                } else {
-                    var18 = var44;
-                }
+                var var18: Int = (cur < var44 ? cur : var44);
                 var13 = assetsUi.getTile(k, var18, (null : libs.heaps.slib.TileFlipMode));
             }
             skillPotion2.setIcon(var13);
@@ -1952,18 +1887,8 @@ class HUD extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var wid: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            wid = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            wid = hxd.Window.getInstance().get_width();
-        }
-        var hei: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            hei = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            hei = hxd.Window.getInstance().get_height();
-        }
+        var wid: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var hei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var hmargin: Int = Math.ceil(wid * 0.025);
         var vmargin: Int = Math.ceil(hei * 0.025);
         this.leftFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0));
@@ -2012,12 +1937,7 @@ class HUD extends Process {
         this.bossCellCount.onResize();
         var aboveMapFlow2: h2d.Flow = this.aboveMapFlow;
         var aboveMapFlow3: h2d.Flow = this.aboveMapFlow;
-        var var39: Null<Int>;
-        if (this.minimap != null) {
-            var39 = this.minimap.get_outerWid();
-        } else {
-            var39 = 0;
-        }
+        var var39: Null<Int> = (this.minimap != null ? this.minimap.get_outerWid() : 0);
         aboveMapFlow2.set_minWidth(aboveMapFlow3.set_maxWidth(var39));
         this.bossCellBG.get_pixelScale = this.get_pixelScale;
         var bossCellBG4: UIBox = this.bossCellBG;
@@ -2029,12 +1949,7 @@ class HUD extends Process {
         var var216: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text3: Text = bossCellCount2.text;
         var var221: Float = Std.int(text3.get_textHeight() * text3.scaleY);
-        var var52: Float;
-        if (var221 < var216) {
-            var52 = var216;
-        } else {
-            var52 = var221;
-        }
+        var var52: Float = (var221 < var216 ? var216 : var221);
         bossCellBG4.onResize(var211, Std.int(var52));
         var bossCellBG2: UIBox = this.bossCellBG;
         var var228: Int = Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale());
@@ -2043,12 +1958,7 @@ class HUD extends Process {
         this.aboveMapFlow.set_minHeight(bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2);
         this.gameTime.get_pixelScale = this.get_pixelScale;
         var gameTime2: Text = this.gameTime;
-        var var60: h2d.Align;
-        if (this.bossCellCount.visible) {
-            var60 = h2d.Align.Center;
-        } else {
-            var60 = h2d.Align.Right;
-        }
+        var var60: h2d.Align = (this.bossCellCount.visible ? h2d.Align.Center : h2d.Align.Right);
         gameTime2.set_textAlign(var60);
         var gameTime3: Text = this.gameTime;
         var aboveMapFlowMinWidth: Null<Int> = this.aboveMapFlow.minWidth;
@@ -2067,12 +1977,7 @@ class HUD extends Process {
         this.aboveMapFlow.getProperties(this.bossCellCount).horizontalAlign = null;
         this.aboveMapFlow.getProperties(this.gameTime).horizontalAlign = null;
         var aboveMapFlow4: h2d.Flow = this.aboveMapFlow;
-        var var69: h2d.Object<Dynamic>;
-        if (this.bossCellCount.visible) {
-            var69 = this.bossCellCount;
-        } else {
-            var69 = this.gameTime;
-        }
+        var var69: h2d.Object<Dynamic> = (this.bossCellCount.visible ? this.bossCellCount : this.gameTime);
         aboveMapFlow4.getProperties(var69).horizontalAlign = h2d.FlowAlign.Right;
         this.aboveMapFlow.reflow();
         this.curSeed.get_pixelScale = this.get_pixelScale;
@@ -2236,12 +2141,7 @@ class HUD extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Float;
-        if (ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
-            var2 = 0.0;
-        } else {
-            var2 = this.alpha;
-        }
+        var var2: Float = (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) ? 0.0 : this.alpha);
         this.root.alpha = var2;
         if (this.currentBoss != null) {
             var maxLife: Int = this.currentBoss.maxLife;
@@ -2304,12 +2204,7 @@ class HUD extends Process {
                 this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
                 var gameTime2: Text;
                 gameTime2 = this.gameTime;
-                var var199: String;
-                if (!this.game.isGameTimeRunning()) {
-                    var199 = "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n";
-                } else {
-                    var199 = "";
-                }
+                var var199: String = (!this.game.isGameTimeRunning() ? "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n" : "");
                 gameTime2.set_text(var199 + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
                     var bossCellBG4: UIBox;
@@ -2376,12 +2271,7 @@ class HUD extends Process {
                     if (hero3._level == null) {
                         var71 = null;
                     } else {
-                        var var345: LevelMap;
-                        if (hero3._level == null) {
-                            var345 = null;
-                        } else {
-                            var345 = hero3._level.map;
-                        }
+                        var var345: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var71 = var345.getRoomAt(hero3.cx, hero3.cy);
                     }
                     var70 = var71 != null;
@@ -2396,12 +2286,7 @@ class HUD extends Process {
                     if (hero4._level == null) {
                         var352 = null;
                     } else {
-                        var var354: LevelMap;
-                        if (hero4._level == null) {
-                            var354 = null;
-                        } else {
-                            var354 = hero4._level.map;
-                        }
+                        var var354: LevelMap = (hero4._level == null ? null : hero4._level.map);
                         var352 = var354.getRoomAt(hero4.cx, hero4.cy);
                     }
                     var359 = "." + var352.getShortTplName();

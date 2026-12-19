@@ -289,15 +289,10 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 1.0, cast 2000);
@@ -311,15 +306,10 @@ class FakeHeroDeath extends GameCinematic {
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 0.6, 500.0);
@@ -357,19 +347,9 @@ class FakeHeroDeath extends GameCinematic {
             var corpse3: en.HeroDeadCorpse = this.corpse;
             var var523: Bool;
             if (corpse3._level != null) {
-                var var65: LevelMap;
-                if (corpse3._level == null) {
-                    var65 = null;
-                } else {
-                    var65 = corpse3._level.map;
-                }
+                var var65: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                 if (var65 != null) {
-                    var var475: LevelMap;
-                    if (corpse3._level == null) {
-                        var475 = null;
-                    } else {
-                        var475 = corpse3._level.map;
-                    }
+                    var var475: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                     var cx2: Int;
                     cx2 = corpse3.cx;
                     var var479: Int;
@@ -380,12 +360,7 @@ class FakeHeroDeath extends GameCinematic {
                     if (cx2 < 0 || cx2 >= var475.wid || var479 < 0 || var479 >= var475.hei || var475.collisions[cx2 + var479 * var475.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = corpse3.yr;
-                        var var68: LevelMap;
-                        if (corpse3._level == null) {
-                            var68 = null;
-                        } else {
-                            var68 = corpse3._level.map;
-                        }
+                        var var68: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                         var groundYr: Float;
                         groundYr = var68.getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr);
                         if (yr2 >= groundYr && corpse3.dy == 0.0) {
@@ -433,30 +408,20 @@ class FakeHeroDeath extends GameCinematic {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 500.0);
     }, 0, null);
             if (this.queen != null && !this.queen.destroyed) {
                 this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.queen.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.queen.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, cast 700);
@@ -481,29 +446,19 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.queen, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.queen.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.queen.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
@@ -530,15 +485,10 @@ class FakeHeroDeath extends GameCinematic {
         this.hero.setPosPixel((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0);
     }, 0, null);
         this.cm.__add(function() {
-        var var5: Int;
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
         var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen == null) {
-            var5 = arg0Hero2.dir;
-        } else {
-            var5 = ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1);
-        }
+        var var5: Int = (arg0Queen == null ? arg0Hero2.dir : ((arg0Queen.cx + arg0Queen.xr) * 24.0 < (arg0Hero2.cx + arg0Hero2.xr) * 24.0 ? -1 : 1));
         var var20: Int = (var5 >= 0 ? 1 : -1);
         if (arg0Hero.onDirChange != null && arg0Hero.dir != var20) {
             arg0Hero.onDirChange(var20);
@@ -1086,12 +1036,7 @@ class FakeHeroDeath extends GameCinematic {
         }
         var tw2: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.hom.yr;
-        var var34: (Void -> Float);
-        if (var33 == null) {
-            var34 = null;
-        } else {
-            var34 = () -> cast(var33(), Float);
-        }
+        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
         var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
         var var36: ((Float) -> Void);
         var36 = var35;
@@ -1099,12 +1044,7 @@ class FakeHeroDeath extends GameCinematic {
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        var var94: (Void -> Float);
-        if (var93 == null) {
-            var94 = null;
-        } else {
-            var94 = () -> cast(var93(), Float);
-        }
+        var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
         var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
         var var96: ((Float) -> Void);
         var96 = var95;

@@ -51,20 +51,10 @@ class ImpAltar extends en.Interactive {
         lightSprPivot2.usingFactor = true;
         lightSprPivot2.isUndefined = false;
         lightSpr.posChanged = true;
-        var var29: Float;
-        if (this.spr != null) {
-            var29 = this.spr.x;
-        } else {
-            var29 = (this.cx + this.xr) * 24.0;
-        }
+        var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         lightSpr.x = var29;
         lightSpr.posChanged = true;
-        var var36: Float;
-        if (this.spr != null) {
-            var36 = this.spr.y;
-        } else {
-            var36 = (this.cy + this.yr) * 24.0;
-        }
+        var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         lightSpr.y = var36;
         this._level.scroller.addChildAt(lightSpr, Const.DP_ROOM_MAIN);
     }
@@ -89,24 +79,14 @@ class ImpAltar extends en.Interactive {
             if (!dh.all[var45].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var45].item;
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
+                var var17: LevelMap = (this._level == null ? null : this._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var55: Int;
                 var55 = item2.y - 1;
                 var var87: Bool;
                 if (!(x2 < 0 || x2 >= var17.wid || var55 < 0 || var55 >= var17.hei || var17.collisions[x2 + var55 * var17.wid] & 1 != 0)) {
-                    var var21: LevelMap;
-                    if (this._level == null) {
-                        var21 = null;
-                    } else {
-                        var21 = this._level.map;
-                    }
+                    var var21: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -117,12 +97,7 @@ class ImpAltar extends en.Interactive {
                 }
                 var var28: Bool;
                 if (var87) {
-                    var var89: LevelMap;
-                    if (this._level == null) {
-                        var89 = null;
-                    } else {
-                        var89 = this._level.map;
-                    }
+                    var var89: LevelMap = (this._level == null ? null : this._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var94: Int;
@@ -164,12 +139,7 @@ class ImpAltar extends en.Interactive {
             if (!dh.all[var167].out) {
                 var item4: h2d.col.IPoint;
                 item4 = dh.all[var167].item;
-                var var182: LevelMap;
-                if (this._level == null) {
-                    var182 = null;
-                } else {
-                    var182 = this._level.map;
-                }
+                var var182: LevelMap = (this._level == null ? null : this._level.map);
                 var var186: tool.DecisionHelper.DecisionElement;
                 var186 = dh.all[var167];
                 var186.score += (var182.platformGrid[item4.x + (item4.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0);

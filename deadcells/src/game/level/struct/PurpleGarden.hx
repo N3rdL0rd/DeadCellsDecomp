@@ -270,12 +270,7 @@ class PurpleGarden extends level.LevelStruct {
             return dh.getBest();
         }
         var rngRange: ((Float, Float, Null<Bool>) -> Float) = this.rng.range;
-        var var36: ((Float, Float, ?Null<Bool>) -> Float);
-        if (rngRange == null) {
-            var36 = null;
-        } else {
-            var36 = (a0, a1, ?a2) -> rngRange(a0, a1, a2);
-        }
+        var var36: ((Float, Float, ?Null<Bool>) -> Float) = (rngRange == null ? null : (a0, a1, ?a2) -> rngRange(a0, a1, a2));
         return dh.getScoredRandom(var36);
     }
 

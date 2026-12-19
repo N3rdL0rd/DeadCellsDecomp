@@ -548,12 +548,7 @@ class Skill extends Process {
                 continue;
             }
             tool.atk.AttackUtils.hit(skillData, target);
-            var var30: Bool;
-            if (skillArea.noDamage) {
-                var30 = skillData.hitResult != HitResult.Miss && skillData.hitResult != HitResult.Block;
-            } else {
-                var30 = skillData.isSuccess();
-            }
+            var var30: Bool = (skillArea.noDamage ? skillData.hitResult != HitResult.Miss && skillData.hitResult != HitResult.Block : skillData.isSuccess());
             if (var30) {
                 this.hitEntities.push(target);
                 isSuccess = true;

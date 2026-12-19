@@ -44,26 +44,11 @@ class CliffMapBuilder extends MapBuilder {
             }
         }
         var borders: Array<Room> = var8;
-        var var20: ((Dynamic, Dynamic) -> Int);
-        if (((r1, r2) -> r1.y - r2.y) == null) {
-            var20 = null;
-        } else {
-            var20 = (r1, r2) -> r1.y - r2.y;
-        }
+        var var20: ((Dynamic, Dynamic) -> Int) = (((r1, r2) -> r1.y - r2.y) == null ? null : (r1, r2) -> r1.y - r2.y);
         borders.sort(var20);
         var y: Int = 0;
-        var var82: Room;
-        if ((0 : UInt) >= (borders.length : UInt)) {
-            var82 = null;
-        } else {
-            var82 = var8[0];
-        }
-        var var18: Room;
-        if ((0 : UInt) >= (borders.length : UInt)) {
-            var18 = null;
-        } else {
-            var18 = var8[0];
-        }
+        var var82: Room = ((0 : UInt) >= (borders.length : UInt) ? null : var8[0]);
+        var var18: Room = ((0 : UInt) >= (borders.length : UInt) ? null : var8[0]);
         var x: Int = this.getExtColl(dat, var82, var18.y);
         var xMax: Int = dat.wid;
         var index: Int = 0;
@@ -90,12 +75,7 @@ class CliffMapBuilder extends MapBuilder {
                     nextY = nextRoom.y;
                     var extColl: Int;
                     extColl = this.getExtColl(dat, nextRoom, nextY);
-                    var var125: Int;
-                    if (oldX < extColl) {
-                        var125 = oldX;
-                    } else {
-                        var125 = extColl;
-                    }
+                    var var125: Int = (oldX < extColl ? oldX : extColl);
                     x = var125;
                 } else {
                     if (y >= borders[index].y) {
@@ -312,12 +292,7 @@ class CliffMapBuilder extends MapBuilder {
             var55.push(var409);
         }
         outsideRooms = var55;
-        var var418: ((Dynamic, Dynamic) -> Int);
-        if (((r1, r2) -> r1.y - r2.y) == null) {
-            var418 = null;
-        } else {
-            var418 = (r1, r2) -> r1.y - r2.y;
-        }
+        var var418: ((Dynamic, Dynamic) -> Int) = (((r1, r2) -> r1.y - r2.y) == null ? null : (r1, r2) -> r1.y - r2.y);
         outsideRooms.sort(var418);
         var outsideRoomsLength: Int = outsideRooms.length;
         for (i in 0...outsideRoomsLength) {
@@ -351,12 +326,7 @@ class CliffMapBuilder extends MapBuilder {
                     datWid2 = dat.wid;
                     for (cx in 0...datWid2) {
                         if (!inRoomCells[cx + cy * dat.wid]) {
-                            var var458: ColType;
-                            if (xBorder >= cx) {
-                                var458 = ColType.Plain;
-                            } else {
-                                var458 = ColType.Empty;
-                            }
+                            var var458: ColType = (xBorder >= cx ? ColType.Plain : ColType.Empty);
                             dat.setCell(cx, cy, var458);
                         }
                     }

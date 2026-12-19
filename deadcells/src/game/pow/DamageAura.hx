@@ -460,12 +460,7 @@ class DamageAura extends Power {
                 if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var29 = false;
                 } else {
-                    var var26: LevelMap;
-                    if (owner7._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = owner7._level.map;
-                    }
+                    var var26: LevelMap = (owner7._level == null ? null : owner7._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -536,12 +531,7 @@ class DamageAura extends Power {
                         var40 = var209;
                         var var41: Int;
                         var41 = var222;
-                        var var225: LevelMap;
-                        if (owner7._level == null) {
-                            var225 = null;
-                        } else {
-                            var225 = owner7._level.map;
-                        }
+                        var var225: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var var32: LevelMap;
                         var var263: Array<Int>;
                         var var264: Int;
@@ -623,12 +613,7 @@ class DamageAura extends Power {
                         }
                         var var50: Bool;
                         if (!var47) {
-                            var var311: LevelMap;
-                            if (owner7._level == null) {
-                                var311 = null;
-                            } else {
-                                var311 = owner7._level.map;
-                            }
+                            var var311: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var313: Int;
                             var313 = cast(null, Int);
                             var wid6: Int;
@@ -643,12 +628,7 @@ class DamageAura extends Power {
                                 var var51: SpotFlags;
                                 var51 = var311.fastSpots[var316];
                                 if (var51 != null) {
-                                    var var321: Int;
-                                    if (var313 > 31) {
-                                        var321 = var51.high;
-                                    } else {
-                                        var321 = var51.low;
-                                    }
+                                    var var321: Int = (var313 > 31 ? var51.high : var51.low);
                                     var50 = var321 & 1 << var313 != 0;
                                 } else {
                                     var50 = false;
@@ -659,12 +639,7 @@ class DamageAura extends Power {
                         }
                         var var437: Bool;
                         if (var50) {
-                            var var327: LevelMap;
-                            if (owner7._level == null) {
-                                var327 = null;
-                            } else {
-                                var327 = owner7._level.map;
-                            }
+                            var var327: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var45: LevelMap;
                             var var368: Array<Int>;
                             var var369: Int;
@@ -746,12 +721,7 @@ class DamageAura extends Power {
                             }
                             var var55: Bool;
                             if (!var54) {
-                                var var418: LevelMap;
-                                if (owner7._level == null) {
-                                    var418 = null;
-                                } else {
-                                    var418 = owner7._level.map;
-                                }
+                                var var418: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                 var var420: Int;
                                 var420 = cast(null, Int);
                                 var wid9: Int;
@@ -766,12 +736,7 @@ class DamageAura extends Power {
                                     var var428: SpotFlags;
                                     var428 = var418.fastSpots[var423];
                                     if (var428 != null) {
-                                        var var432: Int;
-                                        if (var420 > 31) {
-                                            var432 = var428.high;
-                                        } else {
-                                            var432 = var428.low;
-                                        }
+                                        var var432: Int = (var420 > 31 ? var428.high : var428.low);
                                         var55 = var432 & 1 << var420 != 0;
                                     } else {
                                         var55 = false;
@@ -831,12 +796,7 @@ class DamageAura extends Power {
                                 var var62: Int;
                                 var62 = var40 + 1;
                                 for (var458 in var223...var62) {
-                                    var var460: LevelMap;
-                                    if (owner7._level == null) {
-                                        var460 = null;
-                                    } else {
-                                        var460 = owner7._level.map;
-                                    }
+                                    var var460: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var493: LevelMap;
                                     var var499: Array<Int>;
                                     var var500: Int;
@@ -918,12 +878,7 @@ class DamageAura extends Power {
                                     }
                                     var var70: Bool;
                                     if (!var68) {
-                                        var var547: LevelMap;
-                                        if (owner7._level == null) {
-                                            var547 = null;
-                                        } else {
-                                            var547 = owner7._level.map;
-                                        }
+                                        var var547: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var549: Int;
                                         var549 = cast(null, Int);
                                         var wid11: Int;
@@ -938,12 +893,7 @@ class DamageAura extends Power {
                                             var var557: SpotFlags;
                                             var557 = var547.fastSpots[var552];
                                             if (var557 != null) {
-                                                var var561: Int;
-                                                if (var549 > 31) {
-                                                    var561 = var557.high;
-                                                } else {
-                                                    var561 = var557.low;
-                                                }
+                                                var var561: Int = (var549 > 31 ? var557.high : var557.low);
                                                 var70 = var561 & 1 << var549 != 0;
                                             } else {
                                                 var70 = false;
@@ -968,12 +918,7 @@ class DamageAura extends Power {
                                 var var573: Int;
                                 var573 = var40 + 1;
                                 for (var574 in var223...var573) {
-                                    var var576: LevelMap;
-                                    if (owner7._level == null) {
-                                        var576 = null;
-                                    } else {
-                                        var576 = owner7._level.map;
-                                    }
+                                    var var576: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var612: LevelMap;
                                     var var618: Array<Int>;
                                     var var619: Int;
@@ -1055,12 +1000,7 @@ class DamageAura extends Power {
                                     }
                                     var var677: Bool;
                                     if (!var667) {
-                                        var var669: LevelMap;
-                                        if (owner7._level == null) {
-                                            var669 = null;
-                                        } else {
-                                            var669 = owner7._level.map;
-                                        }
+                                        var var669: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var671: Int;
                                         var671 = cast(null, Int);
                                         var wid14: Int;
@@ -1075,12 +1015,7 @@ class DamageAura extends Power {
                                             var var680: SpotFlags;
                                             var680 = var669.fastSpots[var674];
                                             if (var680 != null) {
-                                                var var684: Int;
-                                                if (var671 > 31) {
-                                                    var684 = var680.high;
-                                                } else {
-                                                    var684 = var680.low;
-                                                }
+                                                var var684: Int = (var671 > 31 ? var680.high : var680.low);
                                                 var677 = var684 & 1 << var671 != 0;
                                             } else {
                                                 var677 = false;
@@ -1113,12 +1048,7 @@ class DamageAura extends Power {
                         var696 = var209;
                         var var697: Int;
                         var697 = var222;
-                        var var71: ((Int, Int) -> Bool);
-                        if (false) {
-                            var71 = owner7.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var71 = owner7.isPositionEmpty;
-                        }
+                        var var71: ((Int, Int) -> Bool) = (false ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
                         if (var71(var187, var200) && var71(var209, var222)) {
                             var var701: Int;
                             var701 = var222 - var200;
@@ -1272,12 +1202,7 @@ class DamageAura extends Power {
                                 if (var86 != String) {
                                     var765 = 0.0;
                                 } else {
-                                    var var885: String;
-                                    if (propsDps == null) {
-                                        var885 = null;
-                                    } else {
-                                        var885 = Std.string(propsDps);
-                                    }
+                                    var var885: String = (propsDps == null ? null : Std.string(propsDps));
                                     var79 = var885.substr(1, 999);
                                     var765 = cast(Std.parseInt("0x" + var79), Int);
                                 }
@@ -1305,12 +1230,7 @@ class DamageAura extends Power {
                                         typeof3 = Type.typeof(var89[0]);
                                         var var91: Type.ValueType;
                                         var91 = Type.ValueType.TInt;
-                                        var var824: Float;
-                                        if (typeof3 == var91) {
-                                            var824 = Std.int((var811 > 0.0 ? var811 + 0.5 : (var811 < 0.0 ? var811 - 0.5 : 0.0)));
-                                        } else {
-                                            var824 = var811;
-                                        }
+                                        var var824: Float = (typeof3 == var91 ? Std.int((var811 > 0.0 ? var811 + 0.5 : (var811 < 0.0 ? var811 - 0.5 : 0.0))) : var811);
                                         var765 = var824;
                                     } else {
                                         var765 = var89[0];
@@ -1617,12 +1537,7 @@ class DamageAura extends Power {
                                     if (var1106 != String) {
                                         var1098 = 0.0;
                                     } else {
-                                        var var1227: String;
-                                        if (propsDps2 == null) {
-                                            var1227 = null;
-                                        } else {
-                                            var1227 = Std.string(propsDps2);
-                                        }
+                                        var var1227: String = (propsDps2 == null ? null : Std.string(propsDps2));
                                         var79 = var1227.substr(1, 999);
                                         var1098 = cast(Std.parseInt("0x" + var79), Int);
                                     }
@@ -1650,12 +1565,7 @@ class DamageAura extends Power {
                                             typeof5 = Type.typeof(var1110[0]);
                                             var var1159: Type.ValueType;
                                             var1159 = Type.ValueType.TInt;
-                                            var var1166: Float;
-                                            if (typeof5 == var1159) {
-                                                var1166 = Std.int((var1150 > 0.0 ? var1150 + 0.5 : (var1150 < 0.0 ? var1150 - 0.5 : 0.0)));
-                                            } else {
-                                                var1166 = var1150;
-                                            }
+                                            var var1166: Float = (typeof5 == var1159 ? Std.int((var1150 > 0.0 ? var1150 + 0.5 : (var1150 < 0.0 ? var1150 - 0.5 : 0.0))) : var1150);
                                             var1098 = var1166;
                                         } else {
                                             var1098 = var1110[0];

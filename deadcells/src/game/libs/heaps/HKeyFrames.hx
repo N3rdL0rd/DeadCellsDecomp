@@ -24,12 +24,7 @@ class HKeyFrames extends h2d.KeyFrames {
             var10.id = animGroupGroup_id;
             var animGroupGroup_name: Dynamic;
             animGroupGroup_name = (animGroup : Dynamic).group_name;
-            var var12: String;
-            if (animGroupGroup_name == null) {
-                var12 = null;
-            } else {
-                var12 = Std.string(animGroupGroup_name);
-            }
+            var var12: String = (animGroupGroup_name == null ? null : Std.string(animGroupGroup_name));
             var10.name = var12;
             var10.from = 0;
             var10.to = file.animation_frame_count;

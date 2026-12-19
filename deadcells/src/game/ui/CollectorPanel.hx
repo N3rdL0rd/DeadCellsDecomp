@@ -140,12 +140,7 @@ class CollectorPanel extends Process {
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
         var var77: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var var218: String;
-        if (this.filterEntries) {
-            var218 = Lang.t.get("Afficher objets débloqués", null);
-        } else {
-            var218 = Lang.t.get("Masquer objets débloqués", null);
-        }
+        var var218: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
         var get2: String = Lang.t.get("Retour", null);
         var var228: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
         var228[0] = cast var77;
@@ -153,23 +148,13 @@ class CollectorPanel extends Process {
         var228[2] = cast { acts: [16], label: get2, cond: null };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var228));
         var mainFlow3: FlowBox = this.mainFlow;
-        var var260: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var260 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var260 = hxd.Window.getInstance().get_height();
-        }
+        var var260: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.posChanged = true;
         mainFlow3.y -= var260;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var91: (Void -> Dynamic) = () -> this.mainFlow.y;
-        var var92: (Void -> Float);
-        if (var91 == null) {
-            var92 = null;
-        } else {
-            var92 = () -> cast(var91(), Float);
-        }
+        var var92: (Void -> Float) = (var91 == null ? null : () -> cast(var91(), Float));
         var var93: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.posChanged = true;
@@ -178,23 +163,13 @@ class CollectorPanel extends Process {
         var var94: ((Float) -> Void);
         var94 = var93;
         var mainFlowY: Float = this.mainFlow.y;
-        var var272: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var272 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var272 = hxd.Window.getInstance().get_height();
-        }
+        var var272: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var92, var94, null, mainFlowY + var272, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -2034,12 +2009,7 @@ class CollectorPanel extends Process {
         }
         var tw2: Tweenie = this.tw;
         var var57: (Void -> Dynamic) = () -> e.content.alpha;
-        var var184: (Void -> Float);
-        if (var57 == null) {
-            var184 = null;
-        } else {
-            var184 = () -> cast(var57(), Float);
-        }
+        var var184: (Void -> Float) = (var57 == null ? null : () -> cast(var57(), Float));
         var var58: ((Dynamic) -> Void) = (_setV) -> e.content.alpha = cast(_setV, Float);
         var var59: ((Float) -> Void);
         var59 = var58;
@@ -2431,24 +2401,14 @@ class CollectorPanel extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var6: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 0.0, 100.0);
         var tw3: Tweenie = this.tw;
         var var39: (Void -> Dynamic) = () -> this.mainFlow.y;
-        var var40: (Void -> Float);
-        if (var39 == null) {
-            var40 = null;
-        } else {
-            var40 = () -> cast(var39(), Float);
-        }
+        var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
         var var41: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.posChanged = true;
@@ -2457,12 +2417,7 @@ class CollectorPanel extends Process {
         var var42: ((Float) -> Void);
         var42 = var41;
         var mainFlowY: Float = this.mainFlow.y;
-        var var46: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var46 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var46 = hxd.Window.getInstance().get_height();
-        }
+        var var46: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         _tween = tw3.create_(var40, var42, null, mainFlowY - var46, TType.TBurnIn, 150.0);
         this.mainFlowTween = _tween;
         this.mainFlowTween.onEnd = function() {
@@ -2664,12 +2619,7 @@ class CollectorPanel extends Process {
     public override function onResize(): Void {
         super.onResize();
         var leftRightRatio: Float = 0.6;
-        var var46: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var46 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var46 = hxd.Window.getInstance().get_width();
-        }
+        var var46: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var47: Float = var46 * 0.85;
         var totalWidth: Int = Std.int(var47);
         var leftWidth: Int = Math.ceil(totalWidth * leftRightRatio);
@@ -2700,12 +2650,7 @@ class CollectorPanel extends Process {
         this.mainFlow.reflow();
         if (this.mainFlowTween != null) {
             var mainFlow2: FlowBox = this.mainFlow;
-            var var111: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var111 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var111 = hxd.Window.getInstance().get_width();
-            }
+            var var111: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var41: Float = Std.int(var111 - this.mainFlow.get_outerWidth()) >> 1;
             var var125: Int = Std.int(this.fControlLabel.y - this.mainFlow.get_outerHeight()) >> 1;
             mainFlow2.posChanged = true;
@@ -2714,12 +2659,7 @@ class CollectorPanel extends Process {
             mainFlow2.y = var125;
         } else {
             var mainFlow3: FlowBox = this.mainFlow;
-            var var134: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var134 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var134 = hxd.Window.getInstance().get_width();
-            }
+            var var134: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var139: Float = var134 - this.mainFlow.get_outerWidth();
             var var142: Int = Std.int(var139) >> 1;
             mainFlow3.posChanged = true;
@@ -3650,12 +3590,7 @@ class MetaList extends h2d.Flow {
         }
         this.metaItems = var93;
         var metaItems2: Array<tool.ItemMetaManager.ItemProgress> = cast this.metaItems;
-        var var50: ((Dynamic, Dynamic) -> Int);
-        if (__anon_36529 == null) {
-            var50 = null;
-        } else {
-            var50 = __anon_36529;
-        }
+        var var50: ((Dynamic, Dynamic) -> Int) = (__anon_36529 == null ? null : __anon_36529);
         metaItems2.sort(var50);
         this.listFlow.removeChildren();
         this.inter = new h2d.Interactive(super.get_innerWidth(), super.get_innerHeight(), this.listMask, null);
@@ -3874,12 +3809,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var12 = null;
         } else {
-            var var16: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var16 = null;
-            } else {
-                var16 = this.entries[this.selIndex];
-            }
+            var var16: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var12 = var16;
         }
         if (var12 == null || CollectorPanel.ME == null) {
@@ -3892,12 +3822,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var95 = null;
         } else {
-            var var31: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var31 = null;
-            } else {
-                var31 = this.entries[this.selIndex];
-            }
+            var var31: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var95 = var31;
         }
         var95.data.isNew = false;
@@ -3905,12 +3830,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var114 = null;
         } else {
-            var var33: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var33 = null;
-            } else {
-                var33 = this.entries[this.selIndex];
-            }
+            var var33: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var114 = var33;
         }
         var114.newTag.set_visible(false);
@@ -3919,12 +3839,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var134 = null;
         } else {
-            var var36: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var36 = null;
-            } else {
-                var36 = this.entries[this.selIndex];
-            }
+            var var36: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var134 = var36;
         }
         var ptY: Float = this.listFlow.globalToLocal(var134.localToGlobal(null)).y;
@@ -3932,20 +3847,10 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var155 = null;
         } else {
-            var var39: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var39 = null;
-            } else {
-                var39 = this.entries[this.selIndex];
-            }
+            var var39: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var155 = var39;
         }
-        var var40: h2d.Tile;
-        if (CollectorPanel.ME.canInvest(var155.data)) {
-            var40 = Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null);
-        } else {
-            var40 = Assets.ui.getTile("boxSelectRed", 0, 0.0, 0.0, null);
-        }
+        var var40: h2d.Tile = (CollectorPanel.ME.canInvest(var155.data) ? Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null) : Assets.ui.getTile("boxSelectRed", 0, 0.0, 0.0, null));
         this.selCursor.tile = var40;
         CollectorPanel.ME.updateItemDesc();
         var selCursor3: h2d.TileGroup.ScaleGrid = this.selCursor;
@@ -3953,12 +3858,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var188 = null;
         } else {
-            var var48: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var48 = null;
-            } else {
-                var48 = this.entries[this.selIndex];
-            }
+            var var48: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var188 = var48;
         }
         selCursor3.set_width(Std.int((var188.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
@@ -3967,12 +3867,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var215 = null;
         } else {
-            var var55: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var55 = null;
-            } else {
-                var55 = this.entries[this.selIndex];
-            }
+            var var55: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var215 = var55;
         }
         selCursor2.set_height(Std.int((var215.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
@@ -3982,12 +3877,7 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var246 = null;
             } else {
-                var var57: ListEntry;
-                if (this.entries[this.selIndex].visible == false) {
-                    var57 = null;
-                } else {
-                    var57 = this.entries[this.selIndex];
-                }
+                var var57: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 var246 = var57;
             }
             var var263: Float = newY + ptY + var246.get_hei();
@@ -3996,12 +3886,7 @@ class MetaList extends h2d.Flow {
                 if (this.entries.length == 0) {
                     var278 = null;
                 } else {
-                    var var60: ListEntry;
-                    if (this.entries[this.selIndex].visible == false) {
-                        var60 = null;
-                    } else {
-                        var60 = this.entries[this.selIndex];
-                    }
+                    var var60: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     var278 = var60;
                 }
                 newY = -(ptY + var278.get_hei() - this.listMask.height * 0.75);
@@ -4031,12 +3916,7 @@ class MetaList extends h2d.Flow {
                 }
                 var var69: (Void -> Dynamic);
                 var69 = () -> this.listFlow.y;
-                var var70: (Void -> Float);
-                if (var69 == null) {
-                    var70 = null;
-                } else {
-                    var70 = () -> cast(var69(), Float);
-                }
+                var var70: (Void -> Float) = (var69 == null ? null : () -> cast(var69(), Float));
                 var var71: ((Dynamic) -> Void);
                 var71 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -4052,12 +3932,7 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var347 = null;
             } else {
-                var var356: ListEntry;
-                if (this.entries[this.selIndex].visible == false) {
-                    var356 = null;
-                } else {
-                    var356 = this.entries[this.selIndex];
-                }
+                var var356: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 var347 = var356;
             }
             var var365: Float = newY + ptY + var347.get_hei();
@@ -4066,12 +3941,7 @@ class MetaList extends h2d.Flow {
                 if (this.entries.length == 0) {
                     var380 = null;
                 } else {
-                    var var389: ListEntry;
-                    if (this.entries[this.selIndex].visible == false) {
-                        var389 = null;
-                    } else {
-                        var389 = this.entries[this.selIndex];
-                    }
+                    var var389: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     var380 = var389;
                 }
                 newY = -(ptY + var380.get_hei() - this.listMask.height);
@@ -4084,12 +3954,7 @@ class MetaList extends h2d.Flow {
                 }
                 var var415: (Void -> Dynamic);
                 var415 = () -> this.listFlow.y;
-                var var416: (Void -> Float);
-                if (var415 == null) {
-                    var416 = null;
-                } else {
-                    var416 = () -> cast(var415(), Float);
-                }
+                var var416: (Void -> Float) = (var415 == null ? null : () -> cast(var415(), Float));
                 var var417: ((Dynamic) -> Void);
                 var417 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -4111,12 +3976,7 @@ class MetaList extends h2d.Flow {
                     }
                     var var441: (Void -> Dynamic);
                     var441 = () -> this.listFlow.y;
-                    var var442: (Void -> Float);
-                    if (var441 == null) {
-                        var442 = null;
-                    } else {
-                        var442 = () -> cast(var441(), Float);
-                    }
+                    var var442: (Void -> Float) = (var441 == null ? null : () -> cast(var441(), Float));
                     var var443: ((Dynamic) -> Void);
                     var443 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -4135,12 +3995,7 @@ class MetaList extends h2d.Flow {
         var hei2: Int = boxScroller2.hei;
         var var461: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
         var var462: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var463: (Void -> Float);
-        if (var462 == null) {
-            var463 = null;
-        } else {
-            var463 = () -> cast(var462(), Float);
-        }
+        var var463: (Void -> Float) = (var462 == null ? null : () -> cast(var462(), Float));
         var var464: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -4345,12 +4200,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var35 = null;
         } else {
-            var var66: ListEntry;
-            if (this.entries[this.selIndex].visible == false) {
-                var66 = null;
-            } else {
-                var66 = this.entries[this.selIndex];
-            }
+            var var66: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var35 = var66;
         }
         var var67: Bool;
@@ -4359,12 +4209,7 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var546 = null;
             } else {
-                var var68: ListEntry;
-                if (this.entries[this.selIndex].visible == false) {
-                    var68 = null;
-                } else {
-                    var68 = this.entries[this.selIndex];
-                }
+                var var68: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 var546 = var68;
             }
             var67 = var546.visible;
@@ -4386,18 +4231,8 @@ class MetaList extends h2d.Flow {
 
     public function processEntriesBatch(): Void {
         var isLastBatch: Bool = this.metaItems.length - this.batchIndex < MetaList.BATCH_SIZE;
-        var endBatch: Int;
-        if (isLastBatch) {
-            endBatch = this.metaItems.length;
-        } else {
-            endBatch = this.batchIndex + MetaList.BATCH_SIZE;
-        }
-        var lastHeader: ListHeader;
-        if (this.headers.length > 0) {
-            lastHeader = this.headers[this.headers.length - 1];
-        } else {
-            lastHeader = null;
-        }
+        var endBatch: Int = (isLastBatch ? this.metaItems.length : this.batchIndex + MetaList.BATCH_SIZE);
+        var lastHeader: ListHeader = (this.headers.length > 0 ? this.headers[this.headers.length - 1] : null);
         for (i in this.batchIndex...endBatch) {
             var group: Int;
             group = (cast Data.item.byId.get(this.metaItems[i].itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).group;

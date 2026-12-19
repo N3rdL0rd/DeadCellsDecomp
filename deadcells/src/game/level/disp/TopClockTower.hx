@@ -724,12 +724,7 @@ class TopClockTower extends BiomeDisp {
         if (var106) {
             var tw2: Tweenie = this.tw;
             var var28: (Void -> Dynamic) = () -> this.minutePointer.rotation;
-            var var29: (Void -> Float);
-            if (var28 == null) {
-                var29 = null;
-            } else {
-                var29 = () -> cast(var28(), Float);
-            }
+            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
             var var30: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0MinutePointer: HSprite = this.minutePointer;
         arg0MinutePointer.posChanged = true;
@@ -740,12 +735,7 @@ class TopClockTower extends BiomeDisp {
             _tween = tw2.create_(var29, var31, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
             var tw3: Tweenie = this.tw;
             var var118: (Void -> Dynamic) = () -> this.hourPointer.rotation;
-            var var119: (Void -> Float);
-            if (var118 == null) {
-                var119 = null;
-            } else {
-                var119 = () -> cast(var118(), Float);
-            }
+            var var119: (Void -> Float) = (var118 == null ? null : () -> cast(var118(), Float));
             var var120: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0HourPointer: HSprite = this.hourPointer;
         arg0HourPointer.posChanged = true;
@@ -982,12 +972,7 @@ class TopClockTower extends BiomeDisp {
                 tw4 = this.tw;
                 var var481: (Void -> Dynamic);
                 var481 = () -> g.hbe.rotation;
-                var var482: (Void -> Float);
-                if (var481 == null) {
-                    var482 = null;
-                } else {
-                    var482 = () -> cast(var481(), Float);
-                }
+                var var482: (Void -> Float) = (var481 == null ? null : () -> cast(var481(), Float));
                 var var483: ((Dynamic) -> Void);
                 var483 = (_setV) -> g.hbe.rotation = cast(_setV, Float);
                 var var484: ((Float) -> Void);

@@ -90,12 +90,7 @@ class File {
                 backupFiles.push(var26);
             }
         }
-        var var19: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> (a < b ? -1 : 1)) == null) {
-            var19 = null;
-        } else {
-            var19 = (__anon_6724).bind((a, b) -> (a < b ? -1 : 1), _, _);
-        }
+        var var19: ((Dynamic, Dynamic) -> Int) = (((a, b) -> (a < b ? -1 : 1)) == null ? null : (__anon_6724).bind((a, b) -> (a < b ? -1 : 1), _, _));
         backupFiles.sort(var19);
         if (tool.File.NUMBER_OF_BACKUP_ZIPS_TO_KEEP >= backupFiles.length) {
             return;
@@ -258,18 +253,8 @@ class File {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

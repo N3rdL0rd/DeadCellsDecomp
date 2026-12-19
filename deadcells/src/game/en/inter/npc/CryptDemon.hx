@@ -313,12 +313,7 @@ class CryptDemon extends en.inter.Npc {
             gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).reverse(); }, 0, null);
             gc.cm.__add(() -> this.h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.incNpcProgress(this.npcId);
     }, 0, null);
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -372,40 +367,20 @@ class CryptDemon extends en.inter.Npc {
         spr2.scaleX *= -1.0;
         var flame2: HSprite = this.flame;
         flame2.posChanged = true;
-        var var22: Float;
-        if (this.spr != null) {
-            var22 = this.spr.x;
-        } else {
-            var22 = (this.cx + this.xr) * 24.0;
-        }
+        var var22: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         flame2.x = var22;
         flame2.posChanged = true;
-        var var30: Float;
-        if (this.spr != null) {
-            var30 = this.spr.y;
-        } else {
-            var30 = (this.cy + this.yr) * 24.0;
-        }
+        var var30: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         flame2.y = var30 - 2.0;
         var flame3: HSprite = this.flame;
         flame3.posChanged = true;
         flame3.scaleX = this.spr.scaleX;
         var rimLight2: HSprite = this.rimLight;
         rimLight2.posChanged = true;
-        var var46: Float;
-        if (this.spr != null) {
-            var46 = this.spr.x;
-        } else {
-            var46 = (this.cx + this.xr) * 24.0;
-        }
+        var var46: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         rimLight2.x = var46;
         rimLight2.posChanged = true;
-        var var55: Float;
-        if (this.spr != null) {
-            var55 = this.spr.y;
-        } else {
-            var55 = (this.cy + this.yr) * 24.0;
-        }
+        var var55: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         rimLight2.y = var55;
         var rimLight3: HSprite = this.rimLight;
         rimLight3.posChanged = true;
@@ -442,12 +417,7 @@ class CryptDemon extends en.inter.Npc {
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
-                var var21: LevelMap;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
+                var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var hCx: Int;
                 hCx = h.cx;
                 var hCy: Int;
@@ -474,12 +444,7 @@ class CryptDemon extends en.inter.Npc {
                     var34 = var145;
                     var var35: Int;
                     var35 = var158;
-                    var var161: LevelMap;
-                    if (this._level == null) {
-                        var161 = null;
-                    } else {
-                        var161 = this._level.map;
-                    }
+                    var var161: LevelMap = (this._level == null ? null : this._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) {
@@ -535,12 +500,7 @@ class CryptDemon extends en.inter.Npc {
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var247: LevelMap;
-                        if (this._level == null) {
-                            var247 = null;
-                        } else {
-                            var247 = this._level.map;
-                        }
+                        var var247: LevelMap = (this._level == null ? null : this._level.map);
                         var var249: Int;
                         var249 = cast(null, Int);
                         var var252: Int;
@@ -551,12 +511,7 @@ class CryptDemon extends en.inter.Npc {
                             var var45: SpotFlags;
                             var45 = var247.fastSpots[var252];
                             if (var45 != null) {
-                                var var257: Int;
-                                if (var249 > 31) {
-                                    var257 = var45.high;
-                                } else {
-                                    var257 = var45.low;
-                                }
+                                var var257: Int = (var249 > 31 ? var45.high : var45.low);
                                 var44 = var257 & 1 << var249 != 0;
                             } else {
                                 var44 = false;
@@ -567,12 +522,7 @@ class CryptDemon extends en.inter.Npc {
                     }
                     var var373: Bool;
                     if (var44) {
-                        var var263: LevelMap;
-                        if (this._level == null) {
-                            var263 = null;
-                        } else {
-                            var263 = this._level.map;
-                        }
+                        var var263: LevelMap = (this._level == null ? null : this._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
@@ -628,12 +578,7 @@ class CryptDemon extends en.inter.Npc {
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var354: LevelMap;
-                            if (this._level == null) {
-                                var354 = null;
-                            } else {
-                                var354 = this._level.map;
-                            }
+                            var var354: LevelMap = (this._level == null ? null : this._level.map);
                             var var356: Int;
                             var356 = cast(null, Int);
                             var var359: Int;
@@ -644,12 +589,7 @@ class CryptDemon extends en.inter.Npc {
                                 var var364: SpotFlags;
                                 var364 = var354.fastSpots[var359];
                                 if (var364 != null) {
-                                    var var368: Int;
-                                    if (var356 > 31) {
-                                        var368 = var364.high;
-                                    } else {
-                                        var368 = var364.low;
-                                    }
+                                    var var368: Int = (var356 > 31 ? var364.high : var364.low);
                                     var49 = var368 & 1 << var356 != 0;
                                 } else {
                                     var49 = false;
@@ -709,12 +649,7 @@ class CryptDemon extends en.inter.Npc {
                             var var56: Int;
                             var56 = var34 + 1;
                             for (var394 in var159...var56) {
-                                var var396: LevelMap;
-                                if (this._level == null) {
-                                    var396 = null;
-                                } else {
-                                    var396 = this._level.map;
-                                }
+                                var var396: LevelMap = (this._level == null ? null : this._level.map);
                                 var var429: LevelMap;
                                 var var62: Bool;
                                 if (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) {
@@ -784,12 +719,7 @@ class CryptDemon extends en.inter.Npc {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var483: LevelMap;
-                                    if (this._level == null) {
-                                        var483 = null;
-                                    } else {
-                                        var483 = this._level.map;
-                                    }
+                                    var var483: LevelMap = (this._level == null ? null : this._level.map);
                                     var var485: Int;
                                     var485 = cast(null, Int);
                                     var wid4: Int;
@@ -802,12 +732,7 @@ class CryptDemon extends en.inter.Npc {
                                         var var493: SpotFlags;
                                         var493 = var483.fastSpots[var488];
                                         if (var493 != null) {
-                                            var var497: Int;
-                                            if (var485 > 31) {
-                                                var497 = var493.high;
-                                            } else {
-                                                var497 = var493.low;
-                                            }
+                                            var var497: Int = (var485 > 31 ? var493.high : var493.low);
                                             var64 = var497 & 1 << var485 != 0;
                                         } else {
                                             var64 = false;
@@ -832,12 +757,7 @@ class CryptDemon extends en.inter.Npc {
                             var var509: Int;
                             var509 = var34 + 1;
                             for (var510 in var159...var509) {
-                                var var512: LevelMap;
-                                if (this._level == null) {
-                                    var512 = null;
-                                } else {
-                                    var512 = this._level.map;
-                                }
+                                var var512: LevelMap = (this._level == null ? null : this._level.map);
                                 var var548: LevelMap;
                                 var var603: Bool;
                                 if (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) {
@@ -907,12 +827,7 @@ class CryptDemon extends en.inter.Npc {
                                 }
                                 var var613: Bool;
                                 if (!var603) {
-                                    var var605: LevelMap;
-                                    if (this._level == null) {
-                                        var605 = null;
-                                    } else {
-                                        var605 = this._level.map;
-                                    }
+                                    var var605: LevelMap = (this._level == null ? null : this._level.map);
                                     var var607: Int;
                                     var607 = cast(null, Int);
                                     var wid7: Int;
@@ -925,12 +840,7 @@ class CryptDemon extends en.inter.Npc {
                                         var var616: SpotFlags;
                                         var616 = var605.fastSpots[var610];
                                         if (var616 != null) {
-                                            var var620: Int;
-                                            if (var607 > 31) {
-                                                var620 = var616.high;
-                                            } else {
-                                                var620 = var616.low;
-                                            }
+                                            var var620: Int = (var607 > 31 ? var616.high : var616.low);
                                             var613 = var620 & 1 << var607 != 0;
                                         } else {
                                             var613 = false;
@@ -963,12 +873,7 @@ class CryptDemon extends en.inter.Npc {
                     var632 = var145;
                     var var633: Int;
                     var633 = var158;
-                    var var65: ((Int, Int) -> Bool);
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var65 = this.isPositionEmpty;
-                    }
+                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var65(var128, var136) && var65(var145, var158)) {
                         var var637: Int;
                         var637 = var158 - var136;
@@ -1055,19 +960,9 @@ class CryptDemon extends en.inter.Npc {
         var var742: Bool;
         if (var122) {
             if (h._level != null) {
-                var var682: LevelMap;
-                if (h._level == null) {
-                    var682 = null;
-                } else {
-                    var682 = h._level.map;
-                }
+                var var682: LevelMap = (h._level == null ? null : h._level.map);
                 if (var682 != null) {
-                    var var685: LevelMap;
-                    if (h._level == null) {
-                        var685 = null;
-                    } else {
-                        var685 = h._level.map;
-                    }
+                    var var685: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx2: Int;
                     hCx2 = h.cx;
                     var var690: Int;
@@ -1078,12 +973,7 @@ class CryptDemon extends en.inter.Npc {
                     if (hCx2 < 0 || hCx2 >= var685.wid || var690 < 0 || var690 >= var685.hei || var685.collisions[hCx2 + var690 * var685.wid] & 1 != 0) {
                         var hYr: Float;
                         hYr = h.yr;
-                        var var710: LevelMap;
-                        if (h._level == null) {
-                            var710 = null;
-                        } else {
-                            var710 = h._level.map;
-                        }
+                        var var710: LevelMap = (h._level == null ? null : h._level.map);
                         var groundYr: Float;
                         groundYr = var710.getGroundYr(h.cx, h.cy, h.xr, h.yr);
                         if (hYr >= groundYr && h.dy == 0.0) {
@@ -1130,12 +1020,7 @@ class CryptDemon extends en.inter.Npc {
         }
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var787: Int;
-            if (gameHero == null) {
-                var787 = this.dir;
-            } else {
-                var787 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var787: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var811: Bool;
             if (var787 != this.dir) {
                 var var807: Float;

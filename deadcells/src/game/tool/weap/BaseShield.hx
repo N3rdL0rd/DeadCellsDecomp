@@ -197,12 +197,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         var play2: AnimManager = this.owner.spr.get_anim().play(this.parryAnimId, null, null);
         var sprLib: SpriteLib = this.owner.spr.lib;
         var parryAnimId2: String = this.parryAnimId;
-        var var27: LibGroup;
-        if (parryAnimId2 == null) {
-            var27 = sprLib.currentGroup;
-        } else {
-            var27 = sprLib.groups.get(parryAnimId2);
-        }
+        var var27: LibGroup = (parryAnimId2 == null ? sprLib.currentGroup : sprLib.groups.get(parryAnimId2));
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = var27.anim.length / (parryDurationS * 30.0);
         }
@@ -265,12 +260,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.owner.unlockControls();
         var owner2: Entity = this.owner;
         var owner3: en.Hero = this.owner;
-        var var26: Int;
-        if (owner2 == null) {
-            var26 = source.dir;
-        } else {
-            var26 = ((owner2.cx + owner2.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1);
-        }
+        var var26: Int = (owner2 == null ? source.dir : ((owner2.cx + owner2.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1));
         owner3.recoil(var26 * 7);
         this.onShieldBlock(null, true);
     }
@@ -1737,21 +1727,11 @@ class BaseShield extends tool.Cooldown.Weapon {
             this.onShieldBlock(a, true);
             var var108: tool.Cooldown;
             if (a.carrier != null) {
-                var var98: Entity;
-                if (a.carrier != null) {
-                    var98 = a.carrier;
-                } else {
-                    var98 = a.source;
-                }
+                var var98: Entity = (a.carrier != null ? a.carrier : a.source);
                 var is2: Bool;
                 is2 = Std.is(var98, en.Bullet);
                 if (is2) {
-                    var var101: Entity;
-                    if (a.carrier != null) {
-                        var101 = a.carrier;
-                    } else {
-                        var101 = a.source;
-                    }
+                    var var101: Entity = (a.carrier != null ? a.carrier : a.source);
                     this.counterBullet(a, (cast var101 : en.Bullet), true);
                 } else {
                     if (this.owner.cd.fastCheck.exists(0)) {
@@ -1789,21 +1769,11 @@ class BaseShield extends tool.Cooldown.Weapon {
             super.playHitSfx(null, null);
             this.onShieldBlock(a, false);
             if (a.carrier != null) {
-                var var174: Entity;
-                if (a.carrier != null) {
-                    var174 = a.carrier;
-                } else {
-                    var174 = a.source;
-                }
+                var var174: Entity = (a.carrier != null ? a.carrier : a.source);
                 var is3: Bool;
                 is3 = Std.is(var174, en.Bullet);
                 if (is3) {
-                    var var178: Entity;
-                    if (a.carrier != null) {
-                        var178 = a.carrier;
-                    } else {
-                        var178 = a.source;
-                    }
+                    var var178: Entity = (a.carrier != null ? a.carrier : a.source);
                     this.counterBullet(a, (cast var178 : en.Bullet), false);
                 }
             }
@@ -1884,12 +1854,7 @@ class BaseShield extends tool.Cooldown.Weapon {
                 sprLib = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.spr.lib;
                 var parryAnimId2: String;
                 parryAnimId2 = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).parryAnimId;
-                var var37: LibGroup;
-                if (parryAnimId2 == null) {
-                    var37 = sprLib.currentGroup;
-                } else {
-                    var37 = sprLib.groups.get(parryAnimId2);
-                }
+                var var37: LibGroup = (parryAnimId2 == null ? sprLib.currentGroup : sprLib.groups.get(parryAnimId2));
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = var37.anim.length / (parryDurationS * 30.0);
                 }

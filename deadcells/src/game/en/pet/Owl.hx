@@ -200,13 +200,8 @@ class Owl extends en.Pet {
         shoot2.setTimers(cast(propsEffectCharge2, Float), cast(var17.props.effectCD, Float), null);
         var shootAng: Array<Float> = [0.0];
         this.shoot.dynOnChargeStart = () -> {
-        var var4: Float;
         var target2: Entity = this.target;
-        if (target2 == null) {
-            var4 = 0.0;
-        } else {
-            var4 = Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - this.get_shootY(), (target2.cx + target2.xr) * 24.0 - this.get_shootX());
-        }
+        var var4: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - this.get_shootY(), (target2.cx + target2.xr) * 24.0 - this.get_shootX()));
         var var8: Array<Float> = shootAng;
         var8[0] = var4;
         return;

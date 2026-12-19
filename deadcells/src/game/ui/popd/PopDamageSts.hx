@@ -19,21 +19,11 @@ class PopDamageSts extends PopDamage {
         this.dy = 0.0;
         super(e, ad, dmgIdx, big, customFont);
         var text2: Text = this.text;
-        var var9: Int;
-        if (big) {
-            var9 = 16711680;
-        } else {
-            var9 = this.text.textColor;
-        }
+        var var9: Int = (big ? 16711680 : this.text.textColor);
         var lerpC: ColorLerpText = (cast text2.addShader(new ColorLerpText(var9, 16777215, null)) : ColorLerpText);
         var tw2: Tweenie = e._level.tw;
         var var22: (Void -> Dynamic) = () -> lerpC.lerpPos__;
-        var var23: (Void -> Float);
-        if (var22 == null) {
-            var23 = null;
-        } else {
-            var23 = () -> cast(var22(), Float);
-        }
+        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
         var var24: ((Dynamic) -> Void) = (_setV) -> lerpC.lerpPos__ = cast(_setV, Float);
         var var25: ((Float) -> Void);
         var25 = var24;

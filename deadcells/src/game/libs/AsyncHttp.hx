@@ -146,12 +146,7 @@ class AsyncHttp {
             var12 = (this.secure ? 443 : 80);
         }
         this.port = var12;
-        var var18: sys.net.Socket;
-        if (this.secure) {
-            var18 = new sys.ssl.Socket();
-        } else {
-            var18 = new sys.net.Socket();
-        }
+        var var18: sys.net.Socket = (this.secure ? new sys.ssl.Socket() : new sys.net.Socket());
         this.sock = var18;
         this.sock.custom = this;
         this.sock.setBlocking(false);
@@ -515,12 +510,7 @@ class AsyncHttp {
                 if (!this.multipart) {
                     var headers2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
                     headers2 = this.headers;
-                    var var53: ((Dynamic) -> Bool);
-                    if (((h) -> h.header == "Content-Type") == null) {
-                        var53 = null;
-                    } else {
-                        var53 = (h) -> h.header == "Content-Type";
-                    }
+                    var var53: ((Dynamic) -> Bool) = (((h) -> h.header == "Content-Type") == null ? null : (h) -> h.header == "Content-Type");
                     if (!Lambda.exists(headers2, var53)) {
                         var48 = 0;
                         if (haxe.io.Encoding.RawNative == null) {
@@ -782,12 +772,7 @@ class AsyncHttp {
             (@:privateAccess b1.__add(var320, var59, var58));
         }
         var headers3: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.headers;
-        var var324: ((Dynamic) -> Bool);
-        if (((h) -> h.header.toLowerCase() == "accept-encoding") == null) {
-            var324 = null;
-        } else {
-            var324 = (h) -> h.header.toLowerCase() == "accept-encoding";
-        }
+        var var324: ((Dynamic) -> Bool) = (((h) -> h.header.toLowerCase() == "accept-encoding") == null ? null : (h) -> h.header.toLowerCase() == "accept-encoding");
         if (!Lambda.exists(headers3, var324)) {
             var59 = this.headers.push(cast { header: "Accept-Encoding", value: "gzip, deflate" });
         }
@@ -1071,12 +1056,7 @@ class AsyncHttp {
         if (this.responseHeaders != null && !this.closed && (@:privateAccess this.output.b.pos) > 0) {
             var var80: AsyncHttpWorker = AsyncHttp.WORKER;
             var bPos: Int = (@:privateAccess this.output.b.pos);
-            var var86: Int;
-            if (this.size == null) {
-                var86 = 0;
-            } else {
-                var86 = (@:privateAccess this.output.b.pos) + cast(this.size, Int);
-            }
+            var var86: Int = (this.size == null ? 0 : (@:privateAccess this.output.b.pos) + cast(this.size, Int));
             var80.onProgress(this, true, bPos, var86, null);
         }
     }
@@ -1188,12 +1168,7 @@ class AsyncHttp {
             a = hline.split(": ");
             var hname: String;
             hname = a.shift();
-            var hval: String;
-            if (a.length == 1) {
-                hval = a[0];
-            } else {
-                hval = a.join(": ");
-            }
+            var hval: String = (a.length == 1 ? a[0] : a.join(": "));
             var rtrim2: String;
             rtrim2 = StringTools.rtrim(hval);
             hval = StringTools.ltrim(rtrim2);
@@ -1327,12 +1302,7 @@ class AsyncHttp {
         }
         if (u.charCodeAt(0) == 63) {
             var p: Int = this.url.lastIndexOf("?", null);
-            var ref: String;
-            if (p < 0) {
-                ref = this.url;
-            } else {
-                ref = this.url.substr(0, p);
-            }
+            var ref: String = (p < 0 ? this.url : this.url.substr(0, p));
             return ref + "?" + u;
         }
         if (AsyncHttp.REG_ABSOLUTE.match(u)) {

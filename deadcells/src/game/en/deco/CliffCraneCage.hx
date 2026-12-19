@@ -43,12 +43,7 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (var6 == null || 0 < 0 || !slib2.groups.exists(var6) || (slib2.groups.get(var6) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + dcName;
         }
-        var var48: LibGroup;
-        if (var6 == null) {
-            var48 = slib2.currentGroup;
-        } else {
-            var48 = slib2.groups.get(var6);
-        }
+        var var48: LibGroup = (var6 == null ? slib2.currentGroup : slib2.groups.get(var6));
         var dcFrame: Int = (null == null ? Std.random : null)(var48.frames.length);
         var var60: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
@@ -264,18 +259,8 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.CliffCraneCage.tingleSounds[Std.random(en.deco.CliffCraneCage.tingleSounds.length)];
-            var var29: Float;
-            if (this.spr != null) {
-                var29 = this.spr.x;
-            } else {
-                var29 = (this.cx + this.xr) * 24.0;
-            }
-            var var68: Float;
-            if (this.spr != null) {
-                var68 = this.spr.y;
-            } else {
-                var68 = (this.cy + this.yr) * 24.0;
-            }
+            var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var68: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             lAudio2.playEventAt(var59, var29, var68, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(832569344, 0.2 * this.cd.baseFps, false);

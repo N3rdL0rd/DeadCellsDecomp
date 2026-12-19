@@ -32,16 +32,11 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 1500.0).update(curLevelViewport.updateSizes);
@@ -119,15 +114,10 @@ class LighthousePipeExit extends GameCinematic {
     
         }, 800, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.15, null, cast 2000);
@@ -424,12 +414,7 @@ class LighthousePipeExit extends GameCinematic {
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(var6, 1);
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> hy[0];
-        var var14: (Void -> Float);
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
+        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
         var var15: ((Dynamic) -> Void) = (_setV) -> hy[0] = cast(_setV, Float);
         var var16: ((Float) -> Void);
         var16 = var15;

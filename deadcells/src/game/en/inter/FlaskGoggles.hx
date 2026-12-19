@@ -47,24 +47,14 @@ class FlaskGoggles extends en.Interactive {
             this.controller = Boot.ME.controller.createAccess("flaskGoggles", true);
         }
         var flaskMarkers2: Array<Marker> = cast this.flaskMarkers;
-        var var11: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.cx, b.cx)) == null) {
-            var11 = null;
-        } else {
-            var11 = (a, b) -> Reflect.compare(a.cx, b.cx);
-        }
+        var var11: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.cx, b.cx)) == null ? null : (a, b) -> Reflect.compare(a.cx, b.cx));
         flaskMarkers2.sort(var11);
         var topLeftX: Int = this.flaskMarkers[0].cx;
         var flaskMarkers6: Array<Marker> = cast this.flaskMarkers;
         var flaskMarkers3: Array<Marker> = cast this.flaskMarkers;
         var bottomRightX: Int = flaskMarkers6[flaskMarkers6.length - 1].cx + flaskMarkers3[flaskMarkers3.length - 1].width - 1;
         var flaskMarkers4: Array<Marker> = cast this.flaskMarkers;
-        var var54: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.cy, b.cy)) == null) {
-            var54 = null;
-        } else {
-            var54 = (a, b) -> Reflect.compare(a.cy, b.cy);
-        }
+        var var54: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.cy, b.cy)) == null ? null : (a, b) -> Reflect.compare(a.cy, b.cy));
         flaskMarkers4.sort(var54);
         var topLeftY: Int = this.flaskMarkers[0].cy;
         var flaskMarkers7: Array<Marker> = cast this.flaskMarkers;
@@ -75,12 +65,7 @@ class FlaskGoggles extends en.Interactive {
         if (this._level == null) {
             var26 = null;
         } else {
-            var var28: LevelMap;
-            if (this._level == null) {
-                var28 = null;
-            } else {
-                var28 = this._level.map;
-            }
+            var var28: LevelMap = (this._level == null ? null : this._level.map);
             var26 = var28.getRoomAt(this.cx, this.cy);
         }
         var centerX: Float = var81 + var26.x * 24;
@@ -89,12 +74,7 @@ class FlaskGoggles extends en.Interactive {
         if (this._level == null) {
             var96 = null;
         } else {
-            var var98: LevelMap;
-            if (this._level == null) {
-                var98 = null;
-            } else {
-                var98 = this._level.map;
-            }
+            var var98: LevelMap = (this._level == null ? null : this._level.map);
             var96 = var98.getRoomAt(this.cx, this.cy);
         }
         var centerY: Float = var94 + var96.y * 24;
@@ -126,12 +106,7 @@ class FlaskGoggles extends en.Interactive {
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[16]) && !parent3.padIsPressed(parent3.get_bindings().padB[16]) && !parent3.padIsPressed(parent3.get_bindings().padC[16])) {
                     var var125: Int;
                     var125 = parent3.get_bindings().primary[16];
-                    var var133: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var125 >= 0) {
-                        var133 = hxd.Key.isPressed(var125);
-                    } else {
-                        var133 = false;
-                    }
+                    var var133: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var125 >= 0 ? hxd.Key.isPressed(var125) : false);
                     var var20: Bool;
                     if (!var133) {
                         var var137: Int;
@@ -147,12 +122,7 @@ class FlaskGoggles extends en.Interactive {
                     if (!var20) {
                         var var149: Int;
                         var149 = parent3.get_bindings().third[16];
-                        var var22: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0) {
-                            var22 = hxd.Key.isPressed(var149);
-                        } else {
-                            var22 = false;
-                        }
+                        var var22: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0 ? hxd.Key.isPressed(var149) : false);
                         var159 = var22;
                     } else {
                         var159 = true;
@@ -176,12 +146,7 @@ class FlaskGoggles extends en.Interactive {
                 parent4 = controller3.parent;
                 var var183: Int;
                 var183 = parent4.get_bindings().primary[11];
-                var var192: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var183 >= 0) {
-                    var192 = hxd.Key.isDown(var183);
-                } else {
-                    var192 = false;
-                }
+                var var192: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var183 >= 0 ? hxd.Key.isDown(var183) : false);
                 var var205: Bool;
                 if (!var192) {
                     var var196: Int;
@@ -213,12 +178,7 @@ class FlaskGoggles extends en.Interactive {
                     parent2 = controller3.parent;
                     var var248: Int;
                     var248 = parent2.get_bindings().primary[13];
-                    var var258: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var248 >= 0) {
-                        var258 = hxd.Key.isDown(var248);
-                    } else {
-                        var258 = false;
-                    }
+                    var var258: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var248 >= 0 ? hxd.Key.isDown(var248) : false);
                     var var35: Bool;
                     if (!var258) {
                         var var262: Int;
@@ -276,12 +236,7 @@ class FlaskGoggles extends en.Interactive {
                                     } else {
                                         var335 = 0.0;
                                     }
-                                    var var340: Float;
-                                    if (var322 < 0.0) {
-                                        var340 = parentGc.deadZone;
-                                    } else {
-                                        var340 = var322;
-                                    }
+                                    var var340: Float = (var322 < 0.0 ? parentGc.deadZone : var322);
                                     var341 = (-var340 < var335 && var335 < var340 ? 0.0 : var335);
                                 } else {
                                     var341 = 0.0;
@@ -306,12 +261,7 @@ class FlaskGoggles extends en.Interactive {
                 parent6 = controller4.parent;
                 var var372: Int;
                 var372 = parent6.get_bindings().primary[30];
-                var var382: Bool;
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var372 >= 0) {
-                    var382 = hxd.Key.isDown(var372);
-                } else {
-                    var382 = false;
-                }
+                var var382: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var372 >= 0 ? hxd.Key.isDown(var372) : false);
                 var var396: Bool;
                 if (!var382) {
                     var var386: Int;
@@ -343,12 +293,7 @@ class FlaskGoggles extends en.Interactive {
                     parent7 = controller4.parent;
                     var var442: Int;
                     var442 = parent7.get_bindings().primary[32];
-                    var var452: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var442 >= 0) {
-                        var452 = hxd.Key.isDown(var442);
-                    } else {
-                        var452 = false;
-                    }
+                    var var452: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var442 >= 0 ? hxd.Key.isDown(var442) : false);
                     var var465: Bool;
                     if (!var452) {
                         var var456: Int;
@@ -406,12 +351,7 @@ class FlaskGoggles extends en.Interactive {
                                     } else {
                                         var539 = 0.0;
                                     }
-                                    var var544: Float;
-                                    if (var521 < 0.0) {
-                                        var544 = parentGc2.deadZone;
-                                    } else {
-                                        var544 = var521;
-                                    }
+                                    var var544: Float = (var521 < 0.0 ? parentGc2.deadZone : var521);
                                     var545 = (-var544 < var539 && var539 < var544 ? 0.0 : var539);
                                 } else {
                                     var545 = 0.0;
@@ -441,12 +381,7 @@ class FlaskGoggles extends en.Interactive {
                     parent9 = controller5.parent;
                     var var576: Int;
                     var576 = parent9.get_bindings().primary[11];
-                    var var586: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var576 >= 0) {
-                        var586 = hxd.Key.isDown(var576);
-                    } else {
-                        var586 = false;
-                    }
+                    var var586: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var576 >= 0 ? hxd.Key.isDown(var576) : false);
                     var var600: Bool;
                     if (!var586) {
                         var var590: Int;
@@ -478,12 +413,7 @@ class FlaskGoggles extends en.Interactive {
                         parent10 = controller5.parent;
                         var var646: Int;
                         var646 = parent10.get_bindings().primary[13];
-                        var var656: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var646 >= 0) {
-                            var656 = hxd.Key.isDown(var646);
-                        } else {
-                            var656 = false;
-                        }
+                        var var656: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var646 >= 0 ? hxd.Key.isDown(var646) : false);
                         var var669: Bool;
                         if (!var656) {
                             var var660: Int;
@@ -541,12 +471,7 @@ class FlaskGoggles extends en.Interactive {
                                         } else {
                                             var743 = 0.0;
                                         }
-                                        var var748: Float;
-                                        if (var725 < 0.0) {
-                                            var748 = parentGc3.deadZone;
-                                        } else {
-                                            var748 = var725;
-                                        }
+                                        var var748: Float = (var725 < 0.0 ? parentGc3.deadZone : var725);
                                         var750 = (-var748 < var743 && var743 < var748 ? 0.0 : var743);
                                     } else {
                                         var750 = 0.0;
@@ -576,12 +501,7 @@ class FlaskGoggles extends en.Interactive {
                     parent12 = controller8.parent;
                     var var783: Int;
                     var783 = parent12.get_bindings().primary[30];
-                    var var793: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var783 >= 0) {
-                        var793 = hxd.Key.isDown(var783);
-                    } else {
-                        var793 = false;
-                    }
+                    var var793: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var783 >= 0 ? hxd.Key.isDown(var783) : false);
                     var var807: Bool;
                     if (!var793) {
                         var var797: Int;
@@ -613,12 +533,7 @@ class FlaskGoggles extends en.Interactive {
                         parent13 = controller8.parent;
                         var var853: Int;
                         var853 = parent13.get_bindings().primary[32];
-                        var var863: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0) {
-                            var863 = hxd.Key.isDown(var853);
-                        } else {
-                            var863 = false;
-                        }
+                        var var863: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0 ? hxd.Key.isDown(var853) : false);
                         var var877: Bool;
                         if (!var863) {
                             var var867: Int;
@@ -676,12 +591,7 @@ class FlaskGoggles extends en.Interactive {
                                         } else {
                                             var953 = 0.0;
                                         }
-                                        var var958: Float;
-                                        if (var933 < 0.0) {
-                                            var958 = parentGc4.deadZone;
-                                        } else {
-                                            var958 = var933;
-                                        }
+                                        var var958: Float = (var933 < 0.0 ? parentGc4.deadZone : var933);
                                         var960 = (-var958 < var953 && var953 < var958 ? 0.0 : var953);
                                     } else {
                                         var960 = 0.0;
@@ -707,12 +617,7 @@ class FlaskGoggles extends en.Interactive {
                 parent15 = controller9.parent;
                 var var994: Int;
                 var994 = parent15.get_bindings().primary[12];
-                var var1004: Bool;
-                if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var994 >= 0) {
-                    var1004 = hxd.Key.isDown(var994);
-                } else {
-                    var1004 = false;
-                }
+                var var1004: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var994 >= 0 ? hxd.Key.isDown(var994) : false);
                 var var1018: Bool;
                 if (!var1004) {
                     var var1008: Int;
@@ -744,12 +649,7 @@ class FlaskGoggles extends en.Interactive {
                     parent16 = controller9.parent;
                     var var1064: Int;
                     var1064 = parent16.get_bindings().primary[10];
-                    var var1074: Bool;
-                    if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1064 >= 0) {
-                        var1074 = hxd.Key.isDown(var1064);
-                    } else {
-                        var1074 = false;
-                    }
+                    var var1074: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1064 >= 0 ? hxd.Key.isDown(var1064) : false);
                     var var1088: Bool;
                     if (!var1074) {
                         var var1078: Int;
@@ -807,12 +707,7 @@ class FlaskGoggles extends en.Interactive {
                                     } else {
                                         var1164 = 0.0;
                                     }
-                                    var var1169: Float;
-                                    if (var1144 < 0.0) {
-                                        var1169 = parentGc5.deadZone;
-                                    } else {
-                                        var1169 = var1144;
-                                    }
+                                    var var1169: Float = (var1144 < 0.0 ? parentGc5.deadZone : var1144);
                                     var1172 = (-var1169 < var1164 && var1164 < var1169 ? 0.0 : var1164);
                                 } else {
                                     var1172 = 0.0;
@@ -837,12 +732,7 @@ class FlaskGoggles extends en.Interactive {
                 parent18 = controller6.parent;
                 var var1204: Int;
                 var1204 = parent18.get_bindings().primary[31];
-                var var1214: Bool;
-                if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1204 >= 0) {
-                    var1214 = hxd.Key.isDown(var1204);
-                } else {
-                    var1214 = false;
-                }
+                var var1214: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1204 >= 0 ? hxd.Key.isDown(var1204) : false);
                 var var1228: Bool;
                 if (!var1214) {
                     var var1218: Int;
@@ -874,12 +764,7 @@ class FlaskGoggles extends en.Interactive {
                     parent19 = controller6.parent;
                     var var1274: Int;
                     var1274 = parent19.get_bindings().primary[29];
-                    var var1284: Bool;
-                    if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1274 >= 0) {
-                        var1284 = hxd.Key.isDown(var1274);
-                    } else {
-                        var1284 = false;
-                    }
+                    var var1284: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1274 >= 0 ? hxd.Key.isDown(var1274) : false);
                     var var1297: Bool;
                     if (!var1284) {
                         var var1288: Int;
@@ -937,12 +822,7 @@ class FlaskGoggles extends en.Interactive {
                                     } else {
                                         var1371 = 0.0;
                                     }
-                                    var var1376: Float;
-                                    if (var1353 < 0.0) {
-                                        var1376 = parentGc6.deadZone;
-                                    } else {
-                                        var1376 = var1353;
-                                    }
+                                    var var1376: Float = (var1353 < 0.0 ? parentGc6.deadZone : var1353);
                                     var1377 = (-var1376 < var1371 && var1371 < var1376 ? 0.0 : var1371);
                                 } else {
                                     var1377 = 0.0;
@@ -972,12 +852,7 @@ class FlaskGoggles extends en.Interactive {
                     parent21 = controller7.parent;
                     var var1409: Int;
                     var1409 = parent21.get_bindings().primary[12];
-                    var var1419: Bool;
-                    if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var1409 >= 0) {
-                        var1419 = hxd.Key.isDown(var1409);
-                    } else {
-                        var1419 = false;
-                    }
+                    var var1419: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var1409 >= 0 ? hxd.Key.isDown(var1409) : false);
                     var var1433: Bool;
                     if (!var1419) {
                         var var1423: Int;
@@ -1009,12 +884,7 @@ class FlaskGoggles extends en.Interactive {
                         parent22 = controller7.parent;
                         var var1479: Int;
                         var1479 = parent22.get_bindings().primary[10];
-                        var var1489: Bool;
-                        if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1479 >= 0) {
-                            var1489 = hxd.Key.isDown(var1479);
-                        } else {
-                            var1489 = false;
-                        }
+                        var var1489: Bool = (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1479 >= 0 ? hxd.Key.isDown(var1479) : false);
                         var var1502: Bool;
                         if (!var1489) {
                             var var1493: Int;
@@ -1072,12 +942,7 @@ class FlaskGoggles extends en.Interactive {
                                         } else {
                                             var1576 = 0.0;
                                         }
-                                        var var1581: Float;
-                                        if (var1558 < 0.0) {
-                                            var1581 = parentGc7.deadZone;
-                                        } else {
-                                            var1581 = var1558;
-                                        }
+                                        var var1581: Float = (var1558 < 0.0 ? parentGc7.deadZone : var1558);
                                         var1583 = (-var1581 < var1576 && var1576 < var1581 ? 0.0 : var1576);
                                     } else {
                                         var1583 = 0.0;
@@ -1107,12 +972,7 @@ class FlaskGoggles extends en.Interactive {
                     parent24 = controller10.parent;
                     var var1617: Int;
                     var1617 = parent24.get_bindings().primary[31];
-                    var var1627: Bool;
-                    if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1617 >= 0) {
-                        var1627 = hxd.Key.isDown(var1617);
-                    } else {
-                        var1627 = false;
-                    }
+                    var var1627: Bool = (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1617 >= 0 ? hxd.Key.isDown(var1617) : false);
                     var var1641: Bool;
                     if (!var1627) {
                         var var1631: Int;
@@ -1144,12 +1004,7 @@ class FlaskGoggles extends en.Interactive {
                         parent25 = controller10.parent;
                         var var1687: Int;
                         var1687 = parent25.get_bindings().primary[29];
-                        var var1697: Bool;
-                        if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var1687 >= 0) {
-                            var1697 = hxd.Key.isDown(var1687);
-                        } else {
-                            var1697 = false;
-                        }
+                        var var1697: Bool = (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var1687 >= 0 ? hxd.Key.isDown(var1687) : false);
                         var var1711: Bool;
                         if (!var1697) {
                             var var1701: Int;
@@ -1207,12 +1062,7 @@ class FlaskGoggles extends en.Interactive {
                                         } else {
                                             var1787 = 0.0;
                                         }
-                                        var var1792: Float;
-                                        if (var1767 < 0.0) {
-                                            var1792 = parentGc8.deadZone;
-                                        } else {
-                                            var1792 = var1767;
-                                        }
+                                        var var1792: Float = (var1767 < 0.0 ? parentGc8.deadZone : var1767);
                                         var1794 = (-var1792 < var1787 && var1787 < var1792 ? 0.0 : var1787);
                                     } else {
                                         var1794 = 0.0;
@@ -1428,12 +1278,7 @@ class FlaskGoggles extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var35: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var36: (Void -> Float);
-        if (var35 == null) {
-            var36 = null;
-        } else {
-            var36 = () -> cast(var35(), Float);
-        }
+        var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
         var var37: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var38: ((Float) -> Void);
         var38 = var37;
@@ -1452,12 +1297,7 @@ class FlaskGoggles extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var17: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var18: (Void -> Float);
-        if (var17 == null) {
-            var18 = null;
-        } else {
-            var18 = () -> cast(var17(), Float);
-        }
+        var var18: (Void -> Float) = (var17 == null ? null : () -> cast(var17(), Float));
         var var19: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var20: ((Float) -> Void);
         var20 = var19;

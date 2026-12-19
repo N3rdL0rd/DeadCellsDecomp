@@ -269,12 +269,7 @@ class LeaderboardPanel extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var var73: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var73 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var73 = hxd.Window.getInstance().get_width();
-        }
+        var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var74: Float = var73 * 0.4;
         var wid: Int = Std.int(var74);
         var wasInvisible: Bool = true;
@@ -370,12 +365,7 @@ class LeaderboardPanel extends Process {
         var outerWid: Int = this.mainFlow.get_outerWidth();
         var outerHei: Int = this.mainFlow.get_outerHeight();
         var mainFlow2: FlowBox = this.mainFlow;
-        var var224: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var224 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var224 = hxd.Window.getInstance().get_height();
-        }
+        var var224: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow2.posChanged = true;
         mainFlow2.x = 0.0;
         mainFlow2.posChanged = true;
@@ -383,20 +373,10 @@ class LeaderboardPanel extends Process {
         var root3: h2d.Layers = this.root;
         var var254: Float;
         if (this.visible) {
-            var var242: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var242 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var242 = hxd.Window.getInstance().get_width();
-            }
+            var var242: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var254 = var242 - this.mainFlow.get_outerWidth() + Std.int(this.get_pixelScale() * 8.0);
         } else {
-            var var259: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var259 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var259 = hxd.Window.getInstance().get_width();
-            }
+            var var259: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var254 = var259;
         }
         root3.posChanged = true;
@@ -425,12 +405,7 @@ class LeaderboardPanel extends Process {
                 if (!parent3.padIsDown(parent3.get_bindings().padA[26]) && !parent3.padIsDown(parent3.get_bindings().padB[26]) && !parent3.padIsDown(parent3.get_bindings().padC[26])) {
                     var var119: Int;
                     var119 = parent3.get_bindings().primary[26];
-                    var var127: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0) {
-                        var127 = hxd.Key.isDown(var119);
-                    } else {
-                        var127 = false;
-                    }
+                    var var127: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0 ? hxd.Key.isDown(var119) : false);
                     var var20: Bool;
                     if (!var127) {
                         var var131: Int;
@@ -446,12 +421,7 @@ class LeaderboardPanel extends Process {
                     if (!var20) {
                         var var143: Int;
                         var143 = parent3.get_bindings().third[26];
-                        var var22: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var143 >= 0) {
-                            var22 = hxd.Key.isDown(var143);
-                        } else {
-                            var22 = false;
-                        }
+                        var var22: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var143 >= 0 ? hxd.Key.isDown(var143) : false);
                         var153 = var22;
                     } else {
                         var153 = true;
@@ -478,12 +448,7 @@ class LeaderboardPanel extends Process {
                     parent4 = controller3.parent;
                     var var178: Int;
                     var178 = parent4.get_bindings().primary[31];
-                    var var187: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var178 >= 0) {
-                        var187 = hxd.Key.isDown(var178);
-                    } else {
-                        var187 = false;
-                    }
+                    var var187: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var178 >= 0 ? hxd.Key.isDown(var178) : false);
                     var var200: Bool;
                     if (!var187) {
                         var var191: Int;
@@ -515,12 +480,7 @@ class LeaderboardPanel extends Process {
                         parent2 = controller3.parent;
                         var var243: Int;
                         var243 = parent2.get_bindings().primary[29];
-                        var var253: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var243 >= 0) {
-                            var253 = hxd.Key.isDown(var243);
-                        } else {
-                            var253 = false;
-                        }
+                        var var253: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var243 >= 0 ? hxd.Key.isDown(var243) : false);
                         var var35: Bool;
                         if (!var253) {
                             var var257: Int;
@@ -578,12 +538,7 @@ class LeaderboardPanel extends Process {
                                         } else {
                                             var330 = 0.0;
                                         }
-                                        var var335: Float;
-                                        if (var317 < 0.0) {
-                                            var335 = parentGc.deadZone;
-                                        } else {
-                                            var335 = var317;
-                                        }
+                                        var var335: Float = (var317 < 0.0 ? parentGc.deadZone : var317);
                                         var336 = (-var335 < var330 && var330 < var335 ? 0.0 : var330);
                                     } else {
                                         var336 = 0.0;
@@ -618,12 +573,7 @@ class LeaderboardPanel extends Process {
                 if (!parent6.padIsDown(parent6.get_bindings().padA[27]) && !parent6.padIsDown(parent6.get_bindings().padB[27]) && !parent6.padIsDown(parent6.get_bindings().padC[27])) {
                     var var488: Int;
                     var488 = parent6.get_bindings().primary[27];
-                    var var498: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var488 >= 0) {
-                        var498 = hxd.Key.isDown(var488);
-                    } else {
-                        var498 = false;
-                    }
+                    var var498: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var488 >= 0 ? hxd.Key.isDown(var488) : false);
                     var var512: Bool;
                     if (!var498) {
                         var var502: Int;
@@ -639,12 +589,7 @@ class LeaderboardPanel extends Process {
                     if (!var512) {
                         var var516: Int;
                         var516 = parent6.get_bindings().third[27];
-                        var var526: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0) {
-                            var526 = hxd.Key.isDown(var516);
-                        } else {
-                            var526 = false;
-                        }
+                        var var526: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0 ? hxd.Key.isDown(var516) : false);
                         var527 = var526;
                     } else {
                         var527 = true;
@@ -671,12 +616,7 @@ class LeaderboardPanel extends Process {
                     parent7 = controller4.parent;
                     var var559: Int;
                     var559 = parent7.get_bindings().primary[31];
-                    var var569: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0) {
-                        var569 = hxd.Key.isDown(var559);
-                    } else {
-                        var569 = false;
-                    }
+                    var var569: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0 ? hxd.Key.isDown(var559) : false);
                     var var583: Bool;
                     if (!var569) {
                         var var573: Int;
@@ -708,12 +648,7 @@ class LeaderboardPanel extends Process {
                         parent8 = controller4.parent;
                         var var629: Int;
                         var629 = parent8.get_bindings().primary[29];
-                        var var639: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var629 >= 0) {
-                            var639 = hxd.Key.isDown(var629);
-                        } else {
-                            var639 = false;
-                        }
+                        var var639: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var629 >= 0 ? hxd.Key.isDown(var629) : false);
                         var var62: Bool;
                         if (!var639) {
                             var var643: Int;
@@ -771,12 +706,7 @@ class LeaderboardPanel extends Process {
                                         } else {
                                             var726 = 0.0;
                                         }
-                                        var var731: Float;
-                                        if (var707 < 0.0) {
-                                            var731 = parentGc2.deadZone;
-                                        } else {
-                                            var731 = var707;
-                                        }
+                                        var var731: Float = (var707 < 0.0 ? parentGc2.deadZone : var707);
                                         var734 = (-var731 < var726 && var726 < var731 ? 0.0 : var726);
                                     } else {
                                         var734 = 0.0;
@@ -811,12 +741,7 @@ class LeaderboardPanel extends Process {
                 if (!parent10.padIsDown(parent10.get_bindings().padA[27]) && !parent10.padIsDown(parent10.get_bindings().padB[27]) && !parent10.padIsDown(parent10.get_bindings().padC[27])) {
                     var var898: Int;
                     var898 = parent10.get_bindings().primary[27];
-                    var var908: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var898 >= 0) {
-                        var908 = hxd.Key.isDown(var898);
-                    } else {
-                        var908 = false;
-                    }
+                    var var908: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var898 >= 0 ? hxd.Key.isDown(var898) : false);
                     var var922: Bool;
                     if (!var908) {
                         var var912: Int;
@@ -832,12 +757,7 @@ class LeaderboardPanel extends Process {
                     if (!var922) {
                         var var926: Int;
                         var926 = parent10.get_bindings().third[27];
-                        var var936: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var926 >= 0) {
-                            var936 = hxd.Key.isDown(var926);
-                        } else {
-                            var936 = false;
-                        }
+                        var var936: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var926 >= 0 ? hxd.Key.isDown(var926) : false);
                         var937 = var936;
                     } else {
                         var937 = true;
@@ -859,12 +779,7 @@ class LeaderboardPanel extends Process {
                     if (!parent11.padIsDown(parent11.get_bindings().padA[26]) && !parent11.padIsDown(parent11.get_bindings().padB[26]) && !parent11.padIsDown(parent11.get_bindings().padC[26])) {
                         var var981: Int;
                         var981 = parent11.get_bindings().primary[26];
-                        var var991: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var981 >= 0) {
-                            var991 = hxd.Key.isDown(var981);
-                        } else {
-                            var991 = false;
-                        }
+                        var var991: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var981 >= 0 ? hxd.Key.isDown(var981) : false);
                         var var1005: Bool;
                         if (!var991) {
                             var var995: Int;
@@ -880,12 +795,7 @@ class LeaderboardPanel extends Process {
                         if (!var1005) {
                             var var1009: Int;
                             var1009 = parent11.get_bindings().third[26];
-                            var var1019: Bool;
-                            if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1009 >= 0) {
-                                var1019 = hxd.Key.isDown(var1009);
-                            } else {
-                                var1019 = false;
-                            }
+                            var var1019: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1009 >= 0 ? hxd.Key.isDown(var1009) : false);
                             var1020 = var1019;
                         } else {
                             var1020 = true;
@@ -916,12 +826,7 @@ class LeaderboardPanel extends Process {
                     parent12 = controller11.parent;
                     var var1056: Int;
                     var1056 = parent12.get_bindings().primary[31];
-                    var var1066: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1056 >= 0) {
-                        var1066 = hxd.Key.isDown(var1056);
-                    } else {
-                        var1066 = false;
-                    }
+                    var var1066: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1056 >= 0 ? hxd.Key.isDown(var1056) : false);
                     var var1080: Bool;
                     if (!var1066) {
                         var var1070: Int;
@@ -953,12 +858,7 @@ class LeaderboardPanel extends Process {
                         parent13 = controller11.parent;
                         var var1125: Int;
                         var1125 = parent13.get_bindings().primary[29];
-                        var var1135: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1125 >= 0) {
-                            var1135 = hxd.Key.isDown(var1125);
-                        } else {
-                            var1135 = false;
-                        }
+                        var var1135: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1125 >= 0 ? hxd.Key.isDown(var1125) : false);
                         var var67: Bool;
                         if (!var1135) {
                             var var1139: Int;
@@ -1016,12 +916,7 @@ class LeaderboardPanel extends Process {
                                         } else {
                                             var1222 = 0.0;
                                         }
-                                        var var1227: Float;
-                                        if (var1203 < 0.0) {
-                                            var1227 = parentGc3.deadZone;
-                                        } else {
-                                            var1227 = var1203;
-                                        }
+                                        var var1227: Float = (var1203 < 0.0 ? parentGc3.deadZone : var1203);
                                         var1230 = (-var1227 < var1222 && var1222 < var1227 ? 0.0 : var1222);
                                     } else {
                                         var1230 = 0.0;
@@ -1064,12 +959,7 @@ class LeaderboardPanel extends Process {
                 if (!parent15.padIsPressed(parent15.get_bindings().padA[20]) && !parent15.padIsPressed(parent15.get_bindings().padB[20]) && !parent15.padIsPressed(parent15.get_bindings().padC[20])) {
                     var var1293: Int;
                     var1293 = parent15.get_bindings().primary[20];
-                    var var1303: Bool;
-                    if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1293 >= 0) {
-                        var1303 = hxd.Key.isPressed(var1293);
-                    } else {
-                        var1303 = false;
-                    }
+                    var var1303: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1293 >= 0 ? hxd.Key.isPressed(var1293) : false);
                     var var1317: Bool;
                     if (!var1303) {
                         var var1307: Int;
@@ -1085,12 +975,7 @@ class LeaderboardPanel extends Process {
                     if (!var1317) {
                         var var1321: Int;
                         var1321 = parent15.get_bindings().third[20];
-                        var var1331: Bool;
-                        if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1321 >= 0) {
-                            var1331 = hxd.Key.isPressed(var1321);
-                        } else {
-                            var1331 = false;
-                        }
+                        var var1331: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1321 >= 0 ? hxd.Key.isPressed(var1321) : false);
                         var1332 = var1331;
                     } else {
                         var1332 = true;
@@ -1113,12 +998,7 @@ class LeaderboardPanel extends Process {
                 if (!parent16.padIsPressed(parent16.get_bindings().padA[21]) && !parent16.padIsPressed(parent16.get_bindings().padB[21]) && !parent16.padIsPressed(parent16.get_bindings().padC[21])) {
                     var var1378: Int;
                     var1378 = parent16.get_bindings().primary[21];
-                    var var1388: Bool;
-                    if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1378 >= 0) {
-                        var1388 = hxd.Key.isPressed(var1378);
-                    } else {
-                        var1388 = false;
-                    }
+                    var var1388: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1378 >= 0 ? hxd.Key.isPressed(var1378) : false);
                     var var1402: Bool;
                     if (!var1388) {
                         var var1392: Int;
@@ -1134,12 +1014,7 @@ class LeaderboardPanel extends Process {
                     if (!var1402) {
                         var var1406: Int;
                         var1406 = parent16.get_bindings().third[21];
-                        var var1416: Bool;
-                        if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1406 >= 0) {
-                            var1416 = hxd.Key.isPressed(var1406);
-                        } else {
-                            var1416 = false;
-                        }
+                        var var1416: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1406 >= 0 ? hxd.Key.isPressed(var1406) : false);
                         var1417 = var1416;
                     } else {
                         var1417 = true;
@@ -1161,12 +1036,7 @@ class LeaderboardPanel extends Process {
                 if (!parent17.padIsPressed(parent17.get_bindings().padA[22]) && !parent17.padIsPressed(parent17.get_bindings().padB[22]) && !parent17.padIsPressed(parent17.get_bindings().padC[22])) {
                     var var1462: Int;
                     var1462 = parent17.get_bindings().primary[22];
-                    var var1472: Bool;
-                    if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1462 >= 0) {
-                        var1472 = hxd.Key.isPressed(var1462);
-                    } else {
-                        var1472 = false;
-                    }
+                    var var1472: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1462 >= 0 ? hxd.Key.isPressed(var1462) : false);
                     var var1486: Bool;
                     if (!var1472) {
                         var var1476: Int;
@@ -1182,12 +1052,7 @@ class LeaderboardPanel extends Process {
                     if (!var1486) {
                         var var1490: Int;
                         var1490 = parent17.get_bindings().third[22];
-                        var var75: Bool;
-                        if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1490 >= 0) {
-                            var75 = hxd.Key.isPressed(var1490);
-                        } else {
-                            var75 = false;
-                        }
+                        var var75: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1490 >= 0 ? hxd.Key.isPressed(var1490) : false);
                         var1500 = var75;
                     } else {
                         var1500 = true;
@@ -1210,12 +1075,7 @@ class LeaderboardPanel extends Process {
                 if (!parent18.padIsPressed(parent18.get_bindings().padA[23]) && !parent18.padIsPressed(parent18.get_bindings().padB[23]) && !parent18.padIsPressed(parent18.get_bindings().padC[23])) {
                     var var1548: Int;
                     var1548 = parent18.get_bindings().primary[23];
-                    var var1558: Bool;
-                    if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1548 >= 0) {
-                        var1558 = hxd.Key.isPressed(var1548);
-                    } else {
-                        var1558 = false;
-                    }
+                    var var1558: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1548 >= 0 ? hxd.Key.isPressed(var1548) : false);
                     var var1572: Bool;
                     if (!var1558) {
                         var var1562: Int;
@@ -1231,12 +1091,7 @@ class LeaderboardPanel extends Process {
                     if (!var1572) {
                         var var1576: Int;
                         var1576 = parent18.get_bindings().third[23];
-                        var var76: Bool;
-                        if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1576 >= 0) {
-                            var76 = hxd.Key.isPressed(var1576);
-                        } else {
-                            var76 = false;
-                        }
+                        var var76: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1576 >= 0 ? hxd.Key.isPressed(var1576) : false);
                         var1586 = var76;
                     } else {
                         var1586 = true;
@@ -1290,20 +1145,10 @@ class LeaderboardPanel extends Process {
         scrollerHnd3.y = y2 + var1641;
         var target: Int;
         if (this.visible) {
-            var var1669: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var1669 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var1669 = hxd.Window.getInstance().get_width();
-            }
+            var var1669: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             target = var1669 - this.mainFlow.get_outerWidth() + Std.int(this.get_pixelScale() * 8.0);
         } else {
-            var var1682: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var1682 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var1682 = hxd.Window.getInstance().get_width();
-            }
+            var var1682: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             target = var1682;
         }
         var root2: h2d.Layers = this.root;

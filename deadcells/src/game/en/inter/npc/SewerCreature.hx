@@ -33,12 +33,7 @@ class SewerCreature extends en.inter.Npc {
         if (this._level == null) {
             var6 = null;
         } else {
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
+            var var10: LevelMap = (this._level == null ? null : this._level.map);
             var6 = var10.getRoomAt(this.cx, this.cy);
         }
         var x2: Int = var6.x;
@@ -46,12 +41,7 @@ class SewerCreature extends en.inter.Npc {
         if (this._level == null) {
             var24 = null;
         } else {
-            var var26: LevelMap;
-            if (this._level == null) {
-                var26 = null;
-            } else {
-                var26 = this._level.map;
-            }
+            var var26: LevelMap = (this._level == null ? null : this._level.map);
             var24 = var26.getRoomAt(this.cx, this.cy);
         }
         var var30: Int = x2 + var24.getEnter().cx;
@@ -157,12 +147,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function doQuickSay(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var3.story.getNpcProgress(this.npcId), Int);
         if (this.isPresent) {
             if (this.progress == 1) {
@@ -185,12 +170,7 @@ class SewerCreature extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var24: Float;
-                        if (get2 == null) {
-                            var24 = 0.0;
-                        } else {
-                            var24 = get2.frames;
-                        }
+                        var var24: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var24 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -217,12 +197,7 @@ class SewerCreature extends en.inter.Npc {
                             cd5 = this.cd;
                             var get4: tool.Cooldown.CdInst;
                             get4 = this.cd.fastCheck.get(226492416);
-                            var var128: Float;
-                            if (get4 == null) {
-                                var128 = 0.0;
-                            } else {
-                                var128 = get4.frames;
-                            }
+                            var var128: Float = (get4 == null ? 0.0 : get4.frames);
                             cd4._setF(226492416, var128 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -232,12 +207,7 @@ class SewerCreature extends en.inter.Npc {
             }
         } else {
             var h2: en.Hero = this.h;
-            var var169: String;
-            if (this.talkDone) {
-                var169 = GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null);
-            } else {
-                var169 = GetText.inlineL113(Lang.t, "Il n'y a personne...", null);
-            }
+            var var169: String = (this.talkDone ? GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null) : GetText.inlineL113(Lang.t, "Il n'y a personne...", null));
             if (h2.life > 0 && !h2.destroyed) {
                 h2.say(var169, null, null, null);
                 if (h2.lastSay != null) {
@@ -247,12 +217,7 @@ class SewerCreature extends en.inter.Npc {
                     cd7 = h2.cd;
                     var get6: tool.Cooldown.CdInst;
                     get6 = h2.cd.fastCheck.get(226492416);
-                    var var188: Float;
-                    if (get6 == null) {
-                        var188 = 0.0;
-                    } else {
-                        var188 = get6.frames;
-                    }
+                    var var188: Float = (get6 == null ? 0.0 : get6.frames);
                     cd6._setF(226492416, var188 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
                     h2.lastSay.hideBg();
                     h2.lastSay.tf.set_textColor(16777215);
@@ -334,12 +299,7 @@ class SewerCreature extends en.inter.Npc {
             } else {
                 var h2: en.Hero;
                 h2 = this.h;
-                var var134: String;
-                if (this.willShow) {
-                    var134 = GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null);
-                } else {
-                    var134 = GetText.inlineL113(Lang.t, "Il n'y a personne...", null);
-                }
+                var var134: String = (this.willShow ? GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null) : GetText.inlineL113(Lang.t, "Il n'y a personne...", null));
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(var134, null, null, null);
                     if (h2.lastSay != null) {
@@ -349,12 +309,7 @@ class SewerCreature extends en.inter.Npc {
                         cd5 = h2.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = h2.cd.fastCheck.get(226492416);
-                        var var25: Float;
-                        if (get4 == null) {
-                            var25 = 0.0;
-                        } else {
-                            var25 = get4.frames;
-                        }
+                        var var25: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var25 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
@@ -370,19 +325,9 @@ class SewerCreature extends en.inter.Npc {
         var var21: Bool;
         if (h.collisionMode != CollisionMode.Ladder && h.collisionMode != CollisionMode.WallGrab) {
             if (h._level != null) {
-                var var5: LevelMap;
-                if (h._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = h._level.map;
-                }
+                var var5: LevelMap = (h._level == null ? null : h._level.map);
                 if (var5 != null) {
-                    var var32: LevelMap;
-                    if (h._level == null) {
-                        var32 = null;
-                    } else {
-                        var32 = h._level.map;
-                    }
+                    var var32: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx: Int;
                     hCx = h.cx;
                     var var34: Int;
@@ -393,12 +338,7 @@ class SewerCreature extends en.inter.Npc {
                     if (hCx < 0 || hCx >= var32.wid || var34 < 0 || var34 >= var32.hei || var32.collisions[hCx + var34 * var32.wid] & 1 != 0) {
                         var hYr: Float;
                         hYr = h.yr;
-                        var var11: LevelMap;
-                        if (h._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = h._level.map;
-                        }
+                        var var11: LevelMap = (h._level == null ? null : h._level.map);
                         var groundYr: Float;
                         groundYr = var11.getGroundYr(h.cx, h.cy, h.xr, h.yr);
                         if (hYr >= groundYr && h.dy == 0.0) {
@@ -869,19 +809,9 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function angryRandomPhrase(): Void {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
+        var var2: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var2.story;
-        var var6: Null<Int>;
-        if (story2.counters.exists("hasTeleportKeyBeforeNPC")) {
-            var6 = story2.counters.get("hasTeleportKeyBeforeNPC");
-        } else {
-            var6 = 0;
-        }
+        var var6: Null<Int> = (story2.counters.exists("hasTeleportKeyBeforeNPC") ? story2.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (var6 == 1) {
             if (Std.random(2) == 0) {
                 super.say(GetText.inlineL113(Lang.t, "DONNE MOI LA RUNE !", null), null, null, null);
@@ -904,19 +834,9 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function angryRandomEndPhrase(): Void {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
+        var var2: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var2.story;
-        var var6: Null<Int>;
-        if (story2.counters.exists("hasTeleportKeyBeforeNPC")) {
-            var6 = story2.counters.get("hasTeleportKeyBeforeNPC");
-        } else {
-            var6 = 0;
-        }
+        var var6: Null<Int> = (story2.counters.exists("hasTeleportKeyBeforeNPC") ? story2.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (var6 == 1) {
             if (Std.random(2) == 0) {
                 super.say(GetText.inlineL113(Lang.t, "Je VEUX ma rune !", null), null, null, null);
@@ -937,12 +857,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function onEndCinematic(gc: GameCinematic): Void {
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         var4.story.incNpcProgress(this.npcId);
         this.h.spr.get_anim().stopWithStateAnims();
         super.closeAllSays();

@@ -672,12 +672,7 @@ class RichterPause extends Pause {
         this.onResize();
         var tw2: Tweenie = this.tw;
         var var104: (Void -> Dynamic) = () -> this.root.alpha;
-        var var105: (Void -> Float);
-        if (var104 == null) {
-            var105 = null;
-        } else {
-            var105 = () -> cast(var104(), Float);
-        }
+        var var105: (Void -> Float) = (var104 == null ? null : () -> cast(var104(), Float));
         var var106: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
         var var107: ((Float) -> Void);
         var107 = var106;
@@ -724,12 +719,7 @@ class RichterPause extends Pause {
         this.bg.onResize();
         this.title.onResize();
         var title3: Text = this.title;
-        var var98: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var98 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var98 = hxd.Window.getInstance().get_width();
-        }
+        var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var105: Int = Std.int(var98 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
@@ -742,12 +732,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + var16;
         }
         var process2: Process = bg5.process;
-        var var115: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var115 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var115 = hxd.Window.getInstance().get_height();
-        }
+        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
         var var121: Float = title5.get_textHeight() * title5.scaleY;
         var var129: Float = cast(v02, Float) * 0.01 * var115 - Std.int(var121);
@@ -758,19 +743,9 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + "pa_paddingLeftRight";
         }
         var padH: Float = cast(v07, Float) * this.get_pixelScale();
-        var var148: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var148 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var148 = hxd.Window.getInstance().get_width();
-        }
+        var var148: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var itemDescWid: Float = var148 * 0.4;
-        var var156: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var156 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var156 = hxd.Window.getInstance().get_height();
-        }
+        var var156: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg6: BG = this.bg;
         var var160: String = (bg6.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
         var v03: Null<Float> = (cast Data.gui.byId.get(var160) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -778,12 +753,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + var160;
         }
         var process6: Process = bg6.process;
-        var var172: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var172 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var172 = hxd.Window.getInstance().get_height();
-        }
+        var var172: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg2: BG = this.bg;
         var var175: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v04: Null<Float> = (cast Data.gui.byId.get(var175) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -793,31 +763,16 @@ class RichterPause extends Pause {
         var process3: Process = bg2.process;
         var var184: Float = var156 - cast(v03, Float) * 0.01 * var172;
         var var15: Float = cast(v04, Float) * 0.01;
-        var var189: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var189 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var189 = hxd.Window.getInstance().get_height();
-        }
+        var var189: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var15 *= var189;
         var itemDescHei: Float = (var184 - var15) * 0.6;
         this.weapon.onResize(itemDescWid, itemDescHei);
         var weapon2: NewItemDesc = this.weapon;
-        var var199: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var199 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var199 = hxd.Window.getInstance().get_width();
-        }
+        var var199: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         weapon2.posChanged = true;
         weapon2.x = (var199 - this.weapon.wid * 2 - padH) * 0.5;
         var weapon3: NewItemDesc = this.weapon;
-        var var209: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var209 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var209 = hxd.Window.getInstance().get_height();
-        }
+        var var209: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         weapon3.posChanged = true;
         weapon3.y = (var209 - this.weapon.hei) * 0.5;
         this.skill.onResize(itemDescWid, itemDescHei);
@@ -854,12 +809,7 @@ class RichterPause extends Pause {
             }
             var t2: Text;
             t2 = var53.t;
-            var var279: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var279 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var279 = hxd.Window.getInstance().get_width();
-            }
+            var var279: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var290: Float;
             var290 = (var279 - var245 - this.botMenu.paddingLeft * 2) / this.options.length;
             var var291: Int;
@@ -893,21 +843,11 @@ class RichterPause extends Pause {
         }
         var process4: Process = bg3.process;
         var var329: Float = cast(v05, Float) * 0.01;
-        var var334: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var334 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var334 = hxd.Window.getInstance().get_height();
-        }
+        var var334: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu4.set_minHeight(botMenu3.set_maxHeight(Std.int(var329 * var334)));
         this.botMenu.reflow();
         var botMenu5: h2d.Flow = this.botMenu;
-        var var347: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var347 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var347 = hxd.Window.getInstance().get_height();
-        }
+        var var347: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg4: BG = this.bg;
         var var350: String = (bg4.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = (cast Data.gui.byId.get(var350) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -915,12 +855,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + var350;
         }
         var process5: Process = bg4.process;
-        var var361: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var361 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var361 = hxd.Window.getInstance().get_height();
-        }
+        var var361: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu5.posChanged = true;
         botMenu5.y = var347 - cast(v06, Float) * 0.01 * var361;
         var selection2: HSprite = this.selection;
@@ -1023,12 +958,7 @@ class RichterPause extends Pause {
                     if (!parent3.padIsDown(parent3.get_bindings().padA[13]) && !parent3.padIsDown(parent3.get_bindings().padB[13]) && !parent3.padIsDown(parent3.get_bindings().padC[13])) {
                         var var145: Int;
                         var145 = parent3.get_bindings().primary[13];
-                        var var153: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var145 >= 0) {
-                            var153 = hxd.Key.isDown(var145);
-                        } else {
-                            var153 = false;
-                        }
+                        var var153: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var145 >= 0 ? hxd.Key.isDown(var145) : false);
                         var var23: Bool;
                         if (!var153) {
                             var var157: Int;
@@ -1044,12 +974,7 @@ class RichterPause extends Pause {
                         if (!var23) {
                             var var169: Int;
                             var169 = parent3.get_bindings().third[13];
-                            var var25: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0) {
-                                var25 = hxd.Key.isDown(var169);
-                            } else {
-                                var25 = false;
-                            }
+                            var var25: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0 ? hxd.Key.isDown(var169) : false);
                             var179 = var25;
                         } else {
                             var179 = true;
@@ -1072,12 +997,7 @@ class RichterPause extends Pause {
                     if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
                         var var248: Int;
                         var248 = parent4.get_bindings().primary[13];
-                        var var258: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var248 >= 0) {
-                            var258 = hxd.Key.isPressed(var248);
-                        } else {
-                            var258 = false;
-                        }
+                        var var258: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var248 >= 0 ? hxd.Key.isPressed(var248) : false);
                         var var272: Bool;
                         if (!var258) {
                             var var262: Int;
@@ -1093,12 +1013,7 @@ class RichterPause extends Pause {
                         if (!var272) {
                             var var276: Int;
                             var276 = parent4.get_bindings().third[13];
-                            var var26: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var276 >= 0) {
-                                var26 = hxd.Key.isPressed(var276);
-                            } else {
-                                var26 = false;
-                            }
+                            var var26: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var276 >= 0 ? hxd.Key.isPressed(var276) : false);
                             var286 = var26;
                         } else {
                             var286 = true;
@@ -1202,12 +1117,7 @@ class RichterPause extends Pause {
                     if (!parent5.padIsDown(parent5.get_bindings().padA[11]) && !parent5.padIsDown(parent5.get_bindings().padB[11]) && !parent5.padIsDown(parent5.get_bindings().padC[11])) {
                         var var604: Int;
                         var604 = parent5.get_bindings().primary[11];
-                        var var614: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var604 >= 0) {
-                            var614 = hxd.Key.isDown(var604);
-                        } else {
-                            var614 = false;
-                        }
+                        var var614: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var604 >= 0 ? hxd.Key.isDown(var604) : false);
                         var var628: Bool;
                         if (!var614) {
                             var var618: Int;
@@ -1223,12 +1133,7 @@ class RichterPause extends Pause {
                         if (!var628) {
                             var var632: Int;
                             var632 = parent5.get_bindings().third[11];
-                            var var642: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var632 >= 0) {
-                                var642 = hxd.Key.isDown(var632);
-                            } else {
-                                var642 = false;
-                            }
+                            var var642: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var632 >= 0 ? hxd.Key.isDown(var632) : false);
                             var643 = var642;
                         } else {
                             var643 = true;
@@ -1251,12 +1156,7 @@ class RichterPause extends Pause {
                     if (!parent6.padIsPressed(parent6.get_bindings().padA[11]) && !parent6.padIsPressed(parent6.get_bindings().padB[11]) && !parent6.padIsPressed(parent6.get_bindings().padC[11])) {
                         var var712: Int;
                         var712 = parent6.get_bindings().primary[11];
-                        var var722: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var712 >= 0) {
-                            var722 = hxd.Key.isPressed(var712);
-                        } else {
-                            var722 = false;
-                        }
+                        var var722: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var712 >= 0 ? hxd.Key.isPressed(var712) : false);
                         var var736: Bool;
                         if (!var722) {
                             var var726: Int;
@@ -1272,12 +1172,7 @@ class RichterPause extends Pause {
                         if (!var736) {
                             var var740: Int;
                             var740 = parent6.get_bindings().third[11];
-                            var var64: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var740 >= 0) {
-                                var64 = hxd.Key.isPressed(var740);
-                            } else {
-                                var64 = false;
-                            }
+                            var var64: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var740 >= 0 ? hxd.Key.isPressed(var740) : false);
                             var750 = var64;
                         } else {
                             var750 = true;
@@ -1378,12 +1273,7 @@ class RichterPause extends Pause {
                 if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
                     var var1103: Int;
                     var1103 = parent7.get_bindings().primary[12];
-                    var var1113: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1103 >= 0) {
-                        var1113 = hxd.Key.isDown(var1103);
-                    } else {
-                        var1113 = false;
-                    }
+                    var var1113: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1103 >= 0 ? hxd.Key.isDown(var1103) : false);
                     var var1127: Bool;
                     if (!var1113) {
                         var var1117: Int;
@@ -1399,12 +1289,7 @@ class RichterPause extends Pause {
                     if (!var1127) {
                         var var1131: Int;
                         var1131 = parent7.get_bindings().third[12];
-                        var var1141: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1131 >= 0) {
-                            var1141 = hxd.Key.isDown(var1131);
-                        } else {
-                            var1141 = false;
-                        }
+                        var var1141: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1131 >= 0 ? hxd.Key.isDown(var1131) : false);
                         var1142 = var1141;
                     } else {
                         var1142 = true;
@@ -1428,12 +1313,7 @@ class RichterPause extends Pause {
                     if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
                         var var1204: Int;
                         var1204 = parent8.get_bindings().primary[10];
-                        var var1214: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1204 >= 0) {
-                            var1214 = hxd.Key.isDown(var1204);
-                        } else {
-                            var1214 = false;
-                        }
+                        var var1214: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1204 >= 0 ? hxd.Key.isDown(var1204) : false);
                         var var1227: Bool;
                         if (!var1214) {
                             var var1218: Int;
@@ -1449,12 +1329,7 @@ class RichterPause extends Pause {
                         if (!var1227) {
                             var var1231: Int;
                             var1231 = parent8.get_bindings().third[10];
-                            var var67: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1231 >= 0) {
-                                var67 = hxd.Key.isDown(var1231);
-                            } else {
-                                var67 = false;
-                            }
+                            var var67: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1231 >= 0 ? hxd.Key.isDown(var1231) : false);
                             var1241 = var67;
                         } else {
                             var1241 = true;
@@ -1495,12 +1370,7 @@ class RichterPause extends Pause {
                 if (!parent9.padIsDown(parent9.get_bindings().padA[27]) && !parent9.padIsDown(parent9.get_bindings().padB[27]) && !parent9.padIsDown(parent9.get_bindings().padC[27])) {
                     var var1323: Int;
                     var1323 = parent9.get_bindings().primary[27];
-                    var var1333: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1323 >= 0) {
-                        var1333 = hxd.Key.isDown(var1323);
-                    } else {
-                        var1333 = false;
-                    }
+                    var var1333: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1323 >= 0 ? hxd.Key.isDown(var1323) : false);
                     var var1347: Bool;
                     if (!var1333) {
                         var var1337: Int;
@@ -1516,12 +1386,7 @@ class RichterPause extends Pause {
                     if (!var1347) {
                         var var1351: Int;
                         var1351 = parent9.get_bindings().third[27];
-                        var var69: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1351 >= 0) {
-                            var69 = hxd.Key.isDown(var1351);
-                        } else {
-                            var69 = false;
-                        }
+                        var var69: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1351 >= 0 ? hxd.Key.isDown(var1351) : false);
                         var1361 = var69;
                     } else {
                         var1361 = true;
@@ -1548,12 +1413,7 @@ class RichterPause extends Pause {
                     parent10 = controller3.parent;
                     var var1390: Int;
                     var1390 = parent10.get_bindings().primary[31];
-                    var var1399: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1390 >= 0) {
-                        var1399 = hxd.Key.isDown(var1390);
-                    } else {
-                        var1399 = false;
-                    }
+                    var var1399: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1390 >= 0 ? hxd.Key.isDown(var1390) : false);
                     var var1412: Bool;
                     if (!var1399) {
                         var var1403: Int;
@@ -1585,12 +1445,7 @@ class RichterPause extends Pause {
                         parent2 = controller3.parent;
                         var var1456: Int;
                         var1456 = parent2.get_bindings().primary[29];
-                        var var1466: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1456 >= 0) {
-                            var1466 = hxd.Key.isDown(var1456);
-                        } else {
-                            var1466 = false;
-                        }
+                        var var1466: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1456 >= 0 ? hxd.Key.isDown(var1456) : false);
                         var var77: Bool;
                         if (!var1466) {
                             var var1470: Int;
@@ -1648,12 +1503,7 @@ class RichterPause extends Pause {
                                         } else {
                                             var1546 = 0.0;
                                         }
-                                        var var1551: Float;
-                                        if (var1531 < 0.0) {
-                                            var1551 = parentGc.deadZone;
-                                        } else {
-                                            var1551 = var1531;
-                                        }
+                                        var var1551: Float = (var1531 < 0.0 ? parentGc.deadZone : var1531);
                                         var1552 = (-var1551 < var1546 && var1546 < var1551 ? 0.0 : var1546);
                                     } else {
                                         var1552 = 0.0;
@@ -1674,12 +1524,7 @@ class RichterPause extends Pause {
             if (var1558) {
                 var weapon2: NewItemDesc;
                 weapon2 = this.weapon;
-                var var1559: Bool;
-                if (weapon2.scrollableMask == null) {
-                    var1559 = false;
-                } else {
-                    var1559 = weapon2.scrollableContentHeight > weapon2.scrollableMask.height;
-                }
+                var var1559: Bool = (weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height);
                 if (var1559) {
                     var scrollableContent2: h2d.Layers;
                     scrollableContent2 = weapon2.scrollableContent;
@@ -1706,12 +1551,7 @@ class RichterPause extends Pause {
                 }
                 var skill2: NewItemDesc;
                 skill2 = this.skill;
-                var var1594: Bool;
-                if (skill2.scrollableMask == null) {
-                    var1594 = false;
-                } else {
-                    var1594 = skill2.scrollableContentHeight > skill2.scrollableMask.height;
-                }
+                var var1594: Bool = (skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height);
                 if (var1594) {
                     var scrollableContent5: h2d.Layers;
                     scrollableContent5 = skill2.scrollableContent;
@@ -1745,12 +1585,7 @@ class RichterPause extends Pause {
                 if (!parent12.padIsDown(parent12.get_bindings().padA[26]) && !parent12.padIsDown(parent12.get_bindings().padB[26]) && !parent12.padIsDown(parent12.get_bindings().padC[26])) {
                     var var1669: Int;
                     var1669 = parent12.get_bindings().primary[26];
-                    var var1679: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1669 >= 0) {
-                        var1679 = hxd.Key.isDown(var1669);
-                    } else {
-                        var1679 = false;
-                    }
+                    var var1679: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1669 >= 0 ? hxd.Key.isDown(var1669) : false);
                     var var1693: Bool;
                     if (!var1679) {
                         var var1683: Int;
@@ -1766,12 +1601,7 @@ class RichterPause extends Pause {
                     if (!var1693) {
                         var var1697: Int;
                         var1697 = parent12.get_bindings().third[26];
-                        var var1707: Bool;
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1697 >= 0) {
-                            var1707 = hxd.Key.isDown(var1697);
-                        } else {
-                            var1707 = false;
-                        }
+                        var var1707: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1697 >= 0 ? hxd.Key.isDown(var1697) : false);
                         var1708 = var1707;
                     } else {
                         var1708 = true;
@@ -1798,12 +1628,7 @@ class RichterPause extends Pause {
                     parent13 = controller4.parent;
                     var var1740: Int;
                     var1740 = parent13.get_bindings().primary[31];
-                    var var1750: Bool;
-                    if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1740 >= 0) {
-                        var1750 = hxd.Key.isDown(var1740);
-                    } else {
-                        var1750 = false;
-                    }
+                    var var1750: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1740 >= 0 ? hxd.Key.isDown(var1740) : false);
                     var var1764: Bool;
                     if (!var1750) {
                         var var1754: Int;
@@ -1835,12 +1660,7 @@ class RichterPause extends Pause {
                         parent14 = controller4.parent;
                         var var1810: Int;
                         var1810 = parent14.get_bindings().primary[29];
-                        var var1820: Bool;
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1810 >= 0) {
-                            var1820 = hxd.Key.isDown(var1810);
-                        } else {
-                            var1820 = false;
-                        }
+                        var var1820: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1810 >= 0 ? hxd.Key.isDown(var1810) : false);
                         var var92: Bool;
                         if (!var1820) {
                             var var1824: Int;
@@ -1898,12 +1718,7 @@ class RichterPause extends Pause {
                                         } else {
                                             var1907 = 0.0;
                                         }
-                                        var var1912: Float;
-                                        if (var1888 < 0.0) {
-                                            var1912 = parentGc2.deadZone;
-                                        } else {
-                                            var1912 = var1888;
-                                        }
+                                        var var1912: Float = (var1888 < 0.0 ? parentGc2.deadZone : var1888);
                                         var1915 = (-var1912 < var1907 && var1907 < var1912 ? 0.0 : var1907);
                                     } else {
                                         var1915 = 0.0;
@@ -1924,12 +1739,7 @@ class RichterPause extends Pause {
             if (var1921) {
                 var weapon3: NewItemDesc;
                 weapon3 = this.weapon;
-                var var1924: Bool;
-                if (weapon3.scrollableMask == null) {
-                    var1924 = false;
-                } else {
-                    var1924 = weapon3.scrollableContentHeight > weapon3.scrollableMask.height;
-                }
+                var var1924: Bool = (weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height);
                 if (var1924) {
                     var scrollableContent8: h2d.Layers;
                     scrollableContent8 = weapon3.scrollableContent;
@@ -1956,12 +1766,7 @@ class RichterPause extends Pause {
                 }
                 var skill3: NewItemDesc;
                 skill3 = this.skill;
-                var var1960: Bool;
-                if (skill3.scrollableMask == null) {
-                    var1960 = false;
-                } else {
-                    var1960 = skill3.scrollableContentHeight > skill3.scrollableMask.height;
-                }
+                var var1960: Bool = (skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height);
                 if (var1960) {
                     var scrollableContent11: h2d.Layers;
                     scrollableContent11 = skill3.scrollableContent;
@@ -1997,12 +1802,7 @@ class RichterPause extends Pause {
                 parent16 = controller14.parent;
                 var var2023: Int;
                 var2023 = parent16.get_bindings().primary[31];
-                var var2033: Bool;
-                if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2023 >= 0) {
-                    var2033 = hxd.Key.isDown(var2023);
-                } else {
-                    var2033 = false;
-                }
+                var var2033: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2023 >= 0 ? hxd.Key.isDown(var2023) : false);
                 var var2047: Bool;
                 if (!var2033) {
                     var var2037: Int;
@@ -2034,12 +1834,7 @@ class RichterPause extends Pause {
                     parent17 = controller14.parent;
                     var var2093: Int;
                     var2093 = parent17.get_bindings().primary[29];
-                    var var2103: Bool;
-                    if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var2093 >= 0) {
-                        var2103 = hxd.Key.isDown(var2093);
-                    } else {
-                        var2103 = false;
-                    }
+                    var var2103: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var2093 >= 0 ? hxd.Key.isDown(var2093) : false);
                     var var2117: Bool;
                     if (!var2103) {
                         var var2107: Int;
@@ -2097,12 +1892,7 @@ class RichterPause extends Pause {
                                     } else {
                                         var2192 = 0.0;
                                     }
-                                    var var2197: Float;
-                                    if (var2172 < 0.0) {
-                                        var2197 = parentGc3.deadZone;
-                                    } else {
-                                        var2197 = var2172;
-                                    }
+                                    var var2197: Float = (var2172 < 0.0 ? parentGc3.deadZone : var2172);
                                     var2200 = (-var2197 < var2192 && var2192 < var2197 ? 0.0 : var2192);
                                 } else {
                                     var2200 = 0.0;
@@ -2125,12 +1915,7 @@ class RichterPause extends Pause {
                 if (!parent19.padIsPressed(parent19.get_bindings().padA[14]) && !parent19.padIsPressed(parent19.get_bindings().padB[14]) && !parent19.padIsPressed(parent19.get_bindings().padC[14])) {
                     var var2245: Int;
                     var2245 = parent19.get_bindings().primary[14];
-                    var var2255: Bool;
-                    if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2245 >= 0) {
-                        var2255 = hxd.Key.isPressed(var2245);
-                    } else {
-                        var2255 = false;
-                    }
+                    var var2255: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2245 >= 0 ? hxd.Key.isPressed(var2245) : false);
                     var var2269: Bool;
                     if (!var2255) {
                         var var2259: Int;
@@ -2146,12 +1931,7 @@ class RichterPause extends Pause {
                     if (!var2269) {
                         var var2273: Int;
                         var2273 = parent19.get_bindings().third[14];
-                        var var2283: Bool;
-                        if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2273 >= 0) {
-                            var2283 = hxd.Key.isPressed(var2273);
-                        } else {
-                            var2283 = false;
-                        }
+                        var var2283: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2273 >= 0 ? hxd.Key.isPressed(var2273) : false);
                         var2284 = var2283;
                     } else {
                         var2284 = true;
@@ -2176,12 +1956,7 @@ class RichterPause extends Pause {
                         if (!parent20.padIsPressed(parent20.get_bindings().padA[16]) && !parent20.padIsPressed(parent20.get_bindings().padB[16]) && !parent20.padIsPressed(parent20.get_bindings().padC[16])) {
                             var var2345: Int;
                             var2345 = parent20.get_bindings().primary[16];
-                            var var2355: Bool;
-                            if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2345 >= 0) {
-                                var2355 = hxd.Key.isPressed(var2345);
-                            } else {
-                                var2355 = false;
-                            }
+                            var var2355: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2345 >= 0 ? hxd.Key.isPressed(var2345) : false);
                             var var2369: Bool;
                             if (!var2355) {
                                 var var2359: Int;
@@ -2197,12 +1972,7 @@ class RichterPause extends Pause {
                             if (!var2369) {
                                 var var2373: Int;
                                 var2373 = parent20.get_bindings().third[16];
-                                var var2383: Bool;
-                                if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2373 >= 0) {
-                                    var2383 = hxd.Key.isPressed(var2373);
-                                } else {
-                                    var2383 = false;
-                                }
+                                var var2383: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2373 >= 0 ? hxd.Key.isPressed(var2373) : false);
                                 var2384 = var2383;
                             } else {
                                 var2384 = true;
@@ -2226,12 +1996,7 @@ class RichterPause extends Pause {
                         if (!parent21.padIsPressed(parent21.get_bindings().padA[8]) && !parent21.padIsPressed(parent21.get_bindings().padB[8]) && !parent21.padIsPressed(parent21.get_bindings().padC[8])) {
                             var var2430: Int;
                             var2430 = parent21.get_bindings().primary[8];
-                            var var2440: Bool;
-                            if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2430 >= 0) {
-                                var2440 = hxd.Key.isPressed(var2430);
-                            } else {
-                                var2440 = false;
-                            }
+                            var var2440: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2430 >= 0 ? hxd.Key.isPressed(var2430) : false);
                             var var2454: Bool;
                             if (!var2440) {
                                 var var2444: Int;
@@ -2247,12 +2012,7 @@ class RichterPause extends Pause {
                             if (!var2454) {
                                 var var2458: Int;
                                 var2458 = parent21.get_bindings().third[8];
-                                var var2468: Bool;
-                                if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2458 >= 0) {
-                                    var2468 = hxd.Key.isPressed(var2458);
-                                } else {
-                                    var2468 = false;
-                                }
+                                var var2468: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2458 >= 0 ? hxd.Key.isPressed(var2458) : false);
                                 var2469 = var2468;
                             } else {
                                 var2469 = true;
@@ -2272,12 +2032,7 @@ class RichterPause extends Pause {
                     tw2 = this.tw;
                     var var99: (Void -> Dynamic);
                     var99 = () -> this.root.alpha;
-                    var var2483: (Void -> Float);
-                    if (var99 == null) {
-                        var2483 = null;
-                    } else {
-                        var2483 = () -> cast(var99(), Float);
-                    }
+                    var var2483: (Void -> Float) = (var99 == null ? null : () -> cast(var99(), Float));
                     var var100: ((Dynamic) -> Void);
                     var100 = (var1) -> this.root.alpha = cast(var1, Float);
                     var var101: ((Float) -> Void);

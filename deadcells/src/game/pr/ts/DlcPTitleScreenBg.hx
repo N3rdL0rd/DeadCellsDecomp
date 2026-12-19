@@ -267,12 +267,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         sb_bats3.posChanged = true;
         sb_bats3.y = this.wrapper.y;
         var sb_bats4: HSpriteBatch = this.sb_bats;
-        var var103: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var103 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var103 = hxd.Window.getInstance().get_width();
-        }
+        var var103: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var bg2: HSprite = this.bg;
         var var29: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
@@ -310,12 +305,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dx = var29.x;
         bg2.rawTile.dy = var29.y;
         var var179: Float = var103 / bg2.rawTile.width;
-        var var184: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var184 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var184 = hxd.Window.getInstance().get_height();
-        }
+        var var184: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg3: HSprite = this.bg;
         var var204: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
@@ -354,20 +344,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg3.rawTile.dy = var204.y;
         var var274: Float = var184 / bg3.rawTile.height;
         sb_bats4.posChanged = true;
-        var var276: Float;
-        if (var274 < var179) {
-            var276 = var179;
-        } else {
-            var276 = var274;
-        }
+        var var276: Float = (var274 < var179 ? var179 : var274);
         sb_bats4.scaleX = var276;
         var sb_bats5: HSpriteBatch = this.sb_bats;
-        var var282: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var282 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var282 = hxd.Window.getInstance().get_width();
-        }
+        var var282: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var bg4: HSprite = this.bg;
         var var304: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
@@ -405,12 +385,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg4.rawTile.dx = var304.x;
         bg4.rawTile.dy = var304.y;
         var var375: Float = var282 / bg4.rawTile.width;
-        var var380: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var380 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var380 = hxd.Window.getInstance().get_height();
-        }
+        var var380: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg5: HSprite = this.bg;
         var var402: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
@@ -449,12 +424,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg5.rawTile.dy = var402.y;
         var var473: Float = var380 / bg5.rawTile.height;
         sb_bats5.posChanged = true;
-        var var475: Float;
-        if (var473 < var375) {
-            var475 = var375;
-        } else {
-            var475 = var473;
-        }
+        var var475: Float = (var473 < var375 ? var375 : var473);
         sb_bats5.scaleY = var475;
         Main.ME.root.addChildAt(this.sb_bats, Const.ROOT_DP_MAIN);
         var titleLib3: SpriteLib = this.titleLib;
@@ -2085,12 +2055,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var var114: Float = var43 + bg2.rawTile.width;
         var var119: Float = -67.0 + Math.random() * 234.0;
         var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", 0.0, 0.0, null, null)), var114, var119, false, null, null);
-        var var125: Float;
-        if (this.gameOverVersion) {
-            var125 = 1.0;
-        } else {
-            var125 = 0.4 + Math.random() * 0.09999999999999998;
-        }
+        var var125: Float = (this.gameOverVersion ? 1.0 : 0.4 + Math.random() * 0.09999999999999998);
         p.setFadeS(var125, 0.6, 0.6);
         p.scaleX = 15.0 + Math.random() * 25.0;
         p.scaleY = 4.0 + Math.random() * 2.0;

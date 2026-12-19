@@ -361,27 +361,12 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         var hero2: en.Hero = this.hero;
         var spdComboKills2: Float = hero2.spdComboKills;
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero2.get_infos().props;
-        var var25: Float;
-        if (spdComboKills2 >= props2.speedComboMaxMobs) {
-            var25 = 1.0;
-        } else {
-            var25 = (hero2.spdComboKills >= hero2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-        }
+        var var25: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (hero2.spdComboKills >= hero2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
         if (var25 >= 0.5) {
             var propsSpeedComboDecayTime: Float = this.hero.get_infos().props.speedComboDecayTime;
-            var var11: Null<Int>;
-            if (this.hero.inventory.hasItem("P_SpeedBuff")) {
-                var11 = (cast Data.item.byId.get("P_SpeedBuff") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
-            } else {
-                var11 = 1;
-            }
+            var var11: Null<Int> = (this.hero.inventory.hasItem("P_SpeedBuff") ? (cast Data.item.byId.get("P_SpeedBuff") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count : 1);
             var var41: Float = propsSpeedComboDecayTime * cast(var11, Int);
-            var var53: Null<Int>;
-            if (this.hero.inventory.hasItem("ASP_GottaGoFast")) {
-                var53 = (cast Data.item.byId.get("ASP_GottaGoFast") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
-            } else {
-                var53 = 1;
-            }
+            var var53: Null<Int> = (this.hero.inventory.hasItem("ASP_GottaGoFast") ? (cast Data.item.byId.get("ASP_GottaGoFast") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count : 1);
             var duration: Float = var41 * cast(var53, Int);
             var speedBlade: tool.Cooldown.Weapon = super.findItemKindInMain("SpeedBlade");
             if (speedBlade != null) {
@@ -1307,12 +1292,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var821 = false;
                     } else {
-                        var var38: LevelMap;
-                        if (hero12._level == null) {
-                            var38 = null;
-                        } else {
-                            var38 = hero12._level.map;
-                        }
+                        var var38: LevelMap = (hero12._level == null ? null : hero12._level.map);
                         var e1Cx20: Int;
                         e1Cx20 = e1.cx;
                         var e1Cy20: Int;
@@ -1385,12 +1365,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             var52 = var861;
                             var var53: Int;
                             var53 = var874;
-                            var var877: LevelMap;
-                            if (hero12._level == null) {
-                                var877 = null;
-                            } else {
-                                var877 = hero12._level.map;
-                            }
+                            var var877: LevelMap = (hero12._level == null ? null : hero12._level.map);
                             var var46: LevelMap;
                             var var915: Array<Int>;
                             var var916: Int;
@@ -1472,12 +1447,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             }
                             var var61: Bool;
                             if (!var59) {
-                                var var963: LevelMap;
-                                if (hero12._level == null) {
-                                    var963 = null;
-                                } else {
-                                    var963 = hero12._level.map;
-                                }
+                                var var963: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                 var var965: Int;
                                 var965 = cast(null, Int);
                                 var wid7: Int;
@@ -1492,12 +1462,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     var var62: SpotFlags;
                                     var62 = var963.fastSpots[var968];
                                     if (var62 != null) {
-                                        var var976: Int;
-                                        if (var965 > 31) {
-                                            var976 = var62.high;
-                                        } else {
-                                            var976 = var62.low;
-                                        }
+                                        var var976: Int = (var965 > 31 ? var62.high : var62.low);
                                         var61 = var976 & 1 << var965 != 0;
                                     } else {
                                         var61 = false;
@@ -1508,12 +1473,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             }
                             var var1092: Bool;
                             if (var61) {
-                                var var982: LevelMap;
-                                if (hero12._level == null) {
-                                    var982 = null;
-                                } else {
-                                    var982 = hero12._level.map;
-                                }
+                                var var982: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                 var var57: LevelMap;
                                 var var1023: Array<Int>;
                                 var var1024: Int;
@@ -1595,12 +1555,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 }
                                 var var64: Bool;
                                 if (!var63) {
-                                    var var1073: LevelMap;
-                                    if (hero12._level == null) {
-                                        var1073 = null;
-                                    } else {
-                                        var1073 = hero12._level.map;
-                                    }
+                                    var var1073: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                     var var1075: Int;
                                     var1075 = cast(null, Int);
                                     var wid10: Int;
@@ -1615,12 +1570,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                         var var1083: SpotFlags;
                                         var1083 = var1073.fastSpots[var1078];
                                         if (var1083 != null) {
-                                            var var1087: Int;
-                                            if (var1075 > 31) {
-                                                var1087 = var1083.high;
-                                            } else {
-                                                var1087 = var1083.low;
-                                            }
+                                            var var1087: Int = (var1075 > 31 ? var1083.high : var1083.low);
                                             var64 = var1087 & 1 << var1075 != 0;
                                         } else {
                                             var64 = false;
@@ -1680,12 +1630,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     var var71: Int;
                                     var71 = var52 + 1;
                                     for (var1113 in var875...var71) {
-                                        var var1115: LevelMap;
-                                        if (hero12._level == null) {
-                                            var1115 = null;
-                                        } else {
-                                            var1115 = hero12._level.map;
-                                        }
+                                        var var1115: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                         var var1148: LevelMap;
                                         var var1154: Array<Int>;
                                         var var1155: Int;
@@ -1767,12 +1712,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                         }
                                         var var79: Bool;
                                         if (!var77) {
-                                            var var1202: LevelMap;
-                                            if (hero12._level == null) {
-                                                var1202 = null;
-                                            } else {
-                                                var1202 = hero12._level.map;
-                                            }
+                                            var var1202: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                             var var1204: Int;
                                             var1204 = cast(null, Int);
                                             var wid12: Int;
@@ -1787,12 +1727,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                 var var1212: SpotFlags;
                                                 var1212 = var1202.fastSpots[var1207];
                                                 if (var1212 != null) {
-                                                    var var1216: Int;
-                                                    if (var1204 > 31) {
-                                                        var1216 = var1212.high;
-                                                    } else {
-                                                        var1216 = var1212.low;
-                                                    }
+                                                    var var1216: Int = (var1204 > 31 ? var1212.high : var1212.low);
                                                     var79 = var1216 & 1 << var1204 != 0;
                                                 } else {
                                                     var79 = false;
@@ -1817,12 +1752,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                     var var1228: Int;
                                     var1228 = var52 + 1;
                                     for (var1229 in var875...var1228) {
-                                        var var1231: LevelMap;
-                                        if (hero12._level == null) {
-                                            var1231 = null;
-                                        } else {
-                                            var1231 = hero12._level.map;
-                                        }
+                                        var var1231: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                         var var1267: LevelMap;
                                         var var1273: Array<Int>;
                                         var var1274: Int;
@@ -1904,12 +1834,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                         }
                                         var var1332: Bool;
                                         if (!var1322) {
-                                            var var1324: LevelMap;
-                                            if (hero12._level == null) {
-                                                var1324 = null;
-                                            } else {
-                                                var1324 = hero12._level.map;
-                                            }
+                                            var var1324: LevelMap = (hero12._level == null ? null : hero12._level.map);
                                             var var1326: Int;
                                             var1326 = cast(null, Int);
                                             var wid15: Int;
@@ -1924,12 +1849,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                                 var var1335: SpotFlags;
                                                 var1335 = var1324.fastSpots[var1329];
                                                 if (var1335 != null) {
-                                                    var var1339: Int;
-                                                    if (var1326 > 31) {
-                                                        var1339 = var1335.high;
-                                                    } else {
-                                                        var1339 = var1335.low;
-                                                    }
+                                                    var var1339: Int = (var1326 > 31 ? var1335.high : var1335.low);
                                                     var1332 = var1339 & 1 << var1326 != 0;
                                                 } else {
                                                     var1332 = false;
@@ -1962,12 +1882,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                             var1351 = var861;
                             var var1352: Int;
                             var1352 = var874;
-                            var var80: ((Int, Int) -> Bool);
-                            if (false) {
-                                var80 = hero12.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var80 = hero12.isPositionEmpty;
-                            }
+                            var var80: ((Int, Int) -> Bool) = (false ? hero12.isPositionEmptyWithoutOneWay : hero12.isPositionEmpty);
                             if (var80(var839, var852) && var80(var861, var874)) {
                                 var var1356: Int;
                                 var1356 = var874 - var852;
@@ -2109,24 +2024,14 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;
-            var var8: User;
-            if (hero2._level == null) {
-                var8 = null;
-            } else {
-                var8 = hero2._level.game.user;
-            }
+            var var8: User = (hero2._level == null ? null : hero2._level.game.user);
             if (var8.tutorial.complete("attackM") && hero2.tutoTip != null) {
                 hero2.tutoTip.hide();
             }
         }
         if (slot == 1) {
             var hero3: en.Hero = this.hero;
-            var var19: User;
-            if (hero3._level == null) {
-                var19 = null;
-            } else {
-                var19 = hero3._level.game.user;
-            }
+            var var19: User = (hero3._level == null ? null : hero3._level.game.user);
             if (var19.tutorial.complete("attackS") && hero3.tutoTip != null) {
                 hero3.tutoTip.hide();
             }

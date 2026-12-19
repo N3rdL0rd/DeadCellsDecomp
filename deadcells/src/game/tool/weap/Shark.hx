@@ -96,20 +96,10 @@ class Shark extends tool.Cooldown.Weapon {
             return (this.owner.dir == 1 ? 0.0 : -3.14) - 0.4 * this.owner.dir;
         }
         var owner4: en.Hero = this.owner;
-        var var67: Int;
-        if (e == null) {
-            var67 = owner4.dir;
-        } else {
-            var67 = ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1);
-        }
+        var var67: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
         var base: Float = (var67 == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
-        var var81: Float;
-        if (e == null) {
-            var81 = 0.0;
-        } else {
-            var81 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
-        }
+        var var81: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
         var var115: Float = var81;
         while (var115 < -3.141592653589793) {
             var115 += 6.283185307179586;

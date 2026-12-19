@@ -211,27 +211,12 @@ class Anchor extends en.Bullet {
         if (!aSpr.destroyed && aSpr.lib != null && aSpr.groupName != null) {
             var lib3: SpriteLib = aSpr.lib;
             var groupName2: String = aSpr.groupName;
-            var var89: LibGroup;
-            if (groupName2 == null) {
-                var89 = lib3.currentGroup;
-            } else {
-                var89 = lib3.groups.get(groupName2);
-            }
+            var var89: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             aSpr.group = var89;
             var lib2: SpriteLib = aSpr.lib;
             var groupName3: String = aSpr.groupName;
-            var var91: LibGroup;
-            if (groupName3 == null) {
-                var91 = lib2.currentGroup;
-            } else {
-                var91 = lib2.groups.get(groupName3);
-            }
-            var var94: FrameData;
-            if (var91 == null) {
-                var94 = null;
-            } else {
-                var94 = var91.frames[sprFrame];
-            }
+            var var91: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var94: FrameData = (var91 == null ? null : var91.frames[sprFrame]);
             aSpr.frameData = var94;
             if (aSpr.frameData == null) {
                 throw 'Unknown frame: ${aSpr.groupName}($sprFrame)';
@@ -375,23 +360,13 @@ class Anchor extends en.Bullet {
         if (this.useFakePhysics) {
             var var103: Bool;
             if (!(this.getProgress() >= 0.95)) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
+                var var5: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var34: Int;
                 var34 = this.cy + 1;
                 if (cx2 < 0 || cx2 >= var5.wid || var34 < 0 || var34 >= var5.hei || var5.collisions[cx2 + var34 * var5.wid] & 1 != 0) {
-                    var var11: LevelMap;
-                    if (this._level == null) {
-                        var11 = null;
-                    } else {
-                        var11 = this._level.map;
-                    }
+                    var var11: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var53: Int;
@@ -419,23 +394,13 @@ class Anchor extends en.Bullet {
             }
             var var191: Bool;
             if (!var103) {
-                var var107: LevelMap;
-                if (this._level == null) {
-                    var107 = null;
-                } else {
-                    var107 = this._level.map;
-                }
+                var var107: LevelMap = (this._level == null ? null : this._level.map);
                 var var111: Int;
                 var111 = this.cx + this.dir;
                 var cy2: Int;
                 cy2 = this.cy;
                 if (var111 < 0 || var111 >= var107.wid || cy2 < 0 || cy2 >= var107.hei || var107.collisions[var111 + cy2 * var107.wid] & 1 != 0) {
-                    var var131: LevelMap;
-                    if (this._level == null) {
-                        var131 = null;
-                    } else {
-                        var131 = this._level.map;
-                    }
+                    var var131: LevelMap = (this._level == null ? null : this._level.map);
                     var var135: Int;
                     var135 = this.cx + this.dir;
                     var cy3: Int;
@@ -531,6 +496,9 @@ class Anchor extends en.Bullet {
         super.unserialize(__ctx);
     }
 
+    public dynamic function onTouchGroundCallback(): Void {
+    }
+
     public override dynamic function onCountered(): Void {
         if (this.hasBeenCountered) {
             return;
@@ -545,9 +513,6 @@ class Anchor extends en.Bullet {
         this.initThrowUsingFakePhysics(targetX, targetY, this.baseSpd);
         this.hasBeenBlocked = true;
         this.hasBeenCountered = true;
-    }
-
-    public dynamic function onTouchGroundCallback(): Void {
     }
 
 }

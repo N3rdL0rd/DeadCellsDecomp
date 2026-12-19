@@ -21,28 +21,13 @@ class GuacameleeChicken extends Entity {
             this.onDirChange(var9);
         }
         this.dir = var9;
-        var var38: Float;
-        if (cast(hasItem, Bool)) {
-            var38 = -0.5;
-        } else {
-            var38 = -(0.4 + Math.random() * 0.6);
-        }
+        var var38: Float = (cast(hasItem, Bool) ? -0.5 : -(0.4 + Math.random() * 0.6));
         this.dy = var38;
-        var var43: Float;
-        if (cast(hasItem, Bool)) {
-            var43 = 0.75;
-        } else {
-            var43 = 0.3 + Math.random() * 0.7;
-        }
+        var var43: Float = (cast(hasItem, Bool) ? 0.75 : 0.3 + Math.random() * 0.7);
         this.speed = var43;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var49: Float;
-        if (cast(hasItem, Bool)) {
-            var49 = 99999.0;
-        } else {
-            var49 = 1.0 + Math.random();
-        }
+        var var49: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
         var var58: Float = Math.ffloor(var49 * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 845152256 #else 843055104 #end);
         if (get2 == null || !(var58 < get2.frames) || !false) {
@@ -72,12 +57,7 @@ class GuacameleeChicken extends Entity {
         super.initGfx();
         super.initSprite(Assets.gameElements, "chickenBlue_fly", 0.5, cast 1, null, false, null, null);
         this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, 1.0, null);
-        var var29: Float;
-        if (this.hasItem) {
-            var29 = 1.0;
-        } else {
-            var29 = 0.7 + Math.random() * 0.30000000000000004;
-        }
+        var var29: Float = (this.hasItem ? 1.0 : 0.7 + Math.random() * 0.30000000000000004);
         this.sprScaleY = var29;
         this.sprScaleX = var29;
         super.setDepth(Const.DP_ROOM_WALLS);
@@ -122,12 +102,7 @@ class GuacameleeChicken extends Entity {
         if (this.shouldCollide && Std.is(e, en.Hero) && !this.hasTouched) {
             this._level.fx.attackAnnounce(e);
             e.lookAt(this);
-            var var8: Int;
-            if (e == null) {
-                var8 = this.dir;
-            } else {
-                var8 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var8: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             e.bump(var8 * 0.4, -0.25, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -159,12 +134,7 @@ class GuacameleeChicken extends Entity {
     }
 
     public function jumpOffScreen(): Void {
-        var var1: Float;
-        if (this.hasItem) {
-            var1 = -0.5;
-        } else {
-            var1 = 0.3 + Math.random() * 0.2;
-        }
+        var var1: Float = (this.hasItem ? -0.5 : 0.3 + Math.random() * 0.2);
         this.speed = var1;
         this.dy = -(0.5 + Math.random() * 0.09999999999999998);
         this.collisionMode = CollisionMode.None;

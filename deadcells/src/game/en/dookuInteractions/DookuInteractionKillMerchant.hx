@@ -144,12 +144,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopBooth._level == null) {
                 var12 = null;
             } else {
-                var var13: LevelMap;
-                if (shopBooth._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = shopBooth._level.map;
-                }
+                var var13: LevelMap = (shopBooth._level == null ? null : shopBooth._level.map);
                 var12 = var13.getRoomAt(shopBooth.cx, shopBooth.cy);
             }
             var curMerchant2: en.inter.Merchant;
@@ -158,12 +153,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant2._level == null) {
                 var15 = null;
             } else {
-                var var33: LevelMap;
-                if (curMerchant2._level == null) {
-                    var33 = null;
-                } else {
-                    var33 = curMerchant2._level.map;
-                }
+                var var33: LevelMap = (curMerchant2._level == null ? null : curMerchant2._level.map);
                 var15 = var33.getRoomAt(curMerchant2.cx, curMerchant2.cy);
             }
             if (var12 == var15) {
@@ -176,12 +166,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopReroll._level == null) {
                 var64 = null;
             } else {
-                var var66: LevelMap;
-                if (shopReroll._level == null) {
-                    var66 = null;
-                } else {
-                    var66 = shopReroll._level.map;
-                }
+                var var66: LevelMap = (shopReroll._level == null ? null : shopReroll._level.map);
                 var64 = var66.getRoomAt(shopReroll.cx, shopReroll.cy);
             }
             var curMerchant3: en.inter.Merchant;
@@ -190,12 +175,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant3._level == null) {
                 var72 = null;
             } else {
-                var var74: LevelMap;
-                if (curMerchant3._level == null) {
-                    var74 = null;
-                } else {
-                    var74 = curMerchant3._level.map;
-                }
+                var var74: LevelMap = (curMerchant3._level == null ? null : curMerchant3._level.map);
                 var72 = var74.getRoomAt(curMerchant3.cx, curMerchant3.cy);
             }
             if (var64 == var72) {
@@ -208,12 +188,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopCategory._level == null) {
                 var110 = null;
             } else {
-                var var112: LevelMap;
-                if (shopCategory._level == null) {
-                    var112 = null;
-                } else {
-                    var112 = shopCategory._level.map;
-                }
+                var var112: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
                 var110 = var112.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
             var curMerchant4: en.inter.Merchant;
@@ -222,12 +197,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant4._level == null) {
                 var118 = null;
             } else {
-                var var120: LevelMap;
-                if (curMerchant4._level == null) {
-                    var120 = null;
-                } else {
-                    var120 = curMerchant4._level.map;
-                }
+                var var120: LevelMap = (curMerchant4._level == null ? null : curMerchant4._level.map);
                 var118 = var120.getRoomAt(curMerchant4.cx, curMerchant4.cy);
             }
             if (var110 == var118) {
@@ -240,12 +210,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (shopCategory1._level == null) {
                 var156 = null;
             } else {
-                var var158: LevelMap;
-                if (shopCategory1._level == null) {
-                    var158 = null;
-                } else {
-                    var158 = shopCategory1._level.map;
-                }
+                var var158: LevelMap = (shopCategory1._level == null ? null : shopCategory1._level.map);
                 var156 = var158.getRoomAt(shopCategory1.cx, shopCategory1.cy);
             }
             var curMerchant5: en.inter.Merchant;
@@ -254,12 +219,7 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             if (curMerchant5._level == null) {
                 var164 = null;
             } else {
-                var var166: LevelMap;
-                if (curMerchant5._level == null) {
-                    var166 = null;
-                } else {
-                    var166 = curMerchant5._level.map;
-                }
+                var var166: LevelMap = (curMerchant5._level == null ? null : curMerchant5._level.map);
                 var164 = var166.getRoomAt(curMerchant5.cx, curMerchant5.cy);
             }
             if (var156 == var164) {

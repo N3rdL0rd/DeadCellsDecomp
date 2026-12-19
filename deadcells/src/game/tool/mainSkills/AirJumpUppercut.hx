@@ -103,12 +103,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent3: tool.Controller = heroController.parent;
             var var21: Int = parent3.get_bindings().primary[12];
-            var var62: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                var62 = hxd.Key.isDown(var21);
-            } else {
-                var62 = false;
-            }
+            var var62: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0 ? hxd.Key.isDown(var21) : false);
             var var26: Bool;
             if (!var62) {
                 var var66: Int;
@@ -140,12 +135,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                 parent2 = heroController.parent;
                 var var117: Int;
                 var117 = parent2.get_bindings().primary[10];
-                var var127: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var117 >= 0) {
-                    var127 = hxd.Key.isDown(var117);
-                } else {
-                    var127 = false;
-                }
+                var var127: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var117 >= 0 ? hxd.Key.isDown(var117) : false);
                 var var31: Bool;
                 if (!var127) {
                     var var131: Int;
@@ -193,18 +183,8 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                             if (parentGc.device != null) {
                                 var var195: Int;
                                 var195 = GamePad.MAPPING[var185];
-                                var var204: Float;
-                                if (var195 > -1 && var195 < parentGc.device.values.length) {
-                                    var204 = parentGc.device.values[var195];
-                                } else {
-                                    var204 = 0.0;
-                                }
-                                var var209: Float;
-                                if (var191 < 0.0) {
-                                    var209 = parentGc.deadZone;
-                                } else {
-                                    var209 = var191;
-                                }
+                                var var204: Float = (var195 > -1 && var195 < parentGc.device.values.length ? parentGc.device.values[var195] : 0.0);
+                                var var209: Float = (var191 < 0.0 ? parentGc.deadZone : var191);
                                 var210 = (-var209 < var204 && var204 < var209 ? 0.0 : var204);
                             } else {
                                 var210 = 0.0;
@@ -224,12 +204,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function onStart(): Void {
         super.onStart();
         var hero2: en.Hero = this.hero;
-        var var5: User;
-        if (hero2._level == null) {
-            var5 = null;
-        } else {
-            var5 = hero2._level.game.user;
-        }
+        var var5: User = (hero2._level == null ? null : hero2._level.game.user);
         if (var5.tutorial.complete("RichterUppercut") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
@@ -241,12 +216,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent3: tool.Controller = heroController.parent;
             var var30: Int = parent3.get_bindings().primary[11];
-            var var113: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0) {
-                var113 = hxd.Key.isDown(var30);
-            } else {
-                var113 = false;
-            }
+            var var113: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0 ? hxd.Key.isDown(var30) : false);
             var var35: Bool;
             if (!var113) {
                 var var117: Int;
@@ -278,12 +248,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                 parent2 = heroController.parent;
                 var var168: Int;
                 var168 = parent2.get_bindings().primary[13];
-                var var178: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0) {
-                    var178 = hxd.Key.isDown(var168);
-                } else {
-                    var178 = false;
-                }
+                var var178: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0 ? hxd.Key.isDown(var168) : false);
                 var var40: Bool;
                 if (!var178) {
                     var var182: Int;
@@ -331,18 +296,8 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                             if (parentGc.device != null) {
                                 var var246: Int;
                                 var246 = GamePad.MAPPING[var236];
-                                var var255: Float;
-                                if (var246 > -1 && var246 < parentGc.device.values.length) {
-                                    var255 = parentGc.device.values[var246];
-                                } else {
-                                    var255 = 0.0;
-                                }
-                                var var260: Float;
-                                if (var242 < 0.0) {
-                                    var260 = parentGc.deadZone;
-                                } else {
-                                    var260 = var242;
-                                }
+                                var var255: Float = (var246 > -1 && var246 < parentGc.device.values.length ? parentGc.device.values[var246] : 0.0);
+                                var var260: Float = (var242 < 0.0 ? parentGc.deadZone : var242);
                                 var261 = (-var260 < var255 && var255 < var260 ? 0.0 : var255);
                             } else {
                                 var261 = 0.0;
@@ -373,12 +328,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                 parent4 = heroController2.parent;
                 var var297: Int;
                 var297 = parent4.get_bindings().primary[11];
-                var var307: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var297 >= 0) {
-                    var307 = hxd.Key.isDown(var297);
-                } else {
-                    var307 = false;
-                }
+                var var307: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var297 >= 0 ? hxd.Key.isDown(var297) : false);
                 var var321: Bool;
                 if (!var307) {
                     var var311: Int;
@@ -410,12 +360,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                     parent5 = heroController2.parent;
                     var var367: Int;
                     var367 = parent5.get_bindings().primary[13];
-                    var var377: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var367 >= 0) {
-                        var377 = hxd.Key.isDown(var367);
-                    } else {
-                        var377 = false;
-                    }
+                    var var377: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var367 >= 0 ? hxd.Key.isDown(var367) : false);
                     var var390: Bool;
                     if (!var377) {
                         var var381: Int;
@@ -463,18 +408,8 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                                 if (parentGc2.device != null) {
                                     var var454: Int;
                                     var454 = GamePad.MAPPING[var439];
-                                    var var464: Float;
-                                    if (var454 > -1 && var454 < parentGc2.device.values.length) {
-                                        var464 = parentGc2.device.values[var454];
-                                    } else {
-                                        var464 = 0.0;
-                                    }
-                                    var var469: Float;
-                                    if (var446 < 0.0) {
-                                        var469 = parentGc2.deadZone;
-                                    } else {
-                                        var469 = var446;
-                                    }
+                                    var var464: Float = (var454 > -1 && var454 < parentGc2.device.values.length ? parentGc2.device.values[var454] : 0.0);
+                                    var var469: Float = (var446 < 0.0 ? parentGc2.deadZone : var446);
                                     var471 = (-var469 < var464 && var464 < var469 ? 0.0 : var464);
                                 } else {
                                     var471 = 0.0;
@@ -509,12 +444,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
         this.hero.spr.get_anim().play("richterMode_upercut_start", null, null).play("richterMode_upercut_loop", 99999, true);
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero6: en.Hero = this.hero;
-        var var599: User;
-        if (hero6._level == null) {
-            var599 = null;
-        } else {
-            var599 = hero6._level.game.user;
-        }
+        var var599: User = (hero6._level == null ? null : hero6._level.game.user);
         if (var599.tutorial.complete("doubleJump") && hero6.tutoTip != null) {
             hero6.tutoTip.hide();
         }

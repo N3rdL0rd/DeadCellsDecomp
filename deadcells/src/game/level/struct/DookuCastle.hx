@@ -313,12 +313,7 @@ class DookuCastle extends level.LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var1;
-        var var14: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var14 = null;
-        } else {
-            var14 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var14: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         sorted.sort(var14);
         for (n in sorted) {
             var group: Int;

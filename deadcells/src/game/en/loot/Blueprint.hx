@@ -835,37 +835,17 @@ class Blueprint extends en.Loot {
         spr2.y = y2 + var4;
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
-        var var52: Float;
-        if (this.spr != null) {
-            var52 = this.spr.x;
-        } else {
-            var52 = (this.cx + this.xr) * 24.0;
-        }
+        var var52: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         icon2.x = var52;
         icon2.posChanged = true;
-        var var59: Float;
-        if (this.spr != null) {
-            var59 = this.spr.y;
-        } else {
-            var59 = (this.cy + this.yr) * 24.0;
-        }
+        var var59: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         icon2.y = var59 - 3.0;
         var var24: Bool;
         if (this.active) {
             if (this._level != null) {
-                var var14: LevelMap;
-                if (this._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = this._level.map;
-                }
+                var var14: LevelMap = (this._level == null ? null : this._level.map);
                 if (var14 != null) {
-                    var var68: LevelMap;
-                    if (this._level == null) {
-                        var68 = null;
-                    } else {
-                        var68 = this._level.map;
-                    }
+                    var var68: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var71: Int;
@@ -876,12 +856,7 @@ class Blueprint extends en.Loot {
                     if (cx2 < 0 || cx2 >= var68.wid || var71 < 0 || var71 >= var68.hei || var68.collisions[cx2 + var71 * var68.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var18: LevelMap;
-                        if (this._level == null) {
-                            var18 = null;
-                        } else {
-                            var18 = this._level.map;
-                        }
+                        var var18: LevelMap = (this._level == null ? null : this._level.map);
                         var4 = var18.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var4 && this.dy == 0.0) {
                             var24 = true;
@@ -940,12 +915,7 @@ class Blueprint extends en.Loot {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var18: Float;
@@ -981,12 +951,7 @@ class Blueprint extends en.Loot {
                 if (!dh.all[var100].out) {
                     var item2: h2d.col.IPoint;
                     item2 = dh.all[var100].item;
-                    var var10: LevelMap;
-                    if (this._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = this._level.map;
-                    }
+                    var var10: LevelMap = (this._level == null ? null : this._level.map);
                     var x2: Int;
                     x2 = item2.x;
                     var y2: Int;
@@ -1004,12 +969,7 @@ class Blueprint extends en.Loot {
                 if (!dh.all[var136].out) {
                     var item3: h2d.col.IPoint;
                     item3 = dh.all[var136].item;
-                    var var151: LevelMap;
-                    if (this._level == null) {
-                        var151 = null;
-                    } else {
-                        var151 = this._level.map;
-                    }
+                    var var151: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item3.x;
                     var var156: Int;
@@ -1063,19 +1023,9 @@ class Blueprint extends en.Loot {
         }
         var var326: Bool;
         if (this._level != null) {
-            var var269: LevelMap;
-            if (this._level == null) {
-                var269 = null;
-            } else {
-                var269 = this._level.map;
-            }
+            var var269: LevelMap = (this._level == null ? null : this._level.map);
             if (var269 != null) {
-                var var272: LevelMap;
-                if (this._level == null) {
-                    var272 = null;
-                } else {
-                    var272 = this._level.map;
-                }
+                var var272: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var277: Int;
@@ -1086,12 +1036,7 @@ class Blueprint extends en.Loot {
                 if (cx3 < 0 || cx3 >= var272.wid || var277 < 0 || var277 >= var272.hei || var272.collisions[cx3 + var277 * var272.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var34: LevelMap;
-                    if (this._level == null) {
-                        var34 = null;
-                    } else {
-                        var34 = this._level.map;
-                    }
+                    var var34: LevelMap = (this._level == null ? null : this._level.map);
                     var18 = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var18 && this.dy == 0.0) {
                         var326 = true;
@@ -1135,19 +1080,9 @@ class Blueprint extends en.Loot {
                 if (this.cx == e.cx && this.cy == e.cy) {
                     var var438: Bool;
                     if (e._level != null) {
-                        var var376: LevelMap;
-                        if (e._level == null) {
-                            var376 = null;
-                        } else {
-                            var376 = e._level.map;
-                        }
+                        var var376: LevelMap = (e._level == null ? null : e._level.map);
                         if (var376 != null) {
-                            var var379: LevelMap;
-                            if (e._level == null) {
-                                var379 = null;
-                            } else {
-                                var379 = e._level.map;
-                            }
+                            var var379: LevelMap = (e._level == null ? null : e._level.map);
                             var eCx: Int;
                             eCx = e.cx;
                             var var384: Int;
@@ -1158,12 +1093,7 @@ class Blueprint extends en.Loot {
                             if (eCx < 0 || eCx >= var379.wid || var384 < 0 || var384 >= var379.hei || var379.collisions[eCx + var384 * var379.wid] & 1 != 0) {
                                 var eYr: Float;
                                 eYr = e.yr;
-                                var var404: LevelMap;
-                                if (e._level == null) {
-                                    var404 = null;
-                                } else {
-                                    var404 = e._level.map;
-                                }
+                                var var404: LevelMap = (e._level == null ? null : e._level.map);
                                 var36 = e.xr;
                                 var36 = var404.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                                 if (eYr >= var36 && e.dy == 0.0) {
@@ -1240,12 +1170,7 @@ class Blueprint extends en.Loot {
                 }
             }
         }
-        var var518: LevelMap;
-        if (this._level == null) {
-            var518 = null;
-        } else {
-            var518 = this._level.map;
-        }
+        var var518: LevelMap = (this._level == null ? null : this._level.map);
         var var527: Int = this.cx + (this.cy - 8) * var518.wid;
         var var530: Bool;
         if (var527 >= var518.fastSpots.length) {
@@ -1253,12 +1178,7 @@ class Blueprint extends en.Loot {
         } else {
             var var56: SpotFlags = var518.fastSpots[var527];
             if (var56 != null) {
-                var var536: Int;
-                if (31 < 12) {
-                    var536 = var56.high;
-                } else {
-                    var536 = var56.low;
-                }
+                var var536: Int = (31 < 12 ? var56.high : var56.low);
                 var530 = var536 & 1 << 12 != 0;
             } else {
                 var530 = false;
@@ -1272,12 +1192,7 @@ class Blueprint extends en.Loot {
                 if (!dh1.all[var549].out) {
                     var item6: h2d.col.IPoint;
                     item6 = dh1.all[var549].item;
-                    var var564: LevelMap;
-                    if (this._level == null) {
-                        var564 = null;
-                    } else {
-                        var564 = this._level.map;
-                    }
+                    var var564: LevelMap = (this._level == null ? null : this._level.map);
                     var x5: Int;
                     x5 = item6.x;
                     var y4: Int;
@@ -1313,12 +1228,7 @@ class Blueprint extends en.Loot {
                 if (!dh1.all[var641].out) {
                     var item8: h2d.col.IPoint;
                     item8 = dh1.all[var641].item;
-                    var var656: LevelMap;
-                    if (this._level == null) {
-                        var656 = null;
-                    } else {
-                        var656 = this._level.map;
-                    }
+                    var var656: LevelMap = (this._level == null ? null : this._level.map);
                     var x6: Int;
                     x6 = item8.x;
                     var var661: Int;

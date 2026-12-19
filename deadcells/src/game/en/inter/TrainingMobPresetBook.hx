@@ -35,24 +35,14 @@ class TrainingMobPresetBook extends en.Interactive {
                 if (spawner._level == null) {
                     var13 = null;
                 } else {
-                    var var14: LevelMap;
-                    if (spawner._level == null) {
-                        var14 = null;
-                    } else {
-                        var14 = spawner._level.map;
-                    }
+                    var var14: LevelMap = (spawner._level == null ? null : spawner._level.map);
                     var13 = var14.getRoomAt(spawner.cx, spawner.cy);
                 }
                 var var15: Room;
                 if (this._level == null) {
                     var15 = null;
                 } else {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var15 = var25.getRoomAt(this.cx, this.cy);
                 }
                 if (var13 == var15) {

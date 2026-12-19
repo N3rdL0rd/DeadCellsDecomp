@@ -936,12 +936,7 @@ class MobSkill extends tool.skill.Skill {
         if (isInGlobalCD) {
             return;
         }
-        var hasRestrictingStatusEffect: Bool;
-        if (!this.owner.isUnconscious()) {
-            hasRestrictingStatusEffect = this.owner.affects[23].length > 0 || this.owner.affects[9].length > 0;
-        } else {
-            hasRestrictingStatusEffect = true;
-        }
+        var hasRestrictingStatusEffect: Bool = (!this.owner.isUnconscious() ? this.owner.affects[23].length > 0 || this.owner.affects[9].length > 0 : true);
         if (hasRestrictingStatusEffect) {
             return;
         }
@@ -962,12 +957,7 @@ class MobSkill extends tool.skill.Skill {
             var owner2: Entity = this.owner;
             var ownerAsMobATarget: Entity = ownerAsMob.aTarget;
             var dir2: Int = owner2.dir;
-            var var73: Int;
-            if (ownerAsMobATarget == null) {
-                var73 = owner2.dir;
-            } else {
-                var73 = ((ownerAsMobATarget.cx + ownerAsMobATarget.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-            }
+            var var73: Int = (ownerAsMobATarget == null ? owner2.dir : ((ownerAsMobATarget.cx + ownerAsMobATarget.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
             var28 = dir2 != var73;
         } else {
             var28 = false;
@@ -985,31 +975,16 @@ class MobSkill extends tool.skill.Skill {
             return;
         }
         if (!this.announced) {
-            var var18: Float;
-            if (this.chargeF > 0.0) {
-                var18 = super.framesToSec(this.chargeF);
-            } else {
-                var18 = 0.0;
-            }
+            var var18: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
             if (0.32 * super.getCastSpeed() >= var18) {
                 this.announce();
             }
         }
-        var var24: Float;
-        if (this.chargeF > 0.0) {
-            var24 = super.framesToSec(this.chargeF);
-        } else {
-            var24 = 0.0;
-        }
+        var var24: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
         if (0.32 + 0.2 >= var24) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var var32: Float;
-            if (this.chargeF > 0.0) {
-                var32 = super.framesToSec(this.chargeF);
-            } else {
-                var32 = 0.0;
-            }
+            var var32: Float = (this.chargeF > 0.0 ? super.framesToSec(this.chargeF) : 0.0);
             ownerCd._setF(580911104, (var32 + 0.2) * ownerCd2.baseFps, false);
         }
     }
@@ -1021,12 +996,7 @@ class MobSkill extends tool.skill.Skill {
             if (owner2._level == null) {
                 var6 = null;
             } else {
-                var var8: LevelMap;
-                if (owner2._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = owner2._level.map;
-                }
+                var var8: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var6 = var8.getRoomAt(owner2.cx, owner2.cy);
             }
         } else {
@@ -1036,12 +1006,7 @@ class MobSkill extends tool.skill.Skill {
         if (e._level == null) {
             var11 = null;
         } else {
-            var var17: LevelMap;
-            if (e._level == null) {
-                var17 = null;
-            } else {
-                var17 = e._level.map;
-            }
+            var var17: LevelMap = (e._level == null ? null : e._level.map);
             var11 = var17.getRoomAt(e.cx, e.cy);
         }
         return var6 != var11;

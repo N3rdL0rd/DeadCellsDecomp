@@ -457,12 +457,7 @@ class Tick extends en.Mob {
         var var7: Bool;
         if (this.cd.fastCheck.exists(1956642816)) {
             var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
-            var var8: Float;
-            if (mvWalk.curJump != null) {
-                var8 = mvWalk.curJump.ratio;
-            } else {
-                var8 = -1.0;
-            }
+            var var8: Float = (mvWalk.curJump != null ? mvWalk.curJump.ratio : -1.0);
             var7 = var8 >= this.nextShot;
         } else {
             var7 = false;
@@ -470,12 +465,7 @@ class Tick extends en.Mob {
         var var11: Bool;
         if (var7) {
             var mvWalk2: tool.mv.MobWalk = super.get_mvWalk();
-            var var23: Float;
-            if (mvWalk2.curJump != null) {
-                var23 = mvWalk2.curJump.ratio;
-            } else {
-                var23 = -1.0;
-            }
+            var var23: Float = (mvWalk2.curJump != null ? mvWalk2.curJump.ratio : -1.0);
             var11 = var23 <= 0.8;
         } else {
             var11 = false;
@@ -538,12 +528,7 @@ class Tick extends en.Mob {
             if (this._level == null) {
                 var13 = null;
             } else {
-                var var14: LevelMap;
-                if (this._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = this._level.map;
-                }
+                var var14: LevelMap = (this._level == null ? null : this._level.map);
                 var13 = var14.getRoomAt(this.cx, this.cy);
             }
             var children2: Array<Dynamic>;
@@ -552,12 +537,7 @@ class Tick extends en.Mob {
             if (d._level == null) {
                 var26 = null;
             } else {
-                var var28: LevelMap;
-                if (d._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = d._level.map;
-                }
+                var var28: LevelMap = (d._level == null ? null : d._level.map);
                 var26 = var28.getRoomAt(d.cx, d.cy);
             }
             var indexOf2: Int;
@@ -567,12 +547,7 @@ class Tick extends en.Mob {
                 if (this._level == null) {
                     var35 = null;
                 } else {
-                    var var37: LevelMap;
-                    if (this._level == null) {
-                        var37 = null;
-                    } else {
-                        var37 = this._level.map;
-                    }
+                    var var37: LevelMap = (this._level == null ? null : this._level.map);
                     var35 = var37.getRoomAt(this.cx, this.cy);
                 }
                 var parent2: Room;
@@ -581,12 +556,7 @@ class Tick extends en.Mob {
                 if (d._level == null) {
                     var16 = null;
                 } else {
-                    var var44: LevelMap;
-                    if (d._level == null) {
-                        var44 = null;
-                    } else {
-                        var44 = d._level.map;
-                    }
+                    var var44: LevelMap = (d._level == null ? null : d._level.map);
                     var16 = var44.getRoomAt(d.cx, d.cy);
                 }
                 if (parent2 != var16) {
@@ -626,12 +596,7 @@ class Tick extends en.Mob {
             if (d._level == null) {
                 var15 = null;
             } else {
-                var var17: LevelMap;
-                if (d._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = d._level.map;
-                }
+                var var17: LevelMap = (d._level == null ? null : d._level.map);
                 var15 = var17.getRoomAt(d.cx, d.cy);
             }
             var var40: Int;
@@ -640,12 +605,7 @@ class Tick extends en.Mob {
                 if (d._level == null) {
                     var33 = null;
                 } else {
-                    var var35: LevelMap;
-                    if (d._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = d._level.map;
-                    }
+                    var var35: LevelMap = (d._level == null ? null : d._level.map);
                     var33 = var35.getRoomAt(d.cx, d.cy);
                 }
                 var40 = (var33.parent.rType == "Combat" ? 1 : -1);

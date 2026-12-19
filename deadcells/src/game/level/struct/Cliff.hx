@@ -29,12 +29,7 @@ class Cliff extends level.LevelStruct {
         var current: RoomNode = super.createNode("Entrance", null, 96, "start");
         var i: Int = 0;
         while (i < 2) {
-            var var12: RoomNode;
-            if (i == 0) {
-                var12 = super.createNode(null, "CL_TransitionOutHigh", null, "startBorder" + i);
-            } else {
-                var12 = super.createNode("Combat", null, 97, "startBorder" + i);
-            }
+            var var12: RoomNode = (i == 0 ? super.createNode(null, "CL_TransitionOutHigh", null, "startBorder" + i) : super.createNode("Combat", null, 97, "startBorder" + i));
             var addToList2: RoomNode = var12.addToList(cast this.mainPath, null);
             var addToList3: RoomNode = addToList2.addToList(cast this.zDoorHost, null);
             var addFlag2: RoomNode = addToList3.addFlag(RoomFlag.Outside);
@@ -204,12 +199,7 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function addLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }, overrideStructMode: Null<Int>): Void {
-        var structMode: Null<Int>;
-        if (overrideStructMode == null) {
-            structMode = lore.structMode;
-        } else {
-            structMode = overrideStructMode;
-        }
+        var structMode: Null<Int> = (overrideStructMode == null ? lore.structMode : overrideStructMode);
         var target: RoomNode;
         var lr: RoomNode;
         if (lore.room == "CliffGardenerBench") {

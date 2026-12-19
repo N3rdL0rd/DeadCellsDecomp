@@ -368,12 +368,7 @@ class Arm {
         var handX: Float = hand2.spr.x + (hand2.right ? -11 : 11);
         if (hand2.spr.get_anim() != null) {
             var anim: AnimManager = hand2.spr.get_anim();
-            var var13: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var13 = anim.stack[0].group;
-            } else {
-                var13 = null;
-            }
+            var var13: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (var13 != "leftHandClosed" && var13 != "rightHandClosed") {
                 if (var13 == "leftOpenToClose" || var13 == "rightOpenToClose") {
                     var sprX: Float;
@@ -395,12 +390,7 @@ class Arm {
         }
         var leftWid: Float = this.hand.getArmAttachPoint().x - this.giant.combatZoneCXMin * 24;
         var rightWid: Float = this.giant.combatZoneCWid * 24 - leftWid;
-        var upperQX: Float;
-        if (handX < this.hand.getArmAttachPoint().x) {
-            upperQX = (handX - this.hand.getArmAttachPoint().x) / leftWid;
-        } else {
-            upperQX = (handX - this.hand.getArmAttachPoint().x) / rightWid;
-        }
+        var upperQX: Float = (handX < this.hand.getArmAttachPoint().x ? (handX - this.hand.getArmAttachPoint().x) / leftWid : (handX - this.hand.getArmAttachPoint().x) / rightWid);
         var var143: Float = (handX < this.hand.getArmAttachPoint().x ? -1.0 : 0.0);
         var var146: Float = (handX < this.hand.getArmAttachPoint().x ? 0.0 : 1.0);
         var var147: Float;

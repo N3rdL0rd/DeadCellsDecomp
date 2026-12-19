@@ -774,12 +774,7 @@ class TitleScreen extends Pkg_ui_Process {
             var84 = Std.int(this.get_pixelScale() * 200.0);
             var miInter: h2d.Interactive;
             miInter = mi.inter;
-            var var30: Int;
-            if (var84 < textWidth) {
-                var30 = textWidth;
-            } else {
-                var30 = var84;
-            }
+            var var30: Int = (var84 < textWidth ? textWidth : var84);
             miInter.width = var30;
             mi.inter.height = mi.t.get_textHeight();
         }
@@ -1602,12 +1597,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
                         var var99: Int;
                         var99 = parent2.get_bindings().primary[12];
-                        var var107: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0) {
-                            var107 = hxd.Key.isDown(var99);
-                        } else {
-                            var107 = false;
-                        }
+                        var var107: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0 ? hxd.Key.isDown(var99) : false);
                         var var19: Bool;
                         if (!var107) {
                             var var111: Int;
@@ -1623,12 +1613,7 @@ class TitleScreen extends Pkg_ui_Process {
                         if (!var19) {
                             var var123: Int;
                             var123 = parent2.get_bindings().third[12];
-                            var var21: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var123 >= 0) {
-                                var21 = hxd.Key.isDown(var123);
-                            } else {
-                                var21 = false;
-                            }
+                            var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var123 >= 0 ? hxd.Key.isDown(var123) : false);
                             var133 = var21;
                         } else {
                             var133 = true;
@@ -1651,12 +1636,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
                         var var200: Int;
                         var200 = parent3.get_bindings().primary[12];
-                        var var210: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
-                            var210 = hxd.Key.isPressed(var200);
-                        } else {
-                            var210 = false;
-                        }
+                        var var210: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0 ? hxd.Key.isPressed(var200) : false);
                         var var224: Bool;
                         if (!var210) {
                             var var214: Int;
@@ -1672,12 +1652,7 @@ class TitleScreen extends Pkg_ui_Process {
                         if (!var224) {
                             var var228: Int;
                             var228 = parent3.get_bindings().third[12];
-                            var var24: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0) {
-                                var24 = hxd.Key.isPressed(var228);
-                            } else {
-                                var24 = false;
-                            }
+                            var var24: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0 ? hxd.Key.isPressed(var228) : false);
                             var238 = var24;
                         } else {
                             var238 = true;
@@ -1775,12 +1750,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
                         var var403: Int;
                         var403 = parent4.get_bindings().primary[10];
-                        var var413: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var403 >= 0) {
-                            var413 = hxd.Key.isDown(var403);
-                        } else {
-                            var413 = false;
-                        }
+                        var var413: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var403 >= 0 ? hxd.Key.isDown(var403) : false);
                         var var427: Bool;
                         if (!var413) {
                             var var417: Int;
@@ -1796,12 +1766,7 @@ class TitleScreen extends Pkg_ui_Process {
                         if (!var427) {
                             var var431: Int;
                             var431 = parent4.get_bindings().third[10];
-                            var var35: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var431 >= 0) {
-                                var35 = hxd.Key.isDown(var431);
-                            } else {
-                                var35 = false;
-                            }
+                            var var35: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var431 >= 0 ? hxd.Key.isDown(var431) : false);
                             var441 = var35;
                         } else {
                             var441 = true;
@@ -1824,12 +1789,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
                         var var510: Int;
                         var510 = parent5.get_bindings().primary[10];
-                        var var520: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
-                            var520 = hxd.Key.isPressed(var510);
-                        } else {
-                            var520 = false;
-                        }
+                        var var520: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0 ? hxd.Key.isPressed(var510) : false);
                         var var534: Bool;
                         if (!var520) {
                             var var524: Int;
@@ -1845,12 +1805,7 @@ class TitleScreen extends Pkg_ui_Process {
                         if (!var534) {
                             var var538: Int;
                             var538 = parent5.get_bindings().third[10];
-                            var var36: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var538 >= 0) {
-                                var36 = hxd.Key.isPressed(var538);
-                            } else {
-                                var36 = false;
-                            }
+                            var var36: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var538 >= 0 ? hxd.Key.isPressed(var538) : false);
                             var548 = var36;
                         } else {
                             var548 = true;
@@ -1943,12 +1898,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (!parent6.padIsPressed(parent6.get_bindings().padA[11]) && !parent6.padIsPressed(parent6.get_bindings().padB[11]) && !parent6.padIsPressed(parent6.get_bindings().padC[11])) {
                 var var720: Int;
                 var720 = parent6.get_bindings().primary[11];
-                var var730: Bool;
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var720 >= 0) {
-                    var730 = hxd.Key.isPressed(var720);
-                } else {
-                    var730 = false;
-                }
+                var var730: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var720 >= 0 ? hxd.Key.isPressed(var720) : false);
                 var var744: Bool;
                 if (!var730) {
                     var var734: Int;
@@ -1964,12 +1914,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!var744) {
                     var var748: Int;
                     var748 = parent6.get_bindings().third[11];
-                    var var37: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var748 >= 0) {
-                        var37 = hxd.Key.isPressed(var748);
-                    } else {
-                        var37 = false;
-                    }
+                    var var37: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var748 >= 0 ? hxd.Key.isPressed(var748) : false);
                     var758 = var37;
                 } else {
                     var758 = true;
@@ -1991,12 +1936,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!parent7.padIsPressed(parent7.get_bindings().padA[13]) && !parent7.padIsPressed(parent7.get_bindings().padB[13]) && !parent7.padIsPressed(parent7.get_bindings().padC[13])) {
                     var var820: Int;
                     var820 = parent7.get_bindings().primary[13];
-                    var var830: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var820 >= 0) {
-                        var830 = hxd.Key.isPressed(var820);
-                    } else {
-                        var830 = false;
-                    }
+                    var var830: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var820 >= 0 ? hxd.Key.isPressed(var820) : false);
                     var var843: Bool;
                     if (!var830) {
                         var var834: Int;
@@ -2012,12 +1952,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!var843) {
                         var var847: Int;
                         var847 = parent7.get_bindings().third[13];
-                        var var40: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var847 >= 0) {
-                            var40 = hxd.Key.isPressed(var847);
-                        } else {
-                            var40 = false;
-                        }
+                        var var40: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var847 >= 0 ? hxd.Key.isPressed(var847) : false);
                         var857 = var40;
                     } else {
                         var857 = true;
@@ -2043,12 +1978,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (!parent8.padIsDown(parent8.get_bindings().padA[12]) && !parent8.padIsDown(parent8.get_bindings().padB[12]) && !parent8.padIsDown(parent8.get_bindings().padC[12])) {
                 var var923: Int;
                 var923 = parent8.get_bindings().primary[12];
-                var var933: Bool;
-                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var923 >= 0) {
-                    var933 = hxd.Key.isDown(var923);
-                } else {
-                    var933 = false;
-                }
+                var var933: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var923 >= 0 ? hxd.Key.isDown(var923) : false);
                 var var947: Bool;
                 if (!var933) {
                     var var937: Int;
@@ -2064,12 +1994,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!var947) {
                     var var951: Int;
                     var951 = parent8.get_bindings().third[12];
-                    var var41: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var951 >= 0) {
-                        var41 = hxd.Key.isDown(var951);
-                    } else {
-                        var41 = false;
-                    }
+                    var var41: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var951 >= 0 ? hxd.Key.isDown(var951) : false);
                     var961 = var41;
                 } else {
                     var961 = true;
@@ -2092,12 +2017,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!parent9.padIsDown(parent9.get_bindings().padA[10]) && !parent9.padIsDown(parent9.get_bindings().padB[10]) && !parent9.padIsDown(parent9.get_bindings().padC[10])) {
                     var var1023: Int;
                     var1023 = parent9.get_bindings().primary[10];
-                    var var1033: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1023 >= 0) {
-                        var1033 = hxd.Key.isDown(var1023);
-                    } else {
-                        var1033 = false;
-                    }
+                    var var1033: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1023 >= 0 ? hxd.Key.isDown(var1023) : false);
                     var var1046: Bool;
                     if (!var1033) {
                         var var1037: Int;
@@ -2113,12 +2033,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!var1046) {
                         var var1050: Int;
                         var1050 = parent9.get_bindings().third[10];
-                        var var44: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1050 >= 0) {
-                            var44 = hxd.Key.isDown(var1050);
-                        } else {
-                            var44 = false;
-                        }
+                        var var44: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1050 >= 0 ? hxd.Key.isDown(var1050) : false);
                         var1060 = var44;
                     } else {
                         var1060 = true;
@@ -2157,12 +2072,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (!parent10.padIsPressed(parent10.get_bindings().padA[16]) && !parent10.padIsPressed(parent10.get_bindings().padB[16]) && !parent10.padIsPressed(parent10.get_bindings().padC[16])) {
                 var var1141: Int;
                 var1141 = parent10.get_bindings().primary[16];
-                var var1151: Bool;
-                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1141 >= 0) {
-                    var1151 = hxd.Key.isPressed(var1141);
-                } else {
-                    var1151 = false;
-                }
+                var var1151: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1141 >= 0 ? hxd.Key.isPressed(var1141) : false);
                 var var1165: Bool;
                 if (!var1151) {
                     var var1155: Int;
@@ -2178,12 +2088,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!var1165) {
                     var var1169: Int;
                     var1169 = parent10.get_bindings().third[16];
-                    var var47: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1169 >= 0) {
-                        var47 = hxd.Key.isPressed(var1169);
-                    } else {
-                        var47 = false;
-                    }
+                    var var47: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1169 >= 0 ? hxd.Key.isPressed(var1169) : false);
                     var1179 = var47;
                 } else {
                     var1179 = true;
@@ -2220,12 +2125,7 @@ class TitleScreen extends Pkg_ui_Process {
                 if (!parent11.padIsPressed(parent11.get_bindings().padA[14]) && !parent11.padIsPressed(parent11.get_bindings().padB[14]) && !parent11.padIsPressed(parent11.get_bindings().padC[14])) {
                     var var1236: Int;
                     var1236 = parent11.get_bindings().primary[14];
-                    var var1246: Bool;
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1236 >= 0) {
-                        var1246 = hxd.Key.isPressed(var1236);
-                    } else {
-                        var1246 = false;
-                    }
+                    var var1246: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1236 >= 0 ? hxd.Key.isPressed(var1236) : false);
                     var var1259: Bool;
                     if (!var1246) {
                         var var1250: Int;
@@ -2241,12 +2141,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (!var1259) {
                         var var1263: Int;
                         var1263 = parent11.get_bindings().third[14];
-                        var var63: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1263 >= 0) {
-                            var63 = hxd.Key.isPressed(var1263);
-                        } else {
-                            var63 = false;
-                        }
+                        var var63: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1263 >= 0 ? hxd.Key.isPressed(var1263) : false);
                         var1273 = var63;
                     } else {
                         var1273 = true;
@@ -2292,18 +2187,8 @@ class TitleScreen extends Pkg_ui_Process {
             wrapper2.posChanged = true;
             wrapper2.x = var67 * (this.pan * 0.5) - this.pan * 0.5;
             var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-            var var79: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var79 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var79 = hxd.Window.getInstance().get_height();
-            }
-            var var82: HSprite;
-            if (this.titleScreenBg != null) {
-                var82 = this.titleScreenBg.bg;
-            } else {
-                var82 = null;
-            }
+            var var79: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var var82: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var28: h2d.col.IPoint;
             if (!var82.destroyed && var82.lib != null && var82.groupName != null && var82.frameData != null) {
                 var frameData2: FrameData;
@@ -2347,19 +2232,9 @@ class TitleScreen extends Pkg_ui_Process {
             var82.rawTile.dx = var28.x;
             var82.rawTile.dy = var28.y;
             var rawTileHeight2: Float = var82.rawTile.height;
-            var var163: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var163 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var163 = hxd.Window.getInstance().get_width();
-            }
+            var var163: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var168: Int = var163 + Std.int(this.get_pixelScale() * this.pan);
-            var var23: HSprite;
-            if (this.titleScreenBg != null) {
-                var23 = this.titleScreenBg.bg;
-            } else {
-                var23 = null;
-            }
+            var var23: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var189: h2d.col.IPoint;
             if (!var23.destroyed && var23.lib != null && var23.groupName != null && var23.frameData != null) {
                 var frameData3: FrameData;
@@ -2403,19 +2278,9 @@ class TitleScreen extends Pkg_ui_Process {
             var23.rawTile.dx = var189.x;
             var23.rawTile.dy = var189.y;
             var var257: Float = var168 / var23.rawTile.width;
-            var var262: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var262 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var262 = hxd.Window.getInstance().get_height();
-            }
+            var var262: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var268: Int = var262 + Std.int(this.get_pixelScale() * this.pan);
-            var var39: HSprite;
-            if (this.titleScreenBg != null) {
-                var39 = this.titleScreenBg.bg;
-            } else {
-                var39 = null;
-            }
+            var var39: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var289: h2d.col.IPoint;
             if (!var39.destroyed && var39.lib != null && var39.groupName != null && var39.frameData != null) {
                 var frameData4: FrameData;
@@ -2460,12 +2325,7 @@ class TitleScreen extends Pkg_ui_Process {
             var39.rawTile.dy = var289.y;
             var var357: Float = var268 / var39.rawTile.height;
             var var358: Float = var79;
-            var var359: Float;
-            if (var357 < var257) {
-                var359 = var257;
-            } else {
-                var359 = var357;
-            }
+            var var359: Float = (var357 < var257 ? var257 : var357);
             var var365: Float = var358 - rawTileHeight2 * var359 + this.pan * 0.5;
             var var369: Float = Math.sin(this.ftime / 42.0);
             wrapper3.posChanged = true;

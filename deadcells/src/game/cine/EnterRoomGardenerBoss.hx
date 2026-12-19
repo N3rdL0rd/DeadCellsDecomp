@@ -44,21 +44,11 @@ class EnterRoomGardenerBoss extends GameCinematic {
             this.boss.unlockAi();
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var82: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var82 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var82 = hxd.Window.getInstance().get_width();
-            }
+            var var82: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var90: Int = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
-            var var96: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var96 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var96 = hxd.Window.getInstance().get_height();
-            }
+            var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             nameBossTxt.posChanged = true;
             nameBossTxt.y = var96 * 0.18;
             nameBossTxt.alpha = 0.0;
@@ -92,16 +82,11 @@ class EnterRoomGardenerBoss extends GameCinematic {
     
         }, 750, null);
             this.cm.__add(function() {
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -162,15 +147,10 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -225,15 +205,10 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (nameBossTxt_cap) -> nameBossTxt.alpha = cast(nameBossTxt_cap, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
@@ -250,16 +225,11 @@ class EnterRoomGardenerBoss extends GameCinematic {
         this.boss.setNemesisTarget(hero);
     }, 0, null);
             this.cm.__add(function() {
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var7: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));

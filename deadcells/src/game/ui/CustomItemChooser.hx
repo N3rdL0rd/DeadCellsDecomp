@@ -4978,21 +4978,11 @@ class CustomItemChooser extends Process {
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var75: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var75 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var75 = hxd.Window.getInstance().get_width();
-        }
+        var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackBG2.posChanged = true;
         blackBG2.scaleX = var75;
         var blackBG3: HSprite = this.blackBG;
-        var var81: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var81 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var81 = hxd.Window.getInstance().get_height();
-        }
+        var var81: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackBG3.posChanged = true;
         blackBG3.scaleY = var81;
         if (this.curSkillSelected == null) {
@@ -5051,12 +5041,7 @@ class CustomItemChooser extends Process {
         this.fbItems.set_minHeight(this.fbItems.set_maxHeight(Std.int(this.get_pixelScale() * 250.0)));
         this.fbItems.reflow();
         var fbItems2: FlowBox = this.fbItems;
-        var var293: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var293 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var293 = hxd.Window.getInstance().get_width();
-        }
+        var var293: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbItemsBox: UIBox = this.fbItems.box;
         var wid2: Int = fbItemsBox.wid;
         var var300: Float = fbItemsBox.padH * fbItemsBox.get_pixelScale();
@@ -5064,12 +5049,7 @@ class CustomItemChooser extends Process {
         fbItems2.posChanged = true;
         fbItems2.x = var314;
         var fbItems3: FlowBox = this.fbItems;
-        var var322: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var322 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var322 = hxd.Window.getInstance().get_height();
-        }
+        var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var fbItemsBox3: UIBox = this.fbItems.box;
         var var340: Int = Std.int(var322 - (fbItemsBox3.hei + Std.int(fbItemsBox3.padV * fbItemsBox3.get_pixelScale()) * 2)) >> 1;
         fbItems3.posChanged = true;
@@ -5106,12 +5086,7 @@ class CustomItemChooser extends Process {
         var var420: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
         var var425: Float = bounds.yMax - bounds.yMin;
-        var scrollerHeight: Float;
-        if (var420 < var425) {
-            scrollerHeight = var420;
-        } else {
-            scrollerHeight = var425;
-        }
+        var scrollerHeight: Float = (var420 < var425 ? var420 : var425);
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;
         var var434: Float = Std.int(this.get_pixelScale() * 5.0);
@@ -5138,20 +5113,10 @@ class CustomItemChooser extends Process {
         this.selectItem(0, 0);
         this.title.onResize();
         var title3: Text = this.title;
-        var var474: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var474 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var474 = hxd.Window.getInstance().get_width();
-        }
+        var var474: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var484: Float = var474 - Std.int(title2.get_textWidth() * title2.scaleX) >> 1;
-        var var489: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var489 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var489 = hxd.Window.getInstance().get_height();
-        }
+        var var489: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var493: Float = var489 * 0.025;
         var var494: Int = Std.int(var493);
         title3.posChanged = true;
@@ -5161,12 +5126,7 @@ class CustomItemChooser extends Process {
         this.flowHelp.reflow();
         var flowHelp2: h2d.Flow = this.flowHelp;
         var var509: Float = Std.int(this.fbItems.x - this.flowHelp.get_outerWidth()) >> 1;
-        var var514: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var514 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var514 = hxd.Window.getInstance().get_height();
-        }
+        var var514: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var519: Float = var514 - this.flowHelp.get_outerHeight();
         var var522: Int = Std.int(var519) >> 1;
         flowHelp2.posChanged = true;

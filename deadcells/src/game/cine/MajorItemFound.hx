@@ -83,15 +83,10 @@ class MajorItemFound extends GameCinematic {
         }, 200, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -101,12 +96,7 @@ class MajorItemFound extends GameCinematic {
         var _tween: Tween = tw2.create_(var5, var7, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
         _tween.end(function(): Void {
 
-        var var3: String;
-        if (null == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(null);
-        }
+        var var3: String = (null == null ? null : Std.string(null));
         (this.cm.signal)(var3);
     
         });
@@ -114,15 +104,10 @@ class MajorItemFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -177,15 +162,10 @@ class MajorItemFound extends GameCinematic {
         }, 300, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -195,12 +175,7 @@ class MajorItemFound extends GameCinematic {
         var _tween: Tween = tw2.create_(var5, var7, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
         _tween.end(function(): Void {
 
-        var var3: String;
-        if (null == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(null);
-        }
+        var var3: String = (null == null ? null : Std.string(null));
         (this.cm.signal)(var3);
     
         });
@@ -233,15 +208,10 @@ class MajorItemFound extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.x;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
@@ -253,15 +223,10 @@ class MajorItemFound extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.icon.y;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.posChanged = true;

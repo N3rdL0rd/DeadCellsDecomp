@@ -102,12 +102,7 @@ class Astrolab extends level.LevelStruct {
             }
         }
         var targets: Array<RoomNode> = var64;
-        var var25: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var25 = null;
-        } else {
-            var25 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var25: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         targets.sort(var25);
         var r: RoomNode = null;
         for (r_it in targets) {

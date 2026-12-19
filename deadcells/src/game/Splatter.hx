@@ -505,12 +505,7 @@ class Splatter {
         if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + k;
         }
-        var var69: LibGroup;
-        if (k == null) {
-            var69 = assetsGameElements.currentGroup;
-        } else {
-            var69 = assetsGameElements.groups.get(k);
-        }
+        var var69: LibGroup = (k == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(k));
         var tFrame: Int = (null == null ? Std.random : null)(var69.frames.length);
         this.spr = null;
         var var81: Bool;

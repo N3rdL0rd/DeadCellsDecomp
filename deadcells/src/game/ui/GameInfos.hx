@@ -808,13 +808,8 @@ class GameInfos extends Process {
         }
         var var442: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         var442[0] = cast { acts: [11, 13], label: Lang.t.get("Défiler", null), cond: function(): Bool {
-        var var9: Int;
         var outerWidth: Int = this.mainFlow.get_outerWidth();
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var9 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var9 = hxd.Window.getInstance().get_width();
-        }
+        var var9: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         return outerWidth > var9;
     } };
         var442[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: null };
@@ -827,12 +822,7 @@ class GameInfos extends Process {
         this.bg.onResize();
         this.title.onResize();
         var title3: Text = this.title;
-        var var47: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var47 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var47 = hxd.Window.getInstance().get_width();
-        }
+        var var47: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var54: Int = Std.int(var47 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
@@ -845,40 +835,20 @@ class GameInfos extends Process {
             throw "Castle - GUI : there is no float value for " + var15;
         }
         var process2: Process = bg2.process;
-        var var63: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var63 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var63 = hxd.Window.getInstance().get_height();
-        }
+        var var63: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
         var var69: Float = title5.get_textHeight() * title5.scaleY;
         var var77: Float = cast(v02, Float) * 0.01 * var63 - Std.int(var69);
         title4.posChanged = true;
         title4.y = var77 * 0.5;
         var boxScroller2: UIBox = this.boxScroller;
-        var var85: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var85 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var85 = hxd.Window.getInstance().get_width();
-        }
+        var var85: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         boxScroller2.onResize(var85 * 0.9, 10.0 * this.get_pixelScale());
         var boxScroller5: UIBox = this.boxScroller;
-        var var98: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var98 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var98 = hxd.Window.getInstance().get_width();
-        }
+        var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var boxScroller3: UIBox = this.boxScroller;
         var var110: Float = var98 - (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) >> 1;
-        var var115: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var115 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var115 = hxd.Window.getInstance().get_height();
-        }
+        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg3: BG = this.bg;
         var var119: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v03: Null<Float> = (cast Data.gui.byId.get(var119) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -886,12 +856,7 @@ class GameInfos extends Process {
             throw "Castle - GUI : there is no float value for " + var119;
         }
         var process3: Process = bg3.process;
-        var var133: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var133 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var133 = hxd.Window.getInstance().get_height();
-        }
+        var var133: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var boxScroller4: UIBox = this.boxScroller;
         var hei2: Int = boxScroller4.hei;
         var var139: Float = boxScroller4.padV * boxScroller4.get_pixelScale();
@@ -915,12 +880,7 @@ class GameInfos extends Process {
         var boxScroller7: UIBox = this.boxScroller;
         var sliderScroller4: HSprite = this.sliderScroller;
         var outerWidth: Int = this.mainFlow.get_outerWidth();
-        var var187: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var187 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var187 = hxd.Window.getInstance().get_width();
-        }
+        var var187: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         boxScroller7.set_visible(sliderScroller4.set_visible(outerWidth > var187));
         var padV: Int = Std.int(this.get_pixelScale() * 5.0);
         var mainFlow2: h2d.Flow = this.mainFlow;
@@ -931,12 +891,7 @@ class GameInfos extends Process {
             throw "Castle - GUI : there is no float value for " + var199;
         }
         var process4: Process = bg4.process;
-        var var213: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var213 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var213 = hxd.Window.getInstance().get_height();
-        }
+        var var213: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow2.posChanged = true;
         mainFlow2.y = cast(v04, Float) * 0.01 * var213 + padV;
         var mainFlow3: h2d.Flow = this.mainFlow;
@@ -949,22 +904,12 @@ class GameInfos extends Process {
         mainFlow3.set_paddingRight(var237);
         this.mainFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         var outerWidth2: Int = this.mainFlow.get_outerWidth();
-        var var252: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var252 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var252 = hxd.Window.getInstance().get_width();
-        }
+        var var252: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var263: Float;
         if (var252 < outerWidth2) {
             var263 = this.boxScroller.y - Std.int(this.get_pixelScale() * 10.0);
         } else {
-            var var268: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var268 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var268 = hxd.Window.getInstance().get_height();
-            }
+            var var268: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bg5: BG = this.bg;
             var var272: String = (bg5.topBotSame ? "op_paddingTop" : "op_paddingBot");
             var v06: Null<Float> = (cast Data.gui.byId.get(var272) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -974,12 +919,7 @@ class GameInfos extends Process {
             var process5: Process = bg5.process;
             var var282: Float = var268;
             var var285: Float = cast(v06, Float) * 0.01;
-            var var290: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var290 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var290 = hxd.Window.getInstance().get_height();
-            }
+            var var290: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var263 = var282 - var285 * var290 - padV;
         }
         this.heiContent = Std.int(var263 - this.mainFlow.y);
@@ -997,22 +937,12 @@ class GameInfos extends Process {
         this.mainFlow.reflow();
         var mainFlow4: h2d.Flow = this.mainFlow;
         var outerWidth3: Int = this.mainFlow.get_outerWidth();
-        var var315: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var315 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var315 = hxd.Window.getInstance().get_width();
-        }
+        var var315: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var317: Float;
         if (var315 < outerWidth3) {
             var317 = 0.0;
         } else {
-            var var322: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var322 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var322 = hxd.Window.getInstance().get_width();
-            }
+            var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var317 = var322 - this.mainFlow.get_outerWidth() >> 1;
         }
         mainFlow4.posChanged = true;
@@ -1023,12 +953,7 @@ class GameInfos extends Process {
         var var343: Int = boxScroller8.wid + Std.int(boxScroller8.padH * boxScroller8.get_pixelScale()) * 2;
         var mainFlowX: Float = this.mainFlow.x;
         var outerWidth4: Int = this.mainFlow.get_outerWidth();
-        var var352: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var352 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var352 = hxd.Window.getInstance().get_width();
-        }
+        var var352: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var356: Float = -(mainFlowX / (outerWidth4 - var352));
         sliderScroller5.posChanged = true;
         sliderScroller5.x = boxScrollerX + var343 * (var356 < 0.0 ? 0.0 : (var356 > 1.0 ? 1.0 : var356));
@@ -1043,12 +968,7 @@ class GameInfos extends Process {
     public override function update(): Void {
         super.update();
         var outerWidth: Int = this.mainFlow.get_outerWidth();
-        var var47: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var47 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var47 = hxd.Window.getInstance().get_width();
-        }
+        var var47: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         if (var47 < outerWidth) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
             var var133: Bool;
@@ -1059,12 +979,7 @@ class GameInfos extends Process {
                 if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
                     var var79: Int;
                     var79 = parent2.get_bindings().primary[13];
-                    var var87: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0) {
-                        var87 = hxd.Key.isDown(var79);
-                    } else {
-                        var87 = false;
-                    }
+                    var var87: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0 ? hxd.Key.isDown(var79) : false);
                     var var21: Bool;
                     if (!var87) {
                         var var91: Int;
@@ -1080,12 +995,7 @@ class GameInfos extends Process {
                     if (!var21) {
                         var var103: Int;
                         var103 = parent2.get_bindings().third[13];
-                        var var23: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var103 >= 0) {
-                            var23 = hxd.Key.isDown(var103);
-                        } else {
-                            var23 = false;
-                        }
+                        var var23: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var103 >= 0 ? hxd.Key.isDown(var103) : false);
                         var113 = var23;
                     } else {
                         var113 = true;
@@ -1108,12 +1018,7 @@ class GameInfos extends Process {
                 mainFlowX = this.mainFlow.x;
                 var outerWidth2: Int;
                 outerWidth2 = this.mainFlow.get_outerWidth();
-                var var151: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var151 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var151 = hxd.Window.getInstance().get_width();
-                }
+                var var151: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var var154: Float;
                 var154 = -outerWidth2 + var151;
                 if (mainFlowX < var154) {
@@ -1121,12 +1026,7 @@ class GameInfos extends Process {
                     mainFlow3 = this.mainFlow;
                     var outerWidth3: Int;
                     outerWidth3 = this.mainFlow.get_outerWidth();
-                    var var162: Int;
-                    if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var162 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var162 = hxd.Window.getInstance().get_width();
-                    }
+                    var var162: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                     mainFlow3.posChanged = true;
                     mainFlow3.x = -outerWidth3 + var162;
                 }
@@ -1142,12 +1042,7 @@ class GameInfos extends Process {
                 mainFlowX2 = this.mainFlow.x;
                 var outerWidth4: Int;
                 outerWidth4 = this.mainFlow.get_outerWidth();
-                var var186: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var186 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var186 = hxd.Window.getInstance().get_width();
-                }
+                var var186: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var var191: Float;
                 var191 = -(mainFlowX2 / (outerWidth4 - var186));
                 sliderScroller2.posChanged = true;
@@ -1162,12 +1057,7 @@ class GameInfos extends Process {
                 if (!parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11]) && !parent3.padIsDown(parent3.get_bindings().padC[11])) {
                     var var236: Int;
                     var236 = parent3.get_bindings().primary[11];
-                    var var246: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0) {
-                        var246 = hxd.Key.isDown(var236);
-                    } else {
-                        var246 = false;
-                    }
+                    var var246: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0 ? hxd.Key.isDown(var236) : false);
                     var var260: Bool;
                     if (!var246) {
                         var var250: Int;
@@ -1183,12 +1073,7 @@ class GameInfos extends Process {
                     if (!var260) {
                         var var264: Int;
                         var264 = parent3.get_bindings().third[11];
-                        var var34: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var264 >= 0) {
-                            var34 = hxd.Key.isDown(var264);
-                        } else {
-                            var34 = false;
-                        }
+                        var var34: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var264 >= 0 ? hxd.Key.isDown(var264) : false);
                         var274 = var34;
                     } else {
                         var274 = true;
@@ -1227,12 +1112,7 @@ class GameInfos extends Process {
                 mainFlowX4 = this.mainFlow.x;
                 var outerWidth5: Int;
                 outerWidth5 = this.mainFlow.get_outerWidth();
-                var var333: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var333 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var333 = hxd.Window.getInstance().get_width();
-                }
+                var var333: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var var338: Float;
                 var338 = -(mainFlowX4 / (outerWidth5 - var333));
                 sliderScroller3.posChanged = true;
@@ -1246,12 +1126,7 @@ class GameInfos extends Process {
             if (!parent4.padIsPressed(parent4.get_bindings().padA[16]) && !parent4.padIsPressed(parent4.get_bindings().padB[16]) && !parent4.padIsPressed(parent4.get_bindings().padC[16])) {
                 var var387: Int;
                 var387 = parent4.get_bindings().primary[16];
-                var var397: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var387 >= 0) {
-                    var397 = hxd.Key.isPressed(var387);
-                } else {
-                    var397 = false;
-                }
+                var var397: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var387 >= 0 ? hxd.Key.isPressed(var387) : false);
                 var var411: Bool;
                 if (!var397) {
                     var var401: Int;
@@ -1267,12 +1142,7 @@ class GameInfos extends Process {
                 if (!var411) {
                     var var415: Int;
                     var415 = parent4.get_bindings().third[16];
-                    var var425: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var415 >= 0) {
-                        var425 = hxd.Key.isPressed(var415);
-                    } else {
-                        var425 = false;
-                    }
+                    var var425: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var415 >= 0 ? hxd.Key.isPressed(var415) : false);
                     var426 = var425;
                 } else {
                     var426 = true;
@@ -1304,20 +1174,10 @@ class GameInfos extends Process {
         var childrenLength: Int = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).mainFlow.children.length;
         var var18: Null<Int>;
         if (childrenLength >= 2) {
-            var var57: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var57 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var57 = hxd.Window.getInstance().get_width();
-            }
+            var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var18 = Std.int(var57 * 0.25);
         } else {
-            var var65: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                var65 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var65 = hxd.Window.getInstance().get_width();
-            }
+            var var65: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var18 = Std.int(var65 * 0.2);
         }
         fBlueprint3.set_minWidth(fBlueprint4.set_maxWidth(var18));

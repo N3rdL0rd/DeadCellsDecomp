@@ -569,12 +569,7 @@ class Active extends Entity {
                 lib3 = gSpr.lib;
                 var groupName2: String;
                 groupName2 = gSpr.groupName;
-                var var29: LibGroup;
-                if (groupName2 == null) {
-                    var29 = lib3.currentGroup;
-                } else {
-                    var29 = lib3.groups.get(groupName2);
-                }
+                var var29: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 gSpr.group = var29;
                 lib2 = gSpr.lib;
                 var groupName3: String;
@@ -584,12 +579,7 @@ class Active extends Entity {
                 } else {
                     var144 = lib2.groups.get(groupName3);
                 }
-                var var33: FrameData;
-                if (var144 == null) {
-                    var33 = null;
-                } else {
-                    var33 = var144.frames[0];
-                }
+                var var33: FrameData = (var144 == null ? null : var144.frames[0]);
                 gSpr.frameData = var33;
                 if (gSpr.frameData == null) {
                     throw 'Unknown frame: ${gSpr.groupName}(${0})';
@@ -1721,12 +1711,7 @@ class Active extends Entity {
                         groups3 = lib7.groups;
                         var276 = lib7.groups.get(groupName5);
                     }
-                    var var279: FrameData;
-                    if (var276 == null) {
-                        var279 = null;
-                    } else {
-                        var279 = var276.frames[0];
-                    }
+                    var var279: FrameData = (var276 == null ? null : var276.frames[0]);
                     bSpr.frameData = var279;
                     if (bSpr.frameData == null) {
                         var groupName6: String;
@@ -1870,12 +1855,7 @@ class Active extends Entity {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var76 = false;
                     } else {
-                        var var475: LevelMap;
-                        if (this._level == null) {
-                            var475 = null;
-                        } else {
-                            var475 = this._level.map;
-                        }
+                        var var475: LevelMap = (this._level == null ? null : this._level.map);
                         var e1Cx10: Int;
                         e1Cx10 = e1.cx;
                         var e1Cy10: Int;
@@ -1945,12 +1925,7 @@ class Active extends Entity {
                             var81 = var538;
                             var var82: Int;
                             var82 = var551;
-                            var var555: LevelMap;
-                            if (this._level == null) {
-                                var555 = null;
-                            } else {
-                                var555 = this._level.map;
-                            }
+                            var var555: LevelMap = (this._level == null ? null : this._level.map);
                             var var77: LevelMap;
                             var var593: Array<Int>;
                             var var594: Int;
@@ -2029,12 +2004,7 @@ class Active extends Entity {
                             }
                             var var90: Bool;
                             if (!var88) {
-                                var var641: LevelMap;
-                                if (this._level == null) {
-                                    var641 = null;
-                                } else {
-                                    var641 = this._level.map;
-                                }
+                                var var641: LevelMap = (this._level == null ? null : this._level.map);
                                 var var643: Int;
                                 var643 = cast(null, Int);
                                 var wid19: Int;
@@ -2049,12 +2019,7 @@ class Active extends Entity {
                                     var var91: SpotFlags;
                                     var91 = var641.fastSpots[var646];
                                     if (var91 != null) {
-                                        var var654: Int;
-                                        if (var643 > 31) {
-                                            var654 = var91.high;
-                                        } else {
-                                            var654 = var91.low;
-                                        }
+                                        var var654: Int = (var643 > 31 ? var91.high : var91.low);
                                         var90 = var654 & 1 << var643 != 0;
                                     } else {
                                         var90 = false;
@@ -2065,12 +2030,7 @@ class Active extends Entity {
                             }
                             var var770: Bool;
                             if (var90) {
-                                var var660: LevelMap;
-                                if (this._level == null) {
-                                    var660 = null;
-                                } else {
-                                    var660 = this._level.map;
-                                }
+                                var var660: LevelMap = (this._level == null ? null : this._level.map);
                                 var var86: LevelMap;
                                 var var702: Int;
                                 var var706: Int;
@@ -2231,12 +2191,7 @@ class Active extends Entity {
                                     var var100: Int;
                                     var100 = var81 + 1;
                                     for (var791 in var552...var100) {
-                                        var var793: LevelMap;
-                                        if (this._level == null) {
-                                            var793 = null;
-                                        } else {
-                                            var793 = this._level.map;
-                                        }
+                                        var var793: LevelMap = (this._level == null ? null : this._level.map);
                                         var var826: LevelMap;
                                         var var832: Array<Int>;
                                         var var833: Int;
@@ -2336,12 +2291,7 @@ class Active extends Entity {
                                                 var var890: SpotFlags;
                                                 var890 = var880.fastSpots[var885];
                                                 if (var890 != null) {
-                                                    var var894: Int;
-                                                    if (var882 > 31) {
-                                                        var894 = var890.high;
-                                                    } else {
-                                                        var894 = var890.low;
-                                                    }
+                                                    var var894: Int = (var882 > 31 ? var890.high : var890.low);
                                                     var108 = var894 & 1 << var882 != 0;
                                                 } else {
                                                     var108 = false;
@@ -2366,12 +2316,7 @@ class Active extends Entity {
                                     var var906: Int;
                                     var906 = var81 + 1;
                                     for (var907 in var552...var906) {
-                                        var var909: LevelMap;
-                                        if (this._level == null) {
-                                            var909 = null;
-                                        } else {
-                                            var909 = this._level.map;
-                                        }
+                                        var var909: LevelMap = (this._level == null ? null : this._level.map);
                                         var var945: LevelMap;
                                         var var951: Array<Int>;
                                         var var954: Int;
@@ -2451,12 +2396,7 @@ class Active extends Entity {
                                         }
                                         var var1010: Bool;
                                         if (!var1000) {
-                                            var var1002: LevelMap;
-                                            if (this._level == null) {
-                                                var1002 = null;
-                                            } else {
-                                                var1002 = this._level.map;
-                                            }
+                                            var var1002: LevelMap = (this._level == null ? null : this._level.map);
                                             var var1004: Int;
                                             var1004 = cast(null, Int);
                                             var wid27: Int;
@@ -2471,12 +2411,7 @@ class Active extends Entity {
                                                 var var1013: SpotFlags;
                                                 var1013 = var1002.fastSpots[var1007];
                                                 if (var1013 != null) {
-                                                    var var1017: Int;
-                                                    if (var1004 > 31) {
-                                                        var1017 = var1013.high;
-                                                    } else {
-                                                        var1017 = var1013.low;
-                                                    }
+                                                    var var1017: Int = (var1004 > 31 ? var1013.high : var1013.low);
                                                     var1010 = var1017 & 1 << var1004 != 0;
                                                 } else {
                                                     var1010 = false;
@@ -2509,12 +2444,7 @@ class Active extends Entity {
                             var1029 = var538;
                             var var1030: Int;
                             var1030 = var551;
-                            var var109: ((Int, Int) -> Bool);
-                            if (false) {
-                                var109 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var109 = this.isPositionEmpty;
-                            }
+                            var var109: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var109(var516, var529) && var109(var538, var551)) {
                                 var var1034: Int;
                                 var1034 = var551 - var529;

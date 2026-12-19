@@ -369,12 +369,7 @@ class PerkSelect extends Process {
             }
         }
         var perkItems: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }> = var271;
-        var var97: ((Dynamic, Dynamic) -> Int);
-        if (__anon_37307 == null) {
-            var97 = null;
-        } else {
-            var97 = __anon_37307;
-        }
+        var var97: ((Dynamic, Dynamic) -> Int) = (__anon_37307 == null ? null : __anon_37307);
         perkItems.sort(var97);
         this.perks = ([] : Array<{ var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; }>);
         var texts: Array<Text> = ([] : Array<Text>);
@@ -591,23 +586,13 @@ class PerkSelect extends Process {
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
-        var var495: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var495 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var495 = hxd.Window.getInstance().get_height();
-        }
+        var var495: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fbMain3.posChanged = true;
         fbMain3.y -= var495;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var133: (Void -> Dynamic) = () -> this.fbMain.y;
-        var var134: (Void -> Float);
-        if (var133 == null) {
-            var134 = null;
-        } else {
-            var134 = () -> cast(var133(), Float);
-        }
+        var var134: (Void -> Float) = (var133 == null ? null : () -> cast(var133(), Float));
         var var135: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
         arg0FbMain.posChanged = true;
@@ -616,25 +601,15 @@ class PerkSelect extends Process {
         var var136: ((Float) -> Void);
         var136 = var135;
         var fbMainY: Float = this.fbMain.y;
-        var var509: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var509 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var509 = hxd.Window.getInstance().get_height();
-        }
+        var var509: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var134, var136, null, fbMainY + var509, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var var17: (Void -> Float);
         var var19: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fCount.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fCount.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -2928,12 +2903,7 @@ class PerkSelect extends Process {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
-        var var22: h2d.Tile;
-        if (this.perks[this.curPerkId].canBeSelected()) {
-            var22 = Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode));
-        } else {
-            var22 = Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode));
-        }
+        var var22: h2d.Tile = (this.perks[this.curPerkId].canBeSelected() ? Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)) : Assets.ui.getTile("boxSelectRed", 0, (null : libs.heaps.slib.TileFlipMode)));
         this.selection.tile = var22;
         var selection3: h2d.TileGroup.ScaleGrid = this.selection;
         var var102: Float = this.perks[this.curPerkId].fb.x - Std.int(this.get_pixelScale() * 2.0);
@@ -2994,12 +2964,7 @@ class PerkSelect extends Process {
                 }
                 var var71: (Void -> Dynamic);
                 var71 = () -> this.perkFlow.y;
-                var var288: (Void -> Float);
-                if (var71 == null) {
-                    var288 = null;
-                } else {
-                    var288 = () -> cast(var71(), Float);
-                }
+                var var288: (Void -> Float) = (var71 == null ? null : () -> cast(var71(), Float));
                 var var72: ((Dynamic) -> Void);
                 var72 = function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
@@ -3023,12 +2988,7 @@ class PerkSelect extends Process {
                 var302 = cast 0;
             }
             var var306: (Void -> Dynamic) = () -> this.gt.alpha;
-            var var307: (Void -> Float);
-            if (var306 == null) {
-                var307 = null;
-            } else {
-                var307 = () -> cast(var306(), Float);
-            }
+            var var307: (Void -> Float) = (var306 == null ? null : () -> cast(var306(), Float));
             var var308: ((Dynamic) -> Void) = (_setV) -> this.gt.alpha = cast(_setV, Float);
             var var309: ((Float) -> Void);
             var309 = var308;
@@ -3049,12 +3009,7 @@ class PerkSelect extends Process {
                 var336 = cast 0;
             }
             var var340: (Void -> Dynamic) = () -> this.gb.alpha;
-            var var341: (Void -> Float);
-            if (var340 == null) {
-                var341 = null;
-            } else {
-                var341 = () -> cast(var340(), Float);
-            }
+            var var341: (Void -> Float) = (var340 == null ? null : () -> cast(var340(), Float));
             var var342: ((Dynamic) -> Void) = (_setV) -> this.gb.alpha = cast(_setV, Float);
             var var343: ((Float) -> Void);
             var343 = var342;
@@ -3078,12 +3033,7 @@ class PerkSelect extends Process {
                 }
                 var var432: (Void -> Dynamic);
                 var432 = () -> this.perkFlow.y;
-                var var433: (Void -> Float);
-                if (var432 == null) {
-                    var433 = null;
-                } else {
-                    var433 = () -> cast(var432(), Float);
-                }
+                var var433: (Void -> Float) = (var432 == null ? null : () -> cast(var432(), Float));
                 var var434: ((Dynamic) -> Void);
                 var434 = function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
@@ -3107,12 +3057,7 @@ class PerkSelect extends Process {
                     }
                     var var472: (Void -> Dynamic);
                     var472 = () -> this.perkFlow.y;
-                    var var473: (Void -> Float);
-                    if (var472 == null) {
-                        var473 = null;
-                    } else {
-                        var473 = () -> cast(var472(), Float);
-                    }
+                    var var473: (Void -> Float) = (var472 == null ? null : () -> cast(var472(), Float));
                     var var474: ((Dynamic) -> Void);
                     var474 = function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
@@ -3131,12 +3076,7 @@ class PerkSelect extends Process {
         var hei2: Int = boxScroller2.hei;
         var var491: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
         var var492: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var493: (Void -> Float);
-        if (var492 == null) {
-            var493 = null;
-        } else {
-            var493 = () -> cast(var492(), Float);
-        }
+        var var493: (Void -> Float) = (var492 == null ? null : () -> cast(var492(), Float));
         var var494: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -4161,18 +4101,8 @@ class PerkSelect extends Process {
     }
 
     public function getMaxPerksHere(): Int {
-        var maxTotalPerk: Int;
-        if (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.mutationLimit > -1) {
-            maxTotalPerk = pr.Game.ME.data.cgData.mutationLimit;
-        } else {
-            maxTotalPerk = Std.int(cast 3);
-        }
-        var maxPerkHere: Int;
-        if (Std.is(this.source, en.inter.npc.PerkMaster)) {
-            maxPerkHere = (cast this.source : en.inter.npc.PerkMaster).maxPerkHere;
-        } else {
-            maxPerkHere = 99;
-        }
+        var maxTotalPerk: Int = (pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.mutationLimit > -1 ? pr.Game.ME.data.cgData.mutationLimit : Std.int(cast 3));
+        var maxPerkHere: Int = (Std.is(this.source, en.inter.npc.PerkMaster) ? (cast this.source : en.inter.npc.PerkMaster).maxPerkHere : 99);
         return (maxTotalPerk < maxPerkHere ? maxTotalPerk : maxPerkHere);
     }
 
@@ -4209,24 +4139,9 @@ class PerkSelect extends Process {
         if (pr.Game.ME.isTraining() || pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree()) {
             return 0;
         }
-        var var7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var7 = null;
-        } else {
-            var7 = Data.truelle.byId.get("PerkResetCosts");
-        }
-        var a: Array<Float>;
-        if (var7 == null) {
-            a = null;
-        } else {
-            a = var7.value0;
-        }
-        var var13: Float;
-        if (pr.Game.ME.data.perkResetCount >= a.length) {
-            var13 = a[a.length - 1];
-        } else {
-            var13 = a[pr.Game.ME.data.perkResetCount];
-        }
+        var var7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("PerkResetCosts"));
+        var a: Array<Float> = (var7 == null ? null : var7.value0);
+        var var13: Float = (pr.Game.ME.data.perkResetCount >= a.length ? a[a.length - 1] : a[pr.Game.ME.data.perkResetCount]);
         return Std.int(var13);
     }
 
@@ -4252,12 +4167,7 @@ class PerkSelect extends Process {
         fCount2.x = var74;
         fCount2.posChanged = true;
         fCount2.y = var83;
-        var var86: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var86 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var86 = hxd.Window.getInstance().get_width();
-        }
+        var var86: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -4351,12 +4261,7 @@ class PerkSelect extends Process {
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain2: FlowBox = this.fbMain;
-        var var271: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var271 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var271 = hxd.Window.getInstance().get_width();
-        }
+        var var271: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbMainBox: UIBox = this.fbMain.box;
         var var287: Float = Std.int(var271 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
         var var298: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
@@ -4493,12 +4398,7 @@ class PerkSelect extends Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
                         var var110: Int;
                         var110 = parent2.get_bindings().primary[12];
-                        var var118: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var110 >= 0) {
-                            var118 = hxd.Key.isDown(var110);
-                        } else {
-                            var118 = false;
-                        }
+                        var var118: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var110 >= 0 ? hxd.Key.isDown(var110) : false);
                         var var19: Bool;
                         if (!var118) {
                             var var122: Int;
@@ -4514,12 +4414,7 @@ class PerkSelect extends Process {
                         if (!var19) {
                             var var134: Int;
                             var134 = parent2.get_bindings().third[12];
-                            var var21: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var134 >= 0) {
-                                var21 = hxd.Key.isDown(var134);
-                            } else {
-                                var21 = false;
-                            }
+                            var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var134 >= 0 ? hxd.Key.isDown(var134) : false);
                             var144 = var21;
                         } else {
                             var144 = true;
@@ -4542,12 +4437,7 @@ class PerkSelect extends Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
                         var var211: Int;
                         var211 = parent3.get_bindings().primary[12];
-                        var var221: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var211 >= 0) {
-                            var221 = hxd.Key.isPressed(var211);
-                        } else {
-                            var221 = false;
-                        }
+                        var var221: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var211 >= 0 ? hxd.Key.isPressed(var211) : false);
                         var var235: Bool;
                         if (!var221) {
                             var var225: Int;
@@ -4563,12 +4453,7 @@ class PerkSelect extends Process {
                         if (!var235) {
                             var var239: Int;
                             var239 = parent3.get_bindings().third[12];
-                            var var24: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var239 >= 0) {
-                                var24 = hxd.Key.isPressed(var239);
-                            } else {
-                                var24 = false;
-                            }
+                            var var24: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var239 >= 0 ? hxd.Key.isPressed(var239) : false);
                             var249 = var24;
                         } else {
                             var249 = true;
@@ -4626,12 +4511,7 @@ class PerkSelect extends Process {
                     if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
                         var var436: Int;
                         var436 = parent4.get_bindings().primary[10];
-                        var var446: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0) {
-                            var446 = hxd.Key.isDown(var436);
-                        } else {
-                            var446 = false;
-                        }
+                        var var446: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0 ? hxd.Key.isDown(var436) : false);
                         var var460: Bool;
                         if (!var446) {
                             var var450: Int;
@@ -4647,12 +4527,7 @@ class PerkSelect extends Process {
                         if (!var460) {
                             var var464: Int;
                             var464 = parent4.get_bindings().third[10];
-                            var var474: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var464 >= 0) {
-                                var474 = hxd.Key.isDown(var464);
-                            } else {
-                                var474 = false;
-                            }
+                            var var474: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var464 >= 0 ? hxd.Key.isDown(var464) : false);
                             var475 = var474;
                         } else {
                             var475 = true;
@@ -4675,12 +4550,7 @@ class PerkSelect extends Process {
                     if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
                         var var544: Int;
                         var544 = parent5.get_bindings().primary[10];
-                        var var554: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
-                            var554 = hxd.Key.isPressed(var544);
-                        } else {
-                            var554 = false;
-                        }
+                        var var554: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0 ? hxd.Key.isPressed(var544) : false);
                         var var568: Bool;
                         if (!var554) {
                             var var558: Int;
@@ -4696,12 +4566,7 @@ class PerkSelect extends Process {
                         if (!var568) {
                             var var572: Int;
                             var572 = parent5.get_bindings().third[10];
-                            var var41: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0) {
-                                var41 = hxd.Key.isPressed(var572);
-                            } else {
-                                var41 = false;
-                            }
+                            var var41: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0 ? hxd.Key.isPressed(var572) : false);
                             var582 = var41;
                         } else {
                             var582 = true;
@@ -4756,12 +4621,7 @@ class PerkSelect extends Process {
                 if (!parent6.padIsDown(parent6.get_bindings().padA[12]) && !parent6.padIsDown(parent6.get_bindings().padB[12]) && !parent6.padIsDown(parent6.get_bindings().padC[12])) {
                     var var783: Int;
                     var783 = parent6.get_bindings().primary[12];
-                    var var793: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var783 >= 0) {
-                        var793 = hxd.Key.isDown(var783);
-                    } else {
-                        var793 = false;
-                    }
+                    var var793: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var783 >= 0 ? hxd.Key.isDown(var783) : false);
                     var var807: Bool;
                     if (!var793) {
                         var var797: Int;
@@ -4777,12 +4637,7 @@ class PerkSelect extends Process {
                     if (!var807) {
                         var var811: Int;
                         var811 = parent6.get_bindings().third[12];
-                        var var821: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var811 >= 0) {
-                            var821 = hxd.Key.isDown(var811);
-                        } else {
-                            var821 = false;
-                        }
+                        var var821: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var811 >= 0 ? hxd.Key.isDown(var811) : false);
                         var822 = var821;
                     } else {
                         var822 = true;
@@ -4806,12 +4661,7 @@ class PerkSelect extends Process {
                     if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
                         var var884: Int;
                         var884 = parent7.get_bindings().primary[10];
-                        var var894: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0) {
-                            var894 = hxd.Key.isDown(var884);
-                        } else {
-                            var894 = false;
-                        }
+                        var var894: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0 ? hxd.Key.isDown(var884) : false);
                         var var907: Bool;
                         if (!var894) {
                             var var898: Int;
@@ -4827,12 +4677,7 @@ class PerkSelect extends Process {
                         if (!var907) {
                             var var911: Int;
                             var911 = parent7.get_bindings().third[10];
-                            var var44: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var911 >= 0) {
-                                var44 = hxd.Key.isDown(var911);
-                            } else {
-                                var44 = false;
-                            }
+                            var var44: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var911 >= 0 ? hxd.Key.isDown(var911) : false);
                             var921 = var44;
                         } else {
                             var921 = true;
@@ -4873,12 +4718,7 @@ class PerkSelect extends Process {
                 if (!parent8.padIsPressed(parent8.get_bindings().padA[22]) && !parent8.padIsPressed(parent8.get_bindings().padB[22]) && !parent8.padIsPressed(parent8.get_bindings().padC[22])) {
                     var var1004: Int;
                     var1004 = parent8.get_bindings().primary[22];
-                    var var1014: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1004 >= 0) {
-                        var1014 = hxd.Key.isPressed(var1004);
-                    } else {
-                        var1014 = false;
-                    }
+                    var var1014: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1004 >= 0 ? hxd.Key.isPressed(var1004) : false);
                     var var1028: Bool;
                     if (!var1014) {
                         var var1018: Int;
@@ -4894,12 +4734,7 @@ class PerkSelect extends Process {
                     if (!var1028) {
                         var var1032: Int;
                         var1032 = parent8.get_bindings().third[22];
-                        var var45: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1032 >= 0) {
-                            var45 = hxd.Key.isPressed(var1032);
-                        } else {
-                            var45 = false;
-                        }
+                        var var45: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1032 >= 0 ? hxd.Key.isPressed(var1032) : false);
                         var1042 = var45;
                     } else {
                         var1042 = true;
@@ -4922,12 +4757,7 @@ class PerkSelect extends Process {
                     if (!parent9.padIsPressed(parent9.get_bindings().padA[23]) && !parent9.padIsPressed(parent9.get_bindings().padB[23]) && !parent9.padIsPressed(parent9.get_bindings().padC[23])) {
                         var var1086: Int;
                         var1086 = parent9.get_bindings().primary[23];
-                        var var1096: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1086 >= 0) {
-                            var1096 = hxd.Key.isPressed(var1086);
-                        } else {
-                            var1096 = false;
-                        }
+                        var var1096: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1086 >= 0 ? hxd.Key.isPressed(var1086) : false);
                         var var1109: Bool;
                         if (!var1096) {
                             var var1100: Int;
@@ -4943,12 +4773,7 @@ class PerkSelect extends Process {
                         if (!var1109) {
                             var var1113: Int;
                             var1113 = parent9.get_bindings().third[23];
-                            var var48: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1113 >= 0) {
-                                var48 = hxd.Key.isPressed(var1113);
-                            } else {
-                                var48 = false;
-                            }
+                            var var48: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1113 >= 0 ? hxd.Key.isPressed(var1113) : false);
                             var1123 = var48;
                         } else {
                             var1123 = true;
@@ -4971,12 +4796,7 @@ class PerkSelect extends Process {
                         if (!parent10.padIsPressed(parent10.get_bindings().padA[14]) && !parent10.padIsPressed(parent10.get_bindings().padB[14]) && !parent10.padIsPressed(parent10.get_bindings().padC[14])) {
                             var var1167: Int;
                             var1167 = parent10.get_bindings().primary[14];
-                            var var1177: Bool;
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1167 >= 0) {
-                                var1177 = hxd.Key.isPressed(var1167);
-                            } else {
-                                var1177 = false;
-                            }
+                            var var1177: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1167 >= 0 ? hxd.Key.isPressed(var1167) : false);
                             var var1190: Bool;
                             if (!var1177) {
                                 var var1181: Int;
@@ -4992,12 +4812,7 @@ class PerkSelect extends Process {
                             if (!var1190) {
                                 var var1194: Int;
                                 var1194 = parent10.get_bindings().third[14];
-                                var var51: Bool;
-                                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1194 >= 0) {
-                                    var51 = hxd.Key.isPressed(var1194);
-                                } else {
-                                    var51 = false;
-                                }
+                                var var51: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1194 >= 0 ? hxd.Key.isPressed(var1194) : false);
                                 var1204 = var51;
                             } else {
                                 var1204 = true;
@@ -5020,12 +4835,7 @@ class PerkSelect extends Process {
                             if (!parent11.padIsPressed(parent11.get_bindings().padA[16]) && !parent11.padIsPressed(parent11.get_bindings().padB[16]) && !parent11.padIsPressed(parent11.get_bindings().padC[16])) {
                                 var var1248: Int;
                                 var1248 = parent11.get_bindings().primary[16];
-                                var var1258: Bool;
-                                if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1248 >= 0) {
-                                    var1258 = hxd.Key.isPressed(var1248);
-                                } else {
-                                    var1258 = false;
-                                }
+                                var var1258: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1248 >= 0 ? hxd.Key.isPressed(var1248) : false);
                                 var var1271: Bool;
                                 if (!var1258) {
                                     var var1262: Int;
@@ -5041,12 +4851,7 @@ class PerkSelect extends Process {
                                 if (!var1271) {
                                     var var1275: Int;
                                     var1275 = parent11.get_bindings().third[16];
-                                    var var54: Bool;
-                                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1275 >= 0) {
-                                        var54 = hxd.Key.isPressed(var1275);
-                                    } else {
-                                        var54 = false;
-                                    }
+                                    var var54: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1275 >= 0 ? hxd.Key.isPressed(var1275) : false);
                                     var1285 = var54;
                                 } else {
                                     var1285 = true;
@@ -5063,12 +4868,7 @@ class PerkSelect extends Process {
                             tw2 = this.tw;
                             var var65: (Void -> Dynamic);
                             var65 = () -> this.fCount.alpha;
-                            var var66: (Void -> Float);
-                            if (var65 == null) {
-                                var66 = null;
-                            } else {
-                                var66 = () -> cast(var65(), Float);
-                            }
+                            var var66: (Void -> Float) = (var65 == null ? null : () -> cast(var65(), Float));
                             var var67: ((Dynamic) -> Void);
                             var67 = (var1) -> this.fCount.alpha = cast(var1, Float);
                             var var68: ((Float) -> Void);
@@ -5078,12 +4878,7 @@ class PerkSelect extends Process {
                             tw3 = this.tw;
                             var var1295: (Void -> Dynamic);
                             var1295 = () -> this.fControlLabel.alpha;
-                            var var1296: (Void -> Float);
-                            if (var1295 == null) {
-                                var1296 = null;
-                            } else {
-                                var1296 = () -> cast(var1295(), Float);
-                            }
+                            var var1296: (Void -> Float) = (var1295 == null ? null : () -> cast(var1295(), Float));
                             var var1297: ((Dynamic) -> Void);
                             var1297 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
                             var var1298: ((Float) -> Void);
@@ -5093,12 +4888,7 @@ class PerkSelect extends Process {
                             tw4 = this.tw;
                             var var1306: (Void -> Dynamic);
                             var1306 = () -> this.fbMain.y;
-                            var var1307: (Void -> Float);
-                            if (var1306 == null) {
-                                var1307 = null;
-                            } else {
-                                var1307 = () -> cast(var1306(), Float);
-                            }
+                            var var1307: (Void -> Float) = (var1306 == null ? null : () -> cast(var1306(), Float));
                             var var1308: ((Dynamic) -> Void);
                             var1308 = function(var1: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
@@ -5109,12 +4899,7 @@ class PerkSelect extends Process {
                             var1309 = var1308;
                             var fbMainY: Float;
                             fbMainY = this.fbMain.y;
-                            var var1316: Int;
-                            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                                var1316 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-                            } else {
-                                var1316 = hxd.Window.getInstance().get_height();
-                            }
+                            var var1316: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                             tw4.create_(var1307, var1309, null, fbMainY - var1316, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                             if (pr.Game.ME != null) {
                                 pr.Game.ME.resume();

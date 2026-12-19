@@ -318,12 +318,7 @@ class BossRushTierHotel extends Entity {
         }
         var tw2: Tweenie = this.tw;
         var var27: (Void -> Dynamic) = () -> spr.alpha;
-        var var28: (Void -> Float);
-        if (var27 == null) {
-            var28 = null;
-        } else {
-            var28 = () -> cast(var27(), Float);
-        }
+        var var28: (Void -> Float) = (var27 == null ? null : () -> cast(var27(), Float));
         var var29: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
         var var30: ((Float) -> Void);
         var30 = var29;
@@ -332,36 +327,21 @@ class BossRushTierHotel extends Entity {
         _tween.onEnd = () -> spr.set_visible(false);
         var tw3: Tweenie = this.tw;
         var var52: (Void -> Dynamic) = () -> glow.loColor__.x;
-        var var53: (Void -> Float);
-        if (var52 == null) {
-            var53 = null;
-        } else {
-            var53 = () -> cast(var52(), Float);
-        }
+        var var53: (Void -> Float) = (var52 == null ? null : () -> cast(var52(), Float));
         var var54: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.x = cast(_setV, Float);
         var var55: ((Float) -> Void);
         var55 = var54;
         _tween = tw3.create_(var53, var55, null, 1.0, TType.TBurnIn, 500.0);
         var tw4: Tweenie = this.tw;
         var var63: (Void -> Dynamic) = () -> glow.loColor__.y;
-        var var64: (Void -> Float);
-        if (var63 == null) {
-            var64 = null;
-        } else {
-            var64 = () -> cast(var63(), Float);
-        }
+        var var64: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
         var var65: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.y = cast(_setV, Float);
         var var66: ((Float) -> Void);
         var66 = var65;
         _tween = tw4.create_(var64, var66, null, 1.0, TType.TBurnIn, 500.0);
         var tw5: Tweenie = this.tw;
         var var74: (Void -> Dynamic) = () -> glow.loColor__.z;
-        var var75: (Void -> Float);
-        if (var74 == null) {
-            var75 = null;
-        } else {
-            var75 = () -> cast(var74(), Float);
-        }
+        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
         var var76: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.z = cast(_setV, Float);
         var var77: ((Float) -> Void);
         var77 = var76;

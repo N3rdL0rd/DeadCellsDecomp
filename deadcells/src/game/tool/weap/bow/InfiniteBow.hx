@@ -61,27 +61,12 @@ class InfiniteBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var94: LibGroup;
-            if (groupName2 == null) {
-                var94 = lib3.currentGroup;
-            } else {
-                var94 = lib3.groups.get(groupName2);
-            }
+            var var94: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var94;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var96: LibGroup;
-            if (groupName3 == null) {
-                var96 = lib2.currentGroup;
-            } else {
-                var96 = lib2.groups.get(groupName3);
-            }
-            var var99: FrameData;
-            if (var96 == null) {
-                var99 = null;
-            } else {
-                var99 = var96.frames[0];
-            }
+            var var96: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var99: FrameData = (var96 == null ? null : var96.frames[0]);
             bSpr.frameData = var99;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

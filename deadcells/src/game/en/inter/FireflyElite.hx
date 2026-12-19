@@ -109,18 +109,8 @@ class FireflyElite extends en.Interactive {
         spr4.y = var43;
         if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
-            var var70: Float;
-            if (this.spr != null) {
-                var70 = this.spr.x;
-            } else {
-                var70 = (this.cx + this.xr) * 24.0;
-            }
-            var var78: Float;
-            if (this.spr != null) {
-                var78 = this.spr.y;
-            } else {
-                var78 = (this.cy + this.yr) * 24.0;
-            }
+            var var70: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var78: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             fx2.subTeleporter(var70, var78, this.color);
         }
     }

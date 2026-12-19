@@ -46,51 +46,26 @@ class TextureAtlas {
                     if (reader.readTuple(cast tuple) == 2) {
                         var dyn: Dynamic;
                         dyn = tuple[0];
-                        var var49: String;
-                        if (dyn == null) {
-                            var49 = null;
-                        } else {
-                            var49 = Std.string(dyn);
-                        }
+                        var var49: String = (dyn == null ? null : Std.string(dyn));
                         atlasPage.width = cast(Std.parseInt(var49), Int);
                         var tupleDyn: Dynamic;
                         tupleDyn = tuple[1];
-                        var var53: String;
-                        if (tupleDyn == null) {
-                            var53 = null;
-                        } else {
-                            var53 = Std.string(tupleDyn);
-                        }
+                        var var53: String = (tupleDyn == null ? null : Std.string(tupleDyn));
                         atlasPage.height = cast(Std.parseInt(var53), Int);
                         reader.readTuple(cast tuple);
                     }
                     var tupleDyn2: Dynamic;
                     tupleDyn2 = tuple[0];
-                    var var59: String;
-                    if (tupleDyn2 == null) {
-                        var59 = null;
-                    } else {
-                        var59 = Std.string(tupleDyn2);
-                    }
+                    var var59: String = (tupleDyn2 == null ? null : Std.string(tupleDyn2));
                     page.format = var59;
                     reader.readTuple(cast tuple);
                     var tupleDyn3: Dynamic;
                     tupleDyn3 = tuple[0];
-                    var var63: String;
-                    if (tupleDyn3 == null) {
-                        var63 = null;
-                    } else {
-                        var63 = Std.string(tupleDyn3);
-                    }
+                    var var63: String = (tupleDyn3 == null ? null : Std.string(tupleDyn3));
                     page.minFilter = var63;
                     var tupleDyn4: Dynamic;
                     tupleDyn4 = tuple[1];
-                    var var66: String;
-                    if (tupleDyn4 == null) {
-                        var66 = null;
-                    } else {
-                        var66 = Std.string(tupleDyn4);
-                    }
+                    var var66: String = (tupleDyn4 == null ? null : Std.string(tupleDyn4));
                     page.magFilter = var66;
                     var direction: String;
                     direction = reader.readValue();
@@ -122,40 +97,20 @@ class TextureAtlas {
                     reader.readTuple(cast tuple);
                     var tupleDyn5: Dynamic;
                     tupleDyn5 = tuple[0];
-                    var var86: String;
-                    if (tupleDyn5 == null) {
-                        var86 = null;
-                    } else {
-                        var86 = Std.string(tupleDyn5);
-                    }
+                    var var86: String = (tupleDyn5 == null ? null : Std.string(tupleDyn5));
                     x = cast(Std.parseInt(var86), Int);
                     var tupleDyn6: Dynamic;
                     tupleDyn6 = tuple[1];
-                    var var90: String;
-                    if (tupleDyn6 == null) {
-                        var90 = null;
-                    } else {
-                        var90 = Std.string(tupleDyn6);
-                    }
+                    var var90: String = (tupleDyn6 == null ? null : Std.string(tupleDyn6));
                     y = cast(Std.parseInt(var90), Int);
                     reader.readTuple(cast tuple);
                     var tupleDyn7: Dynamic;
                     tupleDyn7 = tuple[0];
-                    var var94: String;
-                    if (tupleDyn7 == null) {
-                        var94 = null;
-                    } else {
-                        var94 = Std.string(tupleDyn7);
-                    }
+                    var var94: String = (tupleDyn7 == null ? null : Std.string(tupleDyn7));
                     width = cast(Std.parseInt(var94), Int);
                     var tupleDyn8: Dynamic;
                     tupleDyn8 = tuple[1];
-                    var var97: String;
-                    if (tupleDyn8 == null) {
-                        var97 = null;
-                    } else {
-                        var97 = Std.string(tupleDyn8);
-                    }
+                    var var97: String = (tupleDyn8 == null ? null : Std.string(tupleDyn8));
                     height = cast(Std.parseInt(var97), Int);
                     region.u = x / page.width;
                     region.v = y / page.height;
@@ -177,12 +132,7 @@ class TextureAtlas {
                             var33 = new hl.Bytes(16);
                             var tupleDyn9: Dynamic;
                             tupleDyn9 = tuple[0];
-                            var var138: String;
-                            if (tupleDyn9 == null) {
-                                var138 = null;
-                            } else {
-                                var138 = Std.string(tupleDyn9);
-                            }
+                            var var138: String = (tupleDyn9 == null ? null : Std.string(tupleDyn9));
                             var parseInt2: Int;
                             parseInt2 = cast(Std.parseInt(var138), Int);
                             var33.setI32(0 << 2, parseInt2);
@@ -190,12 +140,7 @@ class TextureAtlas {
                             var142 = 0 + 1;
                             var tupleDyn10: Dynamic;
                             tupleDyn10 = tuple[1];
-                            var var145: String;
-                            if (tupleDyn10 == null) {
-                                var145 = null;
-                            } else {
-                                var145 = Std.string(tupleDyn10);
-                            }
+                            var var145: String = (tupleDyn10 == null ? null : Std.string(tupleDyn10));
                             var parseInt3: Int;
                             parseInt3 = cast(Std.parseInt(var145), Int);
                             var33.setI32(var142 << 2, parseInt3);
@@ -203,23 +148,13 @@ class TextureAtlas {
                             var150 = var142 + 1;
                             var tupleDyn11: Dynamic;
                             tupleDyn11 = tuple[2];
-                            var var153: String;
-                            if (tupleDyn11 == null) {
-                                var153 = null;
-                            } else {
-                                var153 = Std.string(tupleDyn11);
-                            }
+                            var var153: String = (tupleDyn11 == null ? null : Std.string(tupleDyn11));
                             var parseInt4: Int;
                             parseInt4 = cast(Std.parseInt(var153), Int);
                             var33.setI32(var150 << 2, parseInt4);
                             var tupleDyn12: Dynamic;
                             tupleDyn12 = tuple[3];
-                            var var161: String;
-                            if (tupleDyn12 == null) {
-                                var161 = null;
-                            } else {
-                                var161 = Std.string(tupleDyn12);
-                            }
+                            var var161: String = (tupleDyn12 == null ? null : Std.string(tupleDyn12));
                             var parseInt5: Int;
                             parseInt5 = cast(Std.parseInt(var161), Int);
                             var33.setI32(var150 + 1 << 2, parseInt5);
@@ -229,21 +164,11 @@ class TextureAtlas {
                     }
                     var tupleDyn13: Dynamic;
                     tupleDyn13 = tuple[0];
-                    var var172: String;
-                    if (tupleDyn13 == null) {
-                        var172 = null;
-                    } else {
-                        var172 = Std.string(tupleDyn13);
-                    }
+                    var var172: String = (tupleDyn13 == null ? null : Std.string(tupleDyn13));
                     region.originalWidth = cast(Std.parseInt(var172), Int);
                     var tupleDyn14: Dynamic;
                     tupleDyn14 = tuple[1];
-                    var var177: String;
-                    if (tupleDyn14 == null) {
-                        var177 = null;
-                    } else {
-                        var177 = Std.string(tupleDyn14);
-                    }
+                    var var177: String = (tupleDyn14 == null ? null : Std.string(tupleDyn14));
                     region.originalHeight = cast(Std.parseInt(var177), Int);
                     if (region.rotate) {
                         region.packedWidth = region.originalHeight;
@@ -255,21 +180,11 @@ class TextureAtlas {
                     reader.readTuple(cast tuple);
                     var tupleDyn15: Dynamic;
                     tupleDyn15 = tuple[0];
-                    var var188: String;
-                    if (tupleDyn15 == null) {
-                        var188 = null;
-                    } else {
-                        var188 = Std.string(tupleDyn15);
-                    }
+                    var var188: String = (tupleDyn15 == null ? null : Std.string(tupleDyn15));
                     region.offsetX = cast(Std.parseInt(var188), Int);
                     var tupleDyn16: Dynamic;
                     tupleDyn16 = tuple[1];
-                    var var194: String;
-                    if (tupleDyn16 == null) {
-                        var194 = null;
-                    } else {
-                        var194 = Std.string(tupleDyn16);
-                    }
+                    var var194: String = (tupleDyn16 == null ? null : Std.string(tupleDyn16));
                     region.offsetY = cast(Std.parseInt(var194), Int);
                     region.index = cast(Std.parseInt(reader.readValue()), Int);
                     textureLoader.loadRegion(region);
@@ -314,12 +229,7 @@ class Reader {
             return null;
         }
         var dyn: Dynamic = this.lines[this.index++];
-        var var10: String;
-        if (dyn == null) {
-            var10 = null;
-        } else {
-            var10 = Std.string(dyn);
-        }
+        var var10: String = (dyn == null ? null : Std.string(dyn));
         return var10;
     }
 

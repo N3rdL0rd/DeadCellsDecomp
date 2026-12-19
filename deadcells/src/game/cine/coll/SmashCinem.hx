@@ -112,23 +112,13 @@ class SmashCinem extends KeyframesCinematic {
         super.next();
         var tw2: Tweenie = this.tw;
         var var66: (Void -> Dynamic) = () -> this.startMask.alpha;
-        var var67: (Void -> Float);
-        if (var66 == null) {
-            var67 = null;
-        } else {
-            var67 = () -> cast(var66(), Float);
-        }
+        var var67: (Void -> Float) = (var66 == null ? null : () -> cast(var66(), Float));
         var var68: ((Dynamic) -> Void) = (_setV) -> this.startMask.alpha = cast(_setV, Float);
         var var69: ((Float) -> Void);
         var69 = var68;
         var _tween: Tween = tw2.create_(var67, var69, cast 1, 0.0, null, 300.0);
         this.delayer.addS("newText", function() {
-        var var1: String;
-        if (this.texts.length > 0) {
-            var1 = this.texts.shift();
-        } else {
-            var1 = GetText.inlineL113(Lang.t, "...", null);
-        }
+        var var1: String = (this.texts.length > 0 ? this.texts.shift() : GetText.inlineL113(Lang.t, "...", null));
         this.setText(var1);
     }, 0.5);
     }
@@ -145,18 +135,8 @@ class SmashCinem extends KeyframesCinematic {
         if (nt != null) {
             this.cs = new CollectorSaying(this, nt, this.speechSfxDeck, null);
             var csRoot: h2d.Layers = this.cs.root;
-            var var24: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var24 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var24 = hxd.Window.getInstance().get_width();
-            }
-            var var28: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var28 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var28 = hxd.Window.getInstance().get_height();
-            }
+            var var24: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var var28: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.posChanged = true;
             csRoot.x = var24 * 0.2;
@@ -381,7 +361,6 @@ class SmashCinem extends KeyframesCinematic {
             p.playAnimAndKill(Assets.fx, "fxLightningA", cast 1);
             p.scaleX = p.scaleY = 1.7;
             this.delayer.addS(null, function() {
-        var var35: Int;
         var var40: Int;
         var var42: Int;
         var var51: Int;
@@ -389,11 +368,7 @@ class SmashCinem extends KeyframesCinematic {
         var var62: Int;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var var8: tool.FxTileCache.FxTile = assetsFxTile._fxLightningB[Std.random(assetsFxTile._fxLightningB.length)];
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var35 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var35 = hxd.Window.getInstance().get_width();
-        }
+        var var35: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var36: Float = var35 / this.fxSbAdd.scaleX;
         if (var36 > 0.0) {
             var var38: Int = Std.int(var36 + 0.5);

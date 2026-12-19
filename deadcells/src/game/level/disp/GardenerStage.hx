@@ -713,19 +713,9 @@ class GardenerStage extends Cliff {
             var var37: Bool;
             if (dist <= 16.0 && Math.abs(hero.dx) > 0.0) {
                 if (hero._level != null) {
-                    var var28: LevelMap;
-                    if (hero._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = hero._level.map;
-                    }
+                    var var28: LevelMap = (hero._level == null ? null : hero._level.map);
                     if (var28 != null) {
-                        var var103: LevelMap;
-                        if (hero._level == null) {
-                            var103 = null;
-                        } else {
-                            var103 = hero._level.map;
-                        }
+                        var var103: LevelMap = (hero._level == null ? null : hero._level.map);
                         var heroCx: Int;
                         heroCx = hero.cx;
                         var var107: Int;
@@ -736,12 +726,7 @@ class GardenerStage extends Cliff {
                         if (heroCx < 0 || heroCx >= var103.wid || var107 < 0 || var107 >= var103.hei || var103.collisions[heroCx + var107 * var103.wid] & 1 != 0) {
                             var heroYr: Float;
                             heroYr = hero.yr;
-                            var var31: LevelMap;
-                            if (hero._level == null) {
-                                var31 = null;
-                            } else {
-                                var31 = hero._level.map;
-                            }
+                            var var31: LevelMap = (hero._level == null ? null : hero._level.map);
                             var var26: Float;
                             var26 = hero.xr;
                             var26 = var31.getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr);
@@ -802,12 +787,7 @@ class GardenerStage extends Cliff {
                     levelTw = this.level.tw;
                     var var44: (Void -> Dynamic);
                     var44 = () -> e.rotation;
-                    var var45: (Void -> Float);
-                    if (var44 == null) {
-                        var45 = null;
-                    } else {
-                        var45 = () -> cast(var44(), Float);
-                    }
+                    var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
                     var var46: ((Dynamic) -> Void);
                     var46 = (_setV) -> e.rotation = cast(_setV, Float);
                     var var47: ((Float) -> Void);
@@ -828,12 +808,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             var53 = null;
         } else {
-            var var191: LevelMap;
-            if (hero._level == null) {
-                var191 = null;
-            } else {
-                var191 = hero._level.map;
-            }
+            var var191: LevelMap = (hero._level == null ? null : hero._level.map);
             var53 = var191.getRoomAt(hero.cx, hero.cy);
         }
         if (var53 == null) {
@@ -843,12 +818,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             var196 = null;
         } else {
-            var var198: LevelMap;
-            if (hero._level == null) {
-                var198 = null;
-            } else {
-                var198 = hero._level.map;
-            }
+            var var198: LevelMap = (hero._level == null ? null : hero._level.map);
             var196 = var198.getRoomAt(hero.cx, hero.cy);
         }
         var isInside: Bool = var196.hasMarker("BossSpot", null);
@@ -856,12 +826,7 @@ class GardenerStage extends Cliff {
         if (hero._level == null) {
             var203 = null;
         } else {
-            var var205: LevelMap;
-            if (hero._level == null) {
-                var205 = null;
-            } else {
-                var205 = hero._level.map;
-            }
+            var var205: LevelMap = (hero._level == null ? null : hero._level.map);
             var203 = var205.getRoomAt(hero.cx, hero.cy);
         }
         if (var203.hasMarker("HiddenTrigger", null)) {

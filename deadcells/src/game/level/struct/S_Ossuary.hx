@@ -13,12 +13,7 @@ class S_Ossuary extends Scoring {
         var rng2: Rand = this.rng;
         var var16: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var16;
-        var var8: Null<Int>;
-        if (((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-            var8 = 6;
-        } else {
-            var8 = 7;
-        }
+        var var8: Null<Int> = (((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
         super.addRooms("Combat", null, var8, 1, "start", this.exits, null);
         super.addRooms("Combat", null, 23, 4, "start", this.exits, null);
         super.addRooms("Combat", null, null, 6, "start", this.exits, null);

@@ -59,27 +59,12 @@ class StartBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var86: LibGroup;
-            if (groupName2 == null) {
-                var86 = lib3.currentGroup;
-            } else {
-                var86 = lib3.groups.get(groupName2);
-            }
+            var var86: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var86;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var88: LibGroup;
-            if (groupName3 == null) {
-                var88 = lib2.currentGroup;
-            } else {
-                var88 = lib2.groups.get(groupName3);
-            }
-            var var91: FrameData;
-            if (var88 == null) {
-                var91 = null;
-            } else {
-                var91 = var88.frames[0];
-            }
+            var var88: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var91: FrameData = (var88 == null ? null : var88.frames[0]);
             bSpr.frameData = var91;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

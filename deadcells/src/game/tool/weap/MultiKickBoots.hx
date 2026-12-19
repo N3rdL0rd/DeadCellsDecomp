@@ -64,12 +64,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
         }
         if (super.isLastCycle()) {
             var fx2: Fx = this.owner._level.fx;
-            var var96: tool.Area;
-            if (this.areas != null) {
-                var96 = this.areas[super.get_cycle()];
-            } else {
-                var96 = null;
-            }
+            var var96: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var var98: Float;
             if (var96.relativeTo == null) {
                 var98 = var96.x;
@@ -78,12 +73,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                 relativeTo2 = var96.relativeTo;
                 var98 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + var96.x * var96.relativeTo.dir;
             }
-            var var36: tool.Area;
-            if (this.areas != null) {
-                var36 = this.areas[super.get_cycle()];
-            } else {
-                var36 = null;
-            }
+            var var36: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var var118: Float;
             if (var36.relativeTo == null) {
                 var118 = var36.y;
@@ -98,12 +88,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                     var118 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + var36.y;
                 }
             }
-            var var37: tool.Area;
-            if (this.areas != null) {
-                var37 = this.areas[super.get_cycle()];
-            } else {
-                var37 = null;
-            }
+            var var37: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             fx2.kickShockWave(var98, var118, var37.widPx / 24.0 * 24.0 * 0.5, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
             var owner4: en.Hero = this.owner;
             if (owner4._team == null) {
@@ -124,24 +109,14 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                     owner5 = this.owner;
                     var var184: Float;
                     var184 = cast(bump, Float);
-                    var var185: Int;
-                    if (e1 == null) {
-                        var185 = owner5.dir;
-                    } else {
-                        var185 = ((e1.cx + e1.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var185: Int = (e1 == null ? owner5.dir : ((e1.cx + e1.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1));
                     var var205: Float;
                     var205 = var184 * var185 * e1.getDiminishingFactor(42, 5, 40, null);
                     e1.bump(var205, 0.0, null);
                 }
             }
             var owner6: en.Hero = this.owner;
-            var var213: tool.Area;
-            if (this.areas != null) {
-                var213 = this.areas[super.get_cycle()];
-            } else {
-                var213 = null;
-            }
+            var var213: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             owner6.tryToKickGrenades(var213, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(bump, Float), this.owner.getRelevantTierFor(this.item), null, null);
         }
         return anyHit;
@@ -161,12 +136,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
         if (!super.isLastCycle()) {
             var owner2: en.Hero = this.owner;
             var var35: Float = cast(bump, Float);
-            var var36: Int;
-            if (e == null) {
-                var36 = owner2.dir;
-            } else {
-                var36 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-            }
+            var var36: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
             var var50: Float = var35 * var36 * e.getDiminishingFactor(42, 5, 40, null);
             e.bump(var50, (bump != (cast 0) ? -0.15 : 0.0), null);
         } else {
@@ -175,12 +145,7 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                 var59 = cast(bump, Float) * cast((cast Data.affix.byId.get("SuperBump") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.multiplier, Float);
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var var61: Int;
-                if (e == null) {
-                    var61 = owner3.dir;
-                } else {
-                    var61 = ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-                }
+                var var61: Int = (e == null ? owner3.dir : ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                 var var80: Float;
                 var80 = var59 * var61 * e.getDiminishingFactor(42, 5, 40, null);
                 var var94: Float;

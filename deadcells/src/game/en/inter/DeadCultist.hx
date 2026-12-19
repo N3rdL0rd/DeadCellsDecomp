@@ -30,12 +30,7 @@ class DeadCultist extends en.Interactive {
 
     public override function init(): Void {
         super.init();
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         this.hasBlueprintToDrop = !var4.itemMeta.hasRevealedItem("Cultist");
     }
 
@@ -61,12 +56,7 @@ class DeadCultist extends en.Interactive {
         if (this.hasBeenActivated || !this.hasBlueprintToDrop) {
             return;
         }
-        var var5: User;
-        if (this._level == null) {
-            var5 = null;
-        } else {
-            var5 = this._level.game.user;
-        }
+        var var5: User = (this._level == null ? null : this._level.game.user);
         this.hasBlueprintToDrop = !var5.itemMeta.hasRevealedItem("Cultist");
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;

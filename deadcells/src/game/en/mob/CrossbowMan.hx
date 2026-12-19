@@ -428,14 +428,9 @@ class CrossbowMan extends en.Mob {
         return;
     };
         atk2.dynOnExecute = (atk) -> {
-        var var7: Float;
         var var35: Float;
         var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var7 = this.spr.x;
-        } else {
-            var7 = (this.cx + this.xr) * 24.0;
-        }
+        var var7: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         if (this.spr != null) {
             var35 = this.spr.y;
         } else {
@@ -644,14 +639,9 @@ class CrossbowMan extends en.Mob {
             var193 = 0.9 + Math.random() * 0.20000000000000007;
             b.createLight(16711680, 1.2 * cast(var185, Float), 5.0 * var193, 0.35);
             b.onFixedUpdate = () -> {
-        var var5: Float;
         var var22: Float;
         var fx2: Fx = this._level.fx;
-        if (b.spr != null) {
-            var5 = b.spr.x;
-        } else {
-            var5 = (b.cx + b.xr) * 24.0;
-        }
+        var var5: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
         if (b.spr != null) {
             var22 = b.spr.y;
         } else {
@@ -766,12 +756,7 @@ class CrossbowMan extends en.Mob {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var48 = false;
                 } else {
-                    var var47: LevelMap;
-                    if (this._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = this._level.map;
-                    }
+                    var var47: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy3: Int;
@@ -842,12 +827,7 @@ class CrossbowMan extends en.Mob {
                         var58 = var225;
                         var var59: Int;
                         var59 = var238;
-                        var var241: LevelMap;
-                        if (this._level == null) {
-                            var241 = null;
-                        } else {
-                            var241 = this._level.map;
-                        }
+                        var var241: LevelMap = (this._level == null ? null : this._level.map);
                         var var51: LevelMap;
                         var var65: Bool;
                         if (var203 >= 0 && var203 < var241.wid && var216 >= 0 && var216 < var241.hei) {
@@ -917,12 +897,7 @@ class CrossbowMan extends en.Mob {
                         }
                         var var68: Bool;
                         if (!var65) {
-                            var var327: LevelMap;
-                            if (this._level == null) {
-                                var327 = null;
-                            } else {
-                                var327 = this._level.map;
-                            }
+                            var var327: LevelMap = (this._level == null ? null : this._level.map);
                             var var329: Int;
                             var329 = cast(null, Int);
                             var wid6: Int;
@@ -935,12 +910,7 @@ class CrossbowMan extends en.Mob {
                                 var var69: SpotFlags;
                                 var69 = var327.fastSpots[var332];
                                 if (var69 != null) {
-                                    var var337: Int;
-                                    if (var329 > 31) {
-                                        var337 = var69.high;
-                                    } else {
-                                        var337 = var69.low;
-                                    }
+                                    var var337: Int = (var329 > 31 ? var69.high : var69.low);
                                     var68 = var337 & 1 << var329 != 0;
                                 } else {
                                     var68 = false;
@@ -951,12 +921,7 @@ class CrossbowMan extends en.Mob {
                         }
                         var var453: Bool;
                         if (var68) {
-                            var var343: LevelMap;
-                            if (this._level == null) {
-                                var343 = null;
-                            } else {
-                                var343 = this._level.map;
-                            }
+                            var var343: LevelMap = (this._level == null ? null : this._level.map);
                             var var63: LevelMap;
                             var var71: Bool;
                             if (var225 >= 0 && var225 < var343.wid && var238 >= 0 && var238 < var343.hei) {
@@ -1026,12 +991,7 @@ class CrossbowMan extends en.Mob {
                             }
                             var var72: Bool;
                             if (!var71) {
-                                var var434: LevelMap;
-                                if (this._level == null) {
-                                    var434 = null;
-                                } else {
-                                    var434 = this._level.map;
-                                }
+                                var var434: LevelMap = (this._level == null ? null : this._level.map);
                                 var var436: Int;
                                 var436 = cast(null, Int);
                                 var wid9: Int;
@@ -1044,12 +1004,7 @@ class CrossbowMan extends en.Mob {
                                     var var444: SpotFlags;
                                     var444 = var434.fastSpots[var439];
                                     if (var444 != null) {
-                                        var var448: Int;
-                                        if (var436 > 31) {
-                                            var448 = var444.high;
-                                        } else {
-                                            var448 = var444.low;
-                                        }
+                                        var var448: Int = (var436 > 31 ? var444.high : var444.low);
                                         var72 = var448 & 1 << var436 != 0;
                                     } else {
                                         var72 = false;
@@ -1109,12 +1064,7 @@ class CrossbowMan extends en.Mob {
                                 var var79: Int;
                                 var79 = var58 + 1;
                                 for (var474 in var239...var79) {
-                                    var var476: LevelMap;
-                                    if (this._level == null) {
-                                        var476 = null;
-                                    } else {
-                                        var476 = this._level.map;
-                                    }
+                                    var var476: LevelMap = (this._level == null ? null : this._level.map);
                                     var var509: LevelMap;
                                     var var85: Bool;
                                     if (var76 >= 0 && var76 < var476.wid && var474 >= 0 && var474 < var476.hei) {
@@ -1184,12 +1134,7 @@ class CrossbowMan extends en.Mob {
                                     }
                                     var var87: Bool;
                                     if (!var85) {
-                                        var var563: LevelMap;
-                                        if (this._level == null) {
-                                            var563 = null;
-                                        } else {
-                                            var563 = this._level.map;
-                                        }
+                                        var var563: LevelMap = (this._level == null ? null : this._level.map);
                                         var var565: Int;
                                         var565 = cast(null, Int);
                                         var wid11: Int;
@@ -1202,12 +1147,7 @@ class CrossbowMan extends en.Mob {
                                             var var573: SpotFlags;
                                             var573 = var563.fastSpots[var568];
                                             if (var573 != null) {
-                                                var var577: Int;
-                                                if (var565 > 31) {
-                                                    var577 = var573.high;
-                                                } else {
-                                                    var577 = var573.low;
-                                                }
+                                                var var577: Int = (var565 > 31 ? var573.high : var573.low);
                                                 var87 = var577 & 1 << var565 != 0;
                                             } else {
                                                 var87 = false;
@@ -1232,12 +1172,7 @@ class CrossbowMan extends en.Mob {
                                 var var589: Int;
                                 var589 = var58 + 1;
                                 for (var590 in var239...var589) {
-                                    var var592: LevelMap;
-                                    if (this._level == null) {
-                                        var592 = null;
-                                    } else {
-                                        var592 = this._level.map;
-                                    }
+                                    var var592: LevelMap = (this._level == null ? null : this._level.map);
                                     var var628: LevelMap;
                                     var var683: Bool;
                                     if (var590 >= 0 && var590 < var592.wid && var76 >= 0 && var76 < var592.hei) {
@@ -1307,12 +1242,7 @@ class CrossbowMan extends en.Mob {
                                     }
                                     var var693: Bool;
                                     if (!var683) {
-                                        var var685: LevelMap;
-                                        if (this._level == null) {
-                                            var685 = null;
-                                        } else {
-                                            var685 = this._level.map;
-                                        }
+                                        var var685: LevelMap = (this._level == null ? null : this._level.map);
                                         var var687: Int;
                                         var687 = cast(null, Int);
                                         var wid14: Int;
@@ -1325,12 +1255,7 @@ class CrossbowMan extends en.Mob {
                                             var var696: SpotFlags;
                                             var696 = var685.fastSpots[var690];
                                             if (var696 != null) {
-                                                var var700: Int;
-                                                if (var687 > 31) {
-                                                    var700 = var696.high;
-                                                } else {
-                                                    var700 = var696.low;
-                                                }
+                                                var var700: Int = (var687 > 31 ? var696.high : var696.low);
                                                 var693 = var700 & 1 << var687 != 0;
                                             } else {
                                                 var693 = false;
@@ -1363,12 +1288,7 @@ class CrossbowMan extends en.Mob {
                         var712 = var225;
                         var var713: Int;
                         var713 = var238;
-                        var var88: ((Int, Int) -> Bool);
-                        if (false) {
-                            var88 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var88 = this.isPositionEmpty;
-                        }
+                        var var88: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var88(var203, var216) && var88(var225, var238)) {
                             var var717: Int;
                             var717 = var238 - var216;
@@ -1454,12 +1374,7 @@ class CrossbowMan extends en.Mob {
             }
             if (var194) {
                 ta.carrier = b;
-                var var764: Null<Int>;
-                if (cast(isCritical, Bool)) {
-                    var764 = super.getOldSkillInfos("ark2").props.dps;
-                } else {
-                    var764 = super.getOldSkillInfos("shoot").props.dps;
-                }
+                var var764: Null<Int> = (cast(isCritical, Bool) ? super.getOldSkillInfos("ark2").props.dps : super.getOldSkillInfos("shoot").props.dps);
                 ta.overrideBaseDamage(var764);
                 tool.atk.AttackUtils.hit(ta, e1);
                 var oldSkill2: OldSkill = super.getOldSkill("shoot");
@@ -2148,19 +2063,9 @@ class CrossbowMan extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var63: LevelMap;
-                if (this._level == null) {
-                    var63 = null;
-                } else {
-                    var63 = this._level.map;
-                }
+                var var63: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var65: Int;
@@ -2171,12 +2076,7 @@ class CrossbowMan extends en.Mob {
                 if (cx2 < 0 || cx2 >= var63.wid || var65 < 0 || var65 >= var63.hei || var63.collisions[cx2 + var65 * var63.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -2227,12 +2127,7 @@ class CrossbowMan extends en.Mob {
                 aTarget3 = this.aTarget;
                 var dir2: Int;
                 dir2 = this.dir;
-                var var109: Int;
-                if (aTarget3 == null) {
-                    var109 = this.dir;
-                } else {
-                    var109 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var109: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var24 = dir2 != var109;
             } else {
                 var24 = false;
@@ -2291,12 +2186,7 @@ class CrossbowMan extends en.Mob {
                     if (super.lookAtDelayed(this.aTarget) && !super.moveBlocked()) {
                         var aTarget6: Entity;
                         aTarget6 = this.aTarget;
-                        var var206: Int;
-                        if (aTarget6 == null) {
-                            var206 = this.dir;
-                        } else {
-                            var206 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var206: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var221: Float;
                         if (super.get_pf() == null) {
                             var221 = 0.0;
@@ -2320,24 +2210,14 @@ class CrossbowMan extends en.Mob {
                             aTarget2 = this.aTarget;
                             var dodge2: OldSkill;
                             dodge2 = this.dodge;
-                            var var270: Int;
-                            if (aTarget2 == null) {
-                                var270 = this.dir;
-                            } else {
-                                var270 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var270: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             dodge2.prepare(-var270);
                         } else {
                             var var329: Bool;
                             if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
                                 var aTarget7: Entity;
                                 aTarget7 = this.aTarget;
-                                var var293: Int;
-                                if (aTarget7 == null) {
-                                    var293 = this.dir;
-                                } else {
-                                    var293 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
+                                var var293: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 var var308: Float;
                                 if (super.get_pf() == null) {
                                     var308 = 0.0;
@@ -2389,12 +2269,7 @@ class CrossbowMan extends en.Mob {
                                 aTarget9 = this.aTarget;
                                 var swap2: OldSkill;
                                 swap2 = this.swap;
-                                var var400: Int;
-                                if (aTarget9 == null) {
-                                    var400 = this.dir;
-                                } else {
-                                    var400 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
+                                var var400: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 swap2.prepare(var400);
                             } else {
                                 this.move.stop();
@@ -2423,12 +2298,7 @@ class CrossbowMan extends en.Mob {
                     if ((cast 11) < var417 && !super.hasSkillCharging()) {
                         var aTarget11: Entity;
                         aTarget11 = this.aTarget;
-                        var var453: Int;
-                        if (aTarget11 == null) {
-                            var453 = this.dir;
-                        } else {
-                            var453 = ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var453: Int = (aTarget11 == null ? this.dir : ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var468: Float;
                         if (super.get_pf() == null) {
                             var468 = 0.0;
@@ -2459,18 +2329,8 @@ class CrossbowMan extends en.Mob {
                             pf4 = super.get_pf();
                             var aTarget12: Entity;
                             aTarget12 = this.aTarget;
-                            var var500: Int;
-                            if (aTarget12 == null) {
-                                var500 = this.dir;
-                            } else {
-                                var500 = ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
-                            var var514: Int;
-                            if (var500 == -1) {
-                                var514 = pf4.left;
-                            } else {
-                                var514 = pf4.left + pf4.wid - 1;
-                            }
+                            var var500: Int = (aTarget12 == null ? this.dir : ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            var var514: Int = (var500 == -1 ? pf4.left : pf4.left + pf4.wid - 1);
                             var pf5: Platform;
                             pf5 = super.get_pf();
                             move2.goto(var514, pf5.walkY);

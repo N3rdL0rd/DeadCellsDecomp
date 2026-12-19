@@ -249,12 +249,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() != 3 && _cycle == -1) {
             var owner2: en.Hero = this.owner;
-            var var25: Int;
-            if (e == null) {
-                var25 = owner2.dir;
-            } else {
-                var25 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-            }
+            var var25: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
             var var37: Float = var25 * 0.15;
             if (e.life > 0 && !e.destroyed) {
                 var var41: Int;
@@ -550,12 +545,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var782 = false;
                 } else {
-                    var var42: LevelMap;
-                    if (owner3._level == null) {
-                        var42 = null;
-                    } else {
-                        var42 = owner3._level.map;
-                    }
+                    var var42: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var eCx2: Int;
                     eCx2 = e.cx;
                     var eCy2: Int;
@@ -582,12 +572,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         var55 = var826;
                         var var56: Int;
                         var56 = var839;
-                        var var842: LevelMap;
-                        if (owner3._level == null) {
-                            var842 = null;
-                        } else {
-                            var842 = owner3._level.map;
-                        }
+                        var var842: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var49: LevelMap;
                         var var62: Bool;
                         if (var804 >= 0 && var804 < var842.wid && var817 >= 0 && var817 < var842.hei) {
@@ -643,12 +628,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         }
                         var var64: Bool;
                         if (!var62) {
-                            var var928: LevelMap;
-                            if (owner3._level == null) {
-                                var928 = null;
-                            } else {
-                                var928 = owner3._level.map;
-                            }
+                            var var928: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var930: Int;
                             var930 = cast(null, Int);
                             var var933: Int;
@@ -659,12 +639,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 var var65: SpotFlags;
                                 var65 = var928.fastSpots[var933];
                                 if (var65 != null) {
-                                    var var941: Int;
-                                    if (var930 > 31) {
-                                        var941 = var65.high;
-                                    } else {
-                                        var941 = var65.low;
-                                    }
+                                    var var941: Int = (var930 > 31 ? var65.high : var65.low);
                                     var64 = var941 & 1 << var930 != 0;
                                 } else {
                                     var64 = false;
@@ -675,12 +650,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         }
                         var var1057: Bool;
                         if (var64) {
-                            var var947: LevelMap;
-                            if (owner3._level == null) {
-                                var947 = null;
-                            } else {
-                                var947 = owner3._level.map;
-                            }
+                            var var947: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var60: LevelMap;
                             var var66: Bool;
                             if (var826 >= 0 && var826 < var947.wid && var839 >= 0 && var839 < var947.hei) {
@@ -736,12 +706,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             }
                             var var67: Bool;
                             if (!var66) {
-                                var var1038: LevelMap;
-                                if (owner3._level == null) {
-                                    var1038 = null;
-                                } else {
-                                    var1038 = owner3._level.map;
-                                }
+                                var var1038: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1040: Int;
                                 var1040 = cast(null, Int);
                                 var var1043: Int;
@@ -752,12 +717,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     var var1048: SpotFlags;
                                     var1048 = var1038.fastSpots[var1043];
                                     if (var1048 != null) {
-                                        var var1052: Int;
-                                        if (var1040 > 31) {
-                                            var1052 = var1048.high;
-                                        } else {
-                                            var1052 = var1048.low;
-                                        }
+                                        var var1052: Int = (var1040 > 31 ? var1048.high : var1048.low);
                                         var67 = var1052 & 1 << var1040 != 0;
                                     } else {
                                         var67 = false;
@@ -817,12 +777,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 var var74: Int;
                                 var74 = var55 + 1;
                                 for (var1078 in var840...var74) {
-                                    var var1080: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1080 = null;
-                                    } else {
-                                        var1080 = owner3._level.map;
-                                    }
+                                    var var1080: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1113: LevelMap;
                                     var var1119: Array<Int>;
                                     var var1120: Int;
@@ -904,12 +859,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     }
                                     var var82: Bool;
                                     if (!var80) {
-                                        var var1167: LevelMap;
-                                        if (owner3._level == null) {
-                                            var1167 = null;
-                                        } else {
-                                            var1167 = owner3._level.map;
-                                        }
+                                        var var1167: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var1169: Int;
                                         var1169 = cast(null, Int);
                                         var wid4: Int;
@@ -924,12 +874,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                             var var1177: SpotFlags;
                                             var1177 = var1167.fastSpots[var1172];
                                             if (var1177 != null) {
-                                                var var1181: Int;
-                                                if (var1169 > 31) {
-                                                    var1181 = var1177.high;
-                                                } else {
-                                                    var1181 = var1177.low;
-                                                }
+                                                var var1181: Int = (var1169 > 31 ? var1177.high : var1177.low);
                                                 var82 = var1181 & 1 << var1169 != 0;
                                             } else {
                                                 var82 = false;
@@ -954,12 +899,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                 var var1193: Int;
                                 var1193 = var55 + 1;
                                 for (var1194 in var840...var1193) {
-                                    var var1196: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1196 = null;
-                                    } else {
-                                        var1196 = owner3._level.map;
-                                    }
+                                    var var1196: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1232: LevelMap;
                                     var var1238: Array<Int>;
                                     var var1239: Int;
@@ -1041,12 +981,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                     }
                                     var var1297: Bool;
                                     if (!var1287) {
-                                        var var1289: LevelMap;
-                                        if (owner3._level == null) {
-                                            var1289 = null;
-                                        } else {
-                                            var1289 = owner3._level.map;
-                                        }
+                                        var var1289: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var var1291: Int;
                                         var1291 = cast(null, Int);
                                         var wid7: Int;
@@ -1061,12 +996,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                                             var var1300: SpotFlags;
                                             var1300 = var1289.fastSpots[var1294];
                                             if (var1300 != null) {
-                                                var var1304: Int;
-                                                if (var1291 > 31) {
-                                                    var1304 = var1300.high;
-                                                } else {
-                                                    var1304 = var1300.low;
-                                                }
+                                                var var1304: Int = (var1291 > 31 ? var1300.high : var1300.low);
                                                 var1297 = var1304 & 1 << var1291 != 0;
                                             } else {
                                                 var1297 = false;
@@ -1099,12 +1029,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                         var1316 = var826;
                         var var1317: Int;
                         var1317 = var839;
-                        var var83: ((Int, Int) -> Bool);
-                        if (false) {
-                            var83 = owner3.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var83 = owner3.isPositionEmpty;
-                        }
+                        var var83: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                         if (var83(var804, var817) && var83(var826, var839)) {
                             var var1321: Int;
                             var1321 = var839 - var817;

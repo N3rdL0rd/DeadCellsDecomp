@@ -24,12 +24,7 @@ class RichterNpc extends en.inter.Npc {
         super.autoPlace(r, "richternpc", 1);
         this.radius = 12.0;
         this.hei = 72.0;
-        var var12: User;
-        if (this._level == null) {
-            var12 = null;
-        } else {
-            var12 = this._level.game.user;
-        }
+        var var12: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var12.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 
@@ -144,12 +139,7 @@ class RichterNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -166,12 +156,7 @@ class RichterNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -188,12 +173,7 @@ class RichterNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -210,12 +190,7 @@ class RichterNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -241,12 +216,7 @@ class RichterNpc extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -263,12 +233,7 @@ class RichterNpc extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -285,12 +250,7 @@ class RichterNpc extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -307,12 +267,7 @@ class RichterNpc extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -337,12 +292,7 @@ class RichterNpc extends en.inter.Npc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var38: Float;
-                    if (get2 == null) {
-                        var38 = 0.0;
-                    } else {
-                        var38 = get2.frames;
-                    }
+                    var var38: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var38 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -359,12 +309,7 @@ class RichterNpc extends en.inter.Npc {
                     cd5 = this.cd;
                     var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
-                    var var88: Float;
-                    if (get4 == null) {
-                        var88 = 0.0;
-                    } else {
-                        var88 = get4.frames;
-                    }
+                    var var88: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var88 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -379,19 +324,9 @@ class RichterNpc extends en.inter.Npc {
         if (!cd2.fastCheck.exists(520093696)) {
             cd2._setF(520093696, var21, false);
         }
-        var var16: User;
-        if (this._level == null) {
-            var16 = null;
-        } else {
-            var16 = this._level.game.user;
-        }
+        var var16: User = (this._level == null ? null : this._level.game.user);
         var16.story.incNpcProgress(NpcId.RichterNpc);
-        var var42: User;
-        if (this._level == null) {
-            var42 = null;
-        } else {
-            var42 = this._level.game.user;
-        }
+        var var42: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var42.story.getNpcProgress(NpcId.RichterNpc), Int);
     }
 
@@ -408,12 +343,7 @@ class RichterNpc extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var var6: Int;
-        if (gameHero == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.headFlip = var6 != this.dir;
     }
 

@@ -317,14 +317,9 @@ class MiniMap extends Process {
         return;
     };
         this.fControl.onAfterReflow = function() {
-        var var17: Int;
         var var32: Int;
         var arg0FControl: h2d.Flow = this.fControl;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var17 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var17 = hxd.Window.getInstance().get_width();
-        }
+        var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var26: Float = Std.int(var17 * 0.95) - this.fControl.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0) - this.root.x;
         arg0FControl.posChanged = true;
         arg0FControl.x = var26;
@@ -378,12 +373,7 @@ class MiniMap extends Process {
     public function initContainers(fowPNG: haxe.io.Bytes): Void {
         var mapWid: Int = this.level.map.wid;
         var mapHei: Int = this.level.map.hei;
-        var var8: Int;
-        if (mapWid < mapHei) {
-            var8 = mapHei;
-        } else {
-            var8 = mapWid;
-        }
+        var var8: Int = (mapWid < mapHei ? mapHei : mapWid);
         var var41: Float = 2048.0 / var8;
         var max: Int = Std.int(var41);
         var fowScale: Int = (max < 2 ? max : 2);
@@ -934,12 +924,7 @@ class MiniMap extends Process {
                         var var55: SpotFlags;
                         var55 = lMap.fastSpots[var152];
                         if (var55 != null) {
-                            var var159: Int;
-                            if (31 < 24) {
-                                var159 = var55.high;
-                            } else {
-                                var159 = var55.low;
-                            }
+                            var var159: Int = (31 < 24 ? var55.high : var55.low);
                             var54 = var159 & 1 << 24 != 0;
                         } else {
                             var54 = false;
@@ -974,12 +959,7 @@ class MiniMap extends Process {
                             var var239: SpotFlags;
                             var239 = lMap.fastSpots[var233];
                             if (var239 != null) {
-                                var var243: Int;
-                                if (31 < 24) {
-                                    var243 = var239.high;
-                                } else {
-                                    var243 = var239.low;
-                                }
+                                var var243: Int = (31 < 24 ? var239.high : var239.low);
                                 var236 = var243 & 1 << 24 != 0;
                             } else {
                                 var236 = false;
@@ -2223,12 +2203,7 @@ class MiniMap extends Process {
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[11]) && !parent3.padIsPressed(parent3.get_bindings().padB[11]) && !parent3.padIsPressed(parent3.get_bindings().padC[11])) {
                             var var139: Int;
                             var139 = parent3.get_bindings().primary[11];
-                            var var147: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var139 >= 0) {
-                                var147 = hxd.Key.isPressed(var139);
-                            } else {
-                                var147 = false;
-                            }
+                            var var147: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var139 >= 0 ? hxd.Key.isPressed(var139) : false);
                             var var26: Bool;
                             if (!var147) {
                                 var var151: Int;
@@ -2244,12 +2219,7 @@ class MiniMap extends Process {
                             if (!var26) {
                                 var var163: Int;
                                 var163 = parent3.get_bindings().third[11];
-                                var var28: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var163 >= 0) {
-                                    var28 = hxd.Key.isPressed(var163);
-                                } else {
-                                    var28 = false;
-                                }
+                                var var28: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var163 >= 0 ? hxd.Key.isPressed(var163) : false);
                                 var173 = var28;
                             } else {
                                 var173 = true;
@@ -2274,12 +2244,7 @@ class MiniMap extends Process {
                             if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
                                 var var236: Int;
                                 var236 = parent4.get_bindings().primary[13];
-                                var var246: Bool;
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0) {
-                                    var246 = hxd.Key.isPressed(var236);
-                                } else {
-                                    var246 = false;
-                                }
+                                var var246: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0 ? hxd.Key.isPressed(var236) : false);
                                 var var259: Bool;
                                 if (!var246) {
                                     var var250: Int;
@@ -2295,12 +2260,7 @@ class MiniMap extends Process {
                                 if (!var259) {
                                     var var263: Int;
                                     var263 = parent4.get_bindings().third[13];
-                                    var var31: Bool;
-                                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var263 >= 0) {
-                                        var31 = hxd.Key.isPressed(var263);
-                                    } else {
-                                        var31 = false;
-                                    }
+                                    var var31: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var263 >= 0 ? hxd.Key.isPressed(var263) : false);
                                     var273 = var31;
                                 } else {
                                     var273 = true;
@@ -2325,12 +2285,7 @@ class MiniMap extends Process {
                                 if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
                                     var var336: Int;
                                     var336 = parent5.get_bindings().primary[10];
-                                    var var346: Bool;
-                                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var336 >= 0) {
-                                        var346 = hxd.Key.isPressed(var336);
-                                    } else {
-                                        var346 = false;
-                                    }
+                                    var var346: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var336 >= 0 ? hxd.Key.isPressed(var336) : false);
                                     var var359: Bool;
                                     if (!var346) {
                                         var var350: Int;
@@ -2346,12 +2301,7 @@ class MiniMap extends Process {
                                     if (!var359) {
                                         var var363: Int;
                                         var363 = parent5.get_bindings().third[10];
-                                        var var34: Bool;
-                                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var363 >= 0) {
-                                            var34 = hxd.Key.isPressed(var363);
-                                        } else {
-                                            var34 = false;
-                                        }
+                                        var var34: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var363 >= 0 ? hxd.Key.isPressed(var363) : false);
                                         var373 = var34;
                                     } else {
                                         var373 = true;
@@ -2376,12 +2326,7 @@ class MiniMap extends Process {
                                     if (!parent6.padIsPressed(parent6.get_bindings().padA[12]) && !parent6.padIsPressed(parent6.get_bindings().padB[12]) && !parent6.padIsPressed(parent6.get_bindings().padC[12])) {
                                         var var436: Int;
                                         var436 = parent6.get_bindings().primary[12];
-                                        var var446: Bool;
-                                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0) {
-                                            var446 = hxd.Key.isPressed(var436);
-                                        } else {
-                                            var446 = false;
-                                        }
+                                        var var446: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0 ? hxd.Key.isPressed(var436) : false);
                                         var var459: Bool;
                                         if (!var446) {
                                             var var450: Int;
@@ -2397,12 +2342,7 @@ class MiniMap extends Process {
                                         if (!var459) {
                                             var var463: Int;
                                             var463 = parent6.get_bindings().third[12];
-                                            var var37: Bool;
-                                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var463 >= 0) {
-                                                var37 = hxd.Key.isPressed(var463);
-                                            } else {
-                                                var37 = false;
-                                            }
+                                            var var37: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var463 >= 0 ? hxd.Key.isPressed(var463) : false);
                                             var473 = var37;
                                         } else {
                                             var473 = true;
@@ -2431,12 +2371,7 @@ class MiniMap extends Process {
                         if (!parent7.padIsPressed(parent7.get_bindings().padA[14]) && !parent7.padIsPressed(parent7.get_bindings().padB[14]) && !parent7.padIsPressed(parent7.get_bindings().padC[14])) {
                             var var539: Int;
                             var539 = parent7.get_bindings().primary[14];
-                            var var549: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var539 >= 0) {
-                                var549 = hxd.Key.isPressed(var539);
-                            } else {
-                                var549 = false;
-                            }
+                            var var549: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var539 >= 0 ? hxd.Key.isPressed(var539) : false);
                             var var563: Bool;
                             if (!var549) {
                                 var var553: Int;
@@ -2452,12 +2387,7 @@ class MiniMap extends Process {
                             if (!var563) {
                                 var var567: Int;
                                 var567 = parent7.get_bindings().third[14];
-                                var var577: Bool;
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var567 >= 0) {
-                                    var577 = hxd.Key.isPressed(var567);
-                                } else {
-                                    var577 = false;
-                                }
+                                var var577: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var567 >= 0 ? hxd.Key.isPressed(var567) : false);
                                 var578 = var577;
                             } else {
                                 var578 = true;
@@ -2493,12 +2423,7 @@ class MiniMap extends Process {
                     if (!parent8.padIsDown(parent8.get_bindings().padA[17]) && !parent8.padIsDown(parent8.get_bindings().padB[17]) && !parent8.padIsDown(parent8.get_bindings().padC[17])) {
                         var var631: Int;
                         var631 = parent8.get_bindings().primary[17];
-                        var var641: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var631 >= 0) {
-                            var641 = hxd.Key.isDown(var631);
-                        } else {
-                            var641 = false;
-                        }
+                        var var641: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var631 >= 0 ? hxd.Key.isDown(var631) : false);
                         var var655: Bool;
                         if (!var641) {
                             var var645: Int;
@@ -2514,12 +2439,7 @@ class MiniMap extends Process {
                         if (!var655) {
                             var var659: Int;
                             var659 = parent8.get_bindings().third[17];
-                            var var669: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var659 >= 0) {
-                                var669 = hxd.Key.isDown(var659);
-                            } else {
-                                var669 = false;
-                            }
+                            var var669: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var659 >= 0 ? hxd.Key.isDown(var659) : false);
                             var670 = var669;
                         } else {
                             var670 = true;
@@ -2542,12 +2462,7 @@ class MiniMap extends Process {
                     if (!parent9.padIsDown(parent9.get_bindings().padA[18]) && !parent9.padIsDown(parent9.get_bindings().padB[18]) && !parent9.padIsDown(parent9.get_bindings().padC[18])) {
                         var var718: Int;
                         var718 = parent9.get_bindings().primary[18];
-                        var var728: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var718 >= 0) {
-                            var728 = hxd.Key.isDown(var718);
-                        } else {
-                            var728 = false;
-                        }
+                        var var728: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var718 >= 0 ? hxd.Key.isDown(var718) : false);
                         var var742: Bool;
                         if (!var728) {
                             var var732: Int;
@@ -2563,12 +2478,7 @@ class MiniMap extends Process {
                         if (!var742) {
                             var var746: Int;
                             var746 = parent9.get_bindings().third[18];
-                            var var756: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var746 >= 0) {
-                                var756 = hxd.Key.isDown(var746);
-                            } else {
-                                var756 = false;
-                            }
+                            var var756: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var746 >= 0 ? hxd.Key.isDown(var746) : false);
                             var757 = var756;
                         } else {
                             var757 = true;
@@ -2597,12 +2507,7 @@ class MiniMap extends Process {
                     if (!parent10.padIsPressed(parent10.get_bindings().padA[19]) && !parent10.padIsPressed(parent10.get_bindings().padB[19]) && !parent10.padIsPressed(parent10.get_bindings().padC[19])) {
                         var var825: Int;
                         var825 = parent10.get_bindings().primary[19];
-                        var var835: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var825 >= 0) {
-                            var835 = hxd.Key.isPressed(var825);
-                        } else {
-                            var835 = false;
-                        }
+                        var var835: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var825 >= 0 ? hxd.Key.isPressed(var825) : false);
                         var var849: Bool;
                         if (!var835) {
                             var var839: Int;
@@ -2618,12 +2523,7 @@ class MiniMap extends Process {
                         if (!var849) {
                             var var853: Int;
                             var853 = parent10.get_bindings().third[19];
-                            var var863: Bool;
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0) {
-                                var863 = hxd.Key.isPressed(var853);
-                            } else {
-                                var863 = false;
-                            }
+                            var var863: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0 ? hxd.Key.isPressed(var853) : false);
                             var864 = var863;
                         } else {
                             var864 = true;
@@ -2657,12 +2557,7 @@ class MiniMap extends Process {
                         parent11 = controller15.parent;
                         var var898: Int;
                         var898 = parent11.get_bindings().primary[30];
-                        var var907: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var898 >= 0) {
-                            var907 = hxd.Key.isDown(var898);
-                        } else {
-                            var907 = false;
-                        }
+                        var var907: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var898 >= 0 ? hxd.Key.isDown(var898) : false);
                         var var920: Bool;
                         if (!var907) {
                             var var911: Int;
@@ -2694,12 +2589,7 @@ class MiniMap extends Process {
                             parent2 = controller15.parent;
                             var var965: Int;
                             var965 = parent2.get_bindings().primary[32];
-                            var var975: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var965 >= 0) {
-                                var975 = hxd.Key.isDown(var965);
-                            } else {
-                                var975 = false;
-                            }
+                            var var975: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var965 >= 0 ? hxd.Key.isDown(var965) : false);
                             var var56: Bool;
                             if (!var975) {
                                 var var979: Int;
@@ -2757,12 +2647,7 @@ class MiniMap extends Process {
                                             } else {
                                                 var1053 = 0.0;
                                             }
-                                            var var1058: Float;
-                                            if (var1040 < 0.0) {
-                                                var1058 = parentGc.deadZone;
-                                            } else {
-                                                var1058 = var1040;
-                                            }
+                                            var var1058: Float = (var1040 < 0.0 ? parentGc.deadZone : var1040);
                                             var1059 = (-var1058 < var1053 && var1053 < var1058 ? 0.0 : var1053);
                                         } else {
                                             var1059 = 0.0;
@@ -2792,12 +2677,7 @@ class MiniMap extends Process {
                         parent13 = controller6.parent;
                         var var1090: Int;
                         var1090 = parent13.get_bindings().primary[31];
-                        var var1100: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1090 >= 0) {
-                            var1100 = hxd.Key.isDown(var1090);
-                        } else {
-                            var1100 = false;
-                        }
+                        var var1100: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1090 >= 0 ? hxd.Key.isDown(var1090) : false);
                         var var1114: Bool;
                         if (!var1100) {
                             var var1104: Int;
@@ -2829,12 +2709,7 @@ class MiniMap extends Process {
                             parent14 = controller6.parent;
                             var var1160: Int;
                             var1160 = parent14.get_bindings().primary[29];
-                            var var1170: Bool;
-                            if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1160 >= 0) {
-                                var1170 = hxd.Key.isDown(var1160);
-                            } else {
-                                var1170 = false;
-                            }
+                            var var1170: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1160 >= 0 ? hxd.Key.isDown(var1160) : false);
                             var var1183: Bool;
                             if (!var1170) {
                                 var var1174: Int;
@@ -2892,12 +2767,7 @@ class MiniMap extends Process {
                                             } else {
                                                 var1257 = 0.0;
                                             }
-                                            var var1262: Float;
-                                            if (var1239 < 0.0) {
-                                                var1262 = parentGc2.deadZone;
-                                            } else {
-                                                var1262 = var1239;
-                                            }
+                                            var var1262: Float = (var1239 < 0.0 ? parentGc2.deadZone : var1239);
                                             var1263 = (-var1262 < var1257 && var1257 < var1262 ? 0.0 : var1257);
                                         } else {
                                             var1263 = 0.0;
@@ -2932,12 +2802,7 @@ class MiniMap extends Process {
                             parent16 = controller7.parent;
                             var var1295: Int;
                             var1295 = parent16.get_bindings().primary[11];
-                            var var1305: Bool;
-                            if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1295 >= 0) {
-                                var1305 = hxd.Key.isDown(var1295);
-                            } else {
-                                var1305 = false;
-                            }
+                            var var1305: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1295 >= 0 ? hxd.Key.isDown(var1295) : false);
                             var var1319: Bool;
                             if (!var1305) {
                                 var var1309: Int;
@@ -2969,12 +2834,7 @@ class MiniMap extends Process {
                                 parent17 = controller7.parent;
                                 var var1365: Int;
                                 var1365 = parent17.get_bindings().primary[13];
-                                var var1375: Bool;
-                                if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1365 >= 0) {
-                                    var1375 = hxd.Key.isDown(var1365);
-                                } else {
-                                    var1375 = false;
-                                }
+                                var var1375: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1365 >= 0 ? hxd.Key.isDown(var1365) : false);
                                 var var1388: Bool;
                                 if (!var1375) {
                                     var var1379: Int;
@@ -3032,12 +2892,7 @@ class MiniMap extends Process {
                                                 } else {
                                                     var1460 = 0.0;
                                                 }
-                                                var var1465: Float;
-                                                if (var1444 < 0.0) {
-                                                    var1465 = parentGc3.deadZone;
-                                                } else {
-                                                    var1465 = var1444;
-                                                }
+                                                var var1465: Float = (var1444 < 0.0 ? parentGc3.deadZone : var1444);
                                                 var1466 = (-var1465 < var1460 && var1460 < var1465 ? 0.0 : var1460);
                                             } else {
                                                 var1466 = 0.0;
@@ -3066,12 +2921,7 @@ class MiniMap extends Process {
                             parent19 = controller8.parent;
                             var var1497: Int;
                             var1497 = parent19.get_bindings().primary[12];
-                            var var1507: Bool;
-                            if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1497 >= 0) {
-                                var1507 = hxd.Key.isDown(var1497);
-                            } else {
-                                var1507 = false;
-                            }
+                            var var1507: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1497 >= 0 ? hxd.Key.isDown(var1497) : false);
                             var var1521: Bool;
                             if (!var1507) {
                                 var var1511: Int;
@@ -3103,12 +2953,7 @@ class MiniMap extends Process {
                                 parent20 = controller8.parent;
                                 var var1567: Int;
                                 var1567 = parent20.get_bindings().primary[10];
-                                var var1577: Bool;
-                                if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var1567 >= 0) {
-                                    var1577 = hxd.Key.isDown(var1567);
-                                } else {
-                                    var1577 = false;
-                                }
+                                var var1577: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var1567 >= 0 ? hxd.Key.isDown(var1567) : false);
                                 var var1590: Bool;
                                 if (!var1577) {
                                     var var1581: Int;
@@ -3166,12 +3011,7 @@ class MiniMap extends Process {
                                                 } else {
                                                     var1664 = 0.0;
                                                 }
-                                                var var1669: Float;
-                                                if (var1646 < 0.0) {
-                                                    var1669 = parentGc4.deadZone;
-                                                } else {
-                                                    var1669 = var1646;
-                                                }
+                                                var var1669: Float = (var1646 < 0.0 ? parentGc4.deadZone : var1646);
                                                 var1671 = (-var1669 < var1664 && var1664 < var1669 ? 0.0 : var1664);
                                             } else {
                                                 var1671 = 0.0;
@@ -3197,12 +3037,7 @@ class MiniMap extends Process {
                             if (!parent22.padIsPressed(parent22.get_bindings().padA[24]) && !parent22.padIsPressed(parent22.get_bindings().padB[24]) && !parent22.padIsPressed(parent22.get_bindings().padC[24])) {
                                 var var1725: Int;
                                 var1725 = parent22.get_bindings().primary[24];
-                                var var1735: Bool;
-                                if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1725 >= 0) {
-                                    var1735 = hxd.Key.isPressed(var1725);
-                                } else {
-                                    var1735 = false;
-                                }
+                                var var1735: Bool = (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1725 >= 0 ? hxd.Key.isPressed(var1725) : false);
                                 var var1749: Bool;
                                 if (!var1735) {
                                     var var1739: Int;
@@ -3218,12 +3053,7 @@ class MiniMap extends Process {
                                 if (!var1749) {
                                     var var1753: Int;
                                     var1753 = parent22.get_bindings().third[24];
-                                    var var1763: Bool;
-                                    if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1753 >= 0) {
-                                        var1763 = hxd.Key.isPressed(var1753);
-                                    } else {
-                                        var1763 = false;
-                                    }
+                                    var var1763: Bool = (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var1753 >= 0 ? hxd.Key.isPressed(var1753) : false);
                                     var1764 = var1763;
                                 } else {
                                     var1764 = true;
@@ -3247,12 +3077,7 @@ class MiniMap extends Process {
                             if (!parent23.padIsPressed(parent23.get_bindings().padA[25]) && !parent23.padIsPressed(parent23.get_bindings().padB[25]) && !parent23.padIsPressed(parent23.get_bindings().padC[25])) {
                                 var var1810: Int;
                                 var1810 = parent23.get_bindings().primary[25];
-                                var var1820: Bool;
-                                if (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var1810 >= 0) {
-                                    var1820 = hxd.Key.isPressed(var1810);
-                                } else {
-                                    var1820 = false;
-                                }
+                                var var1820: Bool = (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var1810 >= 0 ? hxd.Key.isPressed(var1810) : false);
                                 var var1834: Bool;
                                 if (!var1820) {
                                     var var1824: Int;
@@ -3268,12 +3093,7 @@ class MiniMap extends Process {
                                 if (!var1834) {
                                     var var1838: Int;
                                     var1838 = parent23.get_bindings().third[25];
-                                    var var1848: Bool;
-                                    if (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var1838 >= 0) {
-                                        var1848 = hxd.Key.isPressed(var1838);
-                                    } else {
-                                        var1848 = false;
-                                    }
+                                    var var1848: Bool = (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var1838 >= 0 ? hxd.Key.isPressed(var1838) : false);
                                     var1849 = var1848;
                                 } else {
                                     var1849 = true;
@@ -3297,12 +3117,7 @@ class MiniMap extends Process {
                             if (!parent24.padIsPressed(parent24.get_bindings().padA[27]) && !parent24.padIsPressed(parent24.get_bindings().padB[27]) && !parent24.padIsPressed(parent24.get_bindings().padC[27])) {
                                 var var1895: Int;
                                 var1895 = parent24.get_bindings().primary[27];
-                                var var1905: Bool;
-                                if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1895 >= 0) {
-                                    var1905 = hxd.Key.isPressed(var1895);
-                                } else {
-                                    var1905 = false;
-                                }
+                                var var1905: Bool = (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1895 >= 0 ? hxd.Key.isPressed(var1895) : false);
                                 var var1919: Bool;
                                 if (!var1905) {
                                     var var1909: Int;
@@ -3318,12 +3133,7 @@ class MiniMap extends Process {
                                 if (!var1919) {
                                     var var1923: Int;
                                     var1923 = parent24.get_bindings().third[27];
-                                    var var1933: Bool;
-                                    if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1923 >= 0) {
-                                        var1933 = hxd.Key.isPressed(var1923);
-                                    } else {
-                                        var1933 = false;
-                                    }
+                                    var var1933: Bool = (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var1923 >= 0 ? hxd.Key.isPressed(var1923) : false);
                                     var1934 = var1933;
                                 } else {
                                     var1934 = true;
@@ -3347,12 +3157,7 @@ class MiniMap extends Process {
                             if (!parent25.padIsPressed(parent25.get_bindings().padA[26]) && !parent25.padIsPressed(parent25.get_bindings().padB[26]) && !parent25.padIsPressed(parent25.get_bindings().padC[26])) {
                                 var var1980: Int;
                                 var1980 = parent25.get_bindings().primary[26];
-                                var var1990: Bool;
-                                if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var1980 >= 0) {
-                                    var1990 = hxd.Key.isPressed(var1980);
-                                } else {
-                                    var1990 = false;
-                                }
+                                var var1990: Bool = (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var1980 >= 0 ? hxd.Key.isPressed(var1980) : false);
                                 var var2004: Bool;
                                 if (!var1990) {
                                     var var1994: Int;
@@ -3368,12 +3173,7 @@ class MiniMap extends Process {
                                 if (!var2004) {
                                     var var2008: Int;
                                     var2008 = parent25.get_bindings().third[26];
-                                    var var94: Bool;
-                                    if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2008 >= 0) {
-                                        var94 = hxd.Key.isPressed(var2008);
-                                    } else {
-                                        var94 = false;
-                                    }
+                                    var var94: Bool = (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2008 >= 0 ? hxd.Key.isPressed(var2008) : false);
                                     var2018 = var94;
                                 } else {
                                     var2018 = true;
@@ -3408,12 +3208,7 @@ class MiniMap extends Process {
                         parent26 = controller20.parent;
                         var var2054: Int;
                         var2054 = parent26.get_bindings().primary[30];
-                        var var2064: Bool;
-                        if (parent26.mode & tool.Controller.ENABLE_KEY != 0 && var2054 >= 0) {
-                            var2064 = hxd.Key.isDown(var2054);
-                        } else {
-                            var2064 = false;
-                        }
+                        var var2064: Bool = (parent26.mode & tool.Controller.ENABLE_KEY != 0 && var2054 >= 0 ? hxd.Key.isDown(var2054) : false);
                         var var2078: Bool;
                         if (!var2064) {
                             var var2068: Int;
@@ -3445,12 +3240,7 @@ class MiniMap extends Process {
                             parent27 = controller20.parent;
                             var var2124: Int;
                             var2124 = parent27.get_bindings().primary[32];
-                            var var2134: Bool;
-                            if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2124 >= 0) {
-                                var2134 = hxd.Key.isDown(var2124);
-                            } else {
-                                var2134 = false;
-                            }
+                            var var2134: Bool = (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2124 >= 0 ? hxd.Key.isDown(var2124) : false);
                             var var2148: Bool;
                             if (!var2134) {
                                 var var2138: Int;
@@ -3508,12 +3298,7 @@ class MiniMap extends Process {
                                             } else {
                                                 var2224 = 0.0;
                                             }
-                                            var var2229: Float;
-                                            if (var2204 < 0.0) {
-                                                var2229 = parentGc5.deadZone;
-                                            } else {
-                                                var2229 = var2204;
-                                            }
+                                            var var2229: Float = (var2204 < 0.0 ? parentGc5.deadZone : var2204);
                                             var2232 = (-var2229 < var2224 && var2224 < var2229 ? 0.0 : var2224);
                                         } else {
                                             var2232 = 0.0;
@@ -3545,12 +3330,7 @@ class MiniMap extends Process {
                             parent29 = controller21.parent;
                             var var2277: Int;
                             var2277 = parent29.get_bindings().primary[11];
-                            var var2287: Bool;
-                            if (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2277 >= 0) {
-                                var2287 = hxd.Key.isDown(var2277);
-                            } else {
-                                var2287 = false;
-                            }
+                            var var2287: Bool = (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2277 >= 0 ? hxd.Key.isDown(var2277) : false);
                             var var2301: Bool;
                             if (!var2287) {
                                 var var2291: Int;
@@ -3582,12 +3362,7 @@ class MiniMap extends Process {
                                 parent30 = controller21.parent;
                                 var var2347: Int;
                                 var2347 = parent30.get_bindings().primary[13];
-                                var var2357: Bool;
-                                if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var2347 >= 0) {
-                                    var2357 = hxd.Key.isDown(var2347);
-                                } else {
-                                    var2357 = false;
-                                }
+                                var var2357: Bool = (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var2347 >= 0 ? hxd.Key.isDown(var2347) : false);
                                 var var2371: Bool;
                                 if (!var2357) {
                                     var var2361: Int;
@@ -3645,12 +3420,7 @@ class MiniMap extends Process {
                                                 } else {
                                                     var2447 = 0.0;
                                                 }
-                                                var var2452: Float;
-                                                if (var2427 < 0.0) {
-                                                    var2452 = parentGc6.deadZone;
-                                                } else {
-                                                    var2452 = var2427;
-                                                }
+                                                var var2452: Float = (var2427 < 0.0 ? parentGc6.deadZone : var2427);
                                                 var2455 = (-var2452 < var2447 && var2447 < var2452 ? 0.0 : var2447);
                                             } else {
                                                 var2455 = 0.0;
@@ -3685,12 +3455,7 @@ class MiniMap extends Process {
                         parent32 = controller22.parent;
                         var var2502: Int;
                         var2502 = parent32.get_bindings().primary[31];
-                        var var2512: Bool;
-                        if (parent32.mode & tool.Controller.ENABLE_KEY != 0 && var2502 >= 0) {
-                            var2512 = hxd.Key.isDown(var2502);
-                        } else {
-                            var2512 = false;
-                        }
+                        var var2512: Bool = (parent32.mode & tool.Controller.ENABLE_KEY != 0 && var2502 >= 0 ? hxd.Key.isDown(var2502) : false);
                         var var2526: Bool;
                         if (!var2512) {
                             var var2516: Int;
@@ -3722,12 +3487,7 @@ class MiniMap extends Process {
                             parent33 = controller22.parent;
                             var var2572: Int;
                             var2572 = parent33.get_bindings().primary[29];
-                            var var2582: Bool;
-                            if (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var2572 >= 0) {
-                                var2582 = hxd.Key.isDown(var2572);
-                            } else {
-                                var2582 = false;
-                            }
+                            var var2582: Bool = (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var2572 >= 0 ? hxd.Key.isDown(var2572) : false);
                             var var2596: Bool;
                             if (!var2582) {
                                 var var2586: Int;
@@ -3785,12 +3545,7 @@ class MiniMap extends Process {
                                             } else {
                                                 var2672 = 0.0;
                                             }
-                                            var var2677: Float;
-                                            if (var2652 < 0.0) {
-                                                var2677 = parentGc7.deadZone;
-                                            } else {
-                                                var2677 = var2652;
-                                            }
+                                            var var2677: Float = (var2652 < 0.0 ? parentGc7.deadZone : var2652);
                                             var2680 = (-var2677 < var2672 && var2672 < var2677 ? 0.0 : var2672);
                                         } else {
                                             var2680 = 0.0;
@@ -3822,12 +3577,7 @@ class MiniMap extends Process {
                             parent35 = controller23.parent;
                             var var2726: Int;
                             var2726 = parent35.get_bindings().primary[12];
-                            var var2736: Bool;
-                            if (parent35.mode & tool.Controller.ENABLE_KEY != 0 && var2726 >= 0) {
-                                var2736 = hxd.Key.isDown(var2726);
-                            } else {
-                                var2736 = false;
-                            }
+                            var var2736: Bool = (parent35.mode & tool.Controller.ENABLE_KEY != 0 && var2726 >= 0 ? hxd.Key.isDown(var2726) : false);
                             var var2750: Bool;
                             if (!var2736) {
                                 var var2740: Int;
@@ -3859,12 +3609,7 @@ class MiniMap extends Process {
                                 parent36 = controller23.parent;
                                 var var2796: Int;
                                 var2796 = parent36.get_bindings().primary[10];
-                                var var2806: Bool;
-                                if (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var2796 >= 0) {
-                                    var2806 = hxd.Key.isDown(var2796);
-                                } else {
-                                    var2806 = false;
-                                }
+                                var var2806: Bool = (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var2796 >= 0 ? hxd.Key.isDown(var2796) : false);
                                 var var2820: Bool;
                                 if (!var2806) {
                                     var var2810: Int;
@@ -3922,12 +3667,7 @@ class MiniMap extends Process {
                                                 } else {
                                                     var2896 = 0.0;
                                                 }
-                                                var var2901: Float;
-                                                if (var2876 < 0.0) {
-                                                    var2901 = parentGc8.deadZone;
-                                                } else {
-                                                    var2901 = var2876;
-                                                }
+                                                var var2901: Float = (var2876 < 0.0 ? parentGc8.deadZone : var2876);
                                                 var2904 = (-var2901 < var2896 && var2896 < var2901 ? 0.0 : var2896);
                                             } else {
                                                 var2904 = 0.0;
@@ -3955,12 +3695,7 @@ class MiniMap extends Process {
                         if (!parent38.padIsDown(parent38.get_bindings().padA[24]) && !parent38.padIsDown(parent38.get_bindings().padB[24]) && !parent38.padIsDown(parent38.get_bindings().padC[24])) {
                             var var2962: Int;
                             var2962 = parent38.get_bindings().primary[24];
-                            var var2972: Bool;
-                            if (parent38.mode & tool.Controller.ENABLE_KEY != 0 && var2962 >= 0) {
-                                var2972 = hxd.Key.isDown(var2962);
-                            } else {
-                                var2972 = false;
-                            }
+                            var var2972: Bool = (parent38.mode & tool.Controller.ENABLE_KEY != 0 && var2962 >= 0 ? hxd.Key.isDown(var2962) : false);
                             var var2986: Bool;
                             if (!var2972) {
                                 var var2976: Int;
@@ -3976,12 +3711,7 @@ class MiniMap extends Process {
                             if (!var2986) {
                                 var var2990: Int;
                                 var2990 = parent38.get_bindings().third[24];
-                                var var3000: Bool;
-                                if (parent38.mode & tool.Controller.ENABLE_KEY != 0 && var2990 >= 0) {
-                                    var3000 = hxd.Key.isDown(var2990);
-                                } else {
-                                    var3000 = false;
-                                }
+                                var var3000: Bool = (parent38.mode & tool.Controller.ENABLE_KEY != 0 && var2990 >= 0 ? hxd.Key.isDown(var2990) : false);
                                 var3001 = var3000;
                             } else {
                                 var3001 = true;
@@ -4004,12 +3734,7 @@ class MiniMap extends Process {
                         if (!parent39.padIsDown(parent39.get_bindings().padA[25]) && !parent39.padIsDown(parent39.get_bindings().padB[25]) && !parent39.padIsDown(parent39.get_bindings().padC[25])) {
                             var var3056: Int;
                             var3056 = parent39.get_bindings().primary[25];
-                            var var3066: Bool;
-                            if (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3056 >= 0) {
-                                var3066 = hxd.Key.isDown(var3056);
-                            } else {
-                                var3066 = false;
-                            }
+                            var var3066: Bool = (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3056 >= 0 ? hxd.Key.isDown(var3056) : false);
                             var var3080: Bool;
                             if (!var3066) {
                                 var var3070: Int;
@@ -4025,12 +3750,7 @@ class MiniMap extends Process {
                             if (!var3080) {
                                 var var3084: Int;
                                 var3084 = parent39.get_bindings().third[25];
-                                var var3094: Bool;
-                                if (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3084 >= 0) {
-                                    var3094 = hxd.Key.isDown(var3084);
-                                } else {
-                                    var3094 = false;
-                                }
+                                var var3094: Bool = (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3084 >= 0 ? hxd.Key.isDown(var3084) : false);
                                 var3095 = var3094;
                             } else {
                                 var3095 = true;
@@ -4053,12 +3773,7 @@ class MiniMap extends Process {
                         if (!parent40.padIsDown(parent40.get_bindings().padA[27]) && !parent40.padIsDown(parent40.get_bindings().padB[27]) && !parent40.padIsDown(parent40.get_bindings().padC[27])) {
                             var var3149: Int;
                             var3149 = parent40.get_bindings().primary[27];
-                            var var3159: Bool;
-                            if (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3149 >= 0) {
-                                var3159 = hxd.Key.isDown(var3149);
-                            } else {
-                                var3159 = false;
-                            }
+                            var var3159: Bool = (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3149 >= 0 ? hxd.Key.isDown(var3149) : false);
                             var var3173: Bool;
                             if (!var3159) {
                                 var var3163: Int;
@@ -4074,12 +3789,7 @@ class MiniMap extends Process {
                             if (!var3173) {
                                 var var3177: Int;
                                 var3177 = parent40.get_bindings().third[27];
-                                var var3187: Bool;
-                                if (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3177 >= 0) {
-                                    var3187 = hxd.Key.isDown(var3177);
-                                } else {
-                                    var3187 = false;
-                                }
+                                var var3187: Bool = (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3177 >= 0 ? hxd.Key.isDown(var3177) : false);
                                 var3188 = var3187;
                             } else {
                                 var3188 = true;
@@ -4102,12 +3812,7 @@ class MiniMap extends Process {
                         if (!parent41.padIsDown(parent41.get_bindings().padA[26]) && !parent41.padIsDown(parent41.get_bindings().padB[26]) && !parent41.padIsDown(parent41.get_bindings().padC[26])) {
                             var var3242: Int;
                             var3242 = parent41.get_bindings().primary[26];
-                            var var3252: Bool;
-                            if (parent41.mode & tool.Controller.ENABLE_KEY != 0 && var3242 >= 0) {
-                                var3252 = hxd.Key.isDown(var3242);
-                            } else {
-                                var3252 = false;
-                            }
+                            var var3252: Bool = (parent41.mode & tool.Controller.ENABLE_KEY != 0 && var3242 >= 0 ? hxd.Key.isDown(var3242) : false);
                             var var3266: Bool;
                             if (!var3252) {
                                 var var3256: Int;
@@ -4123,12 +3828,7 @@ class MiniMap extends Process {
                             if (!var3266) {
                                 var var3270: Int;
                                 var3270 = parent41.get_bindings().third[26];
-                                var var3280: Bool;
-                                if (parent41.mode & tool.Controller.ENABLE_KEY != 0 && var3270 >= 0) {
-                                    var3280 = hxd.Key.isDown(var3270);
-                                } else {
-                                    var3280 = false;
-                                }
+                                var var3280: Bool = (parent41.mode & tool.Controller.ENABLE_KEY != 0 && var3270 >= 0 ? hxd.Key.isDown(var3270) : false);
                                 var3281 = var3280;
                             } else {
                                 var3281 = true;
@@ -4154,12 +3854,7 @@ class MiniMap extends Process {
                 if (!parent42.padIsPressed(parent42.get_bindings().padA[33]) && !parent42.padIsPressed(parent42.get_bindings().padB[33]) && !parent42.padIsPressed(parent42.get_bindings().padC[33])) {
                     var var3336: Int;
                     var3336 = parent42.get_bindings().primary[33];
-                    var var3346: Bool;
-                    if (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var3336 >= 0) {
-                        var3346 = hxd.Key.isPressed(var3336);
-                    } else {
-                        var3346 = false;
-                    }
+                    var var3346: Bool = (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var3336 >= 0 ? hxd.Key.isPressed(var3336) : false);
                     var var3360: Bool;
                     if (!var3346) {
                         var var3350: Int;
@@ -4175,12 +3870,7 @@ class MiniMap extends Process {
                     if (!var3360) {
                         var var3364: Int;
                         var3364 = parent42.get_bindings().third[33];
-                        var var3374: Bool;
-                        if (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var3364 >= 0) {
-                            var3374 = hxd.Key.isPressed(var3364);
-                        } else {
-                            var3374 = false;
-                        }
+                        var var3374: Bool = (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var3364 >= 0 ? hxd.Key.isPressed(var3364) : false);
                         var3375 = var3374;
                     } else {
                         var3375 = true;
@@ -4205,12 +3895,7 @@ class MiniMap extends Process {
                 if (!parent43.padIsPressed(parent43.get_bindings().padA[9]) && !parent43.padIsPressed(parent43.get_bindings().padB[9]) && !parent43.padIsPressed(parent43.get_bindings().padC[9])) {
                     var var3428: Int;
                     var3428 = parent43.get_bindings().primary[9];
-                    var var3438: Bool;
-                    if (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var3428 >= 0) {
-                        var3438 = hxd.Key.isPressed(var3428);
-                    } else {
-                        var3438 = false;
-                    }
+                    var var3438: Bool = (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var3428 >= 0 ? hxd.Key.isPressed(var3428) : false);
                     var var3452: Bool;
                     if (!var3438) {
                         var var3442: Int;
@@ -4226,12 +3911,7 @@ class MiniMap extends Process {
                     if (!var3452) {
                         var var3456: Int;
                         var3456 = parent43.get_bindings().third[9];
-                        var var3466: Bool;
-                        if (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var3456 >= 0) {
-                            var3466 = hxd.Key.isPressed(var3456);
-                        } else {
-                            var3466 = false;
-                        }
+                        var var3466: Bool = (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var3456 >= 0 ? hxd.Key.isPressed(var3456) : false);
                         var3467 = var3466;
                     } else {
                         var3467 = true;
@@ -4252,12 +3932,7 @@ class MiniMap extends Process {
                     if (!parent44.padIsPressed(parent44.get_bindings().padA[16]) && !parent44.padIsPressed(parent44.get_bindings().padB[16]) && !parent44.padIsPressed(parent44.get_bindings().padC[16])) {
                         var var3512: Int;
                         var3512 = parent44.get_bindings().primary[16];
-                        var var3522: Bool;
-                        if (parent44.mode & tool.Controller.ENABLE_KEY != 0 && var3512 >= 0) {
-                            var3522 = hxd.Key.isPressed(var3512);
-                        } else {
-                            var3522 = false;
-                        }
+                        var var3522: Bool = (parent44.mode & tool.Controller.ENABLE_KEY != 0 && var3512 >= 0 ? hxd.Key.isPressed(var3512) : false);
                         var var3536: Bool;
                         if (!var3522) {
                             var var3526: Int;
@@ -4273,12 +3948,7 @@ class MiniMap extends Process {
                         if (!var3536) {
                             var var3540: Int;
                             var3540 = parent44.get_bindings().third[16];
-                            var var3550: Bool;
-                            if (parent44.mode & tool.Controller.ENABLE_KEY != 0 && var3540 >= 0) {
-                                var3550 = hxd.Key.isPressed(var3540);
-                            } else {
-                                var3550 = false;
-                            }
+                            var var3550: Bool = (parent44.mode & tool.Controller.ENABLE_KEY != 0 && var3540 >= 0 ? hxd.Key.isPressed(var3540) : false);
                             var3551 = var3550;
                         } else {
                             var3551 = true;

@@ -339,12 +339,7 @@ class Trident extends tool.Cooldown.Weapon {
         }
         var var137: Bool;
         if (this.stabbedEntity != null) {
-            var var32: tool.Area;
-            if (this.areas != null) {
-                var32 = this.areas[super.get_cycle()];
-            } else {
-                var32 = null;
-            }
+            var var32: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var stabbedEntity2: Entity = this.stabbedEntity;
             if (stabbedEntity2.life > 0 && !stabbedEntity2.destroyed) {
                 if (stabbedEntity2.useRectHitbox) {
@@ -579,26 +574,11 @@ class Trident extends tool.Cooldown.Weapon {
             var speedComboRun2: Float = owner5.speedComboRun;
             var spdComboKills2: Float = owner5.spdComboKills;
             var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner5.get_infos().props;
-            var var778: Float;
-            if (spdComboKills2 >= props2.speedComboMaxMobs) {
-                var778 = 1.0;
-            } else {
-                var778 = (owner5.spdComboKills >= owner5.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-            }
+            var var778: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var var787: Float = 1.0 + speedComboRun2 * var778;
-            var var797: Float;
-            if (owner5.affects[116].length > 0) {
-                var797 = owner5.getHighestAffectValue(116);
-            } else {
-                var797 = 0.0;
-            }
+            var var797: Float = (owner5.affects[116].length > 0 ? owner5.getHighestAffectValue(116) : 0.0);
             var var798: Float = var787 + var797;
-            var var807: Float;
-            if (owner5.affects[72].length > 0) {
-                var807 = owner5.runSpeedOnTrap;
-            } else {
-                var807 = 0.0;
-            }
+            var var807: Float = (owner5.affects[72].length > 0 ? owner5.runSpeedOnTrap : 0.0);
             var maxSpeed: Float = var772 * (var798 + var807 + (owner5.affects[69].length > 0 ? 0.4 : 0.0) + (owner5.affects[71].length > 0 ? 0.2 : 0.0) + (owner5.affects[70].length > 0 ? 0.2 : 0.0) + owner5.activeSkillsManager.getRunSpeedMul());
             if (Math.abs(stabbedEntitySpeed) < maxSpeed) {
                 this.owner.dx = stabbedEntitySpeed;
@@ -611,26 +591,11 @@ class Trident extends tool.Cooldown.Weapon {
             var speedComboRun3: Float = owner6.speedComboRun;
             var spdComboKills3: Float = owner6.spdComboKills;
             var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner6.get_infos().props;
-            var var861: Float;
-            if (spdComboKills3 >= props3.speedComboMaxMobs) {
-                var861 = 1.0;
-            } else {
-                var861 = (owner6.spdComboKills >= owner6.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-            }
+            var var861: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
             var var870: Float = 1.0 + speedComboRun3 * var861;
-            var var880: Float;
-            if (owner6.affects[116].length > 0) {
-                var880 = owner6.getHighestAffectValue(116);
-            } else {
-                var880 = 0.0;
-            }
+            var var880: Float = (owner6.affects[116].length > 0 ? owner6.getHighestAffectValue(116) : 0.0);
             var var881: Float = var870 + var880;
-            var var890: Float;
-            if (owner6.affects[72].length > 0) {
-                var890 = owner6.runSpeedOnTrap;
-            } else {
-                var890 = 0.0;
-            }
+            var var890: Float = (owner6.affects[72].length > 0 ? owner6.runSpeedOnTrap : 0.0);
             var var924: Float = var881 + var890 + (owner6.affects[69].length > 0 ? 0.4 : 0.0) + (owner6.affects[71].length > 0 ? 0.2 : 0.0) + (owner6.affects[70].length > 0 ? 0.2 : 0.0) + owner6.activeSkillsManager.getRunSpeedMul();
             this.owner.dx = var852 * var924;
             this.stabbedEntity = null;
@@ -684,12 +649,7 @@ class Trident extends tool.Cooldown.Weapon {
                                 if (var60 != String) {
                                     var972 = 0.0;
                                 } else {
-                                    var var67: String;
-                                    if (infPower == null) {
-                                        var67 = null;
-                                    } else {
-                                        var67 = Std.string(infPower);
-                                    }
+                                    var var67: String = (infPower == null ? null : Std.string(infPower));
                                     var972 = cast(Std.parseInt("0x" + var67.substr(1, 999)), Int);
                                 }
                             } else {
@@ -712,12 +672,7 @@ class Trident extends tool.Cooldown.Weapon {
                                         }
                                         var var1016: Float;
                                         var1016 = var989 * var998;
-                                        var var1029: Float;
-                                        if (Type.typeof(var63[0]) == Type.ValueType.TInt) {
-                                            var1029 = Std.int((var1016 > 0.0 ? var1016 + 0.5 : (var1016 < 0.0 ? var1016 - 0.5 : 0.0)));
-                                        } else {
-                                            var1029 = var1016;
-                                        }
+                                        var var1029: Float = (Type.typeof(var63[0]) == Type.ValueType.TInt ? Std.int((var1016 > 0.0 ? var1016 + 0.5 : (var1016 < 0.0 ? var1016 - 0.5 : 0.0))) : var1016);
                                         var972 = var1029;
                                     } else {
                                         var972 = var63[0];

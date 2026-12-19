@@ -126,18 +126,8 @@ class BossPart extends en.deco.Pendulum {
         if (fromHero) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var52: hxd.res.Sound = en.deco.BossPart.tingleSounds[Std.random(en.deco.BossPart.tingleSounds.length)];
-            var var26: Float;
-            if (this.spr != null) {
-                var26 = this.spr.x;
-            } else {
-                var26 = (this.cx + this.xr) * 24.0;
-            }
-            var var61: Float;
-            if (this.spr != null) {
-                var61 = this.spr.y;
-            } else {
-                var61 = (this.cy + this.yr) * 24.0;
-            }
+            var var26: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var61: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             lAudio2.playEventAt(var52, var26, var61, null, null, null);
         }
     }

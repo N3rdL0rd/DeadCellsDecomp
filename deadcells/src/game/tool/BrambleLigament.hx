@@ -105,12 +105,7 @@ class BrambleLigament {
             ftime3 = var52.ftime;
             var var69: Float;
             var69 = var50 + Math.cos(var52.ftime * 3.14 * this.oscilSpd + this.offX + this.offY) * (3.0 + 4.0 * (1.0 - tension));
-            var var78: Float;
-            if (tension >= 1.0) {
-                var78 = Math.cos(pr.Game.ME.ftime * 0.8) * 8.0;
-            } else {
-                var78 = 0.0;
-            }
+            var var78: Float = (tension >= 1.0 ? Math.cos(pr.Game.ME.ftime * 0.8) * 8.0 : 0.0);
             var curveY: Float;
             curveY = var69 + var78;
             var t: Float;

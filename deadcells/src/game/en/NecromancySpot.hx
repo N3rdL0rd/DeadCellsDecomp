@@ -127,12 +127,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 px = x + Math.cos(a) * radius1;
                 py = y + Math.sin(a) * radius1;
                 p = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
-                var var145: Int;
-                if (irnd(0, 1) == 0) {
-                    var145 = colorParticles1;
-                } else {
-                    var145 = colorParticles2;
-                }
+                var var145: Int = (irnd(0, 1) == 0 ? colorParticles1 : colorParticles2);
                 var var84: Float;
                 var84 = 16777215 >>> 16;
                 var var152: Float;
@@ -179,12 +174,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 px = x + Math.cos(a) * radius;
                 py = y + Math.sin(a) * radius;
                 p = fx.allocBg(fxLightning, px, py, (null : { var __alloc: Int; }));
-                var var254: Int;
-                if (irnd(0, 1) == 0) {
-                    var254 = colorParticles1;
-                } else {
-                    var254 = colorParticles2;
-                }
+                var var254: Int = (irnd(0, 1) == 0 ? colorParticles1 : colorParticles2);
                 var var258: Float;
                 var258 = 16777215 >>> 16;
                 var var263: Float;

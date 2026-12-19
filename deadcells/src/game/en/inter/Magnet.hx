@@ -75,19 +75,9 @@ class Magnet extends en.Interactive {
             this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
             var var29: Bool;
             if (this._level != null) {
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 if (var20 != null) {
-                    var var67: LevelMap;
-                    if (this._level == null) {
-                        var67 = null;
-                    } else {
-                        var67 = this._level.map;
-                    }
+                    var var67: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var71: Int;
@@ -98,12 +88,7 @@ class Magnet extends en.Interactive {
                     if (cx2 < 0 || cx2 >= var67.wid || var71 < 0 || var71 >= var67.hei || var67.collisions[cx2 + var71 * var67.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var23: LevelMap;
-                        if (this._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = this._level.map;
-                        }
+                        var var23: LevelMap = (this._level == null ? null : this._level.map);
                         var10 = var23.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var10 && this.dy == 0.0) {
                             var29 = true;

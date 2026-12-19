@@ -499,12 +499,7 @@ class RotatingAxes extends en.LevelTrap {
                 }
                 var var99: Float;
                 var99 = var77 * var13;
-                var var112: Float;
-                if (Type.typeof(var3[0]) == Type.ValueType.TInt) {
-                    var112 = Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0)));
-                } else {
-                    var112 = var99;
-                }
+                var var112: Float = (Type.typeof(var3[0]) == Type.ValueType.TInt ? Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0))) : var99);
                 var74 = var112;
             }
         } else {
@@ -530,12 +525,7 @@ class RotatingAxes extends en.LevelTrap {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
             e.setAffectS(8, 0.15);
-            var var163: Int;
-            if (e == null) {
-                var163 = this.dir;
-            } else {
-                var163 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var163: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             e.bump(var163 * 0.35, -0.15, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, null, null);
@@ -585,29 +575,14 @@ class RotatingAxes extends en.LevelTrap {
                             lib3 = axe02.lib;
                             var groupName2: String;
                             groupName2 = axe02.groupName;
-                            var var50: LibGroup;
-                            if (groupName2 == null) {
-                                var50 = lib3.currentGroup;
-                            } else {
-                                var50 = lib3.groups.get(groupName2);
-                            }
+                            var var50: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                             axe02.group = var50;
                             var lib2: SpriteLib;
                             lib2 = axe02.lib;
                             var groupName3: String;
                             groupName3 = axe02.groupName;
-                            var var269: LibGroup;
-                            if (groupName3 == null) {
-                                var269 = lib2.currentGroup;
-                            } else {
-                                var269 = lib2.groups.get(groupName3);
-                            }
-                            var var55: FrameData;
-                            if (var269 == null) {
-                                var55 = null;
-                            } else {
-                                var55 = var269.frames[0];
-                            }
+                            var var269: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                            var var55: FrameData = (var269 == null ? null : var269.frames[0]);
                             axe02.frameData = var55;
                             if (axe02.frameData == null) {
                                 throw 'Unknown frame: ${axe02.groupName}(${0})';
@@ -672,29 +647,14 @@ class RotatingAxes extends en.LevelTrap {
                             lib4 = axe12.lib;
                             var groupName4: String;
                             groupName4 = axe12.groupName;
-                            var var406: LibGroup;
-                            if (groupName4 == null) {
-                                var406 = lib4.currentGroup;
-                            } else {
-                                var406 = lib4.groups.get(groupName4);
-                            }
+                            var var406: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                             axe12.group = var406;
                             var lib5: SpriteLib;
                             lib5 = axe12.lib;
                             var groupName5: String;
                             groupName5 = axe12.groupName;
-                            var var411: LibGroup;
-                            if (groupName5 == null) {
-                                var411 = lib5.currentGroup;
-                            } else {
-                                var411 = lib5.groups.get(groupName5);
-                            }
-                            var var414: FrameData;
-                            if (var411 == null) {
-                                var414 = null;
-                            } else {
-                                var414 = var411.frames[0];
-                            }
+                            var var411: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                            var var414: FrameData = (var411 == null ? null : var411.frames[0]);
                             axe12.frameData = var414;
                             if (axe12.frameData == null) {
                                 throw 'Unknown frame: ${axe12.groupName}(${0})';

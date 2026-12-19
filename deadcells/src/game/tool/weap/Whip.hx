@@ -75,12 +75,7 @@ class Whip extends tool.Cooldown.Weapon {
         this.perfectArea = new tool.Area(this.r, null);
         var perfectArea2: tool.Area = this.perfectArea;
         var owner2: en.Hero = this.owner;
-        var var14: tool.Area;
-        if (this.areas != null) {
-            var14 = this.areas[super.get_cycle()];
-        } else {
-            var14 = null;
-        }
+        var var14: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         perfectArea2.setRelativePos(owner2, var14.widPx, 0.0);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.addTag(7);
@@ -613,12 +608,7 @@ class Whip extends tool.Cooldown.Weapon {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var734 = false;
             } else {
-                var var28: LevelMap;
-                if (owner3._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = owner3._level.map;
-                }
+                var var28: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy2: Int;
@@ -643,12 +633,7 @@ class Whip extends tool.Cooldown.Weapon {
             var var40: Int = var769;
             var var41: Int = var778;
             var var42: Int = var791;
-            var var794: LevelMap;
-            if (owner3._level == null) {
-                var794 = null;
-            } else {
-                var794 = owner3._level.map;
-            }
+            var var794: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var var36: LevelMap;
             var var48: Bool;
             if (var756 >= 0 && var756 < var794.wid && var769 >= 0 && var769 < var794.hei) {
@@ -704,12 +689,7 @@ class Whip extends tool.Cooldown.Weapon {
             }
             var var50: Bool;
             if (!var48) {
-                var var880: LevelMap;
-                if (owner3._level == null) {
-                    var880 = null;
-                } else {
-                    var880 = owner3._level.map;
-                }
+                var var880: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var882: Int;
                 var882 = cast(var32, Int);
                 var var885: Int;
@@ -720,12 +700,7 @@ class Whip extends tool.Cooldown.Weapon {
                     var var51: SpotFlags;
                     var51 = var880.fastSpots[var885];
                     if (var51 != null) {
-                        var var893: Int;
-                        if (var882 > 31) {
-                            var893 = var51.high;
-                        } else {
-                            var893 = var51.low;
-                        }
+                        var var893: Int = (var882 > 31 ? var51.high : var51.low);
                         var50 = var893 & 1 << var882 != 0;
                     } else {
                         var50 = false;
@@ -736,12 +711,7 @@ class Whip extends tool.Cooldown.Weapon {
             }
             var var1009: Bool;
             if (var50) {
-                var var899: LevelMap;
-                if (owner3._level == null) {
-                    var899 = null;
-                } else {
-                    var899 = owner3._level.map;
-                }
+                var var899: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var var46: LevelMap;
                 var var52: Bool;
                 if (var778 >= 0 && var778 < var899.wid && var791 >= 0 && var791 < var899.hei) {
@@ -797,12 +767,7 @@ class Whip extends tool.Cooldown.Weapon {
                 }
                 var var53: Bool;
                 if (!var52) {
-                    var var990: LevelMap;
-                    if (owner3._level == null) {
-                        var990 = null;
-                    } else {
-                        var990 = owner3._level.map;
-                    }
+                    var var990: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var992: Int;
                     var992 = cast(var32, Int);
                     var var995: Int;
@@ -813,12 +778,7 @@ class Whip extends tool.Cooldown.Weapon {
                         var var1000: SpotFlags;
                         var1000 = var990.fastSpots[var995];
                         if (var1000 != null) {
-                            var var1004: Int;
-                            if (var992 > 31) {
-                                var1004 = var1000.high;
-                            } else {
-                                var1004 = var1000.low;
-                            }
+                            var var1004: Int = (var992 > 31 ? var1000.high : var1000.low);
                             var53 = var1004 & 1 << var992 != 0;
                         } else {
                             var53 = false;
@@ -866,12 +826,7 @@ class Whip extends tool.Cooldown.Weapon {
                 var var60: Int;
                 var60 = var41 + 1;
                 for (var1030 in var792...var60) {
-                    var var1032: LevelMap;
-                    if (var713._level == null) {
-                        var1032 = null;
-                    } else {
-                        var1032 = var713._level.map;
-                    }
+                    var var1032: LevelMap = (var713._level == null ? null : var713._level.map);
                     var var1065: LevelMap;
                     var var66: Bool;
                     if (var57 >= 0 && var57 < var1032.wid && var1030 >= 0 && var1030 < var1032.hei) {
@@ -941,12 +896,7 @@ class Whip extends tool.Cooldown.Weapon {
                     }
                     var var68: Bool;
                     if (!var66) {
-                        var var1119: LevelMap;
-                        if (var713._level == null) {
-                            var1119 = null;
-                        } else {
-                            var1119 = var713._level.map;
-                        }
+                        var var1119: LevelMap = (var713._level == null ? null : var713._level.map);
                         var var1121: Int;
                         var1121 = cast(var32, Int);
                         var wid4: Int;
@@ -961,12 +911,7 @@ class Whip extends tool.Cooldown.Weapon {
                             var var1129: SpotFlags;
                             var1129 = var1119.fastSpots[var1124];
                             if (var1129 != null) {
-                                var var1133: Int;
-                                if (var1121 > 31) {
-                                    var1133 = var1129.high;
-                                } else {
-                                    var1133 = var1129.low;
-                                }
+                                var var1133: Int = (var1121 > 31 ? var1129.high : var1129.low);
                                 var68 = var1133 & 1 << var1121 != 0;
                             } else {
                                 var68 = false;
@@ -991,12 +936,7 @@ class Whip extends tool.Cooldown.Weapon {
                 var var1145: Int;
                 var1145 = var41 + 1;
                 for (var1146 in var792...var1145) {
-                    var var1148: LevelMap;
-                    if (var713._level == null) {
-                        var1148 = null;
-                    } else {
-                        var1148 = var713._level.map;
-                    }
+                    var var1148: LevelMap = (var713._level == null ? null : var713._level.map);
                     var var1184: LevelMap;
                     var var1239: Bool;
                     if (var1146 >= 0 && var1146 < var1148.wid && var57 >= 0 && var57 < var1148.hei) {
@@ -1066,12 +1006,7 @@ class Whip extends tool.Cooldown.Weapon {
                     }
                     var var1249: Bool;
                     if (!var1239) {
-                        var var1241: LevelMap;
-                        if (var713._level == null) {
-                            var1241 = null;
-                        } else {
-                            var1241 = var713._level.map;
-                        }
+                        var var1241: LevelMap = (var713._level == null ? null : var713._level.map);
                         var var1243: Int;
                         var1243 = cast(var32, Int);
                         var wid7: Int;
@@ -1086,12 +1021,7 @@ class Whip extends tool.Cooldown.Weapon {
                             var var1252: SpotFlags;
                             var1252 = var1241.fastSpots[var1246];
                             if (var1252 != null) {
-                                var var1256: Int;
-                                if (var1243 > 31) {
-                                    var1256 = var1252.high;
-                                } else {
-                                    var1256 = var1252.low;
-                                }
+                                var var1256: Int = (var1243 > 31 ? var1252.high : var1252.low);
                                 var1249 = var1256 & 1 << var1243 != 0;
                             } else {
                                 var1249 = false;
@@ -1119,12 +1049,7 @@ class Whip extends tool.Cooldown.Weapon {
         var var1267: Int = var769;
         var var1268: Int = var778;
         var var1269: Int = var791;
-        var var69: ((Int, Int) -> Bool);
-        if (var712) {
-            var69 = owner3.isPositionEmptyWithoutOneWay;
-        } else {
-            var69 = owner3.isPositionEmpty;
-        }
+        var var69: ((Int, Int) -> Bool) = (var712 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
         var var1274: Int;
         var var1276: Int;
         if (var69(var756, var769) && var69(var778, var791)) {

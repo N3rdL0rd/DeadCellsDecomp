@@ -108,15 +108,10 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> (npc.cx + npc.xr) * 24.0;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(basePosX_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosX_cap, Float);
         npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
@@ -127,15 +122,10 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var var6: (Void -> Dynamic) = () -> (npc.cy + npc.yr) * 24.0;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(basePosY_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosY_cap, Float);
         npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);

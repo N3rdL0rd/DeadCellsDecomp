@@ -19,21 +19,11 @@ class TakeControlCultist extends GameCinematic {
         var level_: pr.Level = hero._level;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
-        var var37: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var37 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var37 = hxd.Window.getInstance().get_width();
-        }
+        var var37: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackScreen2.posChanged = true;
         blackScreen2.scaleX = var37;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
-        var var44: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var44 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var44 = hxd.Window.getInstance().get_height();
-        }
+        var var44: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackScreen3.posChanged = true;
         blackScreen3.scaleY = var44;
         this.blackScreen.alpha = 0.0;
@@ -107,15 +97,10 @@ class TakeControlCultist extends GameCinematic {
         hom.disableAllPhysics();
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.blackScreen.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.blackScreen.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseIn, 500.0);
@@ -134,15 +119,10 @@ class TakeControlCultist extends GameCinematic {
         doSwap();
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.blackScreen.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.blackScreen.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 1, 0.0, TType.TEaseIn, 500.0);

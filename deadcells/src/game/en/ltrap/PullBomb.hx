@@ -239,12 +239,7 @@ class PullBomb extends en.LevelTrap {
     }
 
     public function getDistIntensity(e: Entity): Float {
-        var r: Float;
-        if (Std.is(e, en.Mob)) {
-            r = this.radius + 72.0;
-        } else {
-            r = this.radius;
-        }
+        var r: Float = (Std.is(e, en.Mob) ? this.radius + 72.0 : this.radius);
         var var14: Float;
         if (e == null) {
             var14 = 99999.0;
@@ -284,12 +279,7 @@ class PullBomb extends en.LevelTrap {
                         if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                             var21 = false;
                         } else {
-                            var var19: LevelMap;
-                            if (this._level == null) {
-                                var19 = null;
-                            } else {
-                                var19 = this._level.map;
-                            }
+                            var var19: LevelMap = (this._level == null ? null : this._level.map);
                             var e1Cx: Int;
                             e1Cx = e1.cx;
                             var e1Cy: Int;
@@ -361,12 +351,7 @@ class PullBomb extends en.LevelTrap {
                                 var37 = var138;
                                 var var38: Int;
                                 var38 = var149;
-                                var var152: LevelMap;
-                                if (this._level == null) {
-                                    var152 = null;
-                                } else {
-                                    var152 = this._level.map;
-                                }
+                                var var152: LevelMap = (this._level == null ? null : this._level.map);
                                 var var24: LevelMap;
                                 var var44: Bool;
                                 if (var118 >= 0 && var118 < var152.wid && var129 >= 0 && var129 < var152.hei) {
@@ -436,12 +421,7 @@ class PullBomb extends en.LevelTrap {
                                 }
                                 var var46: Bool;
                                 if (!var44) {
-                                    var var238: LevelMap;
-                                    if (this._level == null) {
-                                        var238 = null;
-                                    } else {
-                                        var238 = this._level.map;
-                                    }
+                                    var var238: LevelMap = (this._level == null ? null : this._level.map);
                                     var var240: Int;
                                     var240 = cast(null, Int);
                                     var wid6: Int;
@@ -454,12 +434,7 @@ class PullBomb extends en.LevelTrap {
                                         var var47: SpotFlags;
                                         var47 = var238.fastSpots[var243];
                                         if (var47 != null) {
-                                            var var251: Int;
-                                            if (var240 > 31) {
-                                                var251 = var47.high;
-                                            } else {
-                                                var251 = var47.low;
-                                            }
+                                            var var251: Int = (var240 > 31 ? var47.high : var47.low);
                                             var46 = var251 & 1 << var240 != 0;
                                         } else {
                                             var46 = false;
@@ -470,12 +445,7 @@ class PullBomb extends en.LevelTrap {
                                 }
                                 var var367: Bool;
                                 if (var46) {
-                                    var var257: LevelMap;
-                                    if (this._level == null) {
-                                        var257 = null;
-                                    } else {
-                                        var257 = this._level.map;
-                                    }
+                                    var var257: LevelMap = (this._level == null ? null : this._level.map);
                                     var var42: LevelMap;
                                     var var48: Bool;
                                     if (var138 >= 0 && var138 < var257.wid && var149 >= 0 && var149 < var257.hei) {
@@ -545,12 +515,7 @@ class PullBomb extends en.LevelTrap {
                                     }
                                     var var49: Bool;
                                     if (!var48) {
-                                        var var348: LevelMap;
-                                        if (this._level == null) {
-                                            var348 = null;
-                                        } else {
-                                            var348 = this._level.map;
-                                        }
+                                        var var348: LevelMap = (this._level == null ? null : this._level.map);
                                         var var350: Int;
                                         var350 = cast(null, Int);
                                         var wid9: Int;
@@ -563,12 +528,7 @@ class PullBomb extends en.LevelTrap {
                                             var var358: SpotFlags;
                                             var358 = var348.fastSpots[var353];
                                             if (var358 != null) {
-                                                var var362: Int;
-                                                if (var350 > 31) {
-                                                    var362 = var358.high;
-                                                } else {
-                                                    var362 = var358.low;
-                                                }
+                                                var var362: Int = (var350 > 31 ? var358.high : var358.low);
                                                 var49 = var362 & 1 << var350 != 0;
                                             } else {
                                                 var49 = false;
@@ -628,12 +588,7 @@ class PullBomb extends en.LevelTrap {
                                         var var56: Int;
                                         var56 = var37 + 1;
                                         for (var388 in var150...var56) {
-                                            var var390: LevelMap;
-                                            if (this._level == null) {
-                                                var390 = null;
-                                            } else {
-                                                var390 = this._level.map;
-                                            }
+                                            var var390: LevelMap = (this._level == null ? null : this._level.map);
                                             var var423: LevelMap;
                                             var var62: Bool;
                                             if (var53 >= 0 && var53 < var390.wid && var388 >= 0 && var388 < var390.hei) {
@@ -703,12 +658,7 @@ class PullBomb extends en.LevelTrap {
                                             }
                                             var var64: Bool;
                                             if (!var62) {
-                                                var var477: LevelMap;
-                                                if (this._level == null) {
-                                                    var477 = null;
-                                                } else {
-                                                    var477 = this._level.map;
-                                                }
+                                                var var477: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var479: Int;
                                                 var479 = cast(null, Int);
                                                 var wid11: Int;
@@ -721,12 +671,7 @@ class PullBomb extends en.LevelTrap {
                                                     var var487: SpotFlags;
                                                     var487 = var477.fastSpots[var482];
                                                     if (var487 != null) {
-                                                        var var491: Int;
-                                                        if (var479 > 31) {
-                                                            var491 = var487.high;
-                                                        } else {
-                                                            var491 = var487.low;
-                                                        }
+                                                        var var491: Int = (var479 > 31 ? var487.high : var487.low);
                                                         var64 = var491 & 1 << var479 != 0;
                                                     } else {
                                                         var64 = false;
@@ -751,12 +696,7 @@ class PullBomb extends en.LevelTrap {
                                         var var503: Int;
                                         var503 = var37 + 1;
                                         for (var504 in var150...var503) {
-                                            var var506: LevelMap;
-                                            if (this._level == null) {
-                                                var506 = null;
-                                            } else {
-                                                var506 = this._level.map;
-                                            }
+                                            var var506: LevelMap = (this._level == null ? null : this._level.map);
                                             var var542: LevelMap;
                                             var var597: Bool;
                                             if (var504 >= 0 && var504 < var506.wid && var53 >= 0 && var53 < var506.hei) {
@@ -826,12 +766,7 @@ class PullBomb extends en.LevelTrap {
                                             }
                                             var var607: Bool;
                                             if (!var597) {
-                                                var var599: LevelMap;
-                                                if (this._level == null) {
-                                                    var599 = null;
-                                                } else {
-                                                    var599 = this._level.map;
-                                                }
+                                                var var599: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var601: Int;
                                                 var601 = cast(null, Int);
                                                 var wid14: Int;
@@ -844,12 +779,7 @@ class PullBomb extends en.LevelTrap {
                                                     var var610: SpotFlags;
                                                     var610 = var599.fastSpots[var604];
                                                     if (var610 != null) {
-                                                        var var614: Int;
-                                                        if (var601 > 31) {
-                                                            var614 = var610.high;
-                                                        } else {
-                                                            var614 = var610.low;
-                                                        }
+                                                        var var614: Int = (var601 > 31 ? var610.high : var610.low);
                                                         var607 = var614 & 1 << var601 != 0;
                                                     } else {
                                                         var607 = false;
@@ -882,12 +812,7 @@ class PullBomb extends en.LevelTrap {
                                 var626 = var138;
                                 var var627: Int;
                                 var627 = var149;
-                                var var65: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var65 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var65 = this.isPositionEmpty;
-                                }
+                                var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var65(var118, var129) && var65(var138, var149)) {
                                     var var631: Int;
                                     var631 = var149 - var129;
@@ -1087,12 +1012,7 @@ class PullBomb extends en.LevelTrap {
                     }
                     var var769: Float;
                     var769 = 1.0 - (var729 - (cast 4)) / ((cast 10) - (cast 4));
-                    var var770: Float;
-                    if (var769 < warnLevel2) {
-                        var770 = warnLevel2;
-                    } else {
-                        var770 = var769;
-                    }
+                    var var770: Float = (var769 < warnLevel2 ? warnLevel2 : var769);
                     this.warnLevel = var770;
                 }
             }

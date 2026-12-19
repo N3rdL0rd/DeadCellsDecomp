@@ -45,12 +45,7 @@ class Grenade extends Entity {
         this.triggerOnGround = false;
         super(from._level, 0, 0);
         this.setPosPixel(from.get_shootX(), from.get_shootY());
-        var var15: LevelMap;
-        if (this._level == null) {
-            var15 = null;
-        } else {
-            var15 = this._level.map;
-        }
+        var var15: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         if (cx2 < 0 || cx2 >= var15.wid || cy2 < 0 || cy2 >= var15.hei || var15.collisions[cx2 + cy2 * var15.wid] & 1 != 0) {
@@ -109,12 +104,7 @@ class Grenade extends Entity {
             var4 = Math.sqrt(var13);
         }
         var dc: Float = var4 - target.radius / 24.0;
-        var intensity: Float;
-        if (fullDist >= dc) {
-            intensity = 1.0;
-        } else {
-            intensity = 0.6 + 0.4 * (1.0 - (dc - fullDist) / (maxRangeCase - fullDist));
-        }
+        var intensity: Float = (fullDist >= dc ? 1.0 : 0.6 + 0.4 * (1.0 - (dc - fullDist) / (maxRangeCase - fullDist)));
         if (intensity < 0.0) {
             return 0.0;
         }
@@ -179,19 +169,9 @@ class Grenade extends Entity {
         var parent2: Entity = this.parent;
         var var21: Bool;
         if (parent2._level != null) {
-            var var9: LevelMap;
-            if (parent2._level == null) {
-                var9 = null;
-            } else {
-                var9 = parent2._level.map;
-            }
+            var var9: LevelMap = (parent2._level == null ? null : parent2._level.map);
             if (var9 != null) {
-                var var36: LevelMap;
-                if (parent2._level == null) {
-                    var36 = null;
-                } else {
-                    var36 = parent2._level.map;
-                }
+                var var36: LevelMap = (parent2._level == null ? null : parent2._level.map);
                 var cx2: Int;
                 cx2 = parent2.cx;
                 var var39: Int;
@@ -202,12 +182,7 @@ class Grenade extends Entity {
                 if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = parent2.yr;
-                    var var13: LevelMap;
-                    if (parent2._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = parent2._level.map;
-                    }
+                    var var13: LevelMap = (parent2._level == null ? null : parent2._level.map);
                     var groundYr: Float;
                     groundYr = var13.getGroundYr(parent2.cx, parent2.cy, parent2.xr, parent2.yr);
                     if (yr2 >= groundYr && parent2.dy == 0.0) {
@@ -770,12 +745,7 @@ if (var123 <= 0.0) {
                                 if (var35 != String) {
                                     var143 = 0.0;
                                 } else {
-                                    var var47: String;
-                                    if (propsPower == null) {
-                                        var47 = null;
-                                    } else {
-                                        var47 = Std.string(propsPower);
-                                    }
+                                    var var47: String = (propsPower == null ? null : Std.string(propsPower));
                                     var143 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
                                 }
                             } else {
@@ -796,12 +766,7 @@ if (var123 <= 0.0) {
                                         }
                                         var var182: Float;
                                         var182 = var159 * var165;
-                                        var var195: Float;
-                                        if (Type.typeof(var38[0]) == Type.ValueType.TInt) {
-                                            var195 = Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0)));
-                                        } else {
-                                            var195 = var182;
-                                        }
+                                        var var195: Float = (Type.typeof(var38[0]) == Type.ValueType.TInt ? Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) : var182);
                                         var143 = var195;
                                     } else {
                                         var143 = var38[0];
@@ -906,12 +871,7 @@ if (var123 <= 0.0) {
                                 if (var40 != String) {
                                     var149 = 0.0;
                                 } else {
-                                    var var52: String;
-                                    if (propsPower == null) {
-                                        var52 = null;
-                                    } else {
-                                        var52 = Std.string(propsPower);
-                                    }
+                                    var var52: String = (propsPower == null ? null : Std.string(propsPower));
                                     var149 = cast(Std.parseInt("0x" + var52.substr(1, 999)), Int);
                                 }
                             } else {
@@ -932,12 +892,7 @@ if (var123 <= 0.0) {
                                         }
                                         var var188: Float;
                                         var188 = var165 * var171;
-                                        var var201: Float;
-                                        if (Type.typeof(var43[0]) == Type.ValueType.TInt) {
-                                            var201 = Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0)));
-                                        } else {
-                                            var201 = var188;
-                                        }
+                                        var var201: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) : var188);
                                         var149 = var201;
                                     } else {
                                         var149 = var43[0];
@@ -997,12 +952,7 @@ if (var123 <= 0.0) {
 
     public function isAboutToExplode(): Bool {
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(369098752);
-        var var7: Float;
-        if (get2 == null) {
-            var7 = 0.0;
-        } else {
-            var7 = get2.frames;
-        }
+        var var7: Float = (get2 == null ? 0.0 : get2.frames);
         return var7 / this.cd.baseFps <= 0.7;
     }
 

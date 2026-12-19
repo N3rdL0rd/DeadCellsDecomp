@@ -85,12 +85,7 @@ class SewerTtcl extends en.Mob {
             if (notPassThrough.length == 0) {
                 return null;
             }
-            var var32: ((Dynamic, Dynamic) -> Int);
-            if (((a, b) -> a.wid - b.wid) == null) {
-                var32 = null;
-            } else {
-                var32 = (a, b) -> a.wid - b.wid;
-            }
+            var var32: ((Dynamic, Dynamic) -> Int) = (((a, b) -> a.wid - b.wid) == null ? null : (a, b) -> a.wid - b.wid);
             notPassThrough.sort(var32);
             cx = notPassThrough[0].cx + Std.random(notPassThrough[0].wid + 1);
         }
@@ -431,12 +426,7 @@ class SewerTtcl extends en.Mob {
             if (isActive) {
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(2074083328);
-                var var23: Float;
-                if (get2 == null) {
-                    var23 = 0.0;
-                } else {
-                    var23 = get2.frames;
-                }
+                var var23: Float = (get2 == null ? 0.0 : get2.frames);
                 this.timeLeftOffGround = var23 / this.cd.baseFps;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -550,12 +540,7 @@ class SewerTtcl extends en.Mob {
                 if (this.aTarget != null) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
-                    var var33: Int;
-                    if (aTarget2 == null) {
-                        var33 = this.dir;
-                    } else {
-                        var33 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var33: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var9 = var33 != this.dir;
                 } else {
                     var9 = true;
@@ -668,12 +653,7 @@ class SewerTtcl extends en.Mob {
     }
 
     public override function contactAttack(e: Entity): Void {
-        var var3: Int;
-        if (e == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var3: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var3 != this.dir) {
             return;
         }

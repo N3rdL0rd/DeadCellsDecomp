@@ -72,12 +72,7 @@ class JsonDynamic implements spine.support.utils.JsonValue {
             return defaultValue;
         }
         var field2: Dynamic = Reflect.field(this.data, key);
-        var var5: String;
-        if (field2 == null) {
-            var5 = null;
-        } else {
-            var5 = Std.string(field2);
-        }
+        var var5: String = (field2 == null ? null : Std.string(field2));
         return var5;
     }
 
@@ -89,12 +84,7 @@ class JsonDynamic implements spine.support.utils.JsonValue {
             return defaultValue;
         }
         var data2: Dynamic = this.data;
-        var var11: String;
-        if (key == null) {
-            var11 = null;
-        } else {
-            var11 = Std.string(key);
-        }
+        var var11: String = (key == null ? null : Std.string(key));
         var hasField2: Bool = Reflect.hasField(data2, var11);
         var data3: Dynamic;
         var var18: String;
@@ -127,12 +117,7 @@ class JsonDynamic implements spine.support.utils.JsonValue {
 
     public function asString(): String {
         var data2: Dynamic = this.data;
-        var var2: String;
-        if (data2 == null) {
-            var2 = null;
-        } else {
-            var2 = Std.string(data2);
-        }
+        var var2: String = (data2 == null ? null : Std.string(data2));
         return var2;
     }
 
@@ -240,12 +225,7 @@ class JsonChild implements spine.support.utils.JsonValue {
             return defaultValue;
         }
         var field2: Dynamic = Reflect.field(this.data[this.index], key);
-        var var7: String;
-        if (field2 == null) {
-            var7 = null;
-        } else {
-            var7 = Std.string(field2);
-        }
+        var var7: String = (field2 == null ? null : Std.string(field2));
         return var7;
     }
 
@@ -257,12 +237,7 @@ class JsonChild implements spine.support.utils.JsonValue {
             return 0.0;
         }
         var dyn: Dynamic = this.data[this.index];
-        var var11: String;
-        if (key == null) {
-            var11 = null;
-        } else {
-            var11 = Std.string(key);
-        }
+        var var11: String = (key == null ? null : Std.string(key));
         var hasField2: Bool = Reflect.hasField(dyn, var11);
         var dataDyn: Dynamic;
         var var27: String;
@@ -295,12 +270,7 @@ class JsonChild implements spine.support.utils.JsonValue {
 
     public function asString(): String {
         var dyn: Dynamic = this.data[this.index];
-        var var4: String;
-        if (dyn == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(dyn);
-        }
+        var var4: String = (dyn == null ? null : Std.string(dyn));
         return var4;
     }
 

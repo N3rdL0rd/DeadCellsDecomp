@@ -50,12 +50,7 @@ class Tweenie {
         var t: Tween = new Tween(this);
         t.getter = getter;
         t.setter = setter;
-        var var20: Float;
-        if (from == null) {
-            var20 = getter();
-        } else {
-            var20 = cast(from, Float);
-        }
+        var var20: Float = (from == null ? getter() : cast(from, Float));
         t.from = var20;
         t.speed = 1.0 / (cast(duration_ms, Float) * this.baseFps / 1000.0);
         t.to = to;
@@ -243,12 +238,7 @@ class Tween {
         var dist: Float = this.to - this.from;
         if (this.type == TType.TRand) {
             var ln2: Float = this.ln;
-            var var33: Float;
-            if (Std.random(100) < 33) {
-                var33 = this.speed * dt;
-            } else {
-                var33 = 0.0;
-            }
+            var var33: Float = (Std.random(100) < 33 ? this.speed * dt : 0.0);
             this.ln = ln2 + var33;
         } else {
             this.ln += this.speed * dt;

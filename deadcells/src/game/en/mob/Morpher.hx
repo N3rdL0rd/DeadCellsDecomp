@@ -394,18 +394,8 @@ class Morpher extends en.Mob {
             if (var8 <= 10.0 && super.get_pf() != null) {
                 var pf: Platform;
                 pf = super.get_pf();
-                var var47: Int;
-                if (h == null) {
-                    var47 = this.dir;
-                } else {
-                    var47 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
-                var tx: Int;
-                if (-var47 == -1) {
-                    tx = pf.left;
-                } else {
-                    tx = pf.left + pf.wid - 1;
-                }
+                var var47: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var tx: Int = (-var47 == -1 ? pf.left : pf.left + pf.wid - 1);
                 if (this.cx == tx && this.cy == this.cy) {
                     super.lookAtDelayed(h);
                 } else {

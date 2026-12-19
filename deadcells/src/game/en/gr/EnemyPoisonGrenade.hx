@@ -179,20 +179,10 @@ class EnemyPoisonGrenade extends en.Grenade {
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();
         var sec2: HSprite = this.sec;
         sec2.posChanged = true;
-        var var79: Float;
-        if (this.spr != null) {
-            var79 = this.spr.x;
-        } else {
-            var79 = (this.cx + this.xr) * 24.0;
-        }
+        var var79: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         sec2.x = var79;
         sec2.posChanged = true;
-        var var88: Float;
-        if (this.spr != null) {
-            var88 = this.spr.y;
-        } else {
-            var88 = (this.cy + this.yr) * 24.0;
-        }
+        var var88: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         sec2.y = var88;
         var sec3: HSprite = this.sec;
         sec3.posChanged = true;

@@ -497,12 +497,7 @@ class Shockwave extends Power {
                     if (!is2 && !Std.is(e11, en.active.EtheralDoorSocle)) {
                         var67 = false;
                     } else {
-                        var var59: LevelMap;
-                        if (owner11._level == null) {
-                            var59 = null;
-                        } else {
-                            var59 = owner11._level.map;
-                        }
+                        var var59: LevelMap = (owner11._level == null ? null : owner11._level.map);
                         var e11Cx4: Int;
                         e11Cx4 = e11.cx;
                         var e11Cy4: Int;
@@ -574,12 +569,7 @@ class Shockwave extends Power {
                             var75 = var383;
                             var var76: Int;
                             var76 = var396;
-                            var var399: LevelMap;
-                            if (owner11._level == null) {
-                                var399 = null;
-                            } else {
-                                var399 = owner11._level.map;
-                            }
+                            var var399: LevelMap = (owner11._level == null ? null : owner11._level.map);
                             var var69: LevelMap;
                             var var437: Array<Int>;
                             var var438: Int;
@@ -661,12 +651,7 @@ class Shockwave extends Power {
                             }
                             var var85: Bool;
                             if (!var82) {
-                                var var485: LevelMap;
-                                if (owner11._level == null) {
-                                    var485 = null;
-                                } else {
-                                    var485 = owner11._level.map;
-                                }
+                                var var485: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                 var var487: Int;
                                 var487 = cast(null, Int);
                                 var wid7: Int;
@@ -681,12 +666,7 @@ class Shockwave extends Power {
                                     var var86: SpotFlags;
                                     var86 = var485.fastSpots[var490];
                                     if (var86 != null) {
-                                        var var496: Int;
-                                        if (var487 > 31) {
-                                            var496 = var86.high;
-                                        } else {
-                                            var496 = var86.low;
-                                        }
+                                        var var496: Int = (var487 > 31 ? var86.high : var86.low);
                                         var85 = var496 & 1 << var487 != 0;
                                     } else {
                                         var85 = false;
@@ -697,12 +677,7 @@ class Shockwave extends Power {
                             }
                             var var612: Bool;
                             if (var85) {
-                                var var502: LevelMap;
-                                if (owner11._level == null) {
-                                    var502 = null;
-                                } else {
-                                    var502 = owner11._level.map;
-                                }
+                                var var502: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                 var var80: LevelMap;
                                 var var543: Array<Int>;
                                 var var544: Int;
@@ -784,12 +759,7 @@ class Shockwave extends Power {
                                 }
                                 var var89: Bool;
                                 if (!var88) {
-                                    var var593: LevelMap;
-                                    if (owner11._level == null) {
-                                        var593 = null;
-                                    } else {
-                                        var593 = owner11._level.map;
-                                    }
+                                    var var593: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                     var var595: Int;
                                     var595 = cast(null, Int);
                                     var wid10: Int;
@@ -804,12 +774,7 @@ class Shockwave extends Power {
                                         var var603: SpotFlags;
                                         var603 = var593.fastSpots[var598];
                                         if (var603 != null) {
-                                            var var607: Int;
-                                            if (var595 > 31) {
-                                                var607 = var603.high;
-                                            } else {
-                                                var607 = var603.low;
-                                            }
+                                            var var607: Int = (var595 > 31 ? var603.high : var603.low);
                                             var89 = var607 & 1 << var595 != 0;
                                         } else {
                                             var89 = false;
@@ -869,12 +834,7 @@ class Shockwave extends Power {
                                     var var96: Int;
                                     var96 = var75 + 1;
                                     for (var633 in var397...var96) {
-                                        var var635: LevelMap;
-                                        if (owner11._level == null) {
-                                            var635 = null;
-                                        } else {
-                                            var635 = owner11._level.map;
-                                        }
+                                        var var635: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var var668: LevelMap;
                                         var var674: Array<Int>;
                                         var var675: Int;
@@ -956,12 +916,7 @@ class Shockwave extends Power {
                                         }
                                         var var104: Bool;
                                         if (!var102) {
-                                            var var722: LevelMap;
-                                            if (owner11._level == null) {
-                                                var722 = null;
-                                            } else {
-                                                var722 = owner11._level.map;
-                                            }
+                                            var var722: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var724: Int;
                                             var724 = cast(null, Int);
                                             var wid12: Int;
@@ -976,12 +931,7 @@ class Shockwave extends Power {
                                                 var var732: SpotFlags;
                                                 var732 = var722.fastSpots[var727];
                                                 if (var732 != null) {
-                                                    var var736: Int;
-                                                    if (var724 > 31) {
-                                                        var736 = var732.high;
-                                                    } else {
-                                                        var736 = var732.low;
-                                                    }
+                                                    var var736: Int = (var724 > 31 ? var732.high : var732.low);
                                                     var104 = var736 & 1 << var724 != 0;
                                                 } else {
                                                     var104 = false;
@@ -1006,12 +956,7 @@ class Shockwave extends Power {
                                     var var748: Int;
                                     var748 = var75 + 1;
                                     for (var749 in var397...var748) {
-                                        var var751: LevelMap;
-                                        if (owner11._level == null) {
-                                            var751 = null;
-                                        } else {
-                                            var751 = owner11._level.map;
-                                        }
+                                        var var751: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                         var var787: LevelMap;
                                         var var793: Array<Int>;
                                         var var794: Int;
@@ -1093,12 +1038,7 @@ class Shockwave extends Power {
                                         }
                                         var var852: Bool;
                                         if (!var842) {
-                                            var var844: LevelMap;
-                                            if (owner11._level == null) {
-                                                var844 = null;
-                                            } else {
-                                                var844 = owner11._level.map;
-                                            }
+                                            var var844: LevelMap = (owner11._level == null ? null : owner11._level.map);
                                             var var846: Int;
                                             var846 = cast(null, Int);
                                             var wid15: Int;
@@ -1113,12 +1053,7 @@ class Shockwave extends Power {
                                                 var var855: SpotFlags;
                                                 var855 = var844.fastSpots[var849];
                                                 if (var855 != null) {
-                                                    var var859: Int;
-                                                    if (var846 > 31) {
-                                                        var859 = var855.high;
-                                                    } else {
-                                                        var859 = var855.low;
-                                                    }
+                                                    var var859: Int = (var846 > 31 ? var855.high : var855.low);
                                                     var852 = var859 & 1 << var846 != 0;
                                                 } else {
                                                     var852 = false;
@@ -1151,12 +1086,7 @@ class Shockwave extends Power {
                             var871 = var383;
                             var var872: Int;
                             var872 = var396;
-                            var var105: ((Int, Int) -> Bool);
-                            if (false) {
-                                var105 = owner11.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var105 = owner11.isPositionEmpty;
-                            }
+                            var var105: ((Int, Int) -> Bool) = (false ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
                             if (var105(var370, var378) && var105(var383, var396)) {
                                 var var876: Int;
                                 var876 = var396 - var378;
@@ -1422,12 +1352,7 @@ class Shockwave extends Power {
                                     if (var114 != String) {
                                         var1010 = 0.0;
                                     } else {
-                                        var var1123: String;
-                                        if (propsPower2 == null) {
-                                            var1123 = null;
-                                        } else {
-                                            var1123 = Std.string(propsPower2);
-                                        }
+                                        var var1123: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                         var23 = var1123.substr(1, 999);
                                         var1010 = cast(Std.parseInt("0x" + var23), Int);
                                     }
@@ -1454,12 +1379,7 @@ class Shockwave extends Power {
                                             typeof3 = Type.typeof(var117[0]);
                                             var var119: Type.ValueType;
                                             var119 = Type.ValueType.TInt;
-                                            var var1068: Float;
-                                            if (typeof3 == var119) {
-                                                var1068 = Std.int((var1055 > 0.0 ? var1055 + 0.5 : (var1055 < 0.0 ? var1055 - 0.5 : 0.0)));
-                                            } else {
-                                                var1068 = var1055;
-                                            }
+                                            var var1068: Float = (typeof3 == var119 ? Std.int((var1055 > 0.0 ? var1055 + 0.5 : (var1055 < 0.0 ? var1055 - 0.5 : 0.0))) : var1055);
                                             var1010 = var1068;
                                         } else {
                                             var1010 = var117[0];

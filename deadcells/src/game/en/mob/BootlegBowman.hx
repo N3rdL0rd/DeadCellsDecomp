@@ -313,12 +313,7 @@ class BootlegBowman extends en.mob.BootlegBase {
     public function flee(): Void {
         var pf: Platform = super.get_pf();
         if (pf == null) {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var groundY: Int = var5.getGroundY(cx2, this.cy);
             pf = var5.platformGrid[cx2 + groundY * var5.wid];
@@ -351,12 +346,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     item3 = var93.item;
                     var item2: h2d.col.IPoint;
                     item2 = var93.item;
-                    var var98: LevelMap;
-                    if (this._level == null) {
-                        var98 = null;
-                    } else {
-                        var98 = this._level.map;
-                    }
+                    var var98: LevelMap = (this._level == null ? null : this._level.map);
                     var x2: Int;
                     x2 = item2.x;
                     var y2: Int;
@@ -394,12 +384,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     item4 = var130.item;
                     var item5: h2d.col.IPoint;
                     item5 = var130.item;
-                    var var136: LevelMap;
-                    if (this._level == null) {
-                        var136 = null;
-                    } else {
-                        var136 = this._level.map;
-                    }
+                    var var136: LevelMap = (this._level == null ? null : this._level.map);
                     var wid5: Int;
                     wid5 = var136.wid;
                     var var145: Platform;
@@ -407,12 +392,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
                     if (var145 != this.aTarget.get_pf()) {
-                        var var9: LevelMap;
-                        if (this._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = this._level.map;
-                        }
+                        var var9: LevelMap = (this._level == null ? null : this._level.map);
                         var wid6: Int;
                         wid6 = var9.wid;
                         var160 = var9.platformGrid[item5.x + item5.y * var9.wid] == pf;
@@ -455,22 +435,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                     y3 = item7.y;
                     var var191: Int;
                     var191 = item7.y - 1;
-                    var var193: LevelMap;
-                    if (this._level == null) {
-                        var193 = null;
-                    } else {
-                        var193 = this._level.map;
-                    }
+                    var var193: LevelMap = (this._level == null ? null : this._level.map);
                     var var196: Bool;
                     if (var193 == null) {
                         var196 = true;
                     } else {
-                        var var198: LevelMap;
-                        if (this._level == null) {
-                            var198 = null;
-                        } else {
-                            var198 = this._level.map;
-                        }
+                        var var198: LevelMap = (this._level == null ? null : this._level.map);
                         var var232: LevelMap;
                         var var44: Bool;
                         if (var184 >= 0 && var184 < var198.wid && var187 >= 0 && var187 < var198.hei) {
@@ -532,12 +502,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                         }
                         if (!var44) {
                             if (null != null) {
-                                var var286: LevelMap;
-                                if (this._level == null) {
-                                    var286 = null;
-                                } else {
-                                    var286 = this._level.map;
-                                }
+                                var var286: LevelMap = (this._level == null ? null : this._level.map);
                                 var var288: Int;
                                 var288 = cast(null, Int);
                                 var wid8: Int;
@@ -553,12 +518,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     var46 = var286.fastSpots[var291];
                                     var var305: Bool;
                                     if (var46 != null) {
-                                        var var300: Int;
-                                        if (var288 > 31) {
-                                            var300 = var46.high;
-                                        } else {
-                                            var300 = var46.low;
-                                        }
+                                        var var300: Int = (var288 > 31 ? var46.high : var46.low);
                                         var305 = var300 & 1 << var288 != 0;
                                     } else {
                                         var305 = false;
@@ -574,22 +534,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                     }
                     var var430: Bool;
                     if (var196) {
-                        var var309: LevelMap;
-                        if (this._level == null) {
-                            var309 = null;
-                        } else {
-                            var309 = this._level.map;
-                        }
+                        var var309: LevelMap = (this._level == null ? null : this._level.map);
                         var var312: Bool;
                         if (var309 == null) {
                             var312 = true;
                         } else {
-                            var var314: LevelMap;
-                            if (this._level == null) {
-                                var314 = null;
-                            } else {
-                                var314 = this._level.map;
-                            }
+                            var var314: LevelMap = (this._level == null ? null : this._level.map);
                             var var350: LevelMap;
                             var var47: Bool;
                             if (var188 >= 0 && var188 < var314.wid && var191 >= 0 && var191 < var314.hei) {
@@ -651,12 +601,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                             }
                             if (!var47) {
                                 if (null != null) {
-                                    var var406: LevelMap;
-                                    if (this._level == null) {
-                                        var406 = null;
-                                    } else {
-                                        var406 = this._level.map;
-                                    }
+                                    var var406: LevelMap = (this._level == null ? null : this._level.map);
                                     var var408: Int;
                                     var408 = cast(null, Int);
                                     var wid11: Int;
@@ -672,12 +617,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         var417 = var406.fastSpots[var411];
                                         var var426: Bool;
                                         if (var417 != null) {
-                                            var var421: Int;
-                                            if (var408 > 31) {
-                                                var421 = var417.high;
-                                            } else {
-                                                var421 = var417.low;
-                                            }
+                                            var var421: Int = (var408 > 31 ? var417.high : var417.low);
                                             var426 = var421 & 1 << var408 != 0;
                                         } else {
                                             var426 = false;
@@ -747,22 +687,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                             var var56: Int;
                             var56 = var188 + 1;
                             for (var451 in var184...var56) {
-                                var var453: LevelMap;
-                                if (this._level == null) {
-                                    var453 = null;
-                                } else {
-                                    var453 = this._level.map;
-                                }
+                                var var453: LevelMap = (this._level == null ? null : this._level.map);
                                 var var55: Bool;
                                 if (var453 == null) {
                                     var55 = true;
                                 } else {
-                                    var var456: LevelMap;
-                                    if (this._level == null) {
-                                        var456 = null;
-                                    } else {
-                                        var456 = this._level.map;
-                                    }
+                                    var var456: LevelMap = (this._level == null ? null : this._level.map);
                                     var var489: LevelMap;
                                     var var63: Bool;
                                     if (var52 >= 0 && var52 < var456.wid && var451 >= 0 && var451 < var456.hei) {
@@ -824,12 +754,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     }
                                     if (!var63) {
                                         if (null != null) {
-                                            var var543: LevelMap;
-                                            if (this._level == null) {
-                                                var543 = null;
-                                            } else {
-                                                var543 = this._level.map;
-                                            }
+                                            var var543: LevelMap = (this._level == null ? null : this._level.map);
                                             var var545: Int;
                                             var545 = cast(null, Int);
                                             var wid13: Int;
@@ -845,12 +770,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                                 var554 = var543.fastSpots[var548];
                                                 var var563: Bool;
                                                 if (var554 != null) {
-                                                    var var558: Int;
-                                                    if (var545 > 31) {
-                                                        var558 = var554.high;
-                                                    } else {
-                                                        var558 = var554.low;
-                                                    }
+                                                    var var558: Int = (var545 > 31 ? var554.high : var554.low);
                                                     var563 = var558 & 1 << var545 != 0;
                                                 } else {
                                                     var563 = false;
@@ -880,22 +800,12 @@ class BootlegBowman extends en.mob.BootlegBase {
                             var var573: Int;
                             var573 = var188 + 1;
                             for (var574 in var184...var573) {
-                                var var576: LevelMap;
-                                if (this._level == null) {
-                                    var576 = null;
-                                } else {
-                                    var576 = this._level.map;
-                                }
+                                var var576: LevelMap = (this._level == null ? null : this._level.map);
                                 var var579: Bool;
                                 if (var576 == null) {
                                     var579 = true;
                                 } else {
-                                    var var581: LevelMap;
-                                    if (this._level == null) {
-                                        var581 = null;
-                                    } else {
-                                        var581 = this._level.map;
-                                    }
+                                    var var581: LevelMap = (this._level == null ? null : this._level.map);
                                     var var617: LevelMap;
                                     var var672: Bool;
                                     if (var574 >= 0 && var574 < var581.wid && var52 >= 0 && var52 < var581.hei) {
@@ -957,12 +867,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     }
                                     if (!var672) {
                                         if (null != null) {
-                                            var var674: LevelMap;
-                                            if (this._level == null) {
-                                                var674 = null;
-                                            } else {
-                                                var674 = this._level.map;
-                                            }
+                                            var var674: LevelMap = (this._level == null ? null : this._level.map);
                                             var var676: Int;
                                             var676 = cast(null, Int);
                                             var wid16: Int;
@@ -978,12 +883,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                                 var685 = var674.fastSpots[var679];
                                                 var var694: Bool;
                                                 if (var685 != null) {
-                                                    var var689: Int;
-                                                    if (var676 > 31) {
-                                                        var689 = var685.high;
-                                                    } else {
-                                                        var689 = var685.low;
-                                                    }
+                                                    var var689: Int = (var676 > 31 ? var685.high : var685.low);
                                                     var694 = var689 & 1 << var676 != 0;
                                                 } else {
                                                     var694 = false;

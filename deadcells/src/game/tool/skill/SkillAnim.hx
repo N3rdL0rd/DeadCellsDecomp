@@ -46,12 +46,7 @@ class SkillAnim extends tool.skill.SkillEvent {
                     sprLib = anim2.spr.lib;
                     var group2: String;
                     group2 = anim2.stack[0].group;
-                    var var25: LibGroup;
-                    if (group2 == null) {
-                        var25 = sprLib.currentGroup;
-                    } else {
-                        var25 = sprLib.groups.get(group2);
-                    }
+                    var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
                     anim2.stack[anim2.stack.length - 1].speed = var25.anim.length * (1.0 / duration2 / 30.0);
                 }
             }

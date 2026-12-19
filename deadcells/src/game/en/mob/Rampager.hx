@@ -776,12 +776,7 @@ class Rampager extends en.Mob {
                 if (this.affects[23].length <= 0 && this.aTarget != null) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
-                    var var76: Int;
-                    if (aTarget2 == null) {
-                        var76 = this.dir;
-                    } else {
-                        var76 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var76: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var10 = var76 == this.dir;
                 } else {
                     var10 = false;
@@ -799,12 +794,7 @@ class Rampager extends en.Mob {
             if (!Std.is(aTarget3, en.inter.Door) && !Std.is(aTarget3, en.active.EtheralDoorSocle)) {
                 var21 = false;
             } else {
-                var var19: LevelMap;
-                if (this._level == null) {
-                    var19 = null;
-                } else {
-                    var19 = this._level.map;
-                }
+                var var19: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = aTarget3.cx;
                 var cy2: Int;
@@ -831,12 +821,7 @@ class Rampager extends en.Mob {
                     var35 = var149;
                     var var36: Int;
                     var36 = var160;
-                    var var163: LevelMap;
-                    if (this._level == null) {
-                        var163 = null;
-                    } else {
-                        var163 = this._level.map;
-                    }
+                    var var163: LevelMap = (this._level == null ? null : this._level.map);
                     var var24: LevelMap;
                     var var42: Bool;
                     if (var128 >= 0 && var128 < var163.wid && var140 >= 0 && var140 < var163.hei) {
@@ -892,12 +877,7 @@ class Rampager extends en.Mob {
                     }
                     var var44: Bool;
                     if (!var42) {
-                        var var249: LevelMap;
-                        if (this._level == null) {
-                            var249 = null;
-                        } else {
-                            var249 = this._level.map;
-                        }
+                        var var249: LevelMap = (this._level == null ? null : this._level.map);
                         var var251: Int;
                         var251 = cast(null, Int);
                         var var254: Int;
@@ -908,12 +888,7 @@ class Rampager extends en.Mob {
                             var var45: SpotFlags;
                             var45 = var249.fastSpots[var254];
                             if (var45 != null) {
-                                var var262: Int;
-                                if (var251 > 31) {
-                                    var262 = var45.high;
-                                } else {
-                                    var262 = var45.low;
-                                }
+                                var var262: Int = (var251 > 31 ? var45.high : var45.low);
                                 var44 = var262 & 1 << var251 != 0;
                             } else {
                                 var44 = false;
@@ -924,12 +899,7 @@ class Rampager extends en.Mob {
                     }
                     var var378: Bool;
                     if (var44) {
-                        var var268: LevelMap;
-                        if (this._level == null) {
-                            var268 = null;
-                        } else {
-                            var268 = this._level.map;
-                        }
+                        var var268: LevelMap = (this._level == null ? null : this._level.map);
                         var var40: LevelMap;
                         var var46: Bool;
                         if (var149 >= 0 && var149 < var268.wid && var160 >= 0 && var160 < var268.hei) {
@@ -985,12 +955,7 @@ class Rampager extends en.Mob {
                         }
                         var var47: Bool;
                         if (!var46) {
-                            var var359: LevelMap;
-                            if (this._level == null) {
-                                var359 = null;
-                            } else {
-                                var359 = this._level.map;
-                            }
+                            var var359: LevelMap = (this._level == null ? null : this._level.map);
                             var var361: Int;
                             var361 = cast(null, Int);
                             var var364: Int;
@@ -1001,12 +966,7 @@ class Rampager extends en.Mob {
                                 var var369: SpotFlags;
                                 var369 = var359.fastSpots[var364];
                                 if (var369 != null) {
-                                    var var373: Int;
-                                    if (var361 > 31) {
-                                        var373 = var369.high;
-                                    } else {
-                                        var373 = var369.low;
-                                    }
+                                    var var373: Int = (var361 > 31 ? var369.high : var369.low);
                                     var47 = var373 & 1 << var361 != 0;
                                 } else {
                                     var47 = false;
@@ -1066,12 +1026,7 @@ class Rampager extends en.Mob {
                             var var54: Int;
                             var54 = var35 + 1;
                             for (var399 in var161...var54) {
-                                var var401: LevelMap;
-                                if (this._level == null) {
-                                    var401 = null;
-                                } else {
-                                    var401 = this._level.map;
-                                }
+                                var var401: LevelMap = (this._level == null ? null : this._level.map);
                                 var var434: LevelMap;
                                 var var60: Bool;
                                 if (var51 >= 0 && var51 < var401.wid && var399 >= 0 && var399 < var401.hei) {
@@ -1141,12 +1096,7 @@ class Rampager extends en.Mob {
                                 }
                                 var var62: Bool;
                                 if (!var60) {
-                                    var var488: LevelMap;
-                                    if (this._level == null) {
-                                        var488 = null;
-                                    } else {
-                                        var488 = this._level.map;
-                                    }
+                                    var var488: LevelMap = (this._level == null ? null : this._level.map);
                                     var var490: Int;
                                     var490 = cast(null, Int);
                                     var wid4: Int;
@@ -1159,12 +1109,7 @@ class Rampager extends en.Mob {
                                         var var498: SpotFlags;
                                         var498 = var488.fastSpots[var493];
                                         if (var498 != null) {
-                                            var var502: Int;
-                                            if (var490 > 31) {
-                                                var502 = var498.high;
-                                            } else {
-                                                var502 = var498.low;
-                                            }
+                                            var var502: Int = (var490 > 31 ? var498.high : var498.low);
                                             var62 = var502 & 1 << var490 != 0;
                                         } else {
                                             var62 = false;
@@ -1189,12 +1134,7 @@ class Rampager extends en.Mob {
                             var var514: Int;
                             var514 = var35 + 1;
                             for (var515 in var161...var514) {
-                                var var517: LevelMap;
-                                if (this._level == null) {
-                                    var517 = null;
-                                } else {
-                                    var517 = this._level.map;
-                                }
+                                var var517: LevelMap = (this._level == null ? null : this._level.map);
                                 var var553: LevelMap;
                                 var var608: Bool;
                                 if (var515 >= 0 && var515 < var517.wid && var51 >= 0 && var51 < var517.hei) {
@@ -1264,12 +1204,7 @@ class Rampager extends en.Mob {
                                 }
                                 var var618: Bool;
                                 if (!var608) {
-                                    var var610: LevelMap;
-                                    if (this._level == null) {
-                                        var610 = null;
-                                    } else {
-                                        var610 = this._level.map;
-                                    }
+                                    var var610: LevelMap = (this._level == null ? null : this._level.map);
                                     var var612: Int;
                                     var612 = cast(null, Int);
                                     var wid7: Int;
@@ -1282,12 +1217,7 @@ class Rampager extends en.Mob {
                                         var var621: SpotFlags;
                                         var621 = var610.fastSpots[var615];
                                         if (var621 != null) {
-                                            var var625: Int;
-                                            if (var612 > 31) {
-                                                var625 = var621.high;
-                                            } else {
-                                                var625 = var621.low;
-                                            }
+                                            var var625: Int = (var612 > 31 ? var621.high : var621.low);
                                             var618 = var625 & 1 << var612 != 0;
                                         } else {
                                             var618 = false;
@@ -1320,12 +1250,7 @@ class Rampager extends en.Mob {
                     var637 = var149;
                     var var638: Int;
                     var638 = var160;
-                    var var63: ((Int, Int) -> Bool);
-                    if (false) {
-                        var63 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var63 = this.isPositionEmpty;
-                    }
+                    var var63: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var63(var128, var140) && var63(var149, var160)) {
                         var var642: Int;
                         var642 = var160 - var140;

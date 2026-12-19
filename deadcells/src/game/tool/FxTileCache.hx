@@ -1635,12 +1635,7 @@ class FxTile {
     public var tile: h2d.Tile;
 
     public function new(id: Null<Int>, tile: h2d.Tile) {
-        var var3: Int;
-        if (id == null) {
-            var3 = -1;
-        } else {
-            var3 = cast(id, Int);
-        }
+        var var3: Int = (id == null ? -1 : cast(id, Int));
         this.id = var3;
         this.tile = tile;
     }

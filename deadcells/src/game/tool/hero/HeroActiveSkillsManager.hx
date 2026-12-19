@@ -507,27 +507,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         super.onOwnerCooldownEnd(k, subIndex);
         if (k == "autoTransformItem") {
             var item: tool.InventItem = this.hero.inventory.getByPermanentId(subIndex);
-            var new_item: tool.InventItem;
-            if (item != null) {
-                new_item = this.hero.transformInventoryItem(item, null);
-            } else {
-                new_item = null;
-            }
-            var skill: OldSkill;
-            if (new_item != null) {
-                skill = this.getOldSkill(new_item);
-            } else {
-                skill = null;
-            }
+            var new_item: tool.InventItem = (item != null ? this.hero.transformInventoryItem(item, null) : null);
+            var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
             if (skill != null && this.hero.cd.fastCheck.exists(253755392 | (new_item.permanentId & 2097151))) {
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.hero.cd.fastCheck.get(253755392 | (new_item.permanentId & 2097151));
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 var cdSkill: Float;
                 cdSkill = var20 / this.hero.cd.baseFps;
                 var heroCd: tool.Cooldown;
@@ -583,12 +568,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             var var76: Int;
                             var76 = parent2.get_bindings().primary[asKey];
                             var21 = parent2.mode;
-                            var var80: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0) {
-                                var80 = hxd.Key.isPressed(var76);
-                            } else {
-                                var80 = false;
-                            }
+                            var var80: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var76 >= 0 ? hxd.Key.isPressed(var76) : false);
                             var var25: Bool;
                             if (!var80) {
                                 var21 = parent2.get_bindings().secondary[asKey];
@@ -602,12 +582,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             }
                             if (!var25) {
                                 var21 = parent2.get_bindings().third[asKey];
-                                var var27: Bool;
-                                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                                    var27 = hxd.Key.isPressed(var21);
-                                } else {
-                                    var27 = false;
-                                }
+                                var var27: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0 ? hxd.Key.isPressed(var21) : false);
                                 var104 = var27;
                             } else {
                                 var104 = true;
@@ -995,12 +970,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 if (this.hero.cd.fastCheck.exists(253755392 | (newItem.permanentId & 2097151))) {
                     var get4: tool.Cooldown.CdInst;
                     get4 = this.hero.cd.fastCheck.get(253755392 | (newItem.permanentId & 2097151));
-                    var var63: Float;
-                    if (get4 == null) {
-                        var63 = 0.0;
-                    } else {
-                        var63 = get4.frames;
-                    }
+                    var var63: Float = (get4 == null ? 0.0 : get4.frames);
                     var cdSkill: Float;
                     cdSkill = var63 / this.hero.cd.baseFps;
                     var heroCd3: tool.Cooldown;
@@ -1116,12 +1086,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 itemPermanentId = item.permanentId;
                 var dataGameTimeS: Float;
                 dataGameTimeS = this.hero._level.game.data.gameTimeS;
-                var var6: Null<Float>;
-                if (overrideTime == null) {
-                    var6 = baseCD;
-                } else {
-                    var6 = overrideTime;
-                }
+                var var6: Null<Float> = (overrideTime == null ? baseCD : overrideTime);
                 savedCooldowns2.set(itemPermanentId, dataGameTimeS + cast(var6, Float));
             }
         }

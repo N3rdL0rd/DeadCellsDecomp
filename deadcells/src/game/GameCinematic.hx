@@ -92,12 +92,7 @@ class GameCinematic extends Process {
         Main.ME.root.addChildAt(this.bottomBar, Const.ROOT_DP_CINE_BARS);
         var tw2: Tweenie = this.tw;
         var var46: (Void -> Dynamic) = () -> this.bars;
-        var var47: (Void -> Float);
-        if (var46 == null) {
-            var47 = null;
-        } else {
-            var47 = () -> cast(var46(), Float);
-        }
+        var var47: (Void -> Float) = (var46 == null ? null : () -> cast(var46(), Float));
         var var48: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
         var var49: ((Float) -> Void);
         var49 = var48;
@@ -182,12 +177,7 @@ class GameCinematic extends Process {
         if (this.bars > 0.0) {
             var var10: (Void -> Dynamic);
             var10 = function(): Dynamic { return this.bars; };
-            var var11: (Void -> Float);
-            if (var10 == null) {
-                var11 = null;
-            } else {
-                var11 = function(): Float { return cast(var10(), Float); };
-            }
+            var var11: (Void -> Float) = (var10 == null ? null : function(): Float { return cast(var10(), Float); });
             var var12: ((Dynamic) -> Void);
             var12 = function(_setV): Void { this.bars = cast(_setV, Float); };
             var var13: ((Float) -> Void);
@@ -320,12 +310,7 @@ class GameCinematic extends Process {
         }
         if (this.timeText != null) {
             var timeText2: Text = this.timeText;
-            var var19: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var19 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var19 = hxd.Window.getInstance().get_height();
-            }
+            var var19: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var20: Float = var19 * 0.95;
             var var25: Int = Std.int(var20 - this.timeText.get_textHeight() * 0.5);
             timeText2.posChanged = true;
@@ -333,12 +318,7 @@ class GameCinematic extends Process {
             timeText2.posChanged = true;
             timeText2.y = var25;
             var timeText3: Text = this.timeText;
-            var var34: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var34 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var34 = hxd.Window.getInstance().get_width();
-            }
+            var var34: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             timeText3.maxWidthWanted = var34;
             timeText3.onResize();
             this.timeText.onResize();
@@ -353,12 +333,7 @@ class GameCinematic extends Process {
         var last: Array<Float> = cast hl.types.ArrayBase.allocF64(var36, 1);
         var tw2: Tweenie = this.tw;
         var var16: (Void -> Dynamic) = () -> v;
-        var var17: (Void -> Float);
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
+        var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
         var var18: ((Dynamic) -> Void) = (_setV) -> v = cast(_setV, Float);
         var var19: ((Float) -> Void);
         var19 = var18;
@@ -465,21 +440,11 @@ class GameCinematic extends Process {
 
     public function updateBars(): Void {
         var topBar2: h2d.Bitmap = this.topBar;
-        var var12: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var12 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var12 = hxd.Window.getInstance().get_width();
-        }
+        var var12: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         topBar2.posChanged = true;
         topBar2.scaleX = var12;
         var topBar3: h2d.Bitmap = this.topBar;
-        var var18: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var18 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var18 = hxd.Window.getInstance().get_height();
-        }
+        var var18: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         topBar3.posChanged = true;
         topBar3.scaleY = var18 * 0.1 * this.bars;
         var bottomBar2: h2d.Bitmap = this.bottomBar;
@@ -489,12 +454,7 @@ class GameCinematic extends Process {
         bottomBar3.posChanged = true;
         bottomBar3.scaleY = this.topBar.scaleY;
         var bottomBar4: h2d.Bitmap = this.bottomBar;
-        var var37: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var37 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var37 = hxd.Window.getInstance().get_height();
-        }
+        var var37: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         bottomBar4.posChanged = true;
         bottomBar4.y = var37 - this.bottomBar.scaleY;
     }
@@ -504,24 +464,14 @@ class GameCinematic extends Process {
         this.updateBars();
         if (this.skipTip != null) {
             var skipTip2: ControlLabel = this.skipTip;
-            var var17: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var17 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var17 = hxd.Window.getInstance().get_width();
-            }
+            var var17: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var18: Float = var17 * 0.95;
             var var21: Int = Std.int(var18) - this.skipTip.get_outerWidth();
             var pixelScale2: Int = Std.int(Main.ME.pixelScale);
             skipTip2.posChanged = true;
             skipTip2.x = var21 - pixelScale2;
             var skipTip3: ControlLabel = this.skipTip;
-            var var29: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var29 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var29 = hxd.Window.getInstance().get_height();
-            }
+            var var29: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var33: Float = var29 * 0.95;
             var var37: Int = Std.int(var33) - this.skipTip.get_outerHeight();
             var pixelScale3: Int = Std.int(Main.ME.pixelScale);
@@ -554,12 +504,7 @@ class GameCinematic extends Process {
                     if (!parent2.padIsDown(parent2.get_bindings().padA[16]) && !parent2.padIsDown(parent2.get_bindings().padB[16]) && !parent2.padIsDown(parent2.get_bindings().padC[16])) {
                         var var130: Int;
                         var130 = parent2.get_bindings().primary[16];
-                        var var138: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0) {
-                            var138 = hxd.Key.isDown(var130);
-                        } else {
-                            var138 = false;
-                        }
+                        var var138: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var130 >= 0 ? hxd.Key.isDown(var130) : false);
                         var var38: Bool;
                         if (!var138) {
                             var var142: Int;
@@ -575,12 +520,7 @@ class GameCinematic extends Process {
                         if (!var38) {
                             var var154: Int;
                             var154 = parent2.get_bindings().third[16];
-                            var var40: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0) {
-                                var40 = hxd.Key.isDown(var154);
-                            } else {
-                                var40 = false;
-                            }
+                            var var40: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0 ? hxd.Key.isDown(var154) : false);
                             var164 = var40;
                         } else {
                             var164 = true;
@@ -617,12 +557,7 @@ class GameCinematic extends Process {
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[11]) && !parent3.padIsPressed(parent3.get_bindings().padB[11]) && !parent3.padIsPressed(parent3.get_bindings().padC[11])) {
                         var var229: Int;
                         var229 = parent3.get_bindings().primary[11];
-                        var var239: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var229 >= 0) {
-                            var239 = hxd.Key.isPressed(var229);
-                        } else {
-                            var239 = false;
-                        }
+                        var var239: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var229 >= 0 ? hxd.Key.isPressed(var229) : false);
                         var var253: Bool;
                         if (!var239) {
                             var var243: Int;
@@ -638,12 +573,7 @@ class GameCinematic extends Process {
                         if (!var253) {
                             var var257: Int;
                             var257 = parent3.get_bindings().third[11];
-                            var var267: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var257 >= 0) {
-                                var267 = hxd.Key.isPressed(var257);
-                            } else {
-                                var267 = false;
-                            }
+                            var var267: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var257 >= 0 ? hxd.Key.isPressed(var257) : false);
                             var268 = var267;
                         } else {
                             var268 = true;
@@ -666,12 +596,7 @@ class GameCinematic extends Process {
                         if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
                             var var314: Int;
                             var314 = parent4.get_bindings().primary[13];
-                            var var324: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var314 >= 0) {
-                                var324 = hxd.Key.isPressed(var314);
-                            } else {
-                                var324 = false;
-                            }
+                            var var324: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var314 >= 0 ? hxd.Key.isPressed(var314) : false);
                             var var337: Bool;
                             if (!var324) {
                                 var var328: Int;
@@ -687,12 +612,7 @@ class GameCinematic extends Process {
                             if (!var337) {
                                 var var341: Int;
                                 var341 = parent4.get_bindings().third[13];
-                                var var49: Bool;
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var341 >= 0) {
-                                    var49 = hxd.Key.isPressed(var341);
-                                } else {
-                                    var49 = false;
-                                }
+                                var var49: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var341 >= 0 ? hxd.Key.isPressed(var341) : false);
                                 var351 = var49;
                             } else {
                                 var351 = true;
@@ -715,12 +635,7 @@ class GameCinematic extends Process {
                             if (!parent5.padIsPressed(parent5.get_bindings().padA[14]) && !parent5.padIsPressed(parent5.get_bindings().padB[14]) && !parent5.padIsPressed(parent5.get_bindings().padC[14])) {
                                 var var397: Int;
                                 var397 = parent5.get_bindings().primary[14];
-                                var var407: Bool;
-                                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var397 >= 0) {
-                                    var407 = hxd.Key.isPressed(var397);
-                                } else {
-                                    var407 = false;
-                                }
+                                var var407: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var397 >= 0 ? hxd.Key.isPressed(var397) : false);
                                 var var420: Bool;
                                 if (!var407) {
                                     var var411: Int;
@@ -736,12 +651,7 @@ class GameCinematic extends Process {
                                 if (!var420) {
                                     var var424: Int;
                                     var424 = parent5.get_bindings().third[14];
-                                    var var51: Bool;
-                                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var424 >= 0) {
-                                        var51 = hxd.Key.isPressed(var424);
-                                    } else {
-                                        var51 = false;
-                                    }
+                                    var var51: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var424 >= 0 ? hxd.Key.isPressed(var424) : false);
                                     var434 = var51;
                                 } else {
                                     var434 = true;
@@ -770,12 +680,7 @@ class GameCinematic extends Process {
                         if (!parent6.padIsPressed(parent6.get_bindings().padA[14]) && !parent6.padIsPressed(parent6.get_bindings().padB[14]) && !parent6.padIsPressed(parent6.get_bindings().padC[14])) {
                             var var487: Int;
                             var487 = parent6.get_bindings().primary[14];
-                            var var497: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0) {
-                                var497 = hxd.Key.isPressed(var487);
-                            } else {
-                                var497 = false;
-                            }
+                            var var497: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0 ? hxd.Key.isPressed(var487) : false);
                             var var511: Bool;
                             if (!var497) {
                                 var var501: Int;
@@ -791,12 +696,7 @@ class GameCinematic extends Process {
                             if (!var511) {
                                 var var515: Int;
                                 var515 = parent6.get_bindings().third[14];
-                                var var525: Bool;
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var515 >= 0) {
-                                    var525 = hxd.Key.isPressed(var515);
-                                } else {
-                                    var525 = false;
-                                }
+                                var var525: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var515 >= 0 ? hxd.Key.isPressed(var515) : false);
                                 var526 = var525;
                             } else {
                                 var526 = true;
@@ -816,12 +716,7 @@ class GameCinematic extends Process {
                             if (!parent7.padIsPressed(parent7.get_bindings().padA[16]) && !parent7.padIsPressed(parent7.get_bindings().padB[16]) && !parent7.padIsPressed(parent7.get_bindings().padC[16])) {
                                 var var573: Int;
                                 var573 = parent7.get_bindings().primary[16];
-                                var var583: Bool;
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var573 >= 0) {
-                                    var583 = hxd.Key.isPressed(var573);
-                                } else {
-                                    var583 = false;
-                                }
+                                var var583: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var573 >= 0 ? hxd.Key.isPressed(var573) : false);
                                 var var597: Bool;
                                 if (!var583) {
                                     var var587: Int;
@@ -837,12 +732,7 @@ class GameCinematic extends Process {
                                 if (!var597) {
                                     var var601: Int;
                                     var601 = parent7.get_bindings().third[16];
-                                    var var611: Bool;
-                                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var601 >= 0) {
-                                        var611 = hxd.Key.isPressed(var601);
-                                    } else {
-                                        var611 = false;
-                                    }
+                                    var var611: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var601 >= 0 ? hxd.Key.isPressed(var601) : false);
                                     var612 = var611;
                                 } else {
                                     var612 = true;

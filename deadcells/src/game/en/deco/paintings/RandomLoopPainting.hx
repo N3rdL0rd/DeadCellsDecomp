@@ -31,12 +31,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
         }
         var minDelayS2: Float = this.minDelayS;
         var var39: Float = this.maxDelayS - minDelayS2;
-        var var22: Float;
-        if (null == null) {
-            var22 = Math.random();
-        } else {
-            var22 = (null : () -> Dynamic)();
-        }
+        var var22: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
         var delay: Float = minDelayS2 + var39 * var22;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(828375040, delay * this.cd.baseFps, false);

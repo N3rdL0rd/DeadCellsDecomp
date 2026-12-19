@@ -104,20 +104,10 @@ class Loading extends h2d.Layers {
         }
         this.lvlContent = new h2d.Object<Dynamic>(null);
         super.addChildAt(this.lvlContent, 1);
-        var color: Null<Int>;
-        if (level_.props.loadingColor == null) {
-            color = 0;
-        } else {
-            color = level_.props.loadingColor;
-        }
+        var color: Null<Int> = (level_.props.loadingColor == null ? 0 : level_.props.loadingColor);
         var tile: h2d.Tile = Assets.getLevelBanner(level_);
         if (tile == null && level_.group == 1) {
-            var image: hxd.res.Image;
-            if (level_.dlc == "Purple") {
-                image = (cast hxd.Res.get_loader().loadCache("textures/loadingScreens/CollectorPurple.png", hxd.res.Image) : hxd.res.Image);
-            } else {
-                image = (cast hxd.Res.get_loader().loadCache("textures/loadingScreens/Collector.png", hxd.res.Image) : hxd.res.Image);
-            }
+            var image: hxd.res.Image = (level_.dlc == "Purple" ? (cast hxd.Res.get_loader().loadCache("textures/loadingScreens/CollectorPurple.png", hxd.res.Image) : hxd.res.Image) : (cast hxd.Res.get_loader().loadCache("textures/loadingScreens/Collector.png", hxd.res.Image) : hxd.res.Image));
             tile = image.toTile().sub(0, 0, 640, 180);
             color = 531499;
         }
@@ -145,12 +135,7 @@ class Loading extends h2d.Layers {
             this.lvlDesc = new Text(this.lvlFlow, true, false);
             this.lvlDesc.set_text(Lang.t.get(descText, null));
             var lvlDesc2: Text = this.lvlDesc;
-            var var193: Int;
-            if (level_.props.loadingDescColor == null) {
-                var193 = Color.brightnessInt(cast(color, Int), 0.65);
-            } else {
-                var193 = cast(level_.props.loadingDescColor, Int);
-            }
+            var var193: Int = (level_.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level_.props.loadingDescColor, Int));
             lvlDesc2.set_textColor(var193);
         }
         this.subFlow = new h2d.Flow(this.lvlFlow);
@@ -217,12 +202,7 @@ class Loading extends h2d.Layers {
         var bgMask3: h2d.Graphics = this.bgMask;
         bgMask3.posChanged = true;
         bgMask3.scaleY = h;
-        var pixelScale: Float;
-        if (Main.ME != null) {
-            pixelScale = Main.ME.pixelScale;
-        } else {
-            pixelScale = 1.0;
-        }
+        var pixelScale: Float = (Main.ME != null ? Main.ME.pixelScale : 1.0);
         var spr2: HSprite = this.spr;
         var var11: Float = pixelScale * 0.5;
         spr2.posChanged = true;

@@ -48,12 +48,7 @@ class TopClockTower extends level.LevelStruct {
             } else {
                 var userStory: tool.StoryManager;
                 userStory = this.user.story;
-                var var96: Null<Int>;
-                if (userStory.counters.exists("alucardInClockTowerWithoutDoor")) {
-                    var96 = userStory.counters.get("alucardInClockTowerWithoutDoor");
-                } else {
-                    var96 = 0;
-                }
+                var var96: Null<Int> = (userStory.counters.exists("alucardInClockTowerWithoutDoor") ? userStory.counters.get("alucardInClockTowerWithoutDoor") : 0);
                 if (var96 != 1) {
                     super.createNode(null, "LinearRoom", null, null).addAfter(null, "end");
                 }

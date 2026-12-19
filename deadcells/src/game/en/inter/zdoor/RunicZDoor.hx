@@ -34,12 +34,7 @@ class RunicZDoor extends en.inter.ZDoor {
         this.isArrival = isArrival;
         this.isOpen = isArrival;
         this.neededRunes = neededRunes;
-        var var13: User;
-        if (this._level == null) {
-            var13 = null;
-        } else {
-            var13 = this._level.game.user;
-        }
+        var var13: User = (this._level == null ? null : this._level.game.user);
         this.isSealed = var13.br_numActivated() < neededRunes;
         this.xr = 0.5;
         this.hei = 72.0;
@@ -300,12 +295,7 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function enter(h: en.Hero): Void {
         if (this.isSealed) {
             new ClassicDiscreetDoor(h, this, function() {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         if (var3.br_hasAny()) {
             if (this.neededRunes > 1) {
                 this.popError(GetText.inlineL113(Lang.t, "::n:: cellules de boss requises", { _n: this.neededRunes }), null);
@@ -326,12 +316,7 @@ class RunicZDoor extends en.inter.ZDoor {
         this.hsDarkDoor.set_visible(true);
         var tw2: Tweenie = this.tw;
         var var6: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
@@ -341,15 +326,10 @@ class RunicZDoor extends en.inter.ZDoor {
         var9 = var8;
         var _tween: Tween = tw2.create_(var7, var9, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
         _tween.end(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var tw2: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.posChanged = true;
@@ -364,12 +344,7 @@ class RunicZDoor extends en.inter.ZDoor {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isSealed) {
-            var var5: User;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.game.user;
-            }
+            var var5: User = (this._level == null ? null : this._level.game.user);
             if (!var5.br_hasAny()) {
                 e.setDelayS(0.5);
             }
@@ -381,59 +356,29 @@ class RunicZDoor extends en.inter.ZDoor {
         super.postUpdate();
         var hsIndicator2: HSprite = this.hsIndicator;
         hsIndicator2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsIndicator2.x = var4 - 1.0;
         hsIndicator2.posChanged = true;
-        var var21: Float;
-        if (this.spr != null) {
-            var21 = this.spr.y;
-        } else {
-            var21 = (this.cy + this.yr) * 24.0;
-        }
+        var var21: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsIndicator2.y = var21 - 85.0;
         var var33: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + var33;
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
-        var var41: Float;
-        if (this.spr != null) {
-            var41 = this.spr.x;
-        } else {
-            var41 = (this.cx + this.xr) * 24.0;
-        }
+        var var41: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsFront2.x = var41;
         hsFront2.posChanged = true;
-        var var50: Float;
-        if (this.spr != null) {
-            var50 = this.spr.y;
-        } else {
-            var50 = (this.cy + this.yr) * 24.0;
-        }
+        var var50: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsFront2.y = var50;
         var hsFront3: HSprite = this.hsFront;
         hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
         hsDoor2.posChanged = true;
-        var var64: Float;
-        if (this.spr != null) {
-            var64 = this.spr.x;
-        } else {
-            var64 = (this.cx + this.xr) * 24.0;
-        }
+        var var64: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         hsDoor2.x = var64 + 27 * (this.isArrival ? -1 : 1);
         hsDoor2.posChanged = true;
-        var var78: Float;
-        if (this.spr != null) {
-            var78 = this.spr.y;
-        } else {
-            var78 = (this.cy + this.yr) * 24.0;
-        }
+        var var78: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         hsDoor2.y = var78;
     }
 

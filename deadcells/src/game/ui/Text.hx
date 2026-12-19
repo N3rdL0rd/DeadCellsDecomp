@@ -196,12 +196,7 @@ class Text extends h2d.HtmlText {
     }
 
     public function autoCharset(altText: String): Void {
-        var var2: String;
-        if (altText == null) {
-            var2 = this.text;
-        } else {
-            var2 = altText;
-        }
+        var var2: String = (altText == null ? this.text : altText);
         this.charset = Lang.detectUnknownStringCharset(var2);
         this.onResize();
     }
@@ -228,12 +223,7 @@ class Text extends h2d.HtmlText {
     }
 
     public function getColorFrom(id: String = ""): String {
-        var color: Null<Int>;
-        if (Text.COLORS.exists(id)) {
-            color = Text.COLORS.get(id);
-        } else {
-            color = this.textColor;
-        }
+        var color: Null<Int> = (Text.COLORS.exists(id) ? Text.COLORS.get(id) : this.textColor);
         var var16: String = StringTools.hex(cast(color, Int), null);
         while (var16.length < 6) {
             var16 = "0" + var16;
@@ -258,12 +248,7 @@ class Text extends h2d.HtmlText {
             var isImg: Bool;
             isImg = Text.REG_TAG.matched(2) == "img";
             var matchedLeft2: String = Text.REG_TAG.matchedLeft();
-            var var29: String;
-            if (Text.HTML.match(matchedLeft2)) {
-                var29 = StringTools.htmlEscape(matchedLeft2, null);
-            } else {
-                var29 = matchedLeft2;
-            }
+            var var29: String = (Text.HTML.match(matchedLeft2) ? StringTools.htmlEscape(matchedLeft2, null) : matchedLeft2);
             sb.add(var29);
             if (isImg) {
                 var img: String = Text.REG_TAG.matched(1);
@@ -272,35 +257,20 @@ class Text extends h2d.HtmlText {
                 } else {
                     var matched2: String;
                     matched2 = Text.REG_TAG.matched(0);
-                    var var46: String;
-                    if (Text.HTML.match(matched2)) {
-                        var46 = StringTools.htmlEscape(matched2, null);
-                    } else {
-                        var46 = matched2;
-                    }
+                    var var46: String = (Text.HTML.match(matched2) ? StringTools.htmlEscape(matched2, null) : matched2);
                     sb.add(var46);
                 }
             } else {
                 sb.add(this.getColorFrom(Text.REG_TAG.matched(2)));
                 var matched3: String = Text.REG_TAG.matched(1);
-                var var60: String;
-                if (Text.HTML.match(matched3)) {
-                    var60 = StringTools.htmlEscape(matched3, null);
-                } else {
-                    var60 = matched3;
-                }
+                var var60: String = (Text.HTML.match(matched3) ? StringTools.htmlEscape(matched3, null) : matched3);
                 sb.add(var60);
                 sb.add("</font>");
             }
             t = Text.REG_TAG.matchedRight();
         }
         if (t.length > 0 && sb != null) {
-            var var71: String;
-            if (Text.HTML.match(t)) {
-                var71 = StringTools.htmlEscape(t, null);
-            } else {
-                var71 = t;
-            }
+            var var71: String = (Text.HTML.match(t) ? StringTools.htmlEscape(t, null) : t);
             sb.add(var71);
         }
         var html: String;
@@ -316,12 +286,7 @@ class Text extends h2d.HtmlText {
         if (this.customFont != null && this.charset == null && t != "") {
             this.charset = Lang.detectStringCharset(t);
         }
-        var var83: String;
-        if (html != null && html.indexOf(Text.LF, null) >= 0) {
-            var83 = html.split(Text.LF).join("<br/>");
-        } else {
-            var83 = html;
-        }
+        var var83: String = (html != null && html.indexOf(Text.LF, null) >= 0 ? html.split(Text.LF).join("<br/>") : html);
         return super.set_text(var83);
     }
 
@@ -357,22 +322,12 @@ class Text extends h2d.HtmlText {
                 conf = Assets.getFont(this.charset, Main.ME.options.font);
             }
         } else {
-            var var23: String;
-            if (this.charset == null) {
-                var23 = this.customFont.chars;
-            } else {
-                var23 = this.charset;
-            }
+            var var23: String = (this.charset == null ? this.customFont.chars : this.charset);
             conf = Assets.getFont(var23, this.customFont.font);
         }
         var f: hxd.res.BitmapFont = conf.font12;
         var s: Float = 2.0;
-        var realPixelScale: Float;
-        if (Main.ME != null) {
-            realPixelScale = this.get_pixelScale();
-        } else {
-            realPixelScale = 1.0;
-        }
+        var realPixelScale: Float = (Main.ME != null ? this.get_pixelScale() : 1.0);
         if (this.highResFont && this.big && this.isMedieval && conf.medievalFont100 != null) {
             f = conf.medievalFont100;
             s = (realPixelScale < 4.0 ? 1.0 : 2.0);

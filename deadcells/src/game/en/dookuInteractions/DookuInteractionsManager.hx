@@ -216,12 +216,7 @@ class DookuInteractionsManager extends Entity {
         if (!play2.destroyed && play2.stack.length > 0) {
             var sprLib: SpriteLib = play2.spr.lib;
             var group2: String = play2.stack[0].group;
-            var var25: LibGroup;
-            if (group2 == null) {
-                var25 = sprLib.currentGroup;
-            } else {
-                var25 = sprLib.groups.get(group2);
-            }
+            var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
             play2.stack[play2.stack.length - 1].speed = var25.anim.length * (1.0 / var48 / 30.0);
         }
         var anim2: AnimManager = this.spr.get_anim();
@@ -230,12 +225,7 @@ class DookuInteractionsManager extends Entity {
         if (!anim2.destroyed && anim2.stack.length > 0) {
             var sprLib2: SpriteLib = anim2.spr.lib;
             var group3: String = anim2.stack[0].group;
-            var var96: LibGroup;
-            if (group3 == null) {
-                var96 = sprLib2.currentGroup;
-            } else {
-                var96 = sprLib2.groups.get(group3);
-            }
+            var var96: LibGroup = (group3 == null ? sprLib2.currentGroup : sprLib2.groups.get(group3));
             anim2.stack[anim2.stack.length - 1].speed = var96.anim.length * (1.0 / recoveryTime / 30.0);
         }
         var startup2: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).startup;
@@ -255,12 +245,7 @@ class DookuInteractionsManager extends Entity {
         if (!play2.destroyed && play2.stack.length > 0) {
             var sprLib: SpriteLib = play2.spr.lib;
             var group2: String = play2.stack[0].group;
-            var var25: LibGroup;
-            if (group2 == null) {
-                var25 = sprLib.currentGroup;
-            } else {
-                var25 = sprLib.groups.get(group2);
-            }
+            var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
             var spd: Float = var25.anim.length * (1.0 / var58 / 30.0);
             play2.stack[play2.stack.length - 1].speed = spd;
         }

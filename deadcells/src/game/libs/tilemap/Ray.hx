@@ -44,12 +44,7 @@ class Ray {
                 if (this.y != s.a.y) {
                     return null;
                 }
-                var var18: Vertex;
-                if (this.dx > 0) {
-                    var18 = s.a;
-                } else {
-                    var18 = s.b;
-                }
+                var var18: Vertex = (this.dx > 0 ? s.a : s.b);
                 d = (var18.x - this.x) * this.dx;
                 if (d > 0) {
                     inter.x = this.x + this.dx * d;
@@ -76,12 +71,7 @@ class Ray {
                 if (this.x != s.a.x) {
                     return null;
                 }
-                var var62: Vertex;
-                if (this.dy > 0) {
-                    var62 = s.a;
-                } else {
-                    var62 = s.b;
-                }
+                var var62: Vertex = (this.dy > 0 ? s.a : s.b);
                 d = (var62.y - this.y) * this.dy;
                 if (d > 0) {
                     inter.x = this.x + this.dx * d;

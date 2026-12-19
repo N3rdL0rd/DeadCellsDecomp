@@ -18,12 +18,7 @@ class Power implements hxbit.Serializable {
         this.destroyed = false;
         owner._level.registerPower(this);
         this.accu = 0.0;
-        var var25: Int;
-        if (item == null) {
-            var25 = Std.int((owner.brutalityTier + owner.survivalTier + owner.tacticTier) / 3.0);
-        } else {
-            var25 = owner.getRelevantTierFor(item);
-        }
+        var var25: Int = (item == null ? Std.int((owner.brutalityTier + owner.survivalTier + owner.tacticTier) / 3.0) : owner.getRelevantTierFor(item));
         this.tier = var25;
         this.owner = owner;
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
@@ -107,12 +102,7 @@ class Power implements hxbit.Serializable {
         if (owner2.life > 0 && !owner2.destroyed) {
             this.cd.update(this.owner._level.tmod);
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-            var var22: Float;
-            if (get2 == null) {
-                var22 = 0.0;
-            } else {
-                var22 = get2.frames;
-            }
+            var var22: Float = (get2 == null ? 0.0 : get2.frames);
             if (var22 / this.cd.baseFps <= 0.0) {
                 this.onDurationEnd();
                 if (!this.destroyed) {

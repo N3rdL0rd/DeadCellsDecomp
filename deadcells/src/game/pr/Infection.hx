@@ -190,12 +190,7 @@ class Infection extends Process {
         this.gracePeriodSources.push(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
-            var var8: Float;
-            if (overrideTime > 0.0) {
-                var8 = overrideTime;
-            } else {
-                var8 = cast 15;
-            }
+            var var8: Float = (overrideTime > 0.0 ? overrideTime : cast 15);
             var var24: Float = Math.ffloor(var8 * mob.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = mobCd.fastCheck.get(109051904);
             if (get2 != null && var24 < get2.frames && false) {

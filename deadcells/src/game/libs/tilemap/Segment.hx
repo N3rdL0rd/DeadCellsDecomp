@@ -43,12 +43,7 @@ class Segment {
 
     public static function hvSplit(segments: Array<Segment>, hSegs: Array<Segment>, vSegs: Array<Segment>): Void {
         for (s in segments) {
-            var var7: Array<Segment>;
-            if (s.a.y == s.b.y) {
-                var7 = hSegs;
-            } else {
-                var7 = vSegs;
-            }
+            var var7: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
             var7.push(s);
         }
     }
@@ -66,19 +61,9 @@ class Segment {
             group = new IntersectionGroup();
             while (stack.length > 0) {
                 var s: Segment = stack.shift();
-                var others: Array<Segment>;
-                if (s.a.y == s.b.y) {
-                    others = vSegs;
-                } else {
-                    others = hSegs;
-                }
+                var others: Array<Segment> = (s.a.y == s.b.y ? vSegs : hSegs);
                 var last: Int = stack.length;
-                var var7: Array<Segment>;
-                if (s.a.y == s.b.y) {
-                    var7 = hSegs;
-                } else {
-                    var7 = vSegs;
-                }
+                var var7: Array<Segment> = (s.a.y == s.b.y ? hSegs : vSegs);
                 var7.remove(s);
                 for (o in others) {
                     if (s.intersects(o)) {

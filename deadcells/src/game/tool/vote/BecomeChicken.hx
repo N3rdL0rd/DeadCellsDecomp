@@ -47,12 +47,7 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
-            var var20: String;
-            if (numVoter == 1) {
-                var20 = GetText.inlineL113(Lang.t, "::num:: personne en lice !", { _num: numVoter });
-            } else {
-                var20 = GetText.inlineL113(Lang.t, "::num:: personnes en lice !", { _num: numVoter });
-            }
+            var var20: String = (numVoter == 1 ? GetText.inlineL113(Lang.t, "::num:: personne en lice !", { _num: numVoter }) : GetText.inlineL113(Lang.t, "::num:: personnes en lice !", { _num: numVoter }));
             this.votes[0].label = var20;
             super.onResize();
             this.prevNumVoter = numVoter;
@@ -72,12 +67,7 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
         }
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];
-            var displayName: String;
-            if (this.userDisplayNames != null && this.userDisplayNames.exists(u)) {
-                displayName = this.userDisplayNames.get(u);
-            } else {
-                displayName = "@" + u;
-            }
+            var displayName: String = (this.userDisplayNames != null && this.userDisplayNames.exists(u) ? this.userDisplayNames.get(u) : "@" + u);
             super.send(GetText.inlineL113(Lang.t, "Le Poulet est ::user:: !", { _user: displayName }));
             super.send(GetText.inlineL113(Lang.t, "::user:: est le Poulet ! Il peut taper \"::cmdYes::\" pour utiliser 1 charge de potion de soin, \"::cmdNo::\" pour refuser une demande de soin ou \"::cmdResign::\" pour abandonner ce rôle. Enfin, il peut entrer \"@::player:: votre message\" pour faire parler le Poulet en jeu !", { _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal", _cmdResign: "resign", _user: displayName, _player: pr.Game.ME.twitch.playerUser }));
             pr.Game.ME.log.twitch(GetText.inlineL113(Lang.t, "Le Poulet est ::user:: !", { _user: displayName }), null, null, Assets.getItem("Flask1"));

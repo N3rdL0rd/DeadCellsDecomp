@@ -49,12 +49,7 @@ class GoldOre extends en.Loot {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var52: LibGroup;
-            if (groupName2 == null) {
-                var52 = lib2.currentGroup;
-            } else {
-                var52 = lib2.groups.get(groupName2);
-            }
+            var var52: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var57: Int = (var16 == null ? Std.random : var16)(var52.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -89,29 +84,14 @@ class GoldOre extends en.Loot {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var80: LibGroup;
-                if (groupName3 == null) {
-                    var80 = lib4.currentGroup;
-                } else {
-                    var80 = lib4.groups.get(groupName3);
-                }
+                var var80: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var80;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var84: LibGroup;
-                if (groupName4 == null) {
-                    var84 = lib3.currentGroup;
-                } else {
-                    var84 = lib3.groups.get(groupName4);
-                }
-                var var87: FrameData;
-                if (var84 == null) {
-                    var87 = null;
-                } else {
-                    var87 = var84.frames[var57];
-                }
+                var var84: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var87: FrameData = (var84 == null ? null : var84.frames[var57]);
                 spr2.frameData = var87;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var57)';
@@ -144,12 +124,7 @@ class GoldOre extends en.Loot {
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
         var lAudio2: LevelAudio = this._level.lAudio;
-        var var10: hxd.res.Sound;
-        if (Std.random(2) == 0) {
-            var10 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound) : hxd.res.Sound);
-        } else {
-            var10 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound) : hxd.res.Sound);
-        }
+        var var10: hxd.res.Sound = (Std.random(2) == 0 ? (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound) : hxd.res.Sound) : (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_2.wav", hxd.res.Sound) : hxd.res.Sound));
         lAudio2.playEventAt(var10, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

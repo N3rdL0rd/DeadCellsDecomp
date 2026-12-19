@@ -75,27 +75,12 @@ class DookuRock extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var86: LibGroup;
-            if (groupName2 == null) {
-                var86 = lib4.currentGroup;
-            } else {
-                var86 = lib4.groups.get(groupName2);
-            }
+            var var86: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
             spr2.group = var86;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var90: LibGroup;
-            if (groupName3 == null) {
-                var90 = lib3.currentGroup;
-            } else {
-                var90 = lib3.groups.get(groupName3);
-            }
-            var var33: FrameData;
-            if (var90 == null) {
-                var33 = null;
-            } else {
-                var33 = var90.frames[var60];
-            }
+            var var90: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+            var var33: FrameData = (var90 == null ? null : var90.frames[var60]);
             spr2.frameData = var33;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}($var60)';

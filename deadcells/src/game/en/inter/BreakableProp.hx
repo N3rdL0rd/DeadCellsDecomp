@@ -56,12 +56,7 @@ class BreakableProp extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
-            var var65: LibGroup;
-            if (groupName2 == null) {
-                var65 = lib2.currentGroup;
-            } else {
-                var65 = lib2.groups.get(groupName2);
-            }
+            var var65: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
             var var70: Int = (var24 == null ? Std.random : var24)(var65.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -96,29 +91,14 @@ class BreakableProp extends en.Interactive {
                 lib4 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var94: LibGroup;
-                if (groupName3 == null) {
-                    var94 = lib4.currentGroup;
-                } else {
-                    var94 = lib4.groups.get(groupName3);
-                }
+                var var94: LibGroup = (groupName3 == null ? lib4.currentGroup : lib4.groups.get(groupName3));
                 spr2.group = var94;
                 var lib3: SpriteLib;
                 lib3 = spr2.lib;
                 var groupName4: String;
                 groupName4 = spr2.groupName;
-                var var98: LibGroup;
-                if (groupName4 == null) {
-                    var98 = lib3.currentGroup;
-                } else {
-                    var98 = lib3.groups.get(groupName4);
-                }
-                var var101: FrameData;
-                if (var98 == null) {
-                    var101 = null;
-                } else {
-                    var101 = var98.frames[var70];
-                }
+                var var98: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
+                var var101: FrameData = (var98 == null ? null : var98.frames[var70]);
                 spr2.frameData = var101;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}($var70)';
@@ -164,7 +144,6 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var11: Null<Int>;
         var var96: Int;
         var stackVal: Int;
         var var101: Int;
@@ -174,11 +153,7 @@ class BreakableProp extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var32: Float = this.cx + this.xr;
         var var43: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        if (this.lastAtkData != null) {
-            var11 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var11 = 0;
-        }
+        var var11: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         fx2.jarExplosion(var32 * 24.0, var43, 15704666, 8859423, var11);
         var lAudio2: LevelAudio = this._level.lAudio;
         var random2: Int = Std.random(4);
@@ -231,12 +206,7 @@ class BreakableProp extends en.Interactive {
             var var16: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var var19: tool.LevelAreaAffect;
-            if (cx2 >= 0 && cx2 < var16.map.wid && cy2 >= 0 && cy2 < var16.map.hei) {
-                var19 = var16.fastAoeAccess[cx2 + cy2 * var16.map.wid];
-            } else {
-                var19 = null;
-            }
+            var var19: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < var16.map.wid && cy2 >= 0 && cy2 < var16.map.hei ? var16.fastAoeAccess[cx2 + cy2 * var16.map.wid] : null);
             if (var19 != null && var19.a == 88) {
                 super.kill();
             }

@@ -85,29 +85,14 @@ class MobStatue extends Entity {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var114: LibGroup;
-                if (groupName2 == null) {
-                    var114 = lib3.currentGroup;
-                } else {
-                    var114 = lib3.groups.get(groupName2);
-                }
+                var var114: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var114;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var118: LibGroup;
-                if (groupName3 == null) {
-                    var118 = lib2.currentGroup;
-                } else {
-                    var118 = lib2.groups.get(groupName3);
-                }
-                var var28: FrameData;
-                if (var118 == null) {
-                    var28 = null;
-                } else {
-                    var28 = var118.frames[0];
-                }
+                var var118: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var28: FrameData = (var118 == null ? null : var118.frames[0]);
                 spr2.frameData = var28;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -134,12 +119,7 @@ class MobStatue extends Entity {
             if (groupName4 == null || 0 < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName4;
             }
-            var var162: LibGroup;
-            if (groupName4 == null) {
-                var162 = lib4.currentGroup;
-            } else {
-                var162 = lib4.groups.get(groupName4);
-            }
+            var var162: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
             var var5: Int = (var39 == null ? Std.random : var39)(var162.frames.length);
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
@@ -174,29 +154,14 @@ class MobStatue extends Entity {
                 lib5 = spr3.lib;
                 var groupName5: String;
                 groupName5 = spr3.groupName;
-                var var193: LibGroup;
-                if (groupName5 == null) {
-                    var193 = lib5.currentGroup;
-                } else {
-                    var193 = lib5.groups.get(groupName5);
-                }
+                var var193: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
                 spr3.group = var193;
                 var lib6: SpriteLib;
                 lib6 = spr3.lib;
                 var groupName6: String;
                 groupName6 = spr3.groupName;
-                var var198: LibGroup;
-                if (groupName6 == null) {
-                    var198 = lib6.currentGroup;
-                } else {
-                    var198 = lib6.groups.get(groupName6);
-                }
-                var var201: FrameData;
-                if (var198 == null) {
-                    var201 = null;
-                } else {
-                    var201 = var198.frames[var5];
-                }
+                var var198: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
+                var var201: FrameData = (var198 == null ? null : var198.frames[var5]);
                 spr3.frameData = var201;
                 if (spr3.frameData == null) {
                     throw 'Unknown frame: ${spr3.groupName}($var5)';
@@ -309,38 +274,23 @@ class MobStatue extends Entity {
         this._level.cm.__beginNewQueue();
         this._level.cm.__add(function() { this._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var17: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var17: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
-        var var7: LevelMap;
         var fx2: Fx = this._level.fx;
         var var17: Float = this.cx + this.xr;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
@@ -348,15 +298,10 @@ class MobStatue extends Entity {
         this._level.cm.__add(() -> this._level.viewport.shakeS(0.0, 0.5, 0.3), 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null), 0, null);
         this._level.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);

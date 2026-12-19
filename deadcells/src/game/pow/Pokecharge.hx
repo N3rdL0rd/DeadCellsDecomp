@@ -60,12 +60,7 @@ class Pokecharge extends Power {
                 if (!is2 && !Std.is(item6, en.active.EtheralDoorSocle)) {
                     var27 = false;
                 } else {
-                    var var26: LevelMap;
-                    if (owner._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = owner._level.map;
-                    }
+                    var var26: LevelMap = (owner._level == null ? null : owner._level.map);
                     var cx2: Int;
                     cx2 = item6.cx;
                     var cy2: Int;
@@ -137,12 +132,7 @@ class Pokecharge extends Power {
                         var44 = var207;
                         var var45: Int;
                         var45 = var218;
-                        var var221: LevelMap;
-                        if (owner._level == null) {
-                            var221 = null;
-                        } else {
-                            var221 = owner._level.map;
-                        }
+                        var var221: LevelMap = (owner._level == null ? null : owner._level.map);
                         var var30: LevelMap;
                         var var259: Array<Int>;
                         var var260: Int;
@@ -224,12 +214,7 @@ class Pokecharge extends Power {
                         }
                         var var53: Bool;
                         if (!var51) {
-                            var var307: LevelMap;
-                            if (owner._level == null) {
-                                var307 = null;
-                            } else {
-                                var307 = owner._level.map;
-                            }
+                            var var307: LevelMap = (owner._level == null ? null : owner._level.map);
                             var var309: Int;
                             var309 = cast(null, Int);
                             var wid6: Int;
@@ -244,12 +229,7 @@ class Pokecharge extends Power {
                                 var var54: SpotFlags;
                                 var54 = var307.fastSpots[var312];
                                 if (var54 != null) {
-                                    var var320: Int;
-                                    if (var309 > 31) {
-                                        var320 = var54.high;
-                                    } else {
-                                        var320 = var54.low;
-                                    }
+                                    var var320: Int = (var309 > 31 ? var54.high : var54.low);
                                     var53 = var320 & 1 << var309 != 0;
                                 } else {
                                     var53 = false;
@@ -260,12 +240,7 @@ class Pokecharge extends Power {
                         }
                         var var436: Bool;
                         if (var53) {
-                            var var326: LevelMap;
-                            if (owner._level == null) {
-                                var326 = null;
-                            } else {
-                                var326 = owner._level.map;
-                            }
+                            var var326: LevelMap = (owner._level == null ? null : owner._level.map);
                             var var49: LevelMap;
                             var var367: Array<Int>;
                             var var368: Int;
@@ -347,12 +322,7 @@ class Pokecharge extends Power {
                             }
                             var var56: Bool;
                             if (!var55) {
-                                var var417: LevelMap;
-                                if (owner._level == null) {
-                                    var417 = null;
-                                } else {
-                                    var417 = owner._level.map;
-                                }
+                                var var417: LevelMap = (owner._level == null ? null : owner._level.map);
                                 var var419: Int;
                                 var419 = cast(null, Int);
                                 var wid9: Int;
@@ -367,12 +337,7 @@ class Pokecharge extends Power {
                                     var var427: SpotFlags;
                                     var427 = var417.fastSpots[var422];
                                     if (var427 != null) {
-                                        var var431: Int;
-                                        if (var419 > 31) {
-                                            var431 = var427.high;
-                                        } else {
-                                            var431 = var427.low;
-                                        }
+                                        var var431: Int = (var419 > 31 ? var427.high : var427.low);
                                         var56 = var431 & 1 << var419 != 0;
                                     } else {
                                         var56 = false;
@@ -432,12 +397,7 @@ class Pokecharge extends Power {
                                 var var63: Int;
                                 var63 = var44 + 1;
                                 for (var457 in var219...var63) {
-                                    var var459: LevelMap;
-                                    if (owner._level == null) {
-                                        var459 = null;
-                                    } else {
-                                        var459 = owner._level.map;
-                                    }
+                                    var var459: LevelMap = (owner._level == null ? null : owner._level.map);
                                     var var492: LevelMap;
                                     var var498: Array<Int>;
                                     var var499: Int;
@@ -519,12 +479,7 @@ class Pokecharge extends Power {
                                     }
                                     var var71: Bool;
                                     if (!var69) {
-                                        var var546: LevelMap;
-                                        if (owner._level == null) {
-                                            var546 = null;
-                                        } else {
-                                            var546 = owner._level.map;
-                                        }
+                                        var var546: LevelMap = (owner._level == null ? null : owner._level.map);
                                         var var548: Int;
                                         var548 = cast(null, Int);
                                         var wid11: Int;
@@ -539,12 +494,7 @@ class Pokecharge extends Power {
                                             var var556: SpotFlags;
                                             var556 = var546.fastSpots[var551];
                                             if (var556 != null) {
-                                                var var560: Int;
-                                                if (var548 > 31) {
-                                                    var560 = var556.high;
-                                                } else {
-                                                    var560 = var556.low;
-                                                }
+                                                var var560: Int = (var548 > 31 ? var556.high : var556.low);
                                                 var71 = var560 & 1 << var548 != 0;
                                             } else {
                                                 var71 = false;
@@ -569,12 +519,7 @@ class Pokecharge extends Power {
                                 var var572: Int;
                                 var572 = var44 + 1;
                                 for (var573 in var219...var572) {
-                                    var var575: LevelMap;
-                                    if (owner._level == null) {
-                                        var575 = null;
-                                    } else {
-                                        var575 = owner._level.map;
-                                    }
+                                    var var575: LevelMap = (owner._level == null ? null : owner._level.map);
                                     var var611: LevelMap;
                                     var var617: Array<Int>;
                                     var var618: Int;
@@ -656,12 +601,7 @@ class Pokecharge extends Power {
                                     }
                                     var var676: Bool;
                                     if (!var666) {
-                                        var var668: LevelMap;
-                                        if (owner._level == null) {
-                                            var668 = null;
-                                        } else {
-                                            var668 = owner._level.map;
-                                        }
+                                        var var668: LevelMap = (owner._level == null ? null : owner._level.map);
                                         var var670: Int;
                                         var670 = cast(null, Int);
                                         var wid14: Int;
@@ -676,12 +616,7 @@ class Pokecharge extends Power {
                                             var var679: SpotFlags;
                                             var679 = var668.fastSpots[var673];
                                             if (var679 != null) {
-                                                var var683: Int;
-                                                if (var670 > 31) {
-                                                    var683 = var679.high;
-                                                } else {
-                                                    var683 = var679.low;
-                                                }
+                                                var var683: Int = (var670 > 31 ? var679.high : var679.low);
                                                 var676 = var683 & 1 << var670 != 0;
                                             } else {
                                                 var676 = false;
@@ -714,12 +649,7 @@ class Pokecharge extends Power {
                         var695 = var207;
                         var var696: Int;
                         var696 = var218;
-                        var var72: ((Int, Int) -> Bool);
-                        if (false) {
-                            var72 = owner.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var72 = owner.isPositionEmpty;
-                        }
+                        var var72: ((Int, Int) -> Bool) = (false ? owner.isPositionEmptyWithoutOneWay : owner.isPositionEmpty);
                         if (var72(var187, var198) && var72(var207, var218)) {
                             var var700: Int;
                             var700 = var218 - var198;
@@ -1174,12 +1104,7 @@ class Pokecharge extends Power {
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-            var var1039: Float;
-            if (get3 == null) {
-                var1039 = 0.0;
-            } else {
-                var1039 = get3.frames;
-            }
+            var var1039: Float = (get3 == null ? 0.0 : get3.frames);
             owner2.lockControlsS(var1039 / this.cd.baseFps + 0.06);
             var audioTmp1 = this.owner._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
@@ -1453,18 +1378,8 @@ class Pokecharge extends Power {
                 target6 = this.target;
                 var fx2: Fx;
                 fx2 = this.owner._level.fx;
-                var var250: Float;
-                if (target5.spr != null) {
-                    var250 = target5.spr.x;
-                } else {
-                    var250 = (target5.cx + target5.xr) * 24.0;
-                }
-                var var258: Float;
-                if (target6.spr != null) {
-                    var258 = target6.spr.y;
-                } else {
-                    var258 = (target6.cy + target6.yr) * 24.0;
-                }
+                var var250: Float = (target5.spr != null ? target5.spr.x : (target5.cx + target5.xr) * 24.0);
+                var var258: Float = (target6.spr != null ? target6.spr.y : (target6.cy + target6.yr) * 24.0);
                 fx2.pokeCharge(var250, var258 - this.target.hei * 0.5, 48.0, 1.0 - this.cd._getRatio(241172480), 9684253, 14784512);
             }
         }

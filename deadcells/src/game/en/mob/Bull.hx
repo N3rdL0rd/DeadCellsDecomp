@@ -339,12 +339,7 @@ class Bull extends en.Mob {
                 cd2 = this.cd;
                 cd2._unsetK(134217728);
                 if (this.currentTarget != null) {
-                    var var12: LevelMap;
-                    if (this._level == null) {
-                        var12 = null;
-                    } else {
-                        var12 = this._level.map;
-                    }
+                    var var12: LevelMap = (this._level == null ? null : this._level.map);
                     var colData: Int;
                     colData = var12.collisions[this.cx + this.dir + this.cy * var12.wid];
                     if (colData & 1 != 0) {

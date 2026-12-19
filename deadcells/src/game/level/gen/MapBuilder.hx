@@ -242,12 +242,7 @@ class MapBuilder {
                             var298 = r.y + m.cy;
                             var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect = dat.viewportRect;
-                            var var300: Int;
-                            if (var298 < viewportRectYMax) {
-                                var300 = var298;
-                            } else {
-                                var300 = viewportRectYMax;
-                            }
+                            var var300: Int = (var298 < viewportRectYMax ? var298 : viewportRectYMax);
                             datViewportRect.yMax = var300;
                         } else {
                             var viewportRectYMin: Int;
@@ -256,12 +251,7 @@ class MapBuilder {
                             var305 = r.y + m.cy;
                             var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect2 = dat.viewportRect;
-                            var var307: Int;
-                            if (viewportRectYMin < var305) {
-                                var307 = var305;
-                            } else {
-                                var307 = viewportRectYMin;
-                            }
+                            var var307: Int = (viewportRectYMin < var305 ? var305 : viewportRectYMin);
                             datViewportRect2.yMin = var307;
                         }
                     } else {
@@ -273,12 +263,7 @@ class MapBuilder {
                                 var318 = r.x + m.cx;
                                 var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect3 = dat.viewportRect;
-                                var var320: Int;
-                                if (var318 < viewportRectXMax) {
-                                    var320 = var318;
-                                } else {
-                                    var320 = viewportRectXMax;
-                                }
+                                var var320: Int = (var318 < viewportRectXMax ? var318 : viewportRectXMax);
                                 datViewportRect3.xMax = var320;
                             } else {
                                 var viewportRectXMin: Int;
@@ -287,12 +272,7 @@ class MapBuilder {
                                 var325 = r.x + m.cx;
                                 var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect4 = dat.viewportRect;
-                                var var327: Int;
-                                if (viewportRectXMin < var325) {
-                                    var327 = var325;
-                                } else {
-                                    var327 = viewportRectXMin;
-                                }
+                                var var327: Int = (viewportRectXMin < var325 ? var325 : viewportRectXMin);
                                 datViewportRect4.xMin = var327;
                             }
                         } else {

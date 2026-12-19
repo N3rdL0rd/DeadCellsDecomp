@@ -330,20 +330,10 @@ class BatDasher extends en.mob.Bat {
         }
         var angRange: Float = (this.diffLayer == 0 ? 0.4 : 1.2);
         var aTarget4: Entity = this.aTarget;
-        var var29: Int;
-        if (aTarget4 == null) {
-            var29 = this.dir;
-        } else {
-            var29 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var29: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (var29 == 1) {
             var aTarget2: Entity = this.aTarget;
-            var var40: Float;
-            if (aTarget2 == null) {
-                var40 = 0.0;
-            } else {
-                var40 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var40: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var var75: Float = var40;
             while (var75 < -3.141592653589793) {
                 var75 += 6.283185307179586;
@@ -380,12 +370,7 @@ class BatDasher extends en.mob.Bat {
             this.chargeAng = var97;
         } else {
             var aTarget5: Entity = this.aTarget;
-            var var99: Float;
-            if (aTarget5 == null) {
-                var99 = 0.0;
-            } else {
-                var99 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-            }
+            var var99: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var var135: Float = var99;
             while (var135 < -3.141592653589793) {
                 var135 += 6.283185307179586;
@@ -422,12 +407,7 @@ class BatDasher extends en.mob.Bat {
             this.chargeAng = 3.14 + var17;
         }
         var aTarget6: Entity = this.aTarget;
-        var var165: Int;
-        if (aTarget6 == null) {
-            var165 = this.dir;
-        } else {
-            var165 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var165: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var179: Int = (var165 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var179) {
             this.onDirChange(var179);
@@ -446,12 +426,7 @@ class BatDasher extends en.mob.Bat {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1730150400, 1.6 * this.cd.baseFps, false);
         var aTarget2: Entity = this.aTarget;
-        var var37: Int;
-        if (aTarget2 == null) {
-            var37 = this.dir;
-        } else {
-            var37 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var37: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.side = -var37;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 34212) : Array<en.mob.BatDasher>)) {
             if (e != this && !e.awake) {
@@ -485,12 +460,7 @@ class BatDasher extends en.mob.Bat {
                 cd2 = this.cd;
                 cd2._setF(1730150400, this.cd.baseFps, false);
             }
-            var var81: Float;
-            if (this.cd.fastCheck.exists(1730150400)) {
-                var81 = this.fast;
-            } else {
-                var81 = this.slow;
-            }
+            var var81: Float = (this.cd.fastCheck.exists(1730150400) ? this.fast : this.slow);
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = var81 * moveSpeedMul;
             if (this.cd.fastCheck.exists(2132803584)) {
@@ -498,12 +468,7 @@ class BatDasher extends en.mob.Bat {
                 aTarget2 = this.aTarget;
                 var side2: Int;
                 side2 = this.side;
-                var var22: Int;
-                if (aTarget2 == null) {
-                    var22 = this.dir;
-                } else {
-                    var22 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var22: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 var var25: Bool;
                 if (side2 != -var22) {
                     var aTarget3: Entity;
@@ -525,12 +490,7 @@ class BatDasher extends en.mob.Bat {
                 if (!this.charging) {
                     var aTarget6: Entity;
                     aTarget6 = this.aTarget;
-                    var var138: Int;
-                    if (aTarget6 == null) {
-                        var138 = this.dir;
-                    } else {
-                        var138 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var138: Int = (aTarget6 == null ? this.dir : ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.side = -var138;
                     var aTarget7: Entity;
                     aTarget7 = this.aTarget;

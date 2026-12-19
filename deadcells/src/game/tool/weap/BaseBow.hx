@@ -48,7 +48,6 @@ class BaseBow extends tool.Cooldown.Weapon {
         this.onBowChargeStart();
     };
             s.dynOnCharging = (this_) -> {
-        var var55: Float;
         var var16: String;
         var play2: AnimManager;
         var play3: AnimManager;
@@ -61,11 +60,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         var var48: Bool;
         var var201: Bool;
         var dynamicCharge2: Int = this.get_curSkillInf().dynamicCharge;
-        if (dynamicCharge2 == 3) {
-            var55 = this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float);
-        } else {
-            var55 = this_;
-        }
+        var var55: Float = (dynamicCharge2 == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : this_);
         this.onBowCharging(var55);
         if (this.item.hasTag("IsCrossbow")) {
             var sprGroupName: String = this.owner.spr.groupName;

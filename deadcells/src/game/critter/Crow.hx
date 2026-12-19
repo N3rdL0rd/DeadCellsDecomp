@@ -356,12 +356,7 @@ class Crow extends Critter {
                     pf2 = this.pf;
                     var cx2: Int;
                     cx2 = this.cx;
-                    var var346: Int;
-                    if (this.dir == -1) {
-                        var346 = cx2 - pf2.left;
-                    } else {
-                        var346 = pf2.left + pf2.wid - 1 - cx2;
-                    }
+                    var var346: Int = (this.dir == -1 ? cx2 - pf2.left : pf2.left + pf2.wid - 1 - cx2);
                     var25 = var346 <= 1;
                 } else {
                     var25 = false;
@@ -623,12 +618,7 @@ class Crow extends Critter {
                     cd4 = this.cd;
                     var var106: CdInst;
                     var106 = this.cd._getCdObject(348127232);
-                    var var107: Float;
-                    if (var106 == null) {
-                        var107 = 0.0;
-                    } else {
-                        var107 = var106.frames;
-                    }
+                    var var107: Float = (var106 == null ? 0.0 : var106.frames);
                     var var123: Float;
                     var123 = Math.ffloor((var107 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps * 1000.0) / 1000.0;
                     var var126: CdInst;
@@ -745,12 +735,7 @@ class Crow extends Critter {
                         cd8 = this.cd;
                         var var284: CdInst;
                         var284 = this.cd._getCdObject(343932928);
-                        var var285: Float;
-                        if (var284 == null) {
-                            var285 = 0.0;
-                        } else {
-                            var285 = var284.frames;
-                        }
+                        var var285: Float = (var284 == null ? 0.0 : var284.frames);
                         var var302: Float;
                         var302 = Math.ffloor((var285 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps * 1000.0) / 1000.0;
                         var var305: CdInst;
@@ -852,12 +837,7 @@ class Crow extends Critter {
                     var var783: Float;
                     var783 = e.cy + e.yr - 0.5 * e.hei / 24.0;
                     if (this.fleeDist2 >= (var763 - var775) * (var763 - var775) + (var771 - var783) * (var771 - var783) && e.canBeDetected()) {
-                        var var808: Int;
-                        if (Std.random(100) < 70) {
-                            var808 = -((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1);
-                        } else {
-                            var808 = this.dir;
-                        }
+                        var var808: Int = (Std.random(100) < 70 ? -((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1) : this.dir);
                         this.flee(var808);
                         break;
                     }

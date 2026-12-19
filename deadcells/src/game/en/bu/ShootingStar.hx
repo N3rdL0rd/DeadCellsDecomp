@@ -13,12 +13,7 @@ class ShootingStar extends en.bu.Homing {
             this.speed = cast(speed, Float);
         }
         this.radius = 12.0;
-        var var12: Float;
-        if (maxDist == null) {
-            var12 = 99999.0;
-        } else {
-            var12 = cast(maxDist, Float);
-        }
+        var var12: Float = (maxDist == null ? 99999.0 : cast(maxDist, Float));
         this.maxDist = var12 * 24.0;
     }
 

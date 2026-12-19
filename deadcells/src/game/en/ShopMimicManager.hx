@@ -48,24 +48,14 @@ class ShopMimicManager extends Entity {
             if (e._level == null) {
                 var13 = null;
             } else {
-                var var14: LevelMap;
-                if (e._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = e._level.map;
-                }
+                var var14: LevelMap = (e._level == null ? null : e._level.map);
                 var13 = var14.getRoomAt(e.cx, e.cy);
             }
             var var15: Room;
             if (this._level == null) {
                 var15 = null;
             } else {
-                var var51: LevelMap;
-                if (this._level == null) {
-                    var51 = null;
-                } else {
-                    var51 = this._level.map;
-                }
+                var var51: LevelMap = (this._level == null ? null : this._level.map);
                 var15 = var51.getRoomAt(this.cx, this.cy);
             }
             if (var13 == var15) {
@@ -77,24 +67,14 @@ class ShopMimicManager extends Entity {
             if (e1._level == null) {
                 var66 = null;
             } else {
-                var var68: LevelMap;
-                if (e1._level == null) {
-                    var68 = null;
-                } else {
-                    var68 = e1._level.map;
-                }
+                var var68: LevelMap = (e1._level == null ? null : e1._level.map);
                 var66 = var68.getRoomAt(e1.cx, e1.cy);
             }
             var var73: Room;
             if (this._level == null) {
                 var73 = null;
             } else {
-                var var75: LevelMap;
-                if (this._level == null) {
-                    var75 = null;
-                } else {
-                    var75 = this._level.map;
-                }
+                var var75: LevelMap = (this._level == null ? null : this._level.map);
                 var73 = var75.getRoomAt(this.cx, this.cy);
             }
             if (var66 == var73) {
@@ -107,24 +87,14 @@ class ShopMimicManager extends Entity {
             if (e2._level == null) {
                 var91 = null;
             } else {
-                var var93: LevelMap;
-                if (e2._level == null) {
-                    var93 = null;
-                } else {
-                    var93 = e2._level.map;
-                }
+                var var93: LevelMap = (e2._level == null ? null : e2._level.map);
                 var91 = var93.getRoomAt(e2.cx, e2.cy);
             }
             var var98: Room;
             if (this._level == null) {
                 var98 = null;
             } else {
-                var var100: LevelMap;
-                if (this._level == null) {
-                    var100 = null;
-                } else {
-                    var100 = this._level.map;
-                }
+                var var100: LevelMap = (this._level == null ? null : this._level.map);
                 var98 = var100.getRoomAt(this.cx, this.cy);
             }
             if (var91 == var98) {
@@ -149,20 +119,10 @@ class ShopMimicManager extends Entity {
         var dmgTier: Int = this._level.map.mobDmgTier;
         var lifeTier: Int = this._level.map.mobLifeTier;
         var mapId: String = this._level.map.id;
-        var var11: User;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.game.user;
-        }
+        var var11: User = (this._level == null ? null : this._level.game.user);
         var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(mapId, var11.br_getDifficulty());
         var mapId2: String = this._level.map.id;
-        var var44: User;
-        if (this._level == null) {
-            var44 = null;
-        } else {
-            var44 = this._level.game.user;
-        }
+        var var44: User = (this._level == null ? null : this._level.game.user);
         var extraLife: Null<Int> = Cdb.getExtraMobTierValue(mapId2, var44.br_getDifficulty(), true);
         var var16: Float = cast(extraDmg, Int);
         dmgTier += Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));

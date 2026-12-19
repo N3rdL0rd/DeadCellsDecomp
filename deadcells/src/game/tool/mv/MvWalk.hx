@@ -111,19 +111,9 @@ class MvWalk extends tool.AutoMove {
             var parent3: Entity = this.parent;
             var var26: Bool;
             if (parent3._level != null) {
-                var var10: LevelMap;
-                if (parent3._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = parent3._level.map;
-                }
+                var var10: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 if (var10 != null) {
-                    var var37: LevelMap;
-                    if (parent3._level == null) {
-                        var37 = null;
-                    } else {
-                        var37 = parent3._level.map;
-                    }
+                    var var37: LevelMap = (parent3._level == null ? null : parent3._level.map);
                     var cx2: Int;
                     cx2 = parent3.cx;
                     var var39: Int;
@@ -134,12 +124,7 @@ class MvWalk extends tool.AutoMove {
                     if (cx2 < 0 || cx2 >= var37.wid || var39 < 0 || var39 >= var37.hei || var37.collisions[cx2 + var39 * var37.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = parent3.yr;
-                        var var16: LevelMap;
-                        if (parent3._level == null) {
-                            var16 = null;
-                        } else {
-                            var16 = parent3._level.map;
-                        }
+                        var var16: LevelMap = (parent3._level == null ? null : parent3._level.map);
                         var groundYr: Float;
                         groundYr = var16.getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr);
                         if (yr2 >= groundYr && parent3.dy == 0.0) {
@@ -231,19 +216,9 @@ class MvWalk extends tool.AutoMove {
             var parent3: Entity = this.parent;
             var var25: Bool;
             if (parent3._level != null) {
-                var var9: LevelMap;
-                if (parent3._level == null) {
-                    var9 = null;
-                } else {
-                    var9 = parent3._level.map;
-                }
+                var var9: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 if (var9 != null) {
-                    var var36: LevelMap;
-                    if (parent3._level == null) {
-                        var36 = null;
-                    } else {
-                        var36 = parent3._level.map;
-                    }
+                    var var36: LevelMap = (parent3._level == null ? null : parent3._level.map);
                     var cx2: Int;
                     cx2 = parent3.cx;
                     var var38: Int;
@@ -254,12 +229,7 @@ class MvWalk extends tool.AutoMove {
                     if (cx2 < 0 || cx2 >= var36.wid || var38 < 0 || var38 >= var36.hei || var36.collisions[cx2 + var38 * var36.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = parent3.yr;
-                        var var15: LevelMap;
-                        if (parent3._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = parent3._level.map;
-                        }
+                        var var15: LevelMap = (parent3._level == null ? null : parent3._level.map);
                         var groundYr: Float;
                         groundYr = var15.getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr);
                         if (yr2 >= groundYr && parent3.dy == 0.0) {
@@ -322,12 +292,7 @@ class MvWalk extends tool.AutoMove {
         var30.tx = (this.parent.cx + 0.5 + dcx) * 24.0;
         var30.y = (parent2.cy + parent2.yr) * 24.0;
         var30.ratio = cast 0;
-        var var118: Float;
-        if (dcx < 0) {
-            var118 = -dcx;
-        } else {
-            var118 = dcx;
-        }
+        var var118: Float = (dcx < 0 ? -dcx : dcx);
         var30.spd = spd * 0.3 / var118;
         var30.hei = cHei * 24.0;
         this.curJump = var30;
@@ -340,19 +305,9 @@ class MvWalk extends tool.AutoMove {
             var parent4: Entity = this.parent;
             var var25: Bool;
             if (parent4._level != null) {
-                var var9: LevelMap;
-                if (parent4._level == null) {
-                    var9 = null;
-                } else {
-                    var9 = parent4._level.map;
-                }
+                var var9: LevelMap = (parent4._level == null ? null : parent4._level.map);
                 if (var9 != null) {
-                    var var39: LevelMap;
-                    if (parent4._level == null) {
-                        var39 = null;
-                    } else {
-                        var39 = parent4._level.map;
-                    }
+                    var var39: LevelMap = (parent4._level == null ? null : parent4._level.map);
                     var cx2: Int;
                     cx2 = parent4.cx;
                     var var41: Int;
@@ -363,12 +318,7 @@ class MvWalk extends tool.AutoMove {
                     if (cx2 < 0 || cx2 >= var39.wid || var41 < 0 || var41 >= var39.hei || var39.collisions[cx2 + var41 * var39.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = parent4.yr;
-                        var var15: LevelMap;
-                        if (parent4._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = parent4._level.map;
-                        }
+                        var var15: LevelMap = (parent4._level == null ? null : parent4._level.map);
                         var groundYr: Float;
                         groundYr = var15.getGroundYr(parent4.cx, parent4.cy, parent4.xr, parent4.yr);
                         if (yr2 >= groundYr && parent4.dy == 0.0) {
@@ -575,19 +525,9 @@ class MvWalk extends tool.AutoMove {
         var parent2: Entity = this.parent;
         var var20: Bool;
         if (parent2._level != null) {
-            var var4: LevelMap;
-            if (parent2._level == null) {
-                var4 = null;
-            } else {
-                var4 = parent2._level.map;
-            }
+            var var4: LevelMap = (parent2._level == null ? null : parent2._level.map);
             if (var4 != null) {
-                var var33: LevelMap;
-                if (parent2._level == null) {
-                    var33 = null;
-                } else {
-                    var33 = parent2._level.map;
-                }
+                var var33: LevelMap = (parent2._level == null ? null : parent2._level.map);
                 var cx2: Int;
                 cx2 = parent2.cx;
                 var var35: Int;
@@ -598,12 +538,7 @@ class MvWalk extends tool.AutoMove {
                 if (cx2 < 0 || cx2 >= var33.wid || var35 < 0 || var35 >= var33.hei || var33.collisions[cx2 + var35 * var33.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = parent2.yr;
-                    var var10: LevelMap;
-                    if (parent2._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = parent2._level.map;
-                    }
+                    var var10: LevelMap = (parent2._level == null ? null : parent2._level.map);
                     var groundYr: Float;
                     groundYr = var10.getGroundYr(parent2.cx, parent2.cy, parent2.xr, parent2.yr);
                     if (yr2 >= groundYr && parent2.dy == 0.0) {

@@ -9,12 +9,7 @@ class RetractableSpikes extends en.ltrap.Spikes {
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float = 0.0, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, true, variant);
-        var var16: Float;
-        if (tIn != -1.0) {
-            var16 = tIn;
-        } else {
-            var16 = cast 1;
-        }
+        var var16: Float = (tIn != -1.0 ? tIn : cast 1);
         this.tIn = var16;
         this.tOut = (tOut != -1.0 ? tOut : 0.4);
     }

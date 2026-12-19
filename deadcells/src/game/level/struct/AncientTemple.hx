@@ -33,22 +33,12 @@ class AncientTemple extends level.LevelStruct {
         this.createExitBranch(cryptExit);
         this.createExitBranch(super.createExit("T_ClockTower", null, null, "eClock"));
         var userStory: tool.StoryManager = this.user.story;
-        var var80: Null<Int>;
-        if (userStory.counters.exists("giantKilled")) {
-            var80 = userStory.counters.get("giantKilled");
-        } else {
-            var80 = 0;
-        }
+        var var80: Null<Int> = (userStory.counters.exists("giantKilled") ? userStory.counters.get("giantKilled") : 0);
         if (var80 == 1) {
             var rng2: Rand = this.rng;
             var var86: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var86;
-            var r: RoomNode;
-            if (((Std.int(var86) & 1073741823) : Int) % 2 == 0) {
-                r = super.getId("eCrypt");
-            } else {
-                r = super.getId("eClock");
-            }
+            var r: RoomNode = (((Std.int(var86) & 1073741823) : Int) % 2 == 0 ? super.getId("eCrypt") : super.getId("eClock"));
             super.createRunicZDoor(null, super.createExit("T_Cavern", null, null, null), 2, null, 0, null, null).set_parent(r);
         }
         super.createNode("Shop", null, null, "shop1").addGenData({ forcedMerchantType: MerchantType.Weapons }).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
@@ -118,12 +108,7 @@ class AncientTemple extends level.LevelStruct {
             }
         }
         var targets: Array<RoomNode> = var43;
-        var var18: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var18 = null;
-        } else {
-            var18 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var18: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         targets.sort(var18);
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) >= 3) {

@@ -162,19 +162,9 @@ class Buer extends en.Mob {
         this.touchedByFire = ([] : Array<Entity>);
         var var22: Bool;
         if (this._level != null) {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (this._level == null ? null : this._level.map);
             if (var7 != null) {
-                var var43: LevelMap;
-                if (this._level == null) {
-                    var43 = null;
-                } else {
-                    var43 = this._level.map;
-                }
+                var var43: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var46: Int;
@@ -185,12 +175,7 @@ class Buer extends en.Mob {
                 if (cx2 < 0 || cx2 >= var43.wid || var46 < 0 || var46 >= var43.hei || var43.collisions[cx2 + var46 * var43.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var12: LevelMap;
-                    if (this._level == null) {
-                        var12 = null;
-                    } else {
-                        var12 = this._level.map;
-                    }
+                    var var12: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -390,12 +375,7 @@ class Buer extends en.Mob {
         if (!super.moveBlocked() && !super.isUnconscious() && this.aTarget != null) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
-            var var6: Int;
-            if (aTarget3 == null) {
-                var6 = this.dir;
-            } else {
-                var6 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var6: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 != var6) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
@@ -418,27 +398,12 @@ class Buer extends en.Mob {
             }
             return;
         }
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        if (sRush) {
-            inf = super.getOldSkillInfos("superRush");
-        } else {
-            inf = super.getOldSkillInfos("rush");
-        }
+        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = (sRush ? super.getOldSkillInfos("superRush") : super.getOldSkillInfos("rush"));
         var var29: Bool;
         if (this._level != null) {
-            var var19: LevelMap;
-            if (this._level == null) {
-                var19 = null;
-            } else {
-                var19 = this._level.map;
-            }
+            var var19: LevelMap = (this._level == null ? null : this._level.map);
             if (var19 != null) {
-                var var86: LevelMap;
-                if (this._level == null) {
-                    var86 = null;
-                } else {
-                    var86 = this._level.map;
-                }
+                var var86: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var90: Int;
@@ -449,12 +414,7 @@ class Buer extends en.Mob {
                 if (cx2 < 0 || cx2 >= var86.wid || var90 < 0 || var90 >= var86.hei || var86.collisions[cx2 + var90 * var86.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var22: LevelMap;
-                    if (this._level == null) {
-                        var22 = null;
-                    } else {
-                        var22 = this._level.map;
-                    }
+                    var var22: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var22.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -610,12 +570,7 @@ class Buer extends en.Mob {
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
-                        var var377: Int;
-                        if (e1 == null) {
-                            var377 = this.dir;
-                        } else {
-                            var377 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var377: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         e1.bump(var377 * cast(inf.props.bump, Float), 0.0, null);
                     }
                     if (a.hitResult != HitResult.Miss && !Std.is(e1, en.PerfectDodgeCollision)) {
@@ -717,12 +672,7 @@ class Buer extends en.Mob {
                 break;
             }
             while (curCy < endCy) {
-                var var20: LevelMap;
-                if (this._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = this._level.map;
-                }
+                var var20: LevelMap = (this._level == null ? null : this._level.map);
                 if (var20.platformGrid[curCx + curCy * var20.wid] != null) {
                     return { x: curCx, y: curCy };
                 }

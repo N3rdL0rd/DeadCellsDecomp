@@ -354,12 +354,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         this.mama = mama;
         this.rx = rx;
         this.ry = ry;
-        var img: hxd.res.Image;
-        if (isBack) {
-            img = (cast hxd.Res.get_loader().loadCache("anims/mama_arms_back/skeleton.png", hxd.res.Image) : hxd.res.Image);
-        } else {
-            img = (cast hxd.Res.get_loader().loadCache("anims/mama_arms/skeleton.png", hxd.res.Image) : hxd.res.Image);
-        }
+        var img: hxd.res.Image = (isBack ? (cast hxd.Res.get_loader().loadCache("anims/mama_arms_back/skeleton.png", hxd.res.Image) : hxd.res.Image) : (cast hxd.Res.get_loader().loadCache("anims/mama_arms/skeleton.png", hxd.res.Image) : hxd.res.Image));
         var satlas: hxd.res.Resource = hxd.Res.get_loader().loadCache("anims/mama_arms/skeleton.satlas", hxd.res.Resource);
         var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
         var animAtlasData: String = satlas.entry.getText();
@@ -2224,12 +2219,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
 
     public function isPlayingAny(names: std.Array<String>): Bool {
         var state: spine.AnimationState = this.anim.state;
-        var current: spine.AnimationState.TrackEntry;
-        if (state.tracks.length <= 0) {
-            current = null;
-        } else {
-            current = state.tracks[0];
-        }
+        var current: spine.AnimationState.TrackEntry = (state.tracks.length <= 0 ? null : state.tracks[0]);
         return names.indexOf(current.animation.name, null) >= 0;
     }
 

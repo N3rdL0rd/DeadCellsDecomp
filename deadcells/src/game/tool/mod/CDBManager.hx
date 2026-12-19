@@ -148,12 +148,7 @@ class CDBManager {
             separatorsCount = separators.length;
             var lineIndex: Int;
             if (separatorsCount > 0) {
-                var var39: ((Dynamic, Dynamic) -> Int);
-                if (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null) {
-                    var39 = null;
-                } else {
-                    var39 = (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex);
-                }
+                var var39: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null ? null : (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex));
                 separators.sort(var39);
             }
             sheet.props.separatorTitles = null;
@@ -355,12 +350,7 @@ class CDBManager {
                     }
                 }
             }
-            var var52: ((Dynamic, Dynamic) -> Int);
-            if (((a, b) -> Reflect.compare(a.id, b.id)) == null) {
-                var52 = null;
-            } else {
-                var52 = (a, b) -> Reflect.compare(a.id, b.id);
-            }
+            var var52: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.id, b.id)) == null ? null : (a, b) -> Reflect.compare(a.id, b.id));
             separatorList.sort(var52);
             i = 0;
             while (i < separatorList.length) {
@@ -399,12 +389,7 @@ class CDBManager {
                         getGroupIDForName = (__lam0: String) -> __anon_36004(__ClosureCtx_7272.Ctx(separatorList, invalidatedGroupID), __lam0);
                         var field2: Dynamic;
                         field2 = Reflect.field(jsonObj, "__separator_group_Name");
-                        var var189: String;
-                        if (field2 == null) {
-                            var189 = null;
-                        } else {
-                            var189 = Std.string(field2);
-                        }
+                        var var189: String = (field2 == null ? null : Std.string(field2));
                         groupID = getGroupIDForName(var189);
                         if (groupID != invalidatedGroupID) {
                             jsonObj.group = groupID;
@@ -441,12 +426,7 @@ class CDBManager {
                     }
                 }
             }
-            var var229: ((Dynamic, Dynamic) -> Int);
-            if (__anon_36005 == null) {
-                var229 = null;
-            } else {
-                var229 = __anon_36005;
-            }
+            var var229: ((Dynamic, Dynamic) -> Int) = (__anon_36005 == null ? null : __anon_36005);
             sortedLines.sort(var229);
             var sortedLinesLength: Int = sortedLines.length;
             for (i1 in 0...sortedLinesLength) {
@@ -456,12 +436,7 @@ class CDBManager {
                 if (props == null) {
                     props = {};
                 }
-                var var243: ((Dynamic, Dynamic) -> Int);
-                if (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null) {
-                    var243 = null;
-                } else {
-                    var243 = (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex);
-                }
+                var var243: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null ? null : (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex));
                 separatorList.sort(var243);
                 var separatorTitles: Array<String> = new Array();
                 Reflect.setField(props, "separatorTitles", separatorTitles);
@@ -476,12 +451,7 @@ class CDBManager {
             Reflect.setField(sheet, "separators", separators);
             Reflect.setField(sheet, "props", props);
         }
-        var var260: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.index, b.index)) == null) {
-            var260 = null;
-        } else {
-            var260 = (a, b) -> Reflect.compare(a.index, b.index);
-        }
+        var var260: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.index, b.index)) == null ? null : (a, b) -> Reflect.compare(a.index, b.index));
         sortedSheets.sort(var260);
         var sortedSheetsLength: Int = sortedSheets.length;
         for (i in 0...sortedSheetsLength) {
@@ -536,12 +506,7 @@ class CDBManager {
     }
 
     public static function __anon_35997(filesContent: __ClosureCtx_22254, fileTree: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry): Bool {
-        var key: String;
-        if (fileTree == "") {
-            key = "";
-        } else {
-            key = fileTree.substring(0, fileTree.length - 1);
-        }
+        var key: String = (fileTree == "" ? "" : fileTree.substring(0, fileTree.length - 1));
         if (!(switch (filesContent) { case __ClosureCtx_22254.Ctx(_, __param): __param; }).exists(key)) {
             (switch (filesContent) { case __ClosureCtx_22254.Ctx(_, __param): __param; }).set(key, ([] : Array<String>));
         }

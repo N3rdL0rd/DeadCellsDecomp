@@ -24,12 +24,7 @@ class TickPriest extends en.inter.Npc {
         if (this._level == null) {
             var7 = null;
         } else {
-            var var13: LevelMap;
-            if (this._level == null) {
-                var13 = null;
-            } else {
-                var13 = this._level.map;
-            }
+            var var13: LevelMap = (this._level == null ? null : this._level.map);
             var7 = var13.getRoomAt(this.cx, this.cy);
         }
         var marker: Marker = var7.getMarker("Examinable", "altar");
@@ -38,12 +33,7 @@ class TickPriest extends en.inter.Npc {
         if (this._level == null) {
             var27 = null;
         } else {
-            var var29: LevelMap;
-            if (this._level == null) {
-                var29 = null;
-            } else {
-                var29 = this._level.map;
-            }
+            var var29: LevelMap = (this._level == null ? null : this._level.map);
             var27 = var29.getRoomAt(this.cx, this.cy);
         }
         var var36: Float = cx2 - (var27.x + marker.cx);
@@ -127,12 +117,7 @@ class TickPriest extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -207,12 +192,7 @@ class TickPriest extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float;
-                if (get2 == null) {
-                    var18 = 0.0;
-                } else {
-                    var18 = get2.frames;
-                }
+                var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

@@ -492,12 +492,7 @@ class TargetHelper {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var var12: Null<Float>;
-                if (t.e.maxLife <= 50) {
-                    var12 = pow_;
-                } else {
-                    var12 = cast 0;
-                }
+                var var12: Null<Float> = (t.e.maxLife <= 50 ? pow_ : cast 0);
                 t.score = tScore + cast(var12, Float);
             }
         }
@@ -518,12 +513,7 @@ class TargetHelper {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var var13: Null<Float>;
-                if (e == t.e) {
-                    var13 = pow_;
-                } else {
-                    var13 = cast 0;
-                }
+                var var13: Null<Float> = (e == t.e ? pow_ : cast 0);
                 t.score = tScore + cast(var13, Float);
             }
         }
@@ -2212,12 +2202,7 @@ class TargetHelper {
 
     public function filterInCollisions(): Void {
         var owner2: Entity = this.owner;
-        var lMap: LevelMap;
-        if (owner2._level == null) {
-            lMap = null;
-        } else {
-            lMap = owner2._level.map;
-        }
+        var lMap: LevelMap = (owner2._level == null ? null : owner2._level.map);
         for (t in this.currents) {
             var var14: Bool;
             if (!t.out) {
@@ -2279,12 +2264,7 @@ class TargetHelper {
         for (t in this.currents) {
             var owner2: Entity = this.owner;
             var tE: Entity = t.e;
-            var var28: Float;
-            if (tE == null) {
-                var28 = 0.0;
-            } else {
-                var28 = Math.atan2((tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), (tE.cx + tE.xr) * 24.0 - (owner2.cx + owner2.xr) * 24.0);
-            }
+            var var28: Float = (tE == null ? 0.0 : Math.atan2((tE.cy + tE.yr) * 24.0 - tE.hei * 0.5 - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), (tE.cx + tE.xr) * 24.0 - (owner2.cx + owner2.xr) * 24.0));
             var var60: Float;
             var60 = var28;
             while (var60 < -3.141592653589793) {

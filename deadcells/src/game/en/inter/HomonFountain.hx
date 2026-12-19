@@ -111,12 +111,7 @@ class HomonFountain extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         if (this._level.game.hero.inventory.hasItem("HomKey") && !this._level.game.hasCinematic() && !this._level.game.hero.controlsLocked()) {
-            var var10: User;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.game.user;
-            }
+            var var10: User = (this._level == null ? null : this._level.game.user);
             if (var10.br_numActivated() != 5) {
                 this.homonTip = this._level.game.hero.createTutoControlTip(28, GetText.inlineL113(Lang.t, "Quitter le corps", null));
             }
@@ -134,12 +129,7 @@ class HomonFountain extends en.Interactive {
 
     public override function onActivateHomunculus(by: en.Homunculus): Void {
         super.onActivateHomunculus(by);
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         if (var4.br_numActivated() == 5 && by.attachedToHero) {
             by.say(GetText.inlineL113(Lang.t, "L'évacuation semble être bouchée...Il doit sûrement y avoir une autre issue.", null), null, null, null);
         } else {

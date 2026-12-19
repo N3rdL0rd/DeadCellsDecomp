@@ -87,22 +87,12 @@ import cine.EDBR_Maria;
 
     public function _getRatio(k: Int): Float {
         var var2: CdInst = this._getCdObject(k);
-        var max: Float;
-        if (var2 == null) {
-            max = 0.0;
-        } else {
-            max = var2.initial;
-        }
+        var max: Float = (var2 == null ? 0.0 : var2.initial);
         if (max <= 0.0) {
             return 0.0;
         }
         var var4: CdInst = this._getCdObject(k);
-        var var7: Float;
-        if (var4 == null) {
-            var7 = 0.0;
-        } else {
-            var7 = var4.frames;
-        }
+        var var7: Float = (var4 == null ? 0.0 : var4.frames);
         return var7 / max;
     }
 

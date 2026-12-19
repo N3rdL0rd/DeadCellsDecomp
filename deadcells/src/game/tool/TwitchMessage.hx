@@ -20,43 +20,18 @@ class TwitchMessage {
     public function new(channel: String, user: String, msg: String, tags: haxe.ds.StringMap<String>, isWhisper: Bool) {
         this.channel = channel;
         this.user = user;
-        var var6: String;
-        if (user == null) {
-            var6 = null;
-        } else {
-            var6 = "@" + user;
-        }
+        var var6: String = (user == null ? null : "@" + user);
         this.userWithAt = var6;
         this.rawMsg = StringTools.trim(msg);
         this.tags = tags;
         this.isWhisper = isWhisper;
-        var var32: Int;
-        if (tags.exists("color")) {
-            var32 = cast(Std.parseInt("0x" + (tags.get("color") : String).substr(1, 999)), Int);
-        } else {
-            var32 = 16777215;
-        }
+        var var32: Int = (tags.exists("color") ? cast(Std.parseInt("0x" + (tags.get("color") : String).substr(1, 999)), Int) : 16777215);
         this.color = var32;
-        var var13: Float;
-        if (tags.exists("tmi-sent-ts")) {
-            var13 = Std.parseFloat(tags.get("tmi-sent-ts"));
-        } else {
-            var13 = Date.now().getTime();
-        }
+        var var13: Float = (tags.exists("tmi-sent-ts") ? Std.parseFloat(tags.get("tmi-sent-ts")) : Date.now().getTime());
         this.timeStamp = var13;
-        var var44: Int;
-        if (tags.exists("bits")) {
-            var44 = cast(Std.parseInt(tags.get("bits")), Int);
-        } else {
-            var44 = 0;
-        }
+        var var44: Int = (tags.exists("bits") ? cast(Std.parseInt(tags.get("bits")), Int) : 0);
         this.bits = var44;
-        var var51: String;
-        if (tags.exists("display-name")) {
-            var51 = "@" + tags.get("display-name");
-        } else {
-            var51 = "@" + user;
-        }
+        var var51: String = (tags.exists("display-name") ? "@" + tags.get("display-name") : "@" + user);
         this.displayName = var51;
         this.cmdParams = ([] : Array<String>);
         if (this.rawMsg.charAt(0) == tool.TwitchIrc.CMD_PREFIX) {

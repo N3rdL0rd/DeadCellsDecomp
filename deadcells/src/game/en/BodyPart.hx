@@ -11,12 +11,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
 class BodyPart extends Entity {
     public static function fromEntity(from: Entity, colors: Array<Int>, scale: Float, movePower: Null<Float> = 1.0, front: Null<Bool> = false, num: Null<Int> = -1, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String): Array<en.BodyPart> {
-        var dir: Int;
-        if (from.lastAtkData == null) {
-            dir = -from.dir;
-        } else {
-            dir = from.lastAtkData.dirSourceToTarget();
-        }
+        var dir: Int = (from.lastAtkData == null ? -from.dir : from.lastAtkData.dirSourceToTarget());
         var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
         var n: Null<Int>;
         if (cast(num, Int) > 0) {
@@ -161,27 +156,12 @@ class BodyPart extends Entity {
         super.initGfx();
         super.set_easeSpritePos(true);
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var5: HSpriteBatch;
-        if (this.isFront) {
-            var5 = this._level.sbBodyPartFront;
-        } else {
-            var5 = this._level.sbBodyPart;
-        }
-        var var60: String;
-        if (this.customBodyPart != null) {
-            var60 = this.customBodyPart;
-        } else {
-            var60 = "bodyPart";
-        }
+        var var5: HSpriteBatch = (this.isFront ? this._level.sbBodyPartFront : this._level.sbBodyPart);
+        var var60: String = (this.customBodyPart != null ? this.customBodyPart : "bodyPart");
         if (var60 == null || 0 < 0 || !assetsGameElements.groups.exists(var60) || (assetsGameElements.groups.get(var60) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + var60;
         }
-        var var64: LibGroup;
-        if (var60 == null) {
-            var64 = assetsGameElements.currentGroup;
-        } else {
-            var64 = assetsGameElements.groups.get(var60);
-        }
+        var var64: LibGroup = (var60 == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(var60));
         var var21: Null<Int> = (null == null ? Std.random : null)(var64.frames.length);
         if (var21 == null) {
             var21 = 0;
@@ -212,27 +192,12 @@ class BodyPart extends Entity {
         this.be.rotation = var139;
         if (this.haveBlood) {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
-            var var24: HSpriteBatch;
-            if (this.isFront) {
-                var24 = this._level.sbBodyPartFront;
-            } else {
-                var24 = this._level.sbBodyPart;
-            }
-            var var147: String;
-            if (this.customBloodBodyPart != null) {
-                var147 = this.customBloodBodyPart;
-            } else {
-                var147 = "bodyPartBlood";
-            }
+            var var24: HSpriteBatch = (this.isFront ? this._level.sbBodyPartFront : this._level.sbBodyPart);
+            var var147: String = (this.customBloodBodyPart != null ? this.customBloodBodyPart : "bodyPartBlood");
             if (var147 == null || 0 < 0 || !assetsGameElements2.groups.exists(var147) || (assetsGameElements2.groups.get(var147) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + var147;
             }
-            var var158: LibGroup;
-            if (var147 == null) {
-                var158 = assetsGameElements2.currentGroup;
-            } else {
-                var158 = assetsGameElements2.groups.get(var147);
-            }
+            var var158: LibGroup = (var147 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(var147));
             var var164: Null<Int> = (null == null ? Std.random : null)(var158.frames.length);
             if (var164 == null) {
                 var164 = 0;
@@ -358,12 +323,7 @@ class BodyPart extends Entity {
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var47 = false;
                     } else {
-                        var var46: LevelMap;
-                        if (this._level == null) {
-                            var46 = null;
-                        } else {
-                            var46 = this._level.map;
-                        }
+                        var var46: LevelMap = (this._level == null ? null : this._level.map);
                         var eCx3: Int;
                         eCx3 = e.cx;
                         var eCy3: Int;
@@ -434,12 +394,7 @@ class BodyPart extends Entity {
                             var58 = var232;
                             var var59: Int;
                             var59 = var245;
-                            var var248: LevelMap;
-                            if (this._level == null) {
-                                var248 = null;
-                            } else {
-                                var248 = this._level.map;
-                            }
+                            var var248: LevelMap = (this._level == null ? null : this._level.map);
                             var var50: LevelMap;
                             var var65: Bool;
                             if (var210 >= 0 && var210 < var248.wid && var223 >= 0 && var223 < var248.hei) {
@@ -509,12 +464,7 @@ class BodyPart extends Entity {
                             }
                             var var67: Bool;
                             if (!var65) {
-                                var var334: LevelMap;
-                                if (this._level == null) {
-                                    var334 = null;
-                                } else {
-                                    var334 = this._level.map;
-                                }
+                                var var334: LevelMap = (this._level == null ? null : this._level.map);
                                 var var336: Int;
                                 var336 = cast(null, Int);
                                 var wid6: Int;
@@ -529,12 +479,7 @@ class BodyPart extends Entity {
                                     var var68: SpotFlags;
                                     var68 = var334.fastSpots[var339];
                                     if (var68 != null) {
-                                        var var346: Int;
-                                        if (var336 > 31) {
-                                            var346 = var68.high;
-                                        } else {
-                                            var346 = var68.low;
-                                        }
+                                        var var346: Int = (var336 > 31 ? var68.high : var68.low);
                                         var67 = var346 & 1 << var336 != 0;
                                     } else {
                                         var67 = false;
@@ -545,12 +490,7 @@ class BodyPart extends Entity {
                             }
                             var var462: Bool;
                             if (var67) {
-                                var var352: LevelMap;
-                                if (this._level == null) {
-                                    var352 = null;
-                                } else {
-                                    var352 = this._level.map;
-                                }
+                                var var352: LevelMap = (this._level == null ? null : this._level.map);
                                 var var63: LevelMap;
                                 var var69: Bool;
                                 if (var232 >= 0 && var232 < var352.wid && var245 >= 0 && var245 < var352.hei) {
@@ -620,12 +560,7 @@ class BodyPart extends Entity {
                                 }
                                 var var70: Bool;
                                 if (!var69) {
-                                    var var443: LevelMap;
-                                    if (this._level == null) {
-                                        var443 = null;
-                                    } else {
-                                        var443 = this._level.map;
-                                    }
+                                    var var443: LevelMap = (this._level == null ? null : this._level.map);
                                     var var445: Int;
                                     var445 = cast(null, Int);
                                     var wid9: Int;
@@ -640,12 +575,7 @@ class BodyPart extends Entity {
                                         var var453: SpotFlags;
                                         var453 = var443.fastSpots[var448];
                                         if (var453 != null) {
-                                            var var457: Int;
-                                            if (var445 > 31) {
-                                                var457 = var453.high;
-                                            } else {
-                                                var457 = var453.low;
-                                            }
+                                            var var457: Int = (var445 > 31 ? var453.high : var453.low);
                                             var70 = var457 & 1 << var445 != 0;
                                         } else {
                                             var70 = false;
@@ -705,12 +635,7 @@ class BodyPart extends Entity {
                                     var var77: Int;
                                     var77 = var58 + 1;
                                     for (var483 in var246...var77) {
-                                        var var485: LevelMap;
-                                        if (this._level == null) {
-                                            var485 = null;
-                                        } else {
-                                            var485 = this._level.map;
-                                        }
+                                        var var485: LevelMap = (this._level == null ? null : this._level.map);
                                         var var518: LevelMap;
                                         var var83: Bool;
                                         if (var74 >= 0 && var74 < var485.wid && var483 >= 0 && var483 < var485.hei) {
@@ -780,12 +705,7 @@ class BodyPart extends Entity {
                                         }
                                         var var85: Bool;
                                         if (!var83) {
-                                            var var572: LevelMap;
-                                            if (this._level == null) {
-                                                var572 = null;
-                                            } else {
-                                                var572 = this._level.map;
-                                            }
+                                            var var572: LevelMap = (this._level == null ? null : this._level.map);
                                             var var574: Int;
                                             var574 = cast(null, Int);
                                             var wid11: Int;
@@ -800,12 +720,7 @@ class BodyPart extends Entity {
                                                 var var582: SpotFlags;
                                                 var582 = var572.fastSpots[var577];
                                                 if (var582 != null) {
-                                                    var var586: Int;
-                                                    if (var574 > 31) {
-                                                        var586 = var582.high;
-                                                    } else {
-                                                        var586 = var582.low;
-                                                    }
+                                                    var var586: Int = (var574 > 31 ? var582.high : var582.low);
                                                     var85 = var586 & 1 << var574 != 0;
                                                 } else {
                                                     var85 = false;
@@ -830,12 +745,7 @@ class BodyPart extends Entity {
                                     var var598: Int;
                                     var598 = var58 + 1;
                                     for (var599 in var246...var598) {
-                                        var var601: LevelMap;
-                                        if (this._level == null) {
-                                            var601 = null;
-                                        } else {
-                                            var601 = this._level.map;
-                                        }
+                                        var var601: LevelMap = (this._level == null ? null : this._level.map);
                                         var var637: LevelMap;
                                         var var692: Bool;
                                         if (var599 >= 0 && var599 < var601.wid && var74 >= 0 && var74 < var601.hei) {
@@ -905,12 +815,7 @@ class BodyPart extends Entity {
                                         }
                                         var var702: Bool;
                                         if (!var692) {
-                                            var var694: LevelMap;
-                                            if (this._level == null) {
-                                                var694 = null;
-                                            } else {
-                                                var694 = this._level.map;
-                                            }
+                                            var var694: LevelMap = (this._level == null ? null : this._level.map);
                                             var var696: Int;
                                             var696 = cast(null, Int);
                                             var wid14: Int;
@@ -925,12 +830,7 @@ class BodyPart extends Entity {
                                                 var var705: SpotFlags;
                                                 var705 = var694.fastSpots[var699];
                                                 if (var705 != null) {
-                                                    var var709: Int;
-                                                    if (var696 > 31) {
-                                                        var709 = var705.high;
-                                                    } else {
-                                                        var709 = var705.low;
-                                                    }
+                                                    var var709: Int = (var696 > 31 ? var705.high : var705.low);
                                                     var702 = var709 & 1 << var696 != 0;
                                                 } else {
                                                     var702 = false;
@@ -963,12 +863,7 @@ class BodyPart extends Entity {
                             var721 = var232;
                             var var722: Int;
                             var722 = var245;
-                            var var86: ((Int, Int) -> Bool);
-                            if (false) {
-                                var86 = this.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var86 = this.isPositionEmpty;
-                            }
+                            var var86: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                             if (var86(var210, var223) && var86(var232, var245)) {
                                 var var726: Int;
                                 var726 = var245 - var223;
@@ -1073,12 +968,7 @@ class BodyPart extends Entity {
                                     if (var91 != String) {
                                         dmg = 0.0;
                                     } else {
-                                        var var892: String;
-                                        if (propsPower == null) {
-                                            var892 = null;
-                                        } else {
-                                            var892 = Std.string(propsPower);
-                                        }
+                                        var var892: String = (propsPower == null ? null : Std.string(propsPower));
                                         dmg = cast(Std.parseInt("0x" + var892.substr(1, 999)), Int);
                                     }
                                 } else {
@@ -1101,12 +991,7 @@ class BodyPart extends Entity {
                                             }
                                             var var818: Float;
                                             var818 = var791 * var800;
-                                            var var831: Float;
-                                            if (Type.typeof(var94[0]) == Type.ValueType.TInt) {
-                                                var831 = Std.int((var818 > 0.0 ? var818 + 0.5 : (var818 < 0.0 ? var818 - 0.5 : 0.0)));
-                                            } else {
-                                                var831 = var818;
-                                            }
+                                            var var831: Float = (Type.typeof(var94[0]) == Type.ValueType.TInt ? Std.int((var818 > 0.0 ? var818 + 0.5 : (var818 < 0.0 ? var818 - 0.5 : 0.0))) : var818);
                                             dmg = var831;
                                         } else {
                                             dmg = var94[0];
@@ -1217,19 +1102,9 @@ class BodyPart extends Entity {
         this.be.visible = this.visible && this.be.a > 0.03;
         var var24: Bool;
         if (this._level != null) {
-            var var14: LevelMap;
-            if (this._level == null) {
-                var14 = null;
-            } else {
-                var14 = this._level.map;
-            }
+            var var14: LevelMap = (this._level == null ? null : this._level.map);
             if (var14 != null) {
-                var var73: LevelMap;
-                if (this._level == null) {
-                    var73 = null;
-                } else {
-                    var73 = this._level.map;
-                }
+                var var73: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var76: Int;
@@ -1240,12 +1115,7 @@ class BodyPart extends Entity {
                 if (cx2 < 0 || cx2 >= var73.wid || var76 < 0 || var76 >= var73.hei || var73.collisions[cx2 + var76 * var73.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var18: LevelMap;
-                    if (this._level == null) {
-                        var18 = null;
-                    } else {
-                        var18 = this._level.map;
-                    }
+                    var var18: LevelMap = (this._level == null ? null : this._level.map);
                     var9 = var18.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var9 && this.dy == 0.0) {
                         var24 = true;
@@ -1360,19 +1230,9 @@ class BodyPart extends Entity {
         }
         var var21: Bool;
         if (this._level != null) {
-            var var49: LevelMap;
-            if (this._level == null) {
-                var49 = null;
-            } else {
-                var49 = this._level.map;
-            }
+            var var49: LevelMap = (this._level == null ? null : this._level.map);
             if (var49 != null) {
-                var var52: LevelMap;
-                if (this._level == null) {
-                    var52 = null;
-                } else {
-                    var52 = this._level.map;
-                }
+                var var52: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var54: Int;
@@ -1383,12 +1243,7 @@ class BodyPart extends Entity {
                 if (cx2 < 0 || cx2 >= var52.wid || var54 < 0 || var54 >= var52.hei || var52.collisions[cx2 + var54 * var52.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var15: LevelMap;
-                    if (this._level == null) {
-                        var15 = null;
-                    } else {
-                        var15 = this._level.map;
-                    }
+                    var var15: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {

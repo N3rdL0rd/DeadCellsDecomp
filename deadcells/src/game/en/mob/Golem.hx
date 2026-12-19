@@ -965,12 +965,7 @@ class Golem extends en.Mob {
                             tw2 = this.tw;
                             var var43: (Void -> Dynamic);
                             var43 = () -> this.fxPunch.alpha;
-                            var var44: (Void -> Float);
-                            if (var43 == null) {
-                                var44 = null;
-                            } else {
-                                var44 = () -> cast(var43(), Float);
-                            }
+                            var var44: (Void -> Float) = (var43 == null ? null : () -> cast(var43(), Float));
                             var var45: ((Dynamic) -> Void);
                             var45 = (var1) -> this.fxPunch.alpha = cast(var1, Float);
                             var var46: ((Float) -> Void);
@@ -1015,12 +1010,7 @@ class Golem extends en.Mob {
         if (this.nemesisTarget != null) {
             var nemesisTarget3: Entity = this.nemesisTarget;
             var dir2: Int = this.dir;
-            var var15: Int;
-            if (nemesisTarget3 == null) {
-                var15 = this.dir;
-            } else {
-                var15 = ((nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var15: Int = (nemesisTarget3 == null ? this.dir : ((nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var14 = dir2 != var15;
         } else {
             var14 = false;
@@ -1032,19 +1022,9 @@ class Golem extends en.Mob {
         if (!super.hasSkillCharging() && super.getOldSkill("teleport").isReady() && this.nemesisTarget != null) {
             var nemesisTarget4: Entity = this.nemesisTarget;
             if (nemesisTarget4._level != null) {
-                var var20: LevelMap;
-                if (nemesisTarget4._level == null) {
-                    var20 = null;
-                } else {
-                    var20 = nemesisTarget4._level.map;
-                }
+                var var20: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
                 if (var20 != null) {
-                    var var105: LevelMap;
-                    if (nemesisTarget4._level == null) {
-                        var105 = null;
-                    } else {
-                        var105 = nemesisTarget4._level.map;
-                    }
+                    var var105: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
                     var cx2: Int;
                     cx2 = nemesisTarget4.cx;
                     var var109: Int;
@@ -1055,12 +1035,7 @@ class Golem extends en.Mob {
                     if (cx2 < 0 || cx2 >= var105.wid || var109 < 0 || var109 >= var105.hei || var105.collisions[cx2 + var109 * var105.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = nemesisTarget4.yr;
-                        var var23: LevelMap;
-                        if (nemesisTarget4._level == null) {
-                            var23 = null;
-                        } else {
-                            var23 = nemesisTarget4._level.map;
-                        }
+                        var var23: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
                         var groundYr: Float;
                         groundYr = var23.getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr);
                         if (yr2 >= groundYr && nemesisTarget4.dy == 0.0) {
@@ -1103,12 +1078,7 @@ class Golem extends en.Mob {
             var29 = false;
         }
         if (var29 && this.nemesisTarget.canBeDetected() && super.get_pf() != null && this.nemesisTarget.get_pf() != super.get_pf()) {
-            var var159: LevelMap;
-            if (this._level == null) {
-                var159 = null;
-            } else {
-                var159 = this._level.map;
-            }
+            var var159: LevelMap = (this._level == null ? null : this._level.map);
             var var165: Int = this.cx + this.dir * 2;
             var cy2: Int = this.cy;
             var var206: Bool;
@@ -1142,12 +1112,7 @@ class Golem extends en.Mob {
             if (var206) {
                 this.tcx = this.cx + this.dir * 2;
             } else {
-                var var214: LevelMap;
-                if (this._level == null) {
-                    var214 = null;
-                } else {
-                    var214 = this._level.map;
-                }
+                var var214: LevelMap = (this._level == null ? null : this._level.map);
                 var var220: Int;
                 var220 = this.cx - this.dir * 2;
                 var cy3: Int;
@@ -1223,20 +1188,10 @@ class Golem extends en.Mob {
         super.postUpdate();
         var fxPunch2: HSprite = this.fxPunch;
         fxPunch2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         fxPunch2.x = var4;
         fxPunch2.posChanged = true;
-        var var39: Float;
-        if (this.spr != null) {
-            var39 = this.spr.y;
-        } else {
-            var39 = (this.cy + this.yr) * 24.0;
-        }
+        var var39: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         fxPunch2.y = var39;
         var fxPunch3: HSprite = this.fxPunch;
         fxPunch3.posChanged = true;
@@ -1440,22 +1395,12 @@ class Golem extends en.Mob {
     };
         var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.fastCheck.get(1170210816);
         var var105: en.mob.Golem = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; });
-        var var106: Float;
-        if (get4 == null) {
-            var106 = 0.0;
-        } else {
-            var106 = get4.frames;
-        }
+        var var106: Float = (get4 == null ? 0.0 : get4.frames);
         var105.lockAiS(var106 / (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps + cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.duration, Float));
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var tw3: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
         var var34: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha;
-        var var35: (Void -> Float);
-        if (var34 == null) {
-            var35 = null;
-        } else {
-            var35 = () -> cast(var34(), Float);
-        }
+        var var35: (Void -> Float) = (var34 == null ? null : () -> cast(var34(), Float));
         var var36: ((Dynamic) -> Void) = (atk) -> (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).fxPunch.alpha = cast(atk, Float);
         var var37: ((Float) -> Void);
         var37 = var36;
@@ -1739,12 +1684,7 @@ class Golem extends en.Mob {
                             tw4 = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
                             var var870: (Void -> Dynamic);
                             var870 = () -> var847.fxPunch.alpha;
-                            var var871: (Void -> Float);
-                            if (var870 == null) {
-                                var871 = null;
-                            } else {
-                                var871 = () -> cast(var870(), Float);
-                            }
+                            var var871: (Void -> Float) = (var870 == null ? null : () -> cast(var870(), Float));
                             var var872: ((Dynamic) -> Void);
                             var872 = (var1) -> var847.fxPunch.alpha = cast(var1, Float);
                             var var873: ((Float) -> Void);

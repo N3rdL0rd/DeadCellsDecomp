@@ -37,12 +37,7 @@ class MIChallengeRoom extends Entity {
         if (this._level == null) {
             var4 = null;
         } else {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
+            var var6: LevelMap = (this._level == null ? null : this._level.map);
             var4 = var6.getRoomAt(this.cx, this.cy);
         }
         for (m in var4.markers) {
@@ -51,12 +46,7 @@ class MIChallengeRoom extends Entity {
                 if (this._level == null) {
                     var23 = null;
                 } else {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var23 = var25.getRoomAt(this.cx, this.cy);
                 }
                 var var31: Int;
@@ -65,12 +55,7 @@ class MIChallengeRoom extends Entity {
                 if (this._level == null) {
                     var33 = null;
                 } else {
-                    var var35: LevelMap;
-                    if (this._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = this._level.map;
-                    }
+                    var var35: LevelMap = (this._level == null ? null : this._level.map);
                     var33 = var35.getRoomAt(this.cx, this.cy);
                 }
                 this.respawnSpot = new tool.CPoint(var31, var33.y + m.cy);
@@ -98,12 +83,7 @@ class MIChallengeRoom extends Entity {
         }
         var tc: en.inter.TreasureChest = var1[0];
         if (tc != null) {
-            var var15: User;
-            if (this._level == null) {
-                var15 = null;
-            } else {
-                var15 = this._level.game.user;
-            }
+            var var15: User = (this._level == null ? null : this._level.game.user);
             if (!var15.itemMeta.hasRevealedItem("Banker")) {
                 tc.addBlueprint("Banker");
             }
@@ -153,12 +133,7 @@ class MIChallengeRoom extends Entity {
             if (door._level == null) {
                 var12 = null;
             } else {
-                var var13: LevelMap;
-                if (door._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = door._level.map;
-                }
+                var var13: LevelMap = (door._level == null ? null : door._level.map);
                 var12 = var13.getRoomAt(door.cx, door.cy);
             }
             var hero2: en.Hero;
@@ -167,12 +142,7 @@ class MIChallengeRoom extends Entity {
             if (hero2._level == null) {
                 var15 = null;
             } else {
-                var var26: LevelMap;
-                if (hero2._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = hero2._level.map;
-                }
+                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var15 = var26.getRoomAt(hero2.cx, hero2.cy);
             }
             if (var12 == var15) {
@@ -192,12 +162,7 @@ class MIChallengeRoom extends Entity {
             if (door._level == null) {
                 var12 = null;
             } else {
-                var var13: LevelMap;
-                if (door._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = door._level.map;
-                }
+                var var13: LevelMap = (door._level == null ? null : door._level.map);
                 var12 = var13.getRoomAt(door.cx, door.cy);
             }
             var hero2: en.Hero;
@@ -206,12 +171,7 @@ class MIChallengeRoom extends Entity {
             if (hero2._level == null) {
                 var15 = null;
             } else {
-                var var26: LevelMap;
-                if (hero2._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = hero2._level.map;
-                }
+                var var26: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 var15 = var26.getRoomAt(hero2.cx, hero2.cy);
             }
             if (var12 == var15) {

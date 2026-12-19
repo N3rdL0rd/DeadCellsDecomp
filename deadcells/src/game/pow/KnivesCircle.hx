@@ -152,28 +152,13 @@ class KnivesCircle extends Power {
                 lib3 = bSpr.lib;
                 var groupName2: String;
                 groupName2 = bSpr.groupName;
-                var var48: LibGroup;
-                if (groupName2 == null) {
-                    var48 = lib3.currentGroup;
-                } else {
-                    var48 = lib3.groups.get(groupName2);
-                }
+                var var48: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bSpr.group = var48;
                 var lib2: SpriteLib;
                 lib2 = bSpr.lib;
                 var24 = bSpr.groupName;
-                var var177: LibGroup;
-                if (var24 == null) {
-                    var177 = lib2.currentGroup;
-                } else {
-                    var177 = lib2.groups.get(var24);
-                }
-                var var51: FrameData;
-                if (var177 == null) {
-                    var51 = null;
-                } else {
-                    var51 = var177.frames[0];
-                }
+                var var177: LibGroup = (var24 == null ? lib2.currentGroup : lib2.groups.get(var24));
+                var var51: FrameData = (var177 == null ? null : var177.frames[0]);
                 bSpr.frameData = var51;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}(${0})';

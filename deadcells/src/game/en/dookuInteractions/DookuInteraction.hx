@@ -73,12 +73,7 @@ class DookuInteraction {
             if (gameHero._level == null) {
                 var22 = null;
             } else {
-                var var23: LevelMap;
-                if (gameHero._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = gameHero._level.map;
-                }
+                var var23: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                 var22 = var23.getRoomAt(gameHero.cx, gameHero.cy);
             }
             var21 = var22 != null;
@@ -92,12 +87,7 @@ class DookuInteraction {
             if (gameHero2._level == null) {
                 var57 = null;
             } else {
-                var var59: LevelMap;
-                if (gameHero2._level == null) {
-                    var59 = null;
-                } else {
-                    var59 = gameHero2._level.map;
-                }
+                var var59: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
                 var57 = var59.getRoomAt(gameHero2.cx, gameHero2.cy);
             }
             isInSpecialRoom = var57.rType == "Special";
@@ -162,12 +152,7 @@ class DookuInteraction {
                 sprLib = play2.spr.lib;
                 var group2: String;
                 group2 = play2.stack[0].group;
-                var var25: LibGroup;
-                if (group2 == null) {
-                    var25 = sprLib.currentGroup;
-                } else {
-                    var25 = sprLib.groups.get(group2);
-                }
+                var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
                 play2.stack[play2.stack.length - 1].speed = var25.anim.length * (1.0 / executeTime / 30.0);
             }
         }
@@ -191,12 +176,7 @@ class DookuInteraction {
                     cd3 = parent4.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = parent4.cd.fastCheck.get(226492416);
-                    var var145: Float;
-                    if (get2 == null) {
-                        var145 = 0.0;
-                    } else {
-                        var145 = get2.frames;
-                    }
+                    var var145: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var145 / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);
@@ -222,12 +202,7 @@ class DookuInteraction {
                 sprLib = play2.spr.lib;
                 var group2: String;
                 group2 = play2.stack[0].group;
-                var var25: LibGroup;
-                if (group2 == null) {
-                    var25 = sprLib.currentGroup;
-                } else {
-                    var25 = sprLib.groups.get(group2);
-                }
+                var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
                 play2.stack[play2.stack.length - 1].speed = var25.anim.length * (1.0 / recoveryTime / 30.0);
             }
         }
@@ -261,24 +236,14 @@ class DookuInteraction {
             if (!dh.all[var49].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var49].item;
-                var var27: LevelMap;
-                if (target._level == null) {
-                    var27 = null;
-                } else {
-                    var27 = target._level.map;
-                }
+                var var27: LevelMap = (target._level == null ? null : target._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var60: Int;
                 var60 = item2.y - 1;
                 var var92: Bool;
                 if (!(x2 < 0 || x2 >= var27.wid || var60 < 0 || var60 >= var27.hei || var27.collisions[x2 + var60 * var27.wid] & 1 != 0)) {
-                    var var31: LevelMap;
-                    if (target._level == null) {
-                        var31 = null;
-                    } else {
-                        var31 = target._level.map;
-                    }
+                    var var31: LevelMap = (target._level == null ? null : target._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -289,12 +254,7 @@ class DookuInteraction {
                 }
                 var var38: Bool;
                 if (var92) {
-                    var var94: LevelMap;
-                    if (target._level == null) {
-                        var94 = null;
-                    } else {
-                        var94 = target._level.map;
-                    }
+                    var var94: LevelMap = (target._level == null ? null : target._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var99: Int;
@@ -316,12 +276,7 @@ class DookuInteraction {
             if (!dh.all[var126].out) {
                 var item3: h2d.col.IPoint;
                 item3 = dh.all[var126].item;
-                var var141: LevelMap;
-                if (target._level == null) {
-                    var141 = null;
-                } else {
-                    var141 = target._level.map;
-                }
+                var var141: LevelMap = (target._level == null ? null : target._level.map);
                 var var145: tool.DecisionHelper.DecisionElement;
                 var145 = dh.all[var126];
                 var145.score += (var141.platformGrid[item3.x + item3.y * var141.wid] == target.get_pf() ? 10.0 : 0.0);

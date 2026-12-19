@@ -108,12 +108,7 @@ class DashSword extends tool.Cooldown.Weapon {
         var var9: Bool;
         if (this.owner.cd.fastCheck.exists(1038090240)) {
             var anim: AnimManager = this.owner.spr.get_anim();
-            var var10: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var10 = anim.stack[0].group;
-            } else {
-                var10 = null;
-            }
+            var var10: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var9 = var10 == this.wInfos.strikeChain[0].animId;
         } else {
             var9 = false;

@@ -295,12 +295,7 @@ class Loot extends Entity {
     public function startMagnet(e: Entity): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(457179136, 99999.0 * this.cd.baseFps, false);
-        var var34: Int;
-        if (e == null) {
-            var34 = this.dir;
-        } else {
-            var34 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var34: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var51: Float = Math.random() * 0.15000000000000002;
         this.dx = -var34 * (0.25 + var51);
         this.dy = -0.25 + Math.random() * 0.35;
@@ -318,12 +313,7 @@ class Loot extends Entity {
     public function updateMagnet(pow_: Float): Void {
         this.frict = 0.92 - 0.3 * pow_;
         var magnetedTo2: Entity = this.magnetedTo;
-        var a: Float;
-        if (magnetedTo2 == null) {
-            a = 0.0;
-        } else {
-            a = Math.atan2((magnetedTo2.cy + magnetedTo2.yr) * 24.0 - magnetedTo2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (magnetedTo2.cx + magnetedTo2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var a: Float = (magnetedTo2 == null ? 0.0 : Math.atan2((magnetedTo2.cy + magnetedTo2.yr) * 24.0 - magnetedTo2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (magnetedTo2.cx + magnetedTo2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var s: Float = 0.06 + 0.25 * pow_;
         this.dx += Math.cos(a) * s;
         this.dy += Math.sin(a) * s;
@@ -334,12 +324,7 @@ class Loot extends Entity {
         var var35: Bool;
         if (this.magnetedTo != null) {
             if (!this.magnetedTo.destroyed) {
-                var var4: LevelMap;
-                if (this._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = this._level.map;
-                }
+                var var4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
@@ -432,12 +417,7 @@ class Loot extends Entity {
                 if (!is2 && !Std.is(h, en.active.EtheralDoorSocle)) {
                     var26 = false;
                 } else {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var hCx3: Int;
                     hCx3 = h.cx;
                     var hCy3: Int;
@@ -508,12 +488,7 @@ class Loot extends Entity {
                         var37 = var155;
                         var var38: Int;
                         var38 = var168;
-                        var var171: LevelMap;
-                        if (this._level == null) {
-                            var171 = null;
-                        } else {
-                            var171 = this._level.map;
-                        }
+                        var var171: LevelMap = (this._level == null ? null : this._level.map);
                         var var29: LevelMap;
                         var var209: Array<Int>;
                         var var210: Int;
@@ -595,12 +570,7 @@ class Loot extends Entity {
                         }
                         var var46: Bool;
                         if (!var44) {
-                            var var257: LevelMap;
-                            if (this._level == null) {
-                                var257 = null;
-                            } else {
-                                var257 = this._level.map;
-                            }
+                            var var257: LevelMap = (this._level == null ? null : this._level.map);
                             var var259: Int;
                             var259 = cast(null, Int);
                             var wid6: Int;
@@ -615,12 +585,7 @@ class Loot extends Entity {
                                 var var47: SpotFlags;
                                 var47 = var257.fastSpots[var262];
                                 if (var47 != null) {
-                                    var var269: Int;
-                                    if (var259 > 31) {
-                                        var269 = var47.high;
-                                    } else {
-                                        var269 = var47.low;
-                                    }
+                                    var var269: Int = (var259 > 31 ? var47.high : var47.low);
                                     var46 = var269 & 1 << var259 != 0;
                                 } else {
                                     var46 = false;
@@ -631,12 +596,7 @@ class Loot extends Entity {
                         }
                         var var385: Bool;
                         if (var46) {
-                            var var275: LevelMap;
-                            if (this._level == null) {
-                                var275 = null;
-                            } else {
-                                var275 = this._level.map;
-                            }
+                            var var275: LevelMap = (this._level == null ? null : this._level.map);
                             var var42: LevelMap;
                             var var316: Array<Int>;
                             var var317: Int;
@@ -718,12 +678,7 @@ class Loot extends Entity {
                             }
                             var var49: Bool;
                             if (!var48) {
-                                var var366: LevelMap;
-                                if (this._level == null) {
-                                    var366 = null;
-                                } else {
-                                    var366 = this._level.map;
-                                }
+                                var var366: LevelMap = (this._level == null ? null : this._level.map);
                                 var var368: Int;
                                 var368 = cast(null, Int);
                                 var wid9: Int;
@@ -738,12 +693,7 @@ class Loot extends Entity {
                                     var var376: SpotFlags;
                                     var376 = var366.fastSpots[var371];
                                     if (var376 != null) {
-                                        var var380: Int;
-                                        if (var368 > 31) {
-                                            var380 = var376.high;
-                                        } else {
-                                            var380 = var376.low;
-                                        }
+                                        var var380: Int = (var368 > 31 ? var376.high : var376.low);
                                         var49 = var380 & 1 << var368 != 0;
                                     } else {
                                         var49 = false;
@@ -803,12 +753,7 @@ class Loot extends Entity {
                                 var var56: Int;
                                 var56 = var37 + 1;
                                 for (var406 in var169...var56) {
-                                    var var408: LevelMap;
-                                    if (this._level == null) {
-                                        var408 = null;
-                                    } else {
-                                        var408 = this._level.map;
-                                    }
+                                    var var408: LevelMap = (this._level == null ? null : this._level.map);
                                     var var441: LevelMap;
                                     var var447: Array<Int>;
                                     var var448: Int;
@@ -890,12 +835,7 @@ class Loot extends Entity {
                                     }
                                     var var64: Bool;
                                     if (!var62) {
-                                        var var495: LevelMap;
-                                        if (this._level == null) {
-                                            var495 = null;
-                                        } else {
-                                            var495 = this._level.map;
-                                        }
+                                        var var495: LevelMap = (this._level == null ? null : this._level.map);
                                         var var497: Int;
                                         var497 = cast(null, Int);
                                         var wid11: Int;
@@ -910,12 +850,7 @@ class Loot extends Entity {
                                             var var505: SpotFlags;
                                             var505 = var495.fastSpots[var500];
                                             if (var505 != null) {
-                                                var var509: Int;
-                                                if (var497 > 31) {
-                                                    var509 = var505.high;
-                                                } else {
-                                                    var509 = var505.low;
-                                                }
+                                                var var509: Int = (var497 > 31 ? var505.high : var505.low);
                                                 var64 = var509 & 1 << var497 != 0;
                                             } else {
                                                 var64 = false;
@@ -940,12 +875,7 @@ class Loot extends Entity {
                                 var var521: Int;
                                 var521 = var37 + 1;
                                 for (var522 in var169...var521) {
-                                    var var524: LevelMap;
-                                    if (this._level == null) {
-                                        var524 = null;
-                                    } else {
-                                        var524 = this._level.map;
-                                    }
+                                    var var524: LevelMap = (this._level == null ? null : this._level.map);
                                     var var560: LevelMap;
                                     var var566: Array<Int>;
                                     var var567: Int;
@@ -1027,12 +957,7 @@ class Loot extends Entity {
                                     }
                                     var var625: Bool;
                                     if (!var615) {
-                                        var var617: LevelMap;
-                                        if (this._level == null) {
-                                            var617 = null;
-                                        } else {
-                                            var617 = this._level.map;
-                                        }
+                                        var var617: LevelMap = (this._level == null ? null : this._level.map);
                                         var var619: Int;
                                         var619 = cast(null, Int);
                                         var wid14: Int;
@@ -1047,12 +972,7 @@ class Loot extends Entity {
                                             var var628: SpotFlags;
                                             var628 = var617.fastSpots[var622];
                                             if (var628 != null) {
-                                                var var632: Int;
-                                                if (var619 > 31) {
-                                                    var632 = var628.high;
-                                                } else {
-                                                    var632 = var628.low;
-                                                }
+                                                var var632: Int = (var619 > 31 ? var628.high : var628.low);
                                                 var625 = var632 & 1 << var619 != 0;
                                             } else {
                                                 var625 = false;
@@ -1085,12 +1005,7 @@ class Loot extends Entity {
                         var644 = var155;
                         var var645: Int;
                         var645 = var168;
-                        var var65: ((Int, Int) -> Bool);
-                        if (false) {
-                            var65 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var65 = this.isPositionEmpty;
-                        }
+                        var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var65(var133, var146) && var65(var155, var168)) {
                             var var649: Int;
                             var649 = var168 - var146;
@@ -1239,12 +1154,7 @@ class Loot extends Entity {
                 if (!is3 && !Std.is(m, en.active.EtheralDoorSocle)) {
                     var767 = false;
                 } else {
-                    var var747: LevelMap;
-                    if (this._level == null) {
-                        var747 = null;
-                    } else {
-                        var747 = this._level.map;
-                    }
+                    var var747: LevelMap = (this._level == null ? null : this._level.map);
                     var mCx3: Int;
                     mCx3 = m.cx;
                     var mCy3: Int;
@@ -1315,12 +1225,7 @@ class Loot extends Entity {
                         var830 = var814;
                         var var831: Int;
                         var831 = var827;
-                        var var833: LevelMap;
-                        if (this._level == null) {
-                            var833 = null;
-                        } else {
-                            var833 = this._level.map;
-                        }
+                        var var833: LevelMap = (this._level == null ? null : this._level.map);
                         var var869: LevelMap;
                         var var875: Array<Int>;
                         var var876: Int;
@@ -1402,12 +1307,7 @@ class Loot extends Entity {
                         }
                         var var934: Bool;
                         if (!var924) {
-                            var var926: LevelMap;
-                            if (this._level == null) {
-                                var926 = null;
-                            } else {
-                                var926 = this._level.map;
-                            }
+                            var var926: LevelMap = (this._level == null ? null : this._level.map);
                             var var928: Int;
                             var928 = cast(null, Int);
                             var wid18: Int;
@@ -1422,12 +1322,7 @@ class Loot extends Entity {
                                 var var937: SpotFlags;
                                 var937 = var926.fastSpots[var931];
                                 if (var937 != null) {
-                                    var var941: Int;
-                                    if (var928 > 31) {
-                                        var941 = var937.high;
-                                    } else {
-                                        var941 = var937.low;
-                                    }
+                                    var var941: Int = (var928 > 31 ? var937.high : var937.low);
                                     var934 = var941 & 1 << var928 != 0;
                                 } else {
                                     var934 = false;
@@ -1438,12 +1333,7 @@ class Loot extends Entity {
                         }
                         var var1061: Bool;
                         if (var934) {
-                            var var947: LevelMap;
-                            if (this._level == null) {
-                                var947 = null;
-                            } else {
-                                var947 = this._level.map;
-                            }
+                            var var947: LevelMap = (this._level == null ? null : this._level.map);
                             var var983: LevelMap;
                             var var989: Array<Int>;
                             var var990: Int;
@@ -1525,12 +1415,7 @@ class Loot extends Entity {
                             }
                             var var1048: Bool;
                             if (!var1038) {
-                                var var1040: LevelMap;
-                                if (this._level == null) {
-                                    var1040 = null;
-                                } else {
-                                    var1040 = this._level.map;
-                                }
+                                var var1040: LevelMap = (this._level == null ? null : this._level.map);
                                 var var1042: Int;
                                 var1042 = cast(null, Int);
                                 var wid21: Int;
@@ -1545,12 +1430,7 @@ class Loot extends Entity {
                                     var var1051: SpotFlags;
                                     var1051 = var1040.fastSpots[var1045];
                                     if (var1051 != null) {
-                                        var var1055: Int;
-                                        if (var1042 > 31) {
-                                            var1055 = var1051.high;
-                                        } else {
-                                            var1055 = var1051.low;
-                                        }
+                                        var var1055: Int = (var1042 > 31 ? var1051.high : var1051.low);
                                         var1048 = var1055 & 1 << var1042 != 0;
                                     } else {
                                         var1048 = false;
@@ -1610,12 +1490,7 @@ class Loot extends Entity {
                                 var var1088: Int;
                                 var1088 = var830 + 1;
                                 for (var1089 in var828...var1088) {
-                                    var var1091: LevelMap;
-                                    if (this._level == null) {
-                                        var1091 = null;
-                                    } else {
-                                        var1091 = this._level.map;
-                                    }
+                                    var var1091: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1127: LevelMap;
                                     var var1133: Array<Int>;
                                     var var1134: Int;
@@ -1697,12 +1572,7 @@ class Loot extends Entity {
                                     }
                                     var var1192: Bool;
                                     if (!var1182) {
-                                        var var1184: LevelMap;
-                                        if (this._level == null) {
-                                            var1184 = null;
-                                        } else {
-                                            var1184 = this._level.map;
-                                        }
+                                        var var1184: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1186: Int;
                                         var1186 = cast(null, Int);
                                         var wid24: Int;
@@ -1717,12 +1587,7 @@ class Loot extends Entity {
                                             var var1195: SpotFlags;
                                             var1195 = var1184.fastSpots[var1189];
                                             if (var1195 != null) {
-                                                var var1199: Int;
-                                                if (var1186 > 31) {
-                                                    var1199 = var1195.high;
-                                                } else {
-                                                    var1199 = var1195.low;
-                                                }
+                                                var var1199: Int = (var1186 > 31 ? var1195.high : var1195.low);
                                                 var1192 = var1199 & 1 << var1186 != 0;
                                             } else {
                                                 var1192 = false;
@@ -1747,12 +1612,7 @@ class Loot extends Entity {
                                 var var1211: Int;
                                 var1211 = var830 + 1;
                                 for (var1212 in var828...var1211) {
-                                    var var1214: LevelMap;
-                                    if (this._level == null) {
-                                        var1214 = null;
-                                    } else {
-                                        var1214 = this._level.map;
-                                    }
+                                    var var1214: LevelMap = (this._level == null ? null : this._level.map);
                                     var var1250: LevelMap;
                                     var var1256: Array<Int>;
                                     var var1257: Int;
@@ -1834,12 +1694,7 @@ class Loot extends Entity {
                                     }
                                     var var1315: Bool;
                                     if (!var1305) {
-                                        var var1307: LevelMap;
-                                        if (this._level == null) {
-                                            var1307 = null;
-                                        } else {
-                                            var1307 = this._level.map;
-                                        }
+                                        var var1307: LevelMap = (this._level == null ? null : this._level.map);
                                         var var1309: Int;
                                         var1309 = cast(null, Int);
                                         var wid27: Int;
@@ -1854,12 +1709,7 @@ class Loot extends Entity {
                                             var var1318: SpotFlags;
                                             var1318 = var1307.fastSpots[var1312];
                                             if (var1318 != null) {
-                                                var var1322: Int;
-                                                if (var1309 > 31) {
-                                                    var1322 = var1318.high;
-                                                } else {
-                                                    var1322 = var1318.low;
-                                                }
+                                                var var1322: Int = (var1309 > 31 ? var1318.high : var1318.low);
                                                 var1315 = var1322 & 1 << var1309 != 0;
                                             } else {
                                                 var1315 = false;
@@ -1892,12 +1742,7 @@ class Loot extends Entity {
                         var1334 = var814;
                         var var1335: Int;
                         var1335 = var827;
-                        var var1336: ((Int, Int) -> Bool);
-                        if (false) {
-                            var1336 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var1336 = this.isPositionEmpty;
-                        }
+                        var var1336: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var1336(var792, var805) && var1336(var814, var827)) {
                             var var1340: Int;
                             var1340 = var827 - var805;

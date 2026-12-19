@@ -204,23 +204,13 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                 lib3 = gSpr.lib;
                 var groupName2: String;
                 groupName2 = gSpr.groupName;
-                var var40: LibGroup;
-                if (groupName2 == null) {
-                    var40 = lib3.currentGroup;
-                } else {
-                    var40 = lib3.groups.get(groupName2);
-                }
+                var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 gSpr.group = var40;
                 var lib2: SpriteLib;
                 lib2 = gSpr.lib;
                 var groupName3: String;
                 groupName3 = gSpr.groupName;
-                var var188: LibGroup;
-                if (groupName3 == null) {
-                    var188 = lib2.currentGroup;
-                } else {
-                    var188 = lib2.groups.get(groupName3);
-                }
+                var var188: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 if (var188 == null) {
                     var44 = null;
                 } else {
@@ -1114,51 +1104,26 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var279: pr.Level = this.hero._level;
             var var283: Int = this.hero.cx + -2;
             var groundY: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
-            var var303: Float;
-            if (cast(null, Bool)) {
-                var303 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
-            } else {
-                var303 = 0.8 + Math.random() * 0.19999999999999996;
-            }
+            var var303: Float = (cast(null, Bool) ? (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.19999999999999996);
             var hero5: en.Hero = this.hero;
             var brutalityTier3: Int = hero5.brutalityTier;
             var survivalTier3: Int = hero5.survivalTier;
             var tacticTier3: Int = hero5.tacticTier;
-            var var60: Int;
-            if (tacticTier3 < survivalTier3) {
-                var60 = survivalTier3;
-            } else {
-                var60 = tacticTier3;
-            }
+            var var60: Int = (tacticTier3 < survivalTier3 ? survivalTier3 : tacticTier3);
             var var314: Float = var303 * cast(inf1.props.aoeDuration, Float);
             var propsDuration: Float = cast(inf1.props.duration, Float);
             var propsDps: Null<Int> = inf1.props.dps;
-            var var65: Int;
-            if (var60 < brutalityTier3) {
-                var65 = brutalityTier3;
-            } else {
-                var65 = var60;
-            }
+            var var65: Int = (var60 < brutalityTier3 ? brutalityTier3 : var60);
             var279.addAreaAffectS(var283, groundY, var314, 90, propsDuration, Const.scaleHeroValueToTier(propsDps, var65), null);
             var var321: pr.Level = this.hero._level;
             var var323: Int = this.hero.cx + -1;
             var groundY2: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
-            var var345: Float;
-            if (cast(null, Bool)) {
-                var345 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
-            } else {
-                var345 = 0.8 + Math.random() * 0.19999999999999996;
-            }
+            var var345: Float = (cast(null, Bool) ? (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.19999999999999996);
             var hero6: en.Hero = this.hero;
             var brutalityTier4: Int = hero6.brutalityTier;
             var survivalTier4: Int = hero6.survivalTier;
             var tacticTier4: Int = hero6.tacticTier;
-            var var69: Int;
-            if (tacticTier4 < survivalTier4) {
-                var69 = survivalTier4;
-            } else {
-                var69 = tacticTier4;
-            }
+            var var69: Int = (tacticTier4 < survivalTier4 ? survivalTier4 : tacticTier4);
             var var356: Float = var345 * cast(inf1.props.aoeDuration, Float);
             var propsDuration2: Float = cast(inf1.props.duration, Float);
             var propsDps2: Null<Int> = inf1.props.dps;
@@ -1171,31 +1136,16 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var363: pr.Level = this.hero._level;
             var heroCx: Int = this.hero.cx;
             var groundY3: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
-            var var385: Float;
-            if (cast(null, Bool)) {
-                var385 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
-            } else {
-                var385 = 0.8 + Math.random() * 0.19999999999999996;
-            }
+            var var385: Float = (cast(null, Bool) ? (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.19999999999999996);
             var hero7: en.Hero = this.hero;
             var brutalityTier5: Int = hero7.brutalityTier;
             var survivalTier5: Int = hero7.survivalTier;
             var tacticTier5: Int = hero7.tacticTier;
-            var var78: Int;
-            if (tacticTier5 < survivalTier5) {
-                var78 = survivalTier5;
-            } else {
-                var78 = tacticTier5;
-            }
+            var var78: Int = (tacticTier5 < survivalTier5 ? survivalTier5 : tacticTier5);
             var var396: Float = var385 * cast(inf1.props.aoeDuration, Float);
             var propsDuration3: Float = cast(inf1.props.duration, Float);
             var propsDps3: Null<Int> = inf1.props.dps;
-            var var83: Int;
-            if (var78 < brutalityTier5) {
-                var83 = brutalityTier5;
-            } else {
-                var83 = var78;
-            }
+            var var83: Int = (var78 < brutalityTier5 ? brutalityTier5 : var78);
             var363.addAreaAffectS(heroCx, groundY3, var396, 90, propsDuration3, Const.scaleHeroValueToTier(propsDps3, var83), null);
             var var403: pr.Level = this.hero._level;
             var var405: Int = this.hero.cx + 1;
@@ -1209,21 +1159,11 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier6: Int = hero8.brutalityTier;
             var survivalTier6: Int = hero8.survivalTier;
             var tacticTier6: Int = hero8.tacticTier;
-            var var87: Int;
-            if (tacticTier6 < survivalTier6) {
-                var87 = survivalTier6;
-            } else {
-                var87 = tacticTier6;
-            }
+            var var87: Int = (tacticTier6 < survivalTier6 ? survivalTier6 : tacticTier6);
             var var438: Float = var427 * cast(inf1.props.aoeDuration, Float);
             var propsDuration4: Float = cast(inf1.props.duration, Float);
             var propsDps4: Null<Int> = inf1.props.dps;
-            var var92: Int;
-            if (var87 < brutalityTier6) {
-                var92 = brutalityTier6;
-            } else {
-                var92 = var87;
-            }
+            var var92: Int = (var87 < brutalityTier6 ? brutalityTier6 : var87);
             var403.addAreaAffectS(var405, groundY4, var438, 90, propsDuration4, Const.scaleHeroValueToTier(propsDps4, var92), null);
             var var445: pr.Level = this.hero._level;
             var var447: Int = this.hero.cx + 2;
@@ -1237,21 +1177,11 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier7: Int = hero9.brutalityTier;
             var survivalTier7: Int = hero9.survivalTier;
             var tacticTier7: Int = hero9.tacticTier;
-            var var95: Int;
-            if (tacticTier7 < survivalTier7) {
-                var95 = survivalTier7;
-            } else {
-                var95 = tacticTier7;
-            }
+            var var95: Int = (tacticTier7 < survivalTier7 ? survivalTier7 : tacticTier7);
             var var480: Float = var469 * cast(inf1.props.aoeDuration, Float);
             var propsDuration5: Float = cast(inf1.props.duration, Float);
             var propsDps5: Null<Int> = inf1.props.dps;
-            var var98: Int;
-            if (var95 < brutalityTier7) {
-                var98 = brutalityTier7;
-            } else {
-                var98 = var95;
-            }
+            var var98: Int = (var95 < brutalityTier7 ? brutalityTier7 : var95);
             var445.addAreaAffectS(var447, groundY5, var480, 90, propsDuration5, Const.scaleHeroValueToTier(propsDps5, var98), null);
         }
         if (this.hero.inventory.hasItem("P_Caltrops")) {
@@ -1261,24 +1191,14 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var map3: LevelMap = this.hero._level.map;
             var var506: Int = this.hero.cx - this.hero.dir;
             var heroCy2: Int = this.hero.cy;
-            var posx: Int;
-            if (var506 < 0 || var506 >= map3.wid || heroCy2 < 0 || heroCy2 >= map3.hei || map3.collisions[var506 + heroCy2 * map3.wid] & 1 != 0) {
-                posx = this.hero.cx;
-            } else {
-                posx = this.hero.cx - this.hero.dir;
-            }
+            var posx: Int = (var506 < 0 || var506 >= map3.wid || heroCy2 < 0 || heroCy2 >= map3.hei || map3.collisions[var506 + heroCy2 * map3.wid] & 1 != 0 ? this.hero.cx : this.hero.cx - this.hero.dir);
             (new en.Caltrop(this.hero, posx, this.hero.cy, info.props.power, cast(info.props.duration, Float), cast(info.props.power2, Int))).init();
             for (i in 1...cast(count, Int)) {
                 this.hero.delayer.addS(null, () -> {
-        var posx: Int;
         var map2: LevelMap = this.hero._level.map;
         var var27: Int = this.hero.cx - this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        if (var27 < 0 || var27 >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[var27 + heroCy * map2.wid] & 1 != 0) {
-            posx = this.hero.cx;
-        } else {
-            posx = this.hero.cx - this.hero.dir;
-        }
+        var posx: Int = (var27 < 0 || var27 >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[var27 + heroCy * map2.wid] & 1 != 0 ? this.hero.cx : this.hero.cx - this.hero.dir);
         (new en.Caltrop(this.hero, posx, this.hero.cy, info.props.power, cast(info.props.duration, Float), cast(info.props.power2, Int))).init();
         return;
     }, delay * i);
@@ -1445,12 +1365,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                     if (var62 != String) {
                                         var264 = 0.0;
                                     } else {
-                                        var var70: String;
-                                        if (propsDuration == null) {
-                                            var70 = null;
-                                        } else {
-                                            var70 = Std.string(propsDuration);
-                                        }
+                                        var var70: String = (propsDuration == null ? null : Std.string(propsDuration));
                                         var264 = cast(Std.parseInt("0x" + var70.substr(1, 999)), Int);
                                     }
                                 } else {

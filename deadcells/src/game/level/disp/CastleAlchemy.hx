@@ -561,12 +561,7 @@ class CastleAlchemy extends Castle {
             if (var117 == null || 0 < 0 || !levelSlib.groups.exists(var117) || (levelSlib.groups.get(var117) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + var117;
             }
-            var var124: LibGroup;
-            if (var117 == null) {
-                var124 = levelSlib.currentGroup;
-            } else {
-                var124 = levelSlib.groups.get(var117);
-            }
+            var var124: LibGroup = (var117 == null ? levelSlib.currentGroup : levelSlib.groups.get(var117));
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)(var124.frames.length);
             var px: Int = posX * 24;
             tile = this.level.slib.getTile('${tileName.toLowerCase()}$_postFix', frame, 0.0, 1.0, null);

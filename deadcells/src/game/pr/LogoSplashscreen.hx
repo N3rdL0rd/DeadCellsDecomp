@@ -52,18 +52,8 @@ class LogoSplashscreen extends Process {
 
     public override function onResize(): Void {
         super.onResize();
-        var processHeight: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            processHeight = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            processHeight = hxd.Window.getInstance().get_height();
-        }
-        var processWidth: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            processWidth = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            processWidth = hxd.Window.getInstance().get_width();
-        }
+        var processHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var logoMT2: h2d.Bitmap = this.logoMT;
         var var24: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
         logoMT2.posChanged = true;

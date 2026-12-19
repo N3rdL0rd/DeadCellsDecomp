@@ -46,24 +46,14 @@ class CeilTurret extends en.active.Turret {
             if (!dh.all[var77].out) {
                 var item2: h2d.col.IPoint;
                 item2 = dh.all[var77].item;
-                var var23: LevelMap;
-                if (this._level == null) {
-                    var23 = null;
-                } else {
-                    var23 = this._level.map;
-                }
+                var var23: LevelMap = (this._level == null ? null : this._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var88: Int;
                 var88 = item2.y - 1;
                 var var120: Bool;
                 if (x2 < 0 || x2 >= var23.wid || var88 < 0 || var88 >= var23.hei || var23.collisions[x2 + var88 * var23.wid] & 1 != 0) {
-                    var var28: LevelMap;
-                    if (this._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = this._level.map;
-                    }
+                    var var28: LevelMap = (this._level == null ? null : this._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -74,12 +64,7 @@ class CeilTurret extends en.active.Turret {
                 }
                 var var35: Bool;
                 if (var120) {
-                    var var122: LevelMap;
-                    if (this._level == null) {
-                        var122 = null;
-                    } else {
-                        var122 = this._level.map;
-                    }
+                    var var122: LevelMap = (this._level == null ? null : this._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var127: Int;
@@ -146,20 +131,10 @@ class CeilTurret extends en.active.Turret {
         var dhElementsCount5: Int = dh.elementsCount;
         for (var233 in 0...dhElementsCount5) {
             if (!dh.all[var233].out) {
-                var var241: LevelMap;
-                if (this._level == null) {
-                    var241 = null;
-                } else {
-                    var241 = this._level.map;
-                }
+                var var241: LevelMap = (this._level == null ? null : this._level.map);
                 var var283: Bool;
                 if (!(cx - 1 < 0 || cx - 1 >= var241.wid || cy < 0 || cy >= var241.hei || var241.collisions[cx - 1 + cy * var241.wid] & 1 != 0)) {
-                    var var263: LevelMap;
-                    if (this._level == null) {
-                        var263 = null;
-                    } else {
-                        var263 = this._level.map;
-                    }
+                    var var263: LevelMap = (this._level == null ? null : this._level.map);
                     var283 = cx + 1 < 0 || cx + 1 >= var263.wid || cy < 0 || cy >= var263.hei || var263.collisions[cx + 1 + cy * var263.wid] & 1 != 0;
                 } else {
                     var283 = true;
@@ -694,26 +669,11 @@ class CeilTurret extends en.active.Turret {
         i = 0;
         var w: Int = 15;
         for (e in this.balloons) {
-            var r: Float;
-            if (this.balloons.length == 1) {
-                r = 0.5;
-            } else {
-                r = i / (this.balloons.length - 1);
-            }
+            var r: Float = (this.balloons.length == 1 ? 0.5 : i / (this.balloons.length - 1));
             e.posChanged = true;
-            var var161: Float;
-            if (this.spr != null) {
-                var161 = this.spr.x;
-            } else {
-                var161 = (this.cx + this.xr) * 24.0;
-            }
+            var var161: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             e.x = var161 - w * 0.5 + w * r;
-            var var175: Float;
-            if (this.spr != null) {
-                var175 = this.spr.y;
-            } else {
-                var175 = (this.cy + this.yr) * 24.0;
-            }
+            var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var184: Float;
             var184 = Math.cos(i);
             e.posChanged = true;
@@ -1116,12 +1076,7 @@ class CeilTurret extends en.active.Turret {
         if (!this.snapped && !this.floating) {
             var var46: Bool;
             if (this.target == null) {
-                var var4: LevelMap;
-                if (this._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = this._level.map;
-                }
+                var var4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var33: Int;
@@ -1139,12 +1094,7 @@ class CeilTurret extends en.active.Turret {
             }
             var var17: Bool;
             if (!this.snapped && this.target == null && this.dy < 0.0) {
-                var var64: LevelMap;
-                if (this._level == null) {
-                    var64 = null;
-                } else {
-                    var64 = this._level.map;
-                }
+                var var64: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var69: Int;
@@ -1175,12 +1125,7 @@ class CeilTurret extends en.active.Turret {
         }
         var var214: Bool;
         if (this.snapped && this.target != null) {
-            var var189: LevelMap;
-            if (this._level == null) {
-                var189 = null;
-            } else {
-                var189 = this._level.map;
-            }
+            var var189: LevelMap = (this._level == null ? null : this._level.map);
             var targetCx: Int = this.target.cx;
             var var196: Int = this.target.cy - 1;
             var214 = !(targetCx < 0 || targetCx >= var189.wid || var196 < 0 || var196 >= var189.hei || var189.collisions[targetCx + var196 * var189.wid] & 1 != 0);
@@ -1332,12 +1277,7 @@ class CeilTurret extends en.active.Turret {
     }
 
     public static function __anon_21598(pts: __ClosureCtx_8264, marks: Int, this_: Int): Void {
-        var var4: LevelMap;
-        if ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level == null) {
-            var4 = null;
-        } else {
-            var4 = (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map;
-        }
+        var var4: LevelMap = ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
         if (marks < 0 || marks >= var4.wid || this_ < 0 || this_ >= var4.hei || var4.collisions[marks + this_ * var4.wid] & 1 != 0) {
             if ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level != null) {

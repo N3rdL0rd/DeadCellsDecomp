@@ -169,20 +169,10 @@ class HomunculusFlush extends en.Deco {
         super.postUpdate();
         var front2: HSprite = this.front;
         front2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         front2.x = var4;
         front2.posChanged = true;
-        var var15: Float;
-        if (this.spr != null) {
-            var15 = this.spr.y;
-        } else {
-            var15 = (this.cy + this.yr) * 24.0;
-        }
+        var var15: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         front2.y = var15;
     }
 
@@ -195,44 +185,24 @@ class HomunculusFlush extends en.Deco {
                 if (e._level == null) {
                     var47 = -1;
                 } else {
-                    var var13: LevelMap;
-                    if (e._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = e._level.map;
-                    }
+                    var var13: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var56: Int;
-                    if (eCx >= 0 && eCx < var13.wid && eCy >= 0 && eCy < var13.hei) {
-                        var56 = var13.cellToRoom[eCx + eCy * var13.wid];
-                    } else {
-                        var56 = -1;
-                    }
+                    var var56: Int = (eCx >= 0 && eCx < var13.wid && eCy >= 0 && eCy < var13.hei ? var13.cellToRoom[eCx + eCy * var13.wid] : -1);
                     var47 = var56;
                 }
                 var var61: Int;
                 if (this._level == null) {
                     var61 = -1;
                 } else {
-                    var var63: LevelMap;
-                    if (this._level == null) {
-                        var63 = null;
-                    } else {
-                        var63 = this._level.map;
-                    }
+                    var var63: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var75: Int;
-                    if (cx2 >= 0 && cx2 < var63.wid && cy2 >= 0 && cy2 < var63.hei) {
-                        var75 = var63.cellToRoom[cx2 + cy2 * var63.wid];
-                    } else {
-                        var75 = -1;
-                    }
+                    var var75: Int = (cx2 >= 0 && cx2 < var63.wid && cy2 >= 0 && cy2 < var63.hei ? var63.cellToRoom[cx2 + cy2 * var63.wid] : -1);
                     var61 = var75;
                 }
                 var21 = var47 == var61;
@@ -251,44 +221,24 @@ class HomunculusFlush extends en.Deco {
             if (e1._level == null) {
                 var110 = -1;
             } else {
-                var var112: LevelMap;
-                if (e1._level == null) {
-                    var112 = null;
-                } else {
-                    var112 = e1._level.map;
-                }
+                var var112: LevelMap = (e1._level == null ? null : e1._level.map);
                 var e1Cx: Int;
                 e1Cx = e1.cx;
                 var e1Cy: Int;
                 e1Cy = e1.cy;
-                var var125: Int;
-                if (e1Cx >= 0 && e1Cx < var112.wid && e1Cy >= 0 && e1Cy < var112.hei) {
-                    var125 = var112.cellToRoom[e1Cx + e1Cy * var112.wid];
-                } else {
-                    var125 = -1;
-                }
+                var var125: Int = (e1Cx >= 0 && e1Cx < var112.wid && e1Cy >= 0 && e1Cy < var112.hei ? var112.cellToRoom[e1Cx + e1Cy * var112.wid] : -1);
                 var110 = var125;
             }
             var var131: Int;
             if (this._level == null) {
                 var131 = -1;
             } else {
-                var var133: LevelMap;
-                if (this._level == null) {
-                    var133 = null;
-                } else {
-                    var133 = this._level.map;
-                }
+                var var133: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var cy3: Int;
                 cy3 = this.cy;
-                var var146: Int;
-                if (cx3 >= 0 && cx3 < var133.wid && cy3 >= 0 && cy3 < var133.hei) {
-                    var146 = var133.cellToRoom[cx3 + cy3 * var133.wid];
-                } else {
-                    var146 = -1;
-                }
+                var var146: Int = (cx3 >= 0 && cx3 < var133.wid && cy3 >= 0 && cy3 < var133.hei ? var133.cellToRoom[cx3 + cy3 * var133.wid] : -1);
                 var131 = var146;
             }
             if (var110 == var131) {

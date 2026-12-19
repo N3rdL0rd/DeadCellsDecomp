@@ -25,22 +25,12 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function get_globalUiX(): Float {
-        var var1: Float;
-        if (this.spr != null) {
-            var1 = this.spr.x;
-        } else {
-            var1 = (this.cx + this.xr) * 24.0;
-        }
+        var var1: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         return (var1 + this.tipOffX) * this._level.scroller.scaleX + this._level.scroller.x;
     }
 
     public override function get_globalUiY(): Float {
-        var var1: Float;
-        if (this.spr != null) {
-            var1 = this.spr.y;
-        } else {
-            var1 = (this.cy + this.yr) * 24.0;
-        }
+        var var1: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         return (var1 + this.tipOffY) * this._level.scroller.scaleY + this._level.scroller.y;
     }
 
@@ -60,12 +50,7 @@ class DookuCastleExit extends en.inter.Exit {
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
             var var67: Null<Int> = 0;
-            var var71: Null<Float>;
-            if (this.dir > 0) {
-                var71 = cast 1;
-            } else {
-                var71 = cast 0;
-            }
+            var var71: Null<Float> = (this.dir > 0 ? cast 1 : cast 0);
             var var75: Null<Float> = 1.0;
             if (var75 == null) {
                 var75 = 0.0;
@@ -87,12 +72,7 @@ class DookuCastleExit extends en.inter.Exit {
             gaddPivot.isUndefined = false;
             gadd.updateTile();
             gadd.scaleX = this.dir;
-            var px: Int;
-            if (this.dir > 0) {
-                px = this._level.map.viewportRect.xMax * 24;
-            } else {
-                px = this._level.map.viewportRect.xMin * 24;
-            }
+            var px: Int = (this.dir > 0 ? this._level.map.viewportRect.xMax * 24 : this._level.map.viewportRect.xMin * 24);
             gadd.x = px;
             gadd.y = (this.cy + this.yr) * 24.0;
             var destColor3: Int = cast(this.destColor, Int);
@@ -118,19 +98,9 @@ class DookuCastleExit extends en.inter.Exit {
     public override function canBeActivated(by: en.Hero): Bool {
         var var19: Bool;
         if (by._level != null) {
-            var var3: LevelMap;
-            if (by._level == null) {
-                var3 = null;
-            } else {
-                var3 = by._level.map;
-            }
+            var var3: LevelMap = (by._level == null ? null : by._level.map);
             if (var3 != null) {
-                var var25: LevelMap;
-                if (by._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = by._level.map;
-                }
+                var var25: LevelMap = (by._level == null ? null : by._level.map);
                 var byCx: Int;
                 byCx = by.cx;
                 var var27: Int;
@@ -141,12 +111,7 @@ class DookuCastleExit extends en.inter.Exit {
                 if (byCx < 0 || byCx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[byCx + var27 * var25.wid] & 1 != 0) {
                     var byYr: Float;
                     byYr = by.yr;
-                    var var9: LevelMap;
-                    if (by._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = by._level.map;
-                    }
+                    var var9: LevelMap = (by._level == null ? null : by._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                     if (byYr >= groundYr && by.dy == 0.0) {

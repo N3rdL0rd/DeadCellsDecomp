@@ -58,27 +58,12 @@ class CloseCombatBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var32: LibGroup;
-            if (groupName2 == null) {
-                var32 = lib3.currentGroup;
-            } else {
-                var32 = lib3.groups.get(groupName2);
-            }
+            var var32: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var32;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var89: LibGroup;
-            if (groupName3 == null) {
-                var89 = lib2.currentGroup;
-            } else {
-                var89 = lib2.groups.get(groupName3);
-            }
-            var var37: FrameData;
-            if (var89 == null) {
-                var37 = null;
-            } else {
-                var37 = var89.frames[0];
-            }
+            var var89: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var37: FrameData = (var89 == null ? null : var89.frames[0]);
             bSpr.frameData = var37;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

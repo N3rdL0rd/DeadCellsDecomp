@@ -118,27 +118,12 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
-                var var186: LibGroup;
-                if (groupName2 == null) {
-                    var186 = lib4.currentGroup;
-                } else {
-                    var186 = lib4.groups.get(groupName2);
-                }
+                var var186: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
                 bSpr.group = var186;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
-                var var190: LibGroup;
-                if (groupName3 == null) {
-                    var190 = lib3.currentGroup;
-                } else {
-                    var190 = lib3.groups.get(groupName3);
-                }
-                var var63: FrameData;
-                if (var190 == null) {
-                    var63 = null;
-                } else {
-                    var63 = var190.frames[var160];
-                }
+                var var190: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+                var var63: FrameData = (var190 == null ? null : var190.frames[var160]);
                 bSpr.frameData = var63;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}($var160)';

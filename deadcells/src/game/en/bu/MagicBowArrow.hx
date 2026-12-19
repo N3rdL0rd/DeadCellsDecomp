@@ -58,12 +58,7 @@ class MagicBowArrow extends en.Bullet {
             if (this.target != null && this.target.life > 0) {
                 var target2: Entity;
                 target2 = this.target;
-                var targetAng: Float;
-                if (target2 == null) {
-                    targetAng = 0.0;
-                } else {
-                    targetAng = Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                }
+                var targetAng: Float = (target2 == null ? 0.0 : Math.atan2((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target2.cx + target2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                 var diffAng: Float;
                 diffAng = (en.bu.MagicBowArrow.mod(targetAng - this.currAng + Math.PI, 2.0 * Math.PI) - Math.PI) / 1.9;
                 if (this.homingAngleThreshold < diffAng) {
@@ -121,12 +116,7 @@ class MagicBowArrow extends en.Bullet {
                 if (!Std.is(entity, en.inter.Door) && !Std.is(entity, en.active.EtheralDoorSocle)) {
                     var19 = false;
                 } else {
-                    var var17: LevelMap;
-                    if (this._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = this._level.map;
-                    }
+                    var var17: LevelMap = (this._level == null ? null : this._level.map);
                     var entityCx: Int;
                     entityCx = entity.cx;
                     var entityCy: Int;
@@ -198,12 +188,7 @@ class MagicBowArrow extends en.Bullet {
                         var36 = var127;
                         var var37: Int;
                         var37 = var138;
-                        var var141: LevelMap;
-                        if (this._level == null) {
-                            var141 = null;
-                        } else {
-                            var141 = this._level.map;
-                        }
+                        var var141: LevelMap = (this._level == null ? null : this._level.map);
                         var var22: LevelMap;
                         var var43: Bool;
                         if (var107 >= 0 && var107 < var141.wid && var118 >= 0 && var118 < var141.hei) {
@@ -273,12 +258,7 @@ class MagicBowArrow extends en.Bullet {
                         }
                         var var45: Bool;
                         if (!var43) {
-                            var var227: LevelMap;
-                            if (this._level == null) {
-                                var227 = null;
-                            } else {
-                                var227 = this._level.map;
-                            }
+                            var var227: LevelMap = (this._level == null ? null : this._level.map);
                             var var229: Int;
                             var229 = cast(null, Int);
                             var wid6: Int;
@@ -293,12 +273,7 @@ class MagicBowArrow extends en.Bullet {
                                 var var46: SpotFlags;
                                 var46 = var227.fastSpots[var232];
                                 if (var46 != null) {
-                                    var var239: Int;
-                                    if (var229 > 31) {
-                                        var239 = var46.high;
-                                    } else {
-                                        var239 = var46.low;
-                                    }
+                                    var var239: Int = (var229 > 31 ? var46.high : var46.low);
                                     var45 = var239 & 1 << var229 != 0;
                                 } else {
                                     var45 = false;
@@ -309,12 +284,7 @@ class MagicBowArrow extends en.Bullet {
                         }
                         var var355: Bool;
                         if (var45) {
-                            var var245: LevelMap;
-                            if (this._level == null) {
-                                var245 = null;
-                            } else {
-                                var245 = this._level.map;
-                            }
+                            var var245: LevelMap = (this._level == null ? null : this._level.map);
                             var var41: LevelMap;
                             var var47: Bool;
                             if (var127 >= 0 && var127 < var245.wid && var138 >= 0 && var138 < var245.hei) {
@@ -384,12 +354,7 @@ class MagicBowArrow extends en.Bullet {
                             }
                             var var48: Bool;
                             if (!var47) {
-                                var var336: LevelMap;
-                                if (this._level == null) {
-                                    var336 = null;
-                                } else {
-                                    var336 = this._level.map;
-                                }
+                                var var336: LevelMap = (this._level == null ? null : this._level.map);
                                 var var338: Int;
                                 var338 = cast(null, Int);
                                 var wid9: Int;
@@ -404,12 +369,7 @@ class MagicBowArrow extends en.Bullet {
                                     var var346: SpotFlags;
                                     var346 = var336.fastSpots[var341];
                                     if (var346 != null) {
-                                        var var350: Int;
-                                        if (var338 > 31) {
-                                            var350 = var346.high;
-                                        } else {
-                                            var350 = var346.low;
-                                        }
+                                        var var350: Int = (var338 > 31 ? var346.high : var346.low);
                                         var48 = var350 & 1 << var338 != 0;
                                     } else {
                                         var48 = false;
@@ -469,12 +429,7 @@ class MagicBowArrow extends en.Bullet {
                                 var var55: Int;
                                 var55 = var36 + 1;
                                 for (var376 in var139...var55) {
-                                    var var378: LevelMap;
-                                    if (this._level == null) {
-                                        var378 = null;
-                                    } else {
-                                        var378 = this._level.map;
-                                    }
+                                    var var378: LevelMap = (this._level == null ? null : this._level.map);
                                     var var411: LevelMap;
                                     var var61: Bool;
                                     if (var52 >= 0 && var52 < var378.wid && var376 >= 0 && var376 < var378.hei) {
@@ -544,12 +499,7 @@ class MagicBowArrow extends en.Bullet {
                                     }
                                     var var63: Bool;
                                     if (!var61) {
-                                        var var465: LevelMap;
-                                        if (this._level == null) {
-                                            var465 = null;
-                                        } else {
-                                            var465 = this._level.map;
-                                        }
+                                        var var465: LevelMap = (this._level == null ? null : this._level.map);
                                         var var467: Int;
                                         var467 = cast(null, Int);
                                         var wid11: Int;
@@ -564,12 +514,7 @@ class MagicBowArrow extends en.Bullet {
                                             var var475: SpotFlags;
                                             var475 = var465.fastSpots[var470];
                                             if (var475 != null) {
-                                                var var479: Int;
-                                                if (var467 > 31) {
-                                                    var479 = var475.high;
-                                                } else {
-                                                    var479 = var475.low;
-                                                }
+                                                var var479: Int = (var467 > 31 ? var475.high : var475.low);
                                                 var63 = var479 & 1 << var467 != 0;
                                             } else {
                                                 var63 = false;
@@ -594,12 +539,7 @@ class MagicBowArrow extends en.Bullet {
                                 var var491: Int;
                                 var491 = var36 + 1;
                                 for (var492 in var139...var491) {
-                                    var var494: LevelMap;
-                                    if (this._level == null) {
-                                        var494 = null;
-                                    } else {
-                                        var494 = this._level.map;
-                                    }
+                                    var var494: LevelMap = (this._level == null ? null : this._level.map);
                                     var var530: LevelMap;
                                     var var585: Bool;
                                     if (var492 >= 0 && var492 < var494.wid && var52 >= 0 && var52 < var494.hei) {
@@ -669,12 +609,7 @@ class MagicBowArrow extends en.Bullet {
                                     }
                                     var var595: Bool;
                                     if (!var585) {
-                                        var var587: LevelMap;
-                                        if (this._level == null) {
-                                            var587 = null;
-                                        } else {
-                                            var587 = this._level.map;
-                                        }
+                                        var var587: LevelMap = (this._level == null ? null : this._level.map);
                                         var var589: Int;
                                         var589 = cast(null, Int);
                                         var wid14: Int;
@@ -689,12 +624,7 @@ class MagicBowArrow extends en.Bullet {
                                             var var598: SpotFlags;
                                             var598 = var587.fastSpots[var592];
                                             if (var598 != null) {
-                                                var var602: Int;
-                                                if (var589 > 31) {
-                                                    var602 = var598.high;
-                                                } else {
-                                                    var602 = var598.low;
-                                                }
+                                                var var602: Int = (var589 > 31 ? var598.high : var598.low);
                                                 var595 = var602 & 1 << var589 != 0;
                                             } else {
                                                 var595 = false;
@@ -727,12 +657,7 @@ class MagicBowArrow extends en.Bullet {
                         var614 = var127;
                         var var615: Int;
                         var615 = var138;
-                        var var64: ((Int, Int) -> Bool);
-                        if (false) {
-                            var64 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var64 = this.isPositionEmpty;
-                        }
+                        var var64: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                         if (var64(var107, var118) && var64(var127, var138)) {
                             var var619: Int;
                             var619 = var138 - var118;

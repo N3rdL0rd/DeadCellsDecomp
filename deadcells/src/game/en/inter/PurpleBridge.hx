@@ -30,19 +30,9 @@ class PurpleBridge extends en.Interactive {
         this.hasGravity = false;
         this.onScreenPadding = 480;
         this.triggerability = Triggerability.Always;
-        var var16: User;
-        if (this._level == null) {
-            var16 = null;
-        } else {
-            var16 = this._level.game.user;
-        }
+        var var16: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var16.story;
-        var var18: Null<Int>;
-        if (story2.counters.exists("activatedGardenBridge")) {
-            var18 = story2.counters.get("activatedGardenBridge");
-        } else {
-            var18 = 0;
-        }
+        var var18: Null<Int> = (story2.counters.exists("activatedGardenBridge") ? story2.counters.get("activatedGardenBridge") : 0);
         this.isBridgeUp = var18 != 1;
         this.detectGap();
         this.setBridgeCollisions();
@@ -50,12 +40,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var24 = null;
         } else {
-            var var25: LevelMap;
-            if (this._level == null) {
-                var25 = null;
-            } else {
-                var25 = this._level.map;
-            }
+            var var25: LevelMap = (this._level == null ? null : this._level.map);
             var24 = var25.getRoomAt(this.cx, this.cy);
         }
         var leverMarker: Marker = var24.getMarker("CustomSpot", "bridgeLever", false);
@@ -64,12 +49,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var44 = null;
         } else {
-            var var46: LevelMap;
-            if (this._level == null) {
-                var46 = null;
-            } else {
-                var46 = this._level.map;
-            }
+            var var46: LevelMap = (this._level == null ? null : this._level.map);
             var44 = var46.getRoomAt(this.cx, this.cy);
         }
         var var52: Int = var44.x + leverMarker.cx;
@@ -77,12 +57,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var54 = null;
         } else {
-            var var56: LevelMap;
-            if (this._level == null) {
-                var56 = null;
-            } else {
-                var56 = this._level.map;
-            }
+            var var56: LevelMap = (this._level == null ? null : this._level.map);
             var54 = var56.getRoomAt(this.cx, this.cy);
         }
         (new BridgeLever(var43, var52, var54.y + leverMarker.cy)).init();
@@ -94,12 +69,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var3 = null;
         } else {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             var3 = var5.getRoomAt(this.cx, this.cy);
         }
         var chainEndPointMarker: Marker = var3.getMarker("CustomSpot", "chainEndPoint", false);
@@ -107,12 +77,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var28 = null;
         } else {
-            var var30: LevelMap;
-            if (this._level == null) {
-                var30 = null;
-            } else {
-                var30 = this._level.map;
-            }
+            var var30: LevelMap = (this._level == null ? null : this._level.map);
             var28 = var30.getRoomAt(this.cx, this.cy);
         }
         var var6: Int = var28.x + chainEndPointMarker.cx;
@@ -120,12 +85,7 @@ class PurpleBridge extends en.Interactive {
         if (this._level == null) {
             var35 = null;
         } else {
-            var var37: LevelMap;
-            if (this._level == null) {
-                var37 = null;
-            } else {
-                var37 = this._level.map;
-            }
+            var var37: LevelMap = (this._level == null ? null : this._level.map);
             var35 = var37.getRoomAt(this.cx, this.cy);
         }
         this.chainEndPoint = new tool.CPoint(var6, var35.y + chainEndPointMarker.cy);
@@ -329,12 +289,7 @@ class PurpleBridge extends en.Interactive {
         bridgeSpr5.scaleX = -this.dir;
         var bridgeSpr6: HSprite = this.bridgeSpr;
         bridgeSpr6.posChanged = true;
-        var var445: Float;
-        if (this.isBridgeUp) {
-            var445 = Math.PI / 2.0;
-        } else {
-            var445 = 0.0;
-        }
+        var var445: Float = (this.isBridgeUp ? Math.PI / 2.0 : 0.0);
         bridgeSpr6.rotation = var445;
         this.mechaSpr = ([] : Array<HSprite>);
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_A_back", 0, null));

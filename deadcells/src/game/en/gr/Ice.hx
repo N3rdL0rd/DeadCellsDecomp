@@ -31,19 +31,9 @@ class Ice extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var29: Float = var4 + this.radius * this.dir;
-        var var32: Float;
-        if (this.spr != null) {
-            var32 = this.spr.y;
-        } else {
-            var32 = (this.cy + this.yr) * 24.0;
-        }
+        var var32: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         fx2.sparkBomb(var29, var32 - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
@@ -252,17 +242,12 @@ class Ice extends en.gr.GrenadeSkill {
             var146 = cast 1;
         }
         Bresenham.iterateDisc(cx2, cy2, Std.int(commonPropsExplosionRange2 * cast(var146, Float)), function(x: Int, y: Int) {
-        var var4: LevelMap;
         var dataItem2: LevelMap;
         var var61: Bool;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var23: String = "";
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.map;
-        }
+        var var4: LevelMap = (this._level == null ? null : this._level.map);
         if (x < 0 || x >= var4.wid || y + 1 < 0 || y + 1 >= var4.hei || var4.collisions[x + (y + 1) * var4.wid] & 1 != 0) {
             if (this._level == null) {
                 dataItem2 = null;

@@ -347,12 +347,7 @@ class ChainSegment {
         if (group == null || 0 < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + group;
         }
-        var var39: LibGroup;
-        if (group == null) {
-            var39 = lib.currentGroup;
-        } else {
-            var39 = lib.groups.get(group);
-        }
+        var var39: LibGroup = (group == null ? lib.currentGroup : lib.groups.get(group));
         var var22: ((Int) -> Int) = (null == null ? Std.random : null);
         var var15: Int = var39.frames.length;
         var15 = var22(var15);
@@ -428,18 +423,8 @@ class ChainSegment {
     public function updatePhysics(): Void {
         this.dy += this.manager.gravity;
         var useInverseKinematic: Bool = this.manager.mode == tool.ChainMode.InverseKinematic;
-        var x: Float;
-        if (useInverseKinematic) {
-            x = this.endX;
-        } else {
-            x = this.attachX;
-        }
-        var y: Float;
-        if (useInverseKinematic) {
-            y = this.endY;
-        } else {
-            y = this.attachY;
-        }
+        var x: Float = (useInverseKinematic ? this.endX : this.attachX);
+        var y: Float = (useInverseKinematic ? this.endY : this.attachY);
         if (this.manager.canCollide) {
             var cx: Int = Std.int(x * 0.041666666666666664);
             var cy: Int = Std.int(y * 0.041666666666666664);

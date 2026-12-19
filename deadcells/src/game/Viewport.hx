@@ -137,12 +137,7 @@ class Viewport extends Process implements hxbit.Serializable {
         this.updateSizes();
         if (this.bmpFocus != null) {
             var bmpFocus3: HSprite = this.bmpFocus;
-            var var29: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var29 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var29 = hxd.Window.getInstance().get_width();
-            }
+            var var29: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var bmpFocus2: HSprite = this.bmpFocus;
             var var18: h2d.col.IPoint;
             if (!bmpFocus2.destroyed && bmpFocus2.lib != null && bmpFocus2.groupName != null && bmpFocus2.frameData != null) {
@@ -189,12 +184,7 @@ class Viewport extends Process implements hxbit.Serializable {
             bmpFocus3.posChanged = true;
             bmpFocus3.scaleX = var29 / bmpFocus2.rawTile.width;
             var bmpFocus4: HSprite = this.bmpFocus;
-            var var108: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var108 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var108 = hxd.Window.getInstance().get_height();
-            }
+            var var108: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bmpFocus5: HSprite = this.bmpFocus;
             var var130: h2d.col.IPoint;
             if (!bmpFocus5.destroyed && bmpFocus5.lib != null && bmpFocus5.groupName != null && bmpFocus5.frameData != null) {
@@ -484,12 +474,7 @@ class Viewport extends Process implements hxbit.Serializable {
     }
 
     public function updateSizes(): Void {
-        var var16: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var16 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var16 = hxd.Window.getInstance().get_width();
-        }
+        var var16: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var18: Float = var16 / (Main.ME.pixelScale * this.zoom);
         var var24: Int;
         if (var18 > 0.0) {
@@ -505,12 +490,7 @@ class Viewport extends Process implements hxbit.Serializable {
             }
         }
         this.wid = var24;
-        var var37: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var37 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var37 = hxd.Window.getInstance().get_height();
-        }
+        var var37: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var44: Float = var37 / (Main.ME.pixelScale * this.zoom);
         var var51: Int;
         if (var44 > 0.0) {

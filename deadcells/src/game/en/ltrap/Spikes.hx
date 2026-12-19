@@ -34,12 +34,7 @@ class Spikes extends en.LevelTrap {
         this.hei = 24.0;
         this.radius = 6.0;
         this.blood = false;
-        var var16: LevelMap;
-        if (this._level == null) {
-            var16 = null;
-        } else {
-            var16 = this._level.map;
-        }
+        var var16: LevelMap = (this._level == null ? null : this._level.map);
         var16.addPlatformOccupation(this.cx, this.cy, 1);
         this.onScreenPadding = 24;
     }
@@ -57,12 +52,7 @@ class Spikes extends en.LevelTrap {
             this.variant = "";
         }
         super.init();
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
+        var var3: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var var32: Float = Math.cos(this.ang - 1.57);
         var var8: Int = cx2 + Std.int((var32 > 0.0 ? var32 + 0.5 : (var32 < 0.0 ? var32 - 0.5 : 0.0)));
@@ -118,44 +108,19 @@ class Spikes extends en.LevelTrap {
             var27 = true;
         }
         if (var27) {
-            var var11: LevelMap;
-            if (this._level == null) {
-                var11 = null;
-            } else {
-                var11 = this._level.map;
-            }
+            var var11: LevelMap = (this._level == null ? null : this._level.map);
             var11.addSpot(21, this.cx, this.cy);
-            var var98: LevelMap;
-            if (this._level == null) {
-                var98 = null;
-            } else {
-                var98 = this._level.map;
-            }
+            var var98: LevelMap = (this._level == null ? null : this._level.map);
             var98.addSpot(21, this.cx, this.cy + 1);
-            var var108: LevelMap;
-            if (this._level == null) {
-                var108 = null;
-            } else {
-                var108 = this._level.map;
-            }
+            var var108: LevelMap = (this._level == null ? null : this._level.map);
             var108.addSpot(21, this.cx, this.cy + 2);
         }
     }
 
     public override function initGfx(): Void {
         super.initGfx();
-        var lib: SpriteLib;
-        if (this.variant == "") {
-            lib = Assets.gameElements;
-        } else {
-            lib = Assets.common;
-        }
-        var var50: String;
-        if (this.blood && Main.ME != null && Main.ME.options.noBlood == false) {
-            var50 = this.get_bloodySprite();
-        } else {
-            var50 = this.get_normalSprite();
-        }
+        var lib: SpriteLib = (this.variant == "" ? Assets.gameElements : Assets.common);
+        var var50: String = (this.blood && Main.ME != null && Main.ME.options.noBlood == false ? this.get_bloodySprite() : this.get_normalSprite());
         this.initSprite(lib, var50, 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
@@ -239,12 +204,7 @@ class Spikes extends en.LevelTrap {
         } else {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.sprScaleY;
-            var var10: (Void -> Float);
-            if (var9 == null) {
-                var10 = null;
-            } else {
-                var10 = () -> cast(var9(), Float);
-            }
+            var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
             var var11: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
             var var12: ((Float) -> Void);
             var12 = var11;

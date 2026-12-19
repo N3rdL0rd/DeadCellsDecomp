@@ -38,12 +38,7 @@ class Maria extends en.inter.Npc {
     }
 
     public override function init(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var3.story.getNpcProgress(NpcId.Maria), Int);
         super.init();
         this.rseed = new Rand(this._level.game.data.gameSeed);
@@ -97,12 +92,7 @@ class Maria extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var87: Float;
-                        if (get4 == null) {
-                            var87 = 0.0;
-                        } else {
-                            var87 = get4.frames;
-                        }
+                        var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -119,12 +109,7 @@ class Maria extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var143: Float;
-                        if (get6 == null) {
-                            var143 = 0.0;
-                        } else {
-                            var143 = get6.frames;
-                        }
+                        var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -141,12 +126,7 @@ class Maria extends en.inter.Npc {
                         cd9 = this.cd;
                         var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
-                        var var199: Float;
-                        if (get8 == null) {
-                            var199 = 0.0;
-                        } else {
-                            var199 = get8.frames;
-                        }
+                        var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -163,12 +143,7 @@ class Maria extends en.inter.Npc {
                         cd11 = this.cd;
                         var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
-                        var var255: Float;
-                        if (get10 == null) {
-                            var255 = 0.0;
-                        } else {
-                            var255 = get10.frames;
-                        }
+                        var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -185,12 +160,7 @@ class Maria extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var37: Float;
-                        if (get2 == null) {
-                            var37 = 0.0;
-                        } else {
-                            var37 = get2.frames;
-                        }
+                        var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -200,42 +170,17 @@ class Maria extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.incNpcProgress(NpcId.Maria);
-        var var24: User;
-        if (this._level == null) {
-            var24 = null;
-        } else {
-            var24 = this._level.game.user;
-        }
+        var var24: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var24.story.getNpcProgress(NpcId.Maria), Int);
-        var var30: User;
-        if (this._level == null) {
-            var30 = null;
-        } else {
-            var30 = this._level.game.user;
-        }
+        var var30: User = (this._level == null ? null : this._level.game.user);
         var hasRevealedItem2: Bool = var30.itemMeta.hasRevealedItem("Maria");
         if (!hasRevealedItem2) {
-            var var34: User;
-            if (this._level == null) {
-                var34 = null;
-            } else {
-                var34 = this._level.game.user;
-            }
+            var var34: User = (this._level == null ? null : this._level.game.user);
             var hasUnlockedItem2: Bool = var34.itemMeta.hasUnlockedItem("Maria");
             if (!hasUnlockedItem2) {
-                var var41: User;
-                if (this._level == null) {
-                    var41 = null;
-                } else {
-                    var41 = this._level.game.user;
-                }
+                var var41: User = (this._level == null ? null : this._level.game.user);
                 var41.itemMeta.revealItem("Maria", true);
                 this._level.game.log.blueprint("Maria", "Always", true, false);
             }
@@ -259,12 +204,7 @@ class Maria extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var19: Float;
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
-                }
+                var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -275,12 +215,7 @@ class Maria extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var var6: Int;
-        if (gameHero == null) {
-            var6 = this.dir;
-        } else {
-            var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.headFlip = var6 != this.dir;
     }
 

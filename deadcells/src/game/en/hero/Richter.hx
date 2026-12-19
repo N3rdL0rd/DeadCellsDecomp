@@ -1176,19 +1176,9 @@ class Richter extends en.Hero {
         super.preUpdate();
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var27: LevelMap;
-                if (this._level == null) {
-                    var27 = null;
-                } else {
-                    var27 = this._level.map;
-                }
+                var var27: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var29: Int;
@@ -1199,12 +1189,7 @@ class Richter extends en.Hero {
                 if (cx2 < 0 || cx2 >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[cx2 + var29 * var27.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -1250,12 +1235,7 @@ class Richter extends en.Hero {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var14: Bool;
@@ -1278,12 +1258,7 @@ class Richter extends en.Hero {
         }
         if (var14 && this.dy >= 0.0 && this.yr < 0.5 && (this.ignoreGround == null || this.cy >= this.ignoreGround.untilY)) {
             this.cy--;
-            var var8: LevelMap;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.map;
-            }
+            var var8: LevelMap = (this._level == null ? null : this._level.map);
             this.yr = var8.getGroundYr(this.cx, this.cy);
         }
     }
@@ -1301,12 +1276,7 @@ class Richter extends en.Hero {
         }
         if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetS(1577058304, 0.06, false)) {
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1793064960);
-            var var85: Float;
-            if (get5 == null) {
-                var85 = 0.0;
-            } else {
-                var85 = get5.frames;
-            }
+            var var85: Float = (get5 == null ? 0.0 : get5.frames);
             var timeLeft: Float = var85 / this.cd.baseFps;
             this.createRichterOnionSkin(0.3, (timeLeft * 0.7 < 0.3 ? timeLeft * 0.7 : 0.3));
         }
@@ -1347,12 +1317,7 @@ class Richter extends en.Hero {
     public override function onTouchWall(wDir: Int): Void {
         var var40: Bool;
         if (this.affects[3].length > 0) {
-            var var8: LevelMap;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.map;
-            }
+            var var8: LevelMap = (this._level == null ? null : this._level.map);
             var var25: Int = this.cx + wDir;
             var var27: Int = this.cy - 1;
             var40 = !(var25 < 0 || var25 >= var8.wid || var27 < 0 || var27 >= var8.hei || var8.collisions[var25 + var27 * var8.wid] & 1 != 0);
@@ -1361,12 +1326,7 @@ class Richter extends en.Hero {
         }
         if (var40 && this.yr < 0.5) {
             this.cy--;
-            var var44: LevelMap;
-            if (this._level == null) {
-                var44 = null;
-            } else {
-                var44 = this._level.map;
-            }
+            var var44: LevelMap = (this._level == null ? null : this._level.map);
             this.yr = var44.getGroundYr(this.cx + wDir, this.cy);
         }
     }
@@ -1386,12 +1346,7 @@ class Richter extends en.Hero {
                 var16 = activesManager.hearts + heartValue;
                 var var11: Int;
                 var11 = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
-                var var12: Int;
-                if (var16 < var11) {
-                    var12 = var16;
-                } else {
-                    var12 = var11;
-                }
+                var var12: Int = (var16 < var11 ? var16 : var11);
                 activesManager.set_hearts(var12);
             }
             this.hudSetHearts(activesManager.hearts, tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS);

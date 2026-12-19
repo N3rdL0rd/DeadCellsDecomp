@@ -618,14 +618,9 @@ class StatsPanel extends Process {
         return;
     };
         this.fStats.onBeforeReflow = () -> {
-        var var24: Int;
         var fStats2: h2d.Flow = this.fStats;
         var fStats3: h2d.Flow = this.fStats;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var24 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var24 = hxd.Window.getInstance().get_width();
-        }
+        var var24: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "co_windowWid";
@@ -640,23 +635,13 @@ class StatsPanel extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
-        var var345: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var345 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var345 = hxd.Window.getInstance().get_height();
-        }
+        var var345: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.posChanged = true;
         fb3.y = y2 - var345;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var106: (Void -> Dynamic) = () -> this.fb.y;
-        var var107: (Void -> Float);
-        if (var106 == null) {
-            var107 = null;
-        } else {
-            var107 = () -> cast(var106(), Float);
-        }
+        var var107: (Void -> Float) = (var106 == null ? null : () -> cast(var106(), Float));
         var var108: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -665,23 +650,13 @@ class StatsPanel extends Process {
         var var109: ((Float) -> Void);
         var109 = var108;
         var fbY: Float = this.fb.y;
-        var var357: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var357 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var357 = hxd.Window.getInstance().get_height();
-        }
+        var var357: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = tw2.create_(var107, var109, null, fbY + var357, TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 100.0);
@@ -1462,12 +1437,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsRuns) + "@PE}"), null, true, flow);
         var userStatsRuns2: Int = pr.Game.ME.user.userStats.runs;
         var14 = 0;
-        var var82: Float;
-        if (userStatsRuns2 == var14) {
-            var82 = 0.0;
-        } else {
-            var82 = pr.Game.ME.user.userStats.runsCompleted / pr.Game.ME.user.userStats.runs;
-        }
+        var var82: Float = (userStatsRuns2 == var14 ? 0.0 : pr.Game.ME.user.userStats.runsCompleted / pr.Game.ME.user.userStats.runs);
         var var96: Float = var82 * 100.0;
         var n: Float;
         if (0 >= 2) {
@@ -3173,21 +3143,11 @@ class StatsPanel extends Process {
         flow2.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow2.set_isVertical(true);
         var27 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap.tile.width * bitmap.scaleX - flow.horizontalSpacing);
-        var var587: String;
-        if (!hasAchievement2 && false) {
-            var587 = Lang.t.get("???", null);
-        } else {
-            var587 = Lang.getAchievementName(var1);
-        }
+        var var587: String = (!hasAchievement2 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1));
         var makeText2: Text = Assets.makeText(var587, null, true, flow2);
         makeText2.maxWidthWanted = var27;
         makeText2.onResize();
-        var var596: String;
-        if (!hasAchievement2 && false) {
-            var596 = Lang.t.get("???", null);
-        } else {
-            var596 = Lang.getAchievementDesc(var1);
-        }
+        var var596: String = (!hasAchievement2 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1));
         var makeText3: Text = Assets.makeText(var596, Text.COLORS.get("ST"), false, flow2);
         makeText3.maxWidthWanted = var27;
         makeText3.onResize();
@@ -3225,21 +3185,11 @@ class StatsPanel extends Process {
         flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow4.set_isVertical(true);
         var42 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap2.tile.width * bitmap2.scaleX - flow3.horizontalSpacing);
-        var var688: String;
-        if (!hasAchievement3 && false) {
-            var688 = Lang.t.get("???", null);
-        } else {
-            var688 = Lang.getAchievementName(var605);
-        }
+        var var688: String = (!hasAchievement3 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var605));
         var makeText4: Text = Assets.makeText(var688, null, true, flow4);
         makeText4.maxWidthWanted = var42;
         makeText4.onResize();
-        var var699: String;
-        if (!hasAchievement3 && false) {
-            var699 = Lang.t.get("???", null);
-        } else {
-            var699 = Lang.getAchievementDesc(var605);
-        }
+        var var699: String = (!hasAchievement3 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var605));
         var makeText5: Text = Assets.makeText(var699, Text.COLORS.get("ST"), false, flow4);
         makeText5.maxWidthWanted = var42;
         makeText5.onResize();
@@ -3277,21 +3227,11 @@ class StatsPanel extends Process {
         flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow6.set_isVertical(true);
         var46 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap3.tile.width * bitmap3.scaleX - flow5.horizontalSpacing);
-        var var793: String;
-        if (!hasAchievement4 && false) {
-            var793 = Lang.t.get("???", null);
-        } else {
-            var793 = Lang.getAchievementName(var710);
-        }
+        var var793: String = (!hasAchievement4 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var710));
         var makeText6: Text = Assets.makeText(var793, null, true, flow6);
         makeText6.maxWidthWanted = var46;
         makeText6.onResize();
-        var var804: String;
-        if (!hasAchievement4 && false) {
-            var804 = Lang.t.get("???", null);
-        } else {
-            var804 = Lang.getAchievementDesc(var710);
-        }
+        var var804: String = (!hasAchievement4 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var710));
         var makeText7: Text = Assets.makeText(var804, Text.COLORS.get("ST"), false, flow6);
         makeText7.maxWidthWanted = var46;
         makeText7.onResize();
@@ -3329,21 +3269,11 @@ class StatsPanel extends Process {
         flow8.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow8.set_isVertical(true);
         var50 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap4.tile.width * bitmap4.scaleX - flow7.horizontalSpacing);
-        var var898: String;
-        if (!hasAchievement5 && false) {
-            var898 = Lang.t.get("???", null);
-        } else {
-            var898 = Lang.getAchievementName(var815);
-        }
+        var var898: String = (!hasAchievement5 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var815));
         var makeText8: Text = Assets.makeText(var898, null, true, flow8);
         makeText8.maxWidthWanted = var50;
         makeText8.onResize();
-        var var909: String;
-        if (!hasAchievement5 && false) {
-            var909 = Lang.t.get("???", null);
-        } else {
-            var909 = Lang.getAchievementDesc(var815);
-        }
+        var var909: String = (!hasAchievement5 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var815));
         var makeText9: Text = Assets.makeText(var909, Text.COLORS.get("ST"), false, flow8);
         makeText9.maxWidthWanted = var50;
         makeText9.onResize();
@@ -3381,21 +3311,11 @@ class StatsPanel extends Process {
         flow10.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow10.set_isVertical(true);
         var54 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap5.tile.width * bitmap5.scaleX - flow9.horizontalSpacing);
-        var var1003: String;
-        if (!hasAchievement6 && false) {
-            var1003 = Lang.t.get("???", null);
-        } else {
-            var1003 = Lang.getAchievementName(var920);
-        }
+        var var1003: String = (!hasAchievement6 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var920));
         var makeText10: Text = Assets.makeText(var1003, null, true, flow10);
         makeText10.maxWidthWanted = var54;
         makeText10.onResize();
-        var var1014: String;
-        if (!hasAchievement6 && false) {
-            var1014 = Lang.t.get("???", null);
-        } else {
-            var1014 = Lang.getAchievementDesc(var920);
-        }
+        var var1014: String = (!hasAchievement6 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var920));
         var makeText11: Text = Assets.makeText(var1014, Text.COLORS.get("ST"), false, flow10);
         makeText11.maxWidthWanted = var54;
         makeText11.onResize();
@@ -3433,21 +3353,11 @@ class StatsPanel extends Process {
         flow12.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow12.set_isVertical(true);
         var58 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap6.tile.width * bitmap6.scaleX - flow11.horizontalSpacing);
-        var var1108: String;
-        if (!hasAchievement7 && false) {
-            var1108 = Lang.t.get("???", null);
-        } else {
-            var1108 = Lang.getAchievementName(var1025);
-        }
+        var var1108: String = (!hasAchievement7 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1025));
         var makeText12: Text = Assets.makeText(var1108, null, true, flow12);
         makeText12.maxWidthWanted = var58;
         makeText12.onResize();
-        var var1119: String;
-        if (!hasAchievement7 && false) {
-            var1119 = Lang.t.get("???", null);
-        } else {
-            var1119 = Lang.getAchievementDesc(var1025);
-        }
+        var var1119: String = (!hasAchievement7 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1025));
         var makeText13: Text = Assets.makeText(var1119, Text.COLORS.get("ST"), false, flow12);
         makeText13.maxWidthWanted = var58;
         makeText13.onResize();
@@ -3485,21 +3395,11 @@ class StatsPanel extends Process {
         flow14.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow14.set_isVertical(true);
         var62 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap7.tile.width * bitmap7.scaleX - flow13.horizontalSpacing);
-        var var1213: String;
-        if (!hasAchievement8 && false) {
-            var1213 = Lang.t.get("???", null);
-        } else {
-            var1213 = Lang.getAchievementName(var1130);
-        }
+        var var1213: String = (!hasAchievement8 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1130));
         var makeText14: Text = Assets.makeText(var1213, null, true, flow14);
         makeText14.maxWidthWanted = var62;
         makeText14.onResize();
-        var var1224: String;
-        if (!hasAchievement8 && false) {
-            var1224 = Lang.t.get("???", null);
-        } else {
-            var1224 = Lang.getAchievementDesc(var1130);
-        }
+        var var1224: String = (!hasAchievement8 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1130));
         var makeText15: Text = Assets.makeText(var1224, Text.COLORS.get("ST"), false, flow14);
         makeText15.maxWidthWanted = var62;
         makeText15.onResize();
@@ -3537,21 +3437,11 @@ class StatsPanel extends Process {
         flow16.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow16.set_isVertical(true);
         var66 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap8.tile.width * bitmap8.scaleX - flow15.horizontalSpacing);
-        var var1318: String;
-        if (!hasAchievement9 && false) {
-            var1318 = Lang.t.get("???", null);
-        } else {
-            var1318 = Lang.getAchievementName(var1235);
-        }
+        var var1318: String = (!hasAchievement9 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1235));
         var makeText16: Text = Assets.makeText(var1318, null, true, flow16);
         makeText16.maxWidthWanted = var66;
         makeText16.onResize();
-        var var1329: String;
-        if (!hasAchievement9 && false) {
-            var1329 = Lang.t.get("???", null);
-        } else {
-            var1329 = Lang.getAchievementDesc(var1235);
-        }
+        var var1329: String = (!hasAchievement9 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1235));
         var makeText17: Text = Assets.makeText(var1329, Text.COLORS.get("ST"), false, flow16);
         makeText17.maxWidthWanted = var66;
         makeText17.onResize();
@@ -3589,21 +3479,11 @@ class StatsPanel extends Process {
         flow18.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow18.set_isVertical(true);
         var70 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap9.tile.width * bitmap9.scaleX - flow17.horizontalSpacing);
-        var var1423: String;
-        if (!hasAchievement10 && false) {
-            var1423 = Lang.t.get("???", null);
-        } else {
-            var1423 = Lang.getAchievementName(var1340);
-        }
+        var var1423: String = (!hasAchievement10 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1340));
         var makeText18: Text = Assets.makeText(var1423, null, true, flow18);
         makeText18.maxWidthWanted = var70;
         makeText18.onResize();
-        var var1434: String;
-        if (!hasAchievement10 && false) {
-            var1434 = Lang.t.get("???", null);
-        } else {
-            var1434 = Lang.getAchievementDesc(var1340);
-        }
+        var var1434: String = (!hasAchievement10 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1340));
         var makeText19: Text = Assets.makeText(var1434, Text.COLORS.get("ST"), false, flow18);
         makeText19.maxWidthWanted = var70;
         makeText19.onResize();
@@ -3641,21 +3521,11 @@ class StatsPanel extends Process {
         flow20.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow20.set_isVertical(true);
         var74 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap10.tile.width * bitmap10.scaleX - flow19.horizontalSpacing);
-        var var1528: String;
-        if (!hasAchievement11 && false) {
-            var1528 = Lang.t.get("???", null);
-        } else {
-            var1528 = Lang.getAchievementName(var1445);
-        }
+        var var1528: String = (!hasAchievement11 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1445));
         var makeText20: Text = Assets.makeText(var1528, null, true, flow20);
         makeText20.maxWidthWanted = var74;
         makeText20.onResize();
-        var var1539: String;
-        if (!hasAchievement11 && false) {
-            var1539 = Lang.t.get("???", null);
-        } else {
-            var1539 = Lang.getAchievementDesc(var1445);
-        }
+        var var1539: String = (!hasAchievement11 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1445));
         var makeText21: Text = Assets.makeText(var1539, Text.COLORS.get("ST"), false, flow20);
         makeText21.maxWidthWanted = var74;
         makeText21.onResize();
@@ -3693,21 +3563,11 @@ class StatsPanel extends Process {
         flow22.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow22.set_isVertical(true);
         var78 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap11.tile.width * bitmap11.scaleX - flow21.horizontalSpacing);
-        var var1633: String;
-        if (!hasAchievement12 && false) {
-            var1633 = Lang.t.get("???", null);
-        } else {
-            var1633 = Lang.getAchievementName(var1550);
-        }
+        var var1633: String = (!hasAchievement12 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1550));
         var makeText22: Text = Assets.makeText(var1633, null, true, flow22);
         makeText22.maxWidthWanted = var78;
         makeText22.onResize();
-        var var1644: String;
-        if (!hasAchievement12 && false) {
-            var1644 = Lang.t.get("???", null);
-        } else {
-            var1644 = Lang.getAchievementDesc(var1550);
-        }
+        var var1644: String = (!hasAchievement12 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1550));
         var makeText23: Text = Assets.makeText(var1644, Text.COLORS.get("ST"), false, flow22);
         makeText23.maxWidthWanted = var78;
         makeText23.onResize();
@@ -3745,21 +3605,11 @@ class StatsPanel extends Process {
         flow24.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow24.set_isVertical(true);
         var82 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap12.tile.width * bitmap12.scaleX - flow23.horizontalSpacing);
-        var var1738: String;
-        if (!hasAchievement13 && false) {
-            var1738 = Lang.t.get("???", null);
-        } else {
-            var1738 = Lang.getAchievementName(var1655);
-        }
+        var var1738: String = (!hasAchievement13 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1655));
         var makeText24: Text = Assets.makeText(var1738, null, true, flow24);
         makeText24.maxWidthWanted = var82;
         makeText24.onResize();
-        var var1749: String;
-        if (!hasAchievement13 && false) {
-            var1749 = Lang.t.get("???", null);
-        } else {
-            var1749 = Lang.getAchievementDesc(var1655);
-        }
+        var var1749: String = (!hasAchievement13 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1655));
         var makeText25: Text = Assets.makeText(var1749, Text.COLORS.get("ST"), false, flow24);
         makeText25.maxWidthWanted = var82;
         makeText25.onResize();
@@ -3797,21 +3647,11 @@ class StatsPanel extends Process {
         flow26.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow26.set_isVertical(true);
         var86 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap13.tile.width * bitmap13.scaleX - flow25.horizontalSpacing);
-        var var1843: String;
-        if (!hasAchievement14 && false) {
-            var1843 = Lang.t.get("???", null);
-        } else {
-            var1843 = Lang.getAchievementName(var1760);
-        }
+        var var1843: String = (!hasAchievement14 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1760));
         var makeText26: Text = Assets.makeText(var1843, null, true, flow26);
         makeText26.maxWidthWanted = var86;
         makeText26.onResize();
-        var var1854: String;
-        if (!hasAchievement14 && false) {
-            var1854 = Lang.t.get("???", null);
-        } else {
-            var1854 = Lang.getAchievementDesc(var1760);
-        }
+        var var1854: String = (!hasAchievement14 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1760));
         var makeText27: Text = Assets.makeText(var1854, Text.COLORS.get("ST"), false, flow26);
         makeText27.maxWidthWanted = var86;
         makeText27.onResize();
@@ -3849,21 +3689,11 @@ class StatsPanel extends Process {
         flow28.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow28.set_isVertical(true);
         var90 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap14.tile.width * bitmap14.scaleX - flow27.horizontalSpacing);
-        var var1948: String;
-        if (!hasAchievement15 && false) {
-            var1948 = Lang.t.get("???", null);
-        } else {
-            var1948 = Lang.getAchievementName(var1865);
-        }
+        var var1948: String = (!hasAchievement15 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1865));
         var makeText28: Text = Assets.makeText(var1948, null, true, flow28);
         makeText28.maxWidthWanted = var90;
         makeText28.onResize();
-        var var1959: String;
-        if (!hasAchievement15 && false) {
-            var1959 = Lang.t.get("???", null);
-        } else {
-            var1959 = Lang.getAchievementDesc(var1865);
-        }
+        var var1959: String = (!hasAchievement15 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1865));
         var makeText29: Text = Assets.makeText(var1959, Text.COLORS.get("ST"), false, flow28);
         makeText29.maxWidthWanted = var90;
         makeText29.onResize();
@@ -3901,21 +3731,11 @@ class StatsPanel extends Process {
         flow30.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow30.set_isVertical(true);
         var94 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap15.tile.width * bitmap15.scaleX - flow29.horizontalSpacing);
-        var var2053: String;
-        if (!hasAchievement16 && false) {
-            var2053 = Lang.t.get("???", null);
-        } else {
-            var2053 = Lang.getAchievementName(var1970);
-        }
+        var var2053: String = (!hasAchievement16 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var1970));
         var makeText30: Text = Assets.makeText(var2053, null, true, flow30);
         makeText30.maxWidthWanted = var94;
         makeText30.onResize();
-        var var2064: String;
-        if (!hasAchievement16 && false) {
-            var2064 = Lang.t.get("???", null);
-        } else {
-            var2064 = Lang.getAchievementDesc(var1970);
-        }
+        var var2064: String = (!hasAchievement16 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var1970));
         var makeText31: Text = Assets.makeText(var2064, Text.COLORS.get("ST"), false, flow30);
         makeText31.maxWidthWanted = var94;
         makeText31.onResize();
@@ -3953,21 +3773,11 @@ class StatsPanel extends Process {
         flow32.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow32.set_isVertical(true);
         var98 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap16.tile.width * bitmap16.scaleX - flow31.horizontalSpacing);
-        var var2158: String;
-        if (!hasAchievement17 && false) {
-            var2158 = Lang.t.get("???", null);
-        } else {
-            var2158 = Lang.getAchievementName(var2075);
-        }
+        var var2158: String = (!hasAchievement17 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2075));
         var makeText32: Text = Assets.makeText(var2158, null, true, flow32);
         makeText32.maxWidthWanted = var98;
         makeText32.onResize();
-        var var2169: String;
-        if (!hasAchievement17 && false) {
-            var2169 = Lang.t.get("???", null);
-        } else {
-            var2169 = Lang.getAchievementDesc(var2075);
-        }
+        var var2169: String = (!hasAchievement17 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2075));
         var makeText33: Text = Assets.makeText(var2169, Text.COLORS.get("ST"), false, flow32);
         makeText33.maxWidthWanted = var98;
         makeText33.onResize();
@@ -4005,21 +3815,11 @@ class StatsPanel extends Process {
         flow34.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow34.set_isVertical(true);
         var102 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap17.tile.width * bitmap17.scaleX - flow33.horizontalSpacing);
-        var var2263: String;
-        if (!hasAchievement18 && false) {
-            var2263 = Lang.t.get("???", null);
-        } else {
-            var2263 = Lang.getAchievementName(var2180);
-        }
+        var var2263: String = (!hasAchievement18 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2180));
         var makeText34: Text = Assets.makeText(var2263, null, true, flow34);
         makeText34.maxWidthWanted = var102;
         makeText34.onResize();
-        var var2274: String;
-        if (!hasAchievement18 && false) {
-            var2274 = Lang.t.get("???", null);
-        } else {
-            var2274 = Lang.getAchievementDesc(var2180);
-        }
+        var var2274: String = (!hasAchievement18 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2180));
         var makeText35: Text = Assets.makeText(var2274, Text.COLORS.get("ST"), false, flow34);
         makeText35.maxWidthWanted = var102;
         makeText35.onResize();
@@ -4057,21 +3857,11 @@ class StatsPanel extends Process {
         flow36.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow36.set_isVertical(true);
         var106 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap18.tile.width * bitmap18.scaleX - flow35.horizontalSpacing);
-        var var2368: String;
-        if (!hasAchievement19 && false) {
-            var2368 = Lang.t.get("???", null);
-        } else {
-            var2368 = Lang.getAchievementName(var2285);
-        }
+        var var2368: String = (!hasAchievement19 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2285));
         var makeText36: Text = Assets.makeText(var2368, null, true, flow36);
         makeText36.maxWidthWanted = var106;
         makeText36.onResize();
-        var var2379: String;
-        if (!hasAchievement19 && false) {
-            var2379 = Lang.t.get("???", null);
-        } else {
-            var2379 = Lang.getAchievementDesc(var2285);
-        }
+        var var2379: String = (!hasAchievement19 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2285));
         var makeText37: Text = Assets.makeText(var2379, Text.COLORS.get("ST"), false, flow36);
         makeText37.maxWidthWanted = var106;
         makeText37.onResize();
@@ -4109,21 +3899,11 @@ class StatsPanel extends Process {
         flow38.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow38.set_isVertical(true);
         var110 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap19.tile.width * bitmap19.scaleX - flow37.horizontalSpacing);
-        var var2473: String;
-        if (!hasAchievement20 && false) {
-            var2473 = Lang.t.get("???", null);
-        } else {
-            var2473 = Lang.getAchievementName(var2390);
-        }
+        var var2473: String = (!hasAchievement20 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2390));
         var makeText38: Text = Assets.makeText(var2473, null, true, flow38);
         makeText38.maxWidthWanted = var110;
         makeText38.onResize();
-        var var2484: String;
-        if (!hasAchievement20 && false) {
-            var2484 = Lang.t.get("???", null);
-        } else {
-            var2484 = Lang.getAchievementDesc(var2390);
-        }
+        var var2484: String = (!hasAchievement20 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2390));
         var makeText39: Text = Assets.makeText(var2484, Text.COLORS.get("ST"), false, flow38);
         makeText39.maxWidthWanted = var110;
         makeText39.onResize();
@@ -4161,21 +3941,11 @@ class StatsPanel extends Process {
         flow40.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow40.set_isVertical(true);
         var114 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap20.tile.width * bitmap20.scaleX - flow39.horizontalSpacing);
-        var var2578: String;
-        if (!hasAchievement21 && false) {
-            var2578 = Lang.t.get("???", null);
-        } else {
-            var2578 = Lang.getAchievementName(var2495);
-        }
+        var var2578: String = (!hasAchievement21 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2495));
         var makeText40: Text = Assets.makeText(var2578, null, true, flow40);
         makeText40.maxWidthWanted = var114;
         makeText40.onResize();
-        var var2589: String;
-        if (!hasAchievement21 && false) {
-            var2589 = Lang.t.get("???", null);
-        } else {
-            var2589 = Lang.getAchievementDesc(var2495);
-        }
+        var var2589: String = (!hasAchievement21 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2495));
         var makeText41: Text = Assets.makeText(var2589, Text.COLORS.get("ST"), false, flow40);
         makeText41.maxWidthWanted = var114;
         makeText41.onResize();
@@ -4213,21 +3983,11 @@ class StatsPanel extends Process {
         flow42.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow42.set_isVertical(true);
         var118 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap21.tile.width * bitmap21.scaleX - flow41.horizontalSpacing);
-        var var2683: String;
-        if (!hasAchievement22 && false) {
-            var2683 = Lang.t.get("???", null);
-        } else {
-            var2683 = Lang.getAchievementName(var2600);
-        }
+        var var2683: String = (!hasAchievement22 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2600));
         var makeText42: Text = Assets.makeText(var2683, null, true, flow42);
         makeText42.maxWidthWanted = var118;
         makeText42.onResize();
-        var var2694: String;
-        if (!hasAchievement22 && false) {
-            var2694 = Lang.t.get("???", null);
-        } else {
-            var2694 = Lang.getAchievementDesc(var2600);
-        }
+        var var2694: String = (!hasAchievement22 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2600));
         var makeText43: Text = Assets.makeText(var2694, Text.COLORS.get("ST"), false, flow42);
         makeText43.maxWidthWanted = var118;
         makeText43.onResize();
@@ -4265,21 +4025,11 @@ class StatsPanel extends Process {
         flow44.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow44.set_isVertical(true);
         var122 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap22.tile.width * bitmap22.scaleX - flow43.horizontalSpacing);
-        var var2788: String;
-        if (!hasAchievement23 && false) {
-            var2788 = Lang.t.get("???", null);
-        } else {
-            var2788 = Lang.getAchievementName(var2705);
-        }
+        var var2788: String = (!hasAchievement23 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2705));
         var makeText44: Text = Assets.makeText(var2788, null, true, flow44);
         makeText44.maxWidthWanted = var122;
         makeText44.onResize();
-        var var2799: String;
-        if (!hasAchievement23 && false) {
-            var2799 = Lang.t.get("???", null);
-        } else {
-            var2799 = Lang.getAchievementDesc(var2705);
-        }
+        var var2799: String = (!hasAchievement23 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2705));
         var makeText45: Text = Assets.makeText(var2799, Text.COLORS.get("ST"), false, flow44);
         makeText45.maxWidthWanted = var122;
         makeText45.onResize();
@@ -4317,21 +4067,11 @@ class StatsPanel extends Process {
         flow46.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow46.set_isVertical(true);
         var126 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap23.tile.width * bitmap23.scaleX - flow45.horizontalSpacing);
-        var var2893: String;
-        if (!hasAchievement24 && false) {
-            var2893 = Lang.t.get("???", null);
-        } else {
-            var2893 = Lang.getAchievementName(var2810);
-        }
+        var var2893: String = (!hasAchievement24 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2810));
         var makeText46: Text = Assets.makeText(var2893, null, true, flow46);
         makeText46.maxWidthWanted = var126;
         makeText46.onResize();
-        var var2904: String;
-        if (!hasAchievement24 && false) {
-            var2904 = Lang.t.get("???", null);
-        } else {
-            var2904 = Lang.getAchievementDesc(var2810);
-        }
+        var var2904: String = (!hasAchievement24 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2810));
         var makeText47: Text = Assets.makeText(var2904, Text.COLORS.get("ST"), false, flow46);
         makeText47.maxWidthWanted = var126;
         makeText47.onResize();
@@ -4369,21 +4109,11 @@ class StatsPanel extends Process {
         flow48.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow48.set_isVertical(true);
         var130 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap24.tile.width * bitmap24.scaleX - flow47.horizontalSpacing);
-        var var2998: String;
-        if (!hasAchievement25 && false) {
-            var2998 = Lang.t.get("???", null);
-        } else {
-            var2998 = Lang.getAchievementName(var2915);
-        }
+        var var2998: String = (!hasAchievement25 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var2915));
         var makeText48: Text = Assets.makeText(var2998, null, true, flow48);
         makeText48.maxWidthWanted = var130;
         makeText48.onResize();
-        var var3009: String;
-        if (!hasAchievement25 && false) {
-            var3009 = Lang.t.get("???", null);
-        } else {
-            var3009 = Lang.getAchievementDesc(var2915);
-        }
+        var var3009: String = (!hasAchievement25 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var2915));
         var makeText49: Text = Assets.makeText(var3009, Text.COLORS.get("ST"), false, flow48);
         makeText49.maxWidthWanted = var130;
         makeText49.onResize();
@@ -4421,21 +4151,11 @@ class StatsPanel extends Process {
         flow50.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow50.set_isVertical(true);
         var134 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap25.tile.width * bitmap25.scaleX - flow49.horizontalSpacing);
-        var var3103: String;
-        if (!hasAchievement26 && false) {
-            var3103 = Lang.t.get("???", null);
-        } else {
-            var3103 = Lang.getAchievementName(var3020);
-        }
+        var var3103: String = (!hasAchievement26 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3020));
         var makeText50: Text = Assets.makeText(var3103, null, true, flow50);
         makeText50.maxWidthWanted = var134;
         makeText50.onResize();
-        var var3114: String;
-        if (!hasAchievement26 && false) {
-            var3114 = Lang.t.get("???", null);
-        } else {
-            var3114 = Lang.getAchievementDesc(var3020);
-        }
+        var var3114: String = (!hasAchievement26 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3020));
         var makeText51: Text = Assets.makeText(var3114, Text.COLORS.get("ST"), false, flow50);
         makeText51.maxWidthWanted = var134;
         makeText51.onResize();
@@ -4473,21 +4193,11 @@ class StatsPanel extends Process {
         flow52.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow52.set_isVertical(true);
         var138 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap26.tile.width * bitmap26.scaleX - flow51.horizontalSpacing);
-        var var3208: String;
-        if (!hasAchievement27 && false) {
-            var3208 = Lang.t.get("???", null);
-        } else {
-            var3208 = Lang.getAchievementName(var3125);
-        }
+        var var3208: String = (!hasAchievement27 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3125));
         var makeText52: Text = Assets.makeText(var3208, null, true, flow52);
         makeText52.maxWidthWanted = var138;
         makeText52.onResize();
-        var var3219: String;
-        if (!hasAchievement27 && false) {
-            var3219 = Lang.t.get("???", null);
-        } else {
-            var3219 = Lang.getAchievementDesc(var3125);
-        }
+        var var3219: String = (!hasAchievement27 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3125));
         var makeText53: Text = Assets.makeText(var3219, Text.COLORS.get("ST"), false, flow52);
         makeText53.maxWidthWanted = var138;
         makeText53.onResize();
@@ -4525,21 +4235,11 @@ class StatsPanel extends Process {
         flow54.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow54.set_isVertical(true);
         var142 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap27.tile.width * bitmap27.scaleX - flow53.horizontalSpacing);
-        var var3312: String;
-        if (!hasAchievement28) {
-            var3312 = Lang.t.get("???", null);
-        } else {
-            var3312 = Lang.getAchievementName(var3230);
-        }
+        var var3312: String = (!hasAchievement28 ? Lang.t.get("???", null) : Lang.getAchievementName(var3230));
         var makeText54: Text = Assets.makeText(var3312, null, true, flow54);
         makeText54.maxWidthWanted = var142;
         makeText54.onResize();
-        var var3322: String;
-        if (!hasAchievement28) {
-            var3322 = Lang.t.get("???", null);
-        } else {
-            var3322 = Lang.getAchievementDesc(var3230);
-        }
+        var var3322: String = (!hasAchievement28 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3230));
         var makeText55: Text = Assets.makeText(var3322, Text.COLORS.get("ST"), false, flow54);
         makeText55.maxWidthWanted = var142;
         makeText55.onResize();
@@ -4577,21 +4277,11 @@ class StatsPanel extends Process {
         flow56.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow56.set_isVertical(true);
         var146 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap28.tile.width * bitmap28.scaleX - flow55.horizontalSpacing);
-        var var3415: String;
-        if (!hasAchievement29) {
-            var3415 = Lang.t.get("???", null);
-        } else {
-            var3415 = Lang.getAchievementName(var3333);
-        }
+        var var3415: String = (!hasAchievement29 ? Lang.t.get("???", null) : Lang.getAchievementName(var3333));
         var makeText56: Text = Assets.makeText(var3415, null, true, flow56);
         makeText56.maxWidthWanted = var146;
         makeText56.onResize();
-        var var3425: String;
-        if (!hasAchievement29) {
-            var3425 = Lang.t.get("???", null);
-        } else {
-            var3425 = Lang.getAchievementDesc(var3333);
-        }
+        var var3425: String = (!hasAchievement29 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3333));
         var makeText57: Text = Assets.makeText(var3425, Text.COLORS.get("ST"), false, flow56);
         makeText57.maxWidthWanted = var146;
         makeText57.onResize();
@@ -4629,21 +4319,11 @@ class StatsPanel extends Process {
         flow58.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow58.set_isVertical(true);
         var150 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap29.tile.width * bitmap29.scaleX - flow57.horizontalSpacing);
-        var var3519: String;
-        if (!hasAchievement30 && false) {
-            var3519 = Lang.t.get("???", null);
-        } else {
-            var3519 = Lang.getAchievementName(var3436);
-        }
+        var var3519: String = (!hasAchievement30 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3436));
         var makeText58: Text = Assets.makeText(var3519, null, true, flow58);
         makeText58.maxWidthWanted = var150;
         makeText58.onResize();
-        var var3530: String;
-        if (!hasAchievement30 && false) {
-            var3530 = Lang.t.get("???", null);
-        } else {
-            var3530 = Lang.getAchievementDesc(var3436);
-        }
+        var var3530: String = (!hasAchievement30 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3436));
         var makeText59: Text = Assets.makeText(var3530, Text.COLORS.get("ST"), false, flow58);
         makeText59.maxWidthWanted = var150;
         makeText59.onResize();
@@ -4681,21 +4361,11 @@ class StatsPanel extends Process {
         flow60.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow60.set_isVertical(true);
         var154 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap30.tile.width * bitmap30.scaleX - flow59.horizontalSpacing);
-        var var3624: String;
-        if (!hasAchievement31 && false) {
-            var3624 = Lang.t.get("???", null);
-        } else {
-            var3624 = Lang.getAchievementName(var3541);
-        }
+        var var3624: String = (!hasAchievement31 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3541));
         var makeText60: Text = Assets.makeText(var3624, null, true, flow60);
         makeText60.maxWidthWanted = var154;
         makeText60.onResize();
-        var var3635: String;
-        if (!hasAchievement31 && false) {
-            var3635 = Lang.t.get("???", null);
-        } else {
-            var3635 = Lang.getAchievementDesc(var3541);
-        }
+        var var3635: String = (!hasAchievement31 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3541));
         var makeText61: Text = Assets.makeText(var3635, Text.COLORS.get("ST"), false, flow60);
         makeText61.maxWidthWanted = var154;
         makeText61.onResize();
@@ -4733,21 +4403,11 @@ class StatsPanel extends Process {
         flow62.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow62.set_isVertical(true);
         var158 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap31.tile.width * bitmap31.scaleX - flow61.horizontalSpacing);
-        var var3729: String;
-        if (!hasAchievement32 && false) {
-            var3729 = Lang.t.get("???", null);
-        } else {
-            var3729 = Lang.getAchievementName(var3646);
-        }
+        var var3729: String = (!hasAchievement32 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3646));
         var makeText62: Text = Assets.makeText(var3729, null, true, flow62);
         makeText62.maxWidthWanted = var158;
         makeText62.onResize();
-        var var3740: String;
-        if (!hasAchievement32 && false) {
-            var3740 = Lang.t.get("???", null);
-        } else {
-            var3740 = Lang.getAchievementDesc(var3646);
-        }
+        var var3740: String = (!hasAchievement32 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3646));
         var makeText63: Text = Assets.makeText(var3740, Text.COLORS.get("ST"), false, flow62);
         makeText63.maxWidthWanted = var158;
         makeText63.onResize();
@@ -4785,21 +4445,11 @@ class StatsPanel extends Process {
         flow64.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow64.set_isVertical(true);
         var162 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap32.tile.width * bitmap32.scaleX - flow63.horizontalSpacing);
-        var var3834: String;
-        if (!hasAchievement33 && false) {
-            var3834 = Lang.t.get("???", null);
-        } else {
-            var3834 = Lang.getAchievementName(var3751);
-        }
+        var var3834: String = (!hasAchievement33 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3751));
         var makeText64: Text = Assets.makeText(var3834, null, true, flow64);
         makeText64.maxWidthWanted = var162;
         makeText64.onResize();
-        var var3845: String;
-        if (!hasAchievement33 && false) {
-            var3845 = Lang.t.get("???", null);
-        } else {
-            var3845 = Lang.getAchievementDesc(var3751);
-        }
+        var var3845: String = (!hasAchievement33 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3751));
         var makeText65: Text = Assets.makeText(var3845, Text.COLORS.get("ST"), false, flow64);
         makeText65.maxWidthWanted = var162;
         makeText65.onResize();
@@ -4837,21 +4487,11 @@ class StatsPanel extends Process {
         flow66.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow66.set_isVertical(true);
         var166 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap33.tile.width * bitmap33.scaleX - flow65.horizontalSpacing);
-        var var3939: String;
-        if (!hasAchievement34 && false) {
-            var3939 = Lang.t.get("???", null);
-        } else {
-            var3939 = Lang.getAchievementName(var3856);
-        }
+        var var3939: String = (!hasAchievement34 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var3856));
         var makeText66: Text = Assets.makeText(var3939, null, true, flow66);
         makeText66.maxWidthWanted = var166;
         makeText66.onResize();
-        var var3950: String;
-        if (!hasAchievement34 && false) {
-            var3950 = Lang.t.get("???", null);
-        } else {
-            var3950 = Lang.getAchievementDesc(var3856);
-        }
+        var var3950: String = (!hasAchievement34 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3856));
         var makeText67: Text = Assets.makeText(var3950, Text.COLORS.get("ST"), false, flow66);
         makeText67.maxWidthWanted = var166;
         makeText67.onResize();
@@ -4889,21 +4529,11 @@ class StatsPanel extends Process {
         flow68.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow68.set_isVertical(true);
         var170 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap34.tile.width * bitmap34.scaleX - flow67.horizontalSpacing);
-        var var4043: String;
-        if (!hasAchievement35) {
-            var4043 = Lang.t.get("???", null);
-        } else {
-            var4043 = Lang.getAchievementName(var3961);
-        }
+        var var4043: String = (!hasAchievement35 ? Lang.t.get("???", null) : Lang.getAchievementName(var3961));
         var makeText68: Text = Assets.makeText(var4043, null, true, flow68);
         makeText68.maxWidthWanted = var170;
         makeText68.onResize();
-        var var4053: String;
-        if (!hasAchievement35) {
-            var4053 = Lang.t.get("???", null);
-        } else {
-            var4053 = Lang.getAchievementDesc(var3961);
-        }
+        var var4053: String = (!hasAchievement35 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var3961));
         var makeText69: Text = Assets.makeText(var4053, Text.COLORS.get("ST"), false, flow68);
         makeText69.maxWidthWanted = var170;
         makeText69.onResize();
@@ -4941,21 +4571,11 @@ class StatsPanel extends Process {
         flow70.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow70.set_isVertical(true);
         var174 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap35.tile.width * bitmap35.scaleX - flow69.horizontalSpacing);
-        var var4147: String;
-        if (!hasAchievement36 && false) {
-            var4147 = Lang.t.get("???", null);
-        } else {
-            var4147 = Lang.getAchievementName(var4064);
-        }
+        var var4147: String = (!hasAchievement36 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var4064));
         var makeText70: Text = Assets.makeText(var4147, null, true, flow70);
         makeText70.maxWidthWanted = var174;
         makeText70.onResize();
-        var var4158: String;
-        if (!hasAchievement36 && false) {
-            var4158 = Lang.t.get("???", null);
-        } else {
-            var4158 = Lang.getAchievementDesc(var4064);
-        }
+        var var4158: String = (!hasAchievement36 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4064));
         var makeText71: Text = Assets.makeText(var4158, Text.COLORS.get("ST"), false, flow70);
         makeText71.maxWidthWanted = var174;
         makeText71.onResize();
@@ -4993,21 +4613,11 @@ class StatsPanel extends Process {
         flow72.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow72.set_isVertical(true);
         var178 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap36.tile.width * bitmap36.scaleX - flow71.horizontalSpacing);
-        var var4252: String;
-        if (!hasAchievement37 && false) {
-            var4252 = Lang.t.get("???", null);
-        } else {
-            var4252 = Lang.getAchievementName(var4169);
-        }
+        var var4252: String = (!hasAchievement37 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var4169));
         var makeText72: Text = Assets.makeText(var4252, null, true, flow72);
         makeText72.maxWidthWanted = var178;
         makeText72.onResize();
-        var var4263: String;
-        if (!hasAchievement37 && false) {
-            var4263 = Lang.t.get("???", null);
-        } else {
-            var4263 = Lang.getAchievementDesc(var4169);
-        }
+        var var4263: String = (!hasAchievement37 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4169));
         var makeText73: Text = Assets.makeText(var4263, Text.COLORS.get("ST"), false, flow72);
         makeText73.maxWidthWanted = var178;
         makeText73.onResize();
@@ -5045,21 +4655,11 @@ class StatsPanel extends Process {
         flow74.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow74.set_isVertical(true);
         var182 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap37.tile.width * bitmap37.scaleX - flow73.horizontalSpacing);
-        var var4357: String;
-        if (!hasAchievement38 && false) {
-            var4357 = Lang.t.get("???", null);
-        } else {
-            var4357 = Lang.getAchievementName(var4274);
-        }
+        var var4357: String = (!hasAchievement38 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var4274));
         var makeText74: Text = Assets.makeText(var4357, null, true, flow74);
         makeText74.maxWidthWanted = var182;
         makeText74.onResize();
-        var var4368: String;
-        if (!hasAchievement38 && false) {
-            var4368 = Lang.t.get("???", null);
-        } else {
-            var4368 = Lang.getAchievementDesc(var4274);
-        }
+        var var4368: String = (!hasAchievement38 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4274));
         var makeText75: Text = Assets.makeText(var4368, Text.COLORS.get("ST"), false, flow74);
         makeText75.maxWidthWanted = var182;
         makeText75.onResize();
@@ -5097,21 +4697,11 @@ class StatsPanel extends Process {
         flow76.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow76.set_isVertical(true);
         var186 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap38.tile.width * bitmap38.scaleX - flow75.horizontalSpacing);
-        var var4462: String;
-        if (!hasAchievement39 && false) {
-            var4462 = Lang.t.get("???", null);
-        } else {
-            var4462 = Lang.getAchievementName(var4379);
-        }
+        var var4462: String = (!hasAchievement39 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var4379));
         var makeText76: Text = Assets.makeText(var4462, null, true, flow76);
         makeText76.maxWidthWanted = var186;
         makeText76.onResize();
-        var var4473: String;
-        if (!hasAchievement39 && false) {
-            var4473 = Lang.t.get("???", null);
-        } else {
-            var4473 = Lang.getAchievementDesc(var4379);
-        }
+        var var4473: String = (!hasAchievement39 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4379));
         var makeText77: Text = Assets.makeText(var4473, Text.COLORS.get("ST"), false, flow76);
         makeText77.maxWidthWanted = var186;
         makeText77.onResize();
@@ -5149,21 +4739,11 @@ class StatsPanel extends Process {
         flow78.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow78.set_isVertical(true);
         var190 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap39.tile.width * bitmap39.scaleX - flow77.horizontalSpacing);
-        var var4566: String;
-        if (!hasAchievement40) {
-            var4566 = Lang.t.get("???", null);
-        } else {
-            var4566 = Lang.getAchievementName(var4484);
-        }
+        var var4566: String = (!hasAchievement40 ? Lang.t.get("???", null) : Lang.getAchievementName(var4484));
         var makeText78: Text = Assets.makeText(var4566, null, true, flow78);
         makeText78.maxWidthWanted = var190;
         makeText78.onResize();
-        var var4576: String;
-        if (!hasAchievement40) {
-            var4576 = Lang.t.get("???", null);
-        } else {
-            var4576 = Lang.getAchievementDesc(var4484);
-        }
+        var var4576: String = (!hasAchievement40 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4484));
         var makeText79: Text = Assets.makeText(var4576, Text.COLORS.get("ST"), false, flow78);
         makeText79.maxWidthWanted = var190;
         makeText79.onResize();
@@ -5201,21 +4781,11 @@ class StatsPanel extends Process {
         flow80.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow80.set_isVertical(true);
         var194 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap40.tile.width * bitmap40.scaleX - flow79.horizontalSpacing);
-        var var4669: String;
-        if (!hasAchievement41) {
-            var4669 = Lang.t.get("???", null);
-        } else {
-            var4669 = Lang.getAchievementName(var4587);
-        }
+        var var4669: String = (!hasAchievement41 ? Lang.t.get("???", null) : Lang.getAchievementName(var4587));
         var makeText80: Text = Assets.makeText(var4669, null, true, flow80);
         makeText80.maxWidthWanted = var194;
         makeText80.onResize();
-        var var4679: String;
-        if (!hasAchievement41) {
-            var4679 = Lang.t.get("???", null);
-        } else {
-            var4679 = Lang.getAchievementDesc(var4587);
-        }
+        var var4679: String = (!hasAchievement41 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4587));
         var makeText81: Text = Assets.makeText(var4679, Text.COLORS.get("ST"), false, flow80);
         makeText81.maxWidthWanted = var194;
         makeText81.onResize();
@@ -5253,21 +4823,11 @@ class StatsPanel extends Process {
         flow82.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow82.set_isVertical(true);
         var198 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap41.tile.width * bitmap41.scaleX - flow81.horizontalSpacing);
-        var var4772: String;
-        if (!hasAchievement42) {
-            var4772 = Lang.t.get("???", null);
-        } else {
-            var4772 = Lang.getAchievementName(var4690);
-        }
+        var var4772: String = (!hasAchievement42 ? Lang.t.get("???", null) : Lang.getAchievementName(var4690));
         var makeText82: Text = Assets.makeText(var4772, null, true, flow82);
         makeText82.maxWidthWanted = var198;
         makeText82.onResize();
-        var var4782: String;
-        if (!hasAchievement42) {
-            var4782 = Lang.t.get("???", null);
-        } else {
-            var4782 = Lang.getAchievementDesc(var4690);
-        }
+        var var4782: String = (!hasAchievement42 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4690));
         var makeText83: Text = Assets.makeText(var4782, Text.COLORS.get("ST"), false, flow82);
         makeText83.maxWidthWanted = var198;
         makeText83.onResize();
@@ -5305,21 +4865,11 @@ class StatsPanel extends Process {
         flow84.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow84.set_isVertical(true);
         var202 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap42.tile.width * bitmap42.scaleX - flow83.horizontalSpacing);
-        var var4875: String;
-        if (!hasAchievement43) {
-            var4875 = Lang.t.get("???", null);
-        } else {
-            var4875 = Lang.getAchievementName(var4793);
-        }
+        var var4875: String = (!hasAchievement43 ? Lang.t.get("???", null) : Lang.getAchievementName(var4793));
         var makeText84: Text = Assets.makeText(var4875, null, true, flow84);
         makeText84.maxWidthWanted = var202;
         makeText84.onResize();
-        var var4885: String;
-        if (!hasAchievement43) {
-            var4885 = Lang.t.get("???", null);
-        } else {
-            var4885 = Lang.getAchievementDesc(var4793);
-        }
+        var var4885: String = (!hasAchievement43 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4793));
         var makeText85: Text = Assets.makeText(var4885, Text.COLORS.get("ST"), false, flow84);
         makeText85.maxWidthWanted = var202;
         makeText85.onResize();
@@ -5357,21 +4907,11 @@ class StatsPanel extends Process {
         flow86.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow86.set_isVertical(true);
         var206 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap43.tile.width * bitmap43.scaleX - flow85.horizontalSpacing);
-        var var4978: String;
-        if (!hasAchievement44) {
-            var4978 = Lang.t.get("???", null);
-        } else {
-            var4978 = Lang.getAchievementName(var4896);
-        }
+        var var4978: String = (!hasAchievement44 ? Lang.t.get("???", null) : Lang.getAchievementName(var4896));
         var makeText86: Text = Assets.makeText(var4978, null, true, flow86);
         makeText86.maxWidthWanted = var206;
         makeText86.onResize();
-        var var4988: String;
-        if (!hasAchievement44) {
-            var4988 = Lang.t.get("???", null);
-        } else {
-            var4988 = Lang.getAchievementDesc(var4896);
-        }
+        var var4988: String = (!hasAchievement44 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4896));
         var makeText87: Text = Assets.makeText(var4988, Text.COLORS.get("ST"), false, flow86);
         makeText87.maxWidthWanted = var206;
         makeText87.onResize();
@@ -5409,21 +4949,11 @@ class StatsPanel extends Process {
         flow88.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow88.set_isVertical(true);
         var210 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap44.tile.width * bitmap44.scaleX - flow87.horizontalSpacing);
-        var var5081: String;
-        if (!hasAchievement45) {
-            var5081 = Lang.t.get("???", null);
-        } else {
-            var5081 = Lang.getAchievementName(var4999);
-        }
+        var var5081: String = (!hasAchievement45 ? Lang.t.get("???", null) : Lang.getAchievementName(var4999));
         var makeText88: Text = Assets.makeText(var5081, null, true, flow88);
         makeText88.maxWidthWanted = var210;
         makeText88.onResize();
-        var var5091: String;
-        if (!hasAchievement45) {
-            var5091 = Lang.t.get("???", null);
-        } else {
-            var5091 = Lang.getAchievementDesc(var4999);
-        }
+        var var5091: String = (!hasAchievement45 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var4999));
         var makeText89: Text = Assets.makeText(var5091, Text.COLORS.get("ST"), false, flow88);
         makeText89.maxWidthWanted = var210;
         makeText89.onResize();
@@ -5461,21 +4991,11 @@ class StatsPanel extends Process {
         flow90.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow90.set_isVertical(true);
         var214 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap45.tile.width * bitmap45.scaleX - flow89.horizontalSpacing);
-        var var5185: String;
-        if (!hasAchievement46 && false) {
-            var5185 = Lang.t.get("???", null);
-        } else {
-            var5185 = Lang.getAchievementName(var5102);
-        }
+        var var5185: String = (!hasAchievement46 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5102));
         var makeText90: Text = Assets.makeText(var5185, null, true, flow90);
         makeText90.maxWidthWanted = var214;
         makeText90.onResize();
-        var var5196: String;
-        if (!hasAchievement46 && false) {
-            var5196 = Lang.t.get("???", null);
-        } else {
-            var5196 = Lang.getAchievementDesc(var5102);
-        }
+        var var5196: String = (!hasAchievement46 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5102));
         var makeText91: Text = Assets.makeText(var5196, Text.COLORS.get("ST"), false, flow90);
         makeText91.maxWidthWanted = var214;
         makeText91.onResize();
@@ -5513,21 +5033,11 @@ class StatsPanel extends Process {
         flow92.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow92.set_isVertical(true);
         var218 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap46.tile.width * bitmap46.scaleX - flow91.horizontalSpacing);
-        var var5289: String;
-        if (!hasAchievement47) {
-            var5289 = Lang.t.get("???", null);
-        } else {
-            var5289 = Lang.getAchievementName(var5207);
-        }
+        var var5289: String = (!hasAchievement47 ? Lang.t.get("???", null) : Lang.getAchievementName(var5207));
         var makeText92: Text = Assets.makeText(var5289, null, true, flow92);
         makeText92.maxWidthWanted = var218;
         makeText92.onResize();
-        var var5299: String;
-        if (!hasAchievement47) {
-            var5299 = Lang.t.get("???", null);
-        } else {
-            var5299 = Lang.getAchievementDesc(var5207);
-        }
+        var var5299: String = (!hasAchievement47 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5207));
         var makeText93: Text = Assets.makeText(var5299, Text.COLORS.get("ST"), false, flow92);
         makeText93.maxWidthWanted = var218;
         makeText93.onResize();
@@ -5565,21 +5075,11 @@ class StatsPanel extends Process {
         flow94.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow94.set_isVertical(true);
         var222 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap47.tile.width * bitmap47.scaleX - flow93.horizontalSpacing);
-        var var5393: String;
-        if (!hasAchievement48 && false) {
-            var5393 = Lang.t.get("???", null);
-        } else {
-            var5393 = Lang.getAchievementName(var5310);
-        }
+        var var5393: String = (!hasAchievement48 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5310));
         var makeText94: Text = Assets.makeText(var5393, null, true, flow94);
         makeText94.maxWidthWanted = var222;
         makeText94.onResize();
-        var var5404: String;
-        if (!hasAchievement48 && false) {
-            var5404 = Lang.t.get("???", null);
-        } else {
-            var5404 = Lang.getAchievementDesc(var5310);
-        }
+        var var5404: String = (!hasAchievement48 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5310));
         var makeText95: Text = Assets.makeText(var5404, Text.COLORS.get("ST"), false, flow94);
         makeText95.maxWidthWanted = var222;
         makeText95.onResize();
@@ -5641,21 +5141,11 @@ class StatsPanel extends Process {
         flow96.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow96.set_isVertical(true);
         var234 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap48.tile.width * bitmap48.scaleX - flow95.horizontalSpacing);
-        var var5522: String;
-        if (!hasAchievement49 && false) {
-            var5522 = Lang.t.get("???", null);
-        } else {
-            var5522 = Lang.getAchievementName(var5439);
-        }
+        var var5522: String = (!hasAchievement49 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5439));
         var makeText96: Text = Assets.makeText(var5522, null, true, flow96);
         makeText96.maxWidthWanted = var234;
         makeText96.onResize();
-        var var5533: String;
-        if (!hasAchievement49 && false) {
-            var5533 = Lang.t.get("???", null);
-        } else {
-            var5533 = Lang.getAchievementDesc(var5439);
-        }
+        var var5533: String = (!hasAchievement49 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5439));
         var makeText97: Text = Assets.makeText(var5533, Text.COLORS.get("ST"), false, flow96);
         makeText97.maxWidthWanted = var234;
         makeText97.onResize();
@@ -5693,21 +5183,11 @@ class StatsPanel extends Process {
         flow98.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow98.set_isVertical(true);
         var238 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap49.tile.width * bitmap49.scaleX - flow97.horizontalSpacing);
-        var var5627: String;
-        if (!hasAchievement50 && false) {
-            var5627 = Lang.t.get("???", null);
-        } else {
-            var5627 = Lang.getAchievementName(var5544);
-        }
+        var var5627: String = (!hasAchievement50 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5544));
         var makeText98: Text = Assets.makeText(var5627, null, true, flow98);
         makeText98.maxWidthWanted = var238;
         makeText98.onResize();
-        var var5638: String;
-        if (!hasAchievement50 && false) {
-            var5638 = Lang.t.get("???", null);
-        } else {
-            var5638 = Lang.getAchievementDesc(var5544);
-        }
+        var var5638: String = (!hasAchievement50 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5544));
         var makeText99: Text = Assets.makeText(var5638, Text.COLORS.get("ST"), false, flow98);
         makeText99.maxWidthWanted = var238;
         makeText99.onResize();
@@ -5745,21 +5225,11 @@ class StatsPanel extends Process {
         flow100.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow100.set_isVertical(true);
         var242 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap50.tile.width * bitmap50.scaleX - flow99.horizontalSpacing);
-        var var5732: String;
-        if (!hasAchievement51 && false) {
-            var5732 = Lang.t.get("???", null);
-        } else {
-            var5732 = Lang.getAchievementName(var5649);
-        }
+        var var5732: String = (!hasAchievement51 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5649));
         var makeText100: Text = Assets.makeText(var5732, null, true, flow100);
         makeText100.maxWidthWanted = var242;
         makeText100.onResize();
-        var var5743: String;
-        if (!hasAchievement51 && false) {
-            var5743 = Lang.t.get("???", null);
-        } else {
-            var5743 = Lang.getAchievementDesc(var5649);
-        }
+        var var5743: String = (!hasAchievement51 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5649));
         var makeText101: Text = Assets.makeText(var5743, Text.COLORS.get("ST"), false, flow100);
         makeText101.maxWidthWanted = var242;
         makeText101.onResize();
@@ -5797,21 +5267,11 @@ class StatsPanel extends Process {
         flow102.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow102.set_isVertical(true);
         var246 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap51.tile.width * bitmap51.scaleX - flow101.horizontalSpacing);
-        var var5837: String;
-        if (!hasAchievement52 && false) {
-            var5837 = Lang.t.get("???", null);
-        } else {
-            var5837 = Lang.getAchievementName(var5754);
-        }
+        var var5837: String = (!hasAchievement52 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5754));
         var makeText102: Text = Assets.makeText(var5837, null, true, flow102);
         makeText102.maxWidthWanted = var246;
         makeText102.onResize();
-        var var5848: String;
-        if (!hasAchievement52 && false) {
-            var5848 = Lang.t.get("???", null);
-        } else {
-            var5848 = Lang.getAchievementDesc(var5754);
-        }
+        var var5848: String = (!hasAchievement52 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5754));
         var makeText103: Text = Assets.makeText(var5848, Text.COLORS.get("ST"), false, flow102);
         makeText103.maxWidthWanted = var246;
         makeText103.onResize();
@@ -5849,21 +5309,11 @@ class StatsPanel extends Process {
         flow104.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow104.set_isVertical(true);
         var250 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap52.tile.width * bitmap52.scaleX - flow103.horizontalSpacing);
-        var var5942: String;
-        if (!hasAchievement53 && false) {
-            var5942 = Lang.t.get("???", null);
-        } else {
-            var5942 = Lang.getAchievementName(var5859);
-        }
+        var var5942: String = (!hasAchievement53 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5859));
         var makeText104: Text = Assets.makeText(var5942, null, true, flow104);
         makeText104.maxWidthWanted = var250;
         makeText104.onResize();
-        var var5953: String;
-        if (!hasAchievement53 && false) {
-            var5953 = Lang.t.get("???", null);
-        } else {
-            var5953 = Lang.getAchievementDesc(var5859);
-        }
+        var var5953: String = (!hasAchievement53 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5859));
         var makeText105: Text = Assets.makeText(var5953, Text.COLORS.get("ST"), false, flow104);
         makeText105.maxWidthWanted = var250;
         makeText105.onResize();
@@ -5925,21 +5375,11 @@ class StatsPanel extends Process {
         flow106.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow106.set_isVertical(true);
         var255 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap53.tile.width * bitmap53.scaleX - flow105.horizontalSpacing);
-        var var6078: String;
-        if (!hasAchievement54 && false) {
-            var6078 = Lang.t.get("???", null);
-        } else {
-            var6078 = Lang.getAchievementName(var5995);
-        }
+        var var6078: String = (!hasAchievement54 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var5995));
         var makeText106: Text = Assets.makeText(var6078, null, true, flow106);
         makeText106.maxWidthWanted = var255;
         makeText106.onResize();
-        var var6089: String;
-        if (!hasAchievement54 && false) {
-            var6089 = Lang.t.get("???", null);
-        } else {
-            var6089 = Lang.getAchievementDesc(var5995);
-        }
+        var var6089: String = (!hasAchievement54 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var5995));
         var makeText107: Text = Assets.makeText(var6089, Text.COLORS.get("ST"), false, flow106);
         makeText107.maxWidthWanted = var255;
         makeText107.onResize();
@@ -5977,21 +5417,11 @@ class StatsPanel extends Process {
         flow108.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow108.set_isVertical(true);
         var259 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap54.tile.width * bitmap54.scaleX - flow107.horizontalSpacing);
-        var var6182: String;
-        if (!hasAchievement55) {
-            var6182 = Lang.t.get("???", null);
-        } else {
-            var6182 = Lang.getAchievementName(var6100);
-        }
+        var var6182: String = (!hasAchievement55 ? Lang.t.get("???", null) : Lang.getAchievementName(var6100));
         var makeText108: Text = Assets.makeText(var6182, null, true, flow108);
         makeText108.maxWidthWanted = var259;
         makeText108.onResize();
-        var var6192: String;
-        if (!hasAchievement55) {
-            var6192 = Lang.t.get("???", null);
-        } else {
-            var6192 = Lang.getAchievementDesc(var6100);
-        }
+        var var6192: String = (!hasAchievement55 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6100));
         var makeText109: Text = Assets.makeText(var6192, Text.COLORS.get("ST"), false, flow108);
         makeText109.maxWidthWanted = var259;
         makeText109.onResize();
@@ -6029,21 +5459,11 @@ class StatsPanel extends Process {
         flow110.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow110.set_isVertical(true);
         var263 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap55.tile.width * bitmap55.scaleX - flow109.horizontalSpacing);
-        var var6285: String;
-        if (!hasAchievement56) {
-            var6285 = Lang.t.get("???", null);
-        } else {
-            var6285 = Lang.getAchievementName(var6203);
-        }
+        var var6285: String = (!hasAchievement56 ? Lang.t.get("???", null) : Lang.getAchievementName(var6203));
         var makeText110: Text = Assets.makeText(var6285, null, true, flow110);
         makeText110.maxWidthWanted = var263;
         makeText110.onResize();
-        var var6295: String;
-        if (!hasAchievement56) {
-            var6295 = Lang.t.get("???", null);
-        } else {
-            var6295 = Lang.getAchievementDesc(var6203);
-        }
+        var var6295: String = (!hasAchievement56 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6203));
         var makeText111: Text = Assets.makeText(var6295, Text.COLORS.get("ST"), false, flow110);
         makeText111.maxWidthWanted = var263;
         makeText111.onResize();
@@ -6081,21 +5501,11 @@ class StatsPanel extends Process {
         flow112.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow112.set_isVertical(true);
         var267 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap56.tile.width * bitmap56.scaleX - flow111.horizontalSpacing);
-        var var6388: String;
-        if (!hasAchievement57) {
-            var6388 = Lang.t.get("???", null);
-        } else {
-            var6388 = Lang.getAchievementName(var6306);
-        }
+        var var6388: String = (!hasAchievement57 ? Lang.t.get("???", null) : Lang.getAchievementName(var6306));
         var makeText112: Text = Assets.makeText(var6388, null, true, flow112);
         makeText112.maxWidthWanted = var267;
         makeText112.onResize();
-        var var6398: String;
-        if (!hasAchievement57) {
-            var6398 = Lang.t.get("???", null);
-        } else {
-            var6398 = Lang.getAchievementDesc(var6306);
-        }
+        var var6398: String = (!hasAchievement57 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6306));
         var makeText113: Text = Assets.makeText(var6398, Text.COLORS.get("ST"), false, flow112);
         makeText113.maxWidthWanted = var267;
         makeText113.onResize();
@@ -6133,21 +5543,11 @@ class StatsPanel extends Process {
         flow114.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow114.set_isVertical(true);
         var271 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap57.tile.width * bitmap57.scaleX - flow113.horizontalSpacing);
-        var var6492: String;
-        if (!hasAchievement58 && false) {
-            var6492 = Lang.t.get("???", null);
-        } else {
-            var6492 = Lang.getAchievementName(var6409);
-        }
+        var var6492: String = (!hasAchievement58 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var6409));
         var makeText114: Text = Assets.makeText(var6492, null, true, flow114);
         makeText114.maxWidthWanted = var271;
         makeText114.onResize();
-        var var6503: String;
-        if (!hasAchievement58 && false) {
-            var6503 = Lang.t.get("???", null);
-        } else {
-            var6503 = Lang.getAchievementDesc(var6409);
-        }
+        var var6503: String = (!hasAchievement58 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6409));
         var makeText115: Text = Assets.makeText(var6503, Text.COLORS.get("ST"), false, flow114);
         makeText115.maxWidthWanted = var271;
         makeText115.onResize();
@@ -6185,21 +5585,11 @@ class StatsPanel extends Process {
         flow116.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow116.set_isVertical(true);
         var275 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap58.tile.width * bitmap58.scaleX - flow115.horizontalSpacing);
-        var var6597: String;
-        if (!hasAchievement59 && false) {
-            var6597 = Lang.t.get("???", null);
-        } else {
-            var6597 = Lang.getAchievementName(var6514);
-        }
+        var var6597: String = (!hasAchievement59 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var6514));
         var makeText116: Text = Assets.makeText(var6597, null, true, flow116);
         makeText116.maxWidthWanted = var275;
         makeText116.onResize();
-        var var6608: String;
-        if (!hasAchievement59 && false) {
-            var6608 = Lang.t.get("???", null);
-        } else {
-            var6608 = Lang.getAchievementDesc(var6514);
-        }
+        var var6608: String = (!hasAchievement59 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6514));
         var makeText117: Text = Assets.makeText(var6608, Text.COLORS.get("ST"), false, flow116);
         makeText117.maxWidthWanted = var275;
         makeText117.onResize();
@@ -6237,21 +5627,11 @@ class StatsPanel extends Process {
         flow118.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow118.set_isVertical(true);
         var279 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap59.tile.width * bitmap59.scaleX - flow117.horizontalSpacing);
-        var var6701: String;
-        if (!hasAchievement60) {
-            var6701 = Lang.t.get("???", null);
-        } else {
-            var6701 = Lang.getAchievementName(var6619);
-        }
+        var var6701: String = (!hasAchievement60 ? Lang.t.get("???", null) : Lang.getAchievementName(var6619));
         var makeText118: Text = Assets.makeText(var6701, null, true, flow118);
         makeText118.maxWidthWanted = var279;
         makeText118.onResize();
-        var var6711: String;
-        if (!hasAchievement60) {
-            var6711 = Lang.t.get("???", null);
-        } else {
-            var6711 = Lang.getAchievementDesc(var6619);
-        }
+        var var6711: String = (!hasAchievement60 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6619));
         var makeText119: Text = Assets.makeText(var6711, Text.COLORS.get("ST"), false, flow118);
         makeText119.maxWidthWanted = var279;
         makeText119.onResize();
@@ -6289,21 +5669,11 @@ class StatsPanel extends Process {
         flow120.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow120.set_isVertical(true);
         var283 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap60.tile.width * bitmap60.scaleX - flow119.horizontalSpacing);
-        var var6805: String;
-        if (!hasAchievement61 && false) {
-            var6805 = Lang.t.get("???", null);
-        } else {
-            var6805 = Lang.getAchievementName(var6722);
-        }
+        var var6805: String = (!hasAchievement61 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var6722));
         var makeText120: Text = Assets.makeText(var6805, null, true, flow120);
         makeText120.maxWidthWanted = var283;
         makeText120.onResize();
-        var var6816: String;
-        if (!hasAchievement61 && false) {
-            var6816 = Lang.t.get("???", null);
-        } else {
-            var6816 = Lang.getAchievementDesc(var6722);
-        }
+        var var6816: String = (!hasAchievement61 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6722));
         var makeText121: Text = Assets.makeText(var6816, Text.COLORS.get("ST"), false, flow120);
         makeText121.maxWidthWanted = var283;
         makeText121.onResize();
@@ -6341,21 +5711,11 @@ class StatsPanel extends Process {
         flow122.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow122.set_isVertical(true);
         var287 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap61.tile.width * bitmap61.scaleX - flow121.horizontalSpacing);
-        var var6909: String;
-        if (!hasAchievement62) {
-            var6909 = Lang.t.get("???", null);
-        } else {
-            var6909 = Lang.getAchievementName(var6827);
-        }
+        var var6909: String = (!hasAchievement62 ? Lang.t.get("???", null) : Lang.getAchievementName(var6827));
         var makeText122: Text = Assets.makeText(var6909, null, true, flow122);
         makeText122.maxWidthWanted = var287;
         makeText122.onResize();
-        var var6919: String;
-        if (!hasAchievement62) {
-            var6919 = Lang.t.get("???", null);
-        } else {
-            var6919 = Lang.getAchievementDesc(var6827);
-        }
+        var var6919: String = (!hasAchievement62 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6827));
         var makeText123: Text = Assets.makeText(var6919, Text.COLORS.get("ST"), false, flow122);
         makeText123.maxWidthWanted = var287;
         makeText123.onResize();
@@ -6393,21 +5753,11 @@ class StatsPanel extends Process {
         flow124.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow124.set_isVertical(true);
         var291 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap62.tile.width * bitmap62.scaleX - flow123.horizontalSpacing);
-        var var7013: String;
-        if (!hasAchievement63 && false) {
-            var7013 = Lang.t.get("???", null);
-        } else {
-            var7013 = Lang.getAchievementName(var6930);
-        }
+        var var7013: String = (!hasAchievement63 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var6930));
         var makeText124: Text = Assets.makeText(var7013, null, true, flow124);
         makeText124.maxWidthWanted = var291;
         makeText124.onResize();
-        var var7024: String;
-        if (!hasAchievement63 && false) {
-            var7024 = Lang.t.get("???", null);
-        } else {
-            var7024 = Lang.getAchievementDesc(var6930);
-        }
+        var var7024: String = (!hasAchievement63 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var6930));
         var makeText125: Text = Assets.makeText(var7024, Text.COLORS.get("ST"), false, flow124);
         makeText125.maxWidthWanted = var291;
         makeText125.onResize();
@@ -6445,21 +5795,11 @@ class StatsPanel extends Process {
         flow126.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow126.set_isVertical(true);
         var295 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap63.tile.width * bitmap63.scaleX - flow125.horizontalSpacing);
-        var var7117: String;
-        if (!hasAchievement64) {
-            var7117 = Lang.t.get("???", null);
-        } else {
-            var7117 = Lang.getAchievementName(var7035);
-        }
+        var var7117: String = (!hasAchievement64 ? Lang.t.get("???", null) : Lang.getAchievementName(var7035));
         var makeText126: Text = Assets.makeText(var7117, null, true, flow126);
         makeText126.maxWidthWanted = var295;
         makeText126.onResize();
-        var var7127: String;
-        if (!hasAchievement64) {
-            var7127 = Lang.t.get("???", null);
-        } else {
-            var7127 = Lang.getAchievementDesc(var7035);
-        }
+        var var7127: String = (!hasAchievement64 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7035));
         var makeText127: Text = Assets.makeText(var7127, Text.COLORS.get("ST"), false, flow126);
         makeText127.maxWidthWanted = var295;
         makeText127.onResize();
@@ -6497,21 +5837,11 @@ class StatsPanel extends Process {
         flow128.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow128.set_isVertical(true);
         var299 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap64.tile.width * bitmap64.scaleX - flow127.horizontalSpacing);
-        var var7221: String;
-        if (!hasAchievement65 && false) {
-            var7221 = Lang.t.get("???", null);
-        } else {
-            var7221 = Lang.getAchievementName(var7138);
-        }
+        var var7221: String = (!hasAchievement65 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var7138));
         var makeText128: Text = Assets.makeText(var7221, null, true, flow128);
         makeText128.maxWidthWanted = var299;
         makeText128.onResize();
-        var var7232: String;
-        if (!hasAchievement65 && false) {
-            var7232 = Lang.t.get("???", null);
-        } else {
-            var7232 = Lang.getAchievementDesc(var7138);
-        }
+        var var7232: String = (!hasAchievement65 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7138));
         var makeText129: Text = Assets.makeText(var7232, Text.COLORS.get("ST"), false, flow128);
         makeText129.maxWidthWanted = var299;
         makeText129.onResize();
@@ -6549,21 +5879,11 @@ class StatsPanel extends Process {
         flow130.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow130.set_isVertical(true);
         var303 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap65.tile.width * bitmap65.scaleX - flow129.horizontalSpacing);
-        var var7325: String;
-        if (!hasAchievement66) {
-            var7325 = Lang.t.get("???", null);
-        } else {
-            var7325 = Lang.getAchievementName(var7243);
-        }
+        var var7325: String = (!hasAchievement66 ? Lang.t.get("???", null) : Lang.getAchievementName(var7243));
         var makeText130: Text = Assets.makeText(var7325, null, true, flow130);
         makeText130.maxWidthWanted = var303;
         makeText130.onResize();
-        var var7335: String;
-        if (!hasAchievement66) {
-            var7335 = Lang.t.get("???", null);
-        } else {
-            var7335 = Lang.getAchievementDesc(var7243);
-        }
+        var var7335: String = (!hasAchievement66 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7243));
         var makeText131: Text = Assets.makeText(var7335, Text.COLORS.get("ST"), false, flow130);
         makeText131.maxWidthWanted = var303;
         makeText131.onResize();
@@ -6601,21 +5921,11 @@ class StatsPanel extends Process {
         flow132.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow132.set_isVertical(true);
         var307 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap66.tile.width * bitmap66.scaleX - flow131.horizontalSpacing);
-        var var7429: String;
-        if (!hasAchievement67 && false) {
-            var7429 = Lang.t.get("???", null);
-        } else {
-            var7429 = Lang.getAchievementName(var7346);
-        }
+        var var7429: String = (!hasAchievement67 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var7346));
         var makeText132: Text = Assets.makeText(var7429, null, true, flow132);
         makeText132.maxWidthWanted = var307;
         makeText132.onResize();
-        var var7440: String;
-        if (!hasAchievement67 && false) {
-            var7440 = Lang.t.get("???", null);
-        } else {
-            var7440 = Lang.getAchievementDesc(var7346);
-        }
+        var var7440: String = (!hasAchievement67 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7346));
         var makeText133: Text = Assets.makeText(var7440, Text.COLORS.get("ST"), false, flow132);
         makeText133.maxWidthWanted = var307;
         makeText133.onResize();
@@ -6653,21 +5963,11 @@ class StatsPanel extends Process {
         flow134.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow134.set_isVertical(true);
         var311 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap67.tile.width * bitmap67.scaleX - flow133.horizontalSpacing);
-        var var7533: String;
-        if (!hasAchievement68) {
-            var7533 = Lang.t.get("???", null);
-        } else {
-            var7533 = Lang.getAchievementName(var7451);
-        }
+        var var7533: String = (!hasAchievement68 ? Lang.t.get("???", null) : Lang.getAchievementName(var7451));
         var makeText134: Text = Assets.makeText(var7533, null, true, flow134);
         makeText134.maxWidthWanted = var311;
         makeText134.onResize();
-        var var7543: String;
-        if (!hasAchievement68) {
-            var7543 = Lang.t.get("???", null);
-        } else {
-            var7543 = Lang.getAchievementDesc(var7451);
-        }
+        var var7543: String = (!hasAchievement68 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7451));
         var makeText135: Text = Assets.makeText(var7543, Text.COLORS.get("ST"), false, flow134);
         makeText135.maxWidthWanted = var311;
         makeText135.onResize();
@@ -6705,21 +6005,11 @@ class StatsPanel extends Process {
         flow136.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow136.set_isVertical(true);
         var315 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap68.tile.width * bitmap68.scaleX - flow135.horizontalSpacing);
-        var var7636: String;
-        if (!hasAchievement69) {
-            var7636 = Lang.t.get("???", null);
-        } else {
-            var7636 = Lang.getAchievementName(var7554);
-        }
+        var var7636: String = (!hasAchievement69 ? Lang.t.get("???", null) : Lang.getAchievementName(var7554));
         var makeText136: Text = Assets.makeText(var7636, null, true, flow136);
         makeText136.maxWidthWanted = var315;
         makeText136.onResize();
-        var var7646: String;
-        if (!hasAchievement69) {
-            var7646 = Lang.t.get("???", null);
-        } else {
-            var7646 = Lang.getAchievementDesc(var7554);
-        }
+        var var7646: String = (!hasAchievement69 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7554));
         var makeText137: Text = Assets.makeText(var7646, Text.COLORS.get("ST"), false, flow136);
         makeText137.maxWidthWanted = var315;
         makeText137.onResize();
@@ -6757,21 +6047,11 @@ class StatsPanel extends Process {
         flow138.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow138.set_isVertical(true);
         var319 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap69.tile.width * bitmap69.scaleX - flow137.horizontalSpacing);
-        var var7739: String;
-        if (!hasAchievement70) {
-            var7739 = Lang.t.get("???", null);
-        } else {
-            var7739 = Lang.getAchievementName(var7657);
-        }
+        var var7739: String = (!hasAchievement70 ? Lang.t.get("???", null) : Lang.getAchievementName(var7657));
         var makeText138: Text = Assets.makeText(var7739, null, true, flow138);
         makeText138.maxWidthWanted = var319;
         makeText138.onResize();
-        var var7749: String;
-        if (!hasAchievement70) {
-            var7749 = Lang.t.get("???", null);
-        } else {
-            var7749 = Lang.getAchievementDesc(var7657);
-        }
+        var var7749: String = (!hasAchievement70 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7657));
         var makeText139: Text = Assets.makeText(var7749, Text.COLORS.get("ST"), false, flow138);
         makeText139.maxWidthWanted = var319;
         makeText139.onResize();
@@ -6809,21 +6089,11 @@ class StatsPanel extends Process {
         flow140.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow140.set_isVertical(true);
         var323 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap70.tile.width * bitmap70.scaleX - flow139.horizontalSpacing);
-        var var7843: String;
-        if (!hasAchievement71 && false) {
-            var7843 = Lang.t.get("???", null);
-        } else {
-            var7843 = Lang.getAchievementName(var7760);
-        }
+        var var7843: String = (!hasAchievement71 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var7760));
         var makeText140: Text = Assets.makeText(var7843, null, true, flow140);
         makeText140.maxWidthWanted = var323;
         makeText140.onResize();
-        var var7854: String;
-        if (!hasAchievement71 && false) {
-            var7854 = Lang.t.get("???", null);
-        } else {
-            var7854 = Lang.getAchievementDesc(var7760);
-        }
+        var var7854: String = (!hasAchievement71 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7760));
         var makeText141: Text = Assets.makeText(var7854, Text.COLORS.get("ST"), false, flow140);
         makeText141.maxWidthWanted = var323;
         makeText141.onResize();
@@ -6861,21 +6131,11 @@ class StatsPanel extends Process {
         flow142.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow142.set_isVertical(true);
         var327 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap71.tile.width * bitmap71.scaleX - flow141.horizontalSpacing);
-        var var7947: String;
-        if (!hasAchievement72) {
-            var7947 = Lang.t.get("???", null);
-        } else {
-            var7947 = Lang.getAchievementName(var7865);
-        }
+        var var7947: String = (!hasAchievement72 ? Lang.t.get("???", null) : Lang.getAchievementName(var7865));
         var makeText142: Text = Assets.makeText(var7947, null, true, flow142);
         makeText142.maxWidthWanted = var327;
         makeText142.onResize();
-        var var7957: String;
-        if (!hasAchievement72) {
-            var7957 = Lang.t.get("???", null);
-        } else {
-            var7957 = Lang.getAchievementDesc(var7865);
-        }
+        var var7957: String = (!hasAchievement72 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7865));
         var makeText143: Text = Assets.makeText(var7957, Text.COLORS.get("ST"), false, flow142);
         makeText143.maxWidthWanted = var327;
         makeText143.onResize();
@@ -6913,21 +6173,11 @@ class StatsPanel extends Process {
         flow144.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow144.set_isVertical(true);
         var331 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap72.tile.width * bitmap72.scaleX - flow143.horizontalSpacing);
-        var var8050: String;
-        if (!hasAchievement73) {
-            var8050 = Lang.t.get("???", null);
-        } else {
-            var8050 = Lang.getAchievementName(var7968);
-        }
+        var var8050: String = (!hasAchievement73 ? Lang.t.get("???", null) : Lang.getAchievementName(var7968));
         var makeText144: Text = Assets.makeText(var8050, null, true, flow144);
         makeText144.maxWidthWanted = var331;
         makeText144.onResize();
-        var var8060: String;
-        if (!hasAchievement73) {
-            var8060 = Lang.t.get("???", null);
-        } else {
-            var8060 = Lang.getAchievementDesc(var7968);
-        }
+        var var8060: String = (!hasAchievement73 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var7968));
         var makeText145: Text = Assets.makeText(var8060, Text.COLORS.get("ST"), false, flow144);
         makeText145.maxWidthWanted = var331;
         makeText145.onResize();
@@ -6965,21 +6215,11 @@ class StatsPanel extends Process {
         flow146.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow146.set_isVertical(true);
         var335 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap73.tile.width * bitmap73.scaleX - flow145.horizontalSpacing);
-        var var8153: String;
-        if (!hasAchievement74) {
-            var8153 = Lang.t.get("???", null);
-        } else {
-            var8153 = Lang.getAchievementName(var8071);
-        }
+        var var8153: String = (!hasAchievement74 ? Lang.t.get("???", null) : Lang.getAchievementName(var8071));
         var makeText146: Text = Assets.makeText(var8153, null, true, flow146);
         makeText146.maxWidthWanted = var335;
         makeText146.onResize();
-        var var8163: String;
-        if (!hasAchievement74) {
-            var8163 = Lang.t.get("???", null);
-        } else {
-            var8163 = Lang.getAchievementDesc(var8071);
-        }
+        var var8163: String = (!hasAchievement74 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8071));
         var makeText147: Text = Assets.makeText(var8163, Text.COLORS.get("ST"), false, flow146);
         makeText147.maxWidthWanted = var335;
         makeText147.onResize();
@@ -7017,21 +6257,11 @@ class StatsPanel extends Process {
         flow148.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow148.set_isVertical(true);
         var339 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap74.tile.width * bitmap74.scaleX - flow147.horizontalSpacing);
-        var var8256: String;
-        if (!hasAchievement75) {
-            var8256 = Lang.t.get("???", null);
-        } else {
-            var8256 = Lang.getAchievementName(var8174);
-        }
+        var var8256: String = (!hasAchievement75 ? Lang.t.get("???", null) : Lang.getAchievementName(var8174));
         var makeText148: Text = Assets.makeText(var8256, null, true, flow148);
         makeText148.maxWidthWanted = var339;
         makeText148.onResize();
-        var var8266: String;
-        if (!hasAchievement75) {
-            var8266 = Lang.t.get("???", null);
-        } else {
-            var8266 = Lang.getAchievementDesc(var8174);
-        }
+        var var8266: String = (!hasAchievement75 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8174));
         var makeText149: Text = Assets.makeText(var8266, Text.COLORS.get("ST"), false, flow148);
         makeText149.maxWidthWanted = var339;
         makeText149.onResize();
@@ -7069,21 +6299,11 @@ class StatsPanel extends Process {
         flow150.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow150.set_isVertical(true);
         var343 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap75.tile.width * bitmap75.scaleX - flow149.horizontalSpacing);
-        var var8360: String;
-        if (!hasAchievement76 && false) {
-            var8360 = Lang.t.get("???", null);
-        } else {
-            var8360 = Lang.getAchievementName(var8277);
-        }
+        var var8360: String = (!hasAchievement76 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var8277));
         var makeText150: Text = Assets.makeText(var8360, null, true, flow150);
         makeText150.maxWidthWanted = var343;
         makeText150.onResize();
-        var var8371: String;
-        if (!hasAchievement76 && false) {
-            var8371 = Lang.t.get("???", null);
-        } else {
-            var8371 = Lang.getAchievementDesc(var8277);
-        }
+        var var8371: String = (!hasAchievement76 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8277));
         var makeText151: Text = Assets.makeText(var8371, Text.COLORS.get("ST"), false, flow150);
         makeText151.maxWidthWanted = var343;
         makeText151.onResize();
@@ -7121,21 +6341,11 @@ class StatsPanel extends Process {
         flow152.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow152.set_isVertical(true);
         var347 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap76.tile.width * bitmap76.scaleX - flow151.horizontalSpacing);
-        var var8464: String;
-        if (!hasAchievement77) {
-            var8464 = Lang.t.get("???", null);
-        } else {
-            var8464 = Lang.getAchievementName(var8382);
-        }
+        var var8464: String = (!hasAchievement77 ? Lang.t.get("???", null) : Lang.getAchievementName(var8382));
         var makeText152: Text = Assets.makeText(var8464, null, true, flow152);
         makeText152.maxWidthWanted = var347;
         makeText152.onResize();
-        var var8474: String;
-        if (!hasAchievement77) {
-            var8474 = Lang.t.get("???", null);
-        } else {
-            var8474 = Lang.getAchievementDesc(var8382);
-        }
+        var var8474: String = (!hasAchievement77 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8382));
         var makeText153: Text = Assets.makeText(var8474, Text.COLORS.get("ST"), false, flow152);
         makeText153.maxWidthWanted = var347;
         makeText153.onResize();
@@ -7173,21 +6383,11 @@ class StatsPanel extends Process {
         flow154.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow154.set_isVertical(true);
         var351 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap77.tile.width * bitmap77.scaleX - flow153.horizontalSpacing);
-        var var8568: String;
-        if (!hasAchievement78 && false) {
-            var8568 = Lang.t.get("???", null);
-        } else {
-            var8568 = Lang.getAchievementName(var8485);
-        }
+        var var8568: String = (!hasAchievement78 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var8485));
         var makeText154: Text = Assets.makeText(var8568, null, true, flow154);
         makeText154.maxWidthWanted = var351;
         makeText154.onResize();
-        var var8579: String;
-        if (!hasAchievement78 && false) {
-            var8579 = Lang.t.get("???", null);
-        } else {
-            var8579 = Lang.getAchievementDesc(var8485);
-        }
+        var var8579: String = (!hasAchievement78 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8485));
         var makeText155: Text = Assets.makeText(var8579, Text.COLORS.get("ST"), false, flow154);
         makeText155.maxWidthWanted = var351;
         makeText155.onResize();
@@ -7249,21 +6449,11 @@ class StatsPanel extends Process {
         flow156.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow156.set_isVertical(true);
         var356 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap78.tile.width * bitmap78.scaleX - flow155.horizontalSpacing);
-        var var8704: String;
-        if (!hasAchievement79 && false) {
-            var8704 = Lang.t.get("???", null);
-        } else {
-            var8704 = Lang.getAchievementName(var8621);
-        }
+        var var8704: String = (!hasAchievement79 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var8621));
         var makeText156: Text = Assets.makeText(var8704, null, true, flow156);
         makeText156.maxWidthWanted = var356;
         makeText156.onResize();
-        var var8715: String;
-        if (!hasAchievement79 && false) {
-            var8715 = Lang.t.get("???", null);
-        } else {
-            var8715 = Lang.getAchievementDesc(var8621);
-        }
+        var var8715: String = (!hasAchievement79 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8621));
         var makeText157: Text = Assets.makeText(var8715, Text.COLORS.get("ST"), false, flow156);
         makeText157.maxWidthWanted = var356;
         makeText157.onResize();
@@ -7301,21 +6491,11 @@ class StatsPanel extends Process {
         flow158.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow158.set_isVertical(true);
         var360 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap79.tile.width * bitmap79.scaleX - flow157.horizontalSpacing);
-        var var8809: String;
-        if (!hasAchievement80 && false) {
-            var8809 = Lang.t.get("???", null);
-        } else {
-            var8809 = Lang.getAchievementName(var8726);
-        }
+        var var8809: String = (!hasAchievement80 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var8726));
         var makeText158: Text = Assets.makeText(var8809, null, true, flow158);
         makeText158.maxWidthWanted = var360;
         makeText158.onResize();
-        var var8820: String;
-        if (!hasAchievement80 && false) {
-            var8820 = Lang.t.get("???", null);
-        } else {
-            var8820 = Lang.getAchievementDesc(var8726);
-        }
+        var var8820: String = (!hasAchievement80 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8726));
         var makeText159: Text = Assets.makeText(var8820, Text.COLORS.get("ST"), false, flow158);
         makeText159.maxWidthWanted = var360;
         makeText159.onResize();
@@ -7353,21 +6533,11 @@ class StatsPanel extends Process {
         flow160.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow160.set_isVertical(true);
         var364 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap80.tile.width * bitmap80.scaleX - flow159.horizontalSpacing);
-        var var8913: String;
-        if (!hasAchievement81) {
-            var8913 = Lang.t.get("???", null);
-        } else {
-            var8913 = Lang.getAchievementName(var8831);
-        }
+        var var8913: String = (!hasAchievement81 ? Lang.t.get("???", null) : Lang.getAchievementName(var8831));
         var makeText160: Text = Assets.makeText(var8913, null, true, flow160);
         makeText160.maxWidthWanted = var364;
         makeText160.onResize();
-        var var8923: String;
-        if (!hasAchievement81) {
-            var8923 = Lang.t.get("???", null);
-        } else {
-            var8923 = Lang.getAchievementDesc(var8831);
-        }
+        var var8923: String = (!hasAchievement81 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8831));
         var makeText161: Text = Assets.makeText(var8923, Text.COLORS.get("ST"), false, flow160);
         makeText161.maxWidthWanted = var364;
         makeText161.onResize();
@@ -7405,21 +6575,11 @@ class StatsPanel extends Process {
         flow162.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow162.set_isVertical(true);
         var368 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap81.tile.width * bitmap81.scaleX - flow161.horizontalSpacing);
-        var var9016: String;
-        if (!hasAchievement82) {
-            var9016 = Lang.t.get("???", null);
-        } else {
-            var9016 = Lang.getAchievementName(var8934);
-        }
+        var var9016: String = (!hasAchievement82 ? Lang.t.get("???", null) : Lang.getAchievementName(var8934));
         var makeText162: Text = Assets.makeText(var9016, null, true, flow162);
         makeText162.maxWidthWanted = var368;
         makeText162.onResize();
-        var var9026: String;
-        if (!hasAchievement82) {
-            var9026 = Lang.t.get("???", null);
-        } else {
-            var9026 = Lang.getAchievementDesc(var8934);
-        }
+        var var9026: String = (!hasAchievement82 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var8934));
         var makeText163: Text = Assets.makeText(var9026, Text.COLORS.get("ST"), false, flow162);
         makeText163.maxWidthWanted = var368;
         makeText163.onResize();
@@ -7457,21 +6617,11 @@ class StatsPanel extends Process {
         flow164.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow164.set_isVertical(true);
         var372 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap82.tile.width * bitmap82.scaleX - flow163.horizontalSpacing);
-        var var9120: String;
-        if (!hasAchievement83 && false) {
-            var9120 = Lang.t.get("???", null);
-        } else {
-            var9120 = Lang.getAchievementName(var9037);
-        }
+        var var9120: String = (!hasAchievement83 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var9037));
         var makeText164: Text = Assets.makeText(var9120, null, true, flow164);
         makeText164.maxWidthWanted = var372;
         makeText164.onResize();
-        var var9131: String;
-        if (!hasAchievement83 && false) {
-            var9131 = Lang.t.get("???", null);
-        } else {
-            var9131 = Lang.getAchievementDesc(var9037);
-        }
+        var var9131: String = (!hasAchievement83 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9037));
         var makeText165: Text = Assets.makeText(var9131, Text.COLORS.get("ST"), false, flow164);
         makeText165.maxWidthWanted = var372;
         makeText165.onResize();
@@ -7509,21 +6659,11 @@ class StatsPanel extends Process {
         flow166.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow166.set_isVertical(true);
         var376 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap83.tile.width * bitmap83.scaleX - flow165.horizontalSpacing);
-        var var9225: String;
-        if (!hasAchievement84 && false) {
-            var9225 = Lang.t.get("???", null);
-        } else {
-            var9225 = Lang.getAchievementName(var9142);
-        }
+        var var9225: String = (!hasAchievement84 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var9142));
         var makeText166: Text = Assets.makeText(var9225, null, true, flow166);
         makeText166.maxWidthWanted = var376;
         makeText166.onResize();
-        var var9236: String;
-        if (!hasAchievement84 && false) {
-            var9236 = Lang.t.get("???", null);
-        } else {
-            var9236 = Lang.getAchievementDesc(var9142);
-        }
+        var var9236: String = (!hasAchievement84 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9142));
         var makeText167: Text = Assets.makeText(var9236, Text.COLORS.get("ST"), false, flow166);
         makeText167.maxWidthWanted = var376;
         makeText167.onResize();
@@ -7561,21 +6701,11 @@ class StatsPanel extends Process {
         flow168.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow168.set_isVertical(true);
         var380 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap84.tile.width * bitmap84.scaleX - flow167.horizontalSpacing);
-        var var9330: String;
-        if (!hasAchievement85 && false) {
-            var9330 = Lang.t.get("???", null);
-        } else {
-            var9330 = Lang.getAchievementName(var9247);
-        }
+        var var9330: String = (!hasAchievement85 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var9247));
         var makeText168: Text = Assets.makeText(var9330, null, true, flow168);
         makeText168.maxWidthWanted = var380;
         makeText168.onResize();
-        var var9341: String;
-        if (!hasAchievement85 && false) {
-            var9341 = Lang.t.get("???", null);
-        } else {
-            var9341 = Lang.getAchievementDesc(var9247);
-        }
+        var var9341: String = (!hasAchievement85 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9247));
         var makeText169: Text = Assets.makeText(var9341, Text.COLORS.get("ST"), false, flow168);
         makeText169.maxWidthWanted = var380;
         makeText169.onResize();
@@ -7613,21 +6743,11 @@ class StatsPanel extends Process {
         flow170.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow170.set_isVertical(true);
         var384 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap85.tile.width * bitmap85.scaleX - flow169.horizontalSpacing);
-        var var9434: String;
-        if (!hasAchievement86) {
-            var9434 = Lang.t.get("???", null);
-        } else {
-            var9434 = Lang.getAchievementName(var9352);
-        }
+        var var9434: String = (!hasAchievement86 ? Lang.t.get("???", null) : Lang.getAchievementName(var9352));
         var makeText170: Text = Assets.makeText(var9434, null, true, flow170);
         makeText170.maxWidthWanted = var384;
         makeText170.onResize();
-        var var9444: String;
-        if (!hasAchievement86) {
-            var9444 = Lang.t.get("???", null);
-        } else {
-            var9444 = Lang.getAchievementDesc(var9352);
-        }
+        var var9444: String = (!hasAchievement86 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9352));
         var makeText171: Text = Assets.makeText(var9444, Text.COLORS.get("ST"), false, flow170);
         makeText171.maxWidthWanted = var384;
         makeText171.onResize();
@@ -7665,21 +6785,11 @@ class StatsPanel extends Process {
         flow172.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow172.set_isVertical(true);
         var388 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap86.tile.width * bitmap86.scaleX - flow171.horizontalSpacing);
-        var var9537: String;
-        if (!hasAchievement87) {
-            var9537 = Lang.t.get("???", null);
-        } else {
-            var9537 = Lang.getAchievementName(var9455);
-        }
+        var var9537: String = (!hasAchievement87 ? Lang.t.get("???", null) : Lang.getAchievementName(var9455));
         var makeText172: Text = Assets.makeText(var9537, null, true, flow172);
         makeText172.maxWidthWanted = var388;
         makeText172.onResize();
-        var var9547: String;
-        if (!hasAchievement87) {
-            var9547 = Lang.t.get("???", null);
-        } else {
-            var9547 = Lang.getAchievementDesc(var9455);
-        }
+        var var9547: String = (!hasAchievement87 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9455));
         var makeText173: Text = Assets.makeText(var9547, Text.COLORS.get("ST"), false, flow172);
         makeText173.maxWidthWanted = var388;
         makeText173.onResize();
@@ -7717,21 +6827,11 @@ class StatsPanel extends Process {
         flow174.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow174.set_isVertical(true);
         var392 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap87.tile.width * bitmap87.scaleX - flow173.horizontalSpacing);
-        var var9640: String;
-        if (!hasAchievement88) {
-            var9640 = Lang.t.get("???", null);
-        } else {
-            var9640 = Lang.getAchievementName(var9558);
-        }
+        var var9640: String = (!hasAchievement88 ? Lang.t.get("???", null) : Lang.getAchievementName(var9558));
         var makeText174: Text = Assets.makeText(var9640, null, true, flow174);
         makeText174.maxWidthWanted = var392;
         makeText174.onResize();
-        var var9650: String;
-        if (!hasAchievement88) {
-            var9650 = Lang.t.get("???", null);
-        } else {
-            var9650 = Lang.getAchievementDesc(var9558);
-        }
+        var var9650: String = (!hasAchievement88 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9558));
         var makeText175: Text = Assets.makeText(var9650, Text.COLORS.get("ST"), false, flow174);
         makeText175.maxWidthWanted = var392;
         makeText175.onResize();
@@ -7769,21 +6869,11 @@ class StatsPanel extends Process {
         flow176.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow176.set_isVertical(true);
         var396 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap88.tile.width * bitmap88.scaleX - flow175.horizontalSpacing);
-        var var9743: String;
-        if (!hasAchievement89) {
-            var9743 = Lang.t.get("???", null);
-        } else {
-            var9743 = Lang.getAchievementName(var9661);
-        }
+        var var9743: String = (!hasAchievement89 ? Lang.t.get("???", null) : Lang.getAchievementName(var9661));
         var makeText176: Text = Assets.makeText(var9743, null, true, flow176);
         makeText176.maxWidthWanted = var396;
         makeText176.onResize();
-        var var9753: String;
-        if (!hasAchievement89) {
-            var9753 = Lang.t.get("???", null);
-        } else {
-            var9753 = Lang.getAchievementDesc(var9661);
-        }
+        var var9753: String = (!hasAchievement89 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9661));
         var makeText177: Text = Assets.makeText(var9753, Text.COLORS.get("ST"), false, flow176);
         makeText177.maxWidthWanted = var396;
         makeText177.onResize();
@@ -7821,21 +6911,11 @@ class StatsPanel extends Process {
         flow178.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow178.set_isVertical(true);
         var400 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap89.tile.width * bitmap89.scaleX - flow177.horizontalSpacing);
-        var var9846: String;
-        if (!hasAchievement90) {
-            var9846 = Lang.t.get("???", null);
-        } else {
-            var9846 = Lang.getAchievementName(var9764);
-        }
+        var var9846: String = (!hasAchievement90 ? Lang.t.get("???", null) : Lang.getAchievementName(var9764));
         var makeText178: Text = Assets.makeText(var9846, null, true, flow178);
         makeText178.maxWidthWanted = var400;
         makeText178.onResize();
-        var var9856: String;
-        if (!hasAchievement90) {
-            var9856 = Lang.t.get("???", null);
-        } else {
-            var9856 = Lang.getAchievementDesc(var9764);
-        }
+        var var9856: String = (!hasAchievement90 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9764));
         var makeText179: Text = Assets.makeText(var9856, Text.COLORS.get("ST"), false, flow178);
         makeText179.maxWidthWanted = var400;
         makeText179.onResize();
@@ -7897,21 +6977,11 @@ class StatsPanel extends Process {
         flow180.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow180.set_isVertical(true);
         var405 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap90.tile.width * bitmap90.scaleX - flow179.horizontalSpacing);
-        var var9980: String;
-        if (!hasAchievement91) {
-            var9980 = Lang.t.get("???", null);
-        } else {
-            var9980 = Lang.getAchievementName(var9898);
-        }
+        var var9980: String = (!hasAchievement91 ? Lang.t.get("???", null) : Lang.getAchievementName(var9898));
         var makeText180: Text = Assets.makeText(var9980, null, true, flow180);
         makeText180.maxWidthWanted = var405;
         makeText180.onResize();
-        var var9990: String;
-        if (!hasAchievement91) {
-            var9990 = Lang.t.get("???", null);
-        } else {
-            var9990 = Lang.getAchievementDesc(var9898);
-        }
+        var var9990: String = (!hasAchievement91 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var9898));
         var makeText181: Text = Assets.makeText(var9990, Text.COLORS.get("ST"), false, flow180);
         makeText181.maxWidthWanted = var405;
         makeText181.onResize();
@@ -7949,21 +7019,11 @@ class StatsPanel extends Process {
         flow182.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow182.set_isVertical(true);
         var409 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap91.tile.width * bitmap91.scaleX - flow181.horizontalSpacing);
-        var var10083: String;
-        if (!hasAchievement92) {
-            var10083 = Lang.t.get("???", null);
-        } else {
-            var10083 = Lang.getAchievementName(var10001);
-        }
+        var var10083: String = (!hasAchievement92 ? Lang.t.get("???", null) : Lang.getAchievementName(var10001));
         var makeText182: Text = Assets.makeText(var10083, null, true, flow182);
         makeText182.maxWidthWanted = var409;
         makeText182.onResize();
-        var var10093: String;
-        if (!hasAchievement92) {
-            var10093 = Lang.t.get("???", null);
-        } else {
-            var10093 = Lang.getAchievementDesc(var10001);
-        }
+        var var10093: String = (!hasAchievement92 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10001));
         var makeText183: Text = Assets.makeText(var10093, Text.COLORS.get("ST"), false, flow182);
         makeText183.maxWidthWanted = var409;
         makeText183.onResize();
@@ -8001,21 +7061,11 @@ class StatsPanel extends Process {
         flow184.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow184.set_isVertical(true);
         var413 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap92.tile.width * bitmap92.scaleX - flow183.horizontalSpacing);
-        var var10186: String;
-        if (!hasAchievement93) {
-            var10186 = Lang.t.get("???", null);
-        } else {
-            var10186 = Lang.getAchievementName(var10104);
-        }
+        var var10186: String = (!hasAchievement93 ? Lang.t.get("???", null) : Lang.getAchievementName(var10104));
         var makeText184: Text = Assets.makeText(var10186, null, true, flow184);
         makeText184.maxWidthWanted = var413;
         makeText184.onResize();
-        var var10196: String;
-        if (!hasAchievement93) {
-            var10196 = Lang.t.get("???", null);
-        } else {
-            var10196 = Lang.getAchievementDesc(var10104);
-        }
+        var var10196: String = (!hasAchievement93 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10104));
         var makeText185: Text = Assets.makeText(var10196, Text.COLORS.get("ST"), false, flow184);
         makeText185.maxWidthWanted = var413;
         makeText185.onResize();
@@ -8053,21 +7103,11 @@ class StatsPanel extends Process {
         flow186.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow186.set_isVertical(true);
         var417 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap93.tile.width * bitmap93.scaleX - flow185.horizontalSpacing);
-        var var10289: String;
-        if (!hasAchievement94) {
-            var10289 = Lang.t.get("???", null);
-        } else {
-            var10289 = Lang.getAchievementName(var10207);
-        }
+        var var10289: String = (!hasAchievement94 ? Lang.t.get("???", null) : Lang.getAchievementName(var10207));
         var makeText186: Text = Assets.makeText(var10289, null, true, flow186);
         makeText186.maxWidthWanted = var417;
         makeText186.onResize();
-        var var10299: String;
-        if (!hasAchievement94) {
-            var10299 = Lang.t.get("???", null);
-        } else {
-            var10299 = Lang.getAchievementDesc(var10207);
-        }
+        var var10299: String = (!hasAchievement94 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10207));
         var makeText187: Text = Assets.makeText(var10299, Text.COLORS.get("ST"), false, flow186);
         makeText187.maxWidthWanted = var417;
         makeText187.onResize();
@@ -8129,21 +7169,11 @@ class StatsPanel extends Process {
         flow188.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow188.set_isVertical(true);
         var422 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap94.tile.width * bitmap94.scaleX - flow187.horizontalSpacing);
-        var var10424: String;
-        if (!hasAchievement95 && false) {
-            var10424 = Lang.t.get("???", null);
-        } else {
-            var10424 = Lang.getAchievementName(var10341);
-        }
+        var var10424: String = (!hasAchievement95 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var10341));
         var makeText188: Text = Assets.makeText(var10424, null, true, flow188);
         makeText188.maxWidthWanted = var422;
         makeText188.onResize();
-        var var10435: String;
-        if (!hasAchievement95 && false) {
-            var10435 = Lang.t.get("???", null);
-        } else {
-            var10435 = Lang.getAchievementDesc(var10341);
-        }
+        var var10435: String = (!hasAchievement95 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10341));
         var makeText189: Text = Assets.makeText(var10435, Text.COLORS.get("ST"), false, flow188);
         makeText189.maxWidthWanted = var422;
         makeText189.onResize();
@@ -8181,21 +7211,11 @@ class StatsPanel extends Process {
         flow190.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow190.set_isVertical(true);
         var426 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap95.tile.width * bitmap95.scaleX - flow189.horizontalSpacing);
-        var var10528: String;
-        if (!hasAchievement96) {
-            var10528 = Lang.t.get("???", null);
-        } else {
-            var10528 = Lang.getAchievementName(var10446);
-        }
+        var var10528: String = (!hasAchievement96 ? Lang.t.get("???", null) : Lang.getAchievementName(var10446));
         var makeText190: Text = Assets.makeText(var10528, null, true, flow190);
         makeText190.maxWidthWanted = var426;
         makeText190.onResize();
-        var var10538: String;
-        if (!hasAchievement96) {
-            var10538 = Lang.t.get("???", null);
-        } else {
-            var10538 = Lang.getAchievementDesc(var10446);
-        }
+        var var10538: String = (!hasAchievement96 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10446));
         var makeText191: Text = Assets.makeText(var10538, Text.COLORS.get("ST"), false, flow190);
         makeText191.maxWidthWanted = var426;
         makeText191.onResize();
@@ -8233,21 +7253,11 @@ class StatsPanel extends Process {
         flow192.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow192.set_isVertical(true);
         var430 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap96.tile.width * bitmap96.scaleX - flow191.horizontalSpacing);
-        var var10632: String;
-        if (!hasAchievement97 && false) {
-            var10632 = Lang.t.get("???", null);
-        } else {
-            var10632 = Lang.getAchievementName(var10549);
-        }
+        var var10632: String = (!hasAchievement97 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var10549));
         var makeText192: Text = Assets.makeText(var10632, null, true, flow192);
         makeText192.maxWidthWanted = var430;
         makeText192.onResize();
-        var var10643: String;
-        if (!hasAchievement97 && false) {
-            var10643 = Lang.t.get("???", null);
-        } else {
-            var10643 = Lang.getAchievementDesc(var10549);
-        }
+        var var10643: String = (!hasAchievement97 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10549));
         var makeText193: Text = Assets.makeText(var10643, Text.COLORS.get("ST"), false, flow192);
         makeText193.maxWidthWanted = var430;
         makeText193.onResize();
@@ -8285,21 +7295,11 @@ class StatsPanel extends Process {
         flow194.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow194.set_isVertical(true);
         var434 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap97.tile.width * bitmap97.scaleX - flow193.horizontalSpacing);
-        var var10736: String;
-        if (!hasAchievement98) {
-            var10736 = Lang.t.get("???", null);
-        } else {
-            var10736 = Lang.getAchievementName(var10654);
-        }
+        var var10736: String = (!hasAchievement98 ? Lang.t.get("???", null) : Lang.getAchievementName(var10654));
         var makeText194: Text = Assets.makeText(var10736, null, true, flow194);
         makeText194.maxWidthWanted = var434;
         makeText194.onResize();
-        var var10746: String;
-        if (!hasAchievement98) {
-            var10746 = Lang.t.get("???", null);
-        } else {
-            var10746 = Lang.getAchievementDesc(var10654);
-        }
+        var var10746: String = (!hasAchievement98 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10654));
         var makeText195: Text = Assets.makeText(var10746, Text.COLORS.get("ST"), false, flow194);
         makeText195.maxWidthWanted = var434;
         makeText195.onResize();
@@ -8337,21 +7337,11 @@ class StatsPanel extends Process {
         flow196.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow196.set_isVertical(true);
         var438 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap98.tile.width * bitmap98.scaleX - flow195.horizontalSpacing);
-        var var10839: String;
-        if (!hasAchievement99) {
-            var10839 = Lang.t.get("???", null);
-        } else {
-            var10839 = Lang.getAchievementName(var10757);
-        }
+        var var10839: String = (!hasAchievement99 ? Lang.t.get("???", null) : Lang.getAchievementName(var10757));
         var makeText196: Text = Assets.makeText(var10839, null, true, flow196);
         makeText196.maxWidthWanted = var438;
         makeText196.onResize();
-        var var10849: String;
-        if (!hasAchievement99) {
-            var10849 = Lang.t.get("???", null);
-        } else {
-            var10849 = Lang.getAchievementDesc(var10757);
-        }
+        var var10849: String = (!hasAchievement99 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10757));
         var makeText197: Text = Assets.makeText(var10849, Text.COLORS.get("ST"), false, flow196);
         makeText197.maxWidthWanted = var438;
         makeText197.onResize();
@@ -8389,21 +7379,11 @@ class StatsPanel extends Process {
         flow198.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow198.set_isVertical(true);
         var442 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap99.tile.width * bitmap99.scaleX - flow197.horizontalSpacing);
-        var var10942: String;
-        if (!hasAchievement100) {
-            var10942 = Lang.t.get("???", null);
-        } else {
-            var10942 = Lang.getAchievementName(var10860);
-        }
+        var var10942: String = (!hasAchievement100 ? Lang.t.get("???", null) : Lang.getAchievementName(var10860));
         var makeText198: Text = Assets.makeText(var10942, null, true, flow198);
         makeText198.maxWidthWanted = var442;
         makeText198.onResize();
-        var var10952: String;
-        if (!hasAchievement100) {
-            var10952 = Lang.t.get("???", null);
-        } else {
-            var10952 = Lang.getAchievementDesc(var10860);
-        }
+        var var10952: String = (!hasAchievement100 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10860));
         var makeText199: Text = Assets.makeText(var10952, Text.COLORS.get("ST"), false, flow198);
         makeText199.maxWidthWanted = var442;
         makeText199.onResize();
@@ -8441,21 +7421,11 @@ class StatsPanel extends Process {
         flow200.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow200.set_isVertical(true);
         var446 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap100.tile.width * bitmap100.scaleX - flow199.horizontalSpacing);
-        var var11046: String;
-        if (!hasAchievement101 && false) {
-            var11046 = Lang.t.get("???", null);
-        } else {
-            var11046 = Lang.getAchievementName(var10963);
-        }
+        var var11046: String = (!hasAchievement101 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var10963));
         var makeText200: Text = Assets.makeText(var11046, null, true, flow200);
         makeText200.maxWidthWanted = var446;
         makeText200.onResize();
-        var var11057: String;
-        if (!hasAchievement101 && false) {
-            var11057 = Lang.t.get("???", null);
-        } else {
-            var11057 = Lang.getAchievementDesc(var10963);
-        }
+        var var11057: String = (!hasAchievement101 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var10963));
         var makeText201: Text = Assets.makeText(var11057, Text.COLORS.get("ST"), false, flow200);
         makeText201.maxWidthWanted = var446;
         makeText201.onResize();
@@ -8493,21 +7463,11 @@ class StatsPanel extends Process {
         flow202.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow202.set_isVertical(true);
         var450 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap101.tile.width * bitmap101.scaleX - flow201.horizontalSpacing);
-        var var11151: String;
-        if (!hasAchievement102 && false) {
-            var11151 = Lang.t.get("???", null);
-        } else {
-            var11151 = Lang.getAchievementName(var11068);
-        }
+        var var11151: String = (!hasAchievement102 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var11068));
         var makeText202: Text = Assets.makeText(var11151, null, true, flow202);
         makeText202.maxWidthWanted = var450;
         makeText202.onResize();
-        var var11162: String;
-        if (!hasAchievement102 && false) {
-            var11162 = Lang.t.get("???", null);
-        } else {
-            var11162 = Lang.getAchievementDesc(var11068);
-        }
+        var var11162: String = (!hasAchievement102 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11068));
         var makeText203: Text = Assets.makeText(var11162, Text.COLORS.get("ST"), false, flow202);
         makeText203.maxWidthWanted = var450;
         makeText203.onResize();
@@ -8545,21 +7505,11 @@ class StatsPanel extends Process {
         flow204.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow204.set_isVertical(true);
         var454 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap102.tile.width * bitmap102.scaleX - flow203.horizontalSpacing);
-        var var11255: String;
-        if (!hasAchievement103) {
-            var11255 = Lang.t.get("???", null);
-        } else {
-            var11255 = Lang.getAchievementName(var11173);
-        }
+        var var11255: String = (!hasAchievement103 ? Lang.t.get("???", null) : Lang.getAchievementName(var11173));
         var makeText204: Text = Assets.makeText(var11255, null, true, flow204);
         makeText204.maxWidthWanted = var454;
         makeText204.onResize();
-        var var11265: String;
-        if (!hasAchievement103) {
-            var11265 = Lang.t.get("???", null);
-        } else {
-            var11265 = Lang.getAchievementDesc(var11173);
-        }
+        var var11265: String = (!hasAchievement103 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11173));
         var makeText205: Text = Assets.makeText(var11265, Text.COLORS.get("ST"), false, flow204);
         makeText205.maxWidthWanted = var454;
         makeText205.onResize();
@@ -8597,21 +7547,11 @@ class StatsPanel extends Process {
         flow206.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow206.set_isVertical(true);
         var458 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap103.tile.width * bitmap103.scaleX - flow205.horizontalSpacing);
-        var var11358: String;
-        if (!hasAchievement104) {
-            var11358 = Lang.t.get("???", null);
-        } else {
-            var11358 = Lang.getAchievementName(var11276);
-        }
+        var var11358: String = (!hasAchievement104 ? Lang.t.get("???", null) : Lang.getAchievementName(var11276));
         var makeText206: Text = Assets.makeText(var11358, null, true, flow206);
         makeText206.maxWidthWanted = var458;
         makeText206.onResize();
-        var var11368: String;
-        if (!hasAchievement104) {
-            var11368 = Lang.t.get("???", null);
-        } else {
-            var11368 = Lang.getAchievementDesc(var11276);
-        }
+        var var11368: String = (!hasAchievement104 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11276));
         var makeText207: Text = Assets.makeText(var11368, Text.COLORS.get("ST"), false, flow206);
         makeText207.maxWidthWanted = var458;
         makeText207.onResize();
@@ -8649,21 +7589,11 @@ class StatsPanel extends Process {
         flow208.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow208.set_isVertical(true);
         var462 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap104.tile.width * bitmap104.scaleX - flow207.horizontalSpacing);
-        var var11462: String;
-        if (!hasAchievement105 && false) {
-            var11462 = Lang.t.get("???", null);
-        } else {
-            var11462 = Lang.getAchievementName(var11379);
-        }
+        var var11462: String = (!hasAchievement105 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var11379));
         var makeText208: Text = Assets.makeText(var11462, null, true, flow208);
         makeText208.maxWidthWanted = var462;
         makeText208.onResize();
-        var var11473: String;
-        if (!hasAchievement105 && false) {
-            var11473 = Lang.t.get("???", null);
-        } else {
-            var11473 = Lang.getAchievementDesc(var11379);
-        }
+        var var11473: String = (!hasAchievement105 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11379));
         var makeText209: Text = Assets.makeText(var11473, Text.COLORS.get("ST"), false, flow208);
         makeText209.maxWidthWanted = var462;
         makeText209.onResize();
@@ -8701,21 +7631,11 @@ class StatsPanel extends Process {
         flow210.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow210.set_isVertical(true);
         var466 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap105.tile.width * bitmap105.scaleX - flow209.horizontalSpacing);
-        var var11566: String;
-        if (!hasAchievement106) {
-            var11566 = Lang.t.get("???", null);
-        } else {
-            var11566 = Lang.getAchievementName(var11484);
-        }
+        var var11566: String = (!hasAchievement106 ? Lang.t.get("???", null) : Lang.getAchievementName(var11484));
         var makeText210: Text = Assets.makeText(var11566, null, true, flow210);
         makeText210.maxWidthWanted = var466;
         makeText210.onResize();
-        var var11576: String;
-        if (!hasAchievement106) {
-            var11576 = Lang.t.get("???", null);
-        } else {
-            var11576 = Lang.getAchievementDesc(var11484);
-        }
+        var var11576: String = (!hasAchievement106 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11484));
         var makeText211: Text = Assets.makeText(var11576, Text.COLORS.get("ST"), false, flow210);
         makeText211.maxWidthWanted = var466;
         makeText211.onResize();
@@ -8753,21 +7673,11 @@ class StatsPanel extends Process {
         flow212.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow212.set_isVertical(true);
         var470 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap106.tile.width * bitmap106.scaleX - flow211.horizontalSpacing);
-        var var11670: String;
-        if (!hasAchievement107 && false) {
-            var11670 = Lang.t.get("???", null);
-        } else {
-            var11670 = Lang.getAchievementName(var11587);
-        }
+        var var11670: String = (!hasAchievement107 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var11587));
         var makeText212: Text = Assets.makeText(var11670, null, true, flow212);
         makeText212.maxWidthWanted = var470;
         makeText212.onResize();
-        var var11681: String;
-        if (!hasAchievement107 && false) {
-            var11681 = Lang.t.get("???", null);
-        } else {
-            var11681 = Lang.getAchievementDesc(var11587);
-        }
+        var var11681: String = (!hasAchievement107 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11587));
         var makeText213: Text = Assets.makeText(var11681, Text.COLORS.get("ST"), false, flow212);
         makeText213.maxWidthWanted = var470;
         makeText213.onResize();
@@ -8805,21 +7715,11 @@ class StatsPanel extends Process {
         flow214.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow214.set_isVertical(true);
         var474 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap107.tile.width * bitmap107.scaleX - flow213.horizontalSpacing);
-        var var11775: String;
-        if (!hasAchievement108 && false) {
-            var11775 = Lang.t.get("???", null);
-        } else {
-            var11775 = Lang.getAchievementName(var11692);
-        }
+        var var11775: String = (!hasAchievement108 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var11692));
         var makeText214: Text = Assets.makeText(var11775, null, true, flow214);
         makeText214.maxWidthWanted = var474;
         makeText214.onResize();
-        var var11786: String;
-        if (!hasAchievement108 && false) {
-            var11786 = Lang.t.get("???", null);
-        } else {
-            var11786 = Lang.getAchievementDesc(var11692);
-        }
+        var var11786: String = (!hasAchievement108 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11692));
         var makeText215: Text = Assets.makeText(var11786, Text.COLORS.get("ST"), false, flow214);
         makeText215.maxWidthWanted = var474;
         makeText215.onResize();
@@ -8857,21 +7757,11 @@ class StatsPanel extends Process {
         flow216.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow216.set_isVertical(true);
         var478 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap108.tile.width * bitmap108.scaleX - flow215.horizontalSpacing);
-        var var11880: String;
-        if (!hasAchievement109 && false) {
-            var11880 = Lang.t.get("???", null);
-        } else {
-            var11880 = Lang.getAchievementName(var11797);
-        }
+        var var11880: String = (!hasAchievement109 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var11797));
         var makeText216: Text = Assets.makeText(var11880, null, true, flow216);
         makeText216.maxWidthWanted = var478;
         makeText216.onResize();
-        var var11891: String;
-        if (!hasAchievement109 && false) {
-            var11891 = Lang.t.get("???", null);
-        } else {
-            var11891 = Lang.getAchievementDesc(var11797);
-        }
+        var var11891: String = (!hasAchievement109 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11797));
         var makeText217: Text = Assets.makeText(var11891, Text.COLORS.get("ST"), false, flow216);
         makeText217.maxWidthWanted = var478;
         makeText217.onResize();
@@ -8909,21 +7799,11 @@ class StatsPanel extends Process {
         flow218.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow218.set_isVertical(true);
         var482 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap109.tile.width * bitmap109.scaleX - flow217.horizontalSpacing);
-        var var11984: String;
-        if (!hasAchievement110) {
-            var11984 = Lang.t.get("???", null);
-        } else {
-            var11984 = Lang.getAchievementName(var11902);
-        }
+        var var11984: String = (!hasAchievement110 ? Lang.t.get("???", null) : Lang.getAchievementName(var11902));
         var makeText218: Text = Assets.makeText(var11984, null, true, flow218);
         makeText218.maxWidthWanted = var482;
         makeText218.onResize();
-        var var11994: String;
-        if (!hasAchievement110) {
-            var11994 = Lang.t.get("???", null);
-        } else {
-            var11994 = Lang.getAchievementDesc(var11902);
-        }
+        var var11994: String = (!hasAchievement110 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var11902));
         var makeText219: Text = Assets.makeText(var11994, Text.COLORS.get("ST"), false, flow218);
         makeText219.maxWidthWanted = var482;
         makeText219.onResize();
@@ -8961,21 +7841,11 @@ class StatsPanel extends Process {
         flow220.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow220.set_isVertical(true);
         var486 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap110.tile.width * bitmap110.scaleX - flow219.horizontalSpacing);
-        var var12088: String;
-        if (!hasAchievement111 && false) {
-            var12088 = Lang.t.get("???", null);
-        } else {
-            var12088 = Lang.getAchievementName(var12005);
-        }
+        var var12088: String = (!hasAchievement111 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12005));
         var makeText220: Text = Assets.makeText(var12088, null, true, flow220);
         makeText220.maxWidthWanted = var486;
         makeText220.onResize();
-        var var12099: String;
-        if (!hasAchievement111 && false) {
-            var12099 = Lang.t.get("???", null);
-        } else {
-            var12099 = Lang.getAchievementDesc(var12005);
-        }
+        var var12099: String = (!hasAchievement111 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12005));
         var makeText221: Text = Assets.makeText(var12099, Text.COLORS.get("ST"), false, flow220);
         makeText221.maxWidthWanted = var486;
         makeText221.onResize();
@@ -9013,21 +7883,11 @@ class StatsPanel extends Process {
         flow222.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow222.set_isVertical(true);
         var490 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap111.tile.width * bitmap111.scaleX - flow221.horizontalSpacing);
-        var var12193: String;
-        if (!hasAchievement112 && false) {
-            var12193 = Lang.t.get("???", null);
-        } else {
-            var12193 = Lang.getAchievementName(var12110);
-        }
+        var var12193: String = (!hasAchievement112 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12110));
         var makeText222: Text = Assets.makeText(var12193, null, true, flow222);
         makeText222.maxWidthWanted = var490;
         makeText222.onResize();
-        var var12204: String;
-        if (!hasAchievement112 && false) {
-            var12204 = Lang.t.get("???", null);
-        } else {
-            var12204 = Lang.getAchievementDesc(var12110);
-        }
+        var var12204: String = (!hasAchievement112 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12110));
         var makeText223: Text = Assets.makeText(var12204, Text.COLORS.get("ST"), false, flow222);
         makeText223.maxWidthWanted = var490;
         makeText223.onResize();
@@ -9065,21 +7925,11 @@ class StatsPanel extends Process {
         flow224.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow224.set_isVertical(true);
         var494 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap112.tile.width * bitmap112.scaleX - flow223.horizontalSpacing);
-        var var12298: String;
-        if (!hasAchievement113 && false) {
-            var12298 = Lang.t.get("???", null);
-        } else {
-            var12298 = Lang.getAchievementName(var12215);
-        }
+        var var12298: String = (!hasAchievement113 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12215));
         var makeText224: Text = Assets.makeText(var12298, null, true, flow224);
         makeText224.maxWidthWanted = var494;
         makeText224.onResize();
-        var var12309: String;
-        if (!hasAchievement113 && false) {
-            var12309 = Lang.t.get("???", null);
-        } else {
-            var12309 = Lang.getAchievementDesc(var12215);
-        }
+        var var12309: String = (!hasAchievement113 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12215));
         var makeText225: Text = Assets.makeText(var12309, Text.COLORS.get("ST"), false, flow224);
         makeText225.maxWidthWanted = var494;
         makeText225.onResize();
@@ -9117,21 +7967,11 @@ class StatsPanel extends Process {
         flow226.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow226.set_isVertical(true);
         var498 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap113.tile.width * bitmap113.scaleX - flow225.horizontalSpacing);
-        var var12402: String;
-        if (!hasAchievement114) {
-            var12402 = Lang.t.get("???", null);
-        } else {
-            var12402 = Lang.getAchievementName(var12320);
-        }
+        var var12402: String = (!hasAchievement114 ? Lang.t.get("???", null) : Lang.getAchievementName(var12320));
         var makeText226: Text = Assets.makeText(var12402, null, true, flow226);
         makeText226.maxWidthWanted = var498;
         makeText226.onResize();
-        var var12412: String;
-        if (!hasAchievement114) {
-            var12412 = Lang.t.get("???", null);
-        } else {
-            var12412 = Lang.getAchievementDesc(var12320);
-        }
+        var var12412: String = (!hasAchievement114 ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12320));
         var makeText227: Text = Assets.makeText(var12412, Text.COLORS.get("ST"), false, flow226);
         makeText227.maxWidthWanted = var498;
         makeText227.onResize();
@@ -9169,21 +8009,11 @@ class StatsPanel extends Process {
         flow228.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow228.set_isVertical(true);
         var502 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap114.tile.width * bitmap114.scaleX - flow227.horizontalSpacing);
-        var var12506: String;
-        if (!hasAchievement115 && false) {
-            var12506 = Lang.t.get("???", null);
-        } else {
-            var12506 = Lang.getAchievementName(var12423);
-        }
+        var var12506: String = (!hasAchievement115 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12423));
         var makeText228: Text = Assets.makeText(var12506, null, true, flow228);
         makeText228.maxWidthWanted = var502;
         makeText228.onResize();
-        var var12517: String;
-        if (!hasAchievement115 && false) {
-            var12517 = Lang.t.get("???", null);
-        } else {
-            var12517 = Lang.getAchievementDesc(var12423);
-        }
+        var var12517: String = (!hasAchievement115 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12423));
         var makeText229: Text = Assets.makeText(var12517, Text.COLORS.get("ST"), false, flow228);
         makeText229.maxWidthWanted = var502;
         makeText229.onResize();
@@ -9221,21 +8051,11 @@ class StatsPanel extends Process {
         flow230.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow230.set_isVertical(true);
         var506 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap115.tile.width * bitmap115.scaleX - flow229.horizontalSpacing);
-        var var12611: String;
-        if (!hasAchievement116 && false) {
-            var12611 = Lang.t.get("???", null);
-        } else {
-            var12611 = Lang.getAchievementName(var12528);
-        }
+        var var12611: String = (!hasAchievement116 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12528));
         var makeText230: Text = Assets.makeText(var12611, null, true, flow230);
         makeText230.maxWidthWanted = var506;
         makeText230.onResize();
-        var var12622: String;
-        if (!hasAchievement116 && false) {
-            var12622 = Lang.t.get("???", null);
-        } else {
-            var12622 = Lang.getAchievementDesc(var12528);
-        }
+        var var12622: String = (!hasAchievement116 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12528));
         var makeText231: Text = Assets.makeText(var12622, Text.COLORS.get("ST"), false, flow230);
         makeText231.maxWidthWanted = var506;
         makeText231.onResize();
@@ -9273,21 +8093,11 @@ class StatsPanel extends Process {
         flow232.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow232.set_isVertical(true);
         var510 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap116.tile.width * bitmap116.scaleX - flow231.horizontalSpacing);
-        var var12716: String;
-        if (!hasAchievement117 && false) {
-            var12716 = Lang.t.get("???", null);
-        } else {
-            var12716 = Lang.getAchievementName(var12633);
-        }
+        var var12716: String = (!hasAchievement117 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12633));
         var makeText232: Text = Assets.makeText(var12716, null, true, flow232);
         makeText232.maxWidthWanted = var510;
         makeText232.onResize();
-        var var12727: String;
-        if (!hasAchievement117 && false) {
-            var12727 = Lang.t.get("???", null);
-        } else {
-            var12727 = Lang.getAchievementDesc(var12633);
-        }
+        var var12727: String = (!hasAchievement117 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12633));
         var makeText233: Text = Assets.makeText(var12727, Text.COLORS.get("ST"), false, flow232);
         makeText233.maxWidthWanted = var510;
         makeText233.onResize();
@@ -9325,21 +8135,11 @@ class StatsPanel extends Process {
         flow234.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow234.set_isVertical(true);
         var514 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap117.tile.width * bitmap117.scaleX - flow233.horizontalSpacing);
-        var var12821: String;
-        if (!hasAchievement118 && false) {
-            var12821 = Lang.t.get("???", null);
-        } else {
-            var12821 = Lang.getAchievementName(var12738);
-        }
+        var var12821: String = (!hasAchievement118 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12738));
         var makeText234: Text = Assets.makeText(var12821, null, true, flow234);
         makeText234.maxWidthWanted = var514;
         makeText234.onResize();
-        var var12832: String;
-        if (!hasAchievement118 && false) {
-            var12832 = Lang.t.get("???", null);
-        } else {
-            var12832 = Lang.getAchievementDesc(var12738);
-        }
+        var var12832: String = (!hasAchievement118 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12738));
         var makeText235: Text = Assets.makeText(var12832, Text.COLORS.get("ST"), false, flow234);
         makeText235.maxWidthWanted = var514;
         makeText235.onResize();
@@ -9377,21 +8177,11 @@ class StatsPanel extends Process {
         flow236.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow236.set_isVertical(true);
         var518 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap118.tile.width * bitmap118.scaleX - flow235.horizontalSpacing);
-        var var12926: String;
-        if (!hasAchievement119 && false) {
-            var12926 = Lang.t.get("???", null);
-        } else {
-            var12926 = Lang.getAchievementName(var12843);
-        }
+        var var12926: String = (!hasAchievement119 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12843));
         var makeText236: Text = Assets.makeText(var12926, null, true, flow236);
         makeText236.maxWidthWanted = var518;
         makeText236.onResize();
-        var var12937: String;
-        if (!hasAchievement119 && false) {
-            var12937 = Lang.t.get("???", null);
-        } else {
-            var12937 = Lang.getAchievementDesc(var12843);
-        }
+        var var12937: String = (!hasAchievement119 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12843));
         var makeText237: Text = Assets.makeText(var12937, Text.COLORS.get("ST"), false, flow236);
         makeText237.maxWidthWanted = var518;
         makeText237.onResize();
@@ -9429,21 +8219,11 @@ class StatsPanel extends Process {
         flow238.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow238.set_isVertical(true);
         var522 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap119.tile.width * bitmap119.scaleX - flow237.horizontalSpacing);
-        var var13031: String;
-        if (!hasAchievement120 && false) {
-            var13031 = Lang.t.get("???", null);
-        } else {
-            var13031 = Lang.getAchievementName(var12948);
-        }
+        var var13031: String = (!hasAchievement120 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var12948));
         var makeText238: Text = Assets.makeText(var13031, null, true, flow238);
         makeText238.maxWidthWanted = var522;
         makeText238.onResize();
-        var var13042: String;
-        if (!hasAchievement120 && false) {
-            var13042 = Lang.t.get("???", null);
-        } else {
-            var13042 = Lang.getAchievementDesc(var12948);
-        }
+        var var13042: String = (!hasAchievement120 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var12948));
         var makeText239: Text = Assets.makeText(var13042, Text.COLORS.get("ST"), false, flow238);
         makeText239.maxWidthWanted = var522;
         makeText239.onResize();
@@ -9481,21 +8261,11 @@ class StatsPanel extends Process {
         flow240.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow240.set_isVertical(true);
         var526 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap120.tile.width * bitmap120.scaleX - flow239.horizontalSpacing);
-        var var13136: String;
-        if (!hasAchievement121 && false) {
-            var13136 = Lang.t.get("???", null);
-        } else {
-            var13136 = Lang.getAchievementName(var13053);
-        }
+        var var13136: String = (!hasAchievement121 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var13053));
         var makeText240: Text = Assets.makeText(var13136, null, true, flow240);
         makeText240.maxWidthWanted = var526;
         makeText240.onResize();
-        var var13147: String;
-        if (!hasAchievement121 && false) {
-            var13147 = Lang.t.get("???", null);
-        } else {
-            var13147 = Lang.getAchievementDesc(var13053);
-        }
+        var var13147: String = (!hasAchievement121 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var13053));
         var makeText241: Text = Assets.makeText(var13147, Text.COLORS.get("ST"), false, flow240);
         makeText241.maxWidthWanted = var526;
         makeText241.onResize();
@@ -9531,21 +8301,11 @@ class StatsPanel extends Process {
         flow242.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow242.set_isVertical(true);
         var var13246: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap121.tile.width * bitmap121.scaleX - flow241.horizontalSpacing);
-        var var13252: String;
-        if (!hasAchievement122 && false) {
-            var13252 = Lang.t.get("???", null);
-        } else {
-            var13252 = Lang.getAchievementName(var13158);
-        }
+        var var13252: String = (!hasAchievement122 && false ? Lang.t.get("???", null) : Lang.getAchievementName(var13158));
         var makeText242: Text = Assets.makeText(var13252, null, true, flow242);
         makeText242.maxWidthWanted = var13246;
         makeText242.onResize();
-        var var13263: String;
-        if (!hasAchievement122 && false) {
-            var13263 = Lang.t.get("???", null);
-        } else {
-            var13263 = Lang.getAchievementDesc(var13158);
-        }
+        var var13263: String = (!hasAchievement122 && false ? Lang.t.get("???", null) : Lang.getAchievementDesc(var13158));
         var makeText243: Text = Assets.makeText(var13263, Text.COLORS.get("ST"), false, flow242);
         makeText243.maxWidthWanted = var13246;
         makeText243.onResize();
@@ -9619,12 +8379,7 @@ class StatsPanel extends Process {
                 parent3 = controller2.parent;
                 var var102: Int;
                 var102 = parent3.get_bindings().primary[31];
-                var var109: Bool;
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0) {
-                    var109 = hxd.Key.isDown(var102);
-                } else {
-                    var109 = false;
-                }
+                var var109: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0 ? hxd.Key.isDown(var102) : false);
                 var var39: Bool;
                 if (!var109) {
                     var var113: Int;
@@ -9656,12 +8411,7 @@ class StatsPanel extends Process {
                     parent2 = controller2.parent;
                     var var165: Int;
                     var165 = parent2.get_bindings().primary[29];
-                    var var175: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
-                        var175 = hxd.Key.isDown(var165);
-                    } else {
-                        var175 = false;
-                    }
+                    var var175: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0 ? hxd.Key.isDown(var165) : false);
                     var var43: Bool;
                     if (!var175) {
                         var var179: Int;
@@ -9719,12 +8469,7 @@ class StatsPanel extends Process {
                                     } else {
                                         var254 = 0.0;
                                     }
-                                    var var259: Float;
-                                    if (var240 < 0.0) {
-                                        var259 = parentGc.deadZone;
-                                    } else {
-                                        var259 = var240;
-                                    }
+                                    var var259: Float = (var240 < 0.0 ? parentGc.deadZone : var240);
                                     var260 = (-var259 < var254 && var254 < var259 ? 0.0 : var254);
                                 } else {
                                     var260 = 0.0;
@@ -9754,12 +8499,7 @@ class StatsPanel extends Process {
                     parent5 = controller3.parent;
                     var var292: Int;
                     var292 = parent5.get_bindings().primary[31];
-                    var var302: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var292 >= 0) {
-                        var302 = hxd.Key.isDown(var292);
-                    } else {
-                        var302 = false;
-                    }
+                    var var302: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var292 >= 0 ? hxd.Key.isDown(var292) : false);
                     var var316: Bool;
                     if (!var302) {
                         var var306: Int;
@@ -9791,12 +8531,7 @@ class StatsPanel extends Process {
                         parent6 = controller3.parent;
                         var var362: Int;
                         var362 = parent6.get_bindings().primary[29];
-                        var var372: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var362 >= 0) {
-                            var372 = hxd.Key.isDown(var362);
-                        } else {
-                            var372 = false;
-                        }
+                        var var372: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var362 >= 0 ? hxd.Key.isDown(var362) : false);
                         var var385: Bool;
                         if (!var372) {
                             var var376: Int;
@@ -9854,12 +8589,7 @@ class StatsPanel extends Process {
                                         } else {
                                             var459 = 0.0;
                                         }
-                                        var var464: Float;
-                                        if (var441 < 0.0) {
-                                            var464 = parentGc2.deadZone;
-                                        } else {
-                                            var464 = var441;
-                                        }
+                                        var var464: Float = (var441 < 0.0 ? parentGc2.deadZone : var441);
                                         var466 = (-var464 < var459 && var459 < var464 ? 0.0 : var459);
                                     } else {
                                         var466 = 0.0;
@@ -9893,12 +8623,7 @@ class StatsPanel extends Process {
                 parent8 = controller4.parent;
                 var var516: Int;
                 var516 = parent8.get_bindings().primary[31];
-                var var526: Bool;
-                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0) {
-                    var526 = hxd.Key.isDown(var516);
-                } else {
-                    var526 = false;
-                }
+                var var526: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0 ? hxd.Key.isDown(var516) : false);
                 var var540: Bool;
                 if (!var526) {
                     var var530: Int;
@@ -9930,12 +8655,7 @@ class StatsPanel extends Process {
                     parent9 = controller4.parent;
                     var var586: Int;
                     var586 = parent9.get_bindings().primary[29];
-                    var var596: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var586 >= 0) {
-                        var596 = hxd.Key.isDown(var586);
-                    } else {
-                        var596 = false;
-                    }
+                    var var596: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var586 >= 0 ? hxd.Key.isDown(var586) : false);
                     var var610: Bool;
                     if (!var596) {
                         var var600: Int;
@@ -9993,12 +8713,7 @@ class StatsPanel extends Process {
                                     } else {
                                         var686 = 0.0;
                                     }
-                                    var var691: Float;
-                                    if (var666 < 0.0) {
-                                        var691 = parentGc3.deadZone;
-                                    } else {
-                                        var691 = var666;
-                                    }
+                                    var var691: Float = (var666 < 0.0 ? parentGc3.deadZone : var666);
                                     var694 = (-var691 < var686 && var686 < var691 ? 0.0 : var686);
                                 } else {
                                     var694 = 0.0;
@@ -10028,12 +8743,7 @@ class StatsPanel extends Process {
                     parent11 = controller5.parent;
                     var var729: Int;
                     var729 = parent11.get_bindings().primary[31];
-                    var var739: Bool;
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0) {
-                        var739 = hxd.Key.isDown(var729);
-                    } else {
-                        var739 = false;
-                    }
+                    var var739: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0 ? hxd.Key.isDown(var729) : false);
                     var var753: Bool;
                     if (!var739) {
                         var var743: Int;
@@ -10065,12 +8775,7 @@ class StatsPanel extends Process {
                         parent12 = controller5.parent;
                         var var799: Int;
                         var799 = parent12.get_bindings().primary[29];
-                        var var809: Bool;
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var799 >= 0) {
-                            var809 = hxd.Key.isDown(var799);
-                        } else {
-                            var809 = false;
-                        }
+                        var var809: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var799 >= 0 ? hxd.Key.isDown(var799) : false);
                         var var823: Bool;
                         if (!var809) {
                             var var813: Int;
@@ -10128,12 +8833,7 @@ class StatsPanel extends Process {
                                         } else {
                                             var899 = 0.0;
                                         }
-                                        var var904: Float;
-                                        if (var879 < 0.0) {
-                                            var904 = parentGc4.deadZone;
-                                        } else {
-                                            var904 = var879;
-                                        }
+                                        var var904: Float = (var879 < 0.0 ? parentGc4.deadZone : var879);
                                         var907 = (-var904 < var899 && var899 < var904 ? 0.0 : var899);
                                     } else {
                                         var907 = 0.0;
@@ -10178,12 +8878,7 @@ class StatsPanel extends Process {
         var hei2: Int = boxScroller3.hei;
         var var971: Float = boxScroller3.padV * boxScroller3.get_pixelScale();
         var var63: (Void -> Dynamic) = () -> this.sliderScroller.y;
-        var var972: (Void -> Float);
-        if (var63 == null) {
-            var972 = null;
-        } else {
-            var972 = () -> cast(var63(), Float);
-        }
+        var var972: (Void -> Float) = (var63 == null ? null : () -> cast(var63(), Float));
         var var64: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -10249,12 +8944,7 @@ class StatsPanel extends Process {
         this.fb.reflow();
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var fb2: FlowBox = this.fb;
-        var var142: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var142 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var142 = hxd.Window.getInstance().get_width();
-        }
+        var var142: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var fbBox: UIBox = this.fb.box;
         var var155: Float = Std.int(var142 - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
         var var160: Int = Std.int(this.get_pixelScale() * 20.0);
@@ -10327,12 +9017,7 @@ class StatsPanel extends Process {
                     if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
                         var var127: Int;
                         var127 = parent3.get_bindings().primary[12];
-                        var var135: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var127 >= 0) {
-                            var135 = hxd.Key.isDown(var127);
-                        } else {
-                            var135 = false;
-                        }
+                        var var135: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var127 >= 0 ? hxd.Key.isDown(var127) : false);
                         var var21: Bool;
                         if (!var135) {
                             var var139: Int;
@@ -10348,12 +9033,7 @@ class StatsPanel extends Process {
                         if (!var21) {
                             var var151: Int;
                             var151 = parent3.get_bindings().third[12];
-                            var var23: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var151 >= 0) {
-                                var23 = hxd.Key.isDown(var151);
-                            } else {
-                                var23 = false;
-                            }
+                            var var23: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var151 >= 0 ? hxd.Key.isDown(var151) : false);
                             var161 = var23;
                         } else {
                             var161 = true;
@@ -10376,12 +9056,7 @@ class StatsPanel extends Process {
                     if (!parent4.padIsPressed(parent4.get_bindings().padA[12]) && !parent4.padIsPressed(parent4.get_bindings().padB[12]) && !parent4.padIsPressed(parent4.get_bindings().padC[12])) {
                         var var228: Int;
                         var228 = parent4.get_bindings().primary[12];
-                        var var238: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0) {
-                            var238 = hxd.Key.isPressed(var228);
-                        } else {
-                            var238 = false;
-                        }
+                        var var238: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0 ? hxd.Key.isPressed(var228) : false);
                         var var252: Bool;
                         if (!var238) {
                             var var242: Int;
@@ -10397,12 +9072,7 @@ class StatsPanel extends Process {
                         if (!var252) {
                             var var256: Int;
                             var256 = parent4.get_bindings().third[12];
-                            var var26: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var256 >= 0) {
-                                var26 = hxd.Key.isPressed(var256);
-                            } else {
-                                var26 = false;
-                            }
+                            var var26: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var256 >= 0 ? hxd.Key.isPressed(var256) : false);
                             var266 = var26;
                         } else {
                             var266 = true;
@@ -10436,12 +9106,7 @@ class StatsPanel extends Process {
                     if (!parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10]) && !parent5.padIsDown(parent5.get_bindings().padC[10])) {
                         var var428: Int;
                         var428 = parent5.get_bindings().primary[10];
-                        var var438: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var428 >= 0) {
-                            var438 = hxd.Key.isDown(var428);
-                        } else {
-                            var438 = false;
-                        }
+                        var var438: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var428 >= 0 ? hxd.Key.isDown(var428) : false);
                         var var452: Bool;
                         if (!var438) {
                             var var442: Int;
@@ -10457,12 +9122,7 @@ class StatsPanel extends Process {
                         if (!var452) {
                             var var456: Int;
                             var456 = parent5.get_bindings().third[10];
-                            var var466: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var456 >= 0) {
-                                var466 = hxd.Key.isDown(var456);
-                            } else {
-                                var466 = false;
-                            }
+                            var var466: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var456 >= 0 ? hxd.Key.isDown(var456) : false);
                             var467 = var466;
                         } else {
                             var467 = true;
@@ -10485,12 +9145,7 @@ class StatsPanel extends Process {
                     if (!parent6.padIsPressed(parent6.get_bindings().padA[10]) && !parent6.padIsPressed(parent6.get_bindings().padB[10]) && !parent6.padIsPressed(parent6.get_bindings().padC[10])) {
                         var var536: Int;
                         var536 = parent6.get_bindings().primary[10];
-                        var var546: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var536 >= 0) {
-                            var546 = hxd.Key.isPressed(var536);
-                        } else {
-                            var546 = false;
-                        }
+                        var var546: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var536 >= 0 ? hxd.Key.isPressed(var536) : false);
                         var var560: Bool;
                         if (!var546) {
                             var var550: Int;
@@ -10506,12 +9161,7 @@ class StatsPanel extends Process {
                         if (!var560) {
                             var var564: Int;
                             var564 = parent6.get_bindings().third[10];
-                            var var36: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var564 >= 0) {
-                                var36 = hxd.Key.isPressed(var564);
-                            } else {
-                                var36 = false;
-                            }
+                            var var36: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var564 >= 0 ? hxd.Key.isPressed(var564) : false);
                             var574 = var36;
                         } else {
                             var574 = true;
@@ -10542,12 +9192,7 @@ class StatsPanel extends Process {
                 if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
                     var var743: Int;
                     var743 = parent7.get_bindings().primary[12];
-                    var var753: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0) {
-                        var753 = hxd.Key.isDown(var743);
-                    } else {
-                        var753 = false;
-                    }
+                    var var753: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0 ? hxd.Key.isDown(var743) : false);
                     var var767: Bool;
                     if (!var753) {
                         var var757: Int;
@@ -10563,12 +9208,7 @@ class StatsPanel extends Process {
                     if (!var767) {
                         var var771: Int;
                         var771 = parent7.get_bindings().third[12];
-                        var var781: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var771 >= 0) {
-                            var781 = hxd.Key.isDown(var771);
-                        } else {
-                            var781 = false;
-                        }
+                        var var781: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var771 >= 0 ? hxd.Key.isDown(var771) : false);
                         var782 = var781;
                     } else {
                         var782 = true;
@@ -10592,12 +9232,7 @@ class StatsPanel extends Process {
                     if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
                         var var844: Int;
                         var844 = parent8.get_bindings().primary[10];
-                        var var854: Bool;
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var844 >= 0) {
-                            var854 = hxd.Key.isDown(var844);
-                        } else {
-                            var854 = false;
-                        }
+                        var var854: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var844 >= 0 ? hxd.Key.isDown(var844) : false);
                         var var867: Bool;
                         if (!var854) {
                             var var858: Int;
@@ -10613,12 +9248,7 @@ class StatsPanel extends Process {
                         if (!var867) {
                             var var871: Int;
                             var871 = parent8.get_bindings().third[10];
-                            var var39: Bool;
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var871 >= 0) {
-                                var39 = hxd.Key.isDown(var871);
-                            } else {
-                                var39 = false;
-                            }
+                            var var39: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var871 >= 0 ? hxd.Key.isDown(var871) : false);
                             var881 = var39;
                         } else {
                             var881 = true;
@@ -10659,12 +9289,7 @@ class StatsPanel extends Process {
                 if (!parent9.padIsDown(parent9.get_bindings().padA[27]) && !parent9.padIsDown(parent9.get_bindings().padB[27]) && !parent9.padIsDown(parent9.get_bindings().padC[27])) {
                     var var962: Int;
                     var962 = parent9.get_bindings().primary[27];
-                    var var972: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var962 >= 0) {
-                        var972 = hxd.Key.isDown(var962);
-                    } else {
-                        var972 = false;
-                    }
+                    var var972: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var962 >= 0 ? hxd.Key.isDown(var962) : false);
                     var var986: Bool;
                     if (!var972) {
                         var var976: Int;
@@ -10680,12 +9305,7 @@ class StatsPanel extends Process {
                     if (!var986) {
                         var var990: Int;
                         var990 = parent9.get_bindings().third[27];
-                        var var42: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var990 >= 0) {
-                            var42 = hxd.Key.isDown(var990);
-                        } else {
-                            var42 = false;
-                        }
+                        var var42: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var990 >= 0 ? hxd.Key.isDown(var990) : false);
                         var1000 = var42;
                     } else {
                         var1000 = true;
@@ -10712,12 +9332,7 @@ class StatsPanel extends Process {
                     parent10 = controller3.parent;
                     var var1025: Int;
                     var1025 = parent10.get_bindings().primary[31];
-                    var var1034: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1025 >= 0) {
-                        var1034 = hxd.Key.isDown(var1025);
-                    } else {
-                        var1034 = false;
-                    }
+                    var var1034: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1025 >= 0 ? hxd.Key.isDown(var1025) : false);
                     var var1047: Bool;
                     if (!var1034) {
                         var var1038: Int;
@@ -10749,12 +9364,7 @@ class StatsPanel extends Process {
                         parent2 = controller3.parent;
                         var var1091: Int;
                         var1091 = parent2.get_bindings().primary[29];
-                        var var1101: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1091 >= 0) {
-                            var1101 = hxd.Key.isDown(var1091);
-                        } else {
-                            var1101 = false;
-                        }
+                        var var1101: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1091 >= 0 ? hxd.Key.isDown(var1091) : false);
                         var var54: Bool;
                         if (!var1101) {
                             var var1105: Int;
@@ -10812,12 +9422,7 @@ class StatsPanel extends Process {
                                         } else {
                                             var1178 = 0.0;
                                         }
-                                        var var1183: Float;
-                                        if (var1165 < 0.0) {
-                                            var1183 = parentGc.deadZone;
-                                        } else {
-                                            var1183 = var1165;
-                                        }
+                                        var var1183: Float = (var1165 < 0.0 ? parentGc.deadZone : var1165);
                                         var1184 = (-var1183 < var1178 && var1178 < var1183 ? 0.0 : var1178);
                                     } else {
                                         var1184 = 0.0;
@@ -10846,12 +9451,7 @@ class StatsPanel extends Process {
                 if (!parent12.padIsDown(parent12.get_bindings().padA[26]) && !parent12.padIsDown(parent12.get_bindings().padB[26]) && !parent12.padIsDown(parent12.get_bindings().padC[26])) {
                     var var1233: Int;
                     var1233 = parent12.get_bindings().primary[26];
-                    var var1243: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1233 >= 0) {
-                        var1243 = hxd.Key.isDown(var1233);
-                    } else {
-                        var1243 = false;
-                    }
+                    var var1243: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1233 >= 0 ? hxd.Key.isDown(var1233) : false);
                     var var1257: Bool;
                     if (!var1243) {
                         var var1247: Int;
@@ -10867,12 +9467,7 @@ class StatsPanel extends Process {
                     if (!var1257) {
                         var var1261: Int;
                         var1261 = parent12.get_bindings().third[26];
-                        var var1271: Bool;
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1261 >= 0) {
-                            var1271 = hxd.Key.isDown(var1261);
-                        } else {
-                            var1271 = false;
-                        }
+                        var var1271: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1261 >= 0 ? hxd.Key.isDown(var1261) : false);
                         var1272 = var1271;
                     } else {
                         var1272 = true;
@@ -10899,12 +9494,7 @@ class StatsPanel extends Process {
                     parent13 = controller4.parent;
                     var var1304: Int;
                     var1304 = parent13.get_bindings().primary[31];
-                    var var1314: Bool;
-                    if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1304 >= 0) {
-                        var1314 = hxd.Key.isDown(var1304);
-                    } else {
-                        var1314 = false;
-                    }
+                    var var1314: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1304 >= 0 ? hxd.Key.isDown(var1304) : false);
                     var var1328: Bool;
                     if (!var1314) {
                         var var1318: Int;
@@ -10936,12 +9526,7 @@ class StatsPanel extends Process {
                         parent14 = controller4.parent;
                         var var1374: Int;
                         var1374 = parent14.get_bindings().primary[29];
-                        var var1384: Bool;
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1374 >= 0) {
-                            var1384 = hxd.Key.isDown(var1374);
-                        } else {
-                            var1384 = false;
-                        }
+                        var var1384: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1374 >= 0 ? hxd.Key.isDown(var1374) : false);
                         var var70: Bool;
                         if (!var1384) {
                             var var1388: Int;
@@ -10999,12 +9584,7 @@ class StatsPanel extends Process {
                                         } else {
                                             var1471 = 0.0;
                                         }
-                                        var var1476: Float;
-                                        if (var1452 < 0.0) {
-                                            var1476 = parentGc2.deadZone;
-                                        } else {
-                                            var1476 = var1452;
-                                        }
+                                        var var1476: Float = (var1452 < 0.0 ? parentGc2.deadZone : var1452);
                                         var1479 = (-var1476 < var1471 && var1471 < var1476 ? 0.0 : var1471);
                                     } else {
                                         var1479 = 0.0;
@@ -11033,12 +9613,7 @@ class StatsPanel extends Process {
                 if (!parent16.padIsPressed(parent16.get_bindings().padA[16]) && !parent16.padIsPressed(parent16.get_bindings().padB[16]) && !parent16.padIsPressed(parent16.get_bindings().padC[16])) {
                     var var1528: Int;
                     var1528 = parent16.get_bindings().primary[16];
-                    var var1538: Bool;
-                    if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1528 >= 0) {
-                        var1538 = hxd.Key.isPressed(var1528);
-                    } else {
-                        var1538 = false;
-                    }
+                    var var1538: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1528 >= 0 ? hxd.Key.isPressed(var1528) : false);
                     var var1552: Bool;
                     if (!var1538) {
                         var var1542: Int;
@@ -11054,12 +9629,7 @@ class StatsPanel extends Process {
                     if (!var1552) {
                         var var1556: Int;
                         var1556 = parent16.get_bindings().third[16];
-                        var var1566: Bool;
-                        if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1556 >= 0) {
-                            var1566 = hxd.Key.isPressed(var1556);
-                        } else {
-                            var1566 = false;
-                        }
+                        var var1566: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1556 >= 0 ? hxd.Key.isPressed(var1556) : false);
                         var1567 = var1566;
                     } else {
                         var1567 = true;
@@ -11076,12 +9646,7 @@ class StatsPanel extends Process {
                 tw2 = this.tw;
                 var var82: (Void -> Dynamic);
                 var82 = () -> this.fControlLabel.alpha;
-                var var83: (Void -> Float);
-                if (var82 == null) {
-                    var83 = null;
-                } else {
-                    var83 = () -> cast(var82(), Float);
-                }
+                var var83: (Void -> Float) = (var82 == null ? null : () -> cast(var82(), Float));
                 var var84: ((Dynamic) -> Void);
                 var84 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
                 var var85: ((Float) -> Void);
@@ -11091,12 +9656,7 @@ class StatsPanel extends Process {
                 tw3 = this.tw;
                 var var1579: (Void -> Dynamic);
                 var1579 = () -> this.fb.y;
-                var var1580: (Void -> Float);
-                if (var1579 == null) {
-                    var1580 = null;
-                } else {
-                    var1580 = () -> cast(var1579(), Float);
-                }
+                var var1580: (Void -> Float) = (var1579 == null ? null : () -> cast(var1579(), Float));
                 var var1581: ((Dynamic) -> Void);
                 var1581 = function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -11107,12 +9667,7 @@ class StatsPanel extends Process {
                 var1582 = var1581;
                 var fbY: Float;
                 fbY = this.fb.y;
-                var var1588: Int;
-                if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                    var1588 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-                } else {
-                    var1588 = hxd.Window.getInstance().get_height();
-                }
+                var var1588: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 tw3.create_(var1580, var1582, null, fbY - var1588, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
                 if (pr.Game.ME != null) {
                     pr.Game.ME.resume();

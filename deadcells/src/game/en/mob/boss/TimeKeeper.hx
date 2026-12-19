@@ -199,24 +199,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (var13._level == null) {
                 var14 = null;
             } else {
-                var var15: LevelMap;
-                if (var13._level == null) {
-                    var15 = null;
-                } else {
-                    var15 = var13._level.map;
-                }
+                var var15: LevelMap = (var13._level == null ? null : var13._level.map);
                 var14 = var15.getRoomAt(var13.cx, var13.cy);
             }
             var var16: Room;
             if (this._level == null) {
                 var16 = null;
             } else {
-                var var35: LevelMap;
-                if (this._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = this._level.map;
-                }
+                var var35: LevelMap = (this._level == null ? null : this._level.map);
                 var16 = var35.getRoomAt(this.cx, this.cy);
             }
             if (var14 == var16) {
@@ -840,7 +830,6 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     };
         this.hookAttack.dynOnExecute = (inf) -> {
-        var ang: Float;
         var nemesisTarget3: Entity;
         var var74: Int;
         var var80: Float;
@@ -848,11 +837,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var dir3: Int;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, this.brutalityTier);
         var nemesisTarget2: Entity = this.nemesisTarget;
-        if (nemesisTarget2 == null) {
-            ang = 0.0;
-        } else {
-            ang = Math.atan2((nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var ang: Float = (nemesisTarget2 == null ? 0.0 : Math.atan2((nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         if (!this.isFacing(this.nemesisTarget)) {
             ang = (this.dir == 1 ? 0.0 : 3.14);
         } else {
@@ -1528,20 +1513,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function prepareDashAttk(): Void {
         var nDashAttk2: Int = this.nDashAttk;
-        var var14: Int;
-        if (this.bossLevel >= 3) {
-            var14 = Std.random(2);
-        } else {
-            var14 = 0;
-        }
+        var var14: Int = (this.bossLevel >= 3 ? Std.random(2) : 0);
         this.curDashAttk = nDashAttk2 + var14;
         var nemesisTarget2: Entity = this.nemesisTarget;
-        var var16: Int;
-        if (nemesisTarget2 == null) {
-            var16 = this.dir;
-        } else {
-            var16 = ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var16: Int = (nemesisTarget2 == null ? this.dir : ((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var28: Int = (-var16 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var28) {
             this.onDirChange(var28);
@@ -1885,18 +1860,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var var728: Int;
                         var atk: tool.atk.AttackData;
                         if (this.dir == 1) {
-                            var var681: Float;
-                            if (e1.spr != null) {
-                                var681 = e1.spr.x;
-                            } else {
-                                var681 = (e1.cx + e1.xr) * 24.0;
-                            }
-                            var var689: Float;
-                            if (this.spr != null) {
-                                var689 = this.spr.x;
-                            } else {
-                                var689 = (this.cx + this.xr) * 24.0;
-                            }
+                            var var681: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                            var var689: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                             if (var689 + this.dir * 5 < var681) {
                                 var723 = e1.cd;
                                 var728 = 1772093440 | (this.__uid & 2097151);
@@ -1917,18 +1882,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         }
                         if (this.dir == -1) {
-                            var var704: Float;
-                            if (e1.spr != null) {
-                                var704 = e1.spr.x;
-                            } else {
-                                var704 = (e1.cx + e1.xr) * 24.0;
-                            }
-                            var var712: Float;
-                            if (this.spr != null) {
-                                var712 = this.spr.x;
-                            } else {
-                                var712 = (this.cx + this.xr) * 24.0;
-                            }
+                            var var704: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                            var var712: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                             if (var704 < var712 + this.dir * 5) {
                                 var723 = e1.cd;
                                 var728 = 1772093440 | (this.__uid & 2097151);
@@ -2012,12 +1967,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     move2 = this.move;
                     var cx2: Int;
                     cx2 = this.cx;
-                    var var22: Int;
-                    if (aTarget2 == null) {
-                        var22 = this.dir;
-                    } else {
-                        var22 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var22: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     if (!move2.goto(cx2 + 3 * -var22, this.cy)) {
                         super.lookAtDelayed(this.aTarget);
                     }
@@ -2058,19 +2008,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var36: Bool;
         if (this._level != null) {
-            var var29: LevelMap;
-            if (this._level == null) {
-                var29 = null;
-            } else {
-                var29 = this._level.map;
-            }
+            var var29: LevelMap = (this._level == null ? null : this._level.map);
             if (var29 != null) {
-                var var172: LevelMap;
-                if (this._level == null) {
-                    var172 = null;
-                } else {
-                    var172 = this._level.map;
-                }
+                var var172: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var177: Int;
@@ -2081,12 +2021,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var31: LevelMap;
-                    if (this._level == null) {
-                        var31 = null;
-                    } else {
-                        var31 = this._level.map;
-                    }
+                    var var31: LevelMap = (this._level == null ? null : this._level.map);
                     var16 = var31.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= var16 && this.dy == 0.0) {
                         var36 = true;
@@ -2160,12 +2095,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 aTarget7 = this.aTarget;
                 var dir2: Int;
                 dir2 = this.dir;
-                var var281: Int;
-                if (aTarget7 == null) {
-                    var281 = this.dir;
-                } else {
-                    var281 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var281: Int = (aTarget7 == null ? this.dir : ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 if (dir2 == var281) {
                     var aTarget8: Entity;
                     aTarget8 = this.aTarget;
@@ -2214,20 +2144,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (this.hookAttack != null && this.hookAttack.isReady()) {
                             var aTarget10: Entity;
                             aTarget10 = this.aTarget;
-                            var var370: Float;
-                            if (aTarget10 == null) {
-                                var370 = 0.0;
-                            } else {
-                                var370 = Math.atan2((aTarget10.cy + aTarget10.yr) * 24.0 - aTarget10.hei * 0.5 - this.get_shootY(), (aTarget10.cx + aTarget10.xr) * 24.0 - this.get_shootX());
-                            }
+                            var var370: Float = (aTarget10 == null ? 0.0 : Math.atan2((aTarget10.cy + aTarget10.yr) * 24.0 - aTarget10.hei * 0.5 - this.get_shootY(), (aTarget10.cx + aTarget10.xr) * 24.0 - this.get_shootX()));
                             var aTarget3: Entity;
                             aTarget3 = this.aTarget;
-                            var var391: Int;
-                            if (aTarget3 == null) {
-                                var391 = this.dir;
-                            } else {
-                                var391 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var391: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             var var405: Float;
                             var405 = (var391 == 1 ? 0.0 : 3.14);
                             var var406: Float;
@@ -2262,12 +2182,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 aTarget4 = this.aTarget;
                                 var dir3: Int;
                                 dir3 = this.dir;
-                                var var431: Int;
-                                if (aTarget4 == null) {
-                                    var431 = this.dir;
-                                } else {
-                                    var431 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
+                                var var431: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                 var50 = dir3 == var431;
                             } else {
                                 var50 = true;
@@ -2355,12 +2270,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             aTarget13 = this.aTarget;
                                             var dir4: Int;
                                             dir4 = this.dir;
-                                            var var557: Int;
-                                            if (aTarget13 == null) {
-                                                var557 = this.dir;
-                                            } else {
-                                                var557 = ((aTarget13.cx + aTarget13.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                            }
+                                            var var557: Int = (aTarget13 == null ? this.dir : ((aTarget13.cx + aTarget13.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                             var57 = dir4 == var557;
                                         } else {
                                             var57 = true;
@@ -2616,12 +2526,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         aTarget15 = this.aTarget;
                                         var dir5: Int;
                                         dir5 = this.dir;
-                                        var var1214: Int;
-                                        if (aTarget15 == null) {
-                                            var1214 = this.dir;
-                                        } else {
-                                            var1214 = ((aTarget15.cx + aTarget15.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                        }
+                                        var var1214: Int = (aTarget15 == null ? this.dir : ((aTarget15.cx + aTarget15.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                         var1227 = dir5 == var1214;
                                     } else {
                                         var1227 = true;
@@ -2777,12 +2682,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40487) : Array<en.mob.boss.TimeKeeperSword>)) {
             b.destroy();
         }
-        var var29: LevelMap;
-        if (this._level == null) {
-            var29 = null;
-        } else {
-            var29 = this._level.map;
-        }
+        var var29: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var groundY: Int = var29.getGroundY(cx2, this.cy);
         var tpf: Platform = var29.platformGrid[cx2 + groundY * var29.wid];
@@ -3843,12 +3743,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var956 = null;
         } else {
-            var var63: LevelMap;
-            if (this._level == null) {
-                var63 = null;
-            } else {
-                var63 = this._level.map;
-            }
+            var var63: LevelMap = (this._level == null ? null : this._level.map);
             var956 = var63.getRoomAt(this.cx, this.cy);
         }
         var var989: Bool;
@@ -3858,12 +3753,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var964 = null;
             } else {
-                var var966: LevelMap;
-                if (this._level == null) {
-                    var966 = null;
-                } else {
-                    var966 = this._level.map;
-                }
+                var var966: LevelMap = (this._level == null ? null : this._level.map);
                 var964 = var966.getRoomAt(this.cx, this.cy);
             }
             var cx16: Int = this.cx;
@@ -3962,29 +3852,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     spLib2 = sp.lib;
                     var spGroupName: String;
                     spGroupName = sp.groupName;
-                    var var134: LibGroup;
-                    if (spGroupName == null) {
-                        var134 = spLib2.currentGroup;
-                    } else {
-                        var134 = spLib2.groups.get(spGroupName);
-                    }
+                    var var134: LibGroup = (spGroupName == null ? spLib2.currentGroup : spLib2.groups.get(spGroupName));
                     sp.group = var134;
                     var spLib: SpriteLib;
                     spLib = sp.lib;
                     var spGroupName2: String;
                     spGroupName2 = sp.groupName;
-                    var var138: LibGroup;
-                    if (spGroupName2 == null) {
-                        var138 = spLib.currentGroup;
-                    } else {
-                        var138 = spLib.groups.get(spGroupName2);
-                    }
-                    var var141: FrameData;
-                    if (var138 == null) {
-                        var141 = null;
-                    } else {
-                        var141 = var138.frames[sprFrame];
-                    }
+                    var var138: LibGroup = (spGroupName2 == null ? spLib.currentGroup : spLib.groups.get(spGroupName2));
+                    var var141: FrameData = (var138 == null ? null : var138.frames[sprFrame]);
                     sp.frameData = var141;
                     if (sp.frameData == null) {
                         throw 'Unknown frame: ${sp.groupName}($sprFrame)';
@@ -4003,20 +3878,10 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     sp.setEmptyTexture();
                 }
                 sp.posChanged = true;
-                var var176: Float;
-                if (this.spr != null) {
-                    var176 = this.spr.x;
-                } else {
-                    var176 = (this.cx + this.xr) * 24.0;
-                }
+                var var176: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 sp.x = var176;
                 sp.posChanged = true;
-                var var185: Float;
-                if (this.spr != null) {
-                    var185 = this.spr.y;
-                } else {
-                    var185 = (this.cy + this.yr) * 24.0;
-                }
+                var var185: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 sp.y = var185;
                 sp.alpha = 0.5;
                 sp.posChanged = true;
@@ -4035,12 +3900,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.isDashing && this.dx != 0.0 && !this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
             this._level.fx.timeKeeperDashSpark(this);
-            var var252: Float;
-            if (this.spr != null) {
-                var252 = this.spr.x;
-            } else {
-                var252 = (this.cx + this.xr) * 24.0;
-            }
+            var var252: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             this.prevSprX = var252;
         }
         if (this.cd.fastCheck.exists(1776287744) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
@@ -4077,22 +3937,12 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function adaptCDDuration(duration: Float): Float {
-        var var2: Float;
-        if (this.bossRushModifiers.enabled) {
-            var2 = this.bossRushModifiers.cdMod;
-        } else {
-            var2 = 1.0;
-        }
+        var var2: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.cdMod : 1.0);
         return var2 * duration;
     }
 
     public function adaptLockDuration(duration: Float): Float {
-        var var2: Float;
-        if (this.bossRushModifiers.enabled) {
-            var2 = this.bossRushModifiers.lockMod;
-        } else {
-            var2 = 1.0;
-        }
+        var var2: Float = (this.bossRushModifiers.enabled ? this.bossRushModifiers.lockMod : 1.0);
         return var2 * duration;
     }
 
@@ -4681,12 +4531,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var11: Bool;
         if (!var6) {
             var frontAttk2: OldSkill = (switch (arg0) { case __ClosureCtx_15196.Ctx(__param, _): __param; }).frontAttk;
-            var var17: Float;
-            if (frontAttk2.chargeF > 0.0) {
-                var17 = frontAttk2.framesToSec(frontAttk2.chargeF);
-            } else {
-                var17 = 0.0;
-            }
+            var var17: Float = (frontAttk2.chargeF > 0.0 ? frontAttk2.framesToSec(frontAttk2.chargeF) : 0.0);
             var11 = var17 <= 0.32;
         } else {
             var11 = false;
@@ -5136,23 +4981,13 @@ private class RadiusSword {
         this.ang += this.speedAng * dt;
         var spr2: HSprite = this.spr;
         var be2: en.mob.boss.TimeKeeper = this.be;
-        var var54: Float;
-        if (be2.spr != null) {
-            var54 = be2.spr.x;
-        } else {
-            var54 = (be2.cx + be2.xr) * 24.0;
-        }
+        var var54: Float = (be2.spr != null ? be2.spr.x : (be2.cx + be2.xr) * 24.0);
         var var63: Float = var54 + Math.cos(this.ang) * this.radius;
         spr2.posChanged = true;
         spr2.x = var63;
         var spr3: HSprite = this.spr;
         var be4: en.mob.boss.TimeKeeper = this.be;
-        var var68: Float;
-        if (be4.spr != null) {
-            var68 = be4.spr.y;
-        } else {
-            var68 = (be4.cy + be4.yr) * 24.0;
-        }
+        var var68: Float = (be4.spr != null ? be4.spr.y : (be4.cy + be4.yr) * 24.0);
         var var82: Float = var68 - this.be.hei * 0.5 + Math.sin(this.ang) * this.radius;
         spr3.posChanged = true;
         spr3.y = var82;

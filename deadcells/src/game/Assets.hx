@@ -3675,12 +3675,7 @@ class Assets {
                     var var21: { var end: Int; var start: Int; };
                     var21 = cast {};
                     var21.start = mode.startFrame;
-                    var var38: Int;
-                    if (mode.endFrame == 0) {
-                        var38 = 999;
-                    } else {
-                        var38 = mode.endFrame;
-                    }
+                    var var38: Int = (mode.endFrame == 0 ? 999 : mode.endFrame);
                     var21.end = var38;
                     var34[0] = var21;
                     var var40: Array<Dynamic>;
@@ -3692,12 +3687,7 @@ class Assets {
                     var var44: { var end: Int; var start: Int; };
                     var44 = cast {};
                     var44.start = mode.startFrame;
-                    var var48: Int;
-                    if (mode.endFrame == 0) {
-                        var48 = 999;
-                    } else {
-                        var48 = mode.endFrame;
-                    }
+                    var var48: Int = (mode.endFrame == 0 ? 999 : mode.endFrame);
                     var44.end = var48;
                     windows.push(var44);
                     modesList.set(mode.mode, windows);

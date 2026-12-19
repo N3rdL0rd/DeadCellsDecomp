@@ -199,12 +199,7 @@ class ClockTower extends BiomeDisp {
                     hdir = -1;
                     vdir = -1;
             }
-            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }>;
-            if (vdir > 0) {
-                cornerTiles = topCornerTiles;
-            } else {
-                cornerTiles = botCornerTiles;
-            }
+            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             var20 = 0;
             while (true) {
                 if (var20 >= cornerTiles.length) {
@@ -225,12 +220,7 @@ class ClockTower extends BiomeDisp {
                         dx = ct.angleSize;
                         var2210 = dx;
                     }
-                    var dy: Int;
-                    if (vdir > 0) {
-                        dy = ct.angleSize;
-                    } else {
-                        dy = -ct.angleSize;
-                    }
+                    var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
                     if (hdir < 0) {
                         t1.flipX();
                     }
@@ -246,30 +236,10 @@ class ClockTower extends BiomeDisp {
                     xmax = Math.ceil((var278 + t1.dx + t1.width) / 24.0);
                     var ymax: Int;
                     ymax = Math.ceil((var282 + t1.dy + t1.height) / 24.0);
-                    var xminIgnore: Int;
-                    if (hdir > 0) {
-                        xminIgnore = xmin;
-                    } else {
-                        xminIgnore = xmax - ct.angleSize;
-                    }
-                    var xmaxIgnore: Int;
-                    if (hdir > 0) {
-                        xmaxIgnore = xmin + ct.angleSize;
-                    } else {
-                        xmaxIgnore = xmax;
-                    }
-                    var yminIgnore: Int;
-                    if (vdir > 0) {
-                        yminIgnore = ymax - ct.angleSize;
-                    } else {
-                        yminIgnore = ymin;
-                    }
-                    var ymaxIgnore: Int;
-                    if (vdir > 0) {
-                        ymaxIgnore = ymax;
-                    } else {
-                        ymaxIgnore = ymin + ct.angleSize;
-                    }
+                    var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
+                    var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
+                    var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
+                    var ymaxIgnore: Int = (vdir > 0 ? ymax : ymin + ct.angleSize);
                     var valid: Bool;
                     valid = true;
                     for (cy in ymin...ymax) {
@@ -279,22 +249,12 @@ class ClockTower extends BiomeDisp {
                             }
                             var lmap3: LevelMap;
                             lmap3 = this.lmap;
-                            var var314: Int;
-                            if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                                var314 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                            } else {
-                                var314 = 0;
-                            }
+                            var var314: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                             var var84: Bool;
                             if (var314 & 64 == 0) {
                                 var lmap2: LevelMap;
                                 lmap2 = this.lmap;
-                                var var329: Int;
-                                if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                                    var329 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                                } else {
-                                    var329 = 0;
-                                }
+                                var var329: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                                 var84 = var329 & 2 != 0;
                             } else {
                                 var84 = true;
@@ -590,12 +550,7 @@ class ClockTower extends BiomeDisp {
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
         var lmap2: LevelMap = this.lmap;
-        var var19: Int;
-        if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-            var19 = lmap2.decoGrid[cx + cy * lmap2.wid];
-        } else {
-            var19 = 0;
-        }
+        var var19: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
         if (var19 & 8 != 0) {
             super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
         }
@@ -659,12 +614,7 @@ class ClockTower extends BiomeDisp {
         p1.blendMode = h2d.BlendMode.Alpha;
         var var221: String = "bg/" + "cloud";
         var var225: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var65: LibGroup;
-        if (var221 == null) {
-            var65 = atlas.currentGroup;
-        } else {
-            var65 = atlas.groups.get(var221);
-        }
+        var var65: LibGroup = (var221 == null ? atlas.currentGroup : atlas.groups.get(var221));
         for (var228 in var65.anim) {
             var225.push(atlas.getTile(var221, var228, (null : libs.heaps.slib.TileFlipMode)));
         }
@@ -1025,12 +975,7 @@ class Gear {
     public function update(dt: Float): Void {
         var remaining: Float = dt;
         while (remaining > 0.0) {
-            var var7: Float;
-            if (this.isWaiting) {
-                var7 = this.updateCooldown(remaining);
-            } else {
-                var7 = this.updateRotation(remaining);
-            }
+            var var7: Float = (this.isWaiting ? this.updateCooldown(remaining) : this.updateRotation(remaining));
             remaining -= var7;
         }
     }

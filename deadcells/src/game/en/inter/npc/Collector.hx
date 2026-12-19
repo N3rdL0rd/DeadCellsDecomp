@@ -44,12 +44,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         this.spr.get_anim().registerStateAnim("npcCollectorIdle", 0, 0.2, null);
         super.createConfLight("Collector");
         var userStory: tool.StoryManager = this._level.game.user.story;
-        var var40: Null<Int>;
-        if (userStory.counters.exists("kickedBackByBerserk")) {
-            var40 = userStory.counters.get("kickedBackByBerserk");
-        } else {
-            var40 = 0;
-        }
+        var var40: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
         if (var40 == 1) {
             super.setGlitch(true);
         }
@@ -76,12 +71,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float;
-                    if (get2 == null) {
-                        var20 = 0.0;
-                    } else {
-                        var20 = get2.frames;
-                    }
+                    var var20: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -93,12 +83,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(524288000) && !this._level.game.hasCinematic()) {
-            var var10: User;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.game.user;
-            }
+            var var10: User = (this._level == null ? null : this._level.game.user);
             if (var10.story.getNpcProgress(this.npcId) == 1) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;

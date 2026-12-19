@@ -87,21 +87,11 @@ class StartCollectorFightAlt extends GameCinematic {
             var name: String = langT.get(boss2._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-            var var119: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var119 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var119 = hxd.Window.getInstance().get_width();
-            }
+            var var119: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var128: Int = Std.int(var119 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var128;
-            var var134: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var134 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var134 = hxd.Window.getInstance().get_height();
-            }
+            var var134: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             nameBossTxt.posChanged = true;
             nameBossTxt.y = var134 * 0.18;
             nameBossTxt.alpha = 0.0;
@@ -219,15 +209,10 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 0, null);
                     this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw5: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> c.cellScale;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (c_cap) -> c.cellScale = cast(c_cap, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw5, var5, var7, null, 1.0, 200.0);
@@ -647,15 +632,10 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 1000, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -669,15 +649,10 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function() {
-        var var6: (Void -> Float);
         var var8: ((Float) -> Void);
         var tw2: Tweenie = pr.Game.ME.tw;
         var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = (_setV) -> nameBossTxt.alpha = cast(_setV, Float);
         var8 = var7;
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
@@ -708,16 +683,11 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
@@ -1036,15 +1006,10 @@ class StartCollectorFightAlt extends GameCinematic {
         }, 1000, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -1058,15 +1023,10 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
     }, 0, null);
                 this.cm.__add(function() {
-        var var6: (Void -> Float);
         var var8: ((Float) -> Void);
         var tw2: Tweenie = pr.Game.ME.tw;
         var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = (_setV) -> nameBossTxt.alpha = cast(_setV, Float);
         var8 = var7;
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
@@ -1087,16 +1047,11 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var8: (Void -> Float);
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);

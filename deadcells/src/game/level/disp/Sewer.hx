@@ -81,12 +81,7 @@ class Sewer extends BiomeDisp {
                         var86 = r.x + var79 + var24;
                         var var88: Int;
                         var88 = r.y + var82 - var27;
-                        var var94: Int;
-                        if (var86 >= 0 && var86 < lmap2.wid && var88 >= 0 && var88 < lmap2.hei) {
-                            var94 = lmap2.decoGrid[var86 + var88 * lmap2.wid];
-                        } else {
-                            var94 = 0;
-                        }
+                        var var94: Int = (var86 >= 0 && var86 < lmap2.wid && var88 >= 0 && var88 < lmap2.hei ? lmap2.decoGrid[var86 + var88 * lmap2.wid] : 0);
                         if (var94 & 2 == 0 && this.lmap.toCeilY(var79 + r.x + var24, var18.cy, null) + 1 >= 5) {
                             continue;
                         }
@@ -135,12 +130,7 @@ class Sewer extends BiomeDisp {
                 var59 = r.x + cx - 1;
                 var var62: Int;
                 var62 = r.y + cy - 3;
-                var var69: Int;
-                if (var59 >= 0 && var59 < lmap2.wid && var62 >= 0 && var62 < lmap2.hei) {
-                    var69 = lmap2.decoGrid[var59 + var62 * lmap2.wid];
-                } else {
-                    var69 = 0;
-                }
+                var var69: Int = (var59 >= 0 && var59 < lmap2.wid && var62 >= 0 && var62 < lmap2.hei ? lmap2.decoGrid[var59 + var62 * lmap2.wid] : 0);
                 var19 = var69 & 262144 == 0;
             } else {
                 var19 = false;
@@ -156,12 +146,7 @@ class Sewer extends BiomeDisp {
                     var86 = r.x + cx + 5;
                     var var90: Int;
                     var90 = r.y + cy - 3;
-                    var var100: Int;
-                    if (var86 >= 0 && var86 < lmap4.wid && var90 >= 0 && var90 < lmap4.hei) {
-                        var100 = lmap4.decoGrid[var86 + var90 * lmap4.wid];
-                    } else {
-                        var100 = 0;
-                    }
+                    var var100: Int = (var86 >= 0 && var86 < lmap4.wid && var90 >= 0 && var90 < lmap4.hei ? lmap4.decoGrid[var86 + var90 * lmap4.wid] : 0);
                     var28 = var100 & 262144 == 0;
                 } else {
                     var28 = false;
@@ -178,12 +163,7 @@ class Sewer extends BiomeDisp {
                 var122 = r.x + cx - 1;
                 var var126: Int;
                 var126 = r.y + cy - 3;
-                var var136: Int;
-                if (var122 >= 0 && var122 < lmap5.wid && var126 >= 0 && var126 < lmap5.hei) {
-                    var136 = lmap5.decoGrid[var122 + var126 * lmap5.wid];
-                } else {
-                    var136 = 0;
-                }
+                var var136: Int = (var122 >= 0 && var122 < lmap5.wid && var126 >= 0 && var126 < lmap5.hei ? lmap5.decoGrid[var122 + var126 * lmap5.wid] : 0);
                 if (var136 & 262144 == 0) {
                     super.addTorch((cx - 0.5) * 24.0, (cy - 3) * 24, null);
                 }
@@ -193,12 +173,7 @@ class Sewer extends BiomeDisp {
                 var152 = r.x + cx + 5;
                 var var156: Int;
                 var156 = r.y + cy - 3;
-                var var165: Int;
-                if (var152 >= 0 && var152 < lmap3.wid && var156 >= 0 && var156 < lmap3.hei) {
-                    var165 = lmap3.decoGrid[var152 + var156 * lmap3.wid];
-                } else {
-                    var165 = 0;
-                }
+                var var165: Int = (var152 >= 0 && var152 < lmap3.wid && var156 >= 0 && var156 < lmap3.hei ? lmap3.decoGrid[var152 + var156 * lmap3.wid] : 0);
                 if (var165 & 262144 == 0) {
                     super.addTorch((cx + 5.5) * 24.0, (cy - 3) * 24, null);
                 }
@@ -267,12 +242,7 @@ class Sewer extends BiomeDisp {
                 var94 = r.x + cx - 1;
                 var var98: Int;
                 var98 = r.y + cy - 3;
-                var var108: Int;
-                if (var94 >= 0 && var94 < lmap4.wid && var98 >= 0 && var98 < lmap4.hei) {
-                    var108 = lmap4.decoGrid[var94 + var98 * lmap4.wid];
-                } else {
-                    var108 = 0;
-                }
+                var var108: Int = (var94 >= 0 && var94 < lmap4.wid && var98 >= 0 && var98 < lmap4.hei ? lmap4.decoGrid[var94 + var98 * lmap4.wid] : 0);
                 var33 = var108 & 262144 == 0;
             } else {
                 var33 = false;
@@ -288,12 +258,7 @@ class Sewer extends BiomeDisp {
                     var133 = r.x + cx + 5;
                     var var137: Int;
                     var137 = r.y + cy - 3;
-                    var var147: Int;
-                    if (var133 >= 0 && var133 < lmap5.wid && var137 >= 0 && var137 < lmap5.hei) {
-                        var147 = lmap5.decoGrid[var133 + var137 * lmap5.wid];
-                    } else {
-                        var147 = 0;
-                    }
+                    var var147: Int = (var133 >= 0 && var133 < lmap5.wid && var137 >= 0 && var137 < lmap5.hei ? lmap5.decoGrid[var133 + var137 * lmap5.wid] : 0);
                     var37 = var147 & 262144 == 0;
                 } else {
                     var37 = false;
@@ -310,12 +275,7 @@ class Sewer extends BiomeDisp {
                 var176 = r.x + cx - 1;
                 var var180: Int;
                 var180 = r.y + cy - 3;
-                var var190: Int;
-                if (var176 >= 0 && var176 < lmap6.wid && var180 >= 0 && var180 < lmap6.hei) {
-                    var190 = lmap6.decoGrid[var176 + var180 * lmap6.wid];
-                } else {
-                    var190 = 0;
-                }
+                var var190: Int = (var176 >= 0 && var176 < lmap6.wid && var180 >= 0 && var180 < lmap6.hei ? lmap6.decoGrid[var176 + var180 * lmap6.wid] : 0);
                 if (var190 & 262144 == 0) {
                     super.addTorch((cx + r.x - 0.5) * 24.0, (cy + r.y - 2) * 24, null);
                 }
@@ -325,12 +285,7 @@ class Sewer extends BiomeDisp {
                 var216 = r.x + cx + 5;
                 var var220: Int;
                 var220 = r.y + cy - 3;
-                var var230: Int;
-                if (var216 >= 0 && var216 < lmap3.wid && var220 >= 0 && var220 < lmap3.hei) {
-                    var230 = lmap3.decoGrid[var216 + var220 * lmap3.wid];
-                } else {
-                    var230 = 0;
-                }
+                var var230: Int = (var216 >= 0 && var216 < lmap3.wid && var220 >= 0 && var220 < lmap3.hei ? lmap3.decoGrid[var216 + var220 * lmap3.wid] : 0);
                 if (var230 & 262144 == 0) {
                     super.addTorch((cx + r.x + 5.5) * 24.0, (cy + r.y - 2) * 24, null);
                 }
@@ -877,12 +832,7 @@ class Sewer extends BiomeDisp {
                         lmap13 = this.lmap;
                         var var247: Int;
                         var247 = cx + 1;
-                        var var258: Int;
-                        if (var247 >= 0 && var247 < lmap13.wid && cy - 1 >= 0 && cy - 1 < lmap13.hei) {
-                            var258 = lmap13.decoGrid[var247 + (cy - 1) * lmap13.wid];
-                        } else {
-                            var258 = 0;
-                        }
+                        var var258: Int = (var247 >= 0 && var247 < lmap13.wid && cy - 1 >= 0 && cy - 1 < lmap13.hei ? lmap13.decoGrid[var247 + (cy - 1) * lmap13.wid] : 0);
                         var41 = var258 & 512 == 0;
                     } else {
                         var41 = false;
@@ -1019,12 +969,7 @@ class Sewer extends BiomeDisp {
                     lmap20 = this.lmap;
                     var var409: Int;
                     var409 = cx + 1;
-                    var var420: Int;
-                    if (var409 >= 0 && var409 < lmap20.wid && cy - 1 >= 0 && cy - 1 < lmap20.hei) {
-                        var420 = lmap20.decoGrid[var409 + (cy - 1) * lmap20.wid];
-                    } else {
-                        var420 = 0;
-                    }
+                    var var420: Int = (var409 >= 0 && var409 < lmap20.wid && cy - 1 >= 0 && cy - 1 < lmap20.hei ? lmap20.decoGrid[var409 + (cy - 1) * lmap20.wid] : 0);
                     var427 = var420 & 512 == 0;
                 } else {
                     var427 = false;
@@ -1085,12 +1030,7 @@ class Sewer extends BiomeDisp {
                 if (var52 && cx >= 0 && cx < this.lmap.wid && var438 >= 0 && var438 < this.lmap.hei) {
                     var lmap23: LevelMap;
                     lmap23 = this.lmap;
-                    var var507: Int;
-                    if (cx - 1 >= 0 && cx - 1 < lmap23.wid && var438 >= 0 && var438 < lmap23.hei) {
-                        var507 = lmap23.decoGrid[cx - 1 + var438 * lmap23.wid];
-                    } else {
-                        var507 = 0;
-                    }
+                    var var507: Int = (cx - 1 >= 0 && cx - 1 < lmap23.wid && var438 >= 0 && var438 < lmap23.hei ? lmap23.decoGrid[cx - 1 + var438 * lmap23.wid] : 0);
                     var53 = var507 & 65536 == 0;
                 } else {
                     var53 = false;
@@ -1099,12 +1039,7 @@ class Sewer extends BiomeDisp {
                 if (var53) {
                     var lmap24: LevelMap;
                     lmap24 = this.lmap;
-                    var var525: Int;
-                    if (cx + 1 >= 0 && cx + 1 < lmap24.wid && var438 >= 0 && var438 < lmap24.hei) {
-                        var525 = lmap24.decoGrid[cx + 1 + var438 * lmap24.wid];
-                    } else {
-                        var525 = 0;
-                    }
+                    var var525: Int = (cx + 1 >= 0 && cx + 1 < lmap24.wid && var438 >= 0 && var438 < lmap24.hei ? lmap24.decoGrid[cx + 1 + var438 * lmap24.wid] : 0);
                     var54 = var525 & 65536 == 0;
                 } else {
                     var54 = false;
@@ -1113,12 +1048,7 @@ class Sewer extends BiomeDisp {
                 if (var54) {
                     var lmap25: LevelMap;
                     lmap25 = this.lmap;
-                    var var543: Int;
-                    if (cx >= 0 && cx < lmap25.wid && var438 + 1 >= 0 && var438 + 1 < lmap25.hei) {
-                        var543 = lmap25.decoGrid[cx + (var438 + 1) * lmap25.wid];
-                    } else {
-                        var543 = 0;
-                    }
+                    var var543: Int = (cx >= 0 && cx < lmap25.wid && var438 + 1 >= 0 && var438 + 1 < lmap25.hei ? lmap25.decoGrid[cx + (var438 + 1) * lmap25.wid] : 0);
                     var55 = var543 & 4194304 == 0;
                 } else {
                     var55 = false;
@@ -1154,12 +1084,7 @@ class Sewer extends BiomeDisp {
                 if (cx < 0 || cx >= lmap27.wid || var564 < 0 || var564 >= lmap27.hei || lmap27.collisions[cx + var564 * lmap27.wid] & 225 == 1) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var var590: Int;
-                    if (cx >= 0 && cx < lmap4.wid && var564 >= 0 && var564 < lmap4.hei) {
-                        var590 = lmap4.decoGrid[cx + var564 * lmap4.wid];
-                    } else {
-                        var590 = 0;
-                    }
+                    var var590: Int = (cx >= 0 && cx < lmap4.wid && var564 >= 0 && var564 < lmap4.hei ? lmap4.decoGrid[cx + var564 * lmap4.wid] : 0);
                     var59 = var590 & 262144 == 0;
                 } else {
                     var59 = false;
@@ -1168,12 +1093,7 @@ class Sewer extends BiomeDisp {
                 if (var59) {
                     var lmap28: LevelMap;
                     lmap28 = this.lmap;
-                    var var606: Int;
-                    if (cx >= 0 && cx < lmap28.wid && var564 >= 0 && var564 < lmap28.hei) {
-                        var606 = lmap28.decoGrid[cx + var564 * lmap28.wid];
-                    } else {
-                        var606 = 0;
-                    }
+                    var var606: Int = (cx >= 0 && cx < lmap28.wid && var564 >= 0 && var564 < lmap28.hei ? lmap28.decoGrid[cx + var564 * lmap28.wid] : 0);
                     var61 = var606 & 2 == 0;
                 } else {
                     var61 = false;
@@ -1951,12 +1871,7 @@ class Sewer extends BiomeDisp {
                 if (!(cx < 0 || cx >= lmap21.wid || var576 < 0 || var576 >= lmap21.hei || lmap21.collisions[cx + var576 * lmap21.wid] & 225 == 1)) {
                     var lmap22: LevelMap;
                     lmap22 = this.lmap;
-                    var var603: Int;
-                    if (cx >= 0 && cx < lmap22.wid && var576 >= 0 && var576 < lmap22.hei) {
-                        var603 = lmap22.decoGrid[cx + var576 * lmap22.wid];
-                    } else {
-                        var603 = 0;
-                    }
+                    var var603: Int = (cx >= 0 && cx < lmap22.wid && var576 >= 0 && var576 < lmap22.hei ? lmap22.decoGrid[cx + var576 * lmap22.wid] : 0);
                     var610 = var603 & 262144 == 0;
                 } else {
                     var610 = false;
@@ -1965,12 +1880,7 @@ class Sewer extends BiomeDisp {
                 if (var610) {
                     var lmap23: LevelMap;
                     lmap23 = this.lmap;
-                    var var620: Int;
-                    if (cx >= 0 && cx < lmap23.wid && var576 >= 0 && var576 < lmap23.hei) {
-                        var620 = lmap23.decoGrid[cx + var576 * lmap23.wid];
-                    } else {
-                        var620 = 0;
-                    }
+                    var var620: Int = (cx >= 0 && cx < lmap23.wid && var576 >= 0 && var576 < lmap23.hei ? lmap23.decoGrid[cx + var576 * lmap23.wid] : 0);
                     var627 = var620 & 16384 == 0;
                 } else {
                     var627 = false;
@@ -1979,12 +1889,7 @@ class Sewer extends BiomeDisp {
                 if (var627) {
                     var lmap24: LevelMap;
                     lmap24 = this.lmap;
-                    var var637: Int;
-                    if (cx >= 0 && cx < lmap24.wid && var576 >= 0 && var576 < lmap24.hei) {
-                        var637 = lmap24.decoGrid[cx + var576 * lmap24.wid];
-                    } else {
-                        var637 = 0;
-                    }
+                    var var637: Int = (cx >= 0 && cx < lmap24.wid && var576 >= 0 && var576 < lmap24.hei ? lmap24.decoGrid[cx + var576 * lmap24.wid] : 0);
                     var644 = var637 & 32768 == 0;
                 } else {
                     var644 = false;
@@ -1993,12 +1898,7 @@ class Sewer extends BiomeDisp {
                 if (var644) {
                     var lmap25: LevelMap;
                     lmap25 = this.lmap;
-                    var var654: Int;
-                    if (cx >= 0 && cx < lmap25.wid && var576 >= 0 && var576 < lmap25.hei) {
-                        var654 = lmap25.decoGrid[cx + var576 * lmap25.wid];
-                    } else {
-                        var654 = 0;
-                    }
+                    var var654: Int = (cx >= 0 && cx < lmap25.wid && var576 >= 0 && var576 < lmap25.hei ? lmap25.decoGrid[cx + var576 * lmap25.wid] : 0);
                     var661 = var654 & 2 == 0;
                 } else {
                     var661 = false;
@@ -2007,12 +1907,7 @@ class Sewer extends BiomeDisp {
                 if (var661) {
                     var lmap26: LevelMap;
                     lmap26 = this.lmap;
-                    var var671: Int;
-                    if (cx >= 0 && cx < lmap26.wid && var576 >= 0 && var576 < lmap26.hei) {
-                        var671 = lmap26.decoGrid[cx + var576 * lmap26.wid];
-                    } else {
-                        var671 = 0;
-                    }
+                    var var671: Int = (cx >= 0 && cx < lmap26.wid && var576 >= 0 && var576 < lmap26.hei ? lmap26.decoGrid[cx + var576 * lmap26.wid] : 0);
                     var678 = var671 & 16 == 0;
                 } else {
                     var678 = false;
@@ -2039,12 +1934,7 @@ class Sewer extends BiomeDisp {
                 if (!var692) {
                     var lmap28: LevelMap;
                     lmap28 = this.lmap;
-                    var var696: Int;
-                    if (var685 >= 0 && var685 < lmap28.wid && cy >= 0 && cy < lmap28.hei) {
-                        var696 = lmap28.decoGrid[var685 + cy * lmap28.wid];
-                    } else {
-                        var696 = 0;
-                    }
+                    var var696: Int = (var685 >= 0 && var685 < lmap28.wid && cy >= 0 && cy < lmap28.hei ? lmap28.decoGrid[var685 + cy * lmap28.wid] : 0);
                     var56 = 262144;
                     var699 = var696 & 262144 == 0;
                 } else {
@@ -2054,12 +1944,7 @@ class Sewer extends BiomeDisp {
                 if (var699) {
                     var lmap29: LevelMap;
                     lmap29 = this.lmap;
-                    var var703: Int;
-                    if (var685 >= 0 && var685 < lmap29.wid && cy >= 0 && cy < lmap29.hei) {
-                        var703 = lmap29.decoGrid[var685 + cy * lmap29.wid];
-                    } else {
-                        var703 = 0;
-                    }
+                    var var703: Int = (var685 >= 0 && var685 < lmap29.wid && cy >= 0 && cy < lmap29.hei ? lmap29.decoGrid[var685 + cy * lmap29.wid] : 0);
                     var56 = 16384;
                     var706 = var703 & 16384 == 0;
                 } else {
@@ -2069,12 +1954,7 @@ class Sewer extends BiomeDisp {
                 if (var706) {
                     var lmap30: LevelMap;
                     lmap30 = this.lmap;
-                    var var710: Int;
-                    if (var685 >= 0 && var685 < lmap30.wid && cy >= 0 && cy < lmap30.hei) {
-                        var710 = lmap30.decoGrid[var685 + cy * lmap30.wid];
-                    } else {
-                        var710 = 0;
-                    }
+                    var var710: Int = (var685 >= 0 && var685 < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[var685 + cy * lmap30.wid] : 0);
                     var56 = 32768;
                     var713 = var710 & 32768 == 0;
                 } else {
@@ -2084,12 +1964,7 @@ class Sewer extends BiomeDisp {
                 if (var713) {
                     var lmap31: LevelMap;
                     lmap31 = this.lmap;
-                    var var717: Int;
-                    if (var685 >= 0 && var685 < lmap31.wid && cy >= 0 && cy < lmap31.hei) {
-                        var717 = lmap31.decoGrid[var685 + cy * lmap31.wid];
-                    } else {
-                        var717 = 0;
-                    }
+                    var var717: Int = (var685 >= 0 && var685 < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[var685 + cy * lmap31.wid] : 0);
                     var56 = 2;
                     var720 = var717 & 2 == 0;
                 } else {
@@ -2099,12 +1974,7 @@ class Sewer extends BiomeDisp {
                 if (var720) {
                     var lmap32: LevelMap;
                     lmap32 = this.lmap;
-                    var var724: Int;
-                    if (var685 >= 0 && var685 < lmap32.wid && cy >= 0 && cy < lmap32.hei) {
-                        var724 = lmap32.decoGrid[var685 + cy * lmap32.wid];
-                    } else {
-                        var724 = 0;
-                    }
+                    var var724: Int = (var685 >= 0 && var685 < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[var685 + cy * lmap32.wid] : 0);
                     var56 = 16;
                     var727 = var724 & 16 == 0;
                 } else {
@@ -2493,12 +2363,7 @@ class Sewer extends BiomeDisp {
                         var lmap16: LevelMap;
                         lmap16 = this.lmap;
                         var38 = 0;
-                        var var320: Int;
-                        if (nx >= 0 && nx < lmap16.wid && var310 >= 0 && var310 < lmap16.hei) {
-                            var320 = lmap16.decoGrid[nx + var310 * lmap16.wid];
-                        } else {
-                            var320 = 0;
-                        }
+                        var var320: Int = (nx >= 0 && nx < lmap16.wid && var310 >= 0 && var310 < lmap16.hei ? lmap16.decoGrid[nx + var310 * lmap16.wid] : 0);
                         var22 = var320 & 262144 == 0;
                     } else {
                         var22 = false;
@@ -2507,12 +2372,7 @@ class Sewer extends BiomeDisp {
                         var lmap17: LevelMap;
                         lmap17 = this.lmap;
                         var38 = 0;
-                        var var326: Int;
-                        if (nx >= 0 && nx < lmap17.wid && var310 >= 0 && var310 < lmap17.hei) {
-                            var326 = lmap17.decoGrid[nx + var310 * lmap17.wid];
-                        } else {
-                            var326 = 0;
-                        }
+                        var var326: Int = (nx >= 0 && nx < lmap17.wid && var310 >= 0 && var310 < lmap17.hei ? lmap17.decoGrid[nx + var310 * lmap17.wid] : 0);
                         var23 = var326 & 16384 == 0;
                     } else {
                         var23 = false;
@@ -2521,12 +2381,7 @@ class Sewer extends BiomeDisp {
                         var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var38 = 0;
-                        var var332: Int;
-                        if (nx >= 0 && nx < lmap18.wid && var310 >= 0 && var310 < lmap18.hei) {
-                            var332 = lmap18.decoGrid[nx + var310 * lmap18.wid];
-                        } else {
-                            var332 = 0;
-                        }
+                        var var332: Int = (nx >= 0 && nx < lmap18.wid && var310 >= 0 && var310 < lmap18.hei ? lmap18.decoGrid[nx + var310 * lmap18.wid] : 0);
                         var24 = var332 & 32768 == 0;
                     } else {
                         var24 = false;
@@ -2535,12 +2390,7 @@ class Sewer extends BiomeDisp {
                         var lmap19: LevelMap;
                         lmap19 = this.lmap;
                         var38 = 0;
-                        var var338: Int;
-                        if (nx >= 0 && nx < lmap19.wid && var310 >= 0 && var310 < lmap19.hei) {
-                            var338 = lmap19.decoGrid[nx + var310 * lmap19.wid];
-                        } else {
-                            var338 = 0;
-                        }
+                        var var338: Int = (nx >= 0 && nx < lmap19.wid && var310 >= 0 && var310 < lmap19.hei ? lmap19.decoGrid[nx + var310 * lmap19.wid] : 0);
                         var25 = var338 & 2 == 0;
                     } else {
                         var25 = false;
@@ -2549,12 +2399,7 @@ class Sewer extends BiomeDisp {
                         var lmap20: LevelMap;
                         lmap20 = this.lmap;
                         var38 = 0;
-                        var var344: Int;
-                        if (nx >= 0 && nx < lmap20.wid && var310 >= 0 && var310 < lmap20.hei) {
-                            var344 = lmap20.decoGrid[nx + var310 * lmap20.wid];
-                        } else {
-                            var344 = 0;
-                        }
+                        var var344: Int = (nx >= 0 && nx < lmap20.wid && var310 >= 0 && var310 < lmap20.hei ? lmap20.decoGrid[nx + var310 * lmap20.wid] : 0);
                         var26 = var344 & 16 == 0;
                     } else {
                         var26 = false;
@@ -2568,12 +2413,7 @@ class Sewer extends BiomeDisp {
                         var lmap22: LevelMap;
                         lmap22 = this.lmap;
                         var38 = 0;
-                        var var357: Int;
-                        if (nx >= 0 && nx < lmap22.wid && var310 >= 0 && var310 < lmap22.hei) {
-                            var357 = lmap22.decoGrid[nx + var310 * lmap22.wid];
-                        } else {
-                            var357 = 0;
-                        }
+                        var var357: Int = (nx >= 0 && nx < lmap22.wid && var310 >= 0 && var310 < lmap22.hei ? lmap22.decoGrid[nx + var310 * lmap22.wid] : 0);
                         var22 = var357 & 262144 == 0;
                     } else {
                         var22 = false;
@@ -2582,12 +2422,7 @@ class Sewer extends BiomeDisp {
                         var lmap23: LevelMap;
                         lmap23 = this.lmap;
                         var38 = 0;
-                        var var363: Int;
-                        if (nx >= 0 && nx < lmap23.wid && var310 >= 0 && var310 < lmap23.hei) {
-                            var363 = lmap23.decoGrid[nx + var310 * lmap23.wid];
-                        } else {
-                            var363 = 0;
-                        }
+                        var var363: Int = (nx >= 0 && nx < lmap23.wid && var310 >= 0 && var310 < lmap23.hei ? lmap23.decoGrid[nx + var310 * lmap23.wid] : 0);
                         var23 = var363 & 2 == 0;
                     } else {
                         var23 = false;
@@ -2888,12 +2723,7 @@ class Sewer extends BiomeDisp {
                             var lmap42: LevelMap;
                             lmap42 = this.lmap;
                             var48 = 0;
-                            var var452: Int;
-                            if (var441 >= 0 && var441 < lmap42.wid && ny >= 0 && ny < lmap42.hei) {
-                                var452 = lmap42.decoGrid[var441 + ny * lmap42.wid];
-                            } else {
-                                var452 = 0;
-                            }
+                            var var452: Int = (var441 >= 0 && var441 < lmap42.wid && ny >= 0 && ny < lmap42.hei ? lmap42.decoGrid[var441 + ny * lmap42.wid] : 0);
                             var25 = var452 & 262144 == 0;
                         } else {
                             var25 = false;
@@ -2902,12 +2732,7 @@ class Sewer extends BiomeDisp {
                             var lmap43: LevelMap;
                             lmap43 = this.lmap;
                             var48 = 0;
-                            var var458: Int;
-                            if (var441 >= 0 && var441 < lmap43.wid && ny >= 0 && ny < lmap43.hei) {
-                                var458 = lmap43.decoGrid[var441 + ny * lmap43.wid];
-                            } else {
-                                var458 = 0;
-                            }
+                            var var458: Int = (var441 >= 0 && var441 < lmap43.wid && ny >= 0 && ny < lmap43.hei ? lmap43.decoGrid[var441 + ny * lmap43.wid] : 0);
                             var26 = var458 & 16384 == 0;
                         } else {
                             var26 = false;
@@ -2916,12 +2741,7 @@ class Sewer extends BiomeDisp {
                             var lmap44: LevelMap;
                             lmap44 = this.lmap;
                             var48 = 0;
-                            var var464: Int;
-                            if (var441 >= 0 && var441 < lmap44.wid && ny >= 0 && ny < lmap44.hei) {
-                                var464 = lmap44.decoGrid[var441 + ny * lmap44.wid];
-                            } else {
-                                var464 = 0;
-                            }
+                            var var464: Int = (var441 >= 0 && var441 < lmap44.wid && ny >= 0 && ny < lmap44.hei ? lmap44.decoGrid[var441 + ny * lmap44.wid] : 0);
                             var27 = var464 & 32768 == 0;
                         } else {
                             var27 = false;
@@ -2931,12 +2751,7 @@ class Sewer extends BiomeDisp {
                             var lmap45: LevelMap;
                             lmap45 = this.lmap;
                             var48 = 0;
-                            var var470: Int;
-                            if (var441 >= 0 && var441 < lmap45.wid && ny >= 0 && ny < lmap45.hei) {
-                                var470 = lmap45.decoGrid[var441 + ny * lmap45.wid];
-                            } else {
-                                var470 = 0;
-                            }
+                            var var470: Int = (var441 >= 0 && var441 < lmap45.wid && ny >= 0 && ny < lmap45.hei ? lmap45.decoGrid[var441 + ny * lmap45.wid] : 0);
                             var473 = var470 & 2 == 0;
                         } else {
                             var473 = false;
@@ -2946,12 +2761,7 @@ class Sewer extends BiomeDisp {
                             var lmap46: LevelMap;
                             lmap46 = this.lmap;
                             var48 = 0;
-                            var var477: Int;
-                            if (var441 >= 0 && var441 < lmap46.wid && ny >= 0 && ny < lmap46.hei) {
-                                var477 = lmap46.decoGrid[var441 + ny * lmap46.wid];
-                            } else {
-                                var477 = 0;
-                            }
+                            var var477: Int = (var441 >= 0 && var441 < lmap46.wid && ny >= 0 && ny < lmap46.hei ? lmap46.decoGrid[var441 + ny * lmap46.wid] : 0);
                             var50 = var477 & 16 == 0;
                         } else {
                             var50 = false;
@@ -2965,12 +2775,7 @@ class Sewer extends BiomeDisp {
                             var lmap48: LevelMap;
                             lmap48 = this.lmap;
                             var48 = 0;
-                            var var491: Int;
-                            if (var441 >= 0 && var441 < lmap48.wid && ny >= 0 && ny < lmap48.hei) {
-                                var491 = lmap48.decoGrid[var441 + ny * lmap48.wid];
-                            } else {
-                                var491 = 0;
-                            }
+                            var var491: Int = (var441 >= 0 && var441 < lmap48.wid && ny >= 0 && ny < lmap48.hei ? lmap48.decoGrid[var441 + ny * lmap48.wid] : 0);
                             var25 = var491 & 262144 == 0;
                         } else {
                             var25 = false;
@@ -2979,12 +2784,7 @@ class Sewer extends BiomeDisp {
                             var lmap49: LevelMap;
                             lmap49 = this.lmap;
                             var48 = 0;
-                            var var497: Int;
-                            if (var441 >= 0 && var441 < lmap49.wid && ny >= 0 && ny < lmap49.hei) {
-                                var497 = lmap49.decoGrid[var441 + ny * lmap49.wid];
-                            } else {
-                                var497 = 0;
-                            }
+                            var var497: Int = (var441 >= 0 && var441 < lmap49.wid && ny >= 0 && ny < lmap49.hei ? lmap49.decoGrid[var441 + ny * lmap49.wid] : 0);
                             var26 = var497 & 2 == 0;
                         } else {
                             var26 = false;
@@ -3343,12 +3143,7 @@ class Sewer extends BiomeDisp {
             }
         }
         var var56: Int = var48 | Std.int(var25 * 255.0 + 0.499) & 16777215;
-        var var63: Null<Int>;
-        if (this.lmap.biome.waterLight == null) {
-            var63 = Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25);
-        } else {
-            var63 = this.lmap.biome.waterLight;
-        }
+        var var63: Null<Int> = (this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight);
         levelFx.waterDropOnViewport(var56, cast(var63, Int), this.old);
     }
 
@@ -3451,12 +3246,7 @@ class Sewer extends BiomeDisp {
             }
         }
         if (!err) {
-            var var32: StaticGeometryGroup;
-            if (onBW) {
-                var32 = this.groupBackWallProps;
-            } else {
-                var32 = this.groupFrontWallProps;
-            }
+            var var32: StaticGeometryGroup = (onBW ? this.groupBackWallProps : this.groupFrontWallProps);
             super.addTile(var32, id, p.cx, p.cy, 0.5, 0.5, 0.5, 0.5, null, null, null, null, null, null);
         }
         if (!breakRecursion) {
@@ -3508,12 +3298,7 @@ class Sewer extends BiomeDisp {
                     var var16: SpotFlags;
                     var16 = lmap2.fastSpots[var9];
                     if (var16 != null) {
-                        var var38: Int;
-                        if (31 < 5) {
-                            var38 = var16.high;
-                        } else {
-                            var38 = var16.low;
-                        }
+                        var var38: Int = (31 < 5 ? var16.high : var16.low);
                         var15 = var38 & 1 << 5 != 0;
                     } else {
                         var15 = false;

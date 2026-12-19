@@ -34,12 +34,7 @@ class Skinner extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var9: ((Float) -> Void);
         var9 = var8;
@@ -65,12 +60,7 @@ class Skinner extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var13: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var14: (Void -> Float);
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
+        var var14: (Void -> Float) = (var13 == null ? null : () -> cast(var13(), Float));
         var var15: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
         var var16: ((Float) -> Void);
         var16 = var15;
@@ -81,24 +71,14 @@ class Skinner extends en.Interactive {
         var var81: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
         var tw3: Tweenie = viewport3.tw;
         var var83: (Void -> Dynamic) = () -> viewport3.realX;
-        var var84: (Void -> Float);
-        if (var83 == null) {
-            var84 = null;
-        } else {
-            var84 = () -> cast(var83(), Float);
-        }
+        var var84: (Void -> Float) = (var83 == null ? null : () -> cast(var83(), Float));
         var var85: ((Dynamic) -> Void) = (var1) -> viewport3.realX = cast(var1, Float);
         var var86: ((Float) -> Void);
         var86 = var85;
         tw3.create_(var84, var86, null, var69, null, 500.0);
         var tw4: Tweenie = viewport3.tw;
         var var94: (Void -> Dynamic) = () -> viewport3.realY;
-        var var95: (Void -> Float);
-        if (var94 == null) {
-            var95 = null;
-        } else {
-            var95 = () -> cast(var94(), Float);
-        }
+        var var95: (Void -> Float) = (var94 == null ? null : () -> cast(var94(), Float));
         var var96: ((Dynamic) -> Void) = (var1) -> viewport3.realY = cast(var1, Float);
         var var97: ((Float) -> Void);
         var97 = var96;

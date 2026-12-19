@@ -88,12 +88,7 @@ class LaserGlaiveBullet extends en.Bullet {
             super.destroy();
             return;
         }
-        var ang: Float;
-        if (t == null) {
-            ang = 0.0;
-        } else {
-            ang = Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (t.cx + t.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
+        var ang: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (t.cx + t.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         super.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         this.dx = Math.cos(ang) * 0.9 * this.speed;
         this.dy = Math.sin(ang) * 0.9 * this.speed;

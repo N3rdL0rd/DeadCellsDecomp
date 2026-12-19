@@ -161,12 +161,7 @@ class Crypt extends BiomeDisp {
                     lmap5 = this.lmap;
                     var var212: Int;
                     var212 = r.x - 1;
-                    var var221: Int;
-                    if (var212 >= 0 && var212 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
-                        var221 = lmap5.decoGrid[var212 + cy * lmap5.wid];
-                    } else {
-                        var221 = 0;
-                    }
+                    var var221: Int = (var212 >= 0 && var212 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[var212 + cy * lmap5.wid] : 0);
                     if (var221 & 64 != 0) {
                         validLeft = false;
                     }
@@ -174,12 +169,7 @@ class Crypt extends BiomeDisp {
                     lmap2 = this.lmap;
                     var var229: Int;
                     var229 = r.x + r.wid;
-                    var var238: Int;
-                    if (var229 >= 0 && var229 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                        var238 = lmap2.decoGrid[var229 + cy * lmap2.wid];
-                    } else {
-                        var238 = 0;
-                    }
+                    var var238: Int = (var229 >= 0 && var229 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[var229 + cy * lmap2.wid] : 0);
                     if (var238 & 64 != 0) {
                         validRight = false;
                     }
@@ -194,12 +184,7 @@ class Crypt extends BiomeDisp {
                     var250 = r.x + i;
                     var var253: Int;
                     var253 = r.y - 1;
-                    var var263: Int;
-                    if (var250 >= 0 && var250 < lmap6.wid && var253 >= 0 && var253 < lmap6.hei) {
-                        var263 = lmap6.decoGrid[var250 + var253 * lmap6.wid];
-                    } else {
-                        var263 = 0;
-                    }
+                    var var263: Int = (var250 >= 0 && var250 < lmap6.wid && var253 >= 0 && var253 < lmap6.hei ? lmap6.decoGrid[var250 + var253 * lmap6.wid] : 0);
                     if (var263 & 128 != 0) {
                         validLeft = false;
                     }
@@ -209,12 +194,7 @@ class Crypt extends BiomeDisp {
                     var273 = r.x + i;
                     var var276: Int;
                     var276 = r.y + r.hei;
-                    var var285: Int;
-                    if (var273 >= 0 && var273 < lmap7.wid && var276 >= 0 && var276 < lmap7.hei) {
-                        var285 = lmap7.decoGrid[var273 + var276 * lmap7.wid];
-                    } else {
-                        var285 = 0;
-                    }
+                    var var285: Int = (var273 >= 0 && var273 < lmap7.wid && var276 >= 0 && var276 < lmap7.hei ? lmap7.decoGrid[var273 + var276 * lmap7.wid] : 0);
                     if (var285 & 128 != 0) {
                         validLeft = false;
                     }
@@ -224,12 +204,7 @@ class Crypt extends BiomeDisp {
                     var298 = r.x + r.wid - i - 1;
                     var var301: Int;
                     var301 = r.y - 1;
-                    var var309: Int;
-                    if (var298 >= 0 && var298 < lmap3.wid && var301 >= 0 && var301 < lmap3.hei) {
-                        var309 = lmap3.decoGrid[var298 + var301 * lmap3.wid];
-                    } else {
-                        var309 = 0;
-                    }
+                    var var309: Int = (var298 >= 0 && var298 < lmap3.wid && var301 >= 0 && var301 < lmap3.hei ? lmap3.decoGrid[var298 + var301 * lmap3.wid] : 0);
                     if (var309 & 128 != 0) {
                         validRight = false;
                     }
@@ -239,12 +214,7 @@ class Crypt extends BiomeDisp {
                     var322 = r.x + r.wid - i - 1;
                     var var325: Int;
                     var325 = r.y + r.hei;
-                    var var333: Int;
-                    if (var322 >= 0 && var322 < lmap4.wid && var325 >= 0 && var325 < lmap4.hei) {
-                        var333 = lmap4.decoGrid[var322 + var325 * lmap4.wid];
-                    } else {
-                        var333 = 0;
-                    }
+                    var var333: Int = (var322 >= 0 && var322 < lmap4.wid && var325 >= 0 && var325 < lmap4.hei ? lmap4.decoGrid[var322 + var325 * lmap4.wid] : 0);
                     if (var333 & 128 != 0) {
                         validRight = false;
                     }

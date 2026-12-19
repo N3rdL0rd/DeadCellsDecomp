@@ -820,27 +820,12 @@ class UpgradeShrine extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var91: LibGroup;
-            if (groupName2 == null) {
-                var91 = lib3.currentGroup;
-            } else {
-                var91 = lib3.groups.get(groupName2);
-            }
+            var var91: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var91;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var93: LibGroup;
-            if (groupName3 == null) {
-                var93 = lib2.currentGroup;
-            } else {
-                var93 = lib2.groups.get(groupName3);
-            }
-            var var96: FrameData;
-            if (var93 == null) {
-                var96 = null;
-            } else {
-                var96 = var93.frames[0];
-            }
+            var var93: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var96: FrameData = (var93 == null ? null : var93.frames[0]);
             spr2.frameData = var96;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';

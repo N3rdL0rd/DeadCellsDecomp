@@ -540,12 +540,7 @@ class Stomper extends en.Mob {
             var var23: Float = var14 - var16;
             var5 = (var23 < 0.0 ? -var23 : var23);
         }
-        var var25: Float;
-        if (var5 < maxDist) {
-            var25 = var5;
-        } else {
-            var25 = maxDist;
-        }
+        var var25: Float = (var5 < maxDist ? var5 : maxDist);
         return cx2 + Std.int(var25 * this.dir);
     }
 
@@ -1754,12 +1749,7 @@ class Stomper extends en.Mob {
         }
         (switch (count) { case __ClosureCtx_14200.Ctx(_, _, __param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
         var tcx: Int = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).getStompTcx(cast((switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).props.distance, Float));
-        var var29: LevelMap;
-        if ((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level == null) {
-            var29 = null;
-        } else {
-            var29 = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level.map;
-        }
+        var var29: LevelMap = ((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level == null ? null : (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level.map);
         var y: Int = var29.getGroundY((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cx, (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cy);
         var d: Float = (switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).charge;
         var propsMove: Float = cast((switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).props.move, Float);
@@ -1793,12 +1783,7 @@ class Stomper extends en.Mob {
         var stomp2: tool.CPoint = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).stomp;
         var propsMove: Float = cast((switch (count) { case __ClosureCtx_14200.Ctx(_, __param, _, _): __param; }).props.move, Float);
         var var32: Int = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cx + (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).dir * Std.int(propsMove);
-        var var16: LevelMap;
-        if ((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level == null) {
-            var16 = null;
-        } else {
-            var16 = (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level.map;
-        }
+        var var16: LevelMap = ((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level == null ? null : (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; })._level.map);
         var groundY: Int = var16.getGroundY((switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cx, (switch (count) { case __ClosureCtx_14200.Ctx(_, _, _, __param): __param; }).cy);
         stomp2.cx = var32;
         stomp2.cy = groundY;

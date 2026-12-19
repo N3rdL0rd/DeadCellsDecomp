@@ -348,16 +348,11 @@ class FlyZombie extends en.Mob {
         var toX: Array<Int> = [0];
         atk2.canUse = () -> this.children.length > 0;
         atk2.dynOnChargeStart = () -> {
-        var var15: Int;
         var distMax: Int = Std.int(cast(inf2.props.distance, Float)) + cast(inf2.props.range, Int);
         var var28: Int = this.cx - this.aTarget.cx;
         var distToTarget: Int = (var28 < 0 ? -var28 : var28);
         var var14: Array<Int> = toX;
-        if (distMax < distToTarget) {
-            var15 = distMax;
-        } else {
-            var15 = distToTarget;
-        }
+        var var15: Int = (distMax < distToTarget ? distMax : distToTarget);
         var14[0] = var15;
         this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX[0] * 24, 0.3, 14540253, null);
         return;
@@ -387,12 +382,7 @@ class FlyZombie extends en.Mob {
 
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
-        var var2: Null<Float>;
-        if (this.cd.fastCheck.exists(1700790272)) {
-            var2 = this.rushSkillInfo.props.speed;
-        } else {
-            var2 = cast 1;
-        }
+        var var2: Null<Float> = (this.cd.fastCheck.exists(1700790272) ? this.rushSkillInfo.props.speed : cast 1);
         return moveSpeedMul * cast(var2, Float);
     }
 

@@ -32,19 +32,9 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.fastCheck.exists(538968064) && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
-                var var10: LevelMap;
-                if (hero2._level == null) {
-                    var10 = null;
-                } else {
-                    var10 = hero2._level.map;
-                }
+                var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var10 != null) {
-                    var var41: LevelMap;
-                    if (hero2._level == null) {
-                        var41 = null;
-                    } else {
-                        var41 = hero2._level.map;
-                    }
+                    var var41: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2: Int;
                     cx2 = hero2.cx;
                     var var44: Int;
@@ -55,12 +45,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
                     if (cx2 < 0 || cx2 >= var41.wid || var44 < 0 || var44 >= var41.hei || var41.collisions[cx2 + var44 * var41.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = hero2.yr;
-                        var var14: LevelMap;
-                        if (hero2._level == null) {
-                            var14 = null;
-                        } else {
-                            var14 = hero2._level.map;
-                        }
+                        var var14: LevelMap = (hero2._level == null ? null : hero2._level.map);
                         var groundYr: Float;
                         groundYr = var14.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
@@ -247,12 +232,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
     public function normalJump(): Void {
         this.hero.heroSignals.jumpSignal.dispatch(false);
         var hero2: en.Hero = this.hero;
-        var var8: User;
-        if (hero2._level == null) {
-            var8 = null;
-        } else {
-            var8 = hero2._level.game.user;
-        }
+        var var8: User = (hero2._level == null ? null : hero2._level.game.user);
         if (var8.tutorial.complete("jump") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }

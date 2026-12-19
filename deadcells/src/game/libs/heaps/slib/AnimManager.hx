@@ -43,12 +43,7 @@ class AnimManager {
         }
         var sprLib: SpriteLib = this.spr.lib;
         var group2: String = this.stack[0].group;
-        var var13: LibGroup;
-        if (group2 == null) {
-            var13 = sprLib.currentGroup;
-        } else {
-            var13 = sprLib.groups.get(group2);
-        }
+        var var13: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
         return var13.anim.length / this.genSpeed / this.stack[0].speed;
     }
 
@@ -117,12 +112,7 @@ class AnimManager {
 
     public function playCustomSequence(group: String, from: Int, to: Int, queueAnim: Null<Bool> = false): AnimManager {
         var sprLib: SpriteLib = this.spr.lib;
-        var g: LibGroup;
-        if (group == null) {
-            g = sprLib.currentGroup;
-        } else {
-            g = sprLib.groups.get(group);
-        }
+        var g: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
         if (g == null) {
             return this;
         }
@@ -176,12 +166,7 @@ class AnimManager {
 
     public function play(group: String, plays: Null<Int> = 1, queueAnim: Null<Bool> = false): AnimManager {
         var sprLib: SpriteLib = this.spr.lib;
-        var g: LibGroup;
-        if (group == null) {
-            g = sprLib.currentGroup;
-        } else {
-            g = sprLib.groups.get(group);
-        }
+        var g: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
         if (g == null) {
             return this;
         }
@@ -452,12 +437,7 @@ class AnimManager {
 
     public function registerStateAnimWithDuration(group: String, priority: Int, d: Float, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void)): Void {
         var sprLib: SpriteLib = this.spr.lib;
-        var var13: LibGroup;
-        if (group == null) {
-            var13 = sprLib.currentGroup;
-        } else {
-            var13 = sprLib.groups.get(group);
-        }
+        var var13: LibGroup = (group == null ? sprLib.currentGroup : sprLib.groups.get(group));
         var totalFrames: Int = var13.anim.length;
         var spd: Float = totalFrames * (1.0 / d / 30.0);
         this.registerStateAnim(group, priority, spd, condition, loop, onEnd);
@@ -680,12 +660,7 @@ class AnimManager {
                     a = var12;
                     var aFrames2: Array<Int>;
                     aFrames2 = a.frames;
-                    var var94: Int;
-                    if (a.reverse) {
-                        var94 = var12.frames.length - 1 - var12.animCursor;
-                    } else {
-                        var94 = var12.animCursor;
-                    }
+                    var var94: Int = (a.reverse ? var12.frames.length - 1 - var12.animCursor : var12.animCursor);
                     var var95: Int;
                     var95 = aFrames2[var94];
                     if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var95) {
@@ -810,12 +785,7 @@ class AnimInstance {
         }
         var sprLib2: SpriteLib = this.spr.lib;
         var group2: String = this.group;
-        var var43: LibGroup;
-        if (group2 == null) {
-            var43 = sprLib2.currentGroup;
-        } else {
-            var43 = sprLib2.groups.get(group2);
-        }
+        var var43: LibGroup = (group2 == null ? sprLib2.currentGroup : sprLib2.groups.get(group2));
         this.frames = var43.anim;
     }
 
@@ -917,29 +887,14 @@ class SpriteLib {
             if (sGroupName2 == null || zero2 < 0 || !this.groups.exists(sGroupName2) || !(zero2 < (this.groups.get(sGroupName2) : LibGroup).frames.length)) {
                 throw "Unknown group " + sGroupName2;
             }
-            var var60: LibGroup;
-            if (sGroupName2 == null) {
-                var60 = this.currentGroup;
-            } else {
-                var60 = this.groups.get(sGroupName2);
-            }
-            var var8: Int;
-            if (sFrame >= var60.frames.length) {
-                var8 = 0;
-            } else {
-                var8 = s.frame;
-            }
+            var var60: LibGroup = (sGroupName2 == null ? this.currentGroup : this.groups.get(sGroupName2));
+            var var8: Int = (sFrame >= var60.frames.length ? 0 : s.frame);
             s.set(this, sGroupName, var8, false);
             var sAnim: AnimManager = s.get_anim();
             if (!sAnim.destroyed && sAnim.stack.length > 0) {
                 var var30: AnimInstance = s.get_anim().stack[0];
                 var sGroupName3: String = s.groupName;
-                var var73: LibGroup;
-                if (sGroupName3 == null) {
-                    var73 = this.currentGroup;
-                } else {
-                    var73 = this.groups.get(sGroupName3);
-                }
+                var var73: LibGroup = (sGroupName3 == null ? this.currentGroup : this.groups.get(sGroupName3));
                 var30.frames = var73.anim;
             }
         }
@@ -1012,12 +967,7 @@ class SpriteLib {
             throw SLBError.GroupAlreadyExists(k);
         }
         this.groups.set(k, new LibGroup(k, 0, 0, 0, new Array(), new Array<Int>()));
-        var var15: LibGroup;
-        if (k == null) {
-            var15 = this.currentGroup;
-        } else {
-            var15 = this.groups.get(k);
-        }
+        var var15: LibGroup = (k == null ? this.currentGroup : this.groups.get(k));
         this.currentGroup = var15;
         if (null == null) {
             return this.currentGroup;
@@ -1028,12 +978,7 @@ class SpriteLib {
     public function getTileSize(k: String, frame: Int = 0): tool.CPoint {
         var size: tool.CPoint = new tool.CPoint(0, 0);
         if (k != null && frame >= 0 && this.groups.exists(k) && frame < (this.groups.get(k) : LibGroup).frames.length) {
-            var group: LibGroup;
-            if (k == null) {
-                group = this.currentGroup;
-            } else {
-                group = this.groups.get(k);
-            }
+            var group: LibGroup = (k == null ? this.currentGroup : this.groups.get(k));
             if (group != null) {
                 var frameData: FrameData;
                 frameData = group.frames[frame];
@@ -1122,20 +1067,10 @@ class SpriteLib {
         }
         g.page = page;
         var gMaxWid: Int = g.maxWid;
-        var var30: Int;
-        if (wid < gMaxWid) {
-            var30 = gMaxWid;
-        } else {
-            var30 = wid;
-        }
+        var var30: Int = (wid < gMaxWid ? gMaxWid : wid);
         g.maxWid = var30;
         var gMaxHei: Int = g.maxHei;
-        var var21: Int;
-        if (hei < gMaxHei) {
-            var21 = gMaxHei;
-        } else {
-            var21 = hei;
-        }
+        var var21: Int = (hei < gMaxHei ? gMaxHei : hei);
         g.maxHei = var21;
         var fd: FrameData = new FrameData(page, x, y, wid, hei, realX, realY, realWid, realHei, null);
         g.frames[frame] = fd;
@@ -1157,21 +1092,11 @@ class SpriteLib {
         g.page = fd.page;
         var gMaxWid: Int = g.maxWid;
         var fdWid: Int = fd.wid;
-        var var13: Int;
-        if (fdWid < gMaxWid) {
-            var13 = gMaxWid;
-        } else {
-            var13 = fdWid;
-        }
+        var var13: Int = (fdWid < gMaxWid ? gMaxWid : fdWid);
         g.maxWid = var13;
         var gMaxHei: Int = g.maxHei;
         var fdHei: Int = fd.hei;
-        var var15: Int;
-        if (fdHei < gMaxHei) {
-            var15 = gMaxHei;
-        } else {
-            var15 = fdHei;
-        }
+        var var15: Int = (fdHei < gMaxHei ? gMaxHei : fdHei);
         g.maxHei = var15;
         g.frames[frame] = fd;
         return fd;
@@ -1182,12 +1107,7 @@ class SpriteLib {
         var k: { function hasNext(): Bool; function next(): String; } = this.groups.keys();
         while (k.hasNext()) {
             var k1: String = k.next();
-            var g: LibGroup;
-            if (k1 == null) {
-                g = this.currentGroup;
-            } else {
-                g = this.groups.get(k1);
-            }
+            var g: LibGroup = (k1 == null ? this.currentGroup : this.groups.get(k1));
             var s: String = k1 + " (" + g.maxWid + "x" + g.maxHei + ")";
             if (g.frames.length > 1) {
                 s += " " + g.frames.length + "f";
@@ -1222,18 +1142,8 @@ class SpriteLib {
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
-        var var10: LibGroup;
-        if (g == null) {
-            var10 = this.currentGroup;
-        } else {
-            var10 = this.groups.get(g);
-        }
-        var fd: FrameData;
-        if (var10 == null) {
-            fd = null;
-        } else {
-            fd = var10.frames[frame];
-        }
+        var var10: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
+        var fd: FrameData = (var10 == null ? null : var10.frames[frame]);
         if (fd == null) {
             throw 'Unknown group $g#$frame!';
         }
@@ -1245,18 +1155,8 @@ class SpriteLib {
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
-        var var11: LibGroup;
-        if (g == null) {
-            var11 = this.currentGroup;
-        } else {
-            var11 = this.groups.get(g);
-        }
-        var fd: FrameData;
-        if (var11 == null) {
-            fd = null;
-        } else {
-            fd = var11.frames[frame];
-        }
+        var var11: LibGroup = (g == null ? this.currentGroup : this.groups.get(g));
+        var fd: FrameData = (var11 == null ? null : var11.frames[frame]);
         if (fd == null) {
             throw 'Unknown group $g#$frame!';
         }
@@ -1309,12 +1209,7 @@ class SpriteLib {
             throw SLBError.NoCurrentGroup;
         }
         if (group != null) {
-            var var18: LibGroup;
-            if (group == null) {
-                var18 = this.currentGroup;
-            } else {
-                var18 = this.groups.get(group);
-            }
+            var var18: LibGroup = (group == null ? this.currentGroup : this.groups.get(group));
             this.currentGroup = var18;
             if (null != null) {
                 this.groups.get(null);
@@ -1333,18 +1228,8 @@ class SpriteLib {
     }
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String;
-        if (var1 == null) {
-            var3 = null;
-        } else {
-            var3 = Std.string(var1);
-        }
-        var var4: String;
-        if (var2 == null) {
-            var4 = null;
-        } else {
-            var4 = Std.string(var2);
-        }
+        var var3: String = (var1 == null ? null : Std.string(var1));
+        var var4: String = (var2 == null ? null : Std.string(var2));
         return var0(var3, var4);
     }
 }

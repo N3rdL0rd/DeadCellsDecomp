@@ -61,12 +61,7 @@ class PrisonCourtyard extends BiomeDisp {
                         var var19: SpotFlags;
                         var19 = lmap2.fastSpots[var32];
                         if (var19 != null) {
-                            var var37: Int;
-                            if (31 < 17) {
-                                var37 = var19.high;
-                            } else {
-                                var37 = var19.low;
-                            }
+                            var var37: Int = (31 < 17 ? var19.high : var19.low);
                             var18 = var37 & 1 << 17 != 0;
                         } else {
                             var18 = false;

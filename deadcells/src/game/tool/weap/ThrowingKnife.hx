@@ -58,12 +58,7 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var var84: Float;
-            if (t == null) {
-                var84 = 0.0;
-            } else {
-                var84 = Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX());
-            }
+            var var84: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
             ang = var84;
         }
         var owner4: en.Hero = this.owner;
@@ -105,27 +100,12 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var40: LibGroup;
-            if (groupName2 == null) {
-                var40 = lib3.currentGroup;
-            } else {
-                var40 = lib3.groups.get(groupName2);
-            }
+            var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var40;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var141: LibGroup;
-            if (groupName3 == null) {
-                var141 = lib2.currentGroup;
-            } else {
-                var141 = lib2.groups.get(groupName3);
-            }
-            var var45: FrameData;
-            if (var141 == null) {
-                var45 = null;
-            } else {
-                var45 = var141.frames[0];
-            }
+            var var141: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var45: FrameData = (var141 == null ? null : var141.frames[0]);
             bSpr.frameData = var45;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

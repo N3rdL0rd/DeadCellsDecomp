@@ -188,12 +188,7 @@ class NewsPanel extends Process {
         }
     };
         var root2: h2d.Layers = this.root;
-        var var123: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var123 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var123 = hxd.Window.getInstance().get_width();
-        }
+        var var123: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var outerWidth2: Int = this.flow.get_outerWidth();
         var var130: Float = this.get_pixelScale() * 6.0;
         var var131: Float = var123 - outerWidth2 - var130;

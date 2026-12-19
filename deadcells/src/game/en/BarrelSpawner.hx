@@ -50,12 +50,7 @@ class BarrelSpawner extends Entity {
             var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, this.cx, this.cy, false, false);
             barrel.init();
             barrel.setPosPixel((this.cx + 0.5) * 24.0, (this.cy + 1.5) * 24.0);
-            var var92: Float;
-            if (this.lifeSpan >= 0.0) {
-                var92 = this.lifeSpan;
-            } else {
-                var92 = 99999.0;
-            }
+            var var92: Float = (this.lifeSpan >= 0.0 ? this.lifeSpan : 99999.0);
             barrel.duration = var92;
             barrel.durationOverriden = true;
             var var95: Int = (this.launchDir >= 0 ? 1 : -1);
@@ -106,12 +101,7 @@ class BarrelSpawner extends Entity {
                         if (!Std.is(hero2, en.inter.Door) && !Std.is(hero2, en.active.EtheralDoorSocle)) {
                             var34 = false;
                         } else {
-                            var var33: LevelMap;
-                            if (this._level == null) {
-                                var33 = null;
-                            } else {
-                                var33 = this._level.map;
-                            }
+                            var var33: LevelMap = (this._level == null ? null : this._level.map);
                             var cx2: Int;
                             cx2 = hero2.cx;
                             var cy2: Int;
@@ -138,12 +128,7 @@ class BarrelSpawner extends Entity {
                                 var45 = var245;
                                 var var46: Int;
                                 var46 = var256;
-                                var var259: LevelMap;
-                                if (this._level == null) {
-                                    var259 = null;
-                                } else {
-                                    var259 = this._level.map;
-                                }
+                                var var259: LevelMap = (this._level == null ? null : this._level.map);
                                 var var36: LevelMap;
                                 var var52: Bool;
                                 if (var223 >= 0 && var223 < var259.wid && var236 >= 0 && var236 < var259.hei) {
@@ -199,12 +184,7 @@ class BarrelSpawner extends Entity {
                                 }
                                 var var55: Bool;
                                 if (!var52) {
-                                    var var345: LevelMap;
-                                    if (this._level == null) {
-                                        var345 = null;
-                                    } else {
-                                        var345 = this._level.map;
-                                    }
+                                    var var345: LevelMap = (this._level == null ? null : this._level.map);
                                     var var347: Int;
                                     var347 = cast(null, Int);
                                     var var350: Int;
@@ -215,12 +195,7 @@ class BarrelSpawner extends Entity {
                                         var var56: SpotFlags;
                                         var56 = var345.fastSpots[var350];
                                         if (var56 != null) {
-                                            var var355: Int;
-                                            if (var347 > 31) {
-                                                var355 = var56.high;
-                                            } else {
-                                                var355 = var56.low;
-                                            }
+                                            var var355: Int = (var347 > 31 ? var56.high : var56.low);
                                             var55 = var355 & 1 << var347 != 0;
                                         } else {
                                             var55 = false;
@@ -231,12 +206,7 @@ class BarrelSpawner extends Entity {
                                 }
                                 var var471: Bool;
                                 if (var55) {
-                                    var var361: LevelMap;
-                                    if (this._level == null) {
-                                        var361 = null;
-                                    } else {
-                                        var361 = this._level.map;
-                                    }
+                                    var var361: LevelMap = (this._level == null ? null : this._level.map);
                                     var var50: LevelMap;
                                     var var59: Bool;
                                     if (var245 >= 0 && var245 < var361.wid && var256 >= 0 && var256 < var361.hei) {
@@ -292,12 +262,7 @@ class BarrelSpawner extends Entity {
                                     }
                                     var var60: Bool;
                                     if (!var59) {
-                                        var var452: LevelMap;
-                                        if (this._level == null) {
-                                            var452 = null;
-                                        } else {
-                                            var452 = this._level.map;
-                                        }
+                                        var var452: LevelMap = (this._level == null ? null : this._level.map);
                                         var var454: Int;
                                         var454 = cast(null, Int);
                                         var var457: Int;
@@ -308,12 +273,7 @@ class BarrelSpawner extends Entity {
                                             var var462: SpotFlags;
                                             var462 = var452.fastSpots[var457];
                                             if (var462 != null) {
-                                                var var466: Int;
-                                                if (var454 > 31) {
-                                                    var466 = var462.high;
-                                                } else {
-                                                    var466 = var462.low;
-                                                }
+                                                var var466: Int = (var454 > 31 ? var462.high : var462.low);
                                                 var60 = var466 & 1 << var454 != 0;
                                             } else {
                                                 var60 = false;
@@ -373,12 +333,7 @@ class BarrelSpawner extends Entity {
                                         var var67: Int;
                                         var67 = var45 + 1;
                                         for (var492 in var257...var67) {
-                                            var var494: LevelMap;
-                                            if (this._level == null) {
-                                                var494 = null;
-                                            } else {
-                                                var494 = this._level.map;
-                                            }
+                                            var var494: LevelMap = (this._level == null ? null : this._level.map);
                                             var var527: LevelMap;
                                             var var73: Bool;
                                             if (var64 >= 0 && var64 < var494.wid && var492 >= 0 && var492 < var494.hei) {
@@ -448,12 +403,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             var var75: Bool;
                                             if (!var73) {
-                                                var var581: LevelMap;
-                                                if (this._level == null) {
-                                                    var581 = null;
-                                                } else {
-                                                    var581 = this._level.map;
-                                                }
+                                                var var581: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var583: Int;
                                                 var583 = cast(null, Int);
                                                 var wid4: Int;
@@ -466,12 +416,7 @@ class BarrelSpawner extends Entity {
                                                     var var591: SpotFlags;
                                                     var591 = var581.fastSpots[var586];
                                                     if (var591 != null) {
-                                                        var var595: Int;
-                                                        if (var583 > 31) {
-                                                            var595 = var591.high;
-                                                        } else {
-                                                            var595 = var591.low;
-                                                        }
+                                                        var var595: Int = (var583 > 31 ? var591.high : var591.low);
                                                         var75 = var595 & 1 << var583 != 0;
                                                     } else {
                                                         var75 = false;
@@ -496,12 +441,7 @@ class BarrelSpawner extends Entity {
                                         var var607: Int;
                                         var607 = var45 + 1;
                                         for (var608 in var257...var607) {
-                                            var var610: LevelMap;
-                                            if (this._level == null) {
-                                                var610 = null;
-                                            } else {
-                                                var610 = this._level.map;
-                                            }
+                                            var var610: LevelMap = (this._level == null ? null : this._level.map);
                                             var var646: LevelMap;
                                             var var701: Bool;
                                             if (var608 >= 0 && var608 < var610.wid && var64 >= 0 && var64 < var610.hei) {
@@ -571,12 +511,7 @@ class BarrelSpawner extends Entity {
                                             }
                                             var var711: Bool;
                                             if (!var701) {
-                                                var var703: LevelMap;
-                                                if (this._level == null) {
-                                                    var703 = null;
-                                                } else {
-                                                    var703 = this._level.map;
-                                                }
+                                                var var703: LevelMap = (this._level == null ? null : this._level.map);
                                                 var var705: Int;
                                                 var705 = cast(null, Int);
                                                 var wid7: Int;
@@ -589,12 +524,7 @@ class BarrelSpawner extends Entity {
                                                     var var714: SpotFlags;
                                                     var714 = var703.fastSpots[var708];
                                                     if (var714 != null) {
-                                                        var var718: Int;
-                                                        if (var705 > 31) {
-                                                            var718 = var714.high;
-                                                        } else {
-                                                            var718 = var714.low;
-                                                        }
+                                                        var var718: Int = (var705 > 31 ? var714.high : var714.low);
                                                         var711 = var718 & 1 << var705 != 0;
                                                     } else {
                                                         var711 = false;
@@ -627,12 +557,7 @@ class BarrelSpawner extends Entity {
                                 var730 = var245;
                                 var var731: Int;
                                 var731 = var256;
-                                var var76: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var76 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var76 = this.isPositionEmpty;
-                                }
+                                var var76: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                                 if (var76(var223, var236) && var76(var245, var256)) {
                                     var var735: Int;
                                     var735 = var256 - var236;
@@ -735,24 +660,14 @@ class BarrelSpawner extends Entity {
         if (this._level == null) {
             var5 = null;
         } else {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (this._level == null ? null : this._level.map);
             var5 = var7.getRoomAt(this.cx, this.cy);
         }
         var var10: Room;
         if (hero._level == null) {
             var10 = null;
         } else {
-            var var21: LevelMap;
-            if (hero._level == null) {
-                var21 = null;
-            } else {
-                var21 = hero._level.map;
-            }
+            var var21: LevelMap = (hero._level == null ? null : hero._level.map);
             var10 = var21.getRoomAt(hero.cx, hero.cy);
         }
         if (var5 != var10) {
@@ -760,12 +675,7 @@ class BarrelSpawner extends Entity {
             if (hero._level == null) {
                 var26 = null;
             } else {
-                var var28: LevelMap;
-                if (hero._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = hero._level.map;
-                }
+                var var28: LevelMap = (hero._level == null ? null : hero._level.map);
                 var26 = var28.getRoomAt(hero.cx, hero.cy);
             }
             if (var26 != null) {
@@ -773,12 +683,7 @@ class BarrelSpawner extends Entity {
                 if (hero._level == null) {
                     var33 = null;
                 } else {
-                    var var35: LevelMap;
-                    if (hero._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = hero._level.map;
-                    }
+                    var var35: LevelMap = (hero._level == null ? null : hero._level.map);
                     var33 = var35.getRoomAt(hero.cx, hero.cy);
                 }
                 var var56: Room;
@@ -793,12 +698,7 @@ class BarrelSpawner extends Entity {
                     if (hero._level == null) {
                         var41 = null;
                     } else {
-                        var var43: LevelMap;
-                        if (hero._level == null) {
-                            var43 = null;
-                        } else {
-                            var43 = hero._level.map;
-                        }
+                        var var43: LevelMap = (hero._level == null ? null : hero._level.map);
                         var41 = var43.getRoomAt(hero.cx, hero.cy);
                     }
                     var parent2: Room;
@@ -807,12 +707,7 @@ class BarrelSpawner extends Entity {
                     if (this._level == null) {
                         var49 = null;
                     } else {
-                        var var51: LevelMap;
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
+                        var var51: LevelMap = (this._level == null ? null : this._level.map);
                         var49 = var51.getRoomAt(this.cx, this.cy);
                     }
                     if (parent2 != var49) {

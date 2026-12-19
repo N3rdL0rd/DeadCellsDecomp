@@ -538,12 +538,7 @@ class StiltVillage extends BiomeDisp {
                 ty = cy + y;
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var28: Int;
-                if (tx >= 0 && tx < lmap2.wid && ty >= 0 && ty < lmap2.hei) {
-                    var28 = lmap2.decoGrid[tx + ty * lmap2.wid];
-                } else {
-                    var28 = 0;
-                }
+                var var28: Int = (tx >= 0 && tx < lmap2.wid && ty >= 0 && ty < lmap2.hei ? lmap2.decoGrid[tx + ty * lmap2.wid] : 0);
                 if (var28 & 16712 != 0) {
                     return false;
                 }
@@ -745,12 +740,7 @@ class StiltVillage extends BiomeDisp {
         var anim2: Array<Int> = (levelSlib3.groups.get("bg/fog") : LibGroup).anim;
         while (var7 < anim2.length) {
             var length2: Int = anim2.length;
-            var var179: Int;
-            if ((var7 : UInt) >= (length2 : UInt)) {
-                var179 = 0;
-            } else {
-                var179 = anim2[var7];
-            }
+            var var179: Int = ((var7 : UInt) >= (length2 : UInt) ? 0 : anim2[var7]);
             var7++;
             tiles.push(this.level.slib.getTile("bg/fog", var179, 0.0, 1.0, null));
         }
@@ -851,12 +841,7 @@ class StiltVillage extends BiomeDisp {
             onAdd = __anon_33326;
             var l: ParallaxLayer;
             l = p.createLayer(0, sx, 1.0);
-            var var35: Array<h2d.Tile>;
-            if (i > 0) {
-                var35 = rocksAndBoats;
-            } else {
-                var35 = rocks;
-            }
+            var var35: Array<h2d.Tile> = (i > 0 ? rocksAndBoats : rocks);
             l.hfill(var35, y + 3.0, null, null, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, onAdd);
         }
     }

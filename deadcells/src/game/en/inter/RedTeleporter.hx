@@ -37,12 +37,7 @@ class RedTeleporter extends en.Interactive {
         (cast this.spr.addShader(glowShader) : GlowKey);
         var l: tool.EntityLight = super.createConfLight("RedTeleporter");
         l.offY = -5.0;
-        var var35: LevelMap;
-        if (this._level == null) {
-            var35 = null;
-        } else {
-            var35 = this._level.map;
-        }
+        var var35: LevelMap = (this._level == null ? null : this._level.map);
         var var37: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var35.infos.flagsProps;
         var var43: Bool;
@@ -68,12 +63,7 @@ class RedTeleporter extends en.Interactive {
             if (this._level == null) {
                 var49 = null;
             } else {
-                var var42: LevelMap;
-                if (this._level == null) {
-                    var42 = null;
-                } else {
-                    var42 = this._level.map;
-                }
+                var var42: LevelMap = (this._level == null ? null : this._level.map);
                 var49 = var42.getRoomAt(this.cx, this.cy);
             }
             if (var49 != null) {
@@ -81,12 +71,7 @@ class RedTeleporter extends en.Interactive {
                 if (this._level == null) {
                     var122 = null;
                 } else {
-                    var var124: LevelMap;
-                    if (this._level == null) {
-                        var124 = null;
-                    } else {
-                        var124 = this._level.map;
-                    }
+                    var var124: LevelMap = (this._level == null ? null : this._level.map);
                     var122 = var124.getRoomAt(this.cx, this.cy);
                 }
                 var var139: pr.Level;
@@ -103,12 +88,7 @@ class RedTeleporter extends en.Interactive {
                     if (this._level == null) {
                         var131 = null;
                     } else {
-                        var var133: LevelMap;
-                        if (this._level == null) {
-                            var133 = null;
-                        } else {
-                            var133 = this._level.map;
-                        }
+                        var var133: LevelMap = (this._level == null ? null : this._level.map);
                         var131 = var133.getRoomAt(this.cx, this.cy);
                     }
                     if (var131.rType == "Corridor") {
@@ -262,12 +242,7 @@ class RedTeleporter extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var12 = false;
             } else {
-                var var8: LevelMap;
-                if (by._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = by._level.map;
-                }
+                var var8: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
@@ -292,12 +267,7 @@ class RedTeleporter extends en.Interactive {
             var var28: Int = var104;
             var var29: Int = var113;
             var var30: Int = var124;
-            var var127: LevelMap;
-            if (by._level == null) {
-                var127 = null;
-            } else {
-                var127 = by._level.map;
-            }
+            var var127: LevelMap = (by._level == null ? null : by._level.map);
             var var15: LevelMap;
             var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
@@ -353,12 +323,7 @@ class RedTeleporter extends en.Interactive {
             }
             var var39: Bool;
             if (!var36) {
-                var var213: LevelMap;
-                if (by._level == null) {
-                    var213 = null;
-                } else {
-                    var213 = by._level.map;
-                }
+                var var213: LevelMap = (by._level == null ? null : by._level.map);
                 var var215: Int;
                 var215 = cast(var3, Int);
                 var var218: Int;
@@ -369,12 +334,7 @@ class RedTeleporter extends en.Interactive {
                     var var40: SpotFlags;
                     var40 = var213.fastSpots[var218];
                     if (var40 != null) {
-                        var var223: Int;
-                        if (var215 > 31) {
-                            var223 = var40.high;
-                        } else {
-                            var223 = var40.low;
-                        }
+                        var var223: Int = (var215 > 31 ? var40.high : var40.low);
                         var39 = var223 & 1 << var215 != 0;
                     } else {
                         var39 = false;
@@ -385,12 +345,7 @@ class RedTeleporter extends en.Interactive {
             }
             var var339: Bool;
             if (var39) {
-                var var229: LevelMap;
-                if (by._level == null) {
-                    var229 = null;
-                } else {
-                    var229 = by._level.map;
-                }
+                var var229: LevelMap = (by._level == null ? null : by._level.map);
                 var var34: LevelMap;
                 var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
@@ -446,12 +401,7 @@ class RedTeleporter extends en.Interactive {
                 }
                 var var43: Bool;
                 if (!var42) {
-                    var var320: LevelMap;
-                    if (by._level == null) {
-                        var320 = null;
-                    } else {
-                        var320 = by._level.map;
-                    }
+                    var var320: LevelMap = (by._level == null ? null : by._level.map);
                     var var322: Int;
                     var322 = cast(var3, Int);
                     var var325: Int;
@@ -462,12 +412,7 @@ class RedTeleporter extends en.Interactive {
                         var var330: SpotFlags;
                         var330 = var320.fastSpots[var325];
                         if (var330 != null) {
-                            var var334: Int;
-                            if (var322 > 31) {
-                                var334 = var330.high;
-                            } else {
-                                var334 = var330.low;
-                            }
+                            var var334: Int = (var322 > 31 ? var330.high : var330.low);
                             var43 = var334 & 1 << var322 != 0;
                         } else {
                             var43 = false;
@@ -515,12 +460,7 @@ class RedTeleporter extends en.Interactive {
                 var var50: Int;
                 var50 = var29 + 1;
                 for (var360 in var125...var50) {
-                    var var362: LevelMap;
-                    if (var4._level == null) {
-                        var362 = null;
-                    } else {
-                        var362 = var4._level.map;
-                    }
+                    var var362: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var395: LevelMap;
                     var var56: Bool;
                     if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
@@ -590,12 +530,7 @@ class RedTeleporter extends en.Interactive {
                     }
                     var var58: Bool;
                     if (!var56) {
-                        var var449: LevelMap;
-                        if (var4._level == null) {
-                            var449 = null;
-                        } else {
-                            var449 = var4._level.map;
-                        }
+                        var var449: LevelMap = (var4._level == null ? null : var4._level.map);
                         var var451: Int;
                         var451 = cast(var3, Int);
                         var wid4: Int;
@@ -608,12 +543,7 @@ class RedTeleporter extends en.Interactive {
                             var var459: SpotFlags;
                             var459 = var449.fastSpots[var454];
                             if (var459 != null) {
-                                var var463: Int;
-                                if (var451 > 31) {
-                                    var463 = var459.high;
-                                } else {
-                                    var463 = var459.low;
-                                }
+                                var var463: Int = (var451 > 31 ? var459.high : var459.low);
                                 var58 = var463 & 1 << var451 != 0;
                             } else {
                                 var58 = false;
@@ -638,12 +568,7 @@ class RedTeleporter extends en.Interactive {
                 var var475: Int;
                 var475 = var29 + 1;
                 for (var476 in var125...var475) {
-                    var var478: LevelMap;
-                    if (var4._level == null) {
-                        var478 = null;
-                    } else {
-                        var478 = var4._level.map;
-                    }
+                    var var478: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var514: LevelMap;
                     var var569: Bool;
                     if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
@@ -713,12 +638,7 @@ class RedTeleporter extends en.Interactive {
                     }
                     var var579: Bool;
                     if (!var569) {
-                        var var571: LevelMap;
-                        if (var4._level == null) {
-                            var571 = null;
-                        } else {
-                            var571 = var4._level.map;
-                        }
+                        var var571: LevelMap = (var4._level == null ? null : var4._level.map);
                         var var573: Int;
                         var573 = cast(var3, Int);
                         var wid7: Int;
@@ -731,12 +651,7 @@ class RedTeleporter extends en.Interactive {
                             var var582: SpotFlags;
                             var582 = var571.fastSpots[var576];
                             if (var582 != null) {
-                                var var586: Int;
-                                if (var573 > 31) {
-                                    var586 = var582.high;
-                                } else {
-                                    var586 = var582.low;
-                                }
+                                var var586: Int = (var573 > 31 ? var582.high : var582.low);
                                 var579 = var586 & 1 << var573 != 0;
                             } else {
                                 var579 = false;
@@ -764,12 +679,7 @@ class RedTeleporter extends en.Interactive {
         var var597: Int = var104;
         var var598: Int = var113;
         var var599: Int = var124;
-        var var59: ((Int, Int) -> Bool);
-        if (var60) {
-            var59 = by.isPositionEmptyWithoutOneWay;
-        } else {
-            var59 = by.isPositionEmpty;
-        }
+        var var59: ((Int, Int) -> Bool) = (var60 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var604: Int;
         var var606: Int;
         if (var59(var93, var104) && var59(var113, var124)) {
@@ -851,12 +761,7 @@ class RedTeleporter extends en.Interactive {
         if (this._level == null) {
             var29 = null;
         } else {
-            var var30: LevelMap;
-            if (this._level == null) {
-                var30 = null;
-            } else {
-                var30 = this._level.map;
-            }
+            var var30: LevelMap = (this._level == null ? null : this._level.map);
             var29 = var30.getRoomAt(this.cx, this.cy);
         }
         for (m in var29.getMarkersOfType("RedTeleporter")) {
@@ -864,12 +769,7 @@ class RedTeleporter extends en.Interactive {
             if (this._level == null) {
                 var99 = null;
             } else {
-                var var101: LevelMap;
-                if (this._level == null) {
-                    var101 = null;
-                } else {
-                    var101 = this._level.map;
-                }
+                var var101: LevelMap = (this._level == null ? null : this._level.map);
                 var99 = var101.getRoomAt(this.cx, this.cy);
             }
             var var107: Int;
@@ -878,12 +778,7 @@ class RedTeleporter extends en.Interactive {
             if (this._level == null) {
                 var109 = null;
             } else {
-                var var111: LevelMap;
-                if (this._level == null) {
-                    var111 = null;
-                } else {
-                    var111 = this._level.map;
-                }
+                var var111: LevelMap = (this._level == null ? null : this._level.map);
                 var109 = var111.getRoomAt(this.cx, this.cy);
             }
             var cPoint: tool.CPoint;

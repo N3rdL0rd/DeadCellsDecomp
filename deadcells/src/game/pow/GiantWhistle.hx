@@ -523,12 +523,7 @@ class GiantWhistle extends Power {
                 score2 = var128.score;
                 var dir2: Int;
                 dir2 = owner2.dir;
-                var var133: Int;
-                if (item3 == null) {
-                    var133 = owner2.dir;
-                } else {
-                    var133 = ((item3.cx + item3.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-                }
+                var var133: Int = (item3 == null ? owner2.dir : ((item3.cx + item3.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
                 var128.score = score2 + (dir2 == var133 ? 2.0 : 0.0);
             }
         }
@@ -545,12 +540,7 @@ class GiantWhistle extends Power {
                 score3 = var167.score;
                 var dir3: Int;
                 dir3 = item4.dir;
-                var var172: Int;
-                if (owner3 == null) {
-                    var172 = item4.dir;
-                } else {
-                    var172 = ((owner3.cx + owner3.xr) * 24.0 < (item4.cx + item4.xr) * 24.0 ? -1 : 1);
-                }
+                var var172: Int = (owner3 == null ? item4.dir : ((owner3.cx + owner3.xr) * 24.0 < (item4.cx + item4.xr) * 24.0 ? -1 : 1));
                 var167.score = score3 + (dir3 == var172 ? 2.0 : 0.0);
             }
         }
@@ -616,12 +606,7 @@ class GiantWhistle extends Power {
                                 if (var37 != String) {
                                     var315 = 0.0;
                                 } else {
-                                    var var49: String;
-                                    if (life2 == null) {
-                                        var49 = null;
-                                    } else {
-                                        var49 = Std.string(life2);
-                                    }
+                                    var var49: String = (life2 == null ? null : Std.string(life2));
                                     var315 = cast(Std.parseInt("0x" + var49.substr(1, 999)), Int);
                                 }
                             } else {
@@ -642,12 +627,7 @@ class GiantWhistle extends Power {
                                         }
                                         var var356: Float;
                                         var356 = var333 * var339;
-                                        var var369: Float;
-                                        if (Type.typeof(var40[0]) == Type.ValueType.TInt) {
-                                            var369 = Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0)));
-                                        } else {
-                                            var369 = var356;
-                                        }
+                                        var var369: Float = (Type.typeof(var40[0]) == Type.ValueType.TInt ? Std.int((var356 > 0.0 ? var356 + 0.5 : (var356 < 0.0 ? var356 - 0.5 : 0.0))) : var356);
                                         var315 = var369;
                                     } else {
                                         var315 = var40[0];
@@ -717,12 +697,7 @@ class GiantWhistle extends Power {
                 var517 = dh.all[var501];
                 var score6: Float;
                 score6 = var517.score;
-                var var537: Float;
-                if (item7.affects[28].length <= 0) {
-                    var537 = (item7.affects[5].length > 0 ? -100.0 : 0.0);
-                } else {
-                    var537 = -100.0;
-                }
+                var var537: Float = (item7.affects[28].length <= 0 ? (item7.affects[5].length > 0 ? -100.0 : 0.0) : -100.0);
                 var517.score = score6 + var537;
             }
         }
@@ -735,12 +710,7 @@ class GiantWhistle extends Power {
                 var557 = dh.all[var541];
                 var score7: Float;
                 score7 = var557.score;
-                var var577: Float;
-                if (item8.affects[23].length <= 0) {
-                    var577 = (item8.affects[8].length > 0 ? -2.0 : 0.0);
-                } else {
-                    var577 = -2.0;
-                }
+                var var577: Float = (item8.affects[23].length <= 0 ? (item8.affects[8].length > 0 ? -2.0 : 0.0) : -2.0);
                 var557.score = score7 + var577;
             }
         }
@@ -810,12 +780,7 @@ class GiantWhistle extends Power {
                         if (var26 != String) {
                             var20 = 0.0;
                         } else {
-                            var var221: String;
-                            if (propsPower == null) {
-                                var221 = null;
-                            } else {
-                                var221 = Std.string(propsPower);
-                            }
+                            var var221: String = (propsPower == null ? null : Std.string(propsPower));
                             var13 = var221.substr(1, 999);
                             var20 = cast(Std.parseInt("0x" + var13), Int);
                         }
@@ -836,12 +801,7 @@ class GiantWhistle extends Power {
                                 }
                                 var var153: Float;
                                 var153 = var131 * var34;
-                                var var166: Float;
-                                if (Type.typeof(var29[0]) == Type.ValueType.TInt) {
-                                    var166 = Std.int((var153 > 0.0 ? var153 + 0.5 : (var153 < 0.0 ? var153 - 0.5 : 0.0)));
-                                } else {
-                                    var166 = var153;
-                                }
+                                var var166: Float = (Type.typeof(var29[0]) == Type.ValueType.TInt ? Std.int((var153 > 0.0 ? var153 + 0.5 : (var153 < 0.0 ? var153 - 0.5 : 0.0))) : var153);
                                 var20 = var166;
                             } else {
                                 var20 = var29[0];
@@ -876,19 +836,9 @@ class GiantWhistle extends Power {
         if (isSuccess2) {
             var var285: Bool;
             if (e._level != null) {
-                var var45: LevelMap;
-                if (e._level == null) {
-                    var45 = null;
-                } else {
-                    var45 = e._level.map;
-                }
+                var var45: LevelMap = (e._level == null ? null : e._level.map);
                 if (var45 != null) {
-                    var var235: LevelMap;
-                    if (e._level == null) {
-                        var235 = null;
-                    } else {
-                        var235 = e._level.map;
-                    }
+                    var var235: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var var239: Int;
@@ -899,12 +849,7 @@ class GiantWhistle extends Power {
                     if (eCx < 0 || eCx >= var235.wid || var239 < 0 || var239 >= var235.hei || var235.collisions[eCx + var239 * var235.wid] & 1 != 0) {
                         var eYr: Float;
                         eYr = e.yr;
-                        var var48: LevelMap;
-                        if (e._level == null) {
-                            var48 = null;
-                        } else {
-                            var48 = e._level.map;
-                        }
+                        var var48: LevelMap = (e._level == null ? null : e._level.map);
                         var34 = var48.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                         if (eYr >= var34 && e.dy == 0.0) {
                             var285 = true;
@@ -1192,12 +1137,7 @@ class GiantWhistle extends Power {
                     }
                     var propsBump: Float;
                     propsBump = cast(var88.props.bump, Float);
-                    var var553: Int;
-                    if (oth1 == null) {
-                        var553 = e.dir;
-                    } else {
-                        var553 = ((oth1.cx + oth1.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var553: Int = (oth1 == null ? e.dir : ((oth1.cx + oth1.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
                     var var573: Float;
                     var573 = propsBump * var553 * (0.8 + Math.random() * 0.3999999999999999);
                     var var89: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -1400,12 +1340,7 @@ class GiantWhistle extends Power {
                                         if (var750 != String) {
                                             var744 = 0.0;
                                         } else {
-                                            var var870: String;
-                                            if (propsPower2 == null) {
-                                                var870 = null;
-                                            } else {
-                                                var870 = Std.string(propsPower2);
-                                            }
+                                            var var870: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                             var744 = cast(Std.parseInt("0x" + var870.substr(1, 999)), Int);
                                         }
                                     } else {
@@ -1426,12 +1361,7 @@ class GiantWhistle extends Power {
                                                 }
                                                 var var794: Float;
                                                 var794 = var767 * var776;
-                                                var var809: Float;
-                                                if (Type.typeof(var754[0]) == Type.ValueType.TInt) {
-                                                    var809 = Std.int((var794 > 0.0 ? var794 + 0.5 : (var794 < 0.0 ? var794 - 0.5 : 0.0)));
-                                                } else {
-                                                    var809 = var794;
-                                                }
+                                                var var809: Float = (Type.typeof(var754[0]) == Type.ValueType.TInt ? Std.int((var794 > 0.0 ? var794 + 0.5 : (var794 < 0.0 ? var794 - 0.5 : 0.0))) : var794);
                                                 var744 = var809;
                                             } else {
                                                 var744 = var754[0];

@@ -29,12 +29,7 @@ class TPSword extends tool.Cooldown.Weapon {
         var game: pr.Game = pr.Game.ME;
         if (game != null && game.curLevel != null && game.user != null && this.item.hasAffix("FullSet")) {
             var gameData: tool.GameData = game.data;
-            var var19: Null<Int>;
-            if (gameData.gameFlags.exists("AlucardFullSet")) {
-                var19 = gameData.gameFlags.get("AlucardFullSet");
-            } else {
-                var19 = 0;
-            }
+            var var19: Null<Int> = (gameData.gameFlags.exists("AlucardFullSet") ? gameData.gameFlags.get("AlucardFullSet") : 0);
             if (var19 == 0) {
                 var itemGen: ItemGen;
                 itemGen = new ItemGen(game.curLevel.map.seed, game.isScoring());
@@ -89,12 +84,7 @@ class TPSword extends tool.Cooldown.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
         if (cinf.animId != null) {
             var cinfAnimId: String = cinf.animId;
-            var var5: String;
-            if (this.get_hasShield()) {
-                var5 = cinf.props.altAnim;
-            } else {
-                var5 = "";
-            }
+            var var5: String = (this.get_hasShield() ? cinf.props.altAnim : "");
             var animId: String = cinfAnimId + var5;
             var a1: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
             var var16: Float;
@@ -129,25 +119,10 @@ class TPSword extends tool.Cooldown.Weapon {
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
         if (cinf.fxId != null) {
             var cinfFxId: String = cinf.fxId;
-            var var5: String;
-            if (this.get_shouldDoSpecialAtk()) {
-                var5 = cinf.props.altAnim;
-            } else {
-                var5 = "";
-            }
+            var var5: String = (this.get_shouldDoSpecialAtk() ? cinf.props.altAnim : "");
             var fxId: String = cinfFxId + var5;
-            var innerColor: Null<Int>;
-            if (cinf.fxProps != null) {
-                innerColor = cinf.fxProps.fxInnerColor;
-            } else {
-                innerColor = null;
-            }
-            var outerColor: Null<Int>;
-            if (cinf.fxProps != null && cinf.fxProps.fxOuterColor != null) {
-                outerColor = cinf.fxProps.fxOuterColor;
-            } else {
-                outerColor = innerColor;
-            }
+            var innerColor: Null<Int> = (cinf.fxProps != null ? cinf.fxProps.fxInnerColor : null);
+            var outerColor: Null<Int> = (cinf.fxProps != null && cinf.fxProps.fxOuterColor != null ? cinf.fxProps.fxOuterColor : innerColor);
             this.lastFx = this.owner._level.fx.playWeaponFx(this.owner, fxId, cinf.animSpd, null, innerColor, outerColor);
         }
     }
@@ -903,12 +878,7 @@ class TPSword extends tool.Cooldown.Weapon {
             this.isCrit = false;
         }
         this.prepareTeleport();
-        var var7: tool.Area;
-        if (this.areas != null) {
-            var7 = this.areas[super.get_cycle()];
-        } else {
-            var7 = null;
-        }
+        var var7: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
         if (var7 != null && !this.owner.cd.fastCheck.exists(1105199104)) {
             super.autoAim();
         }
@@ -942,12 +912,7 @@ class TPSword extends tool.Cooldown.Weapon {
         this.owner.tryToPlayAtkSound();
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var var46: Float;
-        if (this.item.hasTag("LongerComboWindow")) {
-            var46 = 1.5;
-        } else {
-            var46 = cast 1;
-        }
+        var var46: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
         cd2._setF(1325400064, var46 * cd3.baseFps, false);
         return anyHit;
     }

@@ -60,12 +60,7 @@ class BankATMButton extends en.Interactive {
             if (!this.onShop) {
                 var userStory: tool.StoryManager;
                 userStory = this._level.game.user.story;
-                var var13: Null<Int>;
-                if (userStory.counters.exists("BankAtmFirstTimeInteract")) {
-                    var13 = userStory.counters.get("BankAtmFirstTimeInteract");
-                } else {
-                    var13 = 0;
-                }
+                var var13: Null<Int> = (userStory.counters.exists("BankAtmFirstTimeInteract") ? userStory.counters.get("BankAtmFirstTimeInteract") : 0);
                 var53 = var13 != 1;
             } else {
                 var53 = false;
@@ -99,12 +94,7 @@ class BankATMButton extends en.Interactive {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var40: Float;
-                if (get2 == null) {
-                    var40 = 0.0;
-                } else {
-                    var40 = get2.frames;
-                }
+                var var40: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var40 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(var76, Int));

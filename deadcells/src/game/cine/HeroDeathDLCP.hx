@@ -32,15 +32,10 @@ class HeroDeathDLCP extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
@@ -53,29 +48,19 @@ class HeroDeathDLCP extends HeroDeathBase {
         this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true);
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.wrapper.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.wrapper.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.titleMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.titleMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.5, null, 1300.0);
@@ -108,15 +93,10 @@ class HeroDeathDLCP extends HeroDeathBase {
         pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 500.0);
@@ -129,29 +109,19 @@ class HeroDeathDLCP extends HeroDeathBase {
         this.titleScreenBg = new DlcPTitleScreenBg(this.wrapper, Assets.lib.get("atlas/titleScreen.atlas"), true);
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.wrapper.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.wrapper.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.titleMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.titleMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.4, null, 1300.0);
@@ -179,15 +149,10 @@ class HeroDeathDLCP extends HeroDeathBase {
     
         }, 2000, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.titleMask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.titleMask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, 0.4, 1.0, null, cast 1000);
@@ -319,12 +284,7 @@ class HeroDeathDLCP extends HeroDeathBase {
         titleMask3.y = 0.0;
         if (this.titleScreenBg != null) {
             var wrapper4: h2d.Object<Dynamic> = this.wrapper;
-            var var39: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var39 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var39 = hxd.Window.getInstance().get_width();
-            }
+            var var39: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
             var var20: h2d.col.IPoint;
             if (!titleScreenBgBg.destroyed && titleScreenBgBg.lib != null && titleScreenBgBg.groupName != null && titleScreenBgBg.frameData != null) {
@@ -371,12 +331,7 @@ class HeroDeathDLCP extends HeroDeathBase {
             wrapper4.posChanged = true;
             wrapper4.scaleX = var39 / titleScreenBgBg.rawTile.width;
             var wrapper5: h2d.Object<Dynamic> = this.wrapper;
-            var var121: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var121 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var121 = hxd.Window.getInstance().get_height();
-            }
+            var var121: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
             var var144: h2d.col.IPoint;
             if (!titleScreenBgBg2.destroyed && titleScreenBgBg2.lib != null && titleScreenBgBg2.groupName != null && titleScreenBgBg2.frameData != null) {
@@ -423,20 +378,10 @@ class HeroDeathDLCP extends HeroDeathBase {
             wrapper5.posChanged = true;
             wrapper5.scaleY = var121 / titleScreenBgBg2.rawTile.height;
             var titleMaskTile: h2d.Tile = this.titleMask.tile;
-            var var223: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var223 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var223 = hxd.Window.getInstance().get_width();
-            }
+            var var223: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var225: Float = var223;
             var var226: Int = Std.int(var225);
-            var var231: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var231 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var231 = hxd.Window.getInstance().get_height();
-            }
+            var var231: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             titleMaskTile.setSize(var226, Std.int(var231));
             this.titleScreenBg.updateTitleScreen();
         }

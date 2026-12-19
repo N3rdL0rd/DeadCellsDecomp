@@ -264,12 +264,7 @@ class Audio extends Process {
         var c: hxd.snd.Channel = snd.play(null, volume, this.sfxNpcChanGroup, this.speechEventSoundGroup);
         if (pitch != 1.0) {
             var e: hxd.snd.effect.Pitch = new hxd.snd.effect.Pitch();
-            var var18: Float;
-            if (pitch != null) {
-                var18 = cast(pitch, Float);
-            } else {
-                var18 = 0.95 + Math.random() * 0.1;
-            }
+            var var18: Float = (pitch != null ? cast(pitch, Float) : 0.95 + Math.random() * 0.1);
             e.value = var18;
             (cast c.addEffect(e) : hxd.snd.effect.Pitch);
         }
@@ -325,30 +320,15 @@ class Audio extends Process {
         var timeEffectGainHF: Float = -0.98 * this.timeEffectMix + 1.0;
         var options2: Options = Main.ME.options;
         var ambientChanGroup2: hxd.snd.ChannelGroup = this.ambientChanGroup;
-        var var45: Float;
-        if (options2.mute) {
-            var45 = 0.0;
-        } else {
-            var45 = options2.ambientVolume;
-        }
+        var var45: Float = (options2.mute ? 0.0 : options2.ambientVolume);
         ambientChanGroup2.set_volume(var45 * modalEffectGain);
         var options3: Options = Main.ME.options;
         var musicChanGroup2: hxd.snd.ChannelGroup = this.musicChanGroup;
-        var var52: Float;
-        if (options3.mute) {
-            var52 = 0.0;
-        } else {
-            var52 = options3.musicVolume;
-        }
+        var var52: Float = (options3.mute ? 0.0 : options3.musicVolume);
         musicChanGroup2.set_volume(var52 * modalEffectGain * jingleEffectGain * this.musicVolumeOverride);
         var options4: Options = Main.ME.options;
         var sfxChanGroup2: hxd.snd.ChannelGroup = this.sfxChanGroup;
-        var var61: Float;
-        if (options4.mute) {
-            var61 = 0.0;
-        } else {
-            var61 = options4.sfxVolume;
-        }
+        var var61: Float = (options4.mute ? 0.0 : options4.sfxVolume);
         sfxChanGroup2.set_volume(var61 * modalEffectGain);
         if (this.keyFrameCineMute) {
             this.sfxActiveChanGroup.set_volume(this.sfxEnmChanGroup.set_volume(this.sfxEnvChanGroup.set_volume(this.sfxHeroChanGroup.set_volume(this.sfxInterChanGroup.set_volume(this.sfxNpcChanGroup.set_volume(this.sfxWeaponChanGroup.set_volume(this.sfxChanGroup.set_volume(0.0))))))));
@@ -356,72 +336,37 @@ class Audio extends Process {
             var options5: Options = Main.ME.options;
             var sfxActiveChanGroup2: hxd.snd.ChannelGroup = this.sfxActiveChanGroup;
             var sfxActVolume2: Float = options5.sfxActVolume;
-            var var80: Float;
-            if (options5.mute) {
-                var80 = 0.0;
-            } else {
-                var80 = options5.sfxVolume;
-            }
+            var var80: Float = (options5.mute ? 0.0 : options5.sfxVolume);
             sfxActiveChanGroup2.set_volume(sfxActVolume2 * var80 * modalEffectGain);
             var options6: Options = Main.ME.options;
             var sfxEnmChanGroup2: hxd.snd.ChannelGroup = this.sfxEnmChanGroup;
             var sfxEnmVolume2: Float = options6.sfxEnmVolume;
-            var var89: Float;
-            if (options6.mute) {
-                var89 = 0.0;
-            } else {
-                var89 = options6.sfxVolume;
-            }
+            var var89: Float = (options6.mute ? 0.0 : options6.sfxVolume);
             sfxEnmChanGroup2.set_volume(sfxEnmVolume2 * var89 * modalEffectGain);
             var options7: Options = Main.ME.options;
             var sfxEnvChanGroup2: hxd.snd.ChannelGroup = this.sfxEnvChanGroup;
             var sfxEnvVolume2: Float = options7.sfxEnvVolume;
-            var var98: Float;
-            if (options7.mute) {
-                var98 = 0.0;
-            } else {
-                var98 = options7.sfxVolume;
-            }
+            var var98: Float = (options7.mute ? 0.0 : options7.sfxVolume);
             sfxEnvChanGroup2.set_volume(sfxEnvVolume2 * var98 * modalEffectGain);
             var options8: Options = Main.ME.options;
             var sfxHeroChanGroup2: hxd.snd.ChannelGroup = this.sfxHeroChanGroup;
             var sfxHeroVolume2: Float = options8.sfxHeroVolume;
-            var var107: Float;
-            if (options8.mute) {
-                var107 = 0.0;
-            } else {
-                var107 = options8.sfxVolume;
-            }
+            var var107: Float = (options8.mute ? 0.0 : options8.sfxVolume);
             sfxHeroChanGroup2.set_volume(sfxHeroVolume2 * var107 * modalEffectGain);
             var options9: Options = Main.ME.options;
             var sfxInterChanGroup2: hxd.snd.ChannelGroup = this.sfxInterChanGroup;
             var sfxInterVolume2: Float = options9.sfxInterVolume;
-            var var116: Float;
-            if (options9.mute) {
-                var116 = 0.0;
-            } else {
-                var116 = options9.sfxVolume;
-            }
+            var var116: Float = (options9.mute ? 0.0 : options9.sfxVolume);
             sfxInterChanGroup2.set_volume(sfxInterVolume2 * var116 * modalEffectGain);
             var options10: Options = Main.ME.options;
             var sfxNpcChanGroup2: hxd.snd.ChannelGroup = this.sfxNpcChanGroup;
             var sfxNpcVolume2: Float = options10.sfxNpcVolume;
-            var var125: Float;
-            if (options10.mute) {
-                var125 = 0.0;
-            } else {
-                var125 = options10.sfxVolume;
-            }
+            var var125: Float = (options10.mute ? 0.0 : options10.sfxVolume);
             sfxNpcChanGroup2.set_volume(sfxNpcVolume2 * var125 * modalEffectGain);
             var options11: Options = Main.ME.options;
             var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = this.sfxWeaponChanGroup;
             var sfxWeapVolume2: Float = options11.sfxWeapVolume;
-            var var134: Float;
-            if (options11.mute) {
-                var134 = 0.0;
-            } else {
-                var134 = options11.sfxVolume;
-            }
+            var var134: Float = (options11.mute ? 0.0 : options11.sfxVolume);
             sfxWeaponChanGroup2.set_volume(sfxWeapVolume2 * var134 * modalEffectGain);
         }
         this.levelFilter.gainHF = modalEffectGainHF * timeEffectGainHF;

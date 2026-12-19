@@ -51,12 +51,7 @@ class CollectorSpin extends Power {
             if (heroCd.fastCheck.exists(-2002780160 | (i & 2097151))) {
                 var get2: tool.Cooldown.CdInst;
                 get2 = pr.Game.ME.hero.cd.fastCheck.get(-2002780160 | (i & 2097151));
-                var var5: Float;
-                if (get2 == null) {
-                    var5 = 0.0;
-                } else {
-                    var5 = get2.frames;
-                }
+                var var5: Float = (get2 == null ? 0.0 : get2.frames);
                 ret = var5 / pr.Game.ME.hero.cd.baseFps;
             }
         }
@@ -2321,12 +2316,7 @@ class CollectorSpin extends Power {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var56 = false;
                     } else {
-                        var var55: LevelMap;
-                        if (owner4._level == null) {
-                            var55 = null;
-                        } else {
-                            var55 = owner4._level.map;
-                        }
+                        var var55: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var e1Cx15: Int;
                         e1Cx15 = e1.cx;
                         var e1Cy15: Int;
@@ -2397,12 +2387,7 @@ class CollectorSpin extends Power {
                             var67 = var914;
                             var var68: Int;
                             var68 = var927;
-                            var var930: LevelMap;
-                            if (owner4._level == null) {
-                                var930 = null;
-                            } else {
-                                var930 = owner4._level.map;
-                            }
+                            var var930: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var59: LevelMap;
                             var var968: Array<Int>;
                             var var969: Int;
@@ -2484,12 +2469,7 @@ class CollectorSpin extends Power {
                             }
                             var var76: Bool;
                             if (!var74) {
-                                var var1016: LevelMap;
-                                if (owner4._level == null) {
-                                    var1016 = null;
-                                } else {
-                                    var1016 = owner4._level.map;
-                                }
+                                var var1016: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var1018: Int;
                                 var1018 = cast(null, Int);
                                 var wid6: Int;
@@ -2504,12 +2484,7 @@ class CollectorSpin extends Power {
                                     var var77: SpotFlags;
                                     var77 = var1016.fastSpots[var1021];
                                     if (var77 != null) {
-                                        var var1029: Int;
-                                        if (var1018 > 31) {
-                                            var1029 = var77.high;
-                                        } else {
-                                            var1029 = var77.low;
-                                        }
+                                        var var1029: Int = (var1018 > 31 ? var77.high : var77.low);
                                         var76 = var1029 & 1 << var1018 != 0;
                                     } else {
                                         var76 = false;
@@ -2520,12 +2495,7 @@ class CollectorSpin extends Power {
                             }
                             var var1145: Bool;
                             if (var76) {
-                                var var1035: LevelMap;
-                                if (owner4._level == null) {
-                                    var1035 = null;
-                                } else {
-                                    var1035 = owner4._level.map;
-                                }
+                                var var1035: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var72: LevelMap;
                                 var var1076: Array<Int>;
                                 var var1077: Int;
@@ -2607,12 +2577,7 @@ class CollectorSpin extends Power {
                                 }
                                 var var79: Bool;
                                 if (!var78) {
-                                    var var1126: LevelMap;
-                                    if (owner4._level == null) {
-                                        var1126 = null;
-                                    } else {
-                                        var1126 = owner4._level.map;
-                                    }
+                                    var var1126: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var1128: Int;
                                     var1128 = cast(null, Int);
                                     var wid9: Int;
@@ -2627,12 +2592,7 @@ class CollectorSpin extends Power {
                                         var var1136: SpotFlags;
                                         var1136 = var1126.fastSpots[var1131];
                                         if (var1136 != null) {
-                                            var var1140: Int;
-                                            if (var1128 > 31) {
-                                                var1140 = var1136.high;
-                                            } else {
-                                                var1140 = var1136.low;
-                                            }
+                                            var var1140: Int = (var1128 > 31 ? var1136.high : var1136.low);
                                             var79 = var1140 & 1 << var1128 != 0;
                                         } else {
                                             var79 = false;
@@ -2692,12 +2652,7 @@ class CollectorSpin extends Power {
                                     var var86: Int;
                                     var86 = var67 + 1;
                                     for (var1166 in var928...var86) {
-                                        var var1168: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1168 = null;
-                                        } else {
-                                            var1168 = owner4._level.map;
-                                        }
+                                        var var1168: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1201: LevelMap;
                                         var var1207: Array<Int>;
                                         var var1208: Int;
@@ -2779,12 +2734,7 @@ class CollectorSpin extends Power {
                                         }
                                         var var94: Bool;
                                         if (!var92) {
-                                            var var1255: LevelMap;
-                                            if (owner4._level == null) {
-                                                var1255 = null;
-                                            } else {
-                                                var1255 = owner4._level.map;
-                                            }
+                                            var var1255: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                             var var1257: Int;
                                             var1257 = cast(null, Int);
                                             var wid11: Int;
@@ -2799,12 +2749,7 @@ class CollectorSpin extends Power {
                                                 var var1265: SpotFlags;
                                                 var1265 = var1255.fastSpots[var1260];
                                                 if (var1265 != null) {
-                                                    var var1269: Int;
-                                                    if (var1257 > 31) {
-                                                        var1269 = var1265.high;
-                                                    } else {
-                                                        var1269 = var1265.low;
-                                                    }
+                                                    var var1269: Int = (var1257 > 31 ? var1265.high : var1265.low);
                                                     var94 = var1269 & 1 << var1257 != 0;
                                                 } else {
                                                     var94 = false;
@@ -2829,12 +2774,7 @@ class CollectorSpin extends Power {
                                     var var1281: Int;
                                     var1281 = var67 + 1;
                                     for (var1282 in var928...var1281) {
-                                        var var1284: LevelMap;
-                                        if (owner4._level == null) {
-                                            var1284 = null;
-                                        } else {
-                                            var1284 = owner4._level.map;
-                                        }
+                                        var var1284: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var var1320: LevelMap;
                                         var var1326: Array<Int>;
                                         var var1327: Int;
@@ -2916,12 +2856,7 @@ class CollectorSpin extends Power {
                                         }
                                         var var1385: Bool;
                                         if (!var1375) {
-                                            var var1377: LevelMap;
-                                            if (owner4._level == null) {
-                                                var1377 = null;
-                                            } else {
-                                                var1377 = owner4._level.map;
-                                            }
+                                            var var1377: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                             var var1379: Int;
                                             var1379 = cast(null, Int);
                                             var wid14: Int;
@@ -2936,12 +2871,7 @@ class CollectorSpin extends Power {
                                                 var var1388: SpotFlags;
                                                 var1388 = var1377.fastSpots[var1382];
                                                 if (var1388 != null) {
-                                                    var var1392: Int;
-                                                    if (var1379 > 31) {
-                                                        var1392 = var1388.high;
-                                                    } else {
-                                                        var1392 = var1388.low;
-                                                    }
+                                                    var var1392: Int = (var1379 > 31 ? var1388.high : var1388.low);
                                                     var1385 = var1392 & 1 << var1379 != 0;
                                                 } else {
                                                     var1385 = false;
@@ -2974,12 +2904,7 @@ class CollectorSpin extends Power {
                             var1404 = var914;
                             var var1405: Int;
                             var1405 = var927;
-                            var var95: ((Int, Int) -> Bool);
-                            if (false) {
-                                var95 = owner4.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var95 = owner4.isPositionEmpty;
-                            }
+                            var var95: ((Int, Int) -> Bool) = (false ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                             if (var95(var892, var905) && var95(var914, var927)) {
                                 var var1409: Int;
                                 var1409 = var927 - var905;
@@ -3137,12 +3062,7 @@ class CollectorSpin extends Power {
                                     if (var100 != String) {
                                         var1481 = 0.0;
                                     } else {
-                                        var var1601: String;
-                                        if (propsDps == null) {
-                                            var1601 = null;
-                                        } else {
-                                            var1601 = Std.string(propsDps);
-                                        }
+                                        var var1601: String = (propsDps == null ? null : Std.string(propsDps));
                                         var21 = var1601.substr(1, 999);
                                         var1481 = cast(Std.parseInt("0x" + var21), Int);
                                     }
@@ -3170,12 +3090,7 @@ class CollectorSpin extends Power {
                                             typeof3 = Type.typeof(var103[0]);
                                             var var105: Type.ValueType;
                                             var105 = Type.ValueType.TInt;
-                                            var var1540: Float;
-                                            if (typeof3 == var105) {
-                                                var1540 = Std.int((var1527 > 0.0 ? var1527 + 0.5 : (var1527 < 0.0 ? var1527 - 0.5 : 0.0)));
-                                            } else {
-                                                var1540 = var1527;
-                                            }
+                                            var var1540: Float = (typeof3 == var105 ? Std.int((var1527 > 0.0 ? var1527 + 0.5 : (var1527 < 0.0 ? var1527 - 0.5 : 0.0))) : var1527);
                                             var1481 = var1540;
                                         } else {
                                             var1481 = var103[0];
@@ -4033,12 +3948,7 @@ class CollectorSpin extends Power {
                                         if (var2374 != String) {
                                             var2366 = 0.0;
                                         } else {
-                                            var var2495: String;
-                                            if (propsDps2 == null) {
-                                                var2495 = null;
-                                            } else {
-                                                var2495 = Std.string(propsDps2);
-                                            }
+                                            var var2495: String = (propsDps2 == null ? null : Std.string(propsDps2));
                                             var21 = var2495.substr(1, 999);
                                             var2366 = cast(Std.parseInt("0x" + var21), Int);
                                         }
@@ -4066,12 +3976,7 @@ class CollectorSpin extends Power {
                                                 typeof5 = Type.typeof(var2378[0]);
                                                 var var2427: Type.ValueType;
                                                 var2427 = Type.ValueType.TInt;
-                                                var var2434: Float;
-                                                if (typeof5 == var2427) {
-                                                    var2434 = Std.int((var2418 > 0.0 ? var2418 + 0.5 : (var2418 < 0.0 ? var2418 - 0.5 : 0.0)));
-                                                } else {
-                                                    var2434 = var2418;
-                                                }
+                                                var var2434: Float = (typeof5 == var2427 ? Std.int((var2418 > 0.0 ? var2418 + 0.5 : (var2418 < 0.0 ? var2418 - 0.5 : 0.0))) : var2418);
                                                 var2366 = var2434;
                                             } else {
                                                 var2366 = var2378[0];

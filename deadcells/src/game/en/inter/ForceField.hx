@@ -18,12 +18,7 @@ class ForceField extends en.Interactive {
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
-            var var11: LevelMap;
-            if (this._level == null) {
-                var11 = null;
-            } else {
-                var11 = this._level.map;
-            }
+            var var11: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
             var var23: Int;
@@ -50,12 +45,7 @@ class ForceField extends en.Interactive {
             if (this._level == null) {
                 var6 = null;
             } else {
-                var var7: LevelMap;
-                if (this._level == null) {
-                    var7 = null;
-                } else {
-                    var7 = this._level.map;
-                }
+                var var7: LevelMap = (this._level == null ? null : this._level.map);
                 var6 = var7.getRoomAt(this.cx, this.cy);
             }
             if (var6.rType == "ScoreDoor" && this.closed) {
@@ -76,24 +66,14 @@ class ForceField extends en.Interactive {
     public function applyCollisions(): Void {
         var cHei2: Int = this.cHei;
         for (d in 0...cHei2) {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
+            var var6: LevelMap = (this._level == null ? null : this._level.map);
             var c: Int;
             c = var6.collisions[this.cx + (this.cy - d) * var6.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             var9.collisions[this.cx + (this.cy - d) * var9.wid] = c;
         }
     }
@@ -114,12 +94,7 @@ class ForceField extends en.Interactive {
             if (this._level == null) {
                 var16 = null;
             } else {
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
+                var var17: LevelMap = (this._level == null ? null : this._level.map);
                 var16 = var17.getRoomAt(this.cx, this.cy);
             }
             if (var16.rType == "ScoreDoor") {
@@ -183,12 +158,7 @@ class ForceField extends en.Interactive {
                     cd5 = gameHero2.cd;
                     var get4: tool.Cooldown.CdInst;
                     get4 = gameHero2.cd.fastCheck.get(226492416);
-                    var var167: Float;
-                    if (get4 == null) {
-                        var167 = 0.0;
-                    } else {
-                        var167 = get4.frames;
-                    }
+                    var var167: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);

@@ -41,12 +41,7 @@ class IceShield extends tool.weap.BaseShield {
         this.owner.unlockControls();
         var owner2: Entity = this.owner;
         var owner3: en.Hero = this.owner;
-        var var32: Int;
-        if (owner2 == null) {
-            var32 = source.dir;
-        } else {
-            var32 = ((source.cx + source.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? 1 : -1);
-        }
+        var var32: Int = (owner2 == null ? source.dir : ((source.cx + source.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? 1 : -1));
         owner3.recoil(var32 * 7);
         this.onShieldBlock(null, true);
     }
@@ -147,12 +142,7 @@ class IceShield extends tool.weap.BaseShield {
                             if (var38 != String) {
                                 var32 = 0.0;
                             } else {
-                                var var51: String;
-                                if (propsPower == null) {
-                                    var51 = null;
-                                } else {
-                                    var51 = Std.string(propsPower);
-                                }
+                                var var51: String = (propsPower == null ? null : Std.string(propsPower));
                                 var32 = cast(Std.parseInt("0x" + var51.substr(1, 999)), Int);
                             }
                         } else {
@@ -173,12 +163,7 @@ class IceShield extends tool.weap.BaseShield {
                                     }
                                     var var133: Float;
                                     var133 = var111 * var44;
-                                    var var146: Float;
-                                    if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
-                                        var146 = Std.int((var133 > 0.0 ? var133 + 0.5 : (var133 < 0.0 ? var133 - 0.5 : 0.0)));
-                                    } else {
-                                        var146 = var133;
-                                    }
+                                    var var146: Float = (Type.typeof(var41[0]) == Type.ValueType.TInt ? Std.int((var133 > 0.0 ? var133 + 0.5 : (var133 < 0.0 ? var133 - 0.5 : 0.0))) : var133);
                                     var32 = var146;
                                 } else {
                                     var32 = var41[0];
@@ -216,12 +201,7 @@ class IceShield extends tool.weap.BaseShield {
                 if (e.hasGravity) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var var230: Int;
-                    if (e == null) {
-                        var230 = owner3.dir;
-                    } else {
-                        var230 = ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var230: Int = (e == null ? owner3.dir : ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                     e.bump(0.5 * var230 * ratio, ratio * -0.5, null);
                 }
             }

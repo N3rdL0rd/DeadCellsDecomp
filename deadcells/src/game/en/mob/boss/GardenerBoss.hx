@@ -177,26 +177,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hei = 96.0;
         this.radius = 26.400000000000002;
         this.multGlobalCD = 2.0;
-        var var18: User;
-        if (this._level == null) {
-            var18 = null;
-        } else {
-            var18 = this._level.game.user;
-        }
+        var var18: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var18.story;
-        var var20: Null<Int>;
-        if (story2.counters.exists("metGardener")) {
-            var20 = story2.counters.get("metGardener");
-        } else {
-            var20 = 0;
-        }
+        var var20: Null<Int> = (story2.counters.exists("metGardener") ? story2.counters.get("metGardener") : 0);
         if (var20 != 1) {
-            var var83: User;
-            if (this._level == null) {
-                var83 = null;
-            } else {
-                var83 = this._level.game.user;
-            }
+            var var83: User = (this._level == null ? null : this._level.game.user);
             var83.story.counters.set("metGardener", 1);
         }
         this.isWateringIntroAnim = true;
@@ -243,44 +228,24 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (e._level == null) {
                 var74 = -1;
             } else {
-                var var13: LevelMap;
-                if (e._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = e._level.map;
-                }
+                var var13: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
                 eCx = e.cx;
                 var eCy: Int;
                 eCy = e.cy;
-                var var83: Int;
-                if (eCx >= 0 && eCx < var13.wid && eCy >= 0 && eCy < var13.hei) {
-                    var83 = var13.cellToRoom[eCx + eCy * var13.wid];
-                } else {
-                    var83 = -1;
-                }
+                var var83: Int = (eCx >= 0 && eCx < var13.wid && eCy >= 0 && eCy < var13.hei ? var13.cellToRoom[eCx + eCy * var13.wid] : -1);
                 var74 = var83;
             }
             var var88: Int;
             if (this._level == null) {
                 var88 = -1;
             } else {
-                var var90: LevelMap;
-                if (this._level == null) {
-                    var90 = null;
-                } else {
-                    var90 = this._level.map;
-                }
+                var var90: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
                 cy2 = this.cy;
-                var var102: Int;
-                if (cx2 >= 0 && cx2 < var90.wid && cy2 >= 0 && cy2 < var90.hei) {
-                    var102 = var90.cellToRoom[cx2 + cy2 * var90.wid];
-                } else {
-                    var102 = -1;
-                }
+                var var102: Int = (cx2 >= 0 && cx2 < var90.wid && cy2 >= 0 && cy2 < var90.hei ? var90.cellToRoom[cx2 + cy2 * var90.wid] : -1);
                 var88 = var102;
             }
             if (var74 == var88) {
@@ -2484,19 +2449,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().stopWithStateAnims();
             var var243: Bool;
             if (this._level != null) {
-                var var182: LevelMap;
-                if (this._level == null) {
-                    var182 = null;
-                } else {
-                    var182 = this._level.map;
-                }
+                var var182: LevelMap = (this._level == null ? null : this._level.map);
                 if (var182 != null) {
-                    var var185: LevelMap;
-                    if (this._level == null) {
-                        var185 = null;
-                    } else {
-                        var185 = this._level.map;
-                    }
+                    var var185: LevelMap = (this._level == null ? null : this._level.map);
                     var cx5: Int;
                     cx5 = this.cx;
                     var var190: Int;
@@ -2507,12 +2462,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx5 < 0 || cx5 >= var185.wid || var190 < 0 || var190 >= var185.hei || var185.collisions[cx5 + var190 * var185.wid] & 1 != 0) {
                         var yr4: Float;
                         yr4 = this.yr;
-                        var var210: LevelMap;
-                        if (this._level == null) {
-                            var210 = null;
-                        } else {
-                            var210 = this._level.map;
-                        }
+                        var var210: LevelMap = (this._level == null ? null : this._level.map);
                         var21 = var210.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr4 >= var21 && this.dy == 0.0) {
                             var243 = true;
@@ -2558,19 +2508,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var gameHero: en.Hero = this._level.game.hero;
         var var22: Bool;
         if (gameHero._level != null) {
-            var var7: LevelMap;
-            if (gameHero._level == null) {
-                var7 = null;
-            } else {
-                var7 = gameHero._level.map;
-            }
+            var var7: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
             if (var7 != null) {
-                var var56: LevelMap;
-                if (gameHero._level == null) {
-                    var56 = null;
-                } else {
-                    var56 = gameHero._level.map;
-                }
+                var var56: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                 var cx2: Int;
                 cx2 = gameHero.cx;
                 var var58: Int;
@@ -2581,12 +2521,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cx2 < 0 || cx2 >= var56.wid || var58 < 0 || var58 >= var56.hei || var56.collisions[cx2 + var58 * var56.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = gameHero.yr;
-                    var var12: LevelMap;
-                    if (gameHero._level == null) {
-                        var12 = null;
-                    } else {
-                        var12 = gameHero._level.map;
-                    }
+                    var var12: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var groundYr: Float;
                     groundYr = var12.getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr);
                     if (yr2 >= groundYr && gameHero.dy == 0.0) {
@@ -2798,18 +2733,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var41 = this.tw_roomLeftPointX + offsetX;
                 var var43: Int;
                 var43 = this.tw_roomTopLeftPointY + offsetY;
-                var var45: Float;
-                if (this.spr != null) {
-                    var45 = this.spr.x;
-                } else {
-                    var45 = (this.cx + this.xr) * 24.0;
-                }
-                var var52: Float;
-                if (this.spr != null) {
-                    var52 = this.spr.y;
-                } else {
-                    var52 = (this.cy + this.yr) * 24.0;
-                }
+                var var45: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var52: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var59: Float;
                 var59 = var52 - this.hei / 2.0;
                 var eOffX: Float;
@@ -2852,18 +2777,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var108 = this.tw_roomLeftPointX + offsetX;
                 var var110: Int;
                 var110 = this.tw_roomTopLeftPointY + offsetY;
-                var var113: Float;
-                if (this.spr != null) {
-                    var113 = this.spr.x;
-                } else {
-                    var113 = (this.cx + this.xr) * 24.0;
-                }
-                var var121: Float;
-                if (this.spr != null) {
-                    var121 = this.spr.y;
-                } else {
-                    var121 = (this.cy + this.yr) * 24.0;
-                }
+                var var113: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var121: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var130: Float;
                 var130 = var121 - this.hei / 2.0;
                 var eOffX2: Float;
@@ -2906,18 +2821,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var191 = this.tw_roomLeftPointX + offsetX;
                 var var193: Int;
                 var193 = this.tw_roomTopLeftPointY + offsetY;
-                var var196: Float;
-                if (this.spr != null) {
-                    var196 = this.spr.x;
-                } else {
-                    var196 = (this.cx + this.xr) * 24.0;
-                }
-                var var204: Float;
-                if (this.spr != null) {
-                    var204 = this.spr.y;
-                } else {
-                    var204 = (this.cy + this.yr) * 24.0;
-                }
+                var var196: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var204: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var213: Float;
                 var213 = var204 - this.hei / 2.0;
                 var eOffX3: Float;
@@ -2960,18 +2865,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var276 = this.tw_roomRightPointX - offsetX;
                 var var278: Int;
                 var278 = this.tw_roomTopRightPointY + offsetY;
-                var var281: Float;
-                if (this.spr != null) {
-                    var281 = this.spr.x;
-                } else {
-                    var281 = (this.cx + this.xr) * 24.0;
-                }
-                var var289: Float;
-                if (this.spr != null) {
-                    var289 = this.spr.y;
-                } else {
-                    var289 = (this.cy + this.yr) * 24.0;
-                }
+                var var281: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var289: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var298: Float;
                 var298 = var289 - this.hei / 2.0;
                 var eOffX4: Float;
@@ -3014,18 +2909,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var361 = this.tw_roomRightPointX - offsetX;
                 var var363: Int;
                 var363 = this.tw_roomTopRightPointY + offsetY;
-                var var366: Float;
-                if (this.spr != null) {
-                    var366 = this.spr.x;
-                } else {
-                    var366 = (this.cx + this.xr) * 24.0;
-                }
-                var var374: Float;
-                if (this.spr != null) {
-                    var374 = this.spr.y;
-                } else {
-                    var374 = (this.cy + this.yr) * 24.0;
-                }
+                var var366: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var374: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var383: Float;
                 var383 = var374 - this.hei / 2.0;
                 var eOffX5: Float;
@@ -3066,18 +2951,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var444 = this.tw_roomRightPointX + offsetX;
                 var var446: Int;
                 var446 = this.tw_roomTopRightPointY + offsetY;
-                var var449: Float;
-                if (this.spr != null) {
-                    var449 = this.spr.x;
-                } else {
-                    var449 = (this.cx + this.xr) * 24.0;
-                }
-                var var457: Float;
-                if (this.spr != null) {
-                    var457 = this.spr.y;
-                } else {
-                    var457 = (this.cy + this.yr) * 24.0;
-                }
+                var var449: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                var var457: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 var var466: Float;
                 var466 = var457 - this.hei / 2.0;
                 var var469: Float;
@@ -3176,19 +3051,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var50: Bool;
         if (!var40) {
             if (this._level != null) {
-                var var42: LevelMap;
-                if (this._level == null) {
-                    var42 = null;
-                } else {
-                    var42 = this._level.map;
-                }
+                var var42: LevelMap = (this._level == null ? null : this._level.map);
                 if (var42 != null) {
-                    var var198: LevelMap;
-                    if (this._level == null) {
-                        var198 = null;
-                    } else {
-                        var198 = this._level.map;
-                    }
+                    var var198: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var202: Int;
@@ -3199,12 +3064,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var198.wid || var202 < 0 || var202 >= var198.hei || var198.collisions[cx2 + var202 * var198.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var45: LevelMap;
-                        if (this._level == null) {
-                            var45 = null;
-                        } else {
-                            var45 = this._level.map;
-                        }
+                        var var45: LevelMap = (this._level == null ? null : this._level.map);
                         var39 = var45.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var39 && this.dy == 0.0) {
                             var50 = true;
@@ -3248,12 +3108,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var255: Bool;
         if (var50) {
             var anim: AnimManager = this.spr.get_anim();
-            var var254: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var254 = anim.stack[0].group;
-            } else {
-                var254 = null;
-            }
+            var var254: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var255 = var254 == "run";
         } else {
             var255 = false;
@@ -3267,12 +3122,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var68 = null;
         } else {
-            var var276: LevelMap;
-            if (this._level == null) {
-                var276 = null;
-            } else {
-                var276 = this._level.map;
-            }
+            var var276: LevelMap = (this._level == null ? null : this._level.map);
             var68 = var276.getRoomAt(this.cx, this.cy);
         }
         var var306: Bool;
@@ -3282,12 +3132,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level == null) {
                 var282 = null;
             } else {
-                var var284: LevelMap;
-                if (this._level == null) {
-                    var284 = null;
-                } else {
-                    var284 = this._level.map;
-                }
+                var var284: LevelMap = (this._level == null ? null : this._level.map);
                 var282 = var284.getRoomAt(this.cx, this.cy);
             }
             var cx3: Int = this.cx;
@@ -3332,12 +3177,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             plantCx = this.mainRoomRightX - 1;
         }
         var var8: pr.Level = this._level;
-        var var9: LevelMap;
-        if (this._level == null) {
-            var9 = null;
-        } else {
-            var9 = this._level.map;
-        }
+        var var9: LevelMap = (this._level == null ? null : this._level.map);
         var groundY: Int = var9.getGroundY(this.cx, this.cy);
         var var11: Null<Int> = roomSide;
         if (var11 == null) {
@@ -3398,20 +3238,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function attackOnLigaments(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var side: Int;
-        if (gameHero == null) {
-            side = this.dir;
-        } else {
-            side = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var side: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var _tween: Tween;
         if (side == -1) {
-            var var34: Float;
-            if (this.spr != null) {
-                var34 = this.spr.x;
-            } else {
-                var34 = (this.cx + this.xr) * 24.0;
-            }
+            var var34: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var var41: Int = Std.int(var34 - 15.0);
             var var19: TType = TType.TEaseOut;
             _tween = this.tw.create_(function(): Dynamic {
@@ -3419,12 +3249,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, function(_setV: Dynamic): Void {
                 this.tw_roomLeftPointX = cast(_setV, Int);
             }, null, var41, var19, 300.0);
-            var var46: Float;
-            if (this.spr != null) {
-                var46 = this.spr.y;
-            } else {
-                var46 = (this.cy + this.yr) * 24.0;
-            }
+            var var46: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var55: Float = var46 - this.hei / 4.0;
             var var62: Int = Std.int(var55);
             var var64: TType = TType.TEaseOut;
@@ -3440,12 +3265,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.leftLigamentAttacked = true;
         } else {
-            var var73: Float;
-            if (this.spr != null) {
-                var73 = this.spr.x;
-            } else {
-                var73 = (this.cx + this.xr) * 24.0;
-            }
+            var var73: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var var87: Int = Std.int(var73 + 15.0);
             var var89: TType = TType.TEaseOut;
             _tween = this.tw.create_(function(): Dynamic {
@@ -3453,12 +3273,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, function(_setV: Dynamic): Void {
                 this.tw_roomRightPointX = cast(_setV, Int);
             }, null, var87, var89, 300.0);
-            var var95: Float;
-            if (this.spr != null) {
-                var95 = this.spr.y;
-            } else {
-                var95 = (this.cy + this.yr) * 24.0;
-            }
+            var var95: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var104: Float = var95 - this.hei / 4.0;
             var var111: Int = Std.int(var104);
             var var113: TType = TType.TEaseOut;
@@ -3482,12 +3297,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.leftLigamentAttacked = true;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(1996488704);
-        var var32: Float;
-        if (this.spr != null) {
-            var32 = this.spr.x;
-        } else {
-            var32 = (this.cx + this.xr) * 24.0;
-        }
+        var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var39: Int = Std.int(var32 - 15.0);
         var var19: TType = TType.TEaseOut;
         var _tween: Tween = this.tw.create_(function(): Dynamic {
@@ -3495,12 +3305,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }, function(_setV: Dynamic): Void {
             this.tw_roomLeftPointX = cast(_setV, Int);
         }, null, var39, var19, 200.0);
-        var var43: Float;
-        if (this.spr != null) {
-            var43 = this.spr.x;
-        } else {
-            var43 = (this.cx + this.xr) * 24.0;
-        }
+        var var43: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var57: Int = Std.int(var43 + 15.0);
         var var59: TType = TType.TEaseOut;
         _tween = this.tw.create_(function(): Dynamic {
@@ -3508,12 +3313,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }, function(_setV: Dynamic): Void {
             this.tw_roomRightPointX = cast(_setV, Int);
         }, null, var57, var59, 200.0);
-        var var65: Float;
-        if (this.spr != null) {
-            var65 = this.spr.y;
-        } else {
-            var65 = (this.cy + this.yr) * 24.0;
-        }
+        var var65: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var var74: Float = var65 - this.hei / 4.0;
         var var81: Int = Std.int(var74);
         var var83: TType = TType.TEaseOut;
@@ -3522,12 +3322,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }, function(_setV: Dynamic): Void {
             this.tw_roomTopLeftPointY = cast(_setV, Int);
         }, null, var81, var83, 200.0);
-        var var89: Float;
-        if (this.spr != null) {
-            var89 = this.spr.y;
-        } else {
-            var89 = (this.cy + this.yr) * 24.0;
-        }
+        var var89: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var var98: Float = var89 - this.hei / 4.0;
         var var105: Int = Std.int(var98);
         var var107: TType = TType.TEaseOut;
@@ -3583,35 +3378,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.preUpdate();
         if (!this.isLigamentRemoval && this.upLigamentFromSource) {
             if (this.leftLigamentAttacked) {
-                var var3: Float;
-                if (this.spr != null) {
-                    var3 = this.spr.x;
-                } else {
-                    var3 = (this.cx + this.xr) * 24.0;
-                }
+                var var3: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 this.tw_roomLeftPointX = Std.int(var3 - 5.0);
-                var var20: Float;
-                if (this.spr != null) {
-                    var20 = this.spr.y;
-                } else {
-                    var20 = (this.cy + this.yr) * 24.0;
-                }
+                var var20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 this.tw_roomTopLeftPointY = Std.int(var20 - this.hei / 4.0);
             } else {
                 if (this.rightLigamentAttacked) {
-                    var var32: Float;
-                    if (this.spr != null) {
-                        var32 = this.spr.x;
-                    } else {
-                        var32 = (this.cx + this.xr) * 24.0;
-                    }
+                    var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                     this.tw_roomRightPointX = Std.int(var32 + 5.0);
-                    var var43: Float;
-                    if (this.spr != null) {
-                        var43 = this.spr.y;
-                    } else {
-                        var43 = (this.cy + this.yr) * 24.0;
-                    }
+                    var var43: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                     this.tw_roomTopRightPointY = Std.int(var43 - this.hei / 4.0);
                 }
             }
@@ -3630,43 +3405,18 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level == null) {
             var8 = null;
         } else {
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
+            var var10: LevelMap = (this._level == null ? null : this._level.map);
             var8 = var10.getRoomAt(this.cx, this.cy);
         }
         this.roomRightPointX = Std.int((roomOffsetX2 + var8.wid / 1.75) * 24.0);
         this.roomTopPointY = Std.int((this.roomOffsetY + 1) * 24);
-        var var78: Float;
-        if (this.spr != null) {
-            var78 = this.spr.x;
-        } else {
-            var78 = (this.cx + this.xr) * 24.0;
-        }
+        var var78: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         this.tw_roomLeftPointX = Std.int(var78 - 15.0);
-        var var88: Float;
-        if (this.spr != null) {
-            var88 = this.spr.x;
-        } else {
-            var88 = (this.cx + this.xr) * 24.0;
-        }
+        var var88: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         this.tw_roomRightPointX = Std.int(var88 + 15.0);
-        var var98: Float;
-        if (this.spr != null) {
-            var98 = this.spr.y;
-        } else {
-            var98 = (this.cy + this.yr) * 24.0;
-        }
+        var var98: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         this.tw_roomTopLeftPointY = Std.int(var98 - this.hei);
-        var var108: Float;
-        if (this.spr != null) {
-            var108 = this.spr.y;
-        } else {
-            var108 = (this.cy + this.yr) * 24.0;
-        }
+        var var108: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         this.tw_roomTopRightPointY = Std.int(var108 - this.hei);
         var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.tw_roomLeftPointX;
@@ -3756,12 +3506,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function hoe(nbLoop: Int, speed: Float): Void {
-        var var3: Float;
-        if (this.looped) {
-            var3 = this.maxSpeed;
-        } else {
-            var3 = speed;
-        }
+        var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
         var aTarget2: Entity = this.aTarget;
@@ -3785,19 +3530,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.onCeiling) {
             var var27: Bool;
             if (this._level != null) {
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
+                var var17: LevelMap = (this._level == null ? null : this._level.map);
                 if (var17 != null) {
-                    var var81: LevelMap;
-                    if (this._level == null) {
-                        var81 = null;
-                    } else {
-                        var81 = this._level.map;
-                    }
+                    var var81: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var84: Int;
@@ -3808,12 +3543,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var81.wid || var84 < 0 || var84 >= var81.hei || var81.collisions[cx2 + var84 * var81.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var21: LevelMap;
-                        if (this._level == null) {
-                            var21 = null;
-                        } else {
-                            var21 = this._level.map;
-                        }
+                        var var21: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var21.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -3904,31 +3634,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.action = en.mob.boss.BossAction.Run;
             var anim: AnimManager = this.spr.get_anim();
-            var var201: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var201 = anim.stack[0].group;
-            } else {
-                var201 = null;
-            }
+            var var201: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (var201 != "run") {
                 this.spr.get_anim().play("run", null, null).loop(null);
             }
         }
         var var272: Bool;
         if (this._level != null) {
-            var var210: LevelMap;
-            if (this._level == null) {
-                var210 = null;
-            } else {
-                var210 = this._level.map;
-            }
+            var var210: LevelMap = (this._level == null ? null : this._level.map);
             if (var210 != null) {
-                var var213: LevelMap;
-                if (this._level == null) {
-                    var213 = null;
-                } else {
-                    var213 = this._level.map;
-                }
+                var var213: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
                 var var218: Int;
@@ -3939,12 +3654,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cx3 < 0 || cx3 >= var213.wid || var218 < 0 || var218 >= var213.hei || var213.collisions[cx3 + var218 * var213.wid] & 1 != 0) {
                     var yr3: Float;
                     yr3 = this.yr;
-                    var var238: LevelMap;
-                    if (this._level == null) {
-                        var238 = null;
-                    } else {
-                        var238 = this._level.map;
-                    }
+                    var var238: LevelMap = (this._level == null ? null : this._level.map);
                     var12 = var238.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr3 >= var12 && this.dy == 0.0) {
                         var272 = true;
@@ -3985,12 +3695,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var272 && this.aTarget != null && this.aTarget.life > 0 && !super.hasSkillCharging() && !this.isDashing && this.midRangeMax >= distC) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir2: Int = this.dir;
-            var var283: Int;
-            if (gameHero == null) {
-                var283 = this.dir;
-            } else {
-                var283 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var283: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 != var283 && !this.spawnCarn) {
                 var var300: Int;
                 var300 = (-this.dir >= 0 ? 1 : -1);
@@ -4028,12 +3733,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.interruptSkills();
         this.cancelCeilingWalk();
         var anim: AnimManager = this.spr.get_anim();
-        var var18: String;
-        if (!anim.destroyed && anim.stack.length > 0) {
-            var18 = anim.stack[0].group;
-        } else {
-            var18 = null;
-        }
+        var var18: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         if (var18 != "fall") {
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("fall", null, null).loop(null);
@@ -4194,22 +3894,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function jumpToCeiling(speed: Float): Void {
-        var var2: Float;
-        if (this.looped) {
-            var2 = this.maxSpeed;
-        } else {
-            var2 = speed;
-        }
+        var var2: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var2;
         var var50: Bool;
         if (!this.onCeiling) {
             var anim: AnimManager = this.spr.get_anim();
-            var var8: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var8 = anim.stack[0].group;
-            } else {
-                var8 = null;
-            }
+            var var8: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var50 = var8 != "jumpLoad";
         } else {
             var50 = false;
@@ -4219,19 +3909,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var31 = true;
         } else {
             if (this._level != null) {
-                var var19: LevelMap;
-                if (this._level == null) {
-                    var19 = null;
-                } else {
-                    var19 = this._level.map;
-                }
+                var var19: LevelMap = (this._level == null ? null : this._level.map);
                 if (var19 != null) {
-                    var var56: LevelMap;
-                    if (this._level == null) {
-                        var56 = null;
-                    } else {
-                        var56 = this._level.map;
-                    }
+                    var var56: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var60: Int;
@@ -4242,12 +3922,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var56.wid || var60 < 0 || var60 >= var56.hei || var56.collisions[cx2 + var60 * var56.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var22: LevelMap;
-                        if (this._level == null) {
-                            var22 = null;
-                        } else {
-                            var22 = this._level.map;
-                        }
+                        var var22: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var22.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -4336,12 +4011,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function wateringCan(nbLoop: Int, speed: Float): Void {
-        var var3: Float;
-        if (this.looped) {
-            var3 = this.maxSpeed;
-        } else {
-            var3 = speed;
-        }
+        var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("wateringCan");
@@ -4364,12 +4034,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd5._setF(2053111808, 0.5 * this.cd.baseFps, false);
             }
             var anim: AnimManager = this.spr.get_anim();
-            var var190: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var190 = anim.stack[0].group;
-            } else {
-                var190 = null;
-            }
+            var var190: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (var190 != super.getOldSkillInfos("wateringCan").execAnim) {
                 this.spr.get_anim().play(super.getOldSkillInfos("wateringCan").execAnim, null, null).loop(null);
             }
@@ -4384,12 +4049,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     fx2 = this._level.fx;
                     var var327: Float;
                     var327 = this.cx + this.xr;
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     fx2.mushSpores(var327 * 24.0, (var40.getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
                     var oldSkill: OldSkill;
                     oldSkill = super.getOldSkill("wateringCan");
@@ -4458,30 +4118,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function pitchFork(nbLoop: Int, speed: Float): Void {
-        var var3: Float;
-        if (this.looped) {
-            var3 = this.maxSpeed;
-        } else {
-            var3 = speed;
-        }
+        var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
         var var21: Bool;
         if (this.onCeiling) {
             if (this._level != null) {
-                var var8: LevelMap;
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
+                var var8: LevelMap = (this._level == null ? null : this._level.map);
                 if (var8 != null) {
-                    var var56: LevelMap;
-                    if (this._level == null) {
-                        var56 = null;
-                    } else {
-                        var56 = this._level.map;
-                    }
+                    var var56: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var58: Int;
@@ -4492,12 +4137,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var56.wid || var58 < 0 || var58 >= var56.hei || var56.collisions[cx2 + var58 * var56.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var12: LevelMap;
-                        if (this._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = this._level.map;
-                        }
+                        var var12: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -4548,22 +4188,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.onCeilingPitchFork && !this.cd.fastCheck.exists(2027945984) && this.aTarget != null) {
             var anim: AnimManager = this.spr.get_anim();
-            var var37: String;
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var37 = anim.stack[0].group;
-            } else {
-                var37 = null;
-            }
+            var var37: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             var var150: Bool;
             if (var37 != "loadAtkPitchfork") {
                 var anim2: AnimManager;
                 anim2 = this.spr.get_anim();
-                var var148: String;
-                if (!anim2.destroyed && anim2.stack.length > 0) {
-                    var148 = anim2.stack[0].group;
-                } else {
-                    var148 = null;
-                }
+                var var148: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
                 var150 = var148 != "atkPitchforkRemoval";
             } else {
                 var150 = false;
@@ -4670,19 +4300,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var21: Bool;
         if (this.nbSickle >= nbLoop) {
             if (this._level != null) {
-                var var7: LevelMap;
-                if (this._level == null) {
-                    var7 = null;
-                } else {
-                    var7 = this._level.map;
-                }
+                var var7: LevelMap = (this._level == null ? null : this._level.map);
                 if (var7 != null) {
-                    var var62: LevelMap;
-                    if (this._level == null) {
-                        var62 = null;
-                    } else {
-                        var62 = this._level.map;
-                    }
+                    var var62: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var65: Int;
@@ -4693,12 +4313,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var62.wid || var65 < 0 || var65 >= var62.hei || var62.collisions[cx2 + var65 * var62.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
+                        var var11: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -4745,12 +4360,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.nextStep(false);
             return;
         }
-        var var109: Float;
-        if (this.looped) {
-            var109 = this.maxSpeed;
-        } else {
-            var109 = speed;
-        }
+        var var109: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var109;
         this.currentNbLoop = nbLoop;
         if (this.isBuried) {
@@ -4788,19 +4398,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.action = en.mob.boss.BossAction.Sickles;
             var var34: Bool;
             if (this._level != null) {
-                var var158: LevelMap;
-                if (this._level == null) {
-                    var158 = null;
-                } else {
-                    var158 = this._level.map;
-                }
+                var var158: LevelMap = (this._level == null ? null : this._level.map);
                 if (var158 != null) {
-                    var var161: LevelMap;
-                    if (this._level == null) {
-                        var161 = null;
-                    } else {
-                        var161 = this._level.map;
-                    }
+                    var var161: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var166: Int;
@@ -4811,12 +4411,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx3 < 0 || cx3 >= var161.wid || var166 < 0 || var166 >= var161.hei || var161.collisions[cx3 + var166 * var161.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var186: LevelMap;
-                        if (this._level == null) {
-                            var186 = null;
-                        } else {
-                            var186 = this._level.map;
-                        }
+                        var var186: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr2: Float;
                         groundYr2 = var186.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr2 && this.dy == 0.0) {
@@ -4859,12 +4454,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (var34) {
                 var anim: AnimManager;
                 anim = this.spr.get_anim();
-                var var37: String;
-                if (!anim.destroyed && anim.stack.length > 0) {
-                    var37 = anim.stack[0].group;
-                } else {
-                    var37 = null;
-                }
+                var var37: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
                 var224 = var37 != "run";
             } else {
                 var224 = false;
@@ -4875,19 +4465,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var var46: Bool;
                 if (this._level != null) {
-                    var var235: LevelMap;
-                    if (this._level == null) {
-                        var235 = null;
-                    } else {
-                        var235 = this._level.map;
-                    }
+                    var var235: LevelMap = (this._level == null ? null : this._level.map);
                     if (var235 != null) {
-                        var var238: LevelMap;
-                        if (this._level == null) {
-                            var238 = null;
-                        } else {
-                            var238 = this._level.map;
-                        }
+                        var var238: LevelMap = (this._level == null ? null : this._level.map);
                         var cx4: Int;
                         cx4 = this.cx;
                         var var243: Int;
@@ -4898,12 +4478,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cx4 < 0 || cx4 >= var238.wid || var243 < 0 || var243 >= var238.hei || var238.collisions[cx4 + var243 * var238.wid] & 1 != 0) {
                             var yr4: Float;
                             yr4 = this.yr;
-                            var var263: LevelMap;
-                            if (this._level == null) {
-                                var263 = null;
-                            } else {
-                                var263 = this._level.map;
-                            }
+                            var var263: LevelMap = (this._level == null ? null : this._level.map);
                             var groundYr3: Float;
                             groundYr3 = var263.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr4 >= groundYr3 && this.dy == 0.0) {
@@ -4946,12 +4521,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var46 == false) {
                     var anim2: AnimManager;
                     anim2 = this.spr.get_anim();
-                    var var306: String;
-                    if (!anim2.destroyed && anim2.stack.length > 0) {
-                        var306 = anim2.stack[0].group;
-                    } else {
-                        var306 = null;
-                    }
+                    var var306: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
                     var308 = var306 != "fall";
                 } else {
                     var308 = false;
@@ -4963,19 +4533,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var378: Bool;
             if (this._level != null) {
-                var var319: LevelMap;
-                if (this._level == null) {
-                    var319 = null;
-                } else {
-                    var319 = this._level.map;
-                }
+                var var319: LevelMap = (this._level == null ? null : this._level.map);
                 if (var319 != null) {
-                    var var322: LevelMap;
-                    if (this._level == null) {
-                        var322 = null;
-                    } else {
-                        var322 = this._level.map;
-                    }
+                    var var322: LevelMap = (this._level == null ? null : this._level.map);
                     var cx5: Int;
                     cx5 = this.cx;
                     var var327: Int;
@@ -4986,12 +4546,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx5 < 0 || cx5 >= var322.wid || var327 < 0 || var327 >= var322.hei || var322.collisions[cx5 + var327 * var322.wid] & 1 != 0) {
                         var yr5: Float;
                         yr5 = this.yr;
-                        var var347: LevelMap;
-                        if (this._level == null) {
-                            var347 = null;
-                        } else {
-                            var347 = this._level.map;
-                        }
+                        var var347: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr4: Float;
                         groundYr4 = var347.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr5 >= groundYr4 && this.dy == 0.0) {
@@ -5061,12 +4616,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var anim3: AnimManager;
                 anim3 = this.spr.get_anim();
-                var var425: String;
-                if (!anim3.destroyed && anim3.stack.length > 0) {
-                    var425 = anim3.stack[0].group;
-                } else {
-                    var425 = null;
-                }
+                var var425: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
                 if (var425 == "jumpLoad" && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
@@ -5124,19 +4674,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var var555: Bool;
                 if (this._level != null) {
-                    var var494: LevelMap;
-                    if (this._level == null) {
-                        var494 = null;
-                    } else {
-                        var494 = this._level.map;
-                    }
+                    var var494: LevelMap = (this._level == null ? null : this._level.map);
                     if (var494 != null) {
-                        var var497: LevelMap;
-                        if (this._level == null) {
-                            var497 = null;
-                        } else {
-                            var497 = this._level.map;
-                        }
+                        var var497: LevelMap = (this._level == null ? null : this._level.map);
                         var cx6: Int;
                         cx6 = this.cx;
                         var var502: Int;
@@ -5147,12 +4687,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (cx6 < 0 || cx6 >= var497.wid || var502 < 0 || var502 >= var497.hei || var497.collisions[cx6 + var502 * var497.wid] & 1 != 0) {
                             var yr6: Float;
                             yr6 = this.yr;
-                            var var522: LevelMap;
-                            if (this._level == null) {
-                                var522 = null;
-                            } else {
-                                var522 = this._level.map;
-                            }
+                            var var522: LevelMap = (this._level == null ? null : this._level.map);
                             var49 = var522.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr6 >= var49 && this.dy == 0.0) {
                                 var555 = true;
@@ -5410,62 +4945,32 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var ox: Int = 3;
         var fx2: Fx = this._level.fx;
         var var81: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var25: LevelMap;
-        if (this._level == null) {
-            var25 = null;
-        } else {
-            var25 = this._level.map;
-        }
+        var var25: LevelMap = (this._level == null ? null : this._level.map);
         fx2.diveAttack(var81, var25.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 2;
         var fx3: Fx = this._level.fx;
         var var103: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var105: LevelMap;
-        if (this._level == null) {
-            var105 = null;
-        } else {
-            var105 = this._level.map;
-        }
+        var var105: LevelMap = (this._level == null ? null : this._level.map);
         fx3.diveAttack(var103, var105.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 1;
         var fx4: Fx = this._level.fx;
         var var126: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var128: LevelMap;
-        if (this._level == null) {
-            var128 = null;
-        } else {
-            var128 = this._level.map;
-        }
+        var var128: LevelMap = (this._level == null ? null : this._level.map);
         fx4.diveAttack(var126, var128.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 0;
         var fx5: Fx = this._level.fx;
         var var149: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var151: LevelMap;
-        if (this._level == null) {
-            var151 = null;
-        } else {
-            var151 = this._level.map;
-        }
+        var var151: LevelMap = (this._level == null ? null : this._level.map);
         fx5.diveAttack(var149, var151.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -1;
         var fx6: Fx = this._level.fx;
         var var172: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var174: LevelMap;
-        if (this._level == null) {
-            var174 = null;
-        } else {
-            var174 = this._level.map;
-        }
+        var var174: LevelMap = (this._level == null ? null : this._level.map);
         fx6.diveAttack(var172, var174.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -2;
         var fx7: Fx = this._level.fx;
         var var195: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var197: LevelMap;
-        if (this._level == null) {
-            var197 = null;
-        } else {
-            var197 = this._level.map;
-        }
+        var var197: LevelMap = (this._level == null ? null : this._level.map);
         fx7.diveAttack(var195, var197.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
     }
 
@@ -5477,31 +4982,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function sporeAtk(nbLoop: Int, speed: Float): Void {
-        var var3: Float;
-        if (this.looped) {
-            var3 = this.maxSpeed;
-        } else {
-            var3 = speed;
-        }
+        var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
         var var95: Bool;
         if (!this.onCeiling) {
             var var21: Bool;
             if (this._level != null) {
-                var var8: LevelMap;
-                if (this._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = this._level.map;
-                }
+                var var8: LevelMap = (this._level == null ? null : this._level.map);
                 if (var8 != null) {
-                    var var51: LevelMap;
-                    if (this._level == null) {
-                        var51 = null;
-                    } else {
-                        var51 = this._level.map;
-                    }
+                    var var51: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var53: Int;
@@ -5512,12 +5002,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var51.wid || var53 < 0 || var53 >= var51.hei || var51.collisions[cx2 + var53 * var51.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var12: LevelMap;
-                        if (this._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = this._level.map;
-                        }
+                        var var12: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -5570,19 +5055,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var163: Bool;
         if (!this.isBuried && !this.cd.fastCheck.exists(2015363072)) {
             if (this._level != null) {
-                var var103: LevelMap;
-                if (this._level == null) {
-                    var103 = null;
-                } else {
-                    var103 = this._level.map;
-                }
+                var var103: LevelMap = (this._level == null ? null : this._level.map);
                 if (var103 != null) {
-                    var var106: LevelMap;
-                    if (this._level == null) {
-                        var106 = null;
-                    } else {
-                        var106 = this._level.map;
-                    }
+                    var var106: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var111: Int;
@@ -5593,12 +5068,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx3 < 0 || cx3 >= var106.wid || var111 < 0 || var111 >= var106.hei || var106.collisions[cx3 + var111 * var106.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var131: LevelMap;
-                        if (this._level == null) {
-                            var131 = null;
-                        } else {
-                            var131 = this._level.map;
-                        }
+                        var var131: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr2: Float;
                         groundYr2 = var131.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr2 && this.dy == 0.0) {
@@ -5694,12 +5164,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function shovel(nbLoop: Int, speed: Float): Void {
-        var var3: Float;
-        if (this.looped) {
-            var3 = this.maxSpeed;
-        } else {
-            var3 = speed;
-        }
+        var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
         if (!this.isBuried && !this.cd.fastCheck.exists(2034237440) && !this.cd.fastCheck.exists(1994391552) && this.action != en.mob.boss.BossAction.ShovelAtk && this.action != en.mob.boss.BossAction.ShovelUp && this.action != en.mob.boss.BossAction.ShovelAppear) {
@@ -5719,12 +5184,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 audioTmp16.playEventAt((cast loaderTmp16.loadCache("sfx/enm/enm_gardener_burry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
-            var var188: Float;
-            if (get4 == null) {
-                var188 = 0.0;
-            } else {
-                var188 = get4.frames;
-            }
+            var var188: Float = (get4 == null ? 0.0 : get4.frames);
             if (var188 / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
                 var var42: en.mob.boss.gardener.Mushroom;
                 var42 = this.mushes[0];
@@ -5738,12 +5198,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
-            var var277: Float;
-            if (get6 == null) {
-                var277 = 0.0;
-            } else {
-                var277 = get6.frames;
-            }
+            var var277: Float = (get6 == null ? 0.0 : get6.frames);
             if (var277 / this.cd.baseFps < 0.3 / this.currentSpeed) {
                 this.isBuried = true;
                 this.set_isHittable(false);
@@ -5955,12 +5410,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var6: pr.Level = this._level;
         var cx2: Int = this.cx;
         var roomFloorY2: Int = this.roomFloorY;
-        var var10: LevelMap;
-        if (this._level == null) {
-            var10 = null;
-        } else {
-            var10 = this._level.map;
-        }
+        var var10: LevelMap = (this._level == null ? null : this._level.map);
         var e: en.Mob = en.Mob.create(k, var6, cx2, roomFloorY2, var10.mobDmgTier);
         e.setAffectS(35, 99999.0);
         e.setAffectS(63, 3.0);
@@ -6004,19 +5454,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onDirectHitFromHero(a: tool.atk.AttackData): Void {
         var var20: Bool;
         if (this._level != null) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             if (var4 != null) {
-                var var26: LevelMap;
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
+                var var26: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var28: Int;
@@ -6027,12 +5467,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var10: LevelMap;
-                    if (this._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = this._level.map;
-                    }
+                    var var10: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -6346,19 +5781,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.ligamentsLeft1 == null && !this.onCeiling) {
             var var24: Bool;
             if (this._level != null) {
-                var var11: LevelMap;
-                if (this._level == null) {
-                    var11 = null;
-                } else {
-                    var11 = this._level.map;
-                }
+                var var11: LevelMap = (this._level == null ? null : this._level.map);
                 if (var11 != null) {
-                    var var58: LevelMap;
-                    if (this._level == null) {
-                        var58 = null;
-                    } else {
-                        var58 = this._level.map;
-                    }
+                    var var58: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var61: Int;
@@ -6369,12 +5794,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var15: LevelMap;
-                        if (this._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = this._level.map;
-                        }
+                        var var15: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
@@ -6443,12 +5863,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var117 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var147: Int;
-            if (gameHero2 == null) {
-                var147 = this.dir;
-            } else {
-                var147 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var147: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var34 = 1.0 + Math.random() * 0.19999999999999996;
             var var159: Float = var147 * var34;
             var34 = 0.2 + Math.random() * 0.3;
@@ -6460,19 +5875,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             gc.cm.__beginNewQueue();
             var var231: Bool;
             if (this._level != null) {
-                var var169: LevelMap;
-                if (this._level == null) {
-                    var169 = null;
-                } else {
-                    var169 = this._level.map;
-                }
+                var var169: LevelMap = (this._level == null ? null : this._level.map);
                 if (var169 != null) {
-                    var var172: LevelMap;
-                    if (this._level == null) {
-                        var172 = null;
-                    } else {
-                        var172 = this._level.map;
-                    }
+                    var var172: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var177: Int;
@@ -6483,12 +5888,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var197: LevelMap;
-                        if (this._level == null) {
-                            var197 = null;
-                        } else {
-                            var197 = this._level.map;
-                        }
+                        var var197: LevelMap = (this._level == null ? null : this._level.map);
                         var34 = var197.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= var34 && this.dy == 0.0) {
                             var231 = true;
@@ -6530,12 +5930,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!var231) {
                 var anim: AnimManager;
                 anim = this.spr.get_anim();
-                var var45: String;
-                if (!anim.destroyed && anim.stack.length > 0) {
-                    var45 = anim.stack[0].group;
-                } else {
-                    var45 = null;
-                }
+                var var45: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
                 var238 = var45 != "fall";
             } else {
                 var238 = false;
@@ -6545,12 +5940,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 var anim2: AnimManager;
                 anim2 = this.spr.get_anim();
-                var var254: String;
-                if (!anim2.destroyed && anim2.stack.length > 0) {
-                    var254 = anim2.stack[0].group;
-                } else {
-                    var254 = null;
-                }
+                var var254: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
                 if (var254 != "death") {
                     gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
                 }

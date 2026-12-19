@@ -44,12 +44,7 @@ class LevelTransition extends GameCinematic {
         pr.Game.ME.controller.manualLock = true;
         if (pr.Game.ME.curLevel != null) {
             pr.Game.ME.curLevel.pause();
-            var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; };
-            if (noLoadingData) {
-                dispData = null;
-            } else {
-                dispData = { level: mainId, gameTimeS: pr.Game.ME.data.gameTimeS, bossRuneActivated: pr.Game.ME.user.br_numActivated() };
-            }
+            var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (noLoadingData ? null : { level: mainId, gameTimeS: pr.Game.ME.data.gameTimeS, bossRuneActivated: pr.Game.ME.user.br_numActivated() });
             if (mainId != null && mainId != "PrisonStart" && pr.Game.ME.curLevel.map.id == "PrisonStart") {
                 this.giveGentlemanAchievement = true;
                 for (door in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 30924) : Array<en.inter.Door>)) {
@@ -240,15 +235,10 @@ class LevelTransition extends GameCinematic {
         this.topBar.set_visible(this.bottomBar.set_visible(true));
     }, 0, null);
                 this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.bars;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseOut, 400.0);
@@ -282,15 +272,10 @@ class LevelTransition extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero1.gravity;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (hero) -> hero1.gravity = cast(hero, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TLoop, cast 750);
@@ -298,15 +283,10 @@ class LevelTransition extends GameCinematic {
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero1.dx;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, cast 0, 0.35, TType.TEase, cast 500);
@@ -318,15 +298,10 @@ class LevelTransition extends GameCinematic {
         }, 500, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> hero1.dx;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, 0.35, 0.0, TType.TEase, cast 1500);

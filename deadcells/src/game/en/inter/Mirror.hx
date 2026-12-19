@@ -101,12 +101,7 @@ class Mirror extends en.Interactive {
         }
         if (this.mobSprite != null) {
             var get4: LibGroup = Assets.gameElements.groups.get("miroir_a");
-            var var24: FrameData;
-            if (get4 == null) {
-                var24 = null;
-            } else {
-                var24 = get4.frames[0];
-            }
+            var var24: FrameData = (get4 == null ? null : get4.frames[0]);
             this.fdAlpha = var24;
             this.fdSprite = this.mobSprite.frameData;
             var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -132,12 +127,7 @@ class Mirror extends en.Interactive {
                 tw2 = this.tw;
                 var var39: (Void -> Dynamic);
                 var39 = () -> this.mobSprite.alpha;
-                var var40: (Void -> Float);
-                if (var39 == null) {
-                    var40 = null;
-                } else {
-                    var40 = () -> cast(var39(), Float);
-                }
+                var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
                 var var41: ((Dynamic) -> Void);
                 var41 = (_setV) -> this.mobSprite.alpha = cast(_setV, Float);
                 var var42: ((Float) -> Void);
@@ -294,20 +284,10 @@ class Mirror extends en.Interactive {
         super.postUpdate();
         var mirrorOff2: HSprite = this.mirrorOff;
         mirrorOff2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
+        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         mirrorOff2.x = var4;
         mirrorOff2.posChanged = true;
-        var var33: Float;
-        if (this.spr != null) {
-            var33 = this.spr.y;
-        } else {
-            var33 = (this.cy + this.yr) * 24.0;
-        }
+        var var33: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         mirrorOff2.y = var33;
         if (this.mobSprite != null) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 60.0) * 3.0;

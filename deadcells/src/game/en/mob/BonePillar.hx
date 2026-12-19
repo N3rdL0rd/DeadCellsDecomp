@@ -81,13 +81,8 @@ class BonePillar extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var animStr: String;
         var atkDir2: Int = this.atkDir;
-        if (atkDir2 == this.dir) {
-            animStr = inf.execAnim;
-        } else {
-            animStr = StringTools.replace(inf.execAnim, "Right", "Left");
-        }
+        var animStr: String = (atkDir2 == this.dir ? inf.execAnim : StringTools.replace(inf.execAnim, "Right", "Left"));
         var play2: AnimManager = this.spr.get_anim().play(animStr, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
@@ -136,26 +131,11 @@ class BonePillar extends en.Mob {
         fCd._setF(var20, f.cd.baseFps, false);
     };
         var atkDir2: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var ang: Float;
-        if (atkDir2 == 1) {
-            ang = 0.0;
-        } else {
-            ang = Math.PI;
-        }
+        var ang: Float = (atkDir2 == 1 ? 0.0 : Math.PI);
         var atkDir3: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var startX: Float;
-        if (atkDir3 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir) {
-            startX = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootX();
-        } else {
-            startX = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootX();
-        }
+        var startX: Float = (atkDir3 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir ? (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootX() : (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootX());
         var atkDir4: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var startY: Float;
-        if (atkDir4 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir) {
-            startY = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootY();
-        } else {
-            startY = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootY();
-        }
+        var startY: Float = (atkDir4 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir ? (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootY() : (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootY());
         var b: en.bu.FireBall = new en.bu.FireBall((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }), a, ang, 0.5);
         b.init();
         b.initOrigin(startX, startY);

@@ -37,12 +37,7 @@ class SuspendedCage extends en.deco.Pendulum {
             if (bottomName2 == null || 0 < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + bottomName2;
             }
-            var var45: LibGroup;
-            if (bottomName2 == null) {
-                var45 = slib2.currentGroup;
-            } else {
-                var45 = slib2.groups.get(bottomName2);
-            }
+            var var45: LibGroup = (bottomName2 == null ? slib2.currentGroup : slib2.groups.get(bottomName2));
             dcFrame = (null == null ? Std.random : null)(var45.frames.length);
         } else {
             dcFrame = this.forcedFrame;
@@ -63,12 +58,7 @@ class SuspendedCage extends en.deco.Pendulum {
             }
         }
         if (var60) {
-            var var191: Null<Int>;
-            if (dcFrame == null) {
-                var191 = 0;
-            } else {
-                var191 = dcFrame;
-            }
+            var var191: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191, null);
             if (null != null) {
                 null.addChild(hSprite);
@@ -83,12 +73,7 @@ class SuspendedCage extends en.deco.Pendulum {
             }
             this.dc = hSprite;
         } else {
-            var var192: Null<Int>;
-            if (dcFrame == null) {
-                var192 = 0;
-            } else {
-                var192 = dcFrame;
-            }
+            var var192: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192, null);
             if (null != null) {
                 null.addChild(hSprite2);
@@ -135,18 +120,8 @@ class SuspendedCage extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.SuspendedCage.tingleSounds[Std.random(en.deco.SuspendedCage.tingleSounds.length)];
-            var var29: Float;
-            if (this.spr != null) {
-                var29 = this.spr.x;
-            } else {
-                var29 = (this.cx + this.xr) * 24.0;
-            }
-            var var68: Float;
-            if (this.spr != null) {
-                var68 = this.spr.y;
-            } else {
-                var68 = (this.cy + this.yr) * 24.0;
-            }
+            var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var var68: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             lAudio2.playEventAt(var59, var29, var68, null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(832569344, 0.2 * this.cd.baseFps, false);

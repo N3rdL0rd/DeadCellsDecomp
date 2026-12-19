@@ -955,12 +955,7 @@ class SmokeBomb extends Power {
                     if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var66 = false;
                     } else {
-                        var var59: LevelMap;
-                        if (owner12._level == null) {
-                            var59 = null;
-                        } else {
-                            var59 = owner12._level.map;
-                        }
+                        var var59: LevelMap = (owner12._level == null ? null : owner12._level.map);
                         var e1Cx16: Int;
                         e1Cx16 = e1.cx;
                         var e1Cy16: Int;
@@ -1031,12 +1026,7 @@ class SmokeBomb extends Power {
                             var74 = var924;
                             var var75: Int;
                             var75 = var937;
-                            var var940: LevelMap;
-                            if (owner12._level == null) {
-                                var940 = null;
-                            } else {
-                                var940 = owner12._level.map;
-                            }
+                            var var940: LevelMap = (owner12._level == null ? null : owner12._level.map);
                             var var68: LevelMap;
                             var var978: Array<Int>;
                             var var979: Int;
@@ -1118,12 +1108,7 @@ class SmokeBomb extends Power {
                             }
                             var var83: Bool;
                             if (!var81) {
-                                var var1026: LevelMap;
-                                if (owner12._level == null) {
-                                    var1026 = null;
-                                } else {
-                                    var1026 = owner12._level.map;
-                                }
+                                var var1026: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                 var var1028: Int;
                                 var1028 = cast(null, Int);
                                 var wid7: Int;
@@ -1138,12 +1123,7 @@ class SmokeBomb extends Power {
                                     var var84: SpotFlags;
                                     var84 = var1026.fastSpots[var1031];
                                     if (var84 != null) {
-                                        var var1039: Int;
-                                        if (var1028 > 31) {
-                                            var1039 = var84.high;
-                                        } else {
-                                            var1039 = var84.low;
-                                        }
+                                        var var1039: Int = (var1028 > 31 ? var84.high : var84.low);
                                         var83 = var1039 & 1 << var1028 != 0;
                                     } else {
                                         var83 = false;
@@ -1154,12 +1134,7 @@ class SmokeBomb extends Power {
                             }
                             var var1155: Bool;
                             if (var83) {
-                                var var1045: LevelMap;
-                                if (owner12._level == null) {
-                                    var1045 = null;
-                                } else {
-                                    var1045 = owner12._level.map;
-                                }
+                                var var1045: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                 var var79: LevelMap;
                                 var var1086: Array<Int>;
                                 var var1087: Int;
@@ -1241,12 +1216,7 @@ class SmokeBomb extends Power {
                                 }
                                 var var86: Bool;
                                 if (!var85) {
-                                    var var1136: LevelMap;
-                                    if (owner12._level == null) {
-                                        var1136 = null;
-                                    } else {
-                                        var1136 = owner12._level.map;
-                                    }
+                                    var var1136: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                     var var1138: Int;
                                     var1138 = cast(null, Int);
                                     var wid10: Int;
@@ -1261,12 +1231,7 @@ class SmokeBomb extends Power {
                                         var var1146: SpotFlags;
                                         var1146 = var1136.fastSpots[var1141];
                                         if (var1146 != null) {
-                                            var var1150: Int;
-                                            if (var1138 > 31) {
-                                                var1150 = var1146.high;
-                                            } else {
-                                                var1150 = var1146.low;
-                                            }
+                                            var var1150: Int = (var1138 > 31 ? var1146.high : var1146.low);
                                             var86 = var1150 & 1 << var1138 != 0;
                                         } else {
                                             var86 = false;
@@ -1326,12 +1291,7 @@ class SmokeBomb extends Power {
                                     var var93: Int;
                                     var93 = var74 + 1;
                                     for (var1176 in var938...var93) {
-                                        var var1178: LevelMap;
-                                        if (owner12._level == null) {
-                                            var1178 = null;
-                                        } else {
-                                            var1178 = owner12._level.map;
-                                        }
+                                        var var1178: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                         var var1211: LevelMap;
                                         var var1217: Array<Int>;
                                         var var1218: Int;
@@ -1413,12 +1373,7 @@ class SmokeBomb extends Power {
                                         }
                                         var var101: Bool;
                                         if (!var99) {
-                                            var var1265: LevelMap;
-                                            if (owner12._level == null) {
-                                                var1265 = null;
-                                            } else {
-                                                var1265 = owner12._level.map;
-                                            }
+                                            var var1265: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                             var var1267: Int;
                                             var1267 = cast(null, Int);
                                             var wid12: Int;
@@ -1433,12 +1388,7 @@ class SmokeBomb extends Power {
                                                 var var1275: SpotFlags;
                                                 var1275 = var1265.fastSpots[var1270];
                                                 if (var1275 != null) {
-                                                    var var1279: Int;
-                                                    if (var1267 > 31) {
-                                                        var1279 = var1275.high;
-                                                    } else {
-                                                        var1279 = var1275.low;
-                                                    }
+                                                    var var1279: Int = (var1267 > 31 ? var1275.high : var1275.low);
                                                     var101 = var1279 & 1 << var1267 != 0;
                                                 } else {
                                                     var101 = false;
@@ -1463,12 +1413,7 @@ class SmokeBomb extends Power {
                                     var var1291: Int;
                                     var1291 = var74 + 1;
                                     for (var1292 in var938...var1291) {
-                                        var var1294: LevelMap;
-                                        if (owner12._level == null) {
-                                            var1294 = null;
-                                        } else {
-                                            var1294 = owner12._level.map;
-                                        }
+                                        var var1294: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                         var var1330: LevelMap;
                                         var var1336: Array<Int>;
                                         var var1337: Int;
@@ -1550,12 +1495,7 @@ class SmokeBomb extends Power {
                                         }
                                         var var1395: Bool;
                                         if (!var1385) {
-                                            var var1387: LevelMap;
-                                            if (owner12._level == null) {
-                                                var1387 = null;
-                                            } else {
-                                                var1387 = owner12._level.map;
-                                            }
+                                            var var1387: LevelMap = (owner12._level == null ? null : owner12._level.map);
                                             var var1389: Int;
                                             var1389 = cast(null, Int);
                                             var wid15: Int;
@@ -1570,12 +1510,7 @@ class SmokeBomb extends Power {
                                                 var var1398: SpotFlags;
                                                 var1398 = var1387.fastSpots[var1392];
                                                 if (var1398 != null) {
-                                                    var var1402: Int;
-                                                    if (var1389 > 31) {
-                                                        var1402 = var1398.high;
-                                                    } else {
-                                                        var1402 = var1398.low;
-                                                    }
+                                                    var var1402: Int = (var1389 > 31 ? var1398.high : var1398.low);
                                                     var1395 = var1402 & 1 << var1389 != 0;
                                                 } else {
                                                     var1395 = false;
@@ -1608,12 +1543,7 @@ class SmokeBomb extends Power {
                             var1414 = var924;
                             var var1415: Int;
                             var1415 = var937;
-                            var var102: ((Int, Int) -> Bool);
-                            if (false) {
-                                var102 = owner12.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var102 = owner12.isPositionEmpty;
-                            }
+                            var var102: ((Int, Int) -> Bool) = (false ? owner12.isPositionEmptyWithoutOneWay : owner12.isPositionEmpty);
                             if (var102(var902, var915) && var102(var924, var937)) {
                                 var var1419: Int;
                                 var1419 = var937 - var915;

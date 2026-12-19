@@ -30,24 +30,14 @@ class RichterCastle extends DookuCastle {
         var lmap2: LevelMap = this.lmap;
         var var6: Int = Std.int(px / 24.0);
         var var45: Int = Std.int(py / 24.0) - 1;
-        var var52: Int;
-        if (var6 >= 0 && var6 < lmap2.wid && var45 >= 0 && var45 < lmap2.hei) {
-            var52 = lmap2.decoGrid[var6 + var45 * lmap2.wid];
-        } else {
-            var52 = 0;
-        }
+        var var52: Int = (var6 >= 0 && var6 < lmap2.wid && var45 >= 0 && var45 < lmap2.hei ? lmap2.decoGrid[var6 + var45 * lmap2.wid] : 0);
         if (var52 & 64 != 0) {
             return;
         }
         var lmap3: LevelMap = this.lmap;
         var var60: Int = Std.int(px / 24.0);
         var var65: Int = Std.int(py / 24.0) - 1;
-        var var73: Int;
-        if (var60 >= 0 && var60 < lmap3.wid && var65 >= 0 && var65 < lmap3.hei) {
-            var73 = lmap3.decoGrid[var60 + var65 * lmap3.wid];
-        } else {
-            var73 = 0;
-        }
+        var var73: Int = (var60 >= 0 && var60 < lmap3.wid && var65 >= 0 && var65 < lmap3.hei ? lmap3.decoGrid[var60 + var65 * lmap3.wid] : 0);
         if (var73 & 16384 != 0) {
             return;
         }
@@ -138,12 +128,7 @@ class RichterCastle extends DookuCastle {
                 }
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
-                var var109: Int;
-                if (mcx >= 0 && mcx < lmap3.wid && mcy >= 0 && mcy < lmap3.hei) {
-                    var109 = lmap3.decoGrid[mcx + mcy * lmap3.wid];
-                } else {
-                    var109 = 0;
-                }
+                var var109: Int = (mcx >= 0 && mcx < lmap3.wid && mcy >= 0 && mcy < lmap3.hei ? lmap3.decoGrid[mcx + mcy * lmap3.wid] : 0);
                 super.addAlcoves(z, var109 & 16 != 0);
             }
         }

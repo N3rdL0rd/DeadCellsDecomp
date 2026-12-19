@@ -58,12 +58,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.overrideBaseDamage(this.itemInf.props.power);
         var owner2: en.Hero = this.owner;
-        var var20: Int;
-        if (owner2 == null) {
-            var20 = snapped.dir;
-        } else {
-            var20 = ((owner2.cx + owner2.xr) * 24.0 < (snapped.cx + snapped.xr) * 24.0 ? -1 : 1);
-        }
+        var var20: Int = (owner2 == null ? snapped.dir : ((owner2.cx + owner2.xr) * 24.0 < (snapped.cx + snapped.xr) * 24.0 ? -1 : 1));
         snapped.bump(var20 * cast(this.itemInf.props.bump, Float), 0.0, null);
         var var44: Float = cast(this.itemInf.props.lock, Float) * snapped.getDiminishingFactor(40, 2, 8, null);
         snapped.setAffectS(8, var44);

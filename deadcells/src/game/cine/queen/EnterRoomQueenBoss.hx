@@ -33,21 +33,11 @@ class EnterRoomQueenBoss extends GameCinematic {
         var name: String = langT.get(queen6._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var74: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var74 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var74 = hxd.Window.getInstance().get_width();
-        }
+        var var74: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var81: Int = Std.int(var74 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var81;
-        var var87: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var87 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var87 = hxd.Window.getInstance().get_height();
-        }
+        var var87: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
         nameBossTxt.y = var87 * 0.18;
         nameBossTxt.alpha = 0.0;
@@ -93,12 +83,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (queen4._level == null) {
             var46 = null;
         } else {
-            var var47: LevelMap;
-            if (queen4._level == null) {
-                var47 = null;
-            } else {
-                var47 = queen4._level.map;
-            }
+            var var47: LevelMap = (queen4._level == null ? null : queen4._level.map);
             var46 = var47.getRoomAt(queen4.cx, queen4.cy);
         }
         var queenCineMarker: tool.CRect = var46.getMarkerRect("CustomEntity", "queenCine");
@@ -121,12 +106,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             pr.Game.ME.user.story.counters.set("queenMetKing", 1);
         } else {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
-            var var156: Null<Int>;
-            if (userStory2.counters.exists("queenMetNormal")) {
-                var156 = userStory2.counters.get("queenMetNormal");
-            } else {
-                var156 = 0;
-            }
+            var var156: Null<Int> = (userStory2.counters.exists("queenMetNormal") ? userStory2.counters.get("queenMetNormal") : 0);
             if (var156 == 1) {
                 dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1 || When seeing the queen again", null);
                 dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2", null);
@@ -262,15 +242,10 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 2000, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -304,15 +279,10 @@ class EnterRoomQueenBoss extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
@@ -448,15 +418,10 @@ class EnterRoomQueenBoss extends GameCinematic {
         }, 500, null);
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
@@ -482,15 +447,10 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
             this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);

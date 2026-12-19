@@ -20,12 +20,7 @@ class SimpleElevator extends en.inter.Elevator {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var21: Int;
-        if (this.cy == this.yTop) {
-            var21 = this.yBottom;
-        } else {
-            var21 = this.yTop;
-        }
+        var var21: Int = (this.cy == this.yTop ? this.yBottom : this.yTop);
         this.ty = (var21 + 1) * 24;
         this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
         if ((this.cy + this.yr) * 24.0 != this.ty) {

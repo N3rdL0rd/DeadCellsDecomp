@@ -87,12 +87,7 @@ class Katana extends tool.Cooldown.Weapon {
                 var120 = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
                 var ownerDir: Int;
                 ownerDir = this.owner.dir;
-                var var125: Float;
-                if (this.owner.dir == 1) {
-                    var125 = 0.0;
-                } else {
-                    var125 = Math.PI;
-                }
+                var var125: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
                 fx2.katanaZeroHitLine(var111, var120, ownerDir, var125);
             }
             this.nextIsChargeAtk = false;
@@ -194,22 +189,12 @@ class Katana extends tool.Cooldown.Weapon {
             if (this.owner.dir == 1) {
                 var mobsToHit2: Array<en.Mob>;
                 mobsToHit2 = cast this.mobsToHit;
-                var var73: ((Dynamic, Dynamic) -> Int);
-                if (__anon_36210 == null) {
-                    var73 = null;
-                } else {
-                    var73 = __anon_36210;
-                }
+                var var73: ((Dynamic, Dynamic) -> Int) = (__anon_36210 == null ? null : __anon_36210);
                 mobsToHit2.sort(var73);
             } else {
                 var mobsToHit3: Array<en.Mob>;
                 mobsToHit3 = cast this.mobsToHit;
-                var var341: ((Dynamic, Dynamic) -> Int);
-                if (__anon_36212 == null) {
-                    var341 = null;
-                } else {
-                    var341 = __anon_36212;
-                }
+                var var341: ((Dynamic, Dynamic) -> Int) = (__anon_36212 == null ? null : __anon_36212);
                 mobsToHit3.sort(var341);
             }
             this.katanaChargeF = 0;
@@ -320,12 +305,7 @@ class Katana extends tool.Cooldown.Weapon {
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var37 = false;
                 } else {
-                    var var35: LevelMap;
-                    if (owner7._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = owner7._level.map;
-                    }
+                    var var35: LevelMap = (owner7._level == null ? null : owner7._level.map);
                     var e1Cx3: Int;
                     e1Cx3 = e1.cx;
                     var e1Cy: Int;
@@ -396,12 +376,7 @@ class Katana extends tool.Cooldown.Weapon {
                         var53 = var190;
                         var var54: Int;
                         var54 = var201;
-                        var var204: LevelMap;
-                        if (owner7._level == null) {
-                            var204 = null;
-                        } else {
-                            var204 = owner7._level.map;
-                        }
+                        var var204: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var var40: LevelMap;
                         var var60: Bool;
                         if (var170 >= 0 && var170 < var204.wid && var181 >= 0 && var181 < var204.hei) {
@@ -471,12 +446,7 @@ class Katana extends tool.Cooldown.Weapon {
                         }
                         var var63: Bool;
                         if (!var60) {
-                            var var290: LevelMap;
-                            if (owner7._level == null) {
-                                var290 = null;
-                            } else {
-                                var290 = owner7._level.map;
-                            }
+                            var var290: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var292: Int;
                             var292 = cast(null, Int);
                             var wid6: Int;
@@ -491,12 +461,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 var var64: SpotFlags;
                                 var64 = var290.fastSpots[var295];
                                 if (var64 != null) {
-                                    var var300: Int;
-                                    if (var292 > 31) {
-                                        var300 = var64.high;
-                                    } else {
-                                        var300 = var64.low;
-                                    }
+                                    var var300: Int = (var292 > 31 ? var64.high : var64.low);
                                     var63 = var300 & 1 << var292 != 0;
                                 } else {
                                     var63 = false;
@@ -507,12 +472,7 @@ class Katana extends tool.Cooldown.Weapon {
                         }
                         var var416: Bool;
                         if (var63) {
-                            var var306: LevelMap;
-                            if (owner7._level == null) {
-                                var306 = null;
-                            } else {
-                                var306 = owner7._level.map;
-                            }
+                            var var306: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var var58: LevelMap;
                             var var67: Bool;
                             if (var190 >= 0 && var190 < var306.wid && var201 >= 0 && var201 < var306.hei) {
@@ -582,12 +542,7 @@ class Katana extends tool.Cooldown.Weapon {
                             }
                             var var68: Bool;
                             if (!var67) {
-                                var var397: LevelMap;
-                                if (owner7._level == null) {
-                                    var397 = null;
-                                } else {
-                                    var397 = owner7._level.map;
-                                }
+                                var var397: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                 var var399: Int;
                                 var399 = cast(null, Int);
                                 var wid9: Int;
@@ -602,12 +557,7 @@ class Katana extends tool.Cooldown.Weapon {
                                     var var407: SpotFlags;
                                     var407 = var397.fastSpots[var402];
                                     if (var407 != null) {
-                                        var var411: Int;
-                                        if (var399 > 31) {
-                                            var411 = var407.high;
-                                        } else {
-                                            var411 = var407.low;
-                                        }
+                                        var var411: Int = (var399 > 31 ? var407.high : var407.low);
                                         var68 = var411 & 1 << var399 != 0;
                                     } else {
                                         var68 = false;
@@ -667,12 +617,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 var var75: Int;
                                 var75 = var53 + 1;
                                 for (var437 in var202...var75) {
-                                    var var439: LevelMap;
-                                    if (owner7._level == null) {
-                                        var439 = null;
-                                    } else {
-                                        var439 = owner7._level.map;
-                                    }
+                                    var var439: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var472: LevelMap;
                                     var var81: Bool;
                                     if (var72 >= 0 && var72 < var439.wid && var437 >= 0 && var437 < var439.hei) {
@@ -742,12 +687,7 @@ class Katana extends tool.Cooldown.Weapon {
                                     }
                                     var var83: Bool;
                                     if (!var81) {
-                                        var var526: LevelMap;
-                                        if (owner7._level == null) {
-                                            var526 = null;
-                                        } else {
-                                            var526 = owner7._level.map;
-                                        }
+                                        var var526: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var528: Int;
                                         var528 = cast(null, Int);
                                         var wid11: Int;
@@ -762,12 +702,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             var var536: SpotFlags;
                                             var536 = var526.fastSpots[var531];
                                             if (var536 != null) {
-                                                var var540: Int;
-                                                if (var528 > 31) {
-                                                    var540 = var536.high;
-                                                } else {
-                                                    var540 = var536.low;
-                                                }
+                                                var var540: Int = (var528 > 31 ? var536.high : var536.low);
                                                 var83 = var540 & 1 << var528 != 0;
                                             } else {
                                                 var83 = false;
@@ -792,12 +727,7 @@ class Katana extends tool.Cooldown.Weapon {
                                 var var552: Int;
                                 var552 = var53 + 1;
                                 for (var553 in var202...var552) {
-                                    var var555: LevelMap;
-                                    if (owner7._level == null) {
-                                        var555 = null;
-                                    } else {
-                                        var555 = owner7._level.map;
-                                    }
+                                    var var555: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                     var var591: LevelMap;
                                     var var646: Bool;
                                     if (var553 >= 0 && var553 < var555.wid && var72 >= 0 && var72 < var555.hei) {
@@ -867,12 +797,7 @@ class Katana extends tool.Cooldown.Weapon {
                                     }
                                     var var656: Bool;
                                     if (!var646) {
-                                        var var648: LevelMap;
-                                        if (owner7._level == null) {
-                                            var648 = null;
-                                        } else {
-                                            var648 = owner7._level.map;
-                                        }
+                                        var var648: LevelMap = (owner7._level == null ? null : owner7._level.map);
                                         var var650: Int;
                                         var650 = cast(null, Int);
                                         var wid14: Int;
@@ -887,12 +812,7 @@ class Katana extends tool.Cooldown.Weapon {
                                             var var659: SpotFlags;
                                             var659 = var648.fastSpots[var653];
                                             if (var659 != null) {
-                                                var var663: Int;
-                                                if (var650 > 31) {
-                                                    var663 = var659.high;
-                                                } else {
-                                                    var663 = var659.low;
-                                                }
+                                                var var663: Int = (var650 > 31 ? var659.high : var659.low);
                                                 var656 = var663 & 1 << var650 != 0;
                                             } else {
                                                 var656 = false;
@@ -925,12 +845,7 @@ class Katana extends tool.Cooldown.Weapon {
                         var675 = var190;
                         var var676: Int;
                         var676 = var201;
-                        var var84: ((Int, Int) -> Bool);
-                        if (false) {
-                            var84 = owner7.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var84 = owner7.isPositionEmpty;
-                        }
+                        var var84: ((Int, Int) -> Bool) = (false ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
                         if (var84(var170, var181) && var84(var190, var201)) {
                             var var680: Int;
                             var680 = var201 - var181;
@@ -1238,12 +1153,7 @@ class Katana extends tool.Cooldown.Weapon {
             var var117: Float = (owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24;
             var var127: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
             var ownerDir: Int = this.owner.dir;
-            var var132: Float;
-            if (this.owner.dir == 1) {
-                var132 = 0.0;
-            } else {
-                var132 = Math.PI;
-            }
+            var var132: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
             fx2.katanaZeroHitLine(var117, var127, ownerDir, var132);
         }
     }
@@ -1267,64 +1177,24 @@ class Katana extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36210(a: en.Mob, b: en.Mob): Int {
-        var var2: Float;
-        if (a.spr != null) {
-            var2 = a.spr.x;
-        } else {
-            var2 = (a.cx + a.xr) * 24.0;
-        }
-        var var13: Float;
-        if (b.spr != null) {
-            var13 = b.spr.x;
-        } else {
-            var13 = (b.cx + b.xr) * 24.0;
-        }
+        var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+        var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
         if (var2 < var13) {
             return -1;
         }
-        var var21: Float;
-        if (a.spr != null) {
-            var21 = a.spr.x;
-        } else {
-            var21 = (a.cx + a.xr) * 24.0;
-        }
-        var var29: Float;
-        if (b.spr != null) {
-            var29 = b.spr.x;
-        } else {
-            var29 = (b.cx + b.xr) * 24.0;
-        }
+        var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+        var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
         return (var29 < var21 ? 1 : 0);
     }
 
     public static function __anon_36212(a: en.Mob, b: en.Mob): Int {
-        var var2: Float;
-        if (a.spr != null) {
-            var2 = a.spr.x;
-        } else {
-            var2 = (a.cx + a.xr) * 24.0;
-        }
-        var var13: Float;
-        if (b.spr != null) {
-            var13 = b.spr.x;
-        } else {
-            var13 = (b.cx + b.xr) * 24.0;
-        }
+        var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+        var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
         if (var13 < var2) {
             return -1;
         }
-        var var21: Float;
-        if (a.spr != null) {
-            var21 = a.spr.x;
-        } else {
-            var21 = (a.cx + a.xr) * 24.0;
-        }
-        var var29: Float;
-        if (b.spr != null) {
-            var29 = b.spr.x;
-        } else {
-            var29 = (b.cx + b.xr) * 24.0;
-        }
+        var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+        var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
         return (var21 < var29 ? 1 : 0);
     }
 }

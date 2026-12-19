@@ -421,12 +421,7 @@ class InventItem implements hxbit.Serializable {
         } else {
             var25 = false;
         }
-        var var85: Int;
-        if (var25 && !this.hasTag("ManualAmmoRefill")) {
-            var85 = this.getMaxAmmo();
-        } else {
-            var85 = 0;
-        }
+        var var85: Int = (var25 && !this.hasTag("ManualAmmoRefill") ? this.getMaxAmmo() : 0);
         var var29: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var29 = false;
@@ -521,12 +516,7 @@ class InventItem implements hxbit.Serializable {
             var31 = var85;
         }
         this.ammo = var31;
-        var var147: Int;
-        if (pr.Game.ME != null && pr.Game.ME.data != null) {
-            var147 = pr.Game.ME.data.getNextItemPermanentId();
-        } else {
-            var147 = -1;
-        }
+        var var147: Int = (pr.Game.ME != null && pr.Game.ME.data != null ? pr.Game.ME.data.getNextItemPermanentId() : -1);
         this.permanentId = var147;
     }
 
@@ -551,20 +541,10 @@ class InventItem implements hxbit.Serializable {
     }
 
     public function getAdjustedItemLevel(): Int {
-        var hero: en.Hero;
-        if (pr.Game.ME != null) {
-            hero = pr.Game.ME.hero;
-        } else {
-            hero = null;
-        }
+        var hero: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
         var isRichter: Bool = hero != null && Std.is(hero, en.hero.Richter);
         var var6: Int = this._itemLevel;
-        var var14: Int;
-        if (this.hasAffix("Legendary") && !isRichter) {
-            var14 = Std.int(cast 6);
-        } else {
-            var14 = this.getUpgradeLevel() * Std.int(cast 2);
-        }
+        var var14: Int = (this.hasAffix("Legendary") && !isRichter ? Std.int(cast 6) : this.getUpgradeLevel() * Std.int(cast 2));
         return var6 + var14;
     }
 
@@ -1178,18 +1158,8 @@ class InventItem implements hxbit.Serializable {
             return Std.int(cast 200);
         }
         var round: Int = Std.int(cast 10);
-        var var7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var7 = null;
-        } else {
-            var7 = Data.truelle.byId.get("ForgeRerollCost");
-        }
-        var var12: Array<Float>;
-        if (var7 == null) {
-            var12 = null;
-        } else {
-            var12 = var7.value0;
-        }
+        var var7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRerollCost"));
+        var var12: Array<Float> = (var7 == null ? null : var7.value0);
         var ratio: Float = var12[this.hasAffix("Legendary") ? 4 : this.getUpgradeLevel()];
         var var40: Int = 0;
         var affixesLength: Int = this.affixes.length;
@@ -1213,19 +1183,9 @@ class InventItem implements hxbit.Serializable {
         }
         var round: Int = Std.int(cast 10);
         var defaultPriceWithAffixes: Int = this.getDefaultPriceWithAffixes();
-        var var8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        if (Data.truelle == null) {
-            var8 = null;
-        } else {
-            var8 = Data.truelle.byId.get("ForgeRefineCost");
-        }
+        var var8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeRefineCost"));
         var var27: Float = defaultPriceWithAffixes;
-        var var14: Array<Float>;
-        if (var8 == null) {
-            var14 = null;
-        } else {
-            var14 = var8.value0;
-        }
+        var var14: Array<Float> = (var8 == null ? null : var8.value0);
         return Math.floor(var27 * var14[this.getUpgradeLevel()] / round) * round;
     }
 
@@ -1798,19 +1758,9 @@ class InventItem implements hxbit.Serializable {
         var commonPropsAmmo: Int = cast(this._itemData.commonProps.ammo, Int);
         var var115: Null<Int>;
         if (this.hasTag("LimitedAmmo") && !this.hasTag("NoAmmoPerk") && !this.hasTag("VeryFewAmmo")) {
-            var var21: en.Hero;
-            if (pr.Game.ME != null) {
-                var21 = pr.Game.ME.hero;
-            } else {
-                var21 = null;
-            }
+            var var21: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
             if (var21 != null) {
-                var var105: en.Hero;
-                if (pr.Game.ME != null) {
-                    var105 = pr.Game.ME.hero;
-                } else {
-                    var105 = null;
-                }
+                var var105: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
                 if (var105.inventory.hasItem("P_Ammo")) {
                     var115 = (cast Data.item.byId.get("P_Ammo") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.power;
                 } else {
@@ -1825,19 +1775,9 @@ class InventItem implements hxbit.Serializable {
         var var117: Int = commonPropsAmmo * cast(var115, Int);
         var var137: Int;
         if (this.hasTag("LimitedAmmo") && !this.hasTag("NoAmmoPerk") && this.hasTag("VeryFewAmmo")) {
-            var var128: en.Hero;
-            if (pr.Game.ME != null) {
-                var128 = pr.Game.ME.hero;
-            } else {
-                var128 = null;
-            }
+            var var128: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
             if (var128 != null) {
-                var var133: en.Hero;
-                if (pr.Game.ME != null) {
-                    var133 = pr.Game.ME.hero;
-                } else {
-                    var133 = null;
-                }
+                var var133: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
                 var137 = (var133.inventory.hasItem("P_Ammo") ? 1 : 0);
             } else {
                 var137 = 0;
@@ -1846,19 +1786,9 @@ class InventItem implements hxbit.Serializable {
             var137 = 0;
         }
         var var138: Int = var117 + var137;
-        var var147: Null<Int>;
-        if (this.hasAffix("ExtraAmmo")) {
-            var147 = (cast Data.affix.byId.get("ExtraAmmo") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power;
-        } else {
-            var147 = 0;
-        }
+        var var147: Null<Int> = (this.hasAffix("ExtraAmmo") ? (cast Data.affix.byId.get("ExtraAmmo") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power : 0);
         var var150: Int = var138 + cast(var147, Int);
-        var var161: Null<Int>;
-        if (this.hasAffix("ExtraAmmoFew")) {
-            var161 = (cast Data.affix.byId.get("ExtraAmmoFew") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power;
-        } else {
-            var161 = 0;
-        }
+        var var161: Null<Int> = (this.hasAffix("ExtraAmmoFew") ? (cast Data.affix.byId.get("ExtraAmmoFew") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power : 0);
         var var27: Float = var150 + cast(var161, Int);
         return Std.int((var27 > 0.0 ? var27 + 0.5 : (var27 < 0.0 ? var27 - 0.5 : 0.0)));
     }
@@ -3152,12 +3082,7 @@ Main.ME.user.itemMeta.getRecycleCount();
 
     public function isWrongHealingKind(): Bool {
         if (this.isHealing()) {
-            var var2: Options;
-            if (Main.ME == null) {
-                var2 = null;
-            } else {
-                var2 = Main.ME.options;
-            }
+            var var2: Options = (Main.ME == null ? null : Main.ME.options);
             if (var2 != null && Main.ME.options.get_foodKindEnum() != FoodKind.Random) {
                 var var11: String;
                 var var12: Bool;
@@ -4792,12 +4717,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var parts: Array<String> = str.split("::");
         var i: Int = 0;
         var out: String = "";
-        var hero: en.Hero;
-        if (pr.Game.ME != null) {
-            hero = pr.Game.ME.hero;
-        } else {
-            hero = null;
-        }
+        var hero: en.Hero = (pr.Game.ME != null ? pr.Game.ME.hero : null);
         var var21: String;
         if (this._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -4835,12 +4755,7 @@ Main.ME.user.itemMeta.getRecycleCount();
         var prct: Float;
         var max: Int;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = this._itemData;
-        var var84: Int;
-        if (hero == null) {
-            var84 = tool.InventItem.DEFAULT_TIER_IF_NULL;
-        } else {
-            var84 = hero.getRelevantTierFor(this);
-        }
+        var var84: Int = (hero == null ? tool.InventItem.DEFAULT_TIER_IF_NULL : hero.getRelevantTierFor(this));
         var t: Int = var84 + cast(extraTier, Int);
         for (e in parts) {
             var var27: Int;
@@ -4906,12 +4821,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         infCommonProps3 = inf.commonProps;
                         var var126: Float;
                         var126 = commonPropsActcdr + var122 * cast(inf.commonProps.actcdrIncPerTier, Float);
-                        var var127: Float;
-                        if (var126 < var114) {
-                            var127 = var126;
-                        } else {
-                            var127 = var114;
-                        }
+                        var var127: Float = (var126 < var114 ? var126 : var114);
                         v = var127;
                         var3614 = v;
                     } else {
@@ -4938,12 +4848,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                 if (var47 != String) {
                                                     var134 = 0.0;
                                                 } else {
-                                                    var var158: String;
-                                                    if (partProp == null) {
-                                                        var158 = null;
-                                                    } else {
-                                                        var158 = Std.string(partProp);
-                                                    }
+                                                    var var158: String = (partProp == null ? null : Std.string(partProp));
                                                     var var159: Int;
                                                     var159 = 1;
                                                     var substr2: String;
@@ -5001,12 +4906,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                 if (var175 != String) {
                                                     var170 = 0.0;
                                                 } else {
-                                                    var var201: String;
-                                                    if (partProp == null) {
-                                                        var201 = null;
-                                                    } else {
-                                                        var201 = Std.string(partProp);
-                                                    }
+                                                    var var201: String = (partProp == null ? null : Std.string(partProp));
                                                     var var202: Int;
                                                     var202 = 1;
                                                     var substr3: String;
@@ -5199,12 +5099,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                                 var412 = 0.0;
                                                                 prct = 0.0;
                                                             } else {
-                                                                var var443: String;
-                                                                if (field3 == null) {
-                                                                    var443 = null;
-                                                                } else {
-                                                                    var443 = Std.string(field3);
-                                                                }
+                                                                var var443: String = (field3 == null ? null : Std.string(field3));
                                                                 var var444: Int;
                                                                 var444 = 1;
                                                                 var substr4: String;
@@ -5325,12 +5220,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                                     var488 = 0.0;
                                                                     prct = 0.0;
                                                                 } else {
-                                                                    var var519: String;
-                                                                    if (field4 == null) {
-                                                                        var519 = null;
-                                                                    } else {
-                                                                        var519 = Std.string(field4);
-                                                                    }
+                                                                    var var519: String = (field4 == null ? null : Std.string(field4));
                                                                     var var520: Int;
                                                                     var520 = 1;
                                                                     var substr5: String;
@@ -5472,12 +5362,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                                 if (var582 != String) {
                                                                     var577 = 0.0;
                                                                 } else {
-                                                                    var var607: String;
-                                                                    if (field5 == null) {
-                                                                        var607 = null;
-                                                                    } else {
-                                                                        var607 = Std.string(field5);
-                                                                    }
+                                                                    var var607: String = (field5 == null ? null : Std.string(field5));
                                                                     var var608: Int;
                                                                     var608 = 1;
                                                                     var substr6: String;
@@ -5550,12 +5435,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                         if (var627 != String) {
                                                             var622 = 0.0;
                                                         } else {
-                                                            var var653: String;
-                                                            if (partProp == null) {
-                                                                var653 = null;
-                                                            } else {
-                                                                var653 = Std.string(partProp);
-                                                            }
+                                                            var var653: String = (partProp == null ? null : Std.string(partProp));
                                                             var var654: Int;
                                                             var654 = 1;
                                                             var substr7: String;
@@ -5636,12 +5516,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                         if (var685 != String) {
                                                             var680 = 0.0;
                                                         } else {
-                                                            var var711: String;
-                                                            if (partProp == null) {
-                                                                var711 = null;
-                                                            } else {
-                                                                var711 = Std.string(partProp);
-                                                            }
+                                                            var var711: String = (partProp == null ? null : Std.string(partProp));
                                                             var var712: Int;
                                                             var712 = 1;
                                                             var substr8: String;
@@ -5701,12 +5576,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                         if (var739 != String) {
                                                             var731 = 0.0;
                                                         } else {
-                                                            var var767: String;
-                                                            if (partProp == null) {
-                                                                var767 = null;
-                                                            } else {
-                                                                var767 = Std.string(partProp);
-                                                            }
+                                                            var var767: String = (partProp == null ? null : Std.string(partProp));
                                                             var var768: Int;
                                                             var768 = 1;
                                                             var substr9: String;
@@ -5824,12 +5694,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                             if (var809 != String) {
                                                                 var804 = 0.0;
                                                             } else {
-                                                                var var835: String;
-                                                                if (partProp == null) {
-                                                                    var835 = null;
-                                                                } else {
-                                                                    var835 = Std.string(partProp);
-                                                                }
+                                                                var var835: String = (partProp == null ? null : Std.string(partProp));
                                                                 var var836: Int;
                                                                 var836 = 1;
                                                                 var substr10: String;
@@ -5919,12 +5784,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                 var875 = Math.pow(propsFrict, var874);
                                                 var var876: Float;
                                                 var876 = var868 * var875;
-                                                var var877: Float;
-                                                if (var876 < propsLimit) {
-                                                    var877 = propsLimit;
-                                                } else {
-                                                    var877 = var876;
-                                                }
+                                                var var877: Float = (var876 < propsLimit ? propsLimit : var876);
                                                 if (var877 > 0.0) {
                                                     var var881: Int;
                                                     var881 = Std.int(var877 + 0.5);
@@ -6005,12 +5865,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                         if (var919 != String) {
                                                             var914 = 0.0;
                                                         } else {
-                                                            var var945: String;
-                                                            if (partProp == null) {
-                                                                var945 = null;
-                                                            } else {
-                                                                var945 = Std.string(partProp);
-                                                            }
+                                                            var var945: String = (partProp == null ? null : Std.string(partProp));
                                                             var var946: Int;
                                                             var946 = 1;
                                                             var substr11: String;
@@ -6068,12 +5923,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                                         if (var971 != String) {
                                                             var963 = 0.0;
                                                         } else {
-                                                            var var999: String;
-                                                            if (partProp == null) {
-                                                                var999 = null;
-                                                            } else {
-                                                                var999 = Std.string(partProp);
-                                                            }
+                                                            var var999: String = (partProp == null ? null : Std.string(partProp));
                                                             var var1000: Int;
                                                             var1000 = 1;
                                                             var substr12: String;
@@ -11473,12 +11323,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var30 != String) {
                                 var24 = 0.0;
                             } else {
-                                var var202: String;
-                                if (propsPrct == null) {
-                                    var202 = null;
-                                } else {
-                                    var202 = Std.string(propsPrct);
-                                }
+                                var var202: String = (propsPrct == null ? null : Std.string(propsPrct));
                                 var24 = cast(Std.parseInt("0x" + var202.substr(1, 999)), Int);
                             }
                         } else {
@@ -11499,12 +11344,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var128: Float;
                                     var128 = var106 * var38;
-                                    var var141: Float;
-                                    if (Type.typeof(var33[0]) == Type.ValueType.TInt) {
-                                        var141 = Std.int((var128 > 0.0 ? var128 + 0.5 : (var128 < 0.0 ? var128 - 0.5 : 0.0)));
-                                    } else {
-                                        var141 = var128;
-                                    }
+                                    var var141: Float = (Type.typeof(var33[0]) == Type.ValueType.TInt ? Std.int((var128 > 0.0 ? var128 + 0.5 : (var128 < 0.0 ? var128 - 0.5 : 0.0))) : var128);
                                     var24 = var141;
                                 } else {
                                     var24 = var33[0];
@@ -11552,12 +11392,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var232 != String) {
                                 var224 = 0.0;
                             } else {
-                                var var353: String;
-                                if (propsPrct2 == null) {
-                                    var353 = null;
-                                } else {
-                                    var353 = Std.string(propsPrct2);
-                                }
+                                var var353: String = (propsPrct2 == null ? null : Std.string(propsPrct2));
                                 var224 = cast(Std.parseInt("0x" + var353.substr(1, 999)), Int);
                             }
                         } else {
@@ -11578,12 +11413,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var276: Float;
                                     var276 = var249 * var258;
-                                    var var292: Float;
-                                    if (Type.typeof(var236[0]) == Type.ValueType.TInt) {
-                                        var292 = Std.int((var276 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0)));
-                                    } else {
-                                        var292 = var276;
-                                    }
+                                    var var292: Float = (Type.typeof(var236[0]) == Type.ValueType.TInt ? Std.int((var276 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0))) : var276);
                                     var224 = var292;
                                 } else {
                                     var224 = var236[0];
@@ -11631,12 +11461,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var384 != String) {
                                 var376 = 0.0;
                             } else {
-                                var var505: String;
-                                if (propsPrct3 == null) {
-                                    var505 = null;
-                                } else {
-                                    var505 = Std.string(propsPrct3);
-                                }
+                                var var505: String = (propsPrct3 == null ? null : Std.string(propsPrct3));
                                 var376 = cast(Std.parseInt("0x" + var505.substr(1, 999)), Int);
                             }
                         } else {
@@ -11657,12 +11482,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var428: Float;
                                     var428 = var401 * var410;
-                                    var var444: Float;
-                                    if (Type.typeof(var388[0]) == Type.ValueType.TInt) {
-                                        var444 = Std.int((var428 > 0.0 ? var428 + 0.5 : (var428 < 0.0 ? var428 - 0.5 : 0.0)));
-                                    } else {
-                                        var444 = var428;
-                                    }
+                                    var var444: Float = (Type.typeof(var388[0]) == Type.ValueType.TInt ? Std.int((var428 > 0.0 ? var428 + 0.5 : (var428 < 0.0 ? var428 - 0.5 : 0.0))) : var428);
                                     var376 = var444;
                                 } else {
                                     var376 = var388[0];
@@ -11710,12 +11530,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var536 != String) {
                                 var528 = 0.0;
                             } else {
-                                var var657: String;
-                                if (propsPrct4 == null) {
-                                    var657 = null;
-                                } else {
-                                    var657 = Std.string(propsPrct4);
-                                }
+                                var var657: String = (propsPrct4 == null ? null : Std.string(propsPrct4));
                                 var528 = cast(Std.parseInt("0x" + var657.substr(1, 999)), Int);
                             }
                         } else {
@@ -11736,12 +11551,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var580: Float;
                                     var580 = var553 * var562;
-                                    var var596: Float;
-                                    if (Type.typeof(var540[0]) == Type.ValueType.TInt) {
-                                        var596 = Std.int((var580 > 0.0 ? var580 + 0.5 : (var580 < 0.0 ? var580 - 0.5 : 0.0)));
-                                    } else {
-                                        var596 = var580;
-                                    }
+                                    var var596: Float = (Type.typeof(var540[0]) == Type.ValueType.TInt ? Std.int((var580 > 0.0 ? var580 + 0.5 : (var580 < 0.0 ? var580 - 0.5 : 0.0))) : var580);
                                     var528 = var596;
                                 } else {
                                     var528 = var540[0];
@@ -11789,12 +11599,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var688 != String) {
                                 var680 = 0.0;
                             } else {
-                                var var809: String;
-                                if (propsPrct5 == null) {
-                                    var809 = null;
-                                } else {
-                                    var809 = Std.string(propsPrct5);
-                                }
+                                var var809: String = (propsPrct5 == null ? null : Std.string(propsPrct5));
                                 var680 = cast(Std.parseInt("0x" + var809.substr(1, 999)), Int);
                             }
                         } else {
@@ -11815,12 +11620,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var732: Float;
                                     var732 = var705 * var714;
-                                    var var748: Float;
-                                    if (Type.typeof(var692[0]) == Type.ValueType.TInt) {
-                                        var748 = Std.int((var732 > 0.0 ? var732 + 0.5 : (var732 < 0.0 ? var732 - 0.5 : 0.0)));
-                                    } else {
-                                        var748 = var732;
-                                    }
+                                    var var748: Float = (Type.typeof(var692[0]) == Type.ValueType.TInt ? Std.int((var732 > 0.0 ? var732 + 0.5 : (var732 < 0.0 ? var732 - 0.5 : 0.0))) : var732);
                                     var680 = var748;
                                 } else {
                                     var680 = var692[0];
@@ -11868,12 +11668,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var840 != String) {
                                 var832 = 0.0;
                             } else {
-                                var var961: String;
-                                if (propsPrct6 == null) {
-                                    var961 = null;
-                                } else {
-                                    var961 = Std.string(propsPrct6);
-                                }
+                                var var961: String = (propsPrct6 == null ? null : Std.string(propsPrct6));
                                 var832 = cast(Std.parseInt("0x" + var961.substr(1, 999)), Int);
                             }
                         } else {
@@ -11894,12 +11689,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var884: Float;
                                     var884 = var857 * var866;
-                                    var var900: Float;
-                                    if (Type.typeof(var844[0]) == Type.ValueType.TInt) {
-                                        var900 = Std.int((var884 > 0.0 ? var884 + 0.5 : (var884 < 0.0 ? var884 - 0.5 : 0.0)));
-                                    } else {
-                                        var900 = var884;
-                                    }
+                                    var var900: Float = (Type.typeof(var844[0]) == Type.ValueType.TInt ? Std.int((var884 > 0.0 ? var884 + 0.5 : (var884 < 0.0 ? var884 - 0.5 : 0.0))) : var884);
                                     var832 = var900;
                                 } else {
                                     var832 = var844[0];
@@ -11947,12 +11737,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var992 != String) {
                                 var984 = 0.0;
                             } else {
-                                var var1113: String;
-                                if (propsPrct7 == null) {
-                                    var1113 = null;
-                                } else {
-                                    var1113 = Std.string(propsPrct7);
-                                }
+                                var var1113: String = (propsPrct7 == null ? null : Std.string(propsPrct7));
                                 var984 = cast(Std.parseInt("0x" + var1113.substr(1, 999)), Int);
                             }
                         } else {
@@ -11973,12 +11758,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                                     }
                                     var var1036: Float;
                                     var1036 = var1009 * var1018;
-                                    var var1052: Float;
-                                    if (Type.typeof(var996[0]) == Type.ValueType.TInt) {
-                                        var1052 = Std.int((var1036 > 0.0 ? var1036 + 0.5 : (var1036 < 0.0 ? var1036 - 0.5 : 0.0)));
-                                    } else {
-                                        var1052 = var1036;
-                                    }
+                                    var var1052: Float = (Type.typeof(var996[0]) == Type.ValueType.TInt ? Std.int((var1036 > 0.0 ? var1036 + 0.5 : (var1036 < 0.0 ? var1036 - 0.5 : 0.0))) : var1036);
                                     var984 = var1052;
                                 } else {
                                     var984 = var996[0];
@@ -12026,23 +11806,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                             if (var1137 != String) {
                                 power = 0.0;
                             } else {
-                                var var1165: String;
-                                if (cPower == null) {
-                                    var1165 = null;
-                                } else {
-                                    var1165 = Std.string(cPower);
-                                }
+                                var var1165: String = (cPower == null ? null : Std.string(cPower));
                                 power = cast(Std.parseInt("0x" + var1165.substr(1, 999)), Int);
                             }
                         } else {
                             var var1141: Array<Float>;
                             var1141 = cPower;
-                            var var1146: Float;
-                            if (var1141.length == 1) {
-                                var1146 = var1141[0];
-                            } else {
-                                var1146 = (var1141[0] + var1141[1]) * 0.5;
-                            }
+                            var var1146: Float = (var1141.length == 1 ? var1141[0] : (var1141[0] + var1141[1]) * 0.5);
                             power = var1146;
                         }
                     default:
@@ -12051,13 +11821,8 @@ Main.ME.user.itemMeta.getRecycleCount();
             }
             var var1175: Float;
             var1175 = cast 2;
-            var var1177: Null<Float>;
             var critMul: Float;
-            if (c.critMul != null) {
-                var1177 = c.critMul;
-            } else {
-                var1177 = cast 1;
-            }
+            var var1177: Null<Float> = (c.critMul != null ? c.critMul : cast 1);
             critMul = var1175 * cast(var1177, Float);
             var critBonus: Float;
             critBonus = 0.0;
@@ -12122,12 +11887,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                     cLockCtrlAfter = c.lockCtrlAfter;
                     var cCharge: Float;
                     cCharge = c.charge;
-                    var var51: Float;
-                    if (cLockCtrlAfter < cCoolDown) {
-                        var51 = cCoolDown;
-                    } else {
-                        var51 = cLockCtrlAfter;
-                    }
+                    var var51: Float = (cLockCtrlAfter < cCoolDown ? cCoolDown : cLockCtrlAfter);
                     t += cCharge + var51;
                 } else {
                     var cLockCtrlAfter2: Float;
@@ -12279,23 +12039,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         if (var1427 != String) {
                                             var1419 = 0.0;
                                         } else {
-                                            var var1454: String;
-                                            if (cPower2 == null) {
-                                                var1454 = null;
-                                            } else {
-                                                var1454 = Std.string(cPower2);
-                                            }
+                                            var var1454: String = (cPower2 == null ? null : Std.string(cPower2));
                                             var1419 = cast(Std.parseInt("0x" + var1454.substr(1, 999)), Int);
                                         }
                                     } else {
                                         var var1431: Array<Float>;
                                         var1431 = cPower2;
-                                        var var1435: Float;
-                                        if (var1431.length == 1) {
-                                            var1435 = var1431[0];
-                                        } else {
-                                            var1435 = (var1431[0] + var1431[1]) * 0.5;
-                                        }
+                                        var var1435: Float = (var1431.length == 1 ? var1431[0] : (var1431[0] + var1431[1]) * 0.5);
                                         var1419 = var1435;
                                     }
                                 default:
@@ -12342,23 +12092,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                             if (var1515 != String) {
                                                 var1503 = 0.0;
                                             } else {
-                                                var var1543: String;
-                                                if (propsPower2 == null) {
-                                                    var1543 = null;
-                                                } else {
-                                                    var1543 = Std.string(propsPower2);
-                                                }
+                                                var var1543: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                                 var1503 = cast(Std.parseInt("0x" + var1543.substr(1, 999)), Int);
                                             }
                                         } else {
                                             var var1519: Array<Float>;
                                             var1519 = propsPower2;
-                                            var var1524: Float;
-                                            if (var1519.length == 1) {
-                                                var1524 = var1519[0];
-                                            } else {
-                                                var1524 = (var1519[0] + var1519[1]) * 0.5;
-                                            }
+                                            var var1524: Float = (var1519.length == 1 ? var1519[0] : (var1519[0] + var1519[1]) * 0.5);
                                             var1503 = var1524;
                                         }
                                     default:
@@ -12435,23 +12175,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         if (var1590 != String) {
                                             var1582 = 0.0;
                                         } else {
-                                            var var1618: String;
-                                            if (cPower3 == null) {
-                                                var1618 = null;
-                                            } else {
-                                                var1618 = Std.string(cPower3);
-                                            }
+                                            var var1618: String = (cPower3 == null ? null : Std.string(cPower3));
                                             var1582 = cast(Std.parseInt("0x" + var1618.substr(1, 999)), Int);
                                         }
                                     } else {
                                         var var1594: Array<Float>;
                                         var1594 = cPower3;
-                                        var var1599: Float;
-                                        if (var1594.length == 1) {
-                                            var1599 = var1594[0];
-                                        } else {
-                                            var1599 = (var1594[0] + var1594[1]) * 0.5;
-                                        }
+                                        var var1599: Float = (var1594.length == 1 ? var1594[0] : (var1594[0] + var1594[1]) * 0.5);
                                         var1582 = var1599;
                                     }
                                 default:
@@ -12477,23 +12207,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         if (var1645 != String) {
                                             var1637 = 0.0;
                                         } else {
-                                            var var1673: String;
-                                            if (propsDps == null) {
-                                                var1673 = null;
-                                            } else {
-                                                var1673 = Std.string(propsDps);
-                                            }
+                                            var var1673: String = (propsDps == null ? null : Std.string(propsDps));
                                             var1637 = cast(Std.parseInt("0x" + var1673.substr(1, 999)), Int);
                                         }
                                     } else {
                                         var var1649: Array<Float>;
                                         var1649 = propsDps;
-                                        var var1654: Float;
-                                        if (var1649.length == 1) {
-                                            var1654 = var1649[0];
-                                        } else {
-                                            var1654 = (var1649[0] + var1649[1]) * 0.5;
-                                        }
+                                        var var1654: Float = (var1649.length == 1 ? var1649[0] : (var1649[0] + var1649[1]) * 0.5);
                                         var1637 = var1654;
                                     }
                                 default:
@@ -12521,12 +12241,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             cProps6 = c.props;
                             var propsFullCharge: Float;
                             propsFullCharge = cast(c.props.fullCharge, Float);
-                            var var1710: Float;
-                            if (cLockCtrlAfter11 < cCoolDown6) {
-                                var1710 = cCoolDown6;
-                            } else {
-                                var1710 = cLockCtrlAfter11;
-                            }
+                            var var1710: Float = (cLockCtrlAfter11 < cCoolDown6 ? cCoolDown6 : cLockCtrlAfter11);
                             t += propsFullCharge + var1710;
                         } else {
                             d += power;
@@ -12536,12 +12251,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             cLockCtrlAfter12 = c.lockCtrlAfter;
                             var cCharge5: Float;
                             cCharge5 = c.charge;
-                            var var1717: Float;
-                            if (cLockCtrlAfter12 < cCoolDown7) {
-                                var1717 = cCoolDown7;
-                            } else {
-                                var1717 = cLockCtrlAfter12;
-                            }
+                            var var1717: Float = (cLockCtrlAfter12 < cCoolDown7 ? cCoolDown7 : cLockCtrlAfter12);
                             t += cCharge5 + var1717;
                         }
                     case "GodAxe":
@@ -12600,23 +12310,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                         if (var1753 != String) {
                                             var1745 = 0.0;
                                         } else {
-                                            var var1781: String;
-                                            if (propsPower == null) {
-                                                var1781 = null;
-                                            } else {
-                                                var1781 = Std.string(propsPower);
-                                            }
+                                            var var1781: String = (propsPower == null ? null : Std.string(propsPower));
                                             var1745 = cast(Std.parseInt("0x" + var1781.substr(1, 999)), Int);
                                         }
                                     } else {
                                         var var1757: Array<Float>;
                                         var1757 = propsPower;
-                                        var var1762: Float;
-                                        if (var1757.length == 1) {
-                                            var1762 = var1757[0];
-                                        } else {
-                                            var1762 = (var1757[0] + var1757[1]) * 0.5;
-                                        }
+                                        var var1762: Float = (var1757.length == 1 ? var1757[0] : (var1757[0] + var1757[1]) * 0.5);
                                         var1745 = var1762;
                                     }
                                 default:
@@ -12690,23 +12390,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                             if (var1838 != String) {
                                                 var1830 = 0.0;
                                             } else {
-                                                var var1866: String;
-                                                if (propsPower22 == null) {
-                                                    var1866 = null;
-                                                } else {
-                                                    var1866 = Std.string(propsPower22);
-                                                }
+                                                var var1866: String = (propsPower22 == null ? null : Std.string(propsPower22));
                                                 var1830 = cast(Std.parseInt("0x" + var1866.substr(1, 999)), Int);
                                             }
                                         } else {
                                             var var1842: Array<Float>;
                                             var1842 = propsPower22;
-                                            var var1847: Float;
-                                            if (var1842.length == 1) {
-                                                var1847 = var1842[0];
-                                            } else {
-                                                var1847 = (var1842[0] + var1842[1]) * 0.5;
-                                            }
+                                            var var1847: Float = (var1842.length == 1 ? var1842[0] : (var1842[0] + var1842[1]) * 0.5);
                                             var1830 = var1847;
                                         }
                                     default:
@@ -12958,12 +12648,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             cProps22 = c.props;
                             var var2090: Float;
                             var2090 = propsFullCharge2 * cast(c.props.scale, Float);
-                            var var2091: Float;
-                            if (cCoolDown10 < cLockCtrlAfter21) {
-                                var2091 = cLockCtrlAfter21;
-                            } else {
-                                var2091 = cCoolDown10;
-                            }
+                            var var2091: Float = (cCoolDown10 < cLockCtrlAfter21 ? cLockCtrlAfter21 : cCoolDown10);
                             t += var2090 + var2091;
                         } else {
                             var cLockCtrlAfter22: Float;
@@ -12972,12 +12657,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             cCoolDown11 = c.coolDown;
                             var cCharge7: Float;
                             cCharge7 = c.charge;
-                            var var2097: Float;
-                            if (cCoolDown11 < cLockCtrlAfter22) {
-                                var2097 = cLockCtrlAfter22;
-                            } else {
-                                var2097 = cCoolDown11;
-                            }
+                            var var2097: Float = (cCoolDown11 < cLockCtrlAfter22 ? cLockCtrlAfter22 : cCoolDown11);
                             t += cCharge7 + var2097;
                         }
                     case "SkulBone":
@@ -13062,12 +12742,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                             cLockCtrlAfter3 = c.lockCtrlAfter;
                             var cCharge2: Float;
                             cCharge2 = c.charge;
-                            var var1361: Float;
-                            if (cLockCtrlAfter3 < cCoolDown2) {
-                                var1361 = cCoolDown2;
-                            } else {
-                                var1361 = cLockCtrlAfter3;
-                            }
+                            var var1361: Float = (cLockCtrlAfter3 < cCoolDown2 ? cCoolDown2 : cLockCtrlAfter3);
                             t += cCharge2 + var1361;
                         } else {
                             var cLockCtrlAfter4: Float;
@@ -13103,12 +12778,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         if (var15 != String) {
                             pow_ = 0.0;
                         } else {
-                            var var23: String;
-                            if (cPower == null) {
-                                var23 = null;
-                            } else {
-                                var23 = Std.string(cPower);
-                            }
+                            var var23: String = (cPower == null ? null : Std.string(cPower));
                             pow_ = cast(Std.parseInt("0x" + var23.substr(1, 999)), Int);
                         }
                     } else {
@@ -13126,26 +12796,11 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         if (c.canCrit && cast(withCrit, Bool)) {
             var var62: Float = cast 2;
-            var var63: Null<Float>;
-            if (c.critMul != null) {
-                var63 = c.critMul;
-            } else {
-                var63 = cast 1;
-            }
+            var var63: Null<Float> = (c.critMul != null ? c.critMul : cast 1);
             var var66: Float = var62 * cast(var63, Float);
-            var var72: Float;
-            if (this.hasAffix("HeavyCrit")) {
-                var72 = 1.0 + cast((cast Data.affix.byId.get("HeavyCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
-            } else {
-                var72 = 1.0;
-            }
+            var var72: Float = (this.hasAffix("HeavyCrit") ? 1.0 + cast((cast Data.affix.byId.get("HeavyCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float) : 1.0);
             var var73: Float = var66 * var72;
-            var var86: Float;
-            if (this.hasAffix("SuperCrit")) {
-                var86 = 1.0 + cast((cast Data.affix.byId.get("SuperCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float);
-            } else {
-                var86 = 1.0;
-            }
+            var var86: Float = (this.hasAffix("SuperCrit") ? 1.0 + cast((cast Data.affix.byId.get("SuperCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct, Float) : 1.0);
             pow_ *= var73 * var86;
         }
         return pow_ * (1.0 + this.getDamageBonus());
@@ -13671,12 +13326,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                         if (var17 != String) {
                             var13 = 0.0;
                         } else {
-                            var var85: String;
-                            if (propsDps == null) {
-                                var85 = null;
-                            } else {
-                                var85 = Std.string(propsDps);
-                            }
+                            var var85: String = (propsDps == null ? null : Std.string(propsDps));
                             var13 = cast(Std.parseInt("0x" + var85.substr(1, 999)), Int);
                         }
                     } else {
@@ -13764,23 +13414,13 @@ Main.ME.user.itemMeta.getRecycleCount();
                                 if (var26 != String) {
                                     var21 = 0.0;
                                 } else {
-                                    var var97: String;
-                                    if (skillPower == null) {
-                                        var97 = null;
-                                    } else {
-                                        var97 = Std.string(skillPower);
-                                    }
+                                    var var97: String = (skillPower == null ? null : Std.string(skillPower));
                                     var21 = cast(Std.parseInt("0x" + var97.substr(1, 999)), Int);
                                 }
                             } else {
                                 var var29: Array<Float>;
                                 var29 = skillPower;
-                                var var79: Float;
-                                if (var29.length == 1) {
-                                    var79 = var29[0];
-                                } else {
-                                    var79 = (var29[0] + var29[1]) * 0.5;
-                                }
+                                var var79: Float = (var29.length == 1 ? var29[0] : (var29[0] + var29[1]) * 0.5);
                                 var21 = var79;
                             }
                         default:
@@ -13794,12 +13434,7 @@ Main.ME.user.itemMeta.getRecycleCount();
                 skillLockAiAfter = skill.lockAiAfter;
                 var skillCharge: Float;
                 skillCharge = skill.charge;
-                var var34: Float;
-                if (skillLockAiAfter < skillCoolDown) {
-                    var34 = skillCoolDown;
-                } else {
-                    var34 = skillLockAiAfter;
-                }
+                var var34: Float = (skillLockAiAfter < skillCoolDown ? skillCoolDown : skillLockAiAfter);
                 atkTime += skillCharge + var34;
             }
         }

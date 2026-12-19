@@ -98,12 +98,7 @@ class DLCWindow extends h2d.Layers {
             case Purple:
                 var39 = tool.DLC.installMask & 16 != 0;
         }
-        var installedText: String;
-        if (var39) {
-            installedText = ((Lang.t.untranslated("{") : LocaleString).add(GetText.inlineL113(Lang.t, "Installé", null)) : LocaleString).add(Lang.t.untranslated("@AF}"));
-        } else {
-            installedText = ((Lang.t.untranslated("{") : LocaleString).add(dlcInfo.kind) : LocaleString).add(Lang.t.untranslated("@CC}"));
-        }
+        var installedText: String = (var39 ? ((Lang.t.untranslated("{") : LocaleString).add(GetText.inlineL113(Lang.t, "Installé", null)) : LocaleString).add(Lang.t.untranslated("@AF}")) : ((Lang.t.untranslated("{") : LocaleString).add(dlcInfo.kind) : LocaleString).add(Lang.t.untranslated("@CC}")));
         var tSlot: Text = Assets.makeText(((dlcName : LocaleString).add(Lang.t.untranslated("\n")) : LocaleString).add(installedText), null, true, this);
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();

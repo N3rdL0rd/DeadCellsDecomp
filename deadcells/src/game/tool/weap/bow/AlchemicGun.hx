@@ -80,7 +80,6 @@ class AlchemicGun extends tool.weap.BaseBow {
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (this_, x) -> {
-        var var13: LevelMap;
         var var15: Bool;
         var var74: LevelMap;
         var var19: LevelMap;
@@ -151,11 +150,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         var var10: Int = b.lastStablePt.cy;
         var var11: Int = this_;
         var var12: Int = x;
-        if (var7._level == null) {
-            var13 = null;
-        } else {
-            var13 = var7._level.map;
-        }
+        var var13: LevelMap = (var7._level == null ? null : var7._level.map);
         if (var13 == null) {
             var15 = true;
         } else {
@@ -754,27 +749,12 @@ class AlchemicGun extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
-            var var32: LibGroup;
-            if (groupName2 == null) {
-                var32 = lib3.currentGroup;
-            } else {
-                var32 = lib3.groups.get(groupName2);
-            }
+            var var32: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             bSpr.group = var32;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
-            var var95: LibGroup;
-            if (groupName3 == null) {
-                var95 = lib2.currentGroup;
-            } else {
-                var95 = lib2.groups.get(groupName3);
-            }
-            var var37: FrameData;
-            if (var95 == null) {
-                var37 = null;
-            } else {
-                var37 = var95.frames[0];
-            }
+            var var95: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var37: FrameData = (var95 == null ? null : var95.frames[0]);
             bSpr.frameData = var37;
             if (bSpr.frameData == null) {
                 throw 'Unknown frame: ${bSpr.groupName}(${0})';

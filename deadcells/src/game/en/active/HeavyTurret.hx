@@ -212,12 +212,7 @@ class HeavyTurret extends en.active.Turret {
         var var60: FrameData;
         var var418: Float;
         super.shoot(e);
-        var sdir: Int;
-        if (e == null) {
-            sdir = this.dir;
-        } else {
-            sdir = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var sdir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (sdir == -1) {
             this.set_leftBow(true);
             var bow02: HSprite = this.bow0;
@@ -533,12 +528,7 @@ class HeavyTurret extends en.active.Turret {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var d: Float;
-        if (this.cd.fastCheck.exists(413138944)) {
-            d = -(Math.random() * 2.0);
-        } else {
-            d = 0.0;
-        }
+        var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.y += d;
@@ -559,12 +549,7 @@ class HeavyTurret extends en.active.Turret {
         bow04.scaleX = scaleX2 + var34;
         var bow05: HSprite = this.bow0;
         var scaleY2: Float = bow05.scaleY;
-        var var43: Float;
-        if (this.get_leftBow()) {
-            var43 = (1.0 - this.bow0.scaleY) * 0.5;
-        } else {
-            var43 = (0.0 - this.bow0.scaleY) * 0.35;
-        }
+        var var43: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
         bow05.posChanged = true;
         bow05.scaleY = scaleY2 + var43;
         var bow12: HSprite = this.bow1;
@@ -587,12 +572,7 @@ class HeavyTurret extends en.active.Turret {
         bow14.scaleY = scaleY3 + (var72 - bow1ScaleY) * 0.5;
         var bow15: HSprite = this.bow1;
         var scaleY4: Float = bow15.scaleY;
-        var var88: Float;
-        if (this.get_rightBow()) {
-            var88 = (1.0 - this.bow1.scaleY) * 0.5;
-        } else {
-            var88 = (0.0 - this.bow1.scaleY) * 0.35;
-        }
+        var var88: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
         bow15.posChanged = true;
         bow15.scaleY = scaleY4 + var88;
     }

@@ -199,12 +199,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var3 = null;
         } else {
             var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(this.destLevel);
-            var var19: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-            if ((get2 : Data.Level).transitionTo != null) {
-                var19 = (get2 : Data.Level).transitionTo;
-            } else {
-                var19 = get2;
-            }
+            var var19: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = ((get2 : Data.Level).transitionTo != null ? (get2 : Data.Level).transitionTo : get2);
             var3 = var19;
         }
         if (var3.id == "ModedLevel" && this.destName != null) {
@@ -217,12 +212,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var29 = null;
         } else {
             var get3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(this.destLevel);
-            var var36: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-            if ((get3 : Data.Level).transitionTo != null) {
-                var36 = (get3 : Data.Level).transitionTo;
-            } else {
-                var36 = get3;
-            }
+            var var36: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = ((get3 : Data.Level).transitionTo != null ? (get3 : Data.Level).transitionTo : get3);
             var29 = var36;
         }
         return GetText.inlineL113(langT2, "Sail to ::destName::", { _destName: langT.get(var29.name, null) });
@@ -281,12 +271,7 @@ class FisherBarqueExit extends en.inter.Exit {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var33 = false;
             } else {
-                var var31: LevelMap;
-                if (this._level == null) {
-                    var31 = null;
-                } else {
-                    var31 = this._level.map;
-                }
+                var var31: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -313,12 +298,7 @@ class FisherBarqueExit extends en.inter.Exit {
                     var44 = var217;
                     var var45: Int;
                     var45 = var230;
-                    var var233: LevelMap;
-                    if (this._level == null) {
-                        var233 = null;
-                    } else {
-                        var233 = this._level.map;
-                    }
+                    var var233: LevelMap = (this._level == null ? null : this._level.map);
                     var var36: LevelMap;
                     var var51: Bool;
                     if (var195 >= 0 && var195 < var233.wid && var208 >= 0 && var208 < var233.hei) {
@@ -374,12 +354,7 @@ class FisherBarqueExit extends en.inter.Exit {
                     }
                     var var54: Bool;
                     if (!var51) {
-                        var var319: LevelMap;
-                        if (this._level == null) {
-                            var319 = null;
-                        } else {
-                            var319 = this._level.map;
-                        }
+                        var var319: LevelMap = (this._level == null ? null : this._level.map);
                         var var321: Int;
                         var321 = cast(null, Int);
                         var var324: Int;
@@ -390,12 +365,7 @@ class FisherBarqueExit extends en.inter.Exit {
                             var var55: SpotFlags;
                             var55 = var319.fastSpots[var324];
                             if (var55 != null) {
-                                var var329: Int;
-                                if (var321 > 31) {
-                                    var329 = var55.high;
-                                } else {
-                                    var329 = var55.low;
-                                }
+                                var var329: Int = (var321 > 31 ? var55.high : var55.low);
                                 var54 = var329 & 1 << var321 != 0;
                             } else {
                                 var54 = false;
@@ -406,12 +376,7 @@ class FisherBarqueExit extends en.inter.Exit {
                     }
                     var var445: Bool;
                     if (var54) {
-                        var var335: LevelMap;
-                        if (this._level == null) {
-                            var335 = null;
-                        } else {
-                            var335 = this._level.map;
-                        }
+                        var var335: LevelMap = (this._level == null ? null : this._level.map);
                         var var49: LevelMap;
                         var var58: Bool;
                         if (var217 >= 0 && var217 < var335.wid && var230 >= 0 && var230 < var335.hei) {
@@ -467,12 +432,7 @@ class FisherBarqueExit extends en.inter.Exit {
                         }
                         var var59: Bool;
                         if (!var58) {
-                            var var426: LevelMap;
-                            if (this._level == null) {
-                                var426 = null;
-                            } else {
-                                var426 = this._level.map;
-                            }
+                            var var426: LevelMap = (this._level == null ? null : this._level.map);
                             var var428: Int;
                             var428 = cast(null, Int);
                             var var431: Int;
@@ -483,12 +443,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                 var var436: SpotFlags;
                                 var436 = var426.fastSpots[var431];
                                 if (var436 != null) {
-                                    var var440: Int;
-                                    if (var428 > 31) {
-                                        var440 = var436.high;
-                                    } else {
-                                        var440 = var436.low;
-                                    }
+                                    var var440: Int = (var428 > 31 ? var436.high : var436.low);
                                     var59 = var440 & 1 << var428 != 0;
                                 } else {
                                     var59 = false;
@@ -548,12 +503,7 @@ class FisherBarqueExit extends en.inter.Exit {
                             var var66: Int;
                             var66 = var44 + 1;
                             for (var466 in var231...var66) {
-                                var var468: LevelMap;
-                                if (this._level == null) {
-                                    var468 = null;
-                                } else {
-                                    var468 = this._level.map;
-                                }
+                                var var468: LevelMap = (this._level == null ? null : this._level.map);
                                 var var501: LevelMap;
                                 var var72: Bool;
                                 if (var63 >= 0 && var63 < var468.wid && var466 >= 0 && var466 < var468.hei) {
@@ -623,12 +573,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                 }
                                 var var74: Bool;
                                 if (!var72) {
-                                    var var555: LevelMap;
-                                    if (this._level == null) {
-                                        var555 = null;
-                                    } else {
-                                        var555 = this._level.map;
-                                    }
+                                    var var555: LevelMap = (this._level == null ? null : this._level.map);
                                     var var557: Int;
                                     var557 = cast(null, Int);
                                     var wid4: Int;
@@ -641,12 +586,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                         var var565: SpotFlags;
                                         var565 = var555.fastSpots[var560];
                                         if (var565 != null) {
-                                            var var569: Int;
-                                            if (var557 > 31) {
-                                                var569 = var565.high;
-                                            } else {
-                                                var569 = var565.low;
-                                            }
+                                            var var569: Int = (var557 > 31 ? var565.high : var565.low);
                                             var74 = var569 & 1 << var557 != 0;
                                         } else {
                                             var74 = false;
@@ -671,12 +611,7 @@ class FisherBarqueExit extends en.inter.Exit {
                             var var581: Int;
                             var581 = var44 + 1;
                             for (var582 in var231...var581) {
-                                var var584: LevelMap;
-                                if (this._level == null) {
-                                    var584 = null;
-                                } else {
-                                    var584 = this._level.map;
-                                }
+                                var var584: LevelMap = (this._level == null ? null : this._level.map);
                                 var var620: LevelMap;
                                 var var675: Bool;
                                 if (var582 >= 0 && var582 < var584.wid && var63 >= 0 && var63 < var584.hei) {
@@ -746,12 +681,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                 }
                                 var var685: Bool;
                                 if (!var675) {
-                                    var var677: LevelMap;
-                                    if (this._level == null) {
-                                        var677 = null;
-                                    } else {
-                                        var677 = this._level.map;
-                                    }
+                                    var var677: LevelMap = (this._level == null ? null : this._level.map);
                                     var var679: Int;
                                     var679 = cast(null, Int);
                                     var wid7: Int;
@@ -764,12 +694,7 @@ class FisherBarqueExit extends en.inter.Exit {
                                         var var688: SpotFlags;
                                         var688 = var677.fastSpots[var682];
                                         if (var688 != null) {
-                                            var var692: Int;
-                                            if (var679 > 31) {
-                                                var692 = var688.high;
-                                            } else {
-                                                var692 = var688.low;
-                                            }
+                                            var var692: Int = (var679 > 31 ? var688.high : var688.low);
                                             var685 = var692 & 1 << var679 != 0;
                                         } else {
                                             var685 = false;
@@ -802,12 +727,7 @@ class FisherBarqueExit extends en.inter.Exit {
                     var704 = var217;
                     var var705: Int;
                     var705 = var230;
-                    var var75: ((Int, Int) -> Bool);
-                    if (false) {
-                        var75 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var75 = this.isPositionEmpty;
-                    }
+                    var var75: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var75(var195, var208) && var75(var217, var230)) {
                         var var709: Int;
                         var709 = var230 - var208;

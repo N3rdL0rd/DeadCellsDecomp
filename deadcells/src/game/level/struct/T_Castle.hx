@@ -25,33 +25,18 @@ class T_Castle extends Transition {
             exitNode.set_parent(createNode5);
         }
         var userStory: tool.StoryManager = this.user.story;
-        var var56: Null<Int>;
-        if (userStory.counters.exists("metHotK")) {
-            var56 = userStory.counters.get("metHotK");
-        } else {
-            var56 = 0;
-        }
+        var var56: Null<Int> = (userStory.counters.exists("metHotK") ? userStory.counters.get("metHotK") : 0);
         var var68: Bool;
         if (var56 != 1) {
             var userStory2: tool.StoryManager = this.user.story;
-            var var64: Null<Int>;
-            if (userStory2.counters.exists("kingKilled")) {
-                var64 = userStory2.counters.get("kingKilled");
-            } else {
-                var64 = 0;
-            }
+            var var64: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
             var68 = var64 == 1;
         } else {
             var68 = true;
         }
         var metHotk: Bool = var68 || this.user.userStats.getReachedBiomeCount("Throne") > 0;
         var userStory3: tool.StoryManager = this.user.story;
-        var var79: Null<Int>;
-        if (userStory3.counters.exists("killedDookuBeast")) {
-            var79 = userStory3.counters.get("killedDookuBeast");
-        } else {
-            var79 = 0;
-        }
+        var var79: Null<Int> = (userStory3.counters.exists("killedDookuBeast") ? userStory3.counters.get("killedDookuBeast") : 0);
         var purpleQuestDone: Bool = var79 == 1;
         if (metHotk || purpleQuestDone) {
             var corridor: RoomNode = super.createNode("Corridor", null, null, null).addBefore(super.getId("exit"), null);

@@ -135,12 +135,7 @@ class SuspendedWeight extends Entity {
                         }
                         var var85: Float;
                         var85 = var63 * var24;
-                        var var98: Float;
-                        if (Type.typeof(var19[0]) == Type.ValueType.TInt) {
-                            var98 = Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0)));
-                        } else {
-                            var98 = var85;
-                        }
+                        var var98: Float = (Type.typeof(var19[0]) == Type.ValueType.TInt ? Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0))) : var85);
                         var60 = var98;
                     }
                 } else {
@@ -183,12 +178,7 @@ class SuspendedWeight extends Entity {
                             }
                             var var202: Float;
                             var202 = var175 * var184;
-                            var var218: Float;
-                            if (Type.typeof(var160[0]) == Type.ValueType.TInt) {
-                                var218 = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0)));
-                            } else {
-                                var218 = var202;
-                            }
+                            var var218: Float = (Type.typeof(var160[0]) == Type.ValueType.TInt ? Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) : var202);
                             var172 = var218;
                         }
                     } else {
@@ -229,12 +219,7 @@ class SuspendedWeight extends Entity {
                         }
                         var var316: Float;
                         var316 = var289 * var298;
-                        var var332: Float;
-                        if (Type.typeof(var274[0]) == Type.ValueType.TInt) {
-                            var332 = Std.int((var316 > 0.0 ? var316 + 0.5 : (var316 < 0.0 ? var316 - 0.5 : 0.0)));
-                        } else {
-                            var332 = var316;
-                        }
+                        var var332: Float = (Type.typeof(var274[0]) == Type.ValueType.TInt ? Std.int((var316 > 0.0 ? var316 + 0.5 : (var316 < 0.0 ? var316 - 0.5 : 0.0))) : var316);
                         var286 = var332;
                     }
                 } else {

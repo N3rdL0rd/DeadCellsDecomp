@@ -78,12 +78,7 @@ class Banker extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var var6: User;
-        if (this._level == null) {
-            var6 = null;
-        } else {
-            var6 = this._level.game.user;
-        }
+        var var6: User = (this._level == null ? null : this._level.game.user);
         var6.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 4, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");
@@ -124,12 +119,7 @@ class Banker extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var18: Float;
-                        if (get2 == null) {
-                            var18 = 0.0;
-                        } else {
-                            var18 = get2.frames;
-                        }
+                        var var18: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);

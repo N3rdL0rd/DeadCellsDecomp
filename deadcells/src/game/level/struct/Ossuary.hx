@@ -49,12 +49,7 @@ class Ossuary extends level.LevelStruct {
     }
 
     public override function _createTeleport(ref: RoomNode, group: Null<Int>): RoomNode {
-        var var4: Null<Int>;
-        if (this.longCpt-- > 0) {
-            var4 = 3;
-        } else {
-            var4 = group;
-        }
+        var var4: Null<Int> = (this.longCpt-- > 0 ? 3 : group);
         return super._createTeleport(ref, var4);
     }
 

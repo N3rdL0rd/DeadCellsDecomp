@@ -331,12 +331,7 @@ class Earthquaker extends en.Mob {
                 aSource2 = a.source;
                 var aSource: Entity;
                 aSource = a.source;
-                var var135: Int;
-                if (aSource2 == null) {
-                    var135 = this.dir;
-                } else {
-                    var135 = ((aSource2.cx + aSource2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                }
+                var var135: Int = (aSource2 == null ? this.dir : ((aSource2.cx + aSource2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                 aSource.bump(var135 * 0.09, 0.0, null);
                 a.source.setAffectS(8, 0.15);
             }
@@ -3288,20 +3283,10 @@ class Earthquaker extends en.Mob {
     public function legHitAt(x: Float, y: Float, isHeavy: Bool): Void {
         var hcx: Int = Std.int(x / 24.0);
         var hcy: Int = Std.int((y - 5.0) / 24.0);
-        var var9: LevelMap;
-        if (this._level == null) {
-            var9 = null;
-        } else {
-            var9 = this._level.map;
-        }
+        var var9: LevelMap = (this._level == null ? null : this._level.map);
         var var58: Bool;
         if (hcx < 0 || hcx >= var9.wid || hcy + 1 < 0 || hcy + 1 >= var9.hei || var9.collisions[hcx + (hcy + 1) * var9.wid] & 1 != 0) {
-            var var15: LevelMap;
-            if (this._level == null) {
-                var15 = null;
-            } else {
-                var15 = this._level.map;
-            }
+            var var15: LevelMap = (this._level == null ? null : this._level.map);
             var58 = !(hcx < 0 || hcx >= var15.wid || hcy < 0 || hcy >= var15.hei || var15.collisions[hcx + hcy * var15.wid] & 1 != 0);
         } else {
             var58 = false;
@@ -3321,12 +3306,7 @@ class Earthquaker extends en.Mob {
             b.init();
             var var41: Float;
             var41 = (x + (0.3 + Math.random() * 0.5)) * 24.0;
-            var var20: LevelMap;
-            if (this._level == null) {
-                var20 = null;
-            } else {
-                var20 = this._level.map;
-            }
+            var var20: LevelMap = (this._level == null ? null : this._level.map);
             b.initOrigin(var41, var20.getCeilY(x, this.fallCy, null, null) * 24);
             var fx2: Fx;
             fx2 = this._level.fx;

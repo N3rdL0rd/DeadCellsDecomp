@@ -20,12 +20,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         }
         this.modelNumRandDeck.shuffle();
         this.modelNum = cast(this.modelNumRandDeck.pop(), Int);
-        var doomSfxName: String;
-        if (this.wInfos.strikeChain[2] != null) {
-            doomSfxName = this.wInfos.strikeChain[2].sfxProps.sfxAlt;
-        } else {
-            doomSfxName = "sfx/weapon/absorb.wav";
-        }
+        var doomSfxName: String = (this.wInfos.strikeChain[2] != null ? this.wInfos.strikeChain[2].sfxProps.sfxAlt : "sfx/weapon/absorb.wav");
         if (doomSfxName == null) {
             doomSfxName = "sfx/weapon/absorb.wav";
         }
@@ -89,19 +84,9 @@ class Tombstone extends tool.Cooldown.Weapon {
             var owner4: en.Hero = this.owner;
             var var33: Bool;
             if (owner4._level != null) {
-                var var25: LevelMap;
-                if (owner4._level == null) {
-                    var25 = null;
-                } else {
-                    var25 = owner4._level.map;
-                }
+                var var25: LevelMap = (owner4._level == null ? null : owner4._level.map);
                 if (var25 != null) {
-                    var var140: LevelMap;
-                    if (owner4._level == null) {
-                        var140 = null;
-                    } else {
-                        var140 = owner4._level.map;
-                    }
+                    var var140: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var cx2: Int;
                     cx2 = owner4.cx;
                     var var145: Int;
@@ -112,12 +97,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var140.wid || var145 < 0 || var145 >= var140.hei || var140.collisions[cx2 + var145 * var140.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner4.yr;
-                        var var27: LevelMap;
-                        if (owner4._level == null) {
-                            var27 = null;
-                        } else {
-                            var27 = owner4._level.map;
-                        }
+                        var var27: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var16 = var27.getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr);
                         if (yr2 >= var16 && owner4.dy == 0.0) {
                             var33 = true;
@@ -189,12 +169,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         owner2.diminishingReturns[69] = 0;
         owner2.diminishingReturnsTimers[69] = 0.0;
         var ratio: Float = 1.0;
-        var maxDiminishingFactor: Null<Float>;
-        if (this.item.hasAffix("CascadingTomb")) {
-            maxDiminishingFactor = cast(this.itemInf.props.limit, Float) + cast(this.itemInf.props.buff, Float);
-        } else {
-            maxDiminishingFactor = this.itemInf.props.limit;
-        }
+        var maxDiminishingFactor: Null<Float> = (this.item.hasAffix("CascadingTomb") ? cast(this.itemInf.props.limit, Float) + cast(this.itemInf.props.buff, Float) : this.itemInf.props.limit);
         var i: Int = 0;
         var var8: Int = wave + 1;
         while (i < var8) {
@@ -204,12 +179,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         var doomedOne: Bool = false;
         for (mob in targetMobs) {
             if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.fastCheck.exists(1428160512)) {
-                var var78: Int;
-                if (this.modelNumRandDeck != null) {
-                    var78 = cast(this.modelNumRandDeck.pop(), Int);
-                } else {
-                    var78 = 1;
-                }
+                var var78: Int = (this.modelNumRandDeck != null ? cast(this.modelNumRandDeck.pop(), Int) : 1);
                 this.modelNum = var78;
                 var tombstone: en.TombstoneEntity;
                 tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
@@ -392,12 +362,7 @@ class Tombstone extends tool.Cooldown.Weapon {
 
     public override function set_cycle(v: Int): Int {
         if (v == 0) {
-            var var2: Int;
-            if (this.modelNumRandDeck != null) {
-                var2 = cast(this.modelNumRandDeck.pop(), Int);
-            } else {
-                var2 = 1;
-            }
+            var var2: Int = (this.modelNumRandDeck != null ? cast(this.modelNumRandDeck.pop(), Int) : 1);
             this.modelNum = var2;
         }
         return super.set_cycle(v);
@@ -418,12 +383,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 var14 = Boot.ME;
                 var chargeF2: Float;
                 chargeF2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
-                var var27: Float;
-                if (chargeF2 > 0.0) {
-                    var27 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF);
-                } else {
-                    var27 = 0.0;
-                }
+                var var27: Float = (chargeF2 > 0.0 ? (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF) : 0.0);
                 var14.slowMo(var27, 0.7, null, null);
                 var owner2: en.Hero;
                 owner2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
@@ -436,12 +396,7 @@ class Tombstone extends tool.Cooldown.Weapon {
                 owner3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
                 var chargeF3: Float;
                 chargeF3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
-                var var48: Float;
-                if (chargeF3 > 0.0) {
-                    var48 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF);
-                } else {
-                    var48 = 0.0;
-                }
+                var var48: Float = (chargeF3 > 0.0 ? (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF) : 0.0);
                 owner3.setAffectS(4, var48);
                 var var50: Array<Dynamic>;
                 var50 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; });

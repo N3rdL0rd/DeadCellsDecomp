@@ -598,12 +598,7 @@ class TransformConstraint implements spine.Constraint {
                 c14 = target4.c;
                 var d16: Float;
                 d16 = target4.d;
-                var var705: Float;
-                if (a14 * d16 - b14 * c14 > 0.0) {
-                    var705 = spine.utils.SpineUtils.degRad;
-                } else {
-                    var705 = -spine.utils.SpineUtils.degRad;
-                }
+                var var705: Float = (a14 * d16 - b14 * c14 > 0.0 ? spine.utils.SpineUtils.degRad : -spine.utils.SpineUtils.degRad);
                 var var710: Float;
                 var710 = this.data.offsetRotation * var705;
                 var var713: Float;
@@ -773,12 +768,7 @@ class TransformConstraint implements spine.Constraint {
                 c18 = target5.c;
                 var d21: Float;
                 d21 = target5.d;
-                var var859: Float;
-                if (a18 * d21 - b19 * c18 > 0.0) {
-                    var859 = spine.utils.SpineUtils.degRad;
-                } else {
-                    var859 = -spine.utils.SpineUtils.degRad;
-                }
+                var var859: Float = (a18 * d21 - b19 * c18 > 0.0 ? spine.utils.SpineUtils.degRad : -spine.utils.SpineUtils.degRad);
                 var var864: Float;
                 var864 = this.data.offsetRotation * var859;
                 var var867: Float;

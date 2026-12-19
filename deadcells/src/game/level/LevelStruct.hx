@@ -431,20 +431,10 @@ class LevelStruct {
                 _newLvl = ex1;
                 _newId = _newExitMap.get(ex1);
             }
-            var var15: String;
-            if (_newId == "") {
-                var15 = id;
-            } else {
-                var15 = _newId;
-            }
+            var var15: String = (_newId == "" ? id : _newId);
             _newId = var15;
             if (_newLvl != null) {
-                var moddedExit: RoomNode;
-                if (templateId != null) {
-                    moddedExit = this.createNode(null, templateId, null, _newId);
-                } else {
-                    moddedExit = this.createNode("Exit", null, group, _newId);
-                }
+                var moddedExit: RoomNode = (templateId != null ? this.createNode(null, templateId, null, _newId) : this.createNode("Exit", null, group, _newId));
                 moddedExit.setExit(_newLvl);
                 pr.Game.ME.nextLevelOverridenExit.remove(dest);
                 return moddedExit;
@@ -454,12 +444,7 @@ class LevelStruct {
         if (templateId != null) {
             n = this.createNode(null, templateId, null, id);
         } else {
-            var var37: String;
-            if (id == null) {
-                var37 = dest;
-            } else {
-                var37 = id;
-            }
+            var var37: String = (id == null ? dest : id);
             n = this.createNode("Exit", null, group, var37);
         }
         n.setExit(dest);
@@ -477,30 +462,15 @@ class LevelStruct {
     public function listBetween(start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): Array<RoomNode> {
         var s: RoomNode = this.getId(start);
         var a: Array<RoomNode> = ([] : Array<RoomNode>);
-        var ends1: Array<Dynamic>;
-        if (Std.is(ends, String)) {
-            ends1 = [ends];
-        } else {
-            ends1 = ends;
-        }
+        var ends1: Array<Dynamic> = (Std.is(ends, String) ? [ends] : ends);
         for (end in ends1) {
-            var var6: String;
-            if (end == null) {
-                var6 = null;
-            } else {
-                var6 = Std.string(end);
-            }
+            var var6: String = (end == null ? null : Std.string(end));
             var e: RoomNode;
             e = this.getId(var6);
             if (e == s) {
                 var var31: String;
                 var31 = "Start and end are the same room. Start id " + start + " - end id ";
-                var var32: String;
-                if (end == null) {
-                    var32 = null;
-                } else {
-                    var32 = Std.string(end);
-                }
+                var var32: String = (end == null ? null : Std.string(end));
                 throw var31 + var32;
             }
             while (e != s) {
@@ -509,12 +479,7 @@ class LevelStruct {
                 if (p == null) {
                     var var35: String;
                     var35 = start + " is not a parent of ";
-                    var var36: String;
-                    if (end == null) {
-                        var36 = null;
-                    } else {
-                        var36 = Std.string(end);
-                    }
+                    var var36: String = (end == null ? null : Std.string(end));
                     throw var35 + var36;
                 }
                 var indexOf2: Int;
@@ -733,12 +698,7 @@ class LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var15;
-        var var23: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
-            var23 = null;
-        } else {
-            var23 = (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
-        }
+        var var23: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         sorted.sort(var23);
         var n: RoomNode = null;
         for (n_it in sorted) {

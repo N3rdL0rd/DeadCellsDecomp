@@ -402,12 +402,7 @@ class SubTeleporter extends en.Interactive {
                 hCd2 = h.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = h.cd.fastCheck.get(226492416);
-                var var19: Float;
-                if (get2 == null) {
-                    var19 = 0.0;
-                } else {
-                    var19 = get2.frames;
-                }
+                var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
                 h.lastSay.hideBg();
                 h.lastSay.tf.set_textColor(16777215);

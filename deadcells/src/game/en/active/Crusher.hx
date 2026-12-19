@@ -149,12 +149,7 @@ class Crusher extends en.Active {
             c1 = c.next();
             var var29: Bool;
             if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, false, null)) {
-                var var28: LevelMap;
-                if (this._level == null) {
-                    var28 = null;
-                } else {
-                    var28 = this._level.map;
-                }
+                var var28: LevelMap = (this._level == null ? null : this._level.map);
                 var var78: Int = c1.dx + c1.e.cx;
                 var var84: Int = c1.dy + c1.e.cy + 1;
                 var29 = var78 < 0 || var78 >= var28.wid || var84 < 0 || var84 >= var28.hei || var28.collisions[var78 + var84 * var28.wid] & 1 != 0;
@@ -262,12 +257,7 @@ class Crusher extends en.Active {
     public function canAttack(e: Entity): Bool {
         var var13: Bool;
         if (Std.is(e, en.Mob) && e._team == this._level.teamMob && e.canBeHitBy(this) && this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy))) {
-            var var12: LevelMap;
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                var12 = this._level.map;
-            }
+            var var12: LevelMap = (this._level == null ? null : this._level.map);
             var eCx: Int = e.cx;
             var var76: Int = this.cy + 1;
             var13 = eCx < 0 || eCx >= var12.wid || var76 < 0 || var76 >= var12.hei || var12.collisions[eCx + var76 * var12.wid] & 1 != 0;
@@ -285,12 +275,7 @@ class Crusher extends en.Active {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
-                var var92: LevelMap;
-                if (this._level == null) {
-                    var92 = null;
-                } else {
-                    var92 = this._level.map;
-                }
+                var var92: LevelMap = (this._level == null ? null : this._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy: Int;
@@ -315,12 +300,7 @@ class Crusher extends en.Active {
             var var33: Int = var142;
             var var34: Int = var151;
             var var35: Int = var162;
-            var var165: LevelMap;
-            if (this._level == null) {
-                var165 = null;
-            } else {
-                var165 = this._level.map;
-            }
+            var var165: LevelMap = (this._level == null ? null : this._level.map);
             var var15: LevelMap;
             var var41: Bool;
             if (var131 >= 0 && var131 < var165.wid && var142 >= 0 && var142 < var165.hei) {
@@ -376,12 +356,7 @@ class Crusher extends en.Active {
             }
             var var44: Bool;
             if (!var41) {
-                var var251: LevelMap;
-                if (this._level == null) {
-                    var251 = null;
-                } else {
-                    var251 = this._level.map;
-                }
+                var var251: LevelMap = (this._level == null ? null : this._level.map);
                 var var253: Int;
                 var253 = cast(var19, Int);
                 var var256: Int;
@@ -392,12 +367,7 @@ class Crusher extends en.Active {
                     var var45: SpotFlags;
                     var45 = var251.fastSpots[var256];
                     if (var45 != null) {
-                        var var261: Int;
-                        if (var253 > 31) {
-                            var261 = var45.high;
-                        } else {
-                            var261 = var45.low;
-                        }
+                        var var261: Int = (var253 > 31 ? var45.high : var45.low);
                         var44 = var261 & 1 << var253 != 0;
                     } else {
                         var44 = false;
@@ -408,12 +378,7 @@ class Crusher extends en.Active {
             }
             var var377: Bool;
             if (var44) {
-                var var267: LevelMap;
-                if (this._level == null) {
-                    var267 = null;
-                } else {
-                    var267 = this._level.map;
-                }
+                var var267: LevelMap = (this._level == null ? null : this._level.map);
                 var var39: LevelMap;
                 var var47: Bool;
                 if (var151 >= 0 && var151 < var267.wid && var162 >= 0 && var162 < var267.hei) {
@@ -469,12 +434,7 @@ class Crusher extends en.Active {
                 }
                 var var48: Bool;
                 if (!var47) {
-                    var var358: LevelMap;
-                    if (this._level == null) {
-                        var358 = null;
-                    } else {
-                        var358 = this._level.map;
-                    }
+                    var var358: LevelMap = (this._level == null ? null : this._level.map);
                     var var360: Int;
                     var360 = cast(var19, Int);
                     var var363: Int;
@@ -485,12 +445,7 @@ class Crusher extends en.Active {
                         var var368: SpotFlags;
                         var368 = var358.fastSpots[var363];
                         if (var368 != null) {
-                            var var372: Int;
-                            if (var360 > 31) {
-                                var372 = var368.high;
-                            } else {
-                                var372 = var368.low;
-                            }
+                            var var372: Int = (var360 > 31 ? var368.high : var368.low);
                             var48 = var372 & 1 << var360 != 0;
                         } else {
                             var48 = false;
@@ -538,12 +493,7 @@ class Crusher extends en.Active {
                 var var55: Int;
                 var55 = var34 + 1;
                 for (var398 in var163...var55) {
-                    var var400: LevelMap;
-                    if (var3._level == null) {
-                        var400 = null;
-                    } else {
-                        var400 = var3._level.map;
-                    }
+                    var var400: LevelMap = (var3._level == null ? null : var3._level.map);
                     var var433: LevelMap;
                     var var61: Bool;
                     if (var52 >= 0 && var52 < var400.wid && var398 >= 0 && var398 < var400.hei) {
@@ -613,12 +563,7 @@ class Crusher extends en.Active {
                     }
                     var var63: Bool;
                     if (!var61) {
-                        var var487: LevelMap;
-                        if (var3._level == null) {
-                            var487 = null;
-                        } else {
-                            var487 = var3._level.map;
-                        }
+                        var var487: LevelMap = (var3._level == null ? null : var3._level.map);
                         var var489: Int;
                         var489 = cast(var19, Int);
                         var wid4: Int;
@@ -631,12 +576,7 @@ class Crusher extends en.Active {
                             var var497: SpotFlags;
                             var497 = var487.fastSpots[var492];
                             if (var497 != null) {
-                                var var501: Int;
-                                if (var489 > 31) {
-                                    var501 = var497.high;
-                                } else {
-                                    var501 = var497.low;
-                                }
+                                var var501: Int = (var489 > 31 ? var497.high : var497.low);
                                 var63 = var501 & 1 << var489 != 0;
                             } else {
                                 var63 = false;
@@ -661,12 +601,7 @@ class Crusher extends en.Active {
                 var var513: Int;
                 var513 = var34 + 1;
                 for (var514 in var163...var513) {
-                    var var516: LevelMap;
-                    if (var3._level == null) {
-                        var516 = null;
-                    } else {
-                        var516 = var3._level.map;
-                    }
+                    var var516: LevelMap = (var3._level == null ? null : var3._level.map);
                     var var552: LevelMap;
                     var var607: Bool;
                     if (var514 >= 0 && var514 < var516.wid && var52 >= 0 && var52 < var516.hei) {
@@ -736,12 +671,7 @@ class Crusher extends en.Active {
                     }
                     var var617: Bool;
                     if (!var607) {
-                        var var609: LevelMap;
-                        if (var3._level == null) {
-                            var609 = null;
-                        } else {
-                            var609 = var3._level.map;
-                        }
+                        var var609: LevelMap = (var3._level == null ? null : var3._level.map);
                         var var611: Int;
                         var611 = cast(var19, Int);
                         var wid7: Int;
@@ -754,12 +684,7 @@ class Crusher extends en.Active {
                             var var620: SpotFlags;
                             var620 = var609.fastSpots[var614];
                             if (var620 != null) {
-                                var var624: Int;
-                                if (var611 > 31) {
-                                    var624 = var620.high;
-                                } else {
-                                    var624 = var620.low;
-                                }
+                                var var624: Int = (var611 > 31 ? var620.high : var620.low);
                                 var617 = var624 & 1 << var611 != 0;
                             } else {
                                 var617 = false;
@@ -787,12 +712,7 @@ class Crusher extends en.Active {
         var var635: Int = var142;
         var var636: Int = var151;
         var var637: Int = var162;
-        var var64: ((Int, Int) -> Bool);
-        if (var89) {
-            var64 = this.isPositionEmptyWithoutOneWay;
-        } else {
-            var64 = this.isPositionEmpty;
-        }
+        var var64: ((Int, Int) -> Bool) = (var89 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
         var var642: Int;
         var var644: Int;
         if (var64(var131, var142) && var64(var151, var162)) {

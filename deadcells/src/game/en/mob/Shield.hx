@@ -472,22 +472,12 @@ class Shield extends en.Mob {
     public function hasPlatformUntil(tx: Int): Bool {
         var x: Int = this.cx;
         while (x != tx) {
-            var var5: LevelMap;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var5 = this._level.map;
-            }
+            var var5: LevelMap = (this._level == null ? null : this._level.map);
             var cy2: Int = this.cy;
             if (x < 0 || x >= var5.wid || cy2 < 0 || cy2 >= var5.hei || var5.collisions[x + cy2 * var5.wid] & 1 != 0) {
                 return false;
             }
-            var var9: LevelMap;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
+            var var9: LevelMap = (this._level == null ? null : this._level.map);
             var var31: Int;
             var31 = this.cy + 1;
             if (!(x < 0 || x >= var9.wid || var31 < 0 || var31 >= var9.hei || var9.collisions[x + var31 * var9.wid] & 1 != 0)) {
@@ -589,12 +579,7 @@ class Shield extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var var17: Int;
-        if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-            var17 = this.dir;
-        } else {
-            var17 = -this.dir;
-        }
+        var var17: Int = (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab ? this.dir : -this.dir);
         this.shieldDir = var17;
         if (this.cd.fastCheck.exists(1170210816)) {
             this._level.fx.tailLine(this, 16711680, 1.0, 2.0, null);
@@ -604,19 +589,9 @@ class Shield extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var49: LevelMap;
-                if (this._level == null) {
-                    var49 = null;
-                } else {
-                    var49 = this._level.map;
-                }
+                var var49: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var51: Int;
@@ -627,12 +602,7 @@ class Shield extends en.Mob {
                 if (cx2 < 0 || cx2 >= var49.wid || var51 < 0 || var51 >= var49.hei || var49.collisions[cx2 + var51 * var49.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -688,12 +658,7 @@ class Shield extends en.Mob {
                         minDist = 3;
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
-                        var var103: Int;
-                        if (aTarget3 == null) {
-                            var103 = this.dir;
-                        } else {
-                            var103 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var103: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var117: Float;
                         if (super.get_pf() == null) {
                             var117 = 0.0;
@@ -719,12 +684,7 @@ class Shield extends en.Mob {
                             mvWalk = super.get_mvWalk();
                             var aTarget2: Entity;
                             aTarget2 = this.aTarget;
-                            var var162: Int;
-                            if (aTarget2 == null) {
-                                var162 = this.dir;
-                            } else {
-                                var162 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var162: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             mvWalk.hJump(-var162 * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
@@ -739,18 +699,8 @@ class Shield extends en.Mob {
                                 if (var42 == null) {
                                     var42 = 0;
                                 }
-                                var var187: Int;
-                                if (aTarget4 == null) {
-                                    var187 = this.dir;
-                                } else {
-                                    var187 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
-                                var var203: Int;
-                                if (var187 == -1) {
-                                    var203 = pf2.left + cast(var42, Int);
-                                } else {
-                                    var203 = pf2.left + pf2.wid - 1 - cast(var42, Int);
-                                }
+                                var var187: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                                var var203: Int = (var187 == -1 ? pf2.left + cast(var42, Int) : pf2.left + pf2.wid - 1 - cast(var42, Int));
                                 var pf3: Platform;
                                 pf3 = super.get_pf();
                                 move2.goto(var203, pf3.walkY);

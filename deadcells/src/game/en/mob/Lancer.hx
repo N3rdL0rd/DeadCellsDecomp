@@ -1659,24 +1659,14 @@ class Lancer extends en.Mob {
                     if (this._level == null) {
                         var9 = null;
                     } else {
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
+                        var var11: LevelMap = (this._level == null ? null : this._level.map);
                         var9 = var11.getRoomAt(this.cx, this.cy);
                     }
                     var var14: Room;
                     if (o1._level == null) {
                         var14 = null;
                     } else {
-                        var var47: LevelMap;
-                        if (o1._level == null) {
-                            var47 = null;
-                        } else {
-                            var47 = o1._level.map;
-                        }
+                        var var47: LevelMap = (o1._level == null ? null : o1._level.map);
                         var14 = var47.getRoomAt(o1.cx, o1.cy);
                     }
                     if (var9 != var14) {
@@ -3779,12 +3769,7 @@ class Lancer extends en.Mob {
         var var6: Bool = (switch (r) { case __ClosureCtx_13332.Ctx(__param, _, _): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (r) { case __ClosureCtx_13332.Ctx(_, __param, _): __param; }).chargeF;
-            var var18: Float;
-            if (chargeF2 > 0.0) {
-                var18 = (switch (r) { case __ClosureCtx_13332.Ctx(_, __param, _): __param; }).framesToSec((switch (r) { case __ClosureCtx_13332.Ctx(_, __param, _): __param; }).chargeF);
-            } else {
-                var18 = 0.0;
-            }
+            var var18: Float = (chargeF2 > 0.0 ? (switch (r) { case __ClosureCtx_13332.Ctx(_, __param, _): __param; }).framesToSec((switch (r) { case __ClosureCtx_13332.Ctx(_, __param, _): __param; }).chargeF) : 0.0);
             if (var18 <= 0.32) {
                 var var20: Array<Dynamic>;
                 var20 = (switch (r) { case __ClosureCtx_13332.Ctx(__param, _, _): __param; });
@@ -4093,12 +4078,7 @@ class Lancer extends en.Mob {
         }
         var var778: Int = Std.int(var761 + areaHor3.widPx * 0.5);
         for (var779 in Std.int(var741 - areaHor5.widPx * 0.5)...var778) {
-            var var45: LevelMap;
-            if ((switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; })._level == null) {
-                var45 = null;
-            } else {
-                var45 = (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; })._level.map;
-            }
+            var var45: LevelMap = ((switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; })._level == null ? null : (switch (inf) { case __ClosureCtx_13337.Ctx(_, _, __param): __param; })._level.map);
             var var783: Int;
             var783 = Std.int(var779 / 24);
             var areaHor4: tool.Area;

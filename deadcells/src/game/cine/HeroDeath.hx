@@ -40,15 +40,10 @@ class HeroDeath extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, null, cast 2000);
@@ -62,15 +57,10 @@ class HeroDeath extends HeroDeathBase {
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 0.6, null, 500.0);
@@ -105,30 +95,20 @@ class HeroDeath extends HeroDeathBase {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 1.0, null, 500.0);
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.attacker.sprAlpha;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = (_setV) -> this.attacker.set_sprAlpha(cast(_setV, Float));
         var6 = var5;
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 0.0, null, cast 700);
@@ -243,12 +223,7 @@ class HeroDeath extends HeroDeathBase {
         }
         var tw2: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.hom.yr;
-        var var34: (Void -> Float);
-        if (var33 == null) {
-            var34 = null;
-        } else {
-            var34 = () -> cast(var33(), Float);
-        }
+        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
         var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
         var var36: ((Float) -> Void);
         var36 = var35;
@@ -256,12 +231,7 @@ class HeroDeath extends HeroDeathBase {
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
-        var var94: (Void -> Float);
-        if (var93 == null) {
-            var94 = null;
-        } else {
-            var94 = () -> cast(var93(), Float);
-        }
+        var var94: (Void -> Float) = (var93 == null ? null : () -> cast(var93(), Float));
         var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
         var var96: ((Float) -> Void);
         var96 = var95;

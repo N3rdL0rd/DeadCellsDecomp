@@ -407,19 +407,9 @@ class BackShield extends en.Mob {
     public override function behaviourAi(): Void {
         var var19: Bool;
         if (this._level != null) {
-            var var3: LevelMap;
-            if (this._level == null) {
-                var3 = null;
-            } else {
-                var3 = this._level.map;
-            }
+            var var3: LevelMap = (this._level == null ? null : this._level.map);
             if (var3 != null) {
-                var var47: LevelMap;
-                if (this._level == null) {
-                    var47 = null;
-                } else {
-                    var47 = this._level.map;
-                }
+                var var47: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var49: Int;
@@ -430,12 +420,7 @@ class BackShield extends en.Mob {
                 if (cx2 < 0 || cx2 >= var47.wid || var49 < 0 || var49 >= var47.hei || var47.collisions[cx2 + var49 * var47.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var9: LevelMap;
-                    if (this._level == null) {
-                        var9 = null;
-                    } else {
-                        var9 = this._level.map;
-                    }
+                    var var9: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -491,12 +476,7 @@ class BackShield extends en.Mob {
                         minDist = 3;
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
-                        var var101: Int;
-                        if (aTarget3 == null) {
-                            var101 = this.dir;
-                        } else {
-                            var101 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var101: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var115: Float;
                         if (super.get_pf() == null) {
                             var115 = 0.0;
@@ -522,12 +502,7 @@ class BackShield extends en.Mob {
                             mvWalk = super.get_mvWalk();
                             var aTarget2: Entity;
                             aTarget2 = this.aTarget;
-                            var var160: Int;
-                            if (aTarget2 == null) {
-                                var160 = this.dir;
-                            } else {
-                                var160 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var160: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             mvWalk.hJump(-var160 * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
@@ -542,18 +517,8 @@ class BackShield extends en.Mob {
                                 if (var41 == null) {
                                     var41 = 0;
                                 }
-                                var var185: Int;
-                                if (aTarget4 == null) {
-                                    var185 = this.dir;
-                                } else {
-                                    var185 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                }
-                                var var201: Int;
-                                if (var185 == -1) {
-                                    var201 = pf2.left + cast(var41, Int);
-                                } else {
-                                    var201 = pf2.left + pf2.wid - 1 - cast(var41, Int);
-                                }
+                                var var185: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                                var var201: Int = (var185 == -1 ? pf2.left + cast(var41, Int) : pf2.left + pf2.wid - 1 - cast(var41, Int));
                                 var pf3: Platform;
                                 pf3 = super.get_pf();
                                 move2.goto(var201, pf3.walkY);

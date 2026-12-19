@@ -124,19 +124,9 @@ class GiantStaff extends tool.Cooldown.Weapon {
             var owner3: en.Hero = this.owner;
             var var28: Bool;
             if (owner3._level != null) {
-                var var21: LevelMap;
-                if (owner3._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = owner3._level.map;
-                }
+                var var21: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 if (var21 != null) {
-                    var var96: LevelMap;
-                    if (owner3._level == null) {
-                        var96 = null;
-                    } else {
-                        var96 = owner3._level.map;
-                    }
+                    var var96: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var cx2: Int;
                     cx2 = owner3.cx;
                     var var101: Int;
@@ -147,12 +137,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
                     if (cx2 < 0 || cx2 >= var96.wid || var101 < 0 || var101 >= var96.hei || var96.collisions[cx2 + var101 * var96.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = owner3.yr;
-                        var var22: LevelMap;
-                        if (owner3._level == null) {
-                            var22 = null;
-                        } else {
-                            var22 = owner3._level.map;
-                        }
+                        var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var9 = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                         if (yr2 >= var9 && owner3.dy == 0.0) {
                             var28 = true;

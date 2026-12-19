@@ -100,12 +100,7 @@ class LineSelector extends Process {
         this.fbSelect = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 10, cast 10);
         var tw2: Tweenie = this.tw;
         var var52: (Void -> Dynamic) = () -> this.fbSelect.alpha;
-        var var53: (Void -> Float);
-        if (var52 == null) {
-            var53 = null;
-        } else {
-            var53 = () -> cast(var52(), Float);
-        }
+        var var53: (Void -> Float) = (var52 == null ? null : () -> cast(var52(), Float));
         var var54: ((Dynamic) -> Void) = (_setV) -> this.fbSelect.alpha = cast(_setV, Float);
         var var55: ((Float) -> Void);
         var55 = var54;
@@ -131,24 +126,14 @@ class LineSelector extends Process {
         this.onResize();
         var tw3: Tweenie = this.tw;
         var var221: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var222: (Void -> Float);
-        if (var221 == null) {
-            var222 = null;
-        } else {
-            var222 = () -> cast(var221(), Float);
-        }
+        var var222: (Void -> Float) = (var221 == null ? null : () -> cast(var221(), Float));
         var var223: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
         var var224: ((Float) -> Void);
         var224 = var223;
         tw3.terminate_(var222, var224, false);
         var tw4: Tweenie = this.tw;
         var var227: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var228: (Void -> Float);
-        if (var227 == null) {
-            var228 = null;
-        } else {
-            var228 = () -> cast(var227(), Float);
-        }
+        var var228: (Void -> Float) = (var227 == null ? null : () -> cast(var227(), Float));
         var var229: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
         var var230: ((Float) -> Void);
         var230 = var229;
@@ -161,12 +146,7 @@ class LineSelector extends Process {
         var i: Array<Float> = [0.0];
         var tw5: Tweenie = this.tw;
         var var246: (Void -> Dynamic) = () -> i[0];
-        var var247: (Void -> Float);
-        if (var246 == null) {
-            var247 = null;
-        } else {
-            var247 = () -> cast(var246(), Float);
-        }
+        var var247: (Void -> Float) = (var246 == null ? null : () -> cast(var246(), Float));
         var var248: ((Dynamic) -> Void) = (_setV) -> i[0] = cast(_setV, Float);
         var var249: ((Float) -> Void);
         var249 = var248;
@@ -200,22 +180,12 @@ class LineSelector extends Process {
     }
 
     public function get_widBox(): Int {
-        var var8: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var8 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var8 = hxd.Window.getInstance().get_width();
-        }
+        var var8: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         return Std.int(var8 * 0.4);
     }
 
     public function get_heiBox(): Int {
-        var var8: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var8 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var8 = hxd.Window.getInstance().get_height();
-        }
+        var var8: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         return Std.int(var8 * 0.4);
     }
 
@@ -248,72 +218,42 @@ class LineSelector extends Process {
     public function showContent(): Void {
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.leftArrow.alpha;
-        var var5: (Void -> Float);
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (_setV) -> this.leftArrow.alpha = cast(_setV, Float);
         var var7: ((Float) -> Void);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> this.rightArrow.alpha;
-        var var23: (Void -> Float);
-        if (var22 == null) {
-            var23 = null;
-        } else {
-            var23 = () -> cast(var22(), Float);
-        }
+        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
         var var24: ((Dynamic) -> Void) = (_setV) -> this.rightArrow.alpha = cast(_setV, Float);
         var var25: ((Float) -> Void);
         var25 = var24;
         _tween = Tweenie.inlineL357(tw3, var23, var25, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
         var var35: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var36: (Void -> Float);
-        if (var35 == null) {
-            var36 = null;
-        } else {
-            var36 = () -> cast(var35(), Float);
-        }
+        var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
         var var37: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
         var var38: ((Float) -> Void);
         var38 = var37;
         _tween = Tweenie.inlineL357(tw4, var36, var38, cast 0, 1.0, 200.0);
         var tw5: Tweenie = this.tw;
         var var48: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var49: (Void -> Float);
-        if (var48 == null) {
-            var49 = null;
-        } else {
-            var49 = () -> cast(var48(), Float);
-        }
+        var var49: (Void -> Float) = (var48 == null ? null : () -> cast(var48(), Float));
         var var50: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
         var var51: ((Float) -> Void);
         var51 = var50;
         _tween = Tweenie.inlineL357(tw5, var49, var51, cast 0, 1.0, 200.0);
         var tw6: Tweenie = this.tw;
         var var61: (Void -> Dynamic) = () -> this.descText.alpha;
-        var var62: (Void -> Float);
-        if (var61 == null) {
-            var62 = null;
-        } else {
-            var62 = () -> cast(var61(), Float);
-        }
+        var var62: (Void -> Float) = (var61 == null ? null : () -> cast(var61(), Float));
         var var63: ((Dynamic) -> Void) = (_setV) -> this.descText.alpha = cast(_setV, Float);
         var var64: ((Float) -> Void);
         var64 = var63;
         _tween = Tweenie.inlineL357(tw6, var62, var64, cast 0, 1.0, 200.0);
         var tw7: Tweenie = this.tw;
         var var74: (Void -> Dynamic) = () -> this.wrapperSkin.alpha;
-        var var75: (Void -> Float);
-        if (var74 == null) {
-            var75 = null;
-        } else {
-            var75 = () -> cast(var74(), Float);
-        }
+        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
         var var76: ((Dynamic) -> Void) = (_setV) -> this.wrapperSkin.alpha = cast(_setV, Float);
         var var77: ((Float) -> Void);
         var77 = var76;
@@ -324,12 +264,7 @@ class LineSelector extends Process {
     public function updateData(isCurrent: Bool, name: String, desc: String): Void {
         var tw2: Tweenie = this.tw;
         var var7: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var8: (Void -> Float);
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
         var var10: ((Float) -> Void);
         var10 = var9;
@@ -337,12 +272,7 @@ class LineSelector extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, var12, 200.0);
         var tw3: Tweenie = this.tw;
         var var32: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var33: (Void -> Float);
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
+        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
         var var34: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
         var var35: ((Float) -> Void);
         var35 = var34;
@@ -359,12 +289,7 @@ class LineSelector extends Process {
         if (desc != null) {
             var tw4: Tweenie = this.tw;
             var var58: (Void -> Dynamic) = () -> this.descText.alpha;
-            var var59: (Void -> Float);
-            if (var58 == null) {
-                var59 = null;
-            } else {
-                var59 = () -> cast(var58(), Float);
-            }
+            var var59: (Void -> Float) = (var58 == null ? null : () -> cast(var58(), Float));
             var var60: ((Dynamic) -> Void) = (_setV) -> this.descText.alpha = cast(_setV, Float);
             var var61: ((Float) -> Void);
             var61 = var60;
@@ -410,18 +335,8 @@ class LineSelector extends Process {
     public override function onResize(): Void {
         super.onResize();
         var root2: h2d.Layers = this.root;
-        var var32: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var32 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var32 = hxd.Window.getInstance().get_width();
-        }
-        var var36: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var36 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var36 = hxd.Window.getInstance().get_height();
-        }
+        var var32: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        var var36: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         root2.posChanged = true;
         root2.x = var32 >> 1;
         root2.posChanged = true;
@@ -464,12 +379,7 @@ class LineSelector extends Process {
         var currentText3: Text = this.currentText;
         var currentText2: Text = this.currentText;
         var var131: Float = -Std.int(currentText2.get_textWidth() * currentText2.scaleX) >> 1;
-        var var136: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var136 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var136 = hxd.Window.getInstance().get_height();
-        }
+        var var136: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var140: Float = var136 * 0.1;
         var var141: Int = Std.int(var140);
         currentText3.posChanged = true;
@@ -496,12 +406,7 @@ class LineSelector extends Process {
         wrapperSkin2.scaleY = pixelScale3;
         var wrapperSkin3: h2d.Object<Dynamic> = this.wrapperSkin;
         var var169: Int = this.get_heiBox() >> 1;
-        var var174: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var174 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var174 = hxd.Window.getInstance().get_height();
-        }
+        var var174: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var179: Int = Std.int(var174 * 0.1);
         wrapperSkin3.posChanged = true;
         wrapperSkin3.y = var169 + var179;
@@ -520,12 +425,7 @@ class LineSelector extends Process {
                 if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
                     var var84: Int;
                     var84 = parent2.get_bindings().primary[13];
-                    var var92: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0) {
-                        var92 = hxd.Key.isDown(var84);
-                    } else {
-                        var92 = false;
-                    }
+                    var var92: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0 ? hxd.Key.isDown(var84) : false);
                     var var18: Bool;
                     if (!var92) {
                         var var96: Int;
@@ -541,12 +441,7 @@ class LineSelector extends Process {
                     if (!var18) {
                         var var108: Int;
                         var108 = parent2.get_bindings().third[13];
-                        var var20: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
-                            var20 = hxd.Key.isDown(var108);
-                        } else {
-                            var20 = false;
-                        }
+                        var var20: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0 ? hxd.Key.isDown(var108) : false);
                         var118 = var20;
                     } else {
                         var118 = true;
@@ -568,12 +463,7 @@ class LineSelector extends Process {
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
                     var var185: Int;
                     var185 = parent3.get_bindings().primary[13];
-                    var var195: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var185 >= 0) {
-                        var195 = hxd.Key.isPressed(var185);
-                    } else {
-                        var195 = false;
-                    }
+                    var var195: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var185 >= 0 ? hxd.Key.isPressed(var185) : false);
                     var var209: Bool;
                     if (!var195) {
                         var var199: Int;
@@ -589,12 +479,7 @@ class LineSelector extends Process {
                     if (!var209) {
                         var var213: Int;
                         var213 = parent3.get_bindings().third[13];
-                        var var23: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
-                            var23 = hxd.Key.isPressed(var213);
-                        } else {
-                            var23 = false;
-                        }
+                        var var23: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0 ? hxd.Key.isPressed(var213) : false);
                         var223 = var23;
                     } else {
                         var223 = true;
@@ -628,12 +513,7 @@ class LineSelector extends Process {
                 if (!parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11]) && !parent4.padIsDown(parent4.get_bindings().padC[11])) {
                     var var436: Int;
                     var436 = parent4.get_bindings().primary[11];
-                    var var446: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0) {
-                        var446 = hxd.Key.isDown(var436);
-                    } else {
-                        var446 = false;
-                    }
+                    var var446: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var436 >= 0 ? hxd.Key.isDown(var436) : false);
                     var var460: Bool;
                     if (!var446) {
                         var var450: Int;
@@ -649,12 +529,7 @@ class LineSelector extends Process {
                     if (!var460) {
                         var var464: Int;
                         var464 = parent4.get_bindings().third[11];
-                        var var474: Bool;
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var464 >= 0) {
-                            var474 = hxd.Key.isDown(var464);
-                        } else {
-                            var474 = false;
-                        }
+                        var var474: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var464 >= 0 ? hxd.Key.isDown(var464) : false);
                         var475 = var474;
                     } else {
                         var475 = true;
@@ -676,12 +551,7 @@ class LineSelector extends Process {
                 if (!parent5.padIsPressed(parent5.get_bindings().padA[11]) && !parent5.padIsPressed(parent5.get_bindings().padB[11]) && !parent5.padIsPressed(parent5.get_bindings().padC[11])) {
                     var var544: Int;
                     var544 = parent5.get_bindings().primary[11];
-                    var var554: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
-                        var554 = hxd.Key.isPressed(var544);
-                    } else {
-                        var554 = false;
-                    }
+                    var var554: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0 ? hxd.Key.isPressed(var544) : false);
                     var var568: Bool;
                     if (!var554) {
                         var var558: Int;
@@ -697,12 +567,7 @@ class LineSelector extends Process {
                     if (!var568) {
                         var var572: Int;
                         var572 = parent5.get_bindings().third[11];
-                        var var43: Bool;
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0) {
-                            var43 = hxd.Key.isPressed(var572);
-                        } else {
-                            var43 = false;
-                        }
+                        var var43: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0 ? hxd.Key.isPressed(var572) : false);
                         var582 = var43;
                     } else {
                         var582 = true;
@@ -733,12 +598,7 @@ class LineSelector extends Process {
             if (!parent6.padIsDown(parent6.get_bindings().padA[11]) && !parent6.padIsDown(parent6.get_bindings().padB[11]) && !parent6.padIsDown(parent6.get_bindings().padC[11])) {
                 var var812: Int;
                 var812 = parent6.get_bindings().primary[11];
-                var var822: Bool;
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var812 >= 0) {
-                    var822 = hxd.Key.isDown(var812);
-                } else {
-                    var822 = false;
-                }
+                var var822: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var812 >= 0 ? hxd.Key.isDown(var812) : false);
                 var var836: Bool;
                 if (!var822) {
                     var var826: Int;
@@ -754,12 +614,7 @@ class LineSelector extends Process {
                 if (!var836) {
                     var var840: Int;
                     var840 = parent6.get_bindings().third[11];
-                    var var850: Bool;
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var840 >= 0) {
-                        var850 = hxd.Key.isDown(var840);
-                    } else {
-                        var850 = false;
-                    }
+                    var var850: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var840 >= 0 ? hxd.Key.isDown(var840) : false);
                     var851 = var850;
                 } else {
                     var851 = true;
@@ -782,12 +637,7 @@ class LineSelector extends Process {
                 if (!parent7.padIsDown(parent7.get_bindings().padA[13]) && !parent7.padIsDown(parent7.get_bindings().padB[13]) && !parent7.padIsDown(parent7.get_bindings().padC[13])) {
                     var var913: Int;
                     var913 = parent7.get_bindings().primary[13];
-                    var var923: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var913 >= 0) {
-                        var923 = hxd.Key.isDown(var913);
-                    } else {
-                        var923 = false;
-                    }
+                    var var923: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var913 >= 0 ? hxd.Key.isDown(var913) : false);
                     var var936: Bool;
                     if (!var923) {
                         var var927: Int;
@@ -803,12 +653,7 @@ class LineSelector extends Process {
                     if (!var936) {
                         var var940: Int;
                         var940 = parent7.get_bindings().third[13];
-                        var var46: Bool;
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var940 >= 0) {
-                            var46 = hxd.Key.isDown(var940);
-                        } else {
-                            var46 = false;
-                        }
+                        var var46: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var940 >= 0 ? hxd.Key.isDown(var940) : false);
                         var950 = var46;
                     } else {
                         var950 = true;
@@ -847,12 +692,7 @@ class LineSelector extends Process {
             if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
                 var var1031: Int;
                 var1031 = parent8.get_bindings().primary[14];
-                var var1041: Bool;
-                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1031 >= 0) {
-                    var1041 = hxd.Key.isPressed(var1031);
-                } else {
-                    var1041 = false;
-                }
+                var var1041: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1031 >= 0 ? hxd.Key.isPressed(var1031) : false);
                 var var1055: Bool;
                 if (!var1041) {
                     var var1045: Int;
@@ -868,12 +708,7 @@ class LineSelector extends Process {
                 if (!var1055) {
                     var var1059: Int;
                     var1059 = parent8.get_bindings().third[14];
-                    var var49: Bool;
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1059 >= 0) {
-                        var49 = hxd.Key.isPressed(var1059);
-                    } else {
-                        var49 = false;
-                    }
+                    var var49: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1059 >= 0 ? hxd.Key.isPressed(var1059) : false);
                     var1069 = var49;
                 } else {
                     var1069 = true;
@@ -895,12 +730,7 @@ class LineSelector extends Process {
                 if (!parent9.padIsPressed(parent9.get_bindings().padA[16]) && !parent9.padIsPressed(parent9.get_bindings().padB[16]) && !parent9.padIsPressed(parent9.get_bindings().padC[16])) {
                     var var1113: Int;
                     var1113 = parent9.get_bindings().primary[16];
-                    var var1123: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1113 >= 0) {
-                        var1123 = hxd.Key.isPressed(var1113);
-                    } else {
-                        var1123 = false;
-                    }
+                    var var1123: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1113 >= 0 ? hxd.Key.isPressed(var1113) : false);
                     var var1136: Bool;
                     if (!var1123) {
                         var var1127: Int;
@@ -916,12 +746,7 @@ class LineSelector extends Process {
                     if (!var1136) {
                         var var1140: Int;
                         var1140 = parent9.get_bindings().third[16];
-                        var var51: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1140 >= 0) {
-                            var51 = hxd.Key.isPressed(var1140);
-                        } else {
-                            var51 = false;
-                        }
+                        var var51: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1140 >= 0 ? hxd.Key.isPressed(var1140) : false);
                         var1150 = var51;
                     } else {
                         var1150 = true;

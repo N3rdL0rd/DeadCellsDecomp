@@ -94,12 +94,7 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function onRecover(): Void {
         this.setCollisions(false);
-        var var3: en.mob.boss.giant.Hand;
-        if (this.right) {
-            var3 = this.giant.leftHand;
-        } else {
-            var3 = this.giant.rightHand;
-        }
+        var var3: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
         var3.removeAllAffects(5);
         this.giant.onHandRecover(this);
     }
@@ -114,20 +109,10 @@ class Hand extends en.mob.boss.giant.HandBase {
             this.giant.forcedNextAttack = null;
         } else {
             if (this.superCharges >= 3) {
-                var var18: en.mob.boss.giant.GHAction;
-                if (this.right) {
-                    var18 = en.mob.boss.giant.GHAction.GH_StompHell;
-                } else {
-                    var18 = en.mob.boss.giant.GHAction.GH_BulletHell;
-                }
+                var var18: en.mob.boss.giant.GHAction = (this.right ? en.mob.boss.giant.GHAction.GH_StompHell : en.mob.boss.giant.GHAction.GH_BulletHell);
                 newAction = var18;
             } else {
-                var actionDeck: RandDeck;
-                if (this.giant.handSecondActionDeck()) {
-                    actionDeck = en.mob.boss.giant.Hand.actionDeck2;
-                } else {
-                    actionDeck = en.mob.boss.giant.Hand.actionDeck1;
-                }
+                var actionDeck: RandDeck = (this.giant.handSecondActionDeck() ? en.mob.boss.giant.Hand.actionDeck2 : en.mob.boss.giant.Hand.actionDeck1);
                 newAction = actionDeck.pop();
                 if (en.mob.boss.giant.Hand.lastAction != null) {
                     var maxTries: Int;
@@ -150,12 +135,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
         }
         if (newAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) {
-            var var12: en.mob.boss.giant.Hand;
-            if (this.right) {
-                var12 = this.giant.leftHand;
-            } else {
-                var12 = this.giant.rightHand;
-            }
+            var var12: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             var12.setAction(en.mob.boss.giant.GHAction.GH_DoubleStomp);
         }
         en.mob.boss.giant.Hand.lastAction = newAction;
@@ -250,32 +230,17 @@ class Hand extends en.mob.boss.giant.HandBase {
         if (this.cd.fastCheck.exists(1084227584)) {
             var targetX: Int = (this.giant.combatZoneCXMid + (this.right ? 2 : -2)) * 24;
             var giantCombatZoneCXMid: Int = this.giant.combatZoneCXMid;
-            var var9: en.mob.boss.giant.Hand;
-            if (this.right) {
-                var9 = this.giant.leftHand;
-            } else {
-                var9 = this.giant.rightHand;
-            }
+            var var9: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             var otherTargetX: Int = (giantCombatZoneCXMid + (var9.right ? 2 : -2)) * 24;
             var var72: Float = (this.cx + this.xr) * 24.0;
             var var77: Float = (this.cy + this.yr) * 24.0;
             var var85: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
             var var19: Bool;
             if (Math.sqrt((var72 - targetX) * (var72 - targetX) + (var77 - var85) * (var77 - var85)) < 2.0) {
-                var var96: en.mob.boss.giant.Hand;
-                if (this.right) {
-                    var96 = this.giant.leftHand;
-                } else {
-                    var96 = this.giant.rightHand;
-                }
+                var var96: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
                 var var103: Float;
                 var103 = (var96.cx + var96.xr) * 24.0;
-                var var18: en.mob.boss.giant.Hand;
-                if (this.right) {
-                    var18 = this.giant.leftHand;
-                } else {
-                    var18 = this.giant.rightHand;
-                }
+                var var18: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
                 var var112: Float;
                 var112 = (var18.cy + var18.yr) * 24.0;
                 var var121: Float;
@@ -291,12 +256,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     throw "Not a OldMobSkill: " + "doubleStomp";
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                var var138: en.mob.boss.giant.Hand;
-                if (this.right) {
-                    var138 = this.giant.leftHand;
-                } else {
-                    var138 = this.giant.rightHand;
-                }
+                var var138: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
                 var oldSkill2: OldSkill;
                 oldSkill2 = var138.getOldSkill("doubleStomp");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
@@ -323,12 +283,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     cx = this.cx + -dir * 2 + d * dir;
                     var var40: Bool;
                     if (keepGoing) {
-                        var var38: LevelMap;
-                        if (this._level == null) {
-                            var38 = null;
-                        } else {
-                            var38 = this._level.map;
-                        }
+                        var var38: LevelMap = (this._level == null ? null : this._level.map);
                         var var203: Int;
                         var203 = this.giant.combatZoneCYMax - 1 + 1;
                         var40 = cx < 0 || cx >= var38.wid || var203 < 0 || var203 >= var38.hei || var38.collisions[cx + var203 * var38.wid] & 1 != 0;
@@ -337,12 +292,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                     }
                     var var239: Bool;
                     if (var40) {
-                        var var217: LevelMap;
-                        if (this._level == null) {
-                            var217 = null;
-                        } else {
-                            var217 = this._level.map;
-                        }
+                        var var217: LevelMap = (this._level == null ? null : this._level.map);
                         var var222: Int;
                         var222 = this.giant.combatZoneCYMax - 1;
                         var239 = !(cx < 0 || cx >= var217.wid || var222 < 0 || var222 >= var217.hei || var217.collisions[cx + var222 * var217.wid] & 1 != 0);
@@ -398,12 +348,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         cxR = this.cx + d;
                         var var23: Bool;
                         if (keepLeft) {
-                            var var20: LevelMap;
-                            if (this._level == null) {
-                                var20 = null;
-                            } else {
-                                var20 = this._level.map;
-                            }
+                            var var20: LevelMap = (this._level == null ? null : this._level.map);
                             var var84: Int;
                             var84 = this.giant.combatZoneCYMax - 1 + 1;
                             var23 = cxL < 0 || cxL >= var20.wid || var84 < 0 || var84 >= var20.hei || var20.collisions[cxL + var84 * var20.wid] & 1 != 0;
@@ -412,12 +357,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         }
                         var var120: Bool;
                         if (var23) {
-                            var var98: LevelMap;
-                            if (this._level == null) {
-                                var98 = null;
-                            } else {
-                                var98 = this._level.map;
-                            }
+                            var var98: LevelMap = (this._level == null ? null : this._level.map);
                             var var103: Int;
                             var103 = this.giant.combatZoneCYMax - 1;
                             var120 = !(cxL < 0 || cxL >= var98.wid || var103 < 0 || var103 >= var98.hei || var98.collisions[cxL + var103 * var98.wid] & 1 != 0);
@@ -433,12 +373,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         }
                         var var36: Bool;
                         if (keepRight) {
-                            var var140: LevelMap;
-                            if (this._level == null) {
-                                var140 = null;
-                            } else {
-                                var140 = this._level.map;
-                            }
+                            var var140: LevelMap = (this._level == null ? null : this._level.map);
                             var var147: Int;
                             var147 = this.giant.combatZoneCYMax - 1 + 1;
                             var36 = cxR < 0 || cxR >= var140.wid || var147 < 0 || var147 >= var140.hei || var140.collisions[cxR + var147 * var140.wid] & 1 != 0;
@@ -447,12 +382,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         }
                         var var187: Bool;
                         if (var36) {
-                            var var165: LevelMap;
-                            if (this._level == null) {
-                                var165 = null;
-                            } else {
-                                var165 = this._level.map;
-                            }
+                            var var165: LevelMap = (this._level == null ? null : this._level.map);
                             var var170: Int;
                             var170 = this.giant.combatZoneCYMax - 1;
                             var187 = !(cxR < 0 || cxR >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cxR + var170 * var165.wid] & 1 != 0);
@@ -517,20 +447,10 @@ class Hand extends en.mob.boss.giant.HandBase {
             minDist = 96;
         }
         var idleX: Float = this.get_idleX();
-        var var9: en.mob.boss.giant.Hand;
-        if (this.right) {
-            var9 = this.giant.leftHand;
-        } else {
-            var9 = this.giant.rightHand;
-        }
+        var var9: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
         var dist: Float = (idleX - (var9.cx + var9.xr) * 24.0) * (this.right ? 1 : -1);
         if (dist < minDist) {
-            var var11: en.mob.boss.giant.Hand;
-            if (this.right) {
-                var11 = this.giant.leftHand;
-            } else {
-                var11 = this.giant.rightHand;
-            }
+            var var11: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             super.moveTo((var11.cx + var11.xr) * 24.0 + minDist * (this.right ? 1 : -1), this.get_idleY(), 0.25, null);
         } else {
             super.moveTo(this.get_idleX(), this.get_idleY(), 0.25, null);
@@ -540,12 +460,7 @@ class Hand extends en.mob.boss.giant.HandBase {
     public function setCollisions(v: Bool): Void {
         var tx: Int = this.groundedCX - 2;
         var ty: Int = this.giant.combatZoneCYMax - 1 - 4;
-        var var7: LevelMap;
-        if (this._level == null) {
-            var7 = null;
-        } else {
-            var7 = this._level.map;
-        }
+        var var7: LevelMap = (this._level == null ? null : this._level.map);
         var c: Int = var7.collisions[tx + ty * var7.wid];
         var c1: Int = c | 4 | 32 | 8;
         c1 = (v ? c1 | 2 : c1 & -3);
@@ -556,19 +471,9 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
-        var var10: LevelMap;
-        if (this._level == null) {
-            var10 = null;
-        } else {
-            var10 = this._level.map;
-        }
+        var var10: LevelMap = (this._level == null ? null : this._level.map);
         var10.collisions[tx + ty * var10.wid] = c;
-        var var42: LevelMap;
-        if (this._level == null) {
-            var42 = null;
-        } else {
-            var42 = this._level.map;
-        }
+        var var42: LevelMap = (this._level == null ? null : this._level.map);
         c = var42.collisions[tx + 1 + ty * var42.wid];
         c1 = c | 4 | 32 | 8;
         c1 = (v ? c1 | 2 : c1 & -3);
@@ -579,19 +484,9 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
-        var var62: LevelMap;
-        if (this._level == null) {
-            var62 = null;
-        } else {
-            var62 = this._level.map;
-        }
+        var var62: LevelMap = (this._level == null ? null : this._level.map);
         var62.collisions[tx + 1 + ty * var62.wid] = c;
-        var var75: LevelMap;
-        if (this._level == null) {
-            var75 = null;
-        } else {
-            var75 = this._level.map;
-        }
+        var var75: LevelMap = (this._level == null ? null : this._level.map);
         c = var75.collisions[tx + 2 + ty * var75.wid];
         c1 = c | 4 | 32 | 8;
         c1 = (v ? c1 | 2 : c1 & -3);
@@ -602,19 +497,9 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
-        var var95: LevelMap;
-        if (this._level == null) {
-            var95 = null;
-        } else {
-            var95 = this._level.map;
-        }
+        var var95: LevelMap = (this._level == null ? null : this._level.map);
         var95.collisions[tx + 2 + ty * var95.wid] = c;
-        var var108: LevelMap;
-        if (this._level == null) {
-            var108 = null;
-        } else {
-            var108 = this._level.map;
-        }
+        var var108: LevelMap = (this._level == null ? null : this._level.map);
         c = var108.collisions[tx + 3 + ty * var108.wid];
         c1 = c | 4 | 32 | 8;
         c1 = (v ? c1 | 2 : c1 & -3);
@@ -625,113 +510,48 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
-        var var128: LevelMap;
-        if (this._level == null) {
-            var128 = null;
-        } else {
-            var128 = this._level.map;
-        }
+        var var128: LevelMap = (this._level == null ? null : this._level.map);
         var128.collisions[tx + 3 + ty * var128.wid] = c;
         if (v) {
-            var var141: LevelMap;
-            if (this._level == null) {
-                var141 = null;
-            } else {
-                var141 = this._level.map;
-            }
+            var var141: LevelMap = (this._level == null ? null : this._level.map);
             var141.addSpot(15, this.cx - 2, ty);
         } else {
-            var var148: LevelMap;
-            if (this._level == null) {
-                var148 = null;
-            } else {
-                var148 = this._level.map;
-            }
+            var var148: LevelMap = (this._level == null ? null : this._level.map);
             var148.removeSpot(15, this.cx - 2, ty);
         }
         if (v) {
-            var var155: LevelMap;
-            if (this._level == null) {
-                var155 = null;
-            } else {
-                var155 = this._level.map;
-            }
+            var var155: LevelMap = (this._level == null ? null : this._level.map);
             var155.addSpot(14, this.cx + 2, ty);
         } else {
-            var var164: LevelMap;
-            if (this._level == null) {
-                var164 = null;
-            } else {
-                var164 = this._level.map;
-            }
+            var var164: LevelMap = (this._level == null ? null : this._level.map);
             var164.removeSpot(14, this.cx + 2, ty);
         }
         if (v) {
-            var var171: LevelMap;
-            if (this._level == null) {
-                var171 = null;
-            } else {
-                var171 = this._level.map;
-            }
+            var var171: LevelMap = (this._level == null ? null : this._level.map);
             var171.addSpot(15, this.cx - 2, ty + 1);
         } else {
-            var var182: LevelMap;
-            if (this._level == null) {
-                var182 = null;
-            } else {
-                var182 = this._level.map;
-            }
+            var var182: LevelMap = (this._level == null ? null : this._level.map);
             var182.removeSpot(15, this.cx - 2, ty + 1);
         }
         if (v) {
-            var var191: LevelMap;
-            if (this._level == null) {
-                var191 = null;
-            } else {
-                var191 = this._level.map;
-            }
+            var var191: LevelMap = (this._level == null ? null : this._level.map);
             var191.addSpot(14, this.cx + 2, ty + 1);
         } else {
-            var var202: LevelMap;
-            if (this._level == null) {
-                var202 = null;
-            } else {
-                var202 = this._level.map;
-            }
+            var var202: LevelMap = (this._level == null ? null : this._level.map);
             var202.removeSpot(14, this.cx + 2, ty + 1);
         }
         if (v) {
-            var var211: LevelMap;
-            if (this._level == null) {
-                var211 = null;
-            } else {
-                var211 = this._level.map;
-            }
+            var var211: LevelMap = (this._level == null ? null : this._level.map);
             var211.addSpot(15, this.cx - 2, ty + 2);
         } else {
-            var var222: LevelMap;
-            if (this._level == null) {
-                var222 = null;
-            } else {
-                var222 = this._level.map;
-            }
+            var var222: LevelMap = (this._level == null ? null : this._level.map);
             var222.removeSpot(15, this.cx - 2, ty + 2);
         }
         if (v) {
-            var var231: LevelMap;
-            if (this._level == null) {
-                var231 = null;
-            } else {
-                var231 = this._level.map;
-            }
+            var var231: LevelMap = (this._level == null ? null : this._level.map);
             var231.addSpot(14, this.cx + 2, ty + 2);
         } else {
-            var var242: LevelMap;
-            if (this._level == null) {
-                var242 = null;
-            } else {
-                var242 = this._level.map;
-            }
+            var var242: LevelMap = (this._level == null ? null : this._level.map);
             var242.removeSpot(14, this.cx + 2, ty + 2);
         }
     }
@@ -747,12 +567,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 hand.resetAction();
             }
         }
-        var var17: en.mob.boss.giant.Hand;
-        if (this.right) {
-            var17 = this.giant.leftHand;
-        } else {
-            var17 = this.giant.rightHand;
-        }
+        var var17: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
         var17.setAffectS(5, 99999.0);
         return false;
     }
@@ -790,12 +605,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 cd2._setF(1088421888, 99999.0 * this.cd.baseFps, false);
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
-                    var var16: en.mob.boss.giant.Hand;
-                    if (this.right) {
-                        var16 = this.giant.leftHand;
-                    } else {
-                        var16 = this.giant.rightHand;
-                    }
+                    var var16: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
                     var16.lockAiS(3.0);
                 }
             default:
@@ -816,19 +626,9 @@ class Hand extends en.mob.boss.giant.HandBase {
     public override function interruptSkills(): Void {
         var shouldInterruptOtherHand: Bool = false;
         if (this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) {
-            var var6: en.mob.boss.giant.Hand;
-            if (this.right) {
-                var6 = this.giant.leftHand;
-            } else {
-                var6 = this.giant.rightHand;
-            }
+            var var6: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             if (var6.oldSkills != null) {
-                var var12: en.mob.boss.giant.Hand;
-                if (this.right) {
-                    var12 = this.giant.leftHand;
-                } else {
-                    var12 = this.giant.rightHand;
-                }
+                var var12: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
                 if (var12.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) {
                     shouldInterruptOtherHand = true;
                 }
@@ -836,12 +636,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
         super.interruptSkills();
         if (shouldInterruptOtherHand) {
-            var var19: en.mob.boss.giant.Hand;
-            if (this.right) {
-                var19 = this.giant.leftHand;
-            } else {
-                var19 = this.giant.rightHand;
-            }
+            var var19: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             var19.interruptSkills();
         }
     }

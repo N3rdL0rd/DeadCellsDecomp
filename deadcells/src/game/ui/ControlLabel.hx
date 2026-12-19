@@ -29,12 +29,7 @@ class ControlLabel extends h2d.Flow {
         }
         this.tfLabel = Assets.makeText(null, null, big, null);
         var tfLabel2: Text = this.tfLabel;
-        var var60: String;
-        if (cast(longPress, Bool) && !longActivateBind) {
-            var60 = GetText.inlineL113(Lang.t, "(maintenu)", null) + " ";
-        } else {
-            var60 = "";
-        }
+        var var60: String = (cast(longPress, Bool) && !longActivateBind ? GetText.inlineL113(Lang.t, "(maintenu)", null) + " " : "");
         tfLabel2.set_text(var60 + label);
         tfLabel2.set_textColor(cast(c, Int));
         if (cast(flip, Bool)) {
@@ -63,12 +58,7 @@ class ControlLabel extends h2d.Flow {
             super.addChildAt(customIcon, index + 1);
         } else {
             var iconsLength: Int = this.icons.length;
-            var var15: Int;
-            if (index < iconsLength) {
-                var15 = index;
-            } else {
-                var15 = iconsLength;
-            }
+            var var15: Int = (index < iconsLength ? index : iconsLength);
             super.addChildAt(customIcon, var15);
         }
         this.customIcons.push(customIcon);

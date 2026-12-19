@@ -352,24 +352,9 @@ class Necromant extends en.Mob {
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget4: Entity = this.aTarget;
-        var var32: Int;
-        if (aTarget4 == null) {
-            var32 = this.dir;
-        } else {
-            var32 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var45: Int;
-        if (var32 == -1) {
-            var45 = cx2 - pf.left;
-        } else {
-            var45 = pf.left + pf.wid - 1 - cx2;
-        }
-        var dist: Int;
-        if (var26 < var45) {
-            dist = var26;
-        } else {
-            dist = var45;
-        }
+        var var32: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+        var var45: Int = (var32 == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
+        var dist: Int = (var26 < var45 ? var26 : var45);
         var aTarget2: Entity = this.aTarget;
         var var52: Float;
         if (aTarget2 == null) {
@@ -394,21 +379,11 @@ class Necromant extends en.Mob {
             var var80: Int = Std.int(var52);
             var79 = (var52 == var80 ? var80 : var80 - 1);
         }
-        var var82: Int;
-        if (dist < var79) {
-            var82 = dist;
-        } else {
-            var82 = var79;
-        }
+        var var82: Int = (dist < var79 ? dist : var79);
         dist = var82;
         var aTarget3: Entity = this.aTarget;
         var cx3: Int = this.cx;
-        var var84: Int;
-        if (aTarget3 == null) {
-            var84 = this.dir;
-        } else {
-            var84 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var84: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         return cx3 + var84 * dist;
     }
 

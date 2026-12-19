@@ -67,12 +67,7 @@ class Controller {
         this.allGamepads = ([] : Array<GamePad>);
         this.exclusiveId = null;
         this.mode = tool.Controller.ENABLE_PAD | tool.Controller.ENABLE_KEY;
-        var var24: tool.MainMode;
-        if (this.mode & tool.Controller.ENABLE_KEY != 0) {
-            var24 = tool.MainMode.MM_Keyboard;
-        } else {
-            var24 = tool.MainMode.MM_Gamepad;
-        }
+        var var24: tool.MainMode = (this.mode & tool.Controller.ENABLE_KEY != 0 ? tool.MainMode.MM_Keyboard : tool.MainMode.MM_Gamepad);
         this.mainMode = var24;
         tool.Controller.ALL.push(this);
         this.exclusiveList = ([] : Array<tool.Controller.ControllerAccess>);
@@ -230,52 +225,22 @@ class Controller {
             }
         }
         var bPadA: Array<Int> = b.padA;
-        var var13: Int;
-        if (padKeyA == null) {
-            var13 = -1;
-        } else {
-            var13 = cast(padKeyA, Int);
-        }
+        var var13: Int = (padKeyA == null ? -1 : cast(padKeyA, Int));
         bPadA[k] = var13;
         var bPadB: Array<Int> = b.padB;
-        var var19: Int;
-        if (padKeyB == null) {
-            var19 = -1;
-        } else {
-            var19 = cast(padKeyB, Int);
-        }
+        var var19: Int = (padKeyB == null ? -1 : cast(padKeyB, Int));
         bPadB[k] = var19;
         var bPadC: Array<Int> = b.padC;
-        var var25: Int;
-        if (padKeyC == null) {
-            var25 = -1;
-        } else {
-            var25 = cast(padKeyC, Int);
-        }
+        var var25: Int = (padKeyC == null ? -1 : cast(padKeyC, Int));
         bPadC[k] = var25;
         var bPrimary: Array<Int> = b.primary;
-        var var31: Int;
-        if (keyboardKey == null) {
-            var31 = -1;
-        } else {
-            var31 = cast(keyboardKey, Int);
-        }
+        var var31: Int = (keyboardKey == null ? -1 : cast(keyboardKey, Int));
         bPrimary[k] = var31;
         var bSecondary: Array<Int> = b.secondary;
-        var var37: Int;
-        if (alternate1 == null) {
-            var37 = -1;
-        } else {
-            var37 = cast(alternate1, Int);
-        }
+        var var37: Int = (alternate1 == null ? -1 : cast(alternate1, Int));
         bSecondary[k] = var37;
         var bThird: Array<Int> = b.third;
-        var var43: Int;
-        if (alternate2 == null) {
-            var43 = -1;
-        } else {
-            var43 = cast(alternate2, Int);
-        }
+        var var43: Int = (alternate2 == null ? -1 : cast(alternate2, Int));
         bThird[k] = var43;
     }
 

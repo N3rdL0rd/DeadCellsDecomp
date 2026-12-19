@@ -53,27 +53,12 @@ class WallFragment extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var71: LibGroup;
-            if (groupName2 == null) {
-                var71 = lib4.currentGroup;
-            } else {
-                var71 = lib4.groups.get(groupName2);
-            }
+            var var71: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
             spr2.group = var71;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var75: LibGroup;
-            if (groupName3 == null) {
-                var75 = lib3.currentGroup;
-            } else {
-                var75 = lib3.groups.get(groupName3);
-            }
-            var var25: FrameData;
-            if (var75 == null) {
-                var25 = null;
-            } else {
-                var25 = var75.frames[var46];
-            }
+            var var75: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
+            var var25: FrameData = (var75 == null ? null : var75.frames[var46]);
             spr2.frameData = var25;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}($var46)';

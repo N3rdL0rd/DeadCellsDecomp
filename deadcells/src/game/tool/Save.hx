@@ -33,23 +33,13 @@ class Save {
 
     public static function fileName(slot: Null<Int>): String {
         if (slot == null) {
-            var var1: Null<Int>;
-            if (Main.ME.options == null) {
-                var1 = 0;
-            } else {
-                var1 = Main.ME.options.curSlot;
-            }
+            var var1: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
             slot = var1;
         }
         if (slot == null) {
             slot = 0;
         }
-        var var7: String;
-        if (slot == null) {
-            var7 = null;
-        } else {
-            var7 = Std.string(slot);
-        }
+        var var7: String = (slot == null ? null : Std.string(slot));
         return "user_" + var7 + ".dat";
     }
 
@@ -151,12 +141,7 @@ class Save {
             return true;
         }
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
-        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
-        if (bytes == null) {
-            h = null;
-        } else {
-            h = tool.Save.readHeader(bytes);
-        }
+        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = (bytes == null ? null : tool.Save.readHeader(bytes));
         return tool.Save.canUseSave(bytes, h);
     }
 

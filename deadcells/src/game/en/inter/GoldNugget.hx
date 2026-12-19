@@ -152,12 +152,7 @@ class GoldNugget extends en.Interactive {
         var remain: Int = this.value;
         var i: Int = 0;
         while (remain > 0) {
-            var cval: Int;
-            if (remain >= stackVal) {
-                cval = stackVal;
-            } else {
-                cval = remain;
-            }
+            var cval: Int = (remain >= stackVal ? stackVal : remain);
             var e: en.Loot = en.Loot.create(LootType.MoneyGold(cval), this._level, this.cx, this.cy);
             var var59: Float = i;
             e.lockFor(0.05 * var59 + Math.random() * 0.15 * (Std.random(2) * 2 - 1));

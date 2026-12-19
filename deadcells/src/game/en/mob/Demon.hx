@@ -286,14 +286,9 @@ class Demon extends en.Mob {
         return;
     };
         atk.dynOnChargeComplete = () -> {
-        var var6: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var6 = this.spr.x;
-        } else {
-            var6 = (this.cx + this.xr) * 24.0;
-        }
+        var var6: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var31: Float = var6 + this.dir * 20;
         if (this.spr != null) {
             var36 = this.spr.y;
@@ -330,14 +325,9 @@ class Demon extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = () -> {
-        var var6: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var6 = this.spr.x;
-        } else {
-            var6 = (this.cx + this.xr) * 24.0;
-        }
+        var var6: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var31: Float = var6 + this.dir * 20;
         if (this.spr != null) {
             var36 = this.spr.y;
@@ -380,14 +370,9 @@ class Demon extends en.Mob {
         return;
     };
         atk2.dynOnChargeComplete = () -> {
-        var var6: Float;
         var var36: Float;
         var fx2: Fx = this._level.fx;
-        if (this.spr != null) {
-            var6 = this.spr.x;
-        } else {
-            var6 = (this.cx + this.xr) * 24.0;
-        }
+        var var6: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var31: Float = var6 + this.dir * 20;
         if (this.spr != null) {
             var36 = this.spr.y;
@@ -647,12 +632,7 @@ class Demon extends en.Mob {
         super.onDamage(a);
         var var34: Bool;
         if (this.isFlying) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             var34 = !(cx2 < 0 || cx2 >= var4.wid || cy2 < 0 || cy2 >= var4.hei || var4.collisions[cx2 + cy2 * var4.wid] & 1 != 0);
@@ -677,19 +657,9 @@ class Demon extends en.Mob {
         var var12: LevelMap;
         var var20: Bool;
         if (this._level != null) {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (this._level == null ? null : this._level.map);
             if (var7 != null) {
-                var var62: LevelMap;
-                if (this._level == null) {
-                    var62 = null;
-                } else {
-                    var62 = this._level.map;
-                }
+                var var62: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var64: Int;
@@ -753,21 +723,11 @@ class Demon extends en.Mob {
             this.yFlightOff = yFlightOff2 + var112;
         }
         var anim: AnimManager = this.spr.get_anim();
-        var var25: String;
-        if (!anim.destroyed && anim.stack.length > 0) {
-            var25 = anim.stack[0].group;
-        } else {
-            var25 = null;
-        }
+        var var25: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
         var var143: Bool;
         if (var25 != "idle") {
             var anim2: AnimManager = this.spr.get_anim();
-            var var138: String;
-            if (!anim2.destroyed && anim2.stack.length > 0) {
-                var138 = anim2.stack[0].group;
-            } else {
-                var138 = null;
-            }
+            var var138: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
             var143 = var138.substring(0, 4) == "walk";
         } else {
             var143 = true;
@@ -786,12 +746,7 @@ class Demon extends en.Mob {
                 }
                 var var50: (Void -> Dynamic);
                 var50 = () -> this.hoverSprYOffset;
-                var var51: (Void -> Float);
-                if (var50 == null) {
-                    var51 = null;
-                } else {
-                    var51 = () -> cast(var50(), Float);
-                }
+                var var51: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
                 var var52: ((Dynamic) -> Void);
                 var52 = (_setV) -> this.hoverSprYOffset = cast(_setV, Float);
                 var var53: ((Float) -> Void);
@@ -876,12 +831,7 @@ class Demon extends en.Mob {
             if (this._level == null) {
                 var11 = null;
             } else {
-                var var13: LevelMap;
-                if (this._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = this._level.map;
-                }
+                var var13: LevelMap = (this._level == null ? null : this._level.map);
                 var11 = var13.getRoomAt(this.cx, this.cy);
             }
         } else {
@@ -891,12 +841,7 @@ class Demon extends en.Mob {
         if (e._level == null) {
             var14 = null;
         } else {
-            var var43: LevelMap;
-            if (e._level == null) {
-                var43 = null;
-            } else {
-                var43 = e._level.map;
-            }
+            var var43: LevelMap = (e._level == null ? null : e._level.map);
             var14 = var43.getRoomAt(e.cx, e.cy);
         }
         var var48: Float;
@@ -935,22 +880,12 @@ class Demon extends en.Mob {
                 var var64: Int = this.aTarget.cx;
                 var aTarget5: Entity = this.aTarget;
                 var var13: Int = this.aTarget.cy;
-                var var14: LevelMap;
-                if (this._level == null) {
-                    var14 = null;
-                } else {
-                    var14 = this._level.map;
-                }
+                var var14: LevelMap = (this._level == null ? null : this._level.map);
                 var var16: Bool;
                 if (var14 == null) {
                     var16 = true;
                 } else {
-                    var var68: LevelMap;
-                    if (this._level == null) {
-                        var68 = null;
-                    } else {
-                        var68 = this._level.map;
-                    }
+                    var var68: LevelMap = (this._level == null ? null : this._level.map);
                     var var20: LevelMap;
                     var var25: Bool;
                     if (var59 >= 0 && var59 < var68.wid && var62 >= 0 && var62 < var68.hei) {
@@ -1020,12 +955,7 @@ class Demon extends en.Mob {
                     }
                     if (!var25) {
                         if (null != null) {
-                            var var152: LevelMap;
-                            if (this._level == null) {
-                                var152 = null;
-                            } else {
-                                var152 = this._level.map;
-                            }
+                            var var152: LevelMap = (this._level == null ? null : this._level.map);
                             var var154: Int;
                             var154 = cast(null, Int);
                             var wid5: Int;
@@ -1039,12 +969,7 @@ class Demon extends en.Mob {
                                 var28 = var152.fastSpots[var157];
                                 var var168: Bool;
                                 if (var28 != null) {
-                                    var var163: Int;
-                                    if (var154 > 31) {
-                                        var163 = var28.high;
-                                    } else {
-                                        var163 = var28.low;
-                                    }
+                                    var var163: Int = (var154 > 31 ? var28.high : var28.low);
                                     var168 = var163 & 1 << var154 != 0;
                                 } else {
                                     var168 = false;
@@ -1060,22 +985,12 @@ class Demon extends en.Mob {
                 }
                 var var293: Bool;
                 if (var16) {
-                    var var172: LevelMap;
-                    if (this._level == null) {
-                        var172 = null;
-                    } else {
-                        var172 = this._level.map;
-                    }
+                    var var172: LevelMap = (this._level == null ? null : this._level.map);
                     var var175: Bool;
                     if (var172 == null) {
                         var175 = true;
                     } else {
-                        var var177: LevelMap;
-                        if (this._level == null) {
-                            var177 = null;
-                        } else {
-                            var177 = this._level.map;
-                        }
+                        var var177: LevelMap = (this._level == null ? null : this._level.map);
                         var var213: LevelMap;
                         var var31: Bool;
                         if (var64 >= 0 && var64 < var177.wid && var13 >= 0 && var13 < var177.hei) {
@@ -1145,12 +1060,7 @@ class Demon extends en.Mob {
                         }
                         if (!var31) {
                             if (null != null) {
-                                var var269: LevelMap;
-                                if (this._level == null) {
-                                    var269 = null;
-                                } else {
-                                    var269 = this._level.map;
-                                }
+                                var var269: LevelMap = (this._level == null ? null : this._level.map);
                                 var var271: Int;
                                 var271 = cast(null, Int);
                                 var wid8: Int;
@@ -1164,12 +1074,7 @@ class Demon extends en.Mob {
                                     var280 = var269.fastSpots[var274];
                                     var var289: Bool;
                                     if (var280 != null) {
-                                        var var284: Int;
-                                        if (var271 > 31) {
-                                            var284 = var280.high;
-                                        } else {
-                                            var284 = var280.low;
-                                        }
+                                        var var284: Int = (var271 > 31 ? var280.high : var280.low);
                                         var289 = var284 & 1 << var271 != 0;
                                     } else {
                                         var289 = false;
@@ -1239,22 +1144,12 @@ class Demon extends en.Mob {
                         var var41: Int;
                         var41 = var64 + 1;
                         for (var314 in var59...var41) {
-                            var var316: LevelMap;
-                            if (this._level == null) {
-                                var316 = null;
-                            } else {
-                                var316 = this._level.map;
-                            }
+                            var var316: LevelMap = (this._level == null ? null : this._level.map);
                             var var40: Bool;
                             if (var316 == null) {
                                 var40 = true;
                             } else {
-                                var var319: LevelMap;
-                                if (this._level == null) {
-                                    var319 = null;
-                                } else {
-                                    var319 = this._level.map;
-                                }
+                                var var319: LevelMap = (this._level == null ? null : this._level.map);
                                 var var352: LevelMap;
                                 var var48: Bool;
                                 if (var37 >= 0 && var37 < var319.wid && var314 >= 0 && var314 < var319.hei) {
@@ -1324,12 +1219,7 @@ class Demon extends en.Mob {
                                 }
                                 if (!var48) {
                                     if (null != null) {
-                                        var var406: LevelMap;
-                                        if (this._level == null) {
-                                            var406 = null;
-                                        } else {
-                                            var406 = this._level.map;
-                                        }
+                                        var var406: LevelMap = (this._level == null ? null : this._level.map);
                                         var var408: Int;
                                         var408 = cast(null, Int);
                                         var wid10: Int;
@@ -1343,12 +1233,7 @@ class Demon extends en.Mob {
                                             var417 = var406.fastSpots[var411];
                                             var var426: Bool;
                                             if (var417 != null) {
-                                                var var421: Int;
-                                                if (var408 > 31) {
-                                                    var421 = var417.high;
-                                                } else {
-                                                    var421 = var417.low;
-                                                }
+                                                var var421: Int = (var408 > 31 ? var417.high : var417.low);
                                                 var426 = var421 & 1 << var408 != 0;
                                             } else {
                                                 var426 = false;
@@ -1378,22 +1263,12 @@ class Demon extends en.Mob {
                         var var436: Int;
                         var436 = var64 + 1;
                         for (var437 in var59...var436) {
-                            var var439: LevelMap;
-                            if (this._level == null) {
-                                var439 = null;
-                            } else {
-                                var439 = this._level.map;
-                            }
+                            var var439: LevelMap = (this._level == null ? null : this._level.map);
                             var var442: Bool;
                             if (var439 == null) {
                                 var442 = true;
                             } else {
-                                var var444: LevelMap;
-                                if (this._level == null) {
-                                    var444 = null;
-                                } else {
-                                    var444 = this._level.map;
-                                }
+                                var var444: LevelMap = (this._level == null ? null : this._level.map);
                                 var var480: LevelMap;
                                 var var535: Bool;
                                 if (var437 >= 0 && var437 < var444.wid && var37 >= 0 && var37 < var444.hei) {
@@ -1463,12 +1338,7 @@ class Demon extends en.Mob {
                                 }
                                 if (!var535) {
                                     if (null != null) {
-                                        var var537: LevelMap;
-                                        if (this._level == null) {
-                                            var537 = null;
-                                        } else {
-                                            var537 = this._level.map;
-                                        }
+                                        var var537: LevelMap = (this._level == null ? null : this._level.map);
                                         var var539: Int;
                                         var539 = cast(null, Int);
                                         var wid13: Int;
@@ -1482,12 +1352,7 @@ class Demon extends en.Mob {
                                             var548 = var537.fastSpots[var542];
                                             var var557: Bool;
                                             if (var548 != null) {
-                                                var var552: Int;
-                                                if (var539 > 31) {
-                                                    var552 = var548.high;
-                                                } else {
-                                                    var552 = var548.low;
-                                                }
+                                                var var552: Int = (var539 > 31 ? var548.high : var548.low);
                                                 var557 = var552 & 1 << var539 != 0;
                                             } else {
                                                 var557 = false;
@@ -1618,12 +1483,7 @@ class Demon extends en.Mob {
                             item3 = var109.item;
                             var item2: h2d.col.IPoint;
                             item2 = var109.item;
-                            var var35: LevelMap;
-                            if (this._level == null) {
-                                var35 = null;
-                            } else {
-                                var35 = this._level.map;
-                            }
+                            var var35: LevelMap = (this._level == null ? null : this._level.map);
                             var x2: Int;
                             x2 = item2.x;
                             var y2: Int;
@@ -1638,12 +1498,7 @@ class Demon extends en.Mob {
                             }
                             var var147: Bool;
                             if (!var126) {
-                                var var39: LevelMap;
-                                if (this._level == null) {
-                                    var39 = null;
-                                } else {
-                                    var39 = this._level.map;
-                                }
+                                var var39: LevelMap = (this._level == null ? null : this._level.map);
                                 var x3: Int;
                                 x3 = item2.x;
                                 var y3: Int;
@@ -1664,12 +1519,7 @@ class Demon extends en.Mob {
                             }
                             var var46: Bool;
                             if (var147) {
-                                var var149: LevelMap;
-                                if (this._level == null) {
-                                    var149 = null;
-                                } else {
-                                    var149 = this._level.map;
-                                }
+                                var var149: LevelMap = (this._level == null ? null : this._level.map);
                                 var x4: Int;
                                 x4 = item2.x;
                                 var y4: Int;
@@ -1826,23 +1676,13 @@ class Demon extends en.Mob {
                 if (var277) {
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    var var282: Int;
-                    if (aTarget4 == null) {
-                        var282 = this.dir;
-                    } else {
-                        var282 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var282: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var searchShootSpot2: Bool;
                     searchShootSpot2 = this.searchShootSpot(4, 9, -var282);
                     if (!searchShootSpot2) {
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
-                        var var294: Int;
-                        if (aTarget2 == null) {
-                            var294 = this.dir;
-                        } else {
-                            var294 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var294: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         this.searchShootSpot(4, 9, var294);
                     }
                 }
@@ -1851,19 +1691,9 @@ class Demon extends en.Mob {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
                     if (aTarget5._level != null) {
-                        var var308: LevelMap;
-                        if (aTarget5._level == null) {
-                            var308 = null;
-                        } else {
-                            var308 = aTarget5._level.map;
-                        }
+                        var var308: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                         if (var308 != null) {
-                            var var311: LevelMap;
-                            if (aTarget5._level == null) {
-                                var311 = null;
-                            } else {
-                                var311 = aTarget5._level.map;
-                            }
+                            var var311: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                             var cx3: Int;
                             cx3 = aTarget5.cx;
                             var var316: Int;
@@ -1874,12 +1704,7 @@ class Demon extends en.Mob {
                             if (cx3 < 0 || cx3 >= var311.wid || var316 < 0 || var316 >= var311.hei || var311.collisions[cx3 + var316 * var311.wid] & 1 != 0) {
                                 var yr2: Float;
                                 yr2 = aTarget5.yr;
-                                var var336: LevelMap;
-                                if (aTarget5._level == null) {
-                                    var336 = null;
-                                } else {
-                                    var336 = aTarget5._level.map;
-                                }
+                                var var336: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                                 var11 = var336.getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr);
                                 if (yr2 >= var11 && aTarget5.dy == 0.0) {
                                     var366 = true;
@@ -1955,12 +1780,7 @@ class Demon extends en.Mob {
                             item7 = var420.item;
                             var item8: h2d.col.IPoint;
                             item8 = var420.item;
-                            var var426: LevelMap;
-                            if (this._level == null) {
-                                var426 = null;
-                            } else {
-                                var426 = this._level.map;
-                            }
+                            var var426: LevelMap = (this._level == null ? null : this._level.map);
                             var x6: Int;
                             x6 = item8.x;
                             var y6: Int;
@@ -1975,12 +1795,7 @@ class Demon extends en.Mob {
                             }
                             var var471: Bool;
                             if (!var446) {
-                                var var448: LevelMap;
-                                if (this._level == null) {
-                                    var448 = null;
-                                } else {
-                                    var448 = this._level.map;
-                                }
+                                var var448: LevelMap = (this._level == null ? null : this._level.map);
                                 var x7: Int;
                                 x7 = item8.x;
                                 var y7: Int;
@@ -2001,12 +1816,7 @@ class Demon extends en.Mob {
                             }
                             var var495: Bool;
                             if (var471) {
-                                var var473: LevelMap;
-                                if (this._level == null) {
-                                    var473 = null;
-                                } else {
-                                    var473 = this._level.map;
-                                }
+                                var var473: LevelMap = (this._level == null ? null : this._level.map);
                                 var x8: Int;
                                 x8 = item8.x;
                                 var y8: Int;
@@ -2027,12 +1837,7 @@ class Demon extends en.Mob {
                             }
                             var var519: Bool;
                             if (var495) {
-                                var var497: LevelMap;
-                                if (this._level == null) {
-                                    var497 = null;
-                                } else {
-                                    var497 = this._level.map;
-                                }
+                                var var497: LevelMap = (this._level == null ? null : this._level.map);
                                 var x9: Int;
                                 x9 = item8.x;
                                 var y9: Int;
@@ -2053,12 +1858,7 @@ class Demon extends en.Mob {
                             }
                             var var59: Bool;
                             if (var519) {
-                                var var521: LevelMap;
-                                if (this._level == null) {
-                                    var521 = null;
-                                } else {
-                                    var521 = this._level.map;
-                                }
+                                var var521: LevelMap = (this._level == null ? null : this._level.map);
                                 var x10: Int;
                                 x10 = item8.x;
                                 var y10: Int;
@@ -2126,12 +1926,7 @@ class Demon extends en.Mob {
                             item11 = var589.item;
                             var item12: h2d.col.IPoint;
                             item12 = var589.item;
-                            var var595: LevelMap;
-                            if (this._level == null) {
-                                var595 = null;
-                            } else {
-                                var595 = this._level.map;
-                            }
+                            var var595: LevelMap = (this._level == null ? null : this._level.map);
                             var dhAll18: Array<tool.DecisionHelper.DecisionElement>;
                             dhAll18 = cast dh.all;
                             var var599: tool.DecisionHelper.DecisionElement;
@@ -2301,12 +2096,7 @@ class Demon extends en.Mob {
                             var746 = dh.all[var729];
                             var score6: Float;
                             score6 = var746.score;
-                            var var751: LevelMap;
-                            if (this._level == null) {
-                                var751 = null;
-                            } else {
-                                var751 = this._level.map;
-                            }
+                            var var751: LevelMap = (this._level == null ? null : this._level.map);
                             var x13: Int;
                             x13 = item20.x;
                             var groundY: Int;
@@ -2335,12 +2125,7 @@ class Demon extends en.Mob {
                             item21 = var66.item;
                             var item22: h2d.col.IPoint;
                             item22 = var66.item;
-                            var var780: LevelMap;
-                            if (this._level == null) {
-                                var780 = null;
-                            } else {
-                                var780 = this._level.map;
-                            }
+                            var var780: LevelMap = (this._level == null ? null : this._level.map);
                             var x14: Int;
                             x14 = item22.x;
                             var y16: Int;
@@ -2357,12 +2142,7 @@ class Demon extends en.Mob {
                             }
                             var var820: Bool;
                             if (var802) {
-                                var var804: LevelMap;
-                                if (this._level == null) {
-                                    var804 = null;
-                                } else {
-                                    var804 = this._level.map;
-                                }
+                                var var804: LevelMap = (this._level == null ? null : this._level.map);
                                 var y17: Int;
                                 y17 = item22.y;
                                 var var810: Int;
@@ -2468,12 +2248,7 @@ class Demon extends en.Mob {
             }
             var var928: Bool;
             if (var904 && super.distToGroundCase() <= 3.0) {
-                var var907: LevelMap;
-                if (this._level == null) {
-                    var907 = null;
-                } else {
-                    var907 = this._level.map;
-                }
+                var var907: LevelMap = (this._level == null ? null : this._level.map);
                 var cx8: Int;
                 cx8 = this.cx;
                 var cy6: Int;
@@ -2486,20 +2261,10 @@ class Demon extends en.Mob {
             if (var928) {
                 var pf2: Platform;
                 pf2 = this.aTarget.get_pf();
-                var var932: LevelMap;
-                if (this._level == null) {
-                    var932 = null;
-                } else {
-                    var932 = this._level.map;
-                }
+                var var932: LevelMap = (this._level == null ? null : this._level.map);
                 var cx9: Int;
                 cx9 = this.cx;
-                var var936: LevelMap;
-                if (this._level == null) {
-                    var936 = null;
-                } else {
-                    var936 = this._level.map;
-                }
+                var var936: LevelMap = (this._level == null ? null : this._level.map);
                 var groundY2: Int;
                 groundY2 = var936.getGroundY(this.cx, this.cy);
                 var948 = pf2 == var932.platformGrid[cx9 + groundY2 * var932.wid];
@@ -2511,12 +2276,7 @@ class Demon extends en.Mob {
             }
             var var974: Bool;
             if (this.aTarget == null && super.distToGroundCase() <= 2.0) {
-                var var953: LevelMap;
-                if (this._level == null) {
-                    var953 = null;
-                } else {
-                    var953 = this._level.map;
-                }
+                var var953: LevelMap = (this._level == null ? null : this._level.map);
                 var cx10: Int;
                 cx10 = this.cx;
                 var cy7: Int;
@@ -2533,19 +2293,9 @@ class Demon extends en.Mob {
             if (this.flySkill.isReady() && !this.cd.fastCheck.exists(-2036334592)) {
                 var var1043: Bool;
                 if (this._level != null) {
-                    var var983: LevelMap;
-                    if (this._level == null) {
-                        var983 = null;
-                    } else {
-                        var983 = this._level.map;
-                    }
+                    var var983: LevelMap = (this._level == null ? null : this._level.map);
                     if (var983 != null) {
-                        var var986: LevelMap;
-                        if (this._level == null) {
-                            var986 = null;
-                        } else {
-                            var986 = this._level.map;
-                        }
+                        var var986: LevelMap = (this._level == null ? null : this._level.map);
                         var cx11: Int;
                         cx11 = this.cx;
                         var var991: Int;
@@ -2556,12 +2306,7 @@ class Demon extends en.Mob {
                         if (cx11 < 0 || cx11 >= var986.wid || var991 < 0 || var991 >= var986.hei || var986.collisions[cx11 + var991 * var986.wid] & 1 != 0) {
                             var yr5: Float;
                             yr5 = this.yr;
-                            var var1011: LevelMap;
-                            if (this._level == null) {
-                                var1011 = null;
-                            } else {
-                                var1011 = this._level.map;
-                            }
+                            var var1011: LevelMap = (this._level == null ? null : this._level.map);
                             var16 = var1011.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr5 >= var16 && this.dy == 0.0) {
                                 var1043 = true;
@@ -2605,19 +2350,9 @@ class Demon extends en.Mob {
                 } else {
                     var var1113: Bool;
                     if (this._level != null) {
-                        var var1053: LevelMap;
-                        if (this._level == null) {
-                            var1053 = null;
-                        } else {
-                            var1053 = this._level.map;
-                        }
+                        var var1053: LevelMap = (this._level == null ? null : this._level.map);
                         if (var1053 != null) {
-                            var var1056: LevelMap;
-                            if (this._level == null) {
-                                var1056 = null;
-                            } else {
-                                var1056 = this._level.map;
-                            }
+                            var var1056: LevelMap = (this._level == null ? null : this._level.map);
                             var cx12: Int;
                             cx12 = this.cx;
                             var var1061: Int;
@@ -2628,12 +2363,7 @@ class Demon extends en.Mob {
                             if (cx12 < 0 || cx12 >= var1056.wid || var1061 < 0 || var1061 >= var1056.hei || var1056.collisions[cx12 + var1061 * var1056.wid] & 1 != 0) {
                                 var yr6: Float;
                                 yr6 = this.yr;
-                                var var1081: LevelMap;
-                                if (this._level == null) {
-                                    var1081 = null;
-                                } else {
-                                    var1081 = this._level.map;
-                                }
+                                var var1081: LevelMap = (this._level == null ? null : this._level.map);
                                 var49 = var1081.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr6 >= var49 && this.dy == 0.0) {
                                     var1113 = true;
@@ -2699,19 +2429,9 @@ class Demon extends en.Mob {
                         aTarget14 = this.aTarget;
                         var var1212: Bool;
                         if (aTarget14._level != null) {
-                            var var1150: LevelMap;
-                            if (aTarget14._level == null) {
-                                var1150 = null;
-                            } else {
-                                var1150 = aTarget14._level.map;
-                            }
+                            var var1150: LevelMap = (aTarget14._level == null ? null : aTarget14._level.map);
                             if (var1150 != null) {
-                                var var1153: LevelMap;
-                                if (aTarget14._level == null) {
-                                    var1153 = null;
-                                } else {
-                                    var1153 = aTarget14._level.map;
-                                }
+                                var var1153: LevelMap = (aTarget14._level == null ? null : aTarget14._level.map);
                                 var cx13: Int;
                                 cx13 = aTarget14.cx;
                                 var var1158: Int;
@@ -2722,12 +2442,7 @@ class Demon extends en.Mob {
                                 if (cx13 < 0 || cx13 >= var1153.wid || var1158 < 0 || var1158 >= var1153.hei || var1153.collisions[cx13 + var1158 * var1153.wid] & 1 != 0) {
                                     var yr7: Float;
                                     yr7 = aTarget14.yr;
-                                    var var1178: LevelMap;
-                                    if (aTarget14._level == null) {
-                                        var1178 = null;
-                                    } else {
-                                        var1178 = aTarget14._level.map;
-                                    }
+                                    var var1178: LevelMap = (aTarget14._level == null ? null : aTarget14._level.map);
                                     var51 = var1178.getGroundYr(aTarget14.cx, aTarget14.cy, aTarget14.xr, aTarget14.yr);
                                     if (yr7 >= var51 && aTarget14.dy == 0.0) {
                                         var1212 = true;

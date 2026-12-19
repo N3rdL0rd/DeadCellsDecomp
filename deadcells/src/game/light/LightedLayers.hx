@@ -433,12 +433,7 @@ class LightedLayers extends h2d.Layers {
         }
         this.setState(this.opaqueState);
         var ctx3: h2d.RenderContext = this.ctx;
-        var var467: Array<h3d.mat.Texture>;
-        if (this.hasReflect) {
-            var467 = this.opaqueReflectedTargets;
-        } else {
-            var467 = this.opaqueTargets;
-        }
+        var var467: Array<h3d.mat.Texture> = (this.hasReflect ? this.opaqueReflectedTargets : this.opaqueTargets);
         RenderContextExtender.pushTargets(ctx3, cast var467, xmin, ymin, width, height);
         this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
         super.drawRec(this.ctx);
@@ -743,12 +738,7 @@ class LightedLayers extends h2d.Layers {
         this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_DISPLACE, null, null);
         this.ctx.engine.popTarget();
         var ctx11: h2d.RenderContext = this.ctx;
-        var var893: Array<h3d.mat.Texture>;
-        if (this.hasReflect) {
-            var893 = this.transparentReflectedTargets;
-        } else {
-            var893 = this.transparentTargets;
-        }
+        var var893: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
         RenderContextExtender.pushTargets(ctx11, cast var893, xmin, ymin, width, height);
         this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
         super.drawRec(this.ctx);
@@ -813,12 +803,7 @@ class LightedLayers extends h2d.Layers {
         }
         this.setState(this.transpState);
         var ctx14: h2d.RenderContext = this.ctx;
-        var var987: Array<h3d.mat.Texture>;
-        if (this.hasReflect) {
-            var987 = this.transparentReflectedTargets;
-        } else {
-            var987 = this.transparentTargets;
-        }
+        var var987: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
         RenderContextExtender.pushTargets(ctx14, cast var987, xmin, ymin, width, height);
         this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
         this.renderDeferred(TopFx.GROUP);
@@ -904,12 +889,7 @@ class LightedLayers extends h2d.Layers {
             var filter3: h3d.mat.Filter = lscatocc.set_filter(filter2);
             tex.set_filter(filter3);
             var var188: Bool = Std.is(s3, Scatterer);
-            var s1: Scatterer;
-            if (var188) {
-                s1 = (cast s3 : Scatterer);
-            } else {
-                s1 = null;
-            }
+            var s1: Scatterer = (var188 ? (cast s3 : Scatterer) : null);
             this.ctx.pushTarget(tex, xmin, ymin, width, height);
             var var48: Float = this.matD;
             var var1058: Float = -1.0 * var48;
@@ -1128,12 +1108,7 @@ class LightedLayers extends h2d.Layers {
             }
             if (s2.enableVhs__) {
                 s2.vShiftScale__ = (this.level.game.cd.fastCheck.exists(247463936) ? 5.0 : 0.0);
-                var var1280: Float;
-                if (this.level.game.cd.fastCheck.exists(247463936)) {
-                    var1280 = 0.8;
-                } else {
-                    var1280 = this.vhsHShift;
-                }
+                var var1280: Float = (this.level.game.cd.fastCheck.exists(247463936) ? 0.8 : this.vhsHShift);
                 s2.hShiftScale__ = var1280;
                 if (this.noiseTex == null) {
                     this.noiseTex = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
@@ -1614,37 +1589,17 @@ class RenderContextExtender {
         ctx.initShaders(ctx.baseShaderList);
         var t: h3d.mat.Texture = ts[0];
         if (width < 0) {
-            var var27: Int;
-            if (t == null) {
-                var27 = ctx.scene.width;
-            } else {
-                var27 = t.width;
-            }
+            var var27: Int = (t == null ? ctx.scene.width : t.width);
             width = var27;
         }
         if (height < 0) {
-            var var30: Int;
-            if (t == null) {
-                var30 = ctx.scene.height;
-            } else {
-                var30 = t.height;
-            }
+            var var30: Int = (t == null ? ctx.scene.height : t.height);
             height = var30;
         }
         var baseShaderHalfPixelInverse__: h3d.Vector = ctx.baseShader.halfPixelInverse__;
-        var var32: Int;
-        if (t == null) {
-            var32 = ctx.engine.width;
-        } else {
-            var32 = t.width;
-        }
+        var var32: Int = (t == null ? ctx.engine.width : t.width);
         baseShaderHalfPixelInverse__.x = 0.5 / var32;
-        var var36: Int;
-        if (t == null) {
-            var36 = ctx.engine.height;
-        } else {
-            var36 = t.height;
-        }
+        var var36: Int = (t == null ? ctx.engine.height : t.height);
         baseShaderHalfPixelInverse__.y = 0.5 / var36;
         baseShaderHalfPixelInverse__.z = 0.0;
         baseShaderHalfPixelInverse__.w = 1.0;

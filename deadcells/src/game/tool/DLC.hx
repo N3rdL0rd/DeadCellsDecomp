@@ -147,12 +147,7 @@ class DLC {
     public static function cdbIsPressHidden(inf: Dynamic): Bool {
         if (inf != null && (inf : Dynamic).dlc != null) {
             var infDlc: Dynamic = (inf : Dynamic).dlc;
-            var var3: String;
-            if (infDlc == null) {
-                var3 = null;
-            } else {
-                var3 = Std.string(infDlc);
-            }
+            var var3: String = (infDlc == null ? null : Std.string(infDlc));
             if (tool.DLC.dlcIsPressHidden(var3)) {
                 return true;
             }

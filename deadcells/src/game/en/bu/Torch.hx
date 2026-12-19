@@ -235,7 +235,6 @@ class Torch extends en.Bullet {
             }
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = weaponItem2._itemData;
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (this_, x) -> {
-        var var13: LevelMap;
         var var15: Bool;
         var var61: LevelMap;
         var var19: LevelMap;
@@ -293,11 +292,7 @@ class Torch extends en.Bullet {
         var var10: Int = this.lastStablePt.cy;
         var var11: Int = this_;
         var var12: Int = x;
-        if (var7._level == null) {
-            var13 = null;
-        } else {
-            var13 = var7._level.map;
-        }
+        var var13: LevelMap = (var7._level == null ? null : var7._level.map);
         if (var13 == null) {
             var15 = true;
         } else {
@@ -784,29 +779,14 @@ class Torch extends en.Bullet {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var17: LibGroup;
-                if (groupName2 == null) {
-                    var17 = lib3.currentGroup;
-                } else {
-                    var17 = lib3.groups.get(groupName2);
-                }
+                var var17: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var17;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var59: LibGroup;
-                if (groupName3 == null) {
-                    var59 = lib2.currentGroup;
-                } else {
-                    var59 = lib2.groups.get(groupName3);
-                }
-                var var22: FrameData;
-                if (var59 == null) {
-                    var22 = null;
-                } else {
-                    var22 = var59.frames[0];
-                }
+                var var59: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var22: FrameData = (var59 == null ? null : var59.frames[0]);
                 spr2.frameData = var22;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -853,29 +833,14 @@ class Torch extends en.Bullet {
                 lib4 = sec2.lib;
                 var groupName4: String;
                 groupName4 = sec2.groupName;
-                var var128: LibGroup;
-                if (groupName4 == null) {
-                    var128 = lib4.currentGroup;
-                } else {
-                    var128 = lib4.groups.get(groupName4);
-                }
+                var var128: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 sec2.group = var128;
                 var lib5: SpriteLib;
                 lib5 = sec2.lib;
                 var groupName5: String;
                 groupName5 = sec2.groupName;
-                var var133: LibGroup;
-                if (groupName5 == null) {
-                    var133 = lib5.currentGroup;
-                } else {
-                    var133 = lib5.groups.get(groupName5);
-                }
-                var var136: FrameData;
-                if (var133 == null) {
-                    var136 = null;
-                } else {
-                    var136 = var133.frames[0];
-                }
+                var var133: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var136: FrameData = (var133 == null ? null : var133.frames[0]);
                 sec2.frameData = var136;
                 if (sec2.frameData == null) {
                     throw 'Unknown frame: ${sec2.groupName}(${0})';
@@ -934,20 +899,10 @@ class Torch extends en.Bullet {
         spr3.scaleX = this.dir;
         var sec2: HSprite = this.sec;
         sec2.posChanged = true;
-        var var35: Float;
-        if (this.spr != null) {
-            var35 = this.spr.x;
-        } else {
-            var35 = (this.cx + this.xr) * 24.0;
-        }
+        var var35: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         sec2.x = var35;
         sec2.posChanged = true;
-        var var44: Float;
-        if (this.spr != null) {
-            var44 = this.spr.y;
-        } else {
-            var44 = (this.cy + this.yr) * 24.0;
-        }
+        var var44: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         sec2.y = var44;
         var sec3: HSprite = this.sec;
         sec3.posChanged = true;
@@ -964,19 +919,9 @@ class Torch extends en.Bullet {
         var var19: Bool;
         if (this.dy == 0.0) {
             if (this._level != null) {
-                var var5: LevelMap;
-                if (this._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = this._level.map;
-                }
+                var var5: LevelMap = (this._level == null ? null : this._level.map);
                 if (var5 != null) {
-                    var var25: LevelMap;
-                    if (this._level == null) {
-                        var25 = null;
-                    } else {
-                        var25 = this._level.map;
-                    }
+                    var var25: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var27: Int;
@@ -987,12 +932,7 @@ class Torch extends en.Bullet {
                     if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var11: LevelMap;
-                        if (this._level == null) {
-                            var11 = null;
-                        } else {
-                            var11 = this._level.map;
-                        }
+                        var var11: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {

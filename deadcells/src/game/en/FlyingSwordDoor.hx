@@ -91,12 +91,7 @@ class FlyingSwordDoor extends Entity {
         }
         var tw2: Tweenie = this.tw;
         var var28: (Void -> Dynamic) = () -> this.cachedPosition;
-        var var29: (Void -> Float);
-        if (var28 == null) {
-            var29 = null;
-        } else {
-            var29 = () -> cast(var28(), Float);
-        }
+        var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
         var var30: ((Dynamic) -> Void) = (_setV) -> this.cachedPosition = cast(_setV, Float);
         var var31: ((Float) -> Void);
         var31 = var30;
@@ -105,12 +100,7 @@ class FlyingSwordDoor extends Entity {
         var targetAng: Float = (this.animDir == -1 ? -2.8 : 2.8);
         var tw3: Tweenie = this.tw;
         var var147: (Void -> Dynamic) = () -> this.ang;
-        var var148: (Void -> Float);
-        if (var147 == null) {
-            var148 = null;
-        } else {
-            var148 = () -> cast(var147(), Float);
-        }
+        var var148: (Void -> Float) = (var147 == null ? null : () -> cast(var147(), Float));
         var var149: ((Dynamic) -> Void) = (_setV) -> this.ang = cast(_setV, Float);
         var var150: ((Float) -> Void);
         var150 = var149;

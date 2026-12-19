@@ -115,12 +115,7 @@ class MobGenInfos {
 
     public function setPack(min: Int, max: Null<Int>): Void {
         this.minPackSize = min;
-        var var3: Int;
-        if (max == null) {
-            var3 = min;
-        } else {
-            var3 = cast(max, Int);
-        }
+        var var3: Int = (max == null ? min : cast(max, Int));
         this.maxPackSize = var3;
     }
 
@@ -328,12 +323,7 @@ class MobsGen {
         var totalSize: Int = 0;
         var nRooms: Int = 0;
         var lInfosMobDensity: Float = this.lInfos.mobDensity;
-        var var11: Float;
-        if (this.lInfos.group != 4) {
-            var11 = this.user.br_getExtraMobDensity();
-        } else {
-            var11 = 0.0;
-        }
+        var var11: Float = (this.lInfos.group != 4 ? this.user.br_getExtraMobDensity() : 0.0);
         var density: Float = lInfosMobDensity + var11;
         var var15: Null<Int> = 13885163;
         if (var15 == null) {
@@ -390,12 +380,7 @@ class MobsGen {
                                 var var42: SpotFlags;
                                 var42 = map.fastSpots[var128];
                                 if (var42 != null) {
-                                    var var135: Int;
-                                    if (31 < 5) {
-                                        var135 = var42.high;
-                                    } else {
-                                        var135 = var42.low;
-                                    }
+                                    var var135: Int = (31 < 5 ? var42.high : var42.low);
                                     var41 = var135 & 1 << 5 != 0;
                                 } else {
                                     var41 = false;
@@ -416,12 +401,7 @@ class MobsGen {
                             var var150: SpotFlags;
                             var150 = map.fastSpots[var145];
                             if (var150 != null) {
-                                var var154: Int;
-                                if (31 < 26) {
-                                    var154 = var150.high;
-                                } else {
-                                    var154 = var150.low;
-                                }
+                                var var154: Int = (31 < 26 ? var150.high : var150.low);
                                 var44 = var154 & 1 << 26 != 0;
                             } else {
                                 var44 = false;
@@ -502,12 +482,7 @@ class MobsGen {
             this.minMobs += 2.0;
             var totalMobCount2: Float = this.totalMobCount;
             var minMobs2: Float = this.minMobs;
-            var var289: Float;
-            if (minMobs2 < totalMobCount2) {
-                var289 = totalMobCount2;
-            } else {
-                var289 = minMobs2;
-            }
+            var var289: Float = (minMobs2 < totalMobCount2 ? totalMobCount2 : minMobs2);
             this.totalMobCount = var289;
         }
         level.MobsGen.LAST_MIN = Std.int(this.minMobs);
@@ -793,12 +768,7 @@ class MobsGen {
         }
         level.MobsGen.LAST_LOG.push({ str: Std.string(var192), icon: null, c: cast(var194, Int) });
         var var210: Float = cast(this.roomMaxMobs.get(r), Int) * 0.66;
-        var var213: Float;
-        if (m.singleRoomRatio < 0.0) {
-            var213 = 1.0;
-        } else {
-            var213 = m.singleRoomRatio;
-        }
+        var var213: Float = (m.singleRoomRatio < 0.0 ? 1.0 : m.singleRoomRatio);
         var var214: Float = var210 * var213;
         var n: Int = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0)));
         if (m.cdbProps != null && m.maxSpawn != null && cast(m.maxSpawn, Int) < n) {
@@ -846,12 +816,7 @@ class MobsGen {
             var268 = 16777215;
         }
         var var275: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.MobsGen.LAST_LOG;
-        var var282: String;
-        if (placed < n) {
-            var282 = " (WARNING: " + (n - placed) + " missing)";
-        } else {
-            var282 = "";
-        }
+        var var282: String = (placed < n ? " (WARNING: " + (n - placed) + " missing)" : "");
         var275.push({ str: Std.string(var263 + var282), icon: mob2, c: cast(var268, Int) });
         return true;
     }
@@ -977,12 +942,7 @@ class MobsGen {
             }
         }
         var var218: String = ' => $placed/$n';
-        var var226: String;
-        if (placed < n) {
-            var226 = " (WARNING: " + (n - placed) + " missing)";
-        } else {
-            var226 = "";
-        }
+        var var226: String = (placed < n ? " (WARNING: " + (n - placed) + " missing)" : "");
         logText = logText + var218 + var226;
         var mob2: h2d.Tile = Assets.getMob(m.mobId);
         var var231: Null<Int>;
@@ -1112,12 +1072,7 @@ class MobsGen {
                         for (r in this.rooms) {
                             var calcDistanceCond2: Int;
                             calcDistanceCond2 = r.calcDistanceCond((var1) -> var1 == switchRoom);
-                            var var200: Int;
-                            if (calcDistanceCond2 < maxDist) {
-                                var200 = maxDist;
-                            } else {
-                                var200 = calcDistanceCond2;
-                            }
+                            var var200: Int = (calcDistanceCond2 < maxDist ? maxDist : calcDistanceCond2);
                             maxDist = var200;
                         }
                         var var211: Float;

@@ -1405,12 +1405,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var45 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var78: Int;
-            if (gameHero2 == null) {
-                var78 = this.dir;
-            } else {
-                var78 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var78: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var95: Float = Math.random() * 0.19999999999999996;
             gameHero3.bump(var78 * (1.0 + var95), -(0.2 + Math.random() * 0.3), null);
         }
@@ -1444,37 +1439,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd3._unsetK(1807745024);
         this._level.fx.heavyMobDeath(this, 6785688);
         var var33: Array<Int> = [5063016];
-        var var84: Null<Float>;
-        if (out) {
-            var84 = cast 2;
-        } else {
-            var84 = cast 1;
-        }
+        var var84: Null<Float> = (out ? cast 2 : cast 1);
         en.BodyPart.fromEntity(this, var33, 2.0, var84, null, null, null, null, null);
         var var97: Array<Int> = [6898107];
-        var var101: Null<Float>;
-        if (out) {
-            var101 = cast 2;
-        } else {
-            var101 = cast 1;
-        }
+        var var101: Null<Float> = (out ? cast 2 : cast 1);
         en.BodyPart.fromEntity(this, var97, 2.0, var101, null, null, null, null, null);
         if (out) {
             var var118: Array<Int> = [5063016];
-            var var122: Null<Float>;
-            if (out) {
-                var122 = cast 2;
-            } else {
-                var122 = cast 1;
-            }
+            var var122: Null<Float> = (out ? cast 2 : cast 1);
             en.BodyPart.fromEntity(this, var118, 2.0, var122, null, null, null, null, null);
             var var139: Array<Int> = [6898107];
-            var var143: Null<Float>;
-            if (out) {
-                var143 = cast 2;
-            } else {
-                var143 = cast 1;
-            }
+            var var143: Null<Float> = (out ? cast 2 : cast 1);
             en.BodyPart.fromEntity(this, var139, 2.0, var143, null, null, null, null, null);
         }
         Boot.ME.slowMo(1.5, 0.35, true, null);
@@ -2627,12 +2602,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 tw2 = this.tw;
                 var var35: (Void -> Dynamic);
                 var35 = () -> this.breathRatio;
-                var var36: (Void -> Float);
-                if (var35 == null) {
-                    var36 = null;
-                } else {
-                    var36 = () -> cast(var35(), Float);
-                }
+                var var36: (Void -> Float) = (var35 == null ? null : () -> cast(var35(), Float));
                 var var37: ((Dynamic) -> Void);
                 var37 = (_setV) -> this.breathRatio = cast(_setV, Float);
                 var var38: ((Float) -> Void);
@@ -2688,12 +2658,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             tw2 = this.tw;
             var var24: (Void -> Dynamic);
             var24 = () -> blinkPow[0];
-            var var25: (Void -> Float);
-            if (var24 == null) {
-                var25 = null;
-            } else {
-                var25 = () -> cast(var24(), Float);
-            }
+            var var25: (Void -> Float) = (var24 == null ? null : () -> cast(var24(), Float));
             var var26: ((Dynamic) -> Void);
             var26 = (_setV) -> blinkPow[0] = _setV;
             var var27: ((Float) -> Void);
@@ -3619,21 +3584,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var tw2: Tweenie = this.tw;
         var var60: (Void -> Dynamic) = () -> this.sprOffsetY;
-        var var61: (Void -> Float);
-        if (var60 == null) {
-            var61 = null;
-        } else {
-            var61 = () -> cast(var60(), Float);
-        }
+        var var61: (Void -> Float) = (var60 == null ? null : () -> cast(var60(), Float));
         var var62: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
         var var63: ((Float) -> Void);
         var63 = var62;
-        var var65: TType;
-        if (t == this.changePosInf.charge) {
-            var65 = TType.TElasticStart;
-        } else {
-            var65 = TType.TEaseOut;
-        }
+        var var65: TType = (t == this.changePosInf.charge ? TType.TElasticStart : TType.TEaseOut);
         var _tween: Tween = tw2.create_(var61, var63, null, 610.0, var65, t * 1000.0);
         super.cleanDOT();
         super.removeAllAffects(94);
@@ -3649,12 +3604,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(t);
         this.hasEntityTouchChecks = true;
         super.set_targetable(true);
-        var var12: TType;
-        if (target == 410.0) {
-            var12 = TType.TElasticEnd;
-        } else {
-            var12 = TType.TEaseOut;
-        }
+        var var12: TType = (target == 410.0 ? TType.TElasticEnd : TType.TEaseOut);
         var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.sprOffsetY;
         }, function(_setV: Dynamic): Void {
@@ -3797,12 +3747,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var110);
         }
         this.dir = var110;
-        var var114: Int;
-        if (side == 1) {
-            var114 = this.rightSide;
-        } else {
-            var114 = this.leftSide;
-        }
+        var var114: Int = (side == 1 ? this.rightSide : this.leftSide);
         super.setPosCase(var114, this.cy, null, null);
         this.sprOffsetX = -this.dir * 96.0;
         this.sprOffsetY = 610.0;
@@ -4335,12 +4280,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var width: Int = 10;
         var tw2: Tweenie = this.tw;
         var var77: (Void -> Dynamic) = () -> offset[0];
-        var var78: (Void -> Float);
-        if (var77 == null) {
-            var78 = null;
-        } else {
-            var78 = () -> cast(var77(), Float);
-        }
+        var var78: (Void -> Float) = (var77 == null ? null : () -> cast(var77(), Float));
         var var79: ((Dynamic) -> Void) = (_setV) -> offset[0] = cast(_setV, Float);
         var var80: ((Float) -> Void);
         var80 = var79;
@@ -4375,7 +4315,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.ignoreInterrupt = true;
         atk.canUse = () -> !this.moveBlocked();
         atk.dynOnChargeStart = () -> {
-        var var31: Float;
         var var51: Float;
         var var68: en.mob.boss.MamaTick;
         var var69: pr.Level;
@@ -4399,11 +4338,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var98: pr.Level;
         var var29: Bool = this.hasOldSkill("change position") && this.getOldSkill("change position").coolDownF > 0.0;
         var var30: en.mob.boss.MamaTick = this;
-        if (var29) {
-            var31 = this.changePosInf.charge;
-        } else {
-            var31 = this.changeSideInf.charge;
-        }
+        var var31: Float = (var29 ? this.changePosInf.charge : this.changeSideInf.charge);
         var30.submerge(var31);
         this._level.viewport.shakeS(0.0, 1.5, this.changeSideInf.charge);
         if (this.hasOldSkill("change position")) {
@@ -6696,12 +6631,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk.dynOnAnnounce = function() {
-        var var2: en.mob.boss.mamaTick.TickArm;
-        if ((this.slashHit : Int) % 2 == 0) {
-            var2 = this.leftArm;
-        } else {
-            var2 = this.rightArm;
-        }
+        var var2: en.mob.boss.mamaTick.TickArm = ((this.slashHit : Int) % 2 == 0 ? this.leftArm : this.rightArm);
         var2.announce();
     };
         atk.dynOnTouchEntity = function(this_): Void {
@@ -6926,12 +6856,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.diagoSlashInf);
         var diagoSlashInfRadius: Float = this.diagoSlashInf.radius;
         var propsRange: Null<Int> = this.diagoSlashInf.props.range;
-        var var10: Null<Float>;
-        if (propsRange != null) {
-            var10 = (cast(propsRange, Int) : Float);
-        } else {
-            var10 = null;
-        }
+        var var10: Null<Float> = (propsRange != null ? (cast(propsRange, Int) : Float) : null);
         atk.addFrontRect(diagoSlashInfRadius, 20.0, var10, null, null);
         var originalX: Array<Float> = ([] : Array<Float>);
         var originalY: Array<Float> = ([] : Array<Float>);
@@ -8235,12 +8160,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_29722(atk: __ClosureCtx_15003): Void {
         var var2: en.mob.boss.MamaTick = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; });
-        var var3: Float;
-        if ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).isOnSide) {
-            var3 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changeSideInf.charge;
-        } else {
-            var3 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changePosInf.charge;
-        }
+        var var3: Float = ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).isOnSide ? (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changeSideInf.charge : (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changePosInf.charge);
         var2.submerge(var3);
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).delayer.addS(null, () -> (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; })._level.fx.waterHeavyHit(((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).xr) * 24.0, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).lastWaterY), 0.4);
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
@@ -8417,12 +8337,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSpr4.y = 200.0;
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).tw;
         var var8: (Void -> Dynamic) = () -> (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.y;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
+        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
         var var10: ((Dynamic) -> Void) = function(this_: Dynamic) {
         var mouthSpr2: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
         mouthSpr2.posChanged = true;
@@ -8489,7 +8404,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public static function __anon_29779(originalX: __ClosureCtx_15050): Void {
         (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var var74: (Void -> Float);
         var var76: ((Float) -> Void);
@@ -8521,11 +8435,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var324: Int;
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx = cast(originalY, Float);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
@@ -8772,24 +8682,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).onInterrupt();
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var6: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx;
-        var var7: (Void -> Float);
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx = cast(originalY, Float);
         var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = tw2.create_(var7, var9, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, 200.0);
         var tw3: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var26: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry;
-        var var27: (Void -> Float);
-        if (var26 == null) {
-            var27 = null;
-        } else {
-            var27 = () -> cast(var26(), Float);
-        }
+        var var27: (Void -> Float) = (var26 == null ? null : () -> cast(var26(), Float));
         var var28: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float);
         var var29: ((Float) -> Void);
         var29 = var28;

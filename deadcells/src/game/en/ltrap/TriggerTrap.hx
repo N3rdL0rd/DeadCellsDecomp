@@ -341,12 +341,7 @@ class TriggerTrap extends en.LevelTrap {
                                     var159 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var16 = var154 * var159;
-                                var var186: Float;
-                                if (Type.typeof(var30[0]) == Type.ValueType.TInt) {
-                                    var186 = Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));
-                                } else {
-                                    var186 = var16;
-                                }
+                                var var186: Float = (Type.typeof(var30[0]) == Type.ValueType.TInt ? Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0))) : var16);
                                 var151 = var186;
                             }
                         } else {
@@ -403,12 +398,7 @@ class TriggerTrap extends en.LevelTrap {
                                         var298 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var16 = var291 * var298;
-                                    var var328: Float;
-                                    if (Type.typeof(var276[0]) == Type.ValueType.TInt) {
-                                        var328 = Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));
-                                    } else {
-                                        var328 = var16;
-                                    }
+                                    var var328: Float = (Type.typeof(var276[0]) == Type.ValueType.TInt ? Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0))) : var16);
                                     var288 = var328;
                                 }
                             } else {
@@ -472,12 +462,7 @@ class TriggerTrap extends en.LevelTrap {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
             var tw2: Tweenie = this.tw;
             var var6: (Void -> Dynamic) = () -> this.globalAlpha;
-            var var7: (Void -> Float);
-            if (var6 == null) {
-                var7 = null;
-            } else {
-                var7 = () -> cast(var6(), Float);
-            }
+            var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
             var var8: ((Dynamic) -> Void) = (_setV) -> this.globalAlpha = cast(_setV, Float);
             var var9: ((Float) -> Void);
             var9 = var8;
@@ -516,29 +501,14 @@ class TriggerTrap extends en.LevelTrap {
                     lib3 = ball2.lib;
                     var groupName2: String;
                     groupName2 = ball2.groupName;
-                    var var37: LibGroup;
-                    if (groupName2 == null) {
-                        var37 = lib3.currentGroup;
-                    } else {
-                        var37 = lib3.groups.get(groupName2);
-                    }
+                    var var37: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                     ball2.group = var37;
                     var lib2: SpriteLib;
                     lib2 = ball2.lib;
                     var groupName3: String;
                     groupName3 = ball2.groupName;
-                    var var105: LibGroup;
-                    if (groupName3 == null) {
-                        var105 = lib2.currentGroup;
-                    } else {
-                        var105 = lib2.groups.get(groupName3);
-                    }
-                    var var42: FrameData;
-                    if (var105 == null) {
-                        var42 = null;
-                    } else {
-                        var42 = var105.frames[0];
-                    }
+                    var var105: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                    var var42: FrameData = (var105 == null ? null : var105.frames[0]);
                     ball2.frameData = var42;
                     if (ball2.frameData == null) {
                         throw 'Unknown frame: ${ball2.groupName}(${0})';

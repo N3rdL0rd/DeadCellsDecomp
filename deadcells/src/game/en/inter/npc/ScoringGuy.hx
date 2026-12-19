@@ -55,12 +55,7 @@ class ScoringGuy extends en.inter.Npc {
                 cd3 = this.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
-                var var20: Float;
-                if (get2 == null) {
-                    var20 = 0.0;
-                } else {
-                    var20 = get2.frames;
-                }
+                var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -73,12 +68,7 @@ class ScoringGuy extends en.inter.Npc {
         if (this.progress == 0) {
             var gc: GameCinematic = new GameCinematic();
             var onComplete: (Void -> Void) = function() {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
+        var var2: User = (this._level == null ? null : this._level.game.user);
         var2.global_incNpcProgress(this.npcId);
         this.h.spr.get_anim().stopWithStateAnims();
         this.closeAllSays();

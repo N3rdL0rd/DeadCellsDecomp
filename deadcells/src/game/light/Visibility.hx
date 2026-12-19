@@ -4382,18 +4382,8 @@ class Visibility {
         var center17: IPoint = this.center;
         var tmpPoint7: IPoint = this.tmpPoint;
         if (center17.index < 0) {
-            var var740: Float;
-            if (absolute) {
-                var740 = center17.x;
-            } else {
-                var740 = center17.x - this.center.x;
-            }
-            var var744: Float;
-            if (absolute) {
-                var744 = center17.y;
-            } else {
-                var744 = center17.y - this.center.y;
-            }
+            var var740: Float = (absolute ? center17.x : center17.x - this.center.x);
+            var var744: Float = (absolute ? center17.y : center17.y - this.center.y);
             var gContent13: LightGraphicsContent = g.content;
             var gCol7: h3d.Vector = g.col;
             var tmp56: Array<Single> = gContent13.tmp;
@@ -4443,18 +4433,8 @@ class Visibility {
         gContent14.ipos = ipos8 + 1;
         index18[ipos8] = center17.index;
         if (tmpPoint7.index < 0) {
-            var var852: Float;
-            if (absolute) {
-                var852 = tmpPoint7.x;
-            } else {
-                var852 = tmpPoint7.x - this.center.x;
-            }
-            var var856: Float;
-            if (absolute) {
-                var856 = tmpPoint7.y;
-            } else {
-                var856 = tmpPoint7.y - this.center.y;
-            }
+            var var852: Float = (absolute ? tmpPoint7.x : tmpPoint7.x - this.center.x);
+            var var856: Float = (absolute ? tmpPoint7.y : tmpPoint7.y - this.center.y);
             var gContent15: LightGraphicsContent = g.content;
             var gCol8: h3d.Vector = g.col;
             var tmp65: Array<Single> = gContent15.tmp;
@@ -4504,18 +4484,8 @@ class Visibility {
         gContent16.ipos = ipos9 + 1;
         index19[ipos9] = tmpPoint7.index;
         if (to.index < 0) {
-            var var964: Float;
-            if (absolute) {
-                var964 = to.x;
-            } else {
-                var964 = to.x - this.center.x;
-            }
-            var var968: Float;
-            if (absolute) {
-                var968 = to.y;
-            } else {
-                var968 = to.y - this.center.y;
-            }
+            var var964: Float = (absolute ? to.x : to.x - this.center.x);
+            var var968: Float = (absolute ? to.y : to.y - this.center.y);
             var gContent17: LightGraphicsContent = g.content;
             var gCol9: h3d.Vector = g.col;
             var tmp74: Array<Single> = gContent17.tmp;
@@ -4568,18 +4538,8 @@ class Visibility {
             var tmpPoint8: IPoint = this.tmpPoint;
             var toProj: Proj = to.proj;
             if (to.index < 0) {
-                var var1079: Float;
-                if (absolute) {
-                    var1079 = to.x;
-                } else {
-                    var1079 = to.x - this.center.x;
-                }
-                var var1083: Float;
-                if (absolute) {
-                    var1083 = to.y;
-                } else {
-                    var1083 = to.y - this.center.y;
-                }
+                var var1079: Float = (absolute ? to.x : to.x - this.center.x);
+                var var1083: Float = (absolute ? to.y : to.y - this.center.y);
                 var gContent19: LightGraphicsContent;
                 gContent19 = g.content;
                 var gCol10: h3d.Vector;
@@ -4649,18 +4609,8 @@ class Visibility {
             gContent20.ipos = ipos11 + 1;
             index21[ipos11] = to.index;
             if (tmpPoint8.index < 0) {
-                var var1191: Float;
-                if (absolute) {
-                    var1191 = tmpPoint8.x;
-                } else {
-                    var1191 = tmpPoint8.x - this.center.x;
-                }
-                var var1195: Float;
-                if (absolute) {
-                    var1195 = tmpPoint8.y;
-                } else {
-                    var1195 = tmpPoint8.y - this.center.y;
-                }
+                var var1191: Float = (absolute ? tmpPoint8.x : tmpPoint8.x - this.center.x);
+                var var1195: Float = (absolute ? tmpPoint8.y : tmpPoint8.y - this.center.y);
                 var gContent21: LightGraphicsContent;
                 gContent21 = g.content;
                 var gCol11: h3d.Vector;
@@ -4730,18 +4680,8 @@ class Visibility {
             gContent22.ipos = ipos12 + 1;
             index22[ipos12] = tmpPoint8.index;
             if (toProj.index < 0) {
-                var var1303: Float;
-                if (absolute) {
-                    var1303 = toProj.x;
-                } else {
-                    var1303 = toProj.x - this.center.x;
-                }
-                var var1307: Float;
-                if (absolute) {
-                    var1307 = toProj.y;
-                } else {
-                    var1307 = toProj.y - this.center.y;
-                }
+                var var1303: Float = (absolute ? toProj.x : toProj.x - this.center.x);
+                var var1307: Float = (absolute ? toProj.y : toProj.y - this.center.y);
                 var gContent23: LightGraphicsContent;
                 gContent23 = g.content;
                 var gCol12: h3d.Vector;
@@ -4964,12 +4904,7 @@ class Visibility {
             var eDir: Int = Visibility.getEdgeDir(e);
             var w: Wall = walls;
             while (w != null) {
-                var var21: Bool;
-                if (w == null) {
-                    var21 = false;
-                } else {
-                    var21 = e.wall == w || e.nextWall == w;
-                }
+                var var21: Bool = (w == null ? false : e.wall == w || e.nextWall == w);
                 if (var21) {
                     w = w.next;
                 } else {

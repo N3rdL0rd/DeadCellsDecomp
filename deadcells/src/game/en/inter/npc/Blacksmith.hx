@@ -27,12 +27,7 @@ class Blacksmith extends en.inter.Npc {
     }
 
     public function openUI(): Void {
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         var4.story.counters.set("sawForge", 1);
         super.closeAllSays();
         new ForgeLegendary();

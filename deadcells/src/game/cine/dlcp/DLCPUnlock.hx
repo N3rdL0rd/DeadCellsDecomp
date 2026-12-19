@@ -151,16 +151,11 @@ class DLCPUnlock extends GameCinematic {
         return;
     }, 0, null);
             this.cm.__add(() -> {
-        var var26: Int;
         var var36: Int;
         var var2: pr.Level = this.hero._level;
         var var20: Int = this.hero.cx - (20 + Std.random(41));
         var var9: Bool = big[0];
-        if (var9) {
-            var26 = 60 + Std.random(141);
-        } else {
-            var26 = 0;
-        }
+        var var26: Int = (var9 ? 60 + Std.random(141) : 0);
         var var27: Int = var20 - var26;
         var heroCy: Int = this.hero.cy;
         var var33: Bool = big[0];

@@ -123,12 +123,7 @@ class OldSkill extends Process {
         }
         this.setTimers(inf.charge, inf.coolDown, inf.lockCtrlAfter);
         this.hitFrame = inf.hitFrame * 2;
-        var var19: Null<Int>;
-        if (inf.fxProps != null && inf.fxProps.fxStartFrame != null) {
-            var19 = (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2;
-        } else {
-            var19 = this.hitFrame;
-        }
+        var var19: Null<Int> = (inf.fxProps != null && inf.fxProps.fxStartFrame != null ? (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2 : this.hitFrame);
         this.fxStartFrame = var19;
         this.hasDynamicCharge = inf.dynamicCharge != 0;
         this.useSoundsFromWeapon(inf);
@@ -303,12 +298,7 @@ class OldSkill extends Process {
     }
 
     public function startCooldown(overrideSec: Null<Float> = -1.0): Void {
-        var var7: Float;
-        if (cast(overrideSec, Float) > 0.0) {
-            var7 = super.secToFrames(cast(overrideSec, Float));
-        } else {
-            var7 = this.coolDownMaxF;
-        }
+        var var7: Float = (cast(overrideSec, Float) > 0.0 ? super.secToFrames(cast(overrideSec, Float)) : this.coolDownMaxF);
         this.coolDownF = var7;
     }
 
@@ -370,12 +360,7 @@ class OldSkill extends Process {
             fadeOutTime = 0.1;
         }
         if (fadeOutTime == 0.0) {
-            var var18: Float;
-            if (this.sfxCharge == null) {
-                var18 = 0.0;
-            } else {
-                var18 = this.sfxCharge.getData().get_duration();
-            }
+            var var18: Float = (this.sfxCharge == null ? 0.0 : this.sfxCharge.getData().get_duration());
             fadeOutTime = var18;
         }
         this.playSfx(this.sfxCharge, holdCond, loop, fadeOutTime, cast(volume, Float), pitch);
@@ -506,29 +491,14 @@ class OldSkill extends Process {
         } else {
             var1 = 1.0;
         }
-        var var11: Float;
-        if (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob)) {
-            var11 = pow.Taunt.CASTSPEEDMULT;
-        } else {
-            var11 = 1.0;
-        }
+        var var11: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.CASTSPEEDMULT : 1.0);
         var var30: Float = var1 * var11;
-        var var41: Float;
-        if (this.owner.affects[10].length > 0) {
-            var41 = cast 2;
-        } else {
-            var41 = 1.0;
-        }
+        var var41: Float = (this.owner.affects[10].length > 0 ? cast 2 : 1.0);
         return var30 / var41 * (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
     }
 
     public function getCooldownSpeed(): Float {
-        var var1: Float;
-        if (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob)) {
-            var1 = pow.Taunt.COOLDOWNSPEEDMULT;
-        } else {
-            var1 = 1.0;
-        }
+        var var1: Float = (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob) ? pow.Taunt.COOLDOWNSPEEDMULT : 1.0);
         return var1 * this.cooldownSpeedMul;
     }
 

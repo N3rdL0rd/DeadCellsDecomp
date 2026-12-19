@@ -195,12 +195,7 @@ class SaveWindow extends h2d.Layers {
             logo.posChanged = true;
             logo.y = hei;
         }
-        var var277: String;
-        if (isCurSlot) {
-            var277 = GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 });
-        } else {
-            var277 = GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 });
-        }
+        var var277: String = (isCurSlot ? GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 }) : GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 }));
         var tSlot: Text = Assets.makeText(var277, null, true, this);
         var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
@@ -208,12 +203,7 @@ class SaveWindow extends h2d.Layers {
             var untranslated2: String = Lang.t.untranslated(" - ");
             var langT: GetText = Lang.t;
             var siVersionNumber: Null<Float> = si.versionNumber;
-            var var74: String;
-            if (siVersionNumber == null) {
-                var74 = null;
-            } else {
-                var74 = Std.string(siVersionNumber);
-            }
+            var var74: String = (siVersionNumber == null ? null : Std.string(siVersionNumber));
             tSlot.set_text(tSlotText + (untranslated2 : LocaleString).add(langT.untranslated('\n{Saved with debug build v.$var74 (${si.header.version.substr(0, 8)})@TE}')));
         }
         if (si.versionNumber != null && si.versionNumber != (Main.GAME_VERSION : Float)) {
@@ -221,12 +211,7 @@ class SaveWindow extends h2d.Layers {
             var untranslated3: String = Lang.t.untranslated(" - ");
             var langT2: GetText = Lang.t;
             var siVersionNumber2: Null<Float> = si.versionNumber;
-            var var324: String;
-            if (siVersionNumber2 == null) {
-                var324 = null;
-            } else {
-                var324 = Std.string(siVersionNumber2);
-            }
+            var var324: String = (siVersionNumber2 == null ? null : Std.string(siVersionNumber2));
             tSlot.set_text(tSlotText2 + (untranslated3 : LocaleString).add(langT2.untranslated("{Update " + var324 + "@CC}")));
         }
         tSlot.maxWidthWanted = wid;

@@ -38,12 +38,7 @@ class BossCell extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
         this.needSightToMagnet = true;
         var gameHero: en.Hero = this._level.game.hero;
-        var var36: Int;
-        if (gameHero == null) {
-            var36 = this.dir;
-        } else {
-            var36 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var36: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.dx = -var36 * 0.2;
         this.dy = -0.4;
         super.lockFor(99999.0);
@@ -83,12 +78,7 @@ class BossCell extends en.Loot {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var12 = false;
             } else {
-                var var8: LevelMap;
-                if (by._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = by._level.map;
-                }
+                var var8: LevelMap = (by._level == null ? null : by._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var cy2: Int;
@@ -113,12 +103,7 @@ class BossCell extends en.Loot {
             var var28: Int = var104;
             var var29: Int = var113;
             var var30: Int = var124;
-            var var127: LevelMap;
-            if (by._level == null) {
-                var127 = null;
-            } else {
-                var127 = by._level.map;
-            }
+            var var127: LevelMap = (by._level == null ? null : by._level.map);
             var var15: LevelMap;
             var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
@@ -174,12 +159,7 @@ class BossCell extends en.Loot {
             }
             var var39: Bool;
             if (!var36) {
-                var var213: LevelMap;
-                if (by._level == null) {
-                    var213 = null;
-                } else {
-                    var213 = by._level.map;
-                }
+                var var213: LevelMap = (by._level == null ? null : by._level.map);
                 var var215: Int;
                 var215 = cast(var3, Int);
                 var var218: Int;
@@ -190,12 +170,7 @@ class BossCell extends en.Loot {
                     var var40: SpotFlags;
                     var40 = var213.fastSpots[var218];
                     if (var40 != null) {
-                        var var223: Int;
-                        if (var215 > 31) {
-                            var223 = var40.high;
-                        } else {
-                            var223 = var40.low;
-                        }
+                        var var223: Int = (var215 > 31 ? var40.high : var40.low);
                         var39 = var223 & 1 << var215 != 0;
                     } else {
                         var39 = false;
@@ -206,12 +181,7 @@ class BossCell extends en.Loot {
             }
             var var339: Bool;
             if (var39) {
-                var var229: LevelMap;
-                if (by._level == null) {
-                    var229 = null;
-                } else {
-                    var229 = by._level.map;
-                }
+                var var229: LevelMap = (by._level == null ? null : by._level.map);
                 var var34: LevelMap;
                 var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
@@ -267,12 +237,7 @@ class BossCell extends en.Loot {
                 }
                 var var43: Bool;
                 if (!var42) {
-                    var var320: LevelMap;
-                    if (by._level == null) {
-                        var320 = null;
-                    } else {
-                        var320 = by._level.map;
-                    }
+                    var var320: LevelMap = (by._level == null ? null : by._level.map);
                     var var322: Int;
                     var322 = cast(var3, Int);
                     var var325: Int;
@@ -283,12 +248,7 @@ class BossCell extends en.Loot {
                         var var330: SpotFlags;
                         var330 = var320.fastSpots[var325];
                         if (var330 != null) {
-                            var var334: Int;
-                            if (var322 > 31) {
-                                var334 = var330.high;
-                            } else {
-                                var334 = var330.low;
-                            }
+                            var var334: Int = (var322 > 31 ? var330.high : var330.low);
                             var43 = var334 & 1 << var322 != 0;
                         } else {
                             var43 = false;
@@ -336,12 +296,7 @@ class BossCell extends en.Loot {
                 var var50: Int;
                 var50 = var29 + 1;
                 for (var360 in var125...var50) {
-                    var var362: LevelMap;
-                    if (var4._level == null) {
-                        var362 = null;
-                    } else {
-                        var362 = var4._level.map;
-                    }
+                    var var362: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var395: LevelMap;
                     var var56: Bool;
                     if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
@@ -411,12 +366,7 @@ class BossCell extends en.Loot {
                     }
                     var var58: Bool;
                     if (!var56) {
-                        var var449: LevelMap;
-                        if (var4._level == null) {
-                            var449 = null;
-                        } else {
-                            var449 = var4._level.map;
-                        }
+                        var var449: LevelMap = (var4._level == null ? null : var4._level.map);
                         var var451: Int;
                         var451 = cast(var3, Int);
                         var wid4: Int;
@@ -429,12 +379,7 @@ class BossCell extends en.Loot {
                             var var459: SpotFlags;
                             var459 = var449.fastSpots[var454];
                             if (var459 != null) {
-                                var var463: Int;
-                                if (var451 > 31) {
-                                    var463 = var459.high;
-                                } else {
-                                    var463 = var459.low;
-                                }
+                                var var463: Int = (var451 > 31 ? var459.high : var459.low);
                                 var58 = var463 & 1 << var451 != 0;
                             } else {
                                 var58 = false;
@@ -459,12 +404,7 @@ class BossCell extends en.Loot {
                 var var475: Int;
                 var475 = var29 + 1;
                 for (var476 in var125...var475) {
-                    var var478: LevelMap;
-                    if (var4._level == null) {
-                        var478 = null;
-                    } else {
-                        var478 = var4._level.map;
-                    }
+                    var var478: LevelMap = (var4._level == null ? null : var4._level.map);
                     var var514: LevelMap;
                     var var569: Bool;
                     if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
@@ -534,12 +474,7 @@ class BossCell extends en.Loot {
                     }
                     var var579: Bool;
                     if (!var569) {
-                        var var571: LevelMap;
-                        if (var4._level == null) {
-                            var571 = null;
-                        } else {
-                            var571 = var4._level.map;
-                        }
+                        var var571: LevelMap = (var4._level == null ? null : var4._level.map);
                         var var573: Int;
                         var573 = cast(var3, Int);
                         var wid7: Int;
@@ -552,12 +487,7 @@ class BossCell extends en.Loot {
                             var var582: SpotFlags;
                             var582 = var571.fastSpots[var576];
                             if (var582 != null) {
-                                var var586: Int;
-                                if (var573 > 31) {
-                                    var586 = var582.high;
-                                } else {
-                                    var586 = var582.low;
-                                }
+                                var var586: Int = (var573 > 31 ? var582.high : var582.low);
                                 var579 = var586 & 1 << var573 != 0;
                             } else {
                                 var579 = false;
@@ -585,12 +515,7 @@ class BossCell extends en.Loot {
         var var597: Int = var104;
         var var598: Int = var113;
         var var599: Int = var124;
-        var var59: ((Int, Int) -> Bool);
-        if (var60) {
-            var59 = by.isPositionEmptyWithoutOneWay;
-        } else {
-            var59 = by.isPositionEmpty;
-        }
+        var var59: ((Int, Int) -> Bool) = (var60 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
         var var604: Int;
         var var606: Int;
         if (var59(var93, var104) && var59(var113, var124)) {
@@ -753,30 +678,15 @@ class BossCell extends en.Loot {
         }
         var var236: Bool;
         if (this.dx + this.bdx == 0.0 && this.dy + this.bdy == 0.0 && !this.cd.fastCheck.exists(465567744)) {
-            var var35: LevelMap;
-            if (this._level == null) {
-                var35 = null;
-            } else {
-                var35 = this._level.map;
-            }
+            var var35: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
             if (!(cx2 < 0 || cx2 >= var35.wid || cy2 < 0 || cy2 >= var35.hei || var35.collisions[cx2 + cy2 * var35.wid] & 1 != 0)) {
                 var var224: Bool;
                 if (this._level != null) {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     if (var40 != null) {
-                        var var172: LevelMap;
-                        if (this._level == null) {
-                            var172 = null;
-                        } else {
-                            var172 = this._level.map;
-                        }
+                        var var172: LevelMap = (this._level == null ? null : this._level.map);
                         var cx3: Int;
                         cx3 = this.cx;
                         var var177: Int;
@@ -787,12 +697,7 @@ class BossCell extends en.Loot {
                         if (cx3 < 0 || cx3 >= var172.wid || var177 < 0 || var177 >= var172.hei || var172.collisions[cx3 + var177 * var172.wid] & 1 != 0) {
                             var yr2: Float;
                             yr2 = this.yr;
-                            var var44: LevelMap;
-                            if (this._level == null) {
-                                var44 = null;
-                            } else {
-                                var44 = this._level.map;
-                            }
+                            var var44: LevelMap = (this._level == null ? null : this._level.map);
                             var10 = var44.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr2 >= var10 && this.dy == 0.0) {
                                 var224 = true;
@@ -831,12 +736,7 @@ class BossCell extends en.Loot {
                     var224 = false;
                 }
                 if (var224) {
-                    var var226: LevelMap;
-                    if (this._level == null) {
-                        var226 = null;
-                    } else {
-                        var226 = this._level.map;
-                    }
+                    var var226: LevelMap = (this._level == null ? null : this._level.map);
                     var var233: Int;
                     var233 = this.cx + this.cy * var226.wid;
                     if (var233 >= var226.fastSpots.length) {
@@ -846,12 +746,7 @@ class BossCell extends en.Loot {
                         var51 = var226.fastSpots[var233];
                         var var246: Bool;
                         if (var51 != null) {
-                            var var241: Int;
-                            if (31 < 25) {
-                                var241 = var51.high;
-                            } else {
-                                var241 = var51.low;
-                            }
+                            var var241: Int = (31 < 25 ? var51.high : var51.low);
                             var246 = var241 & 1 << 25 != 0;
                         } else {
                             var246 = false;
@@ -876,24 +771,14 @@ class BossCell extends en.Loot {
                 if (!dh.all[var284].out) {
                     var item2: h2d.col.IPoint;
                     item2 = dh.all[var284].item;
-                    var var297: LevelMap;
-                    if (this._level == null) {
-                        var297 = null;
-                    } else {
-                        var297 = this._level.map;
-                    }
+                    var var297: LevelMap = (this._level == null ? null : this._level.map);
                     var x2: Int;
                     x2 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
                     var var340: Bool;
                     if (!(x2 < 0 || x2 >= var297.wid || y2 < 0 || y2 >= var297.hei || var297.collisions[x2 + y2 * var297.wid] & 1 != 0)) {
-                        var var319: LevelMap;
-                        if (this._level == null) {
-                            var319 = null;
-                        } else {
-                            var319 = this._level.map;
-                        }
+                        var var319: LevelMap = (this._level == null ? null : this._level.map);
                         var x3: Int;
                         x3 = item2.x;
                         var var324: Int;
@@ -904,12 +789,7 @@ class BossCell extends en.Loot {
                     }
                     var var363: Bool;
                     if (var340) {
-                        var var342: LevelMap;
-                        if (this._level == null) {
-                            var342 = null;
-                        } else {
-                            var342 = this._level.map;
-                        }
+                        var var342: LevelMap = (this._level == null ? null : this._level.map);
                         var var349: Int;
                         var349 = item2.x + item2.y * var342.wid;
                         var var59: Bool;
@@ -919,12 +799,7 @@ class BossCell extends en.Loot {
                             var var354: SpotFlags;
                             var354 = var342.fastSpots[var349];
                             if (var354 != null) {
-                                var var358: Int;
-                                if (31 < 25) {
-                                    var358 = var354.high;
-                                } else {
-                                    var358 = var354.low;
-                                }
+                                var var358: Int = (31 < 25 ? var354.high : var354.low);
                                 var59 = var358 & 1 << 25 != 0;
                             } else {
                                 var59 = false;

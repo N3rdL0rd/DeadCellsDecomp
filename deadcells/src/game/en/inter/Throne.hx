@@ -35,19 +35,9 @@ class Throne extends en.Interactive {
     }
 
     public function kingIsDead(): Bool {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
+        var var2: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var2.story;
-        var var6: Null<Int>;
-        if (story2.counters.exists("kingKilled")) {
-            var6 = story2.counters.get("kingKilled");
-        } else {
-            var6 = 0;
-        }
+        var var6: Null<Int> = (story2.counters.exists("kingKilled") ? story2.counters.get("kingKilled") : 0);
         return var6 == 1;
     }
 
@@ -69,19 +59,9 @@ class Throne extends en.Interactive {
         super.initSprite(this._level.slib, (this.kingIsDead() ? "trhoneBroken" : "throne"), 0.42, 1.0, Const.DP_ROOM_BACK, null, null, null);
         var var59: Bool;
         if (!this.kingIsDead()) {
-            var var16: User;
-            if (this._level == null) {
-                var16 = null;
-            } else {
-                var16 = this._level.game.user;
-            }
+            var var16: User = (this._level == null ? null : this._level.game.user);
             var story2: tool.StoryManager = var16.story;
-            var var58: Null<Int>;
-            if (story2.counters.exists("kickedBackByBerserk")) {
-                var58 = story2.counters.get("kickedBackByBerserk");
-            } else {
-                var58 = 0;
-            }
+            var var58: Null<Int> = (story2.counters.exists("kickedBackByBerserk") ? story2.counters.get("kickedBackByBerserk") : 0);
             var59 = var58 == 1;
         } else {
             var59 = false;
@@ -119,12 +99,7 @@ class Throne extends en.Interactive {
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.under(this.glow);
         this._level.scroller.under(this.spr);
-        var var90: User;
-        if (this._level == null) {
-            var90 = null;
-        } else {
-            var90 = this._level.game.user;
-        }
+        var var90: User = (this._level == null ? null : this._level.game.user);
         if (var90.itemMeta.hasUnlockedItem("KingDefault") || this._level.game.isBossRush()) {
             this.isEndingState = true;
             var spr2: HSprite = this.spr;
@@ -156,29 +131,14 @@ class Throne extends en.Interactive {
                 lib3 = spr2.lib;
                 var groupName2: String;
                 groupName2 = spr2.groupName;
-                var var40: LibGroup;
-                if (groupName2 == null) {
-                    var40 = lib3.currentGroup;
-                } else {
-                    var40 = lib3.groups.get(groupName2);
-                }
+                var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 spr2.group = var40;
                 var lib2: SpriteLib;
                 lib2 = spr2.lib;
                 var groupName3: String;
                 groupName3 = spr2.groupName;
-                var var128: LibGroup;
-                if (groupName3 == null) {
-                    var128 = lib2.currentGroup;
-                } else {
-                    var128 = lib2.groups.get(groupName3);
-                }
-                var var44: FrameData;
-                if (var128 == null) {
-                    var44 = null;
-                } else {
-                    var44 = var128.frames[0];
-                }
+                var var128: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var44: FrameData = (var128 == null ? null : var128.frames[0]);
                 spr2.frameData = var44;
                 if (spr2.frameData == null) {
                     throw 'Unknown frame: ${spr2.groupName}(${0})';

@@ -787,12 +787,7 @@ class Runner extends en.Mob {
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
-            var var6: Int;
-            if (aTarget3 == null) {
-                var6 = this.dir;
-            } else {
-                var6 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var6: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 != var6) {
                 super.lookAtDelayed(this.aTarget);
             } else {
@@ -821,12 +816,7 @@ class Runner extends en.Mob {
                     move2 = this.move;
                     var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
-                    var var62: Int;
-                    if (aTarget2 == null) {
-                        var62 = this.dir;
-                    } else {
-                        var62 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var62: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     var pf: Platform;
                     pf = super.get_pf();
                     move2.goto(aTargetCx - var62 * 2, pf.walkY);

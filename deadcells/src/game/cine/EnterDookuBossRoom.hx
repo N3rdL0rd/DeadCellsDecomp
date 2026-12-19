@@ -60,12 +60,7 @@ class EnterDookuBossRoom {
         if (boss2._level == null) {
             var19 = null;
         } else {
-            var var21: LevelMap;
-            if (boss2._level == null) {
-                var21 = null;
-            } else {
-                var21 = boss2._level.map;
-            }
+            var var21: LevelMap = (boss2._level == null ? null : boss2._level.map);
             var19 = var21.getRoomAt(boss2.cx, boss2.cy);
         }
         this.middleM = var19.getMarker("CustomSpot", "middle", false);
@@ -84,23 +79,13 @@ class EnterDookuBossRoom {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt3: Text = this.nameBossTxt;
-            var var125: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var125 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var125 = hxd.Window.getInstance().get_width();
-            }
+            var var125: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var nameBossTxt2: Text = this.nameBossTxt;
             var var133: Int = Std.int(var125 - Std.int(nameBossTxt2.get_textWidth() * nameBossTxt2.scaleX)) >> 1;
             nameBossTxt3.posChanged = true;
             nameBossTxt3.x = var133;
             var nameBossTxt4: Text = this.nameBossTxt;
-            var var140: Int;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var140 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var140 = hxd.Window.getInstance().get_height();
-            }
+            var var140: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             nameBossTxt4.posChanged = true;
             nameBossTxt4.y = var140 * 0.18;
             this.nameBossTxt.alpha = 0.0;

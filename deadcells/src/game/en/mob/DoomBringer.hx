@@ -327,12 +327,7 @@ class DoomBringer extends en.Mob {
         if (this._level == null) {
             var2 = null;
         } else {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         var var84: Bool;
@@ -341,12 +336,7 @@ class DoomBringer extends en.Mob {
             if (e._level == null) {
                 var30 = null;
             } else {
-                var var32: LevelMap;
-                if (e._level == null) {
-                    var32 = null;
-                } else {
-                    var32 = e._level.map;
-                }
+                var var32: LevelMap = (e._level == null ? null : e._level.map);
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
@@ -354,44 +344,24 @@ class DoomBringer extends en.Mob {
                 if (this._level == null) {
                     var38 = -1;
                 } else {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
+                    var var40: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var var48: Int;
-                    if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
-                        var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
-                    } else {
-                        var48 = -1;
-                    }
+                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
                     var38 = var48;
                 }
                 var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
-                    var var55: LevelMap;
-                    if (e._level == null) {
-                        var55 = null;
-                    } else {
-                        var55 = e._level.map;
-                    }
+                    var var55: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
                     eCx = e.cx;
                     var eCy: Int;
                     eCy = e.cy;
-                    var var67: Int;
-                    if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
-                        var67 = var55.cellToRoom[eCx + eCy * var55.wid];
-                    } else {
-                        var67 = -1;
-                    }
+                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
                     var53 = var67;
                 }
                 if (var38 != var53) {
@@ -399,24 +369,14 @@ class DoomBringer extends en.Mob {
                     if (this._level == null) {
                         var72 = null;
                     } else {
-                        var var74: LevelMap;
-                        if (this._level == null) {
-                            var74 = null;
-                        } else {
-                            var74 = this._level.map;
-                        }
+                        var var74: LevelMap = (this._level == null ? null : this._level.map);
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
                     var var15: Room;
                     if (e._level == null) {
                         var15 = null;
                     } else {
-                        var var80: LevelMap;
-                        if (e._level == null) {
-                            var80 = null;
-                        } else {
-                            var80 = e._level.map;
-                        }
+                        var var80: LevelMap = (e._level == null ? null : e._level.map);
                         var15 = var80.getRoomAt(e.cx, e.cy);
                     }
                     var84 = var72.isConnected(var15);
@@ -561,12 +521,7 @@ class DoomBringer extends en.Mob {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var19: Float;
-                        if (get2 == null) {
-                            var19 = 0.0;
-                        } else {
-                            var19 = get2.frames;
-                        }
+                        var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -583,12 +538,7 @@ class DoomBringer extends en.Mob {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var78: Float;
-                        if (get4 == null) {
-                            var78 = 0.0;
-                        } else {
-                            var78 = get4.frames;
-                        }
+                        var var78: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -605,12 +555,7 @@ class DoomBringer extends en.Mob {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var134: Float;
-                        if (get6 == null) {
-                            var134 = 0.0;
-                        } else {
-                            var134 = get6.frames;
-                        }
+                        var var134: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -634,12 +579,7 @@ class DoomBringer extends en.Mob {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var19: Float;
-                        if (get2 == null) {
-                            var19 = 0.0;
-                        } else {
-                            var19 = get2.frames;
-                        }
+                        var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -656,12 +596,7 @@ class DoomBringer extends en.Mob {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var78: Float;
-                        if (get4 == null) {
-                            var78 = 0.0;
-                        } else {
-                            var78 = get4.frames;
-                        }
+                        var var78: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -678,12 +613,7 @@ class DoomBringer extends en.Mob {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var134: Float;
-                        if (get6 == null) {
-                            var134 = 0.0;
-                        } else {
-                            var134 = get6.frames;
-                        }
+                        var var134: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);

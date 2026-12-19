@@ -173,12 +173,7 @@ class BackBlink extends Power {
                     if (!is2 && !Std.is(item3, en.active.EtheralDoorSocle)) {
                         var54 = false;
                     } else {
-                        var var45: LevelMap;
-                        if (owner5._level == null) {
-                            var45 = null;
-                        } else {
-                            var45 = owner5._level.map;
-                        }
+                        var var45: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var cx5: Int;
                         cx5 = item3.cx;
                         var cy5: Int;
@@ -251,12 +246,7 @@ class BackBlink extends Power {
                             var62 = var265;
                             var var63: Int;
                             var63 = var278;
-                            var var281: LevelMap;
-                            if (owner5._level == null) {
-                                var281 = null;
-                            } else {
-                                var281 = owner5._level.map;
-                            }
+                            var var281: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var var56: LevelMap;
                             var var319: Array<Int>;
                             var var320: Int;
@@ -338,12 +328,7 @@ class BackBlink extends Power {
                             }
                             var var71: Bool;
                             if (!var69) {
-                                var var367: LevelMap;
-                                if (owner5._level == null) {
-                                    var367 = null;
-                                } else {
-                                    var367 = owner5._level.map;
-                                }
+                                var var367: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var369: Int;
                                 var369 = cast(null, Int);
                                 var wid7: Int;
@@ -358,12 +343,7 @@ class BackBlink extends Power {
                                     var var72: SpotFlags;
                                     var72 = var367.fastSpots[var372];
                                     if (var72 != null) {
-                                        var var380: Int;
-                                        if (var369 > 31) {
-                                            var380 = var72.high;
-                                        } else {
-                                            var380 = var72.low;
-                                        }
+                                        var var380: Int = (var369 > 31 ? var72.high : var72.low);
                                         var71 = var380 & 1 << var369 != 0;
                                     } else {
                                         var71 = false;
@@ -374,12 +354,7 @@ class BackBlink extends Power {
                             }
                             var var496: Bool;
                             if (var71) {
-                                var var386: LevelMap;
-                                if (owner5._level == null) {
-                                    var386 = null;
-                                } else {
-                                    var386 = owner5._level.map;
-                                }
+                                var var386: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var67: LevelMap;
                                 var var427: Array<Int>;
                                 var var428: Int;
@@ -461,12 +436,7 @@ class BackBlink extends Power {
                                 }
                                 var var74: Bool;
                                 if (!var73) {
-                                    var var477: LevelMap;
-                                    if (owner5._level == null) {
-                                        var477 = null;
-                                    } else {
-                                        var477 = owner5._level.map;
-                                    }
+                                    var var477: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                     var var479: Int;
                                     var479 = cast(null, Int);
                                     var wid10: Int;
@@ -481,12 +451,7 @@ class BackBlink extends Power {
                                         var var487: SpotFlags;
                                         var487 = var477.fastSpots[var482];
                                         if (var487 != null) {
-                                            var var491: Int;
-                                            if (var479 > 31) {
-                                                var491 = var487.high;
-                                            } else {
-                                                var491 = var487.low;
-                                            }
+                                            var var491: Int = (var479 > 31 ? var487.high : var487.low);
                                             var74 = var491 & 1 << var479 != 0;
                                         } else {
                                             var74 = false;
@@ -546,12 +511,7 @@ class BackBlink extends Power {
                                     var var81: Int;
                                     var81 = var62 + 1;
                                     for (var517 in var279...var81) {
-                                        var var519: LevelMap;
-                                        if (owner5._level == null) {
-                                            var519 = null;
-                                        } else {
-                                            var519 = owner5._level.map;
-                                        }
+                                        var var519: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var552: LevelMap;
                                         var var558: Array<Int>;
                                         var var559: Int;
@@ -633,12 +593,7 @@ class BackBlink extends Power {
                                         }
                                         var var89: Bool;
                                         if (!var87) {
-                                            var var606: LevelMap;
-                                            if (owner5._level == null) {
-                                                var606 = null;
-                                            } else {
-                                                var606 = owner5._level.map;
-                                            }
+                                            var var606: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var608: Int;
                                             var608 = cast(null, Int);
                                             var wid12: Int;
@@ -653,12 +608,7 @@ class BackBlink extends Power {
                                                 var var616: SpotFlags;
                                                 var616 = var606.fastSpots[var611];
                                                 if (var616 != null) {
-                                                    var var620: Int;
-                                                    if (var608 > 31) {
-                                                        var620 = var616.high;
-                                                    } else {
-                                                        var620 = var616.low;
-                                                    }
+                                                    var var620: Int = (var608 > 31 ? var616.high : var616.low);
                                                     var89 = var620 & 1 << var608 != 0;
                                                 } else {
                                                     var89 = false;
@@ -683,12 +633,7 @@ class BackBlink extends Power {
                                     var var632: Int;
                                     var632 = var62 + 1;
                                     for (var633 in var279...var632) {
-                                        var var635: LevelMap;
-                                        if (owner5._level == null) {
-                                            var635 = null;
-                                        } else {
-                                            var635 = owner5._level.map;
-                                        }
+                                        var var635: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var671: LevelMap;
                                         var var677: Array<Int>;
                                         var var678: Int;
@@ -770,12 +715,7 @@ class BackBlink extends Power {
                                         }
                                         var var736: Bool;
                                         if (!var726) {
-                                            var var728: LevelMap;
-                                            if (owner5._level == null) {
-                                                var728 = null;
-                                            } else {
-                                                var728 = owner5._level.map;
-                                            }
+                                            var var728: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                             var var730: Int;
                                             var730 = cast(null, Int);
                                             var wid15: Int;
@@ -790,12 +730,7 @@ class BackBlink extends Power {
                                                 var var739: SpotFlags;
                                                 var739 = var728.fastSpots[var733];
                                                 if (var739 != null) {
-                                                    var var743: Int;
-                                                    if (var730 > 31) {
-                                                        var743 = var739.high;
-                                                    } else {
-                                                        var743 = var739.low;
-                                                    }
+                                                    var var743: Int = (var730 > 31 ? var739.high : var739.low);
                                                     var736 = var743 & 1 << var730 != 0;
                                                 } else {
                                                     var736 = false;
@@ -828,12 +763,7 @@ class BackBlink extends Power {
                             var755 = var265;
                             var var756: Int;
                             var756 = var278;
-                            var var90: ((Int, Int) -> Bool);
-                            if (false) {
-                                var90 = owner5.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var90 = owner5.isPositionEmpty;
-                            }
+                            var var90: ((Int, Int) -> Bool) = (false ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                             if (var90(var252, var260) && var90(var265, var278)) {
                                 var var760: Int;
                                 var760 = var278 - var260;
@@ -1210,12 +1140,7 @@ class BackBlink extends Power {
             }
             var owner10: Entity = this.owner;
             var owner2: Entity = this.owner;
-            var var1082: Int;
-            if (e == null) {
-                var1082 = owner2.dir;
-            } else {
-                var1082 = ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1);
-            }
+            var var1082: Int = (e == null ? owner2.dir : ((e.cx + e.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
             var var1096: Int = (var1082 >= 0 ? 1 : -1);
             if (owner10.onDirChange != null && owner10.dir != var1096) {
                 owner10.onDirChange(var1096);

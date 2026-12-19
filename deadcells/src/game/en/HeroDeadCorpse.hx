@@ -171,12 +171,7 @@ class HeroDeadCorpse extends Entity {
         if (var68) {
             var var72: Int = 3 + Std.random(3);
             var cells2: Int = this.cells;
-            var n: Int;
-            if (var72 < cells2) {
-                n = var72;
-            } else {
-                n = cells2;
-            }
+            var n: Int = (var72 < cells2 ? var72 : cells2);
             this.cells -= n;
             var i: Int = 0;
             while (i < n) {
@@ -195,41 +190,21 @@ class HeroDeadCorpse extends Entity {
         if (this.spr.groupName == "lethalFall") {
             var var39: Bool;
             if (this._level != null) {
-                var var33: LevelMap;
-                if (this._level == null) {
-                    var33 = null;
-                } else {
-                    var33 = this._level.map;
-                }
+                var var33: LevelMap = (this._level == null ? null : this._level.map);
                 if (var33 != null) {
-                    var var93: LevelMap;
-                    if (this._level == null) {
-                        var93 = null;
-                    } else {
-                        var93 = this._level.map;
-                    }
+                    var var93: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
                     var var97: Int;
                     var97 = this.cy + 1;
-                    var var112: Bool;
-                    if (cx2 >= 0 && cx2 < var93.wid && var97 >= 0 && var97 < var93.hei) {
-                        var112 = var93.collisions[cx2 + var97 * var93.wid] & 1 != 0;
-                    } else {
-                        var112 = true;
-                    }
+                    var var112: Bool = (cx2 >= 0 && cx2 < var93.wid && var97 >= 0 && var97 < var93.hei ? var93.collisions[cx2 + var97 * var93.wid] & 1 != 0 : true);
                     var var124: LevelMap;
                     var var126: Int;
                     var var127: Int;
                     if (var112) {
                         var yr2: Float;
                         yr2 = this.yr;
-                        var var34: LevelMap;
-                        if (this._level == null) {
-                            var34 = null;
-                        } else {
-                            var34 = this._level.map;
-                        }
+                        var var34: LevelMap = (this._level == null ? null : this._level.map);
                         var11 = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= var11 && this.dy == 0.0) {
                             var39 = true;
@@ -298,41 +273,21 @@ class HeroDeadCorpse extends Entity {
         var var254: Bool;
         if (!this.cd.fastCheck.exists(264241152)) {
             if (this._level != null) {
-                var var194: LevelMap;
-                if (this._level == null) {
-                    var194 = null;
-                } else {
-                    var194 = this._level.map;
-                }
+                var var194: LevelMap = (this._level == null ? null : this._level.map);
                 if (var194 != null) {
-                    var var197: LevelMap;
-                    if (this._level == null) {
-                        var197 = null;
-                    } else {
-                        var197 = this._level.map;
-                    }
+                    var var197: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
                     var var202: Int;
                     var202 = this.cy + 1;
-                    var var219: Bool;
-                    if (cx3 >= 0 && cx3 < var197.wid && var202 >= 0 && var202 < var197.hei) {
-                        var219 = var197.collisions[cx3 + var202 * var197.wid] & 1 != 0;
-                    } else {
-                        var219 = true;
-                    }
+                    var var219: Bool = (cx3 >= 0 && cx3 < var197.wid && var202 >= 0 && var202 < var197.hei ? var197.collisions[cx3 + var202 * var197.wid] & 1 != 0 : true);
                     var var234: LevelMap;
                     var var236: Int;
                     var var237: Int;
                     if (var219) {
                         var yr3: Float;
                         yr3 = this.yr;
-                        var var222: LevelMap;
-                        if (this._level == null) {
-                            var222 = null;
-                        } else {
-                            var222 = this._level.map;
-                        }
+                        var var222: LevelMap = (this._level == null ? null : this._level.map);
                         var groundYr: Float;
                         groundYr = var222.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr && this.dy == 0.0) {

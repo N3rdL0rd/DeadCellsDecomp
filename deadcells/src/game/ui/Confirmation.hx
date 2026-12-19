@@ -35,12 +35,7 @@ class Confirmation extends Process {
         this.from = from;
         this.onValidate = onValidate;
         this.onCancel = onCancel;
-        var var13: hxd.res.Sound;
-        if (validSfx == null) {
-            var13 = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound);
-        } else {
-            var13 = validSfx;
-        }
+        var var13: hxd.res.Sound = (validSfx == null ? (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound) : validSfx);
         this.validSfx = var13;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MAX);
         this.controller = Boot.ME.controller.createAccess("confirmation", true);
@@ -84,12 +79,7 @@ class Confirmation extends Process {
         this.text.set_textAlign(h2d.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
         var var55: Array<Int> = [14];
-        var var134: String;
-        if (validateStr == null) {
-            var134 = GetText.inlineL113(Lang.t, "Oui", null);
-        } else {
-            var134 = validateStr;
-        }
+        var var134: String = (validateStr == null ? GetText.inlineL113(Lang.t, "Oui", null) : validateStr);
         this.clYes = new ControlLabel(var55, var134, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
@@ -97,12 +87,7 @@ class Confirmation extends Process {
         this.fControl.addChild(this.clYes);
         if (onCancel != null) {
             var var155: Array<Int> = [16];
-            var var160: String;
-            if (cancelStr == null) {
-                var160 = GetText.inlineL113(Lang.t, "Non", null);
-            } else {
-                var160 = cancelStr;
-            }
+            var var160: String = (cancelStr == null ? GetText.inlineL113(Lang.t, "Non", null) : cancelStr);
             this.clNo = new ControlLabel(var155, var160, null, null, null, null);
             this.fControl.addChild(this.clNo);
             this.clNo.set_enableInteractive(true);
@@ -138,22 +123,12 @@ class Confirmation extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
-        var var191: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var191 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var191 = hxd.Window.getInstance().get_height();
-        }
+        var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.posChanged = true;
         fb2.y = y2 + var191;
         var tw2: Tweenie = this.tw;
         var var74: (Void -> Dynamic) = () -> this.fb.y;
-        var var75: (Void -> Float);
-        if (var74 == null) {
-            var75 = null;
-        } else {
-            var75 = () -> cast(var74(), Float);
-        }
+        var var75: (Void -> Float) = (var74 == null ? null : () -> cast(var74(), Float));
         var var76: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -162,69 +137,34 @@ class Confirmation extends Process {
         var var77: ((Float) -> Void);
         var77 = var76;
         var fbY: Float = this.fb.y;
-        var var200: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var200 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var200 = hxd.Window.getInstance().get_height();
-        }
+        var var200: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = Tweenie.inlineL357(tw2, var75, var77, null, fbY - var200, 200.0);
     }
 
     public override function onResize(): Void {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
-        var var24: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var24 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var24 = hxd.Window.getInstance().get_width();
-        }
+        var var24: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         blackBG2.posChanged = true;
         blackBG2.scaleX = var24;
         var blackBG3: HSprite = this.blackBG;
-        var var30: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var30 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var30 = hxd.Window.getInstance().get_height();
-        }
+        var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         blackBG3.posChanged = true;
         blackBG3.scaleY = var30;
         this.text.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
-        var var38: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var38 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var38 = hxd.Window.getInstance().get_width();
-        }
+        var var38: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var38 * 0.5)));
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
-        var var49: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var49 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var49 = hxd.Window.getInstance().get_height();
-        }
+        var var49: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb4.set_minHeight(fb5.set_maxHeight(Std.int(var49 * 0.4)));
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
-        var var62: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var62 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var62 = hxd.Window.getInstance().get_width();
-        }
+        var var62: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var68: Float = var62 - this.fb.get_outerWidth() >> 1;
-        var var73: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var73 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var73 = hxd.Window.getInstance().get_height();
-        }
+        var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var77: Int = var73 - this.fb.get_outerHeight();
         fb6.posChanged = true;
         fb6.x = var68;
@@ -244,24 +184,14 @@ class Confirmation extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
-        var var9: (Void -> Float);
-        if (var8 == null) {
-            var9 = null;
-        } else {
-            var9 = () -> cast(var8(), Float);
-        }
+        var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
         var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
         var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var43: (Void -> Dynamic) = () -> this.fb.y;
-        var var44: (Void -> Float);
-        if (var43 == null) {
-            var44 = null;
-        } else {
-            var44 = () -> cast(var43(), Float);
-        }
+        var var44: (Void -> Float) = (var43 == null ? null : () -> cast(var43(), Float));
         var var45: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
@@ -270,12 +200,7 @@ class Confirmation extends Process {
         var var46: ((Float) -> Void);
         var46 = var45;
         var fbY: Float = this.fb.y;
-        var var50: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var50 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var50 = hxd.Window.getInstance().get_height();
-        }
+        var var50: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         _tween = Tweenie.inlineL357(tw3, var44, var46, null, fbY + var50, 200.0);
         var cd2: Cooldown = this.cd;
         var var59: Float = 0.2 * this.cd.baseFps;

@@ -54,12 +54,7 @@ class CritterGen {
                         var var29: SpotFlags;
                         var29 = levelMap4.fastSpots[var97];
                         if (var29 != null) {
-                            var var104: Int;
-                            if (31 < 5) {
-                                var104 = var29.high;
-                            } else {
-                                var104 = var29.low;
-                            }
+                            var var104: Int = (31 < 5 ? var29.high : var29.low);
                             var28 = var104 & 1 << 5 != 0;
                         } else {
                             var28 = false;
@@ -97,12 +92,7 @@ class CritterGen {
                         var var135: SpotFlags;
                         var135 = levelMap5.fastSpots[var130];
                         if (var135 != null) {
-                            var var139: Int;
-                            if (31 < 23) {
-                                var139 = var135.high;
-                            } else {
-                                var139 = var135.low;
-                            }
+                            var var139: Int = (31 < 23 ? var135.high : var135.low);
                             var37 = var139 & 1 << 23 != 0;
                         } else {
                             var37 = false;
@@ -186,12 +176,7 @@ class CritterGen {
                         var var251: SpotFlags;
                         var251 = levelMap6.fastSpots[var245];
                         if (var251 != null) {
-                            var var255: Int;
-                            if (31 < 5) {
-                                var255 = var251.high;
-                            } else {
-                                var255 = var251.low;
-                            }
+                            var var255: Int = (31 < 5 ? var251.high : var251.low);
                             var248 = var255 & 1 << 5 != 0;
                         } else {
                             var248 = false;
@@ -227,12 +212,7 @@ class CritterGen {
                         var var293: SpotFlags;
                         var293 = levelMap8.fastSpots[var287];
                         if (var293 != null) {
-                            var var297: Int;
-                            if (31 < 23) {
-                                var297 = var293.high;
-                            } else {
-                                var297 = var293.low;
-                            }
+                            var var297: Int = (31 < 23 ? var293.high : var293.low);
                             var290 = var297 & 1 << 23 != 0;
                         } else {
                             var290 = false;
@@ -321,12 +301,7 @@ class CritterGen {
                 ptCy = pt.cy;
                 var levelMap9: LevelMap;
                 levelMap9 = this.level.map;
-                var var457: Bool;
-                if (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei) {
-                    var457 = levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0;
-                } else {
-                    var457 = true;
-                }
+                var var457: Bool = (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei ? levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0 : true);
                 var h: Int;
                 if (var457) {
                     h = -1;
@@ -336,12 +311,7 @@ class CritterGen {
                     while (true) {
                         var levelMap10: LevelMap;
                         levelMap10 = this.level.map;
-                        var var480: Bool;
-                        if (ptCx >= 0 && ptCx < levelMap10.wid && ptCy - var459 >= 0 && ptCy - var459 < levelMap10.hei) {
-                            var480 = levelMap10.collisions[ptCx + (ptCy - var459) * levelMap10.wid] & 1 != 0;
-                        } else {
-                            var480 = true;
-                        }
+                        var var480: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && ptCy - var459 >= 0 && ptCy - var459 < levelMap10.hei ? levelMap10.collisions[ptCx + (ptCy - var459) * levelMap10.wid] & 1 != 0 : true);
                         if (var480 || var459 >= 10) {
                             break;
                         }
@@ -371,12 +341,7 @@ class CritterGen {
                     var var521: SpotFlags;
                     var521 = levelMap12.fastSpots[var515];
                     if (var521 != null) {
-                        var var525: Int;
-                        if (31 < 23) {
-                            var525 = var521.high;
-                        } else {
-                            var525 = var521.low;
-                        }
+                        var var525: Int = (31 < 23 ? var521.high : var521.low);
                         var518 = var525 & 1 << 23 != 0;
                     } else {
                         var518 = false;

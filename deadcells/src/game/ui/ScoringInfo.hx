@@ -175,12 +175,7 @@ class ScoringInfo extends Process {
         } else {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.root.y;
-            var var10: (Void -> Float);
-            if (var9 == null) {
-                var10 = null;
-            } else {
-                var10 = () -> cast(var9(), Float);
-            }
+            var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
             var var11: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.posChanged = true;
@@ -191,12 +186,7 @@ class ScoringInfo extends Process {
             var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, this.root.y - 20.0, cast 1000);
             var tw3: Tweenie = this.tw;
             var var28: (Void -> Dynamic) = () -> this.root.alpha;
-            var var29: (Void -> Float);
-            if (var28 == null) {
-                var29 = null;
-            } else {
-                var29 = () -> cast(var28(), Float);
-            }
+            var var29: (Void -> Float) = (var28 == null ? null : () -> cast(var28(), Float));
             var var30: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
             var var31: ((Float) -> Void);
             var31 = var30;
@@ -284,12 +274,7 @@ class ScoringInfo extends Process {
         var t: Float = 0.3;
         var tw2: Tweenie = this.tw;
         var var5: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleX;
-        var var6: (Void -> Float);
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.posChanged = true;
@@ -300,12 +285,7 @@ class ScoringInfo extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
         var tw3: Tweenie = this.tw;
         var var45: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleY;
-        var var46: (Void -> Float);
-        if (var45 == null) {
-            var46 = null;
-        } else {
-            var46 = () -> cast(var45(), Float);
-        }
+        var var46: (Void -> Float) = (var45 == null ? null : () -> cast(var45(), Float));
         var var47: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.posChanged = true;
@@ -316,12 +296,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw3, var46, var48, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
         var tw4: Tweenie = this.tw;
         var var62: (Void -> Dynamic) = () -> this.fxNovaCombo.alpha;
-        var var63: (Void -> Float);
-        if (var62 == null) {
-            var63 = null;
-        } else {
-            var63 = () -> cast(var62(), Float);
-        }
+        var var63: (Void -> Float) = (var62 == null ? null : () -> cast(var62(), Float));
         var var64: ((Dynamic) -> Void) = (_setV) -> this.fxNovaCombo.alpha = cast(_setV, Float);
         var var65: ((Float) -> Void);
         var65 = var64;
@@ -350,12 +325,7 @@ class ScoringInfo extends Process {
         t = 0.3;
         var tw5: Tweenie = this.tw;
         var var108: (Void -> Dynamic) = () -> spr.scaleX;
-        var var109: (Void -> Float);
-        if (var108 == null) {
-            var109 = null;
-        } else {
-            var109 = () -> cast(var108(), Float);
-        }
+        var var109: (Void -> Float) = (var108 == null ? null : () -> cast(var108(), Float));
         var var110: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
@@ -365,12 +335,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw5, var109, var111, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
         var var119: (Void -> Dynamic) = () -> spr.scaleY;
-        var var120: (Void -> Float);
-        if (var119 == null) {
-            var120 = null;
-        } else {
-            var120 = () -> cast(var119(), Float);
-        }
+        var var120: (Void -> Float) = (var119 == null ? null : () -> cast(var119(), Float));
         var var121: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
@@ -380,12 +345,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw6, var120, var122, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
         var var131: (Void -> Dynamic) = () -> spr.alpha;
-        var var132: (Void -> Float);
-        if (var131 == null) {
-            var132 = null;
-        } else {
-            var132 = () -> cast(var131(), Float);
-        }
+        var var132: (Void -> Float) = (var131 == null ? null : () -> cast(var131(), Float));
         var var133: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
         var var134: ((Float) -> Void);
         var134 = var133;
@@ -406,12 +366,7 @@ class ScoringInfo extends Process {
         var t: Float = 0.3;
         var tw2: Tweenie = this.tw;
         var var10: (Void -> Dynamic) = () -> this.fxNovaTime.scaleX;
-        var var11: (Void -> Float);
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = () -> cast(var10(), Float);
-        }
+        var var11: (Void -> Float) = (var10 == null ? null : () -> cast(var10(), Float));
         var var12: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.posChanged = true;
@@ -422,12 +377,7 @@ class ScoringInfo extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var11, var13, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
         var tw3: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.fxNovaTime.scaleY;
-        var var45: (Void -> Float);
-        if (var44 == null) {
-            var45 = null;
-        } else {
-            var45 = () -> cast(var44(), Float);
-        }
+        var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
         var var46: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.posChanged = true;
@@ -438,12 +388,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw3, var45, var47, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
         var tw4: Tweenie = this.tw;
         var var61: (Void -> Dynamic) = () -> this.fxNovaTime.alpha;
-        var var62: (Void -> Float);
-        if (var61 == null) {
-            var62 = null;
-        } else {
-            var62 = () -> cast(var61(), Float);
-        }
+        var var62: (Void -> Float) = (var61 == null ? null : () -> cast(var61(), Float));
         var var63: ((Dynamic) -> Void) = (_setV) -> this.fxNovaTime.alpha = cast(_setV, Float);
         var var64: ((Float) -> Void);
         var64 = var63;
@@ -472,12 +417,7 @@ class ScoringInfo extends Process {
         t = 0.3;
         var tw5: Tweenie = this.tw;
         var var109: (Void -> Dynamic) = () -> spr.scaleX;
-        var var110: (Void -> Float);
-        if (var109 == null) {
-            var110 = null;
-        } else {
-            var110 = () -> cast(var109(), Float);
-        }
+        var var110: (Void -> Float) = (var109 == null ? null : () -> cast(var109(), Float));
         var var111: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
@@ -487,12 +427,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw5, var110, var112, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
         var var120: (Void -> Dynamic) = () -> spr.scaleY;
-        var var121: (Void -> Float);
-        if (var120 == null) {
-            var121 = null;
-        } else {
-            var121 = () -> cast(var120(), Float);
-        }
+        var var121: (Void -> Float) = (var120 == null ? null : () -> cast(var120(), Float));
         var var122: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
@@ -502,12 +437,7 @@ class ScoringInfo extends Process {
         _tween = Tweenie.inlineL357(tw6, var121, var123, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
         var var132: (Void -> Dynamic) = () -> spr.alpha;
-        var var133: (Void -> Float);
-        if (var132 == null) {
-            var133 = null;
-        } else {
-            var133 = () -> cast(var132(), Float);
-        }
+        var var133: (Void -> Float) = (var132 == null ? null : () -> cast(var132(), Float));
         var var134: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
         var var135: ((Float) -> Void);
         var135 = var134;

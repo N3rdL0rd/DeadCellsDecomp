@@ -877,12 +877,7 @@ class AttachmentTimeline implements spine.Timeline {
         var attachmentName: String;
         if (direction == 1 && pose == 0) {
             attachmentName = slot.data.attachmentName;
-            var var18: spine.attachments.Attachment;
-            if (attachmentName == null) {
-                var18 = null;
-            } else {
-                var18 = skeleton.getAttachment(this.slotIndex, attachmentName);
-            }
+            var var18: spine.attachments.Attachment = (attachmentName == null ? null : skeleton.getAttachment(this.slotIndex, attachmentName));
             if (slot.attachment != var18) {
                 slot.attachment = var18;
                 slot.attachmentTime = slot.bone.skeleton.time;
@@ -896,12 +891,7 @@ class AttachmentTimeline implements spine.Timeline {
         if (time < frames[0]) {
             if (pose == 0) {
                 attachmentName = slot.data.attachmentName;
-                var var40: spine.attachments.Attachment;
-                if (attachmentName == null) {
-                    var40 = null;
-                } else {
-                    var40 = skeleton.getAttachment(this.slotIndex, attachmentName);
-                }
+                var var40: spine.attachments.Attachment = (attachmentName == null ? null : skeleton.getAttachment(this.slotIndex, attachmentName));
                 if (slot.attachment != var40) {
                     slot.attachment = var40;
                     slot.attachmentTime = slot.bone.skeleton.time;
@@ -919,12 +909,7 @@ class AttachmentTimeline implements spine.Timeline {
             frameIndex = spine.Animation.binarySearch(frames, time) - 1;
         }
         attachmentName = this.attachmentNames[frameIndex];
-        var var65: spine.attachments.Attachment;
-        if (attachmentName == null) {
-            var65 = null;
-        } else {
-            var65 = skeleton.getAttachment(this.slotIndex, attachmentName);
-        }
+        var var65: spine.attachments.Attachment = (attachmentName == null ? null : skeleton.getAttachment(this.slotIndex, attachmentName));
         if (slot.attachment != var65) {
             slot.attachment = var65;
             slot.attachmentTime = slot.bone.skeleton.time;
@@ -1353,12 +1338,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         if (time >= frames[frames.length - 3]) {
             if (pose == 0) {
                 constraint.mix = constraint.data.mix + (frames[frames.length + -2] - constraint.data.mix) * alpha;
-                var var69: Int;
-                if (direction == 1) {
-                    var69 = constraint.data.bendDirection;
-                } else {
-                    var69 = Std.int(frames[frames.length + -1]);
-                }
+                var var69: Int = (direction == 1 ? constraint.data.bendDirection : Std.int(frames[frames.length + -1]));
                 constraint.bendDirection = var69;
             } else {
                 constraint.mix = constraint.mix + (frames[frames.length + -2] - constraint.mix) * alpha;
@@ -1374,12 +1354,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         var percent: Float = super.getCurvePercent(Std.int(frame / 3.0 - 1.0), 1.0 - (time - frameTime) / (frames[frame + -3] - frameTime));
         if (pose == 0) {
             constraint.mix = constraint.data.mix + (mix + (frames[frame + 1] - mix) * percent - constraint.data.mix) * alpha;
-            var var146: Int;
-            if (direction == 1) {
-                var146 = constraint.data.bendDirection;
-            } else {
-                var146 = Std.int(frames[frame + -1]);
-            }
+            var var146: Int = (direction == 1 ? constraint.data.bendDirection : Std.int(frames[frame + -1]));
             constraint.bendDirection = var146;
         } else {
             constraint.mix = constraint.mix + (mix + (frames[frame + 1] - mix) * percent - constraint.mix) * alpha;

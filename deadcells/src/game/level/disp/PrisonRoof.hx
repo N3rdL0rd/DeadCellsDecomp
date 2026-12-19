@@ -53,12 +53,7 @@ class PrisonRoof extends BiomeDisp {
                 for (cy in 0...lmapHei) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var var23: Bool;
-                    if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                        var23 = lmap3.collisions[cx + cy * lmap3.wid] & 1 != 0;
-                    } else {
-                        var23 = true;
-                    }
+                    var var23: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 1 != 0 : true);
                     var var27: Bool;
                     if (!var23) {
                         var lmap2: LevelMap;
@@ -596,12 +591,7 @@ class PrisonRoof extends BiomeDisp {
         if (this.isCorrupt()) {
             var var216: String = "bg/" + "cloudTopC";
             var tiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-            var var53: LibGroup;
-            if (var216 == null) {
-                var53 = atlas.currentGroup;
-            } else {
-                var53 = atlas.groups.get(var216);
-            }
+            var var53: LibGroup = (var216 == null ? atlas.currentGroup : atlas.groups.get(var216));
             var var55: Int = 0;
             for (var55_it in var53.anim) {
                 var55 = var55_it;
@@ -611,12 +601,7 @@ class PrisonRoof extends BiomeDisp {
             pC.hfill(tiles1, 0.0, null, null, null, this.rng.random, null);
             var var233: String = "bg/" + "cloudTopB";
             tiles = ([] : Array<h2d.Tile>);
-            var var236: LibGroup;
-            if (var233 == null) {
-                var236 = atlas.currentGroup;
-            } else {
-                var236 = atlas.groups.get(var233);
-            }
+            var var236: LibGroup = (var233 == null ? atlas.currentGroup : atlas.groups.get(var233));
             var var55: Int = 0;
             for (var55_it in var236.anim) {
                 var55 = var55_it;
@@ -626,12 +611,7 @@ class PrisonRoof extends BiomeDisp {
             pB.hfill(tiles, 0.0, null, null, null, this.rng.random, null);
             var var257: String = "bg/" + "cloudTopA";
             tiles = ([] : Array<h2d.Tile>);
-            var var260: LibGroup;
-            if (var257 == null) {
-                var260 = atlas.currentGroup;
-            } else {
-                var260 = atlas.groups.get(var257);
-            }
+            var var260: LibGroup = (var257 == null ? atlas.currentGroup : atlas.groups.get(var257));
             for (var55 in var260.anim) {
                 tiles.push(atlas.getTile(var257, var55, (null : libs.heaps.slib.TileFlipMode)));
             }
@@ -644,12 +624,7 @@ class PrisonRoof extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundFar", true);
         var var288: String = "bg/" + "cloudTile";
         var var291: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var292: LibGroup;
-        if (var288 == null) {
-            var292 = atlas.currentGroup;
-        } else {
-            var292 = atlas.groups.get(var288);
-        }
+        var var292: LibGroup = (var288 == null ? atlas.currentGroup : atlas.groups.get(var288));
         for (var55 in var292.anim) {
             var291.push(atlas.getTile(var288, var55, 0.0, 1.0, null));
         }
@@ -668,12 +643,7 @@ class PrisonRoof extends BiomeDisp {
             l = p1.createLayer(2, 0.06, scrollY);
             var var334: String = "bg/" + "horizonB";
             var var337: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-            var var338: LibGroup;
-            if (var334 == null) {
-                var338 = atlas.currentGroup;
-            } else {
-                var338 = atlas.groups.get(var334);
-            }
+            var var338: LibGroup = (var334 == null ? atlas.currentGroup : atlas.groups.get(var334));
             var var94: Int = 0;
             for (var94_it in var338.anim) {
                 var94 = var94_it;
@@ -683,12 +653,7 @@ class PrisonRoof extends BiomeDisp {
             l = p1.createLayer(3, 0.065, scrollY);
             var var357: String = "bg/" + "horizonA";
             var var360: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-            var var361: LibGroup;
-            if (var357 == null) {
-                var361 = atlas.currentGroup;
-            } else {
-                var361 = atlas.groups.get(var357);
-            }
+            var var361: LibGroup = (var357 == null ? atlas.currentGroup : atlas.groups.get(var357));
             for (var94 in var361.anim) {
                 var360.push(atlas.getTile(var357, var94, 0.0, 1.0, null));
             }
@@ -752,12 +717,7 @@ class PrisonRoof extends BiomeDisp {
         }
         var var436: String = "bg/" + "farTower";
         var var439: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var440: LibGroup;
-        if (var436 == null) {
-            var440 = atlas.currentGroup;
-        } else {
-            var440 = atlas.groups.get(var436);
-        }
+        var var440: LibGroup = (var436 == null ? atlas.currentGroup : atlas.groups.get(var436));
         var var111: Int = 0;
         for (var111_it in var440.anim) {
             var111 = var111_it;
@@ -765,12 +725,7 @@ class PrisonRoof extends BiomeDisp {
         }
         var var455: String = "bg/" + "farTower_tile";
         var var64: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var458: LibGroup;
-        if (var455 == null) {
-            var458 = atlas.currentGroup;
-        } else {
-            var458 = atlas.groups.get(var455);
-        }
+        var var458: LibGroup = (var455 == null ? atlas.currentGroup : atlas.groups.get(var455));
         var var111: Int = 0;
         for (var111_it in var458.anim) {
             var111 = var111_it;
@@ -779,12 +734,7 @@ class PrisonRoof extends BiomeDisp {
         this.addTowers(p2, var439, var64, 0.5);
         var var472: String = "bg/" + "fog";
         tiles = ([] : Array<h2d.Tile>);
-        var var475: LibGroup;
-        if (var472 == null) {
-            var475 = atlas.currentGroup;
-        } else {
-            var475 = atlas.groups.get(var472);
-        }
+        var var475: LibGroup = (var472 == null ? atlas.currentGroup : atlas.groups.get(var472));
         for (var111 in var475.anim) {
             tiles.push(atlas.getTile(var472, var111, (null : libs.heaps.slib.TileFlipMode)));
         }
@@ -879,12 +829,7 @@ class PrisonRoof extends BiomeDisp {
         }
         var var588: String = "bg/" + "tower";
         var var591: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var592: LibGroup;
-        if (var588 == null) {
-            var592 = atlas.currentGroup;
-        } else {
-            var592 = atlas.groups.get(var588);
-        }
+        var var592: LibGroup = (var588 == null ? atlas.currentGroup : atlas.groups.get(var588));
         var var131: Int = 0;
         for (var131_it in var592.anim) {
             var131 = var131_it;
@@ -892,12 +837,7 @@ class PrisonRoof extends BiomeDisp {
         }
         var var607: String = "bg/" + "tower_tile";
         var var610: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var611: LibGroup;
-        if (var607 == null) {
-            var611 = atlas.currentGroup;
-        } else {
-            var611 = atlas.groups.get(var607);
-        }
+        var var611: LibGroup = (var607 == null ? atlas.currentGroup : atlas.groups.get(var607));
         var var131: Int = 0;
         for (var131_it in var611.anim) {
             var131 = var131_it;
@@ -906,12 +846,7 @@ class PrisonRoof extends BiomeDisp {
         this.addTowers(p2, var591, var610, 0.66);
         var var625: String = "bg/" + "fog";
         tiles = ([] : Array<h2d.Tile>);
-        var var628: LibGroup;
-        if (var625 == null) {
-            var628 = atlas.currentGroup;
-        } else {
-            var628 = atlas.groups.get(var625);
-        }
+        var var628: LibGroup = (var625 == null ? atlas.currentGroup : atlas.groups.get(var625));
         for (var131 in var628.anim) {
             tiles.push(atlas.getTile(var625, var131, (null : libs.heaps.slib.TileFlipMode)));
         }
@@ -1137,12 +1072,7 @@ class PrisonRoof extends BiomeDisp {
                 ty = cy + y;
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var var28: Int;
-                if (tx >= 0 && tx < lmap2.wid && ty >= 0 && ty < lmap2.hei) {
-                    var28 = lmap2.decoGrid[tx + ty * lmap2.wid];
-                } else {
-                    var28 = 0;
-                }
+                var var28: Int = (tx >= 0 && tx < lmap2.wid && ty >= 0 && ty < lmap2.hei ? lmap2.decoGrid[tx + ty * lmap2.wid] : 0);
                 if (var28 & 16712 != 0) {
                     return false;
                 }
@@ -1205,12 +1135,7 @@ class PrisonRoof extends BiomeDisp {
             pfCx = pf.cx;
             var pfCy: Int;
             pfCy = pf.cy;
-            var var88: Int;
-            if (pfCx >= 0 && pfCx < lmap4.wid && pfCy >= 0 && pfCy < lmap4.hei) {
-                var88 = lmap4.decoGrid[pfCx + pfCy * lmap4.wid];
-            } else {
-                var88 = 0;
-            }
+            var var88: Int = (pfCx >= 0 && pfCx < lmap4.wid && pfCy >= 0 && pfCy < lmap4.hei ? lmap4.decoGrid[pfCx + pfCy * lmap4.wid] : 0);
             if (var88 & 2048 == 0 && this.isTransparent(pf.cx - 1, pf.cy, 2, 3, -1)) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
@@ -1248,12 +1173,7 @@ class PrisonRoof extends BiomeDisp {
                         lmap3 = this.lmap;
                         var31 = pf.cy;
                         var31 = pf.cy + 1;
-                        var var123: Int;
-                        if (cx >= 0 && cx < lmap3.wid && var31 >= 0 && var31 < lmap3.hei) {
-                            var123 = lmap3.decoGrid[cx + var31 * lmap3.wid];
-                        } else {
-                            var123 = 0;
-                        }
+                        var var123: Int = (cx >= 0 && cx < lmap3.wid && var31 >= 0 && var31 < lmap3.hei ? lmap3.decoGrid[cx + var31 * lmap3.wid] : 0);
                         if (var123 & 1048576 != 0) {
                             valid = false;
                             break;
@@ -1542,12 +1462,7 @@ class PrisonRoof extends BiomeDisp {
                 lmap2 = this.lmap;
                 var var45: Int;
                 var45 = pf.cy + 2;
-                var var52: Int;
-                if (cx >= 0 && cx < lmap2.wid && var45 >= 0 && var45 < lmap2.hei) {
-                    var52 = lmap2.decoGrid[cx + var45 * lmap2.wid];
-                } else {
-                    var52 = 0;
-                }
+                var var52: Int = (cx >= 0 && cx < lmap2.wid && var45 >= 0 && var45 < lmap2.hei ? lmap2.decoGrid[cx + var45 * lmap2.wid] : 0);
                 if (var52 & 192 != 64) {
                     valid = false;
                     break;

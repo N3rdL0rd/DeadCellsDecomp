@@ -134,12 +134,7 @@ class DeathSickle extends Entity {
         }
         if (var43) {
             var var46: Dynamic = 10;
-            var var20: LevelMap;
-            if (this._level == null) {
-                var20 = null;
-            } else {
-                var20 = this._level.map;
-            }
+            var var20: LevelMap = (this._level == null ? null : this._level.map);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var46, var20.mobDmgTier);
             tool.atk.AttackUtils.hit(atk, e);
         }

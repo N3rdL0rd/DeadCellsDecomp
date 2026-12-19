@@ -93,22 +93,12 @@ import en.Active;
 
     public function _getRatio(k: Int): Float {
         var get2: tool.Cooldown.CdInst = this.fastCheck.get(k);
-        var max: Float;
-        if (get2 == null) {
-            max = 0.0;
-        } else {
-            max = get2.initial;
-        }
+        var max: Float = (get2 == null ? 0.0 : get2.initial);
         if (max <= 0.0) {
             return 0.0;
         }
         var get3: tool.Cooldown.CdInst = this.fastCheck.get(k);
-        var var11: Float;
-        if (get3 == null) {
-            var11 = 0.0;
-        } else {
-            var11 = get3.frames;
-        }
+        var var11: Float = (get3 == null ? 0.0 : get3.frames);
         return var11 / max;
     }
 
@@ -1346,19 +1336,9 @@ class HeroMainSkill implements hxbit.Serializable {
 
     public function init(): Void {
         this.cd.init(this.onCooldownEnd);
-        var var9: Float;
-        if (this.skillInfos.duration >= 0.0) {
-            var9 = this.skillInfos.duration;
-        } else {
-            var9 = Math.POSITIVE_INFINITY;
-        }
+        var var9: Float = (this.skillInfos.duration >= 0.0 ? this.skillInfos.duration : Math.POSITIVE_INFINITY);
         this.duration = var9;
-        var var14: Float;
-        if (this.skillInfos.cooldown >= 0.0) {
-            var14 = this.skillInfos.cooldown;
-        } else {
-            var14 = Math.POSITIVE_INFINITY;
-        }
+        var var14: Float = (this.skillInfos.cooldown >= 0.0 ? this.skillInfos.cooldown : Math.POSITIVE_INFINITY);
         this.cooldown = var14;
     }
 
@@ -3557,12 +3537,7 @@ class TwitchVote implements hxbit.Serializable {
             return;
         }
         var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
-        var var12: String;
-        if (twitch2.mainChannel == null) {
-            var12 = "__main";
-        } else {
-            var12 = twitch2.mainChannel;
-        }
+        var var12: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
         twitch2.sendMessage(var12, "/me ---- " + msg);
     }
 
@@ -3575,12 +3550,7 @@ class TwitchVote implements hxbit.Serializable {
                 if (v.aliasOf == null) {
                     var twitch2: tool.TwitchIrc;
                     twitch2 = pr.Game.ME.twitch;
-                    var var27: String;
-                    if (twitch2.mainChannel == null) {
-                        var27 = "__main";
-                    } else {
-                        var27 = twitch2.mainChannel;
-                    }
+                    var var27: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
                     twitch2.sendMessage(var27, '/me ---- ${v.cmdId} => ${v.label}');
                 }
             }
@@ -3597,12 +3567,7 @@ class TwitchVote implements hxbit.Serializable {
             }
             var options: String = "[ " + var46.join(" - ") + " ]";
             var twitch3: tool.TwitchIrc = pr.Game.ME.twitch;
-            var var63: String;
-            if (twitch3.mainChannel == null) {
-                var63 = "__main";
-            } else {
-                var63 = twitch3.mainChannel;
-            }
+            var var63: String = (twitch3.mainChannel == null ? "__main" : twitch3.mainChannel);
             twitch3.sendMessage(var63, "/me ---- " + options);
         }
     }
@@ -3747,12 +3712,7 @@ class TwitchVote implements hxbit.Serializable {
             }
             var vCount: Int;
             vCount = v.count;
-            var var54: Int;
-            if (vCount < best) {
-                var54 = best;
-            } else {
-                var54 = vCount;
-            }
+            var var54: Int = (vCount < best ? best : vCount);
             best = var54;
         }
         var longestWidth: Int = 0;
@@ -3797,12 +3757,7 @@ class TwitchVote implements hxbit.Serializable {
                     tf.set_text("{=>@MI}");
                     tf = new Text(vw, null, null, 1.0, null, null);
                     this.voteTexts.push(tf);
-                    var var128: Int;
-                    if (this.showPct && v.count >= best && v.count != 0) {
-                        var128 = 16777073;
-                    } else {
-                        var128 = cast(Text.COLORS.get("MI"), Int);
-                    }
+                    var var128: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
                     tf.set_textColor(var128);
                     var vLabel: String;
                     vLabel = v.label;
@@ -3836,12 +3791,7 @@ class TwitchVote implements hxbit.Serializable {
                 } else {
                     tf1 = new Text(vw, null, null, 1.0, null, null);
                     this.voteTexts.push(tf1);
-                    var var160: Int;
-                    if (this.showPct && v.count >= best && v.count != 0) {
-                        var160 = 16777073;
-                    } else {
-                        var160 = cast(Text.COLORS.get("MI"), Int);
-                    }
+                    var var160: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
                     tf1.set_textColor(var160);
                     var vLabel2: String;
                     vLabel2 = v.label;
@@ -3945,24 +3895,14 @@ class TwitchVote implements hxbit.Serializable {
         this.timeFlow.set_horizontalAlign(h2d.FlowAlign.Right);
         this.timeText = new Text(this.timeFlow, null, null, 1.0, null, null);
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
-        var var15: Float;
-        if (get2 == null) {
-            var15 = 0.0;
-        } else {
-            var15 = get2.frames;
-        }
+        var var15: Float = (get2 == null ? 0.0 : get2.frames);
         if (var15 / this.cd.baseFps > 600.0) {
             this.timeText.set_text(GetText.inlineL113(Lang.t, "Attente...", null));
             this.timeText.set_textColor(11765868);
         } else {
             var timeText2: Text = this.timeText;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
-            var var45: Float;
-            if (get3 == null) {
-                var45 = 0.0;
-            } else {
-                var45 = get3.frames;
-            }
+            var var45: Float = (get3 == null ? 0.0 : get3.frames);
             var var48: Float = var45 / this.cd.baseFps;
             var var22: Int;
             if (var48 > 0.0) {
@@ -4114,12 +4054,7 @@ class TwitchVote implements hxbit.Serializable {
             if (Main.ME.options.twitchUIIsOnRight) {
                 var voteWinMan2: ui.VoteWindowManager;
                 voteWinMan2 = pr.Game.ME.voteWinMan;
-                var var41: Int;
-                if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                    var41 = Process.CUSTOM_STAGE_WIDTH;
-                } else {
-                    var41 = hxd.Window.getInstance().get_width();
-                }
+                var var41: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var windowBox: UIBox;
                 windowBox = this.window.box;
                 var26 = var41 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
@@ -4171,12 +4106,7 @@ class TwitchVote implements hxbit.Serializable {
         this.isClosing = true;
         var tw2: Tweenie = pr.Game.ME.tw;
         var var7: (Void -> Dynamic) = () -> this.window.alpha;
-        var var8: (Void -> Float);
-        if (var7 == null) {
-            var8 = null;
-        } else {
-            var8 = () -> cast(var7(), Float);
-        }
+        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(_setV):Void {
             this.window.alpha = cast(_setV, Float);
         };
@@ -4202,12 +4132,7 @@ class TwitchVote implements hxbit.Serializable {
         var var31: Float;
         if (Main.ME.options.twitchUIIsOnRight) {
             var voteWinMan2: ui.VoteWindowManager = pr.Game.ME.voteWinMan;
-            var var30: Int;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var30 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var30 = hxd.Window.getInstance().get_width();
-            }
+            var var30: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var31 = var30;
         } else {
             var windowBox: UIBox = this.window.box;
@@ -4229,12 +4154,7 @@ class TwitchVote implements hxbit.Serializable {
         } else {
             var oldTime2: Float = this.oldTime;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
-            var var48: Float;
-            if (get3 == null) {
-                var48 = 0.0;
-            } else {
-                var48 = get3.frames;
-            }
+            var var48: Float = (get3 == null ? 0.0 : get3.frames);
             var var51: Float = var48 / this.cd.baseFps;
             var var17: Int;
             if (var51 > 0.0) {
@@ -4253,12 +4173,7 @@ class TwitchVote implements hxbit.Serializable {
             if (oldTime2 != var17) {
                 var get4: tool.Cooldown.CdInst;
                 get4 = this.cd.fastCheck.get(159383552);
-                var var70: Float;
-                if (get4 == null) {
-                    var70 = 0.0;
-                } else {
-                    var70 = get4.frames;
-                }
+                var var70: Float = (get4 == null ? 0.0 : get4.frames);
                 var var73: Float;
                 var73 = var70 / this.cd.baseFps;
                 var var79: Int;
@@ -5912,20 +5827,10 @@ class Weapon {
             return (this.owner.dir == 1 ? 0.0 : 3.14);
         }
         var owner4: en.Hero = this.owner;
-        var var60: Int;
-        if (e == null) {
-            var60 = owner4.dir;
-        } else {
-            var60 = ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1);
-        }
+        var var60: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
         var base: Float = (var60 == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
-        var var74: Float;
-        if (e == null) {
-            var74 = 0.0;
-        } else {
-            var74 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
-        }
+        var var74: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
         var var108: Float = var74;
         while (var108 < -3.141592653589793) {
             var108 += 6.283185307179586;
@@ -6522,12 +6427,7 @@ class Weapon {
         }
         this.owner.setHeadMode(tool.HeadMode.Fire(8785673, 8785673), 99999.0, this.item.permanentId);
         var cd2: tool.Cooldown = this.cd;
-        var var28: Float;
-        if (t == null) {
-            var28 = 99999.0;
-        } else {
-            var28 = cast(t, Float);
-        }
+        var var28: Float = (t == null ? 99999.0 : cast(t, Float));
         cd2._setF(358612992, var28 * this.cd.baseFps, false);
         if (!this.critFeedback && this.get_hudSkill() != null) {
             this.get_hudSkill().setPoweredFeedback();
@@ -6584,12 +6484,7 @@ class Weapon {
         if (this.destroyed || this.owner.destroyed) {
             return;
         }
-        var var6: tool.Area;
-        if (this.areas != null) {
-            var6 = this.areas[this.get_cycle()];
-        } else {
-            var6 = null;
-        }
+        var var6: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
         this.doAreaEffect(var6);
         var anyHit: Bool = this.onExecute();
         if (this.destroyed || this.owner.destroyed) {
@@ -6680,12 +6575,7 @@ class Weapon {
             if (!this.canHit(e1, null)) {
                 var owner3: en.Hero = this.owner;
                 var dir2: Int = owner3.dir;
-                var var12: Int;
-                if (e1 == null) {
-                    var12 = owner3.dir;
-                } else {
-                    var12 = ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-                }
+                var var12: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                 if (dir2 == var12) {
                     var owner4: en.Hero;
                     owner4 = this.owner;
@@ -6883,19 +6773,9 @@ class Weapon {
                         var38 = ((e1Cx5 + e1.xr) * 24.0 < var110 * 24.0 ? -1 : 1);
                     }
                     if (dir3 == var38) {
-                        var var122: tool.Area;
-                        if (this.areas != null) {
-                            var122 = this.areas[this.get_cycle()];
-                        } else {
-                            var122 = null;
-                        }
+                        var var122: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                         if (var122 != null) {
-                            var var128: tool.Area;
-                            if (this.areas != null) {
-                                var128 = this.areas[this.get_cycle()];
-                            } else {
-                                var128 = null;
-                            }
+                            var var128: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                             if (e1.life > 0 && !e1.destroyed) {
                                 if (e1.useRectHitbox) {
                                     if (var128.isCircle) {
@@ -7655,12 +7535,7 @@ class Weapon {
                             xr13 = owner7.xr;
                             var813 = ((cx24 + owner7.xr) * 24.0 < var817 * 24.0 ? -1 : 1);
                         }
-                        var var842: Bool;
-                        if (e1Dir == var813) {
-                            var842 = e1.affects[96].length > 0 || e1.affects[100].length > 0;
-                        } else {
-                            var842 = false;
-                        }
+                        var var842: Bool = (e1Dir == var813 ? e1.affects[96].length > 0 || e1.affects[100].length > 0 : false);
                         var843 = !var842;
                     } else {
                         var843 = false;
@@ -7865,12 +7740,7 @@ class Weapon {
 
     public function canHit(e: Entity, area: tool.Area): Bool {
         if (area == null) {
-            var var3: tool.Area;
-            if (this.areas != null) {
-                var3 = this.areas[this.get_cycle()];
-            } else {
-                var3 = null;
-            }
+            var var3: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
             area = var3;
         }
         var var80: Bool;
@@ -8124,12 +7994,7 @@ class Weapon {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var743 = false;
             } else {
-                var var29: LevelMap;
-                if (owner3._level == null) {
-                    var29 = null;
-                } else {
-                    var29 = owner3._level.map;
-                }
+                var var29: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var eCx2: Int;
                 eCx2 = e.cx;
                 var eCy2: Int;
@@ -8156,12 +8021,7 @@ class Weapon {
                     var43 = var787;
                     var var44: Int;
                     var44 = var800;
-                    var var803: LevelMap;
-                    if (owner3._level == null) {
-                        var803 = null;
-                    } else {
-                        var803 = owner3._level.map;
-                    }
+                    var var803: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var37: LevelMap;
                     var var50: Bool;
                     if (var765 >= 0 && var765 < var803.wid && var778 >= 0 && var778 < var803.hei) {
@@ -8217,12 +8077,7 @@ class Weapon {
                     }
                     var var52: Bool;
                     if (!var50) {
-                        var var889: LevelMap;
-                        if (owner3._level == null) {
-                            var889 = null;
-                        } else {
-                            var889 = owner3._level.map;
-                        }
+                        var var889: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var891: Int;
                         var891 = cast(null, Int);
                         var var894: Int;
@@ -8233,12 +8088,7 @@ class Weapon {
                             var var53: SpotFlags;
                             var53 = var889.fastSpots[var894];
                             if (var53 != null) {
-                                var var902: Int;
-                                if (var891 > 31) {
-                                    var902 = var53.high;
-                                } else {
-                                    var902 = var53.low;
-                                }
+                                var var902: Int = (var891 > 31 ? var53.high : var53.low);
                                 var52 = var902 & 1 << var891 != 0;
                             } else {
                                 var52 = false;
@@ -8249,12 +8099,7 @@ class Weapon {
                     }
                     var var1018: Bool;
                     if (var52) {
-                        var var908: LevelMap;
-                        if (owner3._level == null) {
-                            var908 = null;
-                        } else {
-                            var908 = owner3._level.map;
-                        }
+                        var var908: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var48: LevelMap;
                         var var54: Bool;
                         if (var787 >= 0 && var787 < var908.wid && var800 >= 0 && var800 < var908.hei) {
@@ -8310,12 +8155,7 @@ class Weapon {
                         }
                         var var55: Bool;
                         if (!var54) {
-                            var var999: LevelMap;
-                            if (owner3._level == null) {
-                                var999 = null;
-                            } else {
-                                var999 = owner3._level.map;
-                            }
+                            var var999: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var1001: Int;
                             var1001 = cast(null, Int);
                             var var1004: Int;
@@ -8326,12 +8166,7 @@ class Weapon {
                                 var var1009: SpotFlags;
                                 var1009 = var999.fastSpots[var1004];
                                 if (var1009 != null) {
-                                    var var1013: Int;
-                                    if (var1001 > 31) {
-                                        var1013 = var1009.high;
-                                    } else {
-                                        var1013 = var1009.low;
-                                    }
+                                    var var1013: Int = (var1001 > 31 ? var1009.high : var1009.low);
                                     var55 = var1013 & 1 << var1001 != 0;
                                 } else {
                                     var55 = false;
@@ -8391,12 +8226,7 @@ class Weapon {
                             var var62: Int;
                             var62 = var43 + 1;
                             for (var1039 in var801...var62) {
-                                var var1041: LevelMap;
-                                if (owner3._level == null) {
-                                    var1041 = null;
-                                } else {
-                                    var1041 = owner3._level.map;
-                                }
+                                var var1041: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1074: LevelMap;
                                 var var1080: Array<Int>;
                                 var var1081: Int;
@@ -8478,12 +8308,7 @@ class Weapon {
                                 }
                                 var var70: Bool;
                                 if (!var68) {
-                                    var var1128: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1128 = null;
-                                    } else {
-                                        var1128 = owner3._level.map;
-                                    }
+                                    var var1128: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1130: Int;
                                     var1130 = cast(null, Int);
                                     var wid4: Int;
@@ -8498,12 +8323,7 @@ class Weapon {
                                         var var1138: SpotFlags;
                                         var1138 = var1128.fastSpots[var1133];
                                         if (var1138 != null) {
-                                            var var1142: Int;
-                                            if (var1130 > 31) {
-                                                var1142 = var1138.high;
-                                            } else {
-                                                var1142 = var1138.low;
-                                            }
+                                            var var1142: Int = (var1130 > 31 ? var1138.high : var1138.low);
                                             var70 = var1142 & 1 << var1130 != 0;
                                         } else {
                                             var70 = false;
@@ -8528,12 +8348,7 @@ class Weapon {
                             var var1154: Int;
                             var1154 = var43 + 1;
                             for (var1155 in var801...var1154) {
-                                var var1157: LevelMap;
-                                if (owner3._level == null) {
-                                    var1157 = null;
-                                } else {
-                                    var1157 = owner3._level.map;
-                                }
+                                var var1157: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1193: LevelMap;
                                 var var1199: Array<Int>;
                                 var var1200: Int;
@@ -8615,12 +8430,7 @@ class Weapon {
                                 }
                                 var var1258: Bool;
                                 if (!var1248) {
-                                    var var1250: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1250 = null;
-                                    } else {
-                                        var1250 = owner3._level.map;
-                                    }
+                                    var var1250: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1252: Int;
                                     var1252 = cast(null, Int);
                                     var wid7: Int;
@@ -8635,12 +8445,7 @@ class Weapon {
                                         var var1261: SpotFlags;
                                         var1261 = var1250.fastSpots[var1255];
                                         if (var1261 != null) {
-                                            var var1265: Int;
-                                            if (var1252 > 31) {
-                                                var1265 = var1261.high;
-                                            } else {
-                                                var1265 = var1261.low;
-                                            }
+                                            var var1265: Int = (var1252 > 31 ? var1261.high : var1261.low);
                                             var1258 = var1265 & 1 << var1252 != 0;
                                         } else {
                                             var1258 = false;
@@ -8673,12 +8478,7 @@ class Weapon {
                     var1277 = var787;
                     var var1278: Int;
                     var1278 = var800;
-                    var var71: ((Int, Int) -> Bool);
-                    if (false) {
-                        var71 = owner3.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var71 = owner3.isPositionEmpty;
-                    }
+                    var var71: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                     if (var71(var765, var778) && var71(var787, var800)) {
                         var var1282: Int;
                         var1282 = var800 - var778;
@@ -8849,20 +8649,10 @@ class Weapon {
             while (e.hasNext()) {
                 var e1: Entity;
                 e1 = e.next();
-                var var11: tool.Area;
-                if (this.areas != null) {
-                    var11 = this.areas[this.get_cycle()];
-                } else {
-                    var11 = null;
-                }
+                var var11: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                 var var45: Bool;
                 if (var11 != null) {
-                    var var39: tool.Area;
-                    if (this.areas != null) {
-                        var39 = this.areas[this.get_cycle()];
-                    } else {
-                        var39 = null;
-                    }
+                    var var39: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
                             if (var39.isCircle) {
@@ -9093,12 +8883,7 @@ class Weapon {
                 if (!var45) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var var666: Int;
-                    if (e1 == null) {
-                        var666 = owner3.dir;
-                    } else {
-                        var666 = ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-                    }
+                    var var666: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                     var var705: Bool;
                     if (var666 == this.owner.dir) {
                         var owner4: en.Hero;
@@ -9222,12 +9007,7 @@ class Weapon {
             return;
         }
         this.set_attackSpeed(attackSpeed);
-        var var27: tool.Area;
-        if (this.areas != null) {
-            var27 = this.areas[this.get_cycle()];
-        } else {
-            var27 = null;
-        }
+        var var27: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
         if (var27 != null && !this.owner.cd.fastCheck.exists(1105199104)) {
             this.autoAim();
         }
@@ -9251,12 +9031,7 @@ class Weapon {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
         var var5: Dynamic = {};
         var5.key = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
-        var var11: Int;
-        if (this.get_curSkillInf().glowColor == null) {
-            var11 = 16777215;
-        } else {
-            var11 = cast(this.get_curSkillInf().glowColor, Int);
-        }
+        var var11: Int = (this.get_curSkillInf().glowColor == null ? 16777215 : cast(this.get_curSkillInf().glowColor, Int));
         var5.inner = var11;
         colorsData.push(var5);
         this.owner.setGlowDatas(colorsData, null);
@@ -9415,12 +9190,7 @@ class Weapon {
                                                 var106 = var30;
                                                 pitch = var106;
                                             } else {
-                                                var var47: String;
-                                                if (pitchData == null) {
-                                                    var47 = null;
-                                                } else {
-                                                    var47 = Std.string(pitchData);
-                                                }
+                                                var var47: String = (pitchData == null ? null : Std.string(pitchData));
                                                 var parseInt2: Null<Int>;
                                                 parseInt2 = Std.parseInt("0x" + var47.substr(1, 999));
                                                 var var223: Null<Float>;
@@ -9449,12 +9219,7 @@ class Weapon {
                                                     }
                                                     var var143: Float;
                                                     var143 = var30 * var126;
-                                                    var var157: Float;
-                                                    if (Type.typeof(var43[0]) == Type.ValueType.TInt) {
-                                                        var157 = Std.int((var143 > 0.0 ? var143 + 0.5 : (var143 < 0.0 ? var143 - 0.5 : 0.0)));
-                                                    } else {
-                                                        var157 = var143;
-                                                    }
+                                                    var var157: Float = (Type.typeof(var43[0]) == Type.ValueType.TInt ? Std.int((var143 > 0.0 ? var143 + 0.5 : (var143 < 0.0 ? var143 - 0.5 : 0.0))) : var143);
                                                     pitch = var157;
                                                 } else {
                                                     var30 = var43[0];
@@ -9535,12 +9300,7 @@ class Weapon {
                                             var239 = var30;
                                             pitch = var239;
                                         } else {
-                                            var var355: String;
-                                            if (pitchData == null) {
-                                                var355 = null;
-                                            } else {
-                                                var355 = Std.string(pitchData);
-                                            }
+                                            var var355: String = (pitchData == null ? null : Std.string(pitchData));
                                             var parseInt3: Null<Int>;
                                             parseInt3 = Std.parseInt("0x" + var355.substr(1, 999));
                                             var var363: Null<Float>;
@@ -9569,12 +9329,7 @@ class Weapon {
                                                 }
                                                 var var279: Float;
                                                 var279 = var30 * var261;
-                                                var var295: Float;
-                                                if (Type.typeof(var240[0]) == Type.ValueType.TInt) {
-                                                    var295 = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0)));
-                                                } else {
-                                                    var295 = var279;
-                                                }
+                                                var var295: Float = (Type.typeof(var240[0]) == Type.ValueType.TInt ? Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) : var279);
                                                 pitch = var295;
                                             } else {
                                                 var30 = var240[0];
@@ -9655,12 +9410,7 @@ class Weapon {
                                         var379 = var30;
                                         pitch = var379;
                                     } else {
-                                        var var495: String;
-                                        if (pitchData == null) {
-                                            var495 = null;
-                                        } else {
-                                            var495 = Std.string(pitchData);
-                                        }
+                                        var var495: String = (pitchData == null ? null : Std.string(pitchData));
                                         var parseInt4: Null<Int>;
                                         parseInt4 = Std.parseInt("0x" + var495.substr(1, 999));
                                         var var503: Null<Float>;
@@ -9689,12 +9439,7 @@ class Weapon {
                                             }
                                             var var419: Float;
                                             var419 = var30 * var401;
-                                            var var435: Float;
-                                            if (Type.typeof(var380[0]) == Type.ValueType.TInt) {
-                                                var435 = Std.int((var419 > 0.0 ? var419 + 0.5 : (var419 < 0.0 ? var419 - 0.5 : 0.0)));
-                                            } else {
-                                                var435 = var419;
-                                            }
+                                            var var435: Float = (Type.typeof(var380[0]) == Type.ValueType.TInt ? Std.int((var419 > 0.0 ? var419 + 0.5 : (var419 < 0.0 ? var419 - 0.5 : 0.0))) : var419);
                                             pitch = var435;
                                         } else {
                                             var30 = var380[0];
@@ -9866,29 +9611,14 @@ class Weapon {
                 lib3 = bSpr.lib;
                 var groupName2: String;
                 groupName2 = bSpr.groupName;
-                var var40: LibGroup;
-                if (groupName2 == null) {
-                    var40 = lib3.currentGroup;
-                } else {
-                    var40 = lib3.groups.get(groupName2);
-                }
+                var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bSpr.group = var40;
                 var lib2: SpriteLib;
                 lib2 = bSpr.lib;
                 var groupName3: String;
                 groupName3 = bSpr.groupName;
-                var var177: LibGroup;
-                if (groupName3 == null) {
-                    var177 = lib2.currentGroup;
-                } else {
-                    var177 = lib2.groups.get(groupName3);
-                }
-                var var44: FrameData;
-                if (var177 == null) {
-                    var44 = null;
-                } else {
-                    var44 = var177.frames[0];
-                }
+                var var177: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var44: FrameData = (var177 == null ? null : var177.frames[0]);
                 bSpr.frameData = var44;
                 if (bSpr.frameData == null) {
                     throw 'Unknown frame: ${bSpr.groupName}(${0})';
@@ -9912,12 +9642,7 @@ class Weapon {
             if (!Std.is(b, en.inter.Door) && !Std.is(b, en.active.EtheralDoorSocle)) {
                 var61 = false;
             } else {
-                var var59: LevelMap;
-                if (owner2._level == null) {
-                    var59 = null;
-                } else {
-                    var59 = owner2._level.map;
-                }
+                var var59: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var cx2: Int;
                 cx2 = bullet.cx;
                 var cy2: Int;
@@ -9945,12 +9670,7 @@ class Weapon {
                     var71 = var278;
                     var var72: Int;
                     var72 = var289;
-                    var var292: LevelMap;
-                    if (owner2._level == null) {
-                        var292 = null;
-                    } else {
-                        var292 = owner2._level.map;
-                    }
+                    var var292: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var var63: LevelMap;
                     var var78: Bool;
                     if (var256 >= 0 && var256 < var292.wid && var269 >= 0 && var269 < var292.hei) {
@@ -10006,12 +9726,7 @@ class Weapon {
                     }
                     var var80: Bool;
                     if (!var78) {
-                        var var378: LevelMap;
-                        if (owner2._level == null) {
-                            var378 = null;
-                        } else {
-                            var378 = owner2._level.map;
-                        }
+                        var var378: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var var380: Int;
                         var380 = cast(null, Int);
                         var var383: Int;
@@ -10022,12 +9737,7 @@ class Weapon {
                             var var81: SpotFlags;
                             var81 = var378.fastSpots[var383];
                             if (var81 != null) {
-                                var var391: Int;
-                                if (var380 > 31) {
-                                    var391 = var81.high;
-                                } else {
-                                    var391 = var81.low;
-                                }
+                                var var391: Int = (var380 > 31 ? var81.high : var81.low);
                                 var80 = var391 & 1 << var380 != 0;
                             } else {
                                 var80 = false;
@@ -10038,12 +9748,7 @@ class Weapon {
                     }
                     var var507: Bool;
                     if (var80) {
-                        var var397: LevelMap;
-                        if (owner2._level == null) {
-                            var397 = null;
-                        } else {
-                            var397 = owner2._level.map;
-                        }
+                        var var397: LevelMap = (owner2._level == null ? null : owner2._level.map);
                         var var76: LevelMap;
                         var var82: Bool;
                         if (var278 >= 0 && var278 < var397.wid && var289 >= 0 && var289 < var397.hei) {
@@ -10099,12 +9804,7 @@ class Weapon {
                         }
                         var var83: Bool;
                         if (!var82) {
-                            var var488: LevelMap;
-                            if (owner2._level == null) {
-                                var488 = null;
-                            } else {
-                                var488 = owner2._level.map;
-                            }
+                            var var488: LevelMap = (owner2._level == null ? null : owner2._level.map);
                             var var490: Int;
                             var490 = cast(null, Int);
                             var var493: Int;
@@ -10115,12 +9815,7 @@ class Weapon {
                                 var var498: SpotFlags;
                                 var498 = var488.fastSpots[var493];
                                 if (var498 != null) {
-                                    var var502: Int;
-                                    if (var490 > 31) {
-                                        var502 = var498.high;
-                                    } else {
-                                        var502 = var498.low;
-                                    }
+                                    var var502: Int = (var490 > 31 ? var498.high : var498.low);
                                     var83 = var502 & 1 << var490 != 0;
                                 } else {
                                     var83 = false;
@@ -10180,12 +9875,7 @@ class Weapon {
                             var var90: Int;
                             var90 = var71 + 1;
                             for (var528 in var290...var90) {
-                                var var530: LevelMap;
-                                if (owner2._level == null) {
-                                    var530 = null;
-                                } else {
-                                    var530 = owner2._level.map;
-                                }
+                                var var530: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                 var var563: LevelMap;
                                 var var569: Array<Int>;
                                 var var570: Int;
@@ -10267,12 +9957,7 @@ class Weapon {
                                 }
                                 var var98: Bool;
                                 if (!var96) {
-                                    var var617: LevelMap;
-                                    if (owner2._level == null) {
-                                        var617 = null;
-                                    } else {
-                                        var617 = owner2._level.map;
-                                    }
+                                    var var617: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                     var var619: Int;
                                     var619 = cast(null, Int);
                                     var wid4: Int;
@@ -10287,12 +9972,7 @@ class Weapon {
                                         var var627: SpotFlags;
                                         var627 = var617.fastSpots[var622];
                                         if (var627 != null) {
-                                            var var631: Int;
-                                            if (var619 > 31) {
-                                                var631 = var627.high;
-                                            } else {
-                                                var631 = var627.low;
-                                            }
+                                            var var631: Int = (var619 > 31 ? var627.high : var627.low);
                                             var98 = var631 & 1 << var619 != 0;
                                         } else {
                                             var98 = false;
@@ -10317,12 +9997,7 @@ class Weapon {
                             var var643: Int;
                             var643 = var71 + 1;
                             for (var644 in var290...var643) {
-                                var var646: LevelMap;
-                                if (owner2._level == null) {
-                                    var646 = null;
-                                } else {
-                                    var646 = owner2._level.map;
-                                }
+                                var var646: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                 var var682: LevelMap;
                                 var var688: Array<Int>;
                                 var var689: Int;
@@ -10404,12 +10079,7 @@ class Weapon {
                                 }
                                 var var747: Bool;
                                 if (!var737) {
-                                    var var739: LevelMap;
-                                    if (owner2._level == null) {
-                                        var739 = null;
-                                    } else {
-                                        var739 = owner2._level.map;
-                                    }
+                                    var var739: LevelMap = (owner2._level == null ? null : owner2._level.map);
                                     var var741: Int;
                                     var741 = cast(null, Int);
                                     var wid7: Int;
@@ -10424,12 +10094,7 @@ class Weapon {
                                         var var750: SpotFlags;
                                         var750 = var739.fastSpots[var744];
                                         if (var750 != null) {
-                                            var var754: Int;
-                                            if (var741 > 31) {
-                                                var754 = var750.high;
-                                            } else {
-                                                var754 = var750.low;
-                                            }
+                                            var var754: Int = (var741 > 31 ? var750.high : var750.low);
                                             var747 = var754 & 1 << var741 != 0;
                                         } else {
                                             var747 = false;
@@ -10462,12 +10127,7 @@ class Weapon {
                     var766 = var278;
                     var var767: Int;
                     var767 = var289;
-                    var var99: ((Int, Int) -> Bool);
-                    if (false) {
-                        var99 = owner2.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var99 = owner2.isPositionEmpty;
-                    }
+                    var var99: ((Int, Int) -> Bool) = (false ? owner2.isPositionEmptyWithoutOneWay : owner2.isPositionEmpty);
                     if (var99(var256, var269) && var99(var278, var289)) {
                         var var771: Int;
                         var771 = var289 - var269;
@@ -10604,29 +10264,14 @@ class Weapon {
                 lib4 = bSpr2.lib;
                 var groupName4: String;
                 groupName4 = bSpr2.groupName;
-                var var918: LibGroup;
-                if (groupName4 == null) {
-                    var918 = lib4.currentGroup;
-                } else {
-                    var918 = lib4.groups.get(groupName4);
-                }
+                var var918: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                 bSpr2.group = var918;
                 var lib5: SpriteLib;
                 lib5 = bSpr2.lib;
                 var groupName5: String;
                 groupName5 = bSpr2.groupName;
-                var var923: LibGroup;
-                if (groupName5 == null) {
-                    var923 = lib5.currentGroup;
-                } else {
-                    var923 = lib5.groups.get(groupName5);
-                }
-                var var926: FrameData;
-                if (var923 == null) {
-                    var926 = null;
-                } else {
-                    var926 = var923.frames[0];
-                }
+                var var923: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                var var926: FrameData = (var923 == null ? null : var923.frames[0]);
                 bSpr2.frameData = var926;
                 if (bSpr2.frameData == null) {
                     throw 'Unknown frame: ${bSpr2.groupName}(${0})';
@@ -10651,12 +10296,7 @@ class Weapon {
             if (!Std.is(b, en.inter.Door) && !Std.is(b, en.active.EtheralDoorSocle)) {
                 var1003 = false;
             } else {
-                var var983: LevelMap;
-                if (owner3._level == null) {
-                    var983 = null;
-                } else {
-                    var983 = owner3._level.map;
-                }
+                var var983: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var cx3: Int;
                 cx3 = bullet2.cx;
                 var cy3: Int;
@@ -10684,12 +10324,7 @@ class Weapon {
                     var1066 = var1050;
                     var var1067: Int;
                     var1067 = var1063;
-                    var var1069: LevelMap;
-                    if (owner3._level == null) {
-                        var1069 = null;
-                    } else {
-                        var1069 = owner3._level.map;
-                    }
+                    var var1069: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var var1105: LevelMap;
                     var var1160: Bool;
                     if (var1028 >= 0 && var1028 < var1069.wid && var1041 >= 0 && var1041 < var1069.hei) {
@@ -10745,12 +10380,7 @@ class Weapon {
                     }
                     var var1170: Bool;
                     if (!var1160) {
-                        var var1162: LevelMap;
-                        if (owner3._level == null) {
-                            var1162 = null;
-                        } else {
-                            var1162 = owner3._level.map;
-                        }
+                        var var1162: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var1164: Int;
                         var1164 = cast(null, Int);
                         var var1167: Int;
@@ -10761,12 +10391,7 @@ class Weapon {
                             var var1173: SpotFlags;
                             var1173 = var1162.fastSpots[var1167];
                             if (var1173 != null) {
-                                var var1177: Int;
-                                if (var1164 > 31) {
-                                    var1177 = var1173.high;
-                                } else {
-                                    var1177 = var1173.low;
-                                }
+                                var var1177: Int = (var1164 > 31 ? var1173.high : var1173.low);
                                 var1170 = var1177 & 1 << var1164 != 0;
                             } else {
                                 var1170 = false;
@@ -10777,12 +10402,7 @@ class Weapon {
                     }
                     var var1297: Bool;
                     if (var1170) {
-                        var var1183: LevelMap;
-                        if (owner3._level == null) {
-                            var1183 = null;
-                        } else {
-                            var1183 = owner3._level.map;
-                        }
+                        var var1183: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var var1219: LevelMap;
                         var var1274: Bool;
                         if (var1050 >= 0 && var1050 < var1183.wid && var1063 >= 0 && var1063 < var1183.hei) {
@@ -10838,12 +10458,7 @@ class Weapon {
                         }
                         var var1284: Bool;
                         if (!var1274) {
-                            var var1276: LevelMap;
-                            if (owner3._level == null) {
-                                var1276 = null;
-                            } else {
-                                var1276 = owner3._level.map;
-                            }
+                            var var1276: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var var1278: Int;
                             var1278 = cast(null, Int);
                             var var1281: Int;
@@ -10854,12 +10469,7 @@ class Weapon {
                                 var var1287: SpotFlags;
                                 var1287 = var1276.fastSpots[var1281];
                                 if (var1287 != null) {
-                                    var var1291: Int;
-                                    if (var1278 > 31) {
-                                        var1291 = var1287.high;
-                                    } else {
-                                        var1291 = var1287.low;
-                                    }
+                                    var var1291: Int = (var1278 > 31 ? var1287.high : var1287.low);
                                     var1284 = var1291 & 1 << var1278 != 0;
                                 } else {
                                     var1284 = false;
@@ -10919,12 +10529,7 @@ class Weapon {
                             var var1324: Int;
                             var1324 = var1066 + 1;
                             for (var1325 in var1064...var1324) {
-                                var var1327: LevelMap;
-                                if (owner3._level == null) {
-                                    var1327 = null;
-                                } else {
-                                    var1327 = owner3._level.map;
-                                }
+                                var var1327: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1363: LevelMap;
                                 var var1369: Array<Int>;
                                 var var1370: Int;
@@ -11006,12 +10611,7 @@ class Weapon {
                                 }
                                 var var102: Bool;
                                 if (!var1418) {
-                                    var var1420: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1420 = null;
-                                    } else {
-                                        var1420 = owner3._level.map;
-                                    }
+                                    var var1420: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1422: Int;
                                     var1422 = cast(null, Int);
                                     var wid10: Int;
@@ -11026,12 +10626,7 @@ class Weapon {
                                         var var1430: SpotFlags;
                                         var1430 = var1420.fastSpots[var1425];
                                         if (var1430 != null) {
-                                            var var1434: Int;
-                                            if (var1422 > 31) {
-                                                var1434 = var1430.high;
-                                            } else {
-                                                var1434 = var1430.low;
-                                            }
+                                            var var1434: Int = (var1422 > 31 ? var1430.high : var1430.low);
                                             var102 = var1434 & 1 << var1422 != 0;
                                         } else {
                                             var102 = false;
@@ -11056,12 +10651,7 @@ class Weapon {
                             var var1446: Int;
                             var1446 = var1066 + 1;
                             for (var1447 in var1064...var1446) {
-                                var var1449: LevelMap;
-                                if (owner3._level == null) {
-                                    var1449 = null;
-                                } else {
-                                    var1449 = owner3._level.map;
-                                }
+                                var var1449: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var var1485: LevelMap;
                                 var var1491: Array<Int>;
                                 var var1492: Int;
@@ -11143,12 +10733,7 @@ class Weapon {
                                 }
                                 var var1550: Bool;
                                 if (!var1540) {
-                                    var var1542: LevelMap;
-                                    if (owner3._level == null) {
-                                        var1542 = null;
-                                    } else {
-                                        var1542 = owner3._level.map;
-                                    }
+                                    var var1542: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                     var var1544: Int;
                                     var1544 = cast(null, Int);
                                     var wid13: Int;
@@ -11163,12 +10748,7 @@ class Weapon {
                                         var var1553: SpotFlags;
                                         var1553 = var1542.fastSpots[var1547];
                                         if (var1553 != null) {
-                                            var var1557: Int;
-                                            if (var1544 > 31) {
-                                                var1557 = var1553.high;
-                                            } else {
-                                                var1557 = var1553.low;
-                                            }
+                                            var var1557: Int = (var1544 > 31 ? var1553.high : var1553.low);
                                             var1550 = var1557 & 1 << var1544 != 0;
                                         } else {
                                             var1550 = false;
@@ -11201,12 +10781,7 @@ class Weapon {
                     var1569 = var1050;
                     var var1570: Int;
                     var1570 = var1063;
-                    var var1571: ((Int, Int) -> Bool);
-                    if (false) {
-                        var1571 = owner3.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var1571 = owner3.isPositionEmpty;
-                    }
+                    var var1571: ((Int, Int) -> Bool) = (false ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
                     if (var1571(var1028, var1041) && var1571(var1050, var1063)) {
                         var var1575: Int;
                         var1575 = var1063 - var1041;
@@ -11340,29 +10915,14 @@ class Weapon {
                 lib6 = bSpr3.lib;
                 var groupName6: String;
                 groupName6 = bSpr3.groupName;
-                var var1720: LibGroup;
-                if (groupName6 == null) {
-                    var1720 = lib6.currentGroup;
-                } else {
-                    var1720 = lib6.groups.get(groupName6);
-                }
+                var var1720: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
                 bSpr3.group = var1720;
                 var lib7: SpriteLib;
                 lib7 = bSpr3.lib;
                 var groupName7: String;
                 groupName7 = bSpr3.groupName;
-                var var1725: LibGroup;
-                if (groupName7 == null) {
-                    var1725 = lib7.currentGroup;
-                } else {
-                    var1725 = lib7.groups.get(groupName7);
-                }
-                var var1728: FrameData;
-                if (var1725 == null) {
-                    var1728 = null;
-                } else {
-                    var1728 = var1725.frames[0];
-                }
+                var var1725: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
+                var var1728: FrameData = (var1725 == null ? null : var1725.frames[0]);
                 bSpr3.frameData = var1728;
                 if (bSpr3.frameData == null) {
                     throw 'Unknown frame: ${bSpr3.groupName}(${0})';
@@ -11386,12 +10946,7 @@ class Weapon {
             if (!Std.is(b, en.inter.Door) && !Std.is(b, en.active.EtheralDoorSocle)) {
                 var1806 = false;
             } else {
-                var var1786: LevelMap;
-                if (owner4._level == null) {
-                    var1786 = null;
-                } else {
-                    var1786 = owner4._level.map;
-                }
+                var var1786: LevelMap = (owner4._level == null ? null : owner4._level.map);
                 var cx4: Int;
                 cx4 = bullet3.cx;
                 var cy4: Int;
@@ -11419,12 +10974,7 @@ class Weapon {
                     var1869 = var1853;
                     var var1870: Int;
                     var1870 = var1866;
-                    var var1872: LevelMap;
-                    if (owner4._level == null) {
-                        var1872 = null;
-                    } else {
-                        var1872 = owner4._level.map;
-                    }
+                    var var1872: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var var1908: LevelMap;
                     var var1963: Bool;
                     if (var1831 >= 0 && var1831 < var1872.wid && var1844 >= 0 && var1844 < var1872.hei) {
@@ -11480,12 +11030,7 @@ class Weapon {
                     }
                     var var1973: Bool;
                     if (!var1963) {
-                        var var1965: LevelMap;
-                        if (owner4._level == null) {
-                            var1965 = null;
-                        } else {
-                            var1965 = owner4._level.map;
-                        }
+                        var var1965: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var1967: Int;
                         var1967 = cast(null, Int);
                         var var1970: Int;
@@ -11496,12 +11041,7 @@ class Weapon {
                             var var1976: SpotFlags;
                             var1976 = var1965.fastSpots[var1970];
                             if (var1976 != null) {
-                                var var1980: Int;
-                                if (var1967 > 31) {
-                                    var1980 = var1976.high;
-                                } else {
-                                    var1980 = var1976.low;
-                                }
+                                var var1980: Int = (var1967 > 31 ? var1976.high : var1976.low);
                                 var1973 = var1980 & 1 << var1967 != 0;
                             } else {
                                 var1973 = false;
@@ -11512,12 +11052,7 @@ class Weapon {
                     }
                     var var2100: Bool;
                     if (var1973) {
-                        var var1986: LevelMap;
-                        if (owner4._level == null) {
-                            var1986 = null;
-                        } else {
-                            var1986 = owner4._level.map;
-                        }
+                        var var1986: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var var2022: LevelMap;
                         var var2077: Bool;
                         if (var1853 >= 0 && var1853 < var1986.wid && var1866 >= 0 && var1866 < var1986.hei) {
@@ -11573,12 +11108,7 @@ class Weapon {
                         }
                         var var2087: Bool;
                         if (!var2077) {
-                            var var2079: LevelMap;
-                            if (owner4._level == null) {
-                                var2079 = null;
-                            } else {
-                                var2079 = owner4._level.map;
-                            }
+                            var var2079: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var var2081: Int;
                             var2081 = cast(null, Int);
                             var var2084: Int;
@@ -11589,12 +11119,7 @@ class Weapon {
                                 var var2090: SpotFlags;
                                 var2090 = var2079.fastSpots[var2084];
                                 if (var2090 != null) {
-                                    var var2094: Int;
-                                    if (var2081 > 31) {
-                                        var2094 = var2090.high;
-                                    } else {
-                                        var2094 = var2090.low;
-                                    }
+                                    var var2094: Int = (var2081 > 31 ? var2090.high : var2090.low);
                                     var2087 = var2094 & 1 << var2081 != 0;
                                 } else {
                                     var2087 = false;
@@ -11654,12 +11179,7 @@ class Weapon {
                             var var2127: Int;
                             var2127 = var1869 + 1;
                             for (var2128 in var1867...var2127) {
-                                var var2130: LevelMap;
-                                if (owner4._level == null) {
-                                    var2130 = null;
-                                } else {
-                                    var2130 = owner4._level.map;
-                                }
+                                var var2130: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var2166: LevelMap;
                                 var var2172: Array<Int>;
                                 var var2173: Int;
@@ -11741,12 +11261,7 @@ class Weapon {
                                 }
                                 var var103: Bool;
                                 if (!var2221) {
-                                    var var2223: LevelMap;
-                                    if (owner4._level == null) {
-                                        var2223 = null;
-                                    } else {
-                                        var2223 = owner4._level.map;
-                                    }
+                                    var var2223: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var2225: Int;
                                     var2225 = cast(null, Int);
                                     var wid16: Int;
@@ -11761,12 +11276,7 @@ class Weapon {
                                         var var2233: SpotFlags;
                                         var2233 = var2223.fastSpots[var2228];
                                         if (var2233 != null) {
-                                            var var2237: Int;
-                                            if (var2225 > 31) {
-                                                var2237 = var2233.high;
-                                            } else {
-                                                var2237 = var2233.low;
-                                            }
+                                            var var2237: Int = (var2225 > 31 ? var2233.high : var2233.low);
                                             var103 = var2237 & 1 << var2225 != 0;
                                         } else {
                                             var103 = false;
@@ -11791,12 +11301,7 @@ class Weapon {
                             var var2249: Int;
                             var2249 = var1869 + 1;
                             for (var2250 in var1867...var2249) {
-                                var var2252: LevelMap;
-                                if (owner4._level == null) {
-                                    var2252 = null;
-                                } else {
-                                    var2252 = owner4._level.map;
-                                }
+                                var var2252: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var var2288: LevelMap;
                                 var var2294: Array<Int>;
                                 var var2295: Int;
@@ -11878,12 +11383,7 @@ class Weapon {
                                 }
                                 var var2353: Bool;
                                 if (!var2343) {
-                                    var var2345: LevelMap;
-                                    if (owner4._level == null) {
-                                        var2345 = null;
-                                    } else {
-                                        var2345 = owner4._level.map;
-                                    }
+                                    var var2345: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var var2347: Int;
                                     var2347 = cast(null, Int);
                                     var wid19: Int;
@@ -11898,12 +11398,7 @@ class Weapon {
                                         var var2356: SpotFlags;
                                         var2356 = var2345.fastSpots[var2350];
                                         if (var2356 != null) {
-                                            var var2360: Int;
-                                            if (var2347 > 31) {
-                                                var2360 = var2356.high;
-                                            } else {
-                                                var2360 = var2356.low;
-                                            }
+                                            var var2360: Int = (var2347 > 31 ? var2356.high : var2356.low);
                                             var2353 = var2360 & 1 << var2347 != 0;
                                         } else {
                                             var2353 = false;
@@ -11936,12 +11431,7 @@ class Weapon {
                     var2372 = var1853;
                     var var2373: Int;
                     var2373 = var1866;
-                    var var2374: ((Int, Int) -> Bool);
-                    if (false) {
-                        var2374 = owner4.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var2374 = owner4.isPositionEmpty;
-                    }
+                    var var2374: ((Int, Int) -> Bool) = (false ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
                     if (var2374(var1831, var1844) && var2374(var1853, var1866)) {
                         var var2378: Int;
                         var2378 = var1866 - var1844;
@@ -12043,31 +11533,16 @@ class Weapon {
             t.dy = -Std.int(t.height);
             var s: tool.OnionSkin = tool.OnionSkin.fromEntity(this.owner, t, this.get_curSkillInf().glowColor, 0.6, 0.5, false);
             var ownerDir: Float = this.owner.dir;
-            var var65: Null<Float>;
-            if (this.get_curSkillInf().onionSkinOffX == null) {
-                var65 = cast 15;
-            } else {
-                var65 = this.get_curSkillInf().onionSkinOffX;
-            }
+            var var65: Null<Float> = (this.get_curSkillInf().onionSkinOffX == null ? cast 15 : this.get_curSkillInf().onionSkinOffX);
             s.offset(ownerDir * cast(var65, Float), 0.0);
             s.dx = this.owner.dir * 1.2;
             s.ds = -0.002;
             s.frict = 0.87;
         }
-        var var25: tool.Area;
-        if (this.areas != null) {
-            var25 = this.areas[this.get_cycle()];
-        } else {
-            var25 = null;
-        }
+        var var25: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
         if (var25 != null && ui.Console.ME.flags.exists("area")) {
             var fx2: Fx = this.owner._level.fx;
-            var var85: tool.Area;
-            if (this.areas != null) {
-                var85 = this.areas[this.get_cycle()];
-            } else {
-                var85 = null;
-            }
+            var var85: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
             fx2.debugArea(var85, null);
         }
         this.owner.weaponsManager.onWeaponExecute(this);
@@ -12868,12 +12343,7 @@ class Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var var20: Int = 392167424 | (this.item.permanentId & 2097151);
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var var9: Float;
-        if (this.item.hasTag("LongerComboWindow")) {
-            var9 = 1.5;
-        } else {
-            var9 = cast 1;
-        }
+        var var9: Float = (this.item.hasTag("LongerComboWindow") ? 1.5 : cast 1);
         ownerCd._setF(var20, var9 * ownerCd2.baseFps, false);
     }
 
@@ -13072,12 +12542,7 @@ class ScarfSegment {
         if (infosSprId == null || 0 < 0 || !assetsGameElements.groups.exists(infosSprId) || (assetsGameElements.groups.get(infosSprId) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + infosSprId;
         }
-        var var66: LibGroup;
-        if (infosSprId == null) {
-            var66 = assetsGameElements.currentGroup;
-        } else {
-            var66 = assetsGameElements.groups.get(infosSprId);
-        }
+        var var66: LibGroup = (infosSprId == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(infosSprId));
         var var72: Null<Int> = (null == null ? Std.random : null)(var66.frames.length);
         if (var72 == null) {
             var72 = 0;
@@ -13143,12 +12608,7 @@ class ScarfSegment {
         ownerCd._setF(807403520, 0.4 * this.owner.cd.baseFps, false);
         var owner2: Entity = this.owner;
         var dx2: Float = this.dx;
-        var var52: Float;
-        if (cast(null, Bool)) {
-            var52 = (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-        } else {
-            var52 = 8.0 + Math.random() * 2.0;
-        }
+        var var52: Float = (cast(null, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0);
         this.dx = dx2 + var52 * pow_ * (0.3 + 0.7 * (1.0 - this.depth));
     }
 
@@ -13157,12 +12617,7 @@ class ScarfSegment {
             this.isFront = true;
             this.needLayerUpdate = false;
             this.spr.remove();
-            var var5: HSpriteBatch;
-            if (this.invertFront) {
-                var5 = this.manager.sbBack;
-            } else {
-                var5 = this.manager.sbFront;
-            }
+            var var5: HSpriteBatch = (this.invertFront ? this.manager.sbBack : this.manager.sbFront);
             var5.add(this.spr);
         }
     }
@@ -13172,12 +12627,7 @@ class ScarfSegment {
             this.isFront = false;
             this.needLayerUpdate = false;
             this.spr.remove();
-            var var5: HSpriteBatch;
-            if (this.invertFront) {
-                var5 = this.manager.sbFront;
-            } else {
-                var5 = this.manager.sbBack;
-            }
+            var var5: HSpriteBatch = (this.invertFront ? this.manager.sbFront : this.manager.sbBack);
             var5.add(this.spr);
         }
     }
@@ -13191,12 +12641,7 @@ class ScarfSegment {
         var var61: Float = owner2.dy + owner2.bdy;
         var var66: Float = ((var59 < 0.0 ? -var59 : var59) + (var61 < 0.0 ? -var61 : var61)) / 0.28;
         var var68: Float = (var66 < 0.0 ? 0.0 : (var66 > 1.0 ? 1.0 : var66));
-        var s: Float;
-        if (var68 < var2) {
-            s = var2;
-        } else {
-            s = var68;
-        }
+        var s: Float = (var68 < var2 ? var2 : var68);
         var var16: Float = s * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.07 + this.infos.cosOffset * 2.0));
         s = var16;
         if (var16 > 0.3) {
@@ -13506,12 +12951,7 @@ class ScarfSegment {
         var sprRotation: Float = this.spr.rotation;
         var var895: Float = (sprRotation < 0.0 ? -sprRotation : sprRotation) - Math.PI / 2.0;
         var var902: Float = (var895 < 0.0 ? -var895 : var895) / (Math.PI / 2.0);
-        var depthScaleFactor: Float;
-        if (this.infDepthScaleFactor != 0.0) {
-            depthScaleFactor = this.infDepthScaleFactor;
-        } else {
-            depthScaleFactor = this.defaultScaleFactor;
-        }
+        var depthScaleFactor: Float = (this.infDepthScaleFactor != 0.0 ? this.infDepthScaleFactor : this.defaultScaleFactor);
         if (this.scarf.isCape) {
             this.spr.scaleY = 0.1 + 0.6 * (0.2 + depthScaleFactor * this.depth);
             if (this.infRotScale > 0.0) {
@@ -13532,12 +12972,7 @@ class ScarfSegment {
             var var962: Float = owner3.dy + owner3.bdy;
             var var969: Float = ((var959 < 0.0 ? -var959 : var959) + (var962 < 0.0 ? -var962 : var962)) / 0.28;
             var var971: Float = (var969 < 0.0 ? 0.0 : (var969 > 1.0 ? 1.0 : var969));
-            var var974: Float;
-            if (var971 < var955) {
-                var974 = var955;
-            } else {
-                var974 = var971;
-            }
+            var var974: Float = (var971 < var955 ? var955 : var971);
             this.thickMovement = thickMovement2 + 0.07 * var974;
         }
         var spr4: HSpriteBE = this.spr;
@@ -13564,12 +12999,7 @@ class ScarfSegment {
                 } else {
                     var1027 = this.parent.endY;
                 }
-                var var1038: Int;
-                if (endY5 < var1027 && var902 < 0.33) {
-                    var1038 = cast(this.infos.color, Int);
-                } else {
-                    var1038 = cast(this.infBackColor, Int);
-                }
+                var var1038: Int = (endY5 < var1027 && var902 < 0.33 ? cast(this.infos.color, Int) : cast(this.infBackColor, Int));
                 var var1044: Float;
                 var1044 = 16777215 >>> 16;
                 var var1050: Float;
@@ -13600,12 +13030,7 @@ class ScarfSegment {
                 } else {
                     var1121 = this.parent.endY;
                 }
-                var var1131: Int;
-                if (endY6 < var1121 && var902 < 0.33) {
-                    var1131 = cast(this.infBackColor, Int);
-                } else {
-                    var1131 = cast(this.infos.color, Int);
-                }
+                var var1131: Int = (endY6 < var1121 && var902 < 0.33 ? cast(this.infBackColor, Int) : cast(this.infos.color, Int));
                 var var1138: Float;
                 var1138 = 16777215 >>> 16;
                 var var1144: Float;

@@ -361,12 +361,7 @@ class Taunt extends Power {
                 cd3 = owner3.cd;
                 var get2: tool.Cooldown.CdInst;
                 get2 = owner3.cd.fastCheck.get(226492416);
-                var var304: Float;
-                if (get2 == null) {
-                    var304 = 0.0;
-                } else {
-                    var304 = get2.frames;
-                }
+                var var304: Float = (get2 == null ? 0.0 : get2.frames);
                 var var314: Float;
                 var314 = Math.ffloor(var304 / owner3.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
                 var get3: tool.Cooldown.CdInst;
@@ -556,12 +551,7 @@ class Taunt extends Power {
         var anims: Array<String> = ["fuckOffFast", "grimace", "spanking", "mockery"];
         var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
         var random: Dynamic = ArrayStd.getRandom((cast anims : Array<Dynamic>), null);
-        var var141: String;
-        if (random == null) {
-            var141 = null;
-        } else {
-            var141 = Std.string(random);
-        }
+        var var141: String = (random == null ? null : Std.string(random));
         anim.play(var141, null, null);
     }
 
@@ -864,12 +854,7 @@ class Taunt extends Power {
                 if (!Std.is(m, en.inter.Door) && !Std.is(m, en.active.EtheralDoorSocle)) {
                     var46 = false;
                 } else {
-                    var var45: LevelMap;
-                    if (owner5._level == null) {
-                        var45 = null;
-                    } else {
-                        var45 = owner5._level.map;
-                    }
+                    var var45: LevelMap = (owner5._level == null ? null : owner5._level.map);
                     var mCx7: Int;
                     mCx7 = m.cx;
                     var mCy5: Int;
@@ -940,12 +925,7 @@ class Taunt extends Power {
                         var57 = var260;
                         var var58: Int;
                         var58 = var273;
-                        var var276: LevelMap;
-                        if (owner5._level == null) {
-                            var276 = null;
-                        } else {
-                            var276 = owner5._level.map;
-                        }
+                        var var276: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var var49: LevelMap;
                         var var64: Bool;
                         if (var238 >= 0 && var238 < var276.wid && var251 >= 0 && var251 < var276.hei) {
@@ -1015,12 +995,7 @@ class Taunt extends Power {
                         }
                         var var66: Bool;
                         if (!var64) {
-                            var var362: LevelMap;
-                            if (owner5._level == null) {
-                                var362 = null;
-                            } else {
-                                var362 = owner5._level.map;
-                            }
+                            var var362: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var var364: Int;
                             var364 = cast(null, Int);
                             var wid7: Int;
@@ -1035,12 +1010,7 @@ class Taunt extends Power {
                                 var var67: SpotFlags;
                                 var67 = var362.fastSpots[var367];
                                 if (var67 != null) {
-                                    var var374: Int;
-                                    if (var364 > 31) {
-                                        var374 = var67.high;
-                                    } else {
-                                        var374 = var67.low;
-                                    }
+                                    var var374: Int = (var364 > 31 ? var67.high : var67.low);
                                     var66 = var374 & 1 << var364 != 0;
                                 } else {
                                     var66 = false;
@@ -1051,12 +1021,7 @@ class Taunt extends Power {
                         }
                         var var490: Bool;
                         if (var66) {
-                            var var380: LevelMap;
-                            if (owner5._level == null) {
-                                var380 = null;
-                            } else {
-                                var380 = owner5._level.map;
-                            }
+                            var var380: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var var62: LevelMap;
                             var var68: Bool;
                             if (var260 >= 0 && var260 < var380.wid && var273 >= 0 && var273 < var380.hei) {
@@ -1126,12 +1091,7 @@ class Taunt extends Power {
                             }
                             var var69: Bool;
                             if (!var68) {
-                                var var471: LevelMap;
-                                if (owner5._level == null) {
-                                    var471 = null;
-                                } else {
-                                    var471 = owner5._level.map;
-                                }
+                                var var471: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                 var var473: Int;
                                 var473 = cast(null, Int);
                                 var wid10: Int;
@@ -1146,12 +1106,7 @@ class Taunt extends Power {
                                     var var481: SpotFlags;
                                     var481 = var471.fastSpots[var476];
                                     if (var481 != null) {
-                                        var var485: Int;
-                                        if (var473 > 31) {
-                                            var485 = var481.high;
-                                        } else {
-                                            var485 = var481.low;
-                                        }
+                                        var var485: Int = (var473 > 31 ? var481.high : var481.low);
                                         var69 = var485 & 1 << var473 != 0;
                                     } else {
                                         var69 = false;
@@ -1211,12 +1166,7 @@ class Taunt extends Power {
                                 var var76: Int;
                                 var76 = var57 + 1;
                                 for (var511 in var274...var76) {
-                                    var var513: LevelMap;
-                                    if (owner5._level == null) {
-                                        var513 = null;
-                                    } else {
-                                        var513 = owner5._level.map;
-                                    }
+                                    var var513: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                     var var546: LevelMap;
                                     var var82: Bool;
                                     if (var73 >= 0 && var73 < var513.wid && var511 >= 0 && var511 < var513.hei) {
@@ -1286,12 +1236,7 @@ class Taunt extends Power {
                                     }
                                     var var84: Bool;
                                     if (!var82) {
-                                        var var600: LevelMap;
-                                        if (owner5._level == null) {
-                                            var600 = null;
-                                        } else {
-                                            var600 = owner5._level.map;
-                                        }
+                                        var var600: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var602: Int;
                                         var602 = cast(null, Int);
                                         var wid12: Int;
@@ -1306,12 +1251,7 @@ class Taunt extends Power {
                                             var var610: SpotFlags;
                                             var610 = var600.fastSpots[var605];
                                             if (var610 != null) {
-                                                var var614: Int;
-                                                if (var602 > 31) {
-                                                    var614 = var610.high;
-                                                } else {
-                                                    var614 = var610.low;
-                                                }
+                                                var var614: Int = (var602 > 31 ? var610.high : var610.low);
                                                 var84 = var614 & 1 << var602 != 0;
                                             } else {
                                                 var84 = false;
@@ -1336,12 +1276,7 @@ class Taunt extends Power {
                                 var var626: Int;
                                 var626 = var57 + 1;
                                 for (var627 in var274...var626) {
-                                    var var629: LevelMap;
-                                    if (owner5._level == null) {
-                                        var629 = null;
-                                    } else {
-                                        var629 = owner5._level.map;
-                                    }
+                                    var var629: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                     var var665: LevelMap;
                                     var var720: Bool;
                                     if (var627 >= 0 && var627 < var629.wid && var73 >= 0 && var73 < var629.hei) {
@@ -1411,12 +1346,7 @@ class Taunt extends Power {
                                     }
                                     var var730: Bool;
                                     if (!var720) {
-                                        var var722: LevelMap;
-                                        if (owner5._level == null) {
-                                            var722 = null;
-                                        } else {
-                                            var722 = owner5._level.map;
-                                        }
+                                        var var722: LevelMap = (owner5._level == null ? null : owner5._level.map);
                                         var var724: Int;
                                         var724 = cast(null, Int);
                                         var wid15: Int;
@@ -1431,12 +1361,7 @@ class Taunt extends Power {
                                             var var733: SpotFlags;
                                             var733 = var722.fastSpots[var727];
                                             if (var733 != null) {
-                                                var var737: Int;
-                                                if (var724 > 31) {
-                                                    var737 = var733.high;
-                                                } else {
-                                                    var737 = var733.low;
-                                                }
+                                                var var737: Int = (var724 > 31 ? var733.high : var733.low);
                                                 var730 = var737 & 1 << var724 != 0;
                                             } else {
                                                 var730 = false;
@@ -1469,12 +1394,7 @@ class Taunt extends Power {
                         var749 = var260;
                         var var750: Int;
                         var750 = var273;
-                        var var85: ((Int, Int) -> Bool);
-                        if (false) {
-                            var85 = owner5.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var85 = owner5.isPositionEmpty;
-                        }
+                        var var85: ((Int, Int) -> Bool) = (false ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
                         if (var85(var238, var251) && var85(var260, var273)) {
                             var var754: Int;
                             var754 = var273 - var251;

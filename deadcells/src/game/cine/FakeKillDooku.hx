@@ -70,21 +70,11 @@ class SpawnTheBeast extends Entity {
         var name: String = langT.get(boss4._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
-        var var76: Int;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var76 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var76 = hxd.Window.getInstance().get_width();
-        }
+        var var76: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var85: Int = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var85;
-        var var91: Int;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var91 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var91 = hxd.Window.getInstance().get_height();
-        }
+        var var91: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
         nameBossTxt.y = var91 * 0.18;
         nameBossTxt.alpha = 0.0;
@@ -105,15 +95,10 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.cancelShake();
     }, 0, null);
         gc.cm.__add(function() {
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var var4: (Void -> Dynamic) = () -> this.mask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 1, 0.0, cast 1000);
@@ -531,16 +516,11 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.shakeS(2.0, 2.0, 2.0);
     }, 0, null);
         gc.cm.__add(function() {
-        var var7: (Void -> Float);
         var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var6 == null) {
-            var7 = null;
-        } else {
-            var7 = () -> cast(var6(), Float);
-        }
+        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
         var var8: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
 
         (viewport2).set_zoom(cast(var1, Float));
@@ -573,15 +553,10 @@ class SpawnTheBeast extends Entity {
     }, 0, null);
         gc.cm.__add(function(): Void {
 
-        var var6: (Void -> Float);
         var var8: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var8 = var7;
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 1.0, 300.0);
@@ -640,12 +615,7 @@ class SpawnTheBeast extends Entity {
         if (boss3._level == null) {
             var309 = null;
         } else {
-            var var311: LevelMap;
-            if (boss3._level == null) {
-                var311 = null;
-            } else {
-                var311 = boss3._level.map;
-            }
+            var var311: LevelMap = (boss3._level == null ? null : boss3._level.map);
             var309 = var311.getRoomAt(boss3.cx, boss3.cy);
         }
         for (m in var309.markers) {
@@ -728,15 +698,10 @@ class SpawnTheBeast extends Entity {
         }
         gc.cm.__add(function(): Void {
 
-        var var6: (Void -> Float);
         var var8: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var var5: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        if (var5 == null) {
-            var6 = null;
-        } else {
-            var6 = () -> cast(var5(), Float);
-        }
+        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
         var var7: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
         var8 = var7;
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, null, 0.0, 600.0);
@@ -869,12 +834,7 @@ class FakeKillDooku extends GameCinematic {
                 tw2 = this.tw;
                 var var29: (Void -> Dynamic);
                 var29 = () -> spawnCine.mask.alpha;
-                var var30: (Void -> Float);
-                if (var29 == null) {
-                    var30 = null;
-                } else {
-                    var30 = () -> cast(var29(), Float);
-                }
+                var var30: (Void -> Float) = (var29 == null ? null : () -> cast(var29(), Float));
                 var var31: ((Dynamic) -> Void);
                 var31 = (_setV) -> spawnCine.mask.alpha = cast(_setV, Float);
                 var var32: ((Float) -> Void);
@@ -964,15 +924,10 @@ class FakeKillDooku extends GameCinematic {
         }, 1500, null);
                 this.cm.__add(function(): Void {
 
-        var var5: (Void -> Float);
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> spawnCine.mask.alpha;
-        if (var4 == null) {
-            var5 = null;
-        } else {
-            var5 = () -> cast(var4(), Float);
-        }
+        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = (this_) -> spawnCine.mask.alpha = cast(this_, Float);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, cast 0, 1.0, cast 1000);

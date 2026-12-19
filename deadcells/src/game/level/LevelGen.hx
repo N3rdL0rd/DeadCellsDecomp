@@ -97,12 +97,7 @@ class LevelGen {
         if (alts.length == 0 && this.countTryWithDifferentSeed >= 2) {
             throw new SeedErrorException('LevelGen: id=${ldat.id} seed=$seed over 2 seed retry, e=Seed error', root, roomErrors);
         }
-        var var42: ((Dynamic, Dynamic) -> Int);
-        if (((a, b) -> b.score - a.score) == null) {
-            var42 = null;
-        } else {
-            var42 = (a, b) -> b.score - a.score;
-        }
+        var var42: ((Dynamic, Dynamic) -> Int) = (((a, b) -> b.score - a.score) == null ? null : (a, b) -> b.score - a.score);
         alts.sort(var42);
         var best: { var maps: Array<{ var lastError: RoomNode; var placed: Array<Dynamic>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = alts[0];
         return this.buildData(user, ldat, seed, best, rnd);
@@ -303,12 +298,7 @@ class SeedErrorException {
             var var7: String = room11 + " => ";
             var get2: Null<Int>;
             get2 = this.roomErrors.get(room11);
-            var var24: String;
-            if (get2 == null) {
-                var24 = null;
-            } else {
-                var24 = Std.string(get2);
-            }
+            var var24: String = (get2 == null ? null : Std.string(get2));
             ret = ret + var7 + var24 + "\n";
         }
         ret = ret + "\nStructure:\n";
@@ -325,12 +315,7 @@ class SeedErrorException {
                 }
                 if (cast(this.roomErrors.get(room1.uid), Int) > 0) {
                     var get3: Null<Int> = this.roomErrors.get(room1.uid);
-                    var var70: String;
-                    if (get3 == null) {
-                        var70 = null;
-                    } else {
-                        var70 = Std.string(get3);
-                    }
+                    var var70: String = (get3 == null ? null : Std.string(get3));
                     roomDesc = roomDesc + "\nErrors: " + var70;
                 }
                 var var81: String = ret + "\t" + room1.uid + "[label=\"" + roomDesc + "\"";

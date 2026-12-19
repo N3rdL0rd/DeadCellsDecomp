@@ -173,12 +173,7 @@ class AspectMaster extends en.inter.Npc {
                         cd3 = this.cd;
                         var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
-                        var var19: Float;
-                        if (get2 == null) {
-                            var19 = 0.0;
-                        } else {
-                            var19 = get2.frames;
-                        }
+                        var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -195,12 +190,7 @@ class AspectMaster extends en.inter.Npc {
                         cd5 = this.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
-                        var var82: Float;
-                        if (get4 == null) {
-                            var82 = 0.0;
-                        } else {
-                            var82 = get4.frames;
-                        }
+                        var var82: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var82 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -217,12 +207,7 @@ class AspectMaster extends en.inter.Npc {
                         cd7 = this.cd;
                         var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
-                        var var138: Float;
-                        if (get6 == null) {
-                            var138 = 0.0;
-                        } else {
-                            var138 = get6.frames;
-                        }
+                        var var138: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var138 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -235,12 +220,7 @@ class AspectMaster extends en.inter.Npc {
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var16: Int;
-            if (gameHero == null) {
-                var16 = this.dir;
-            } else {
-                var16 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var16 != this.dir;
         } else {
             this.headFlip = false;

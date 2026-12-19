@@ -318,28 +318,13 @@ class ExplosiveBarrel extends en.Interactive {
         if (a.hasTag(12) || a.hasTag(18) || a.hasTag(0)) {
             return;
         }
-        var var41: Entity;
-        if (a.carrier != null) {
-            var41 = a.carrier;
-        } else {
-            var41 = a.source;
-        }
+        var var41: Entity = (a.carrier != null ? a.carrier : a.source);
         var trueSource: Entity;
         if (var41 != null) {
-            var var43: Entity;
-            if (a.carrier != null) {
-                var43 = a.carrier;
-            } else {
-                var43 = a.source;
-            }
+            var var43: Entity = (a.carrier != null ? a.carrier : a.source);
             var is2: Bool = Std.is(var43, en.Bullet);
             if (is2) {
-                var var46: Entity;
-                if (a.carrier != null) {
-                    var46 = a.carrier;
-                } else {
-                    var46 = a.source;
-                }
+                var var46: Entity = (a.carrier != null ? a.carrier : a.source);
                 var var7: en.Bullet;
                 var7 = (cast var46 : en.Bullet);
                 trueSource = var7.parent;
@@ -357,12 +342,7 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var aSource: Entity = a.source;
-        var var52: Int;
-        if (aSource == null) {
-            var52 = this.dir;
-        } else {
-            var52 = ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var52: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var59: Int = (-var52 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var59) {
             this.onDirChange(var59);
@@ -370,19 +350,9 @@ class ExplosiveBarrel extends en.Interactive {
         this.dir = var59;
         var var12: Bool;
         if (this._level != null) {
-            var var19: LevelMap;
-            if (this._level == null) {
-                var19 = null;
-            } else {
-                var19 = this._level.map;
-            }
+            var var19: LevelMap = (this._level == null ? null : this._level.map);
             if (var19 != null) {
-                var var66: LevelMap;
-                if (this._level == null) {
-                    var66 = null;
-                } else {
-                    var66 = this._level.map;
-                }
+                var var66: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var70: Int;
@@ -393,12 +363,7 @@ class ExplosiveBarrel extends en.Interactive {
                 if (cx2 < 0 || cx2 >= var66.wid || var70 < 0 || var70 >= var66.hei || var66.collisions[cx2 + var70 * var66.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var21: LevelMap;
-                    if (this._level == null) {
-                        var21 = null;
-                    } else {
-                        var21 = this._level.map;
-                    }
+                    var var21: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var21.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -447,12 +412,7 @@ class ExplosiveBarrel extends en.Interactive {
                 var129 = true;
             } else {
                 if (a.carrier != null) {
-                    var var125: Entity;
-                    if (a.carrier != null) {
-                        var125 = a.carrier;
-                    } else {
-                        var125 = a.source;
-                    }
+                    var var125: Entity = (a.carrier != null ? a.carrier : a.source);
                     var129 = var125._team == this._level.teamHero;
                 } else {
                     var129 = false;
@@ -676,12 +636,7 @@ class ExplosiveBarrel extends en.Interactive {
         if (var57) {
             var shakeForce: Float = (touchedWall ? 0.8 : 0.4);
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
-            var var326: Null<Float>;
-            if (this.lessBright) {
-                var326 = 0.05;
-            } else {
-                var326 = 0.3;
-            }
+            var var326: Null<Float> = (this.lessBright ? 0.05 : 0.3);
             var var329: Null<Float> = 0.05;
             if (var329 == null) {
                 var329 = 0.1;
@@ -694,12 +649,7 @@ class ExplosiveBarrel extends en.Interactive {
             var var345: pr.Level = this._level;
             var var349: Float = this.cx + this.xr;
             var var361: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var var365: Null<Float>;
-            if (this.lessBright) {
-                var365 = 0.5;
-            } else {
-                var365 = 2.5;
-            }
+            var var365: Null<Float> = (this.lessBright ? 0.5 : 2.5);
             FlashLight.create(var345, var349 * 24.0, var361, 7625956, 600.0, var365, 1.5, null);
             this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.range * 24.0, 300543, 4871097, true, 0.3);
         }
@@ -737,18 +687,8 @@ class ExplosiveBarrel extends en.Interactive {
         super.bump(this.dir * this.forceX, -(isWall ? 0.5 : 1.0) * this.forceY, null);
         var fx2: Fx = this._level.fx;
         var var28: Float = this.cx + this.xr;
-        var var40: Float;
-        if (isWall) {
-            var40 = (this.cx + this.xr) * 24.0 - this.dir * this.radius;
-        } else {
-            var40 = (this.cy + this.yr) * 24.0;
-        }
-        var var15: Null<Int>;
-        if (isWall) {
-            var15 = this.dir;
-        } else {
-            var15 = null;
-        }
+        var var40: Float = (isWall ? (this.cx + this.xr) * 24.0 - this.dir * this.radius : (this.cy + this.yr) * 24.0);
+        var var15: Null<Int> = (isWall ? this.dir : null);
         fx2.wood(var28 * 24.0, var40, 3, var15);
         if (isWall && triggerDelay) {
             this.addDelayIfNeeded(super.getDiminishingFactor(61, 1, 5, null) * this.minTimeAfterWallBounce);

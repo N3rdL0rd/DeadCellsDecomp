@@ -954,18 +954,8 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function swapItems(shouldSwapWeapons: Bool): Void {
-        var itemLeft: tool.InventItem;
-        if (shouldSwapWeapons) {
-            itemLeft = this.getEquippedWeaponOn(0);
-        } else {
-            itemLeft = this.getActiveOn(0);
-        }
-        var itemRight: tool.InventItem;
-        if (shouldSwapWeapons) {
-            itemRight = this.getEquippedWeaponOn(1);
-        } else {
-            itemRight = this.getActiveOn(1);
-        }
+        var itemLeft: tool.InventItem = (shouldSwapWeapons ? this.getEquippedWeaponOn(0) : this.getActiveOn(0));
+        var itemRight: tool.InventItem = (shouldSwapWeapons ? this.getEquippedWeaponOn(1) : this.getActiveOn(1));
         if (itemLeft == null && itemRight == null) {
             return;
         }

@@ -22,22 +22,12 @@ class PrisonStart extends level.LevelStruct {
             super.createNode(null, "PrisonTube1", null, "start");
         } else {
             var userStory2: tool.StoryManager = this.user.story;
-            var var54: Null<Int>;
-            if (userStory2.counters.exists("kingKilled")) {
-                var54 = userStory2.counters.get("kingKilled");
-            } else {
-                var54 = 0;
-            }
+            var var54: Null<Int> = (userStory2.counters.exists("kingKilled") ? userStory2.counters.get("kingKilled") : 0);
             var var67: Bool;
             if (var54 != 1) {
                 var userStory: tool.StoryManager;
                 userStory = this.user.story;
-                var var63: Null<Int>;
-                if (userStory.counters.exists("kickedBackByBerserk")) {
-                    var63 = userStory.counters.get("kickedBackByBerserk");
-                } else {
-                    var63 = 0;
-                }
+                var var63: Null<Int> = (userStory.counters.exists("kickedBackByBerserk") ? userStory.counters.get("kickedBackByBerserk") : 0);
                 var67 = var63 == 1;
             } else {
                 var67 = true;
@@ -133,12 +123,7 @@ class PrisonStart extends level.LevelStruct {
         var var377: Bool;
         if (((Std.int(var357) & 1073741823) : Int) % 10007 / 10007.0 < 0.35) {
             var userStory3: tool.StoryManager = this.user.story;
-            var var373: Null<Int>;
-            if (userStory3.counters.exists("newGame")) {
-                var373 = userStory3.counters.get("newGame");
-            } else {
-                var373 = 0;
-            }
+            var var373: Null<Int> = (userStory3.counters.exists("newGame") ? userStory3.counters.get("newGame") : 0);
             var377 = cast(var373, Int) >= 2;
         } else {
             var377 = false;
@@ -152,12 +137,7 @@ class PrisonStart extends level.LevelStruct {
         }
         super.createNode(null, "GardenerCorridor", null, null).addBefore(null, "eGreenhouse");
         var userStory4: tool.StoryManager = this.user.story;
-        var var424: Null<Int>;
-        if (userStory4.counters.exists("greenhouseReached")) {
-            var424 = userStory4.counters.get("greenhouseReached");
-        } else {
-            var424 = 0;
-        }
+        var var424: Null<Int> = (userStory4.counters.exists("greenhouseReached") ? userStory4.counters.get("greenhouseReached") : 0);
         super.createNode(null, (var424 == 1 ? "GreenhouseEntranceOpen" : "GreenhouseEntrance"), null, "ghEntrance").addBefore(null, "eGreenhouse");
         if (this.nodes.exists("tube")) {
             return super.getId("tube");
@@ -180,12 +160,7 @@ class PrisonStart extends level.LevelStruct {
         skinningDoor.addGenData({ zDoorType: ZDoorType.Conditional }).addZChild(d, null);
         var trainingDoor: RoomNode = createNodePrisonHUB(null, "PZTraining", null, null).addAfter(skinningDoor, null);
         var userStory: tool.StoryManager = this.user.story;
-        var var63: Null<Int>;
-        if (userStory.counters.exists("BRUnlockPopUp")) {
-            var63 = userStory.counters.get("BRUnlockPopUp");
-        } else {
-            var63 = 0;
-        }
+        var var63: Null<Int> = (userStory.counters.exists("BRUnlockPopUp") ? userStory.counters.get("BRUnlockPopUp") : 0);
         if (var63 == 1 || pr.Game.ME != null && cast(pr.Game.ME.getBiomeVisitCount("Throne"), Int) > 0 || cast(pr.Game.ME.getBiomeVisitCount("QueenArena"), Int) > 0) {
             var bossRushDoor: RoomNode = createNodePrisonHUB(null, "PZBossRush", null, null).addAfter(trainingDoor, null);
             var bossRushEntrance: RoomNode = createNodePrisonHUB(null, "BossRushEntrance", null, null).addGenData({ zDoorType: ZDoorType.Conditional, specificBiome: "BossRushZone" });

@@ -85,21 +85,11 @@ class LightningRod extends Power {
             return;
         }
         item.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
-        var var6: Float;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-        if (get2 == null) {
-            var6 = 0.0;
-        } else {
-            var6 = get2.frames;
-        }
+        var var6: Float = (get2 == null ? 0.0 : get2.frames);
         return { i: Std.int(var6 / this.cd.baseFps), max: null };
     };
-        var var159: Bool;
-        if (runningPowers.length != 1) {
-            var159 = runningPowers.length >= 2 && !(runningPowers[0].first);
-        } else {
-            var159 = true;
-        }
+        var var159: Bool = (runningPowers.length != 1 ? runningPowers.length >= 2 && !(runningPowers[0].first) : true);
         this.first = var159;
         for (other in runningPowers) {
             if (other != this && other.nextPow == null) {
@@ -566,12 +556,7 @@ class LightningRod extends Power {
             var23 = new tool.FPoint(var167 * 24.0, var177 - cast(var14.props.height, Float) * 24.0);
             prevPoint = var23;
         }
-        var area: tool.Area;
-        if (this.first) {
-            area = null;
-        } else {
-            area = this.getAreaBetween(this.prevPow.rod, this.rod);
-        }
+        var area: tool.Area = (this.first ? null : this.getAreaBetween(this.prevPow.rod, this.rod));
         var owner2: Entity = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         var var216: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -699,12 +684,7 @@ class LightningRod extends Power {
                             if (var52 != String) {
                                 var279 = 0.0;
                             } else {
-                                var var385: String;
-                                if (propsPower == null) {
-                                    var385 = null;
-                                } else {
-                                    var385 = Std.string(propsPower);
-                                }
+                                var var385: String = (propsPower == null ? null : Std.string(propsPower));
                                 var20 = var385.substr(1, 999);
                                 var279 = cast(Std.parseInt("0x" + var20), Int);
                             }
@@ -731,12 +711,7 @@ class LightningRod extends Power {
                                     typeof3 = Type.typeof(var55[0]);
                                     var var59: Type.ValueType;
                                     var59 = Type.ValueType.TInt;
-                                    var var328: Float;
-                                    if (typeof3 == var59) {
-                                        var328 = Std.int((var12 > 0.0 ? var12 + 0.5 : (var12 < 0.0 ? var12 - 0.5 : 0.0)));
-                                    } else {
-                                        var328 = var12;
-                                    }
+                                    var var328: Float = (typeof3 == var59 ? Std.int((var12 > 0.0 ? var12 + 0.5 : (var12 < 0.0 ? var12 - 0.5 : 0.0))) : var12);
                                     var279 = var328;
                                 } else {
                                     var279 = var55[0];
@@ -923,12 +898,7 @@ class LightningRod extends Power {
                     if (!is2 && !Std.is(entity, en.active.EtheralDoorSocle)) {
                         var88 = false;
                     } else {
-                        var var509: LevelMap;
-                        if (rod15._level == null) {
-                            var509 = null;
-                        } else {
-                            var509 = rod15._level.map;
-                        }
+                        var var509: LevelMap = (rod15._level == null ? null : rod15._level.map);
                         var entityCx3: Int;
                         entityCx3 = entity.cx;
                         var entityCy3: Int;
@@ -999,12 +969,7 @@ class LightningRod extends Power {
                             var96 = var570;
                             var var97: Int;
                             var97 = var583;
-                            var var586: LevelMap;
-                            if (rod15._level == null) {
-                                var586 = null;
-                            } else {
-                                var586 = rod15._level.map;
-                            }
+                            var var586: LevelMap = (rod15._level == null ? null : rod15._level.map);
                             var var91: LevelMap;
                             var var624: Array<Int>;
                             var var625: Int;
@@ -1086,12 +1051,7 @@ class LightningRod extends Power {
                             }
                             var var105: Bool;
                             if (!var103) {
-                                var var672: LevelMap;
-                                if (rod15._level == null) {
-                                    var672 = null;
-                                } else {
-                                    var672 = rod15._level.map;
-                                }
+                                var var672: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                 var var674: Int;
                                 var674 = cast(null, Int);
                                 var wid6: Int;
@@ -1106,12 +1066,7 @@ class LightningRod extends Power {
                                     var var106: SpotFlags;
                                     var106 = var672.fastSpots[var677];
                                     if (var106 != null) {
-                                        var var684: Int;
-                                        if (var674 > 31) {
-                                            var684 = var106.high;
-                                        } else {
-                                            var684 = var106.low;
-                                        }
+                                        var var684: Int = (var674 > 31 ? var106.high : var106.low);
                                         var105 = var684 & 1 << var674 != 0;
                                     } else {
                                         var105 = false;
@@ -1122,12 +1077,7 @@ class LightningRod extends Power {
                             }
                             var var800: Bool;
                             if (var105) {
-                                var var690: LevelMap;
-                                if (rod15._level == null) {
-                                    var690 = null;
-                                } else {
-                                    var690 = rod15._level.map;
-                                }
+                                var var690: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                 var var101: LevelMap;
                                 var var731: Array<Int>;
                                 var var732: Int;
@@ -1209,12 +1159,7 @@ class LightningRod extends Power {
                                 }
                                 var var108: Bool;
                                 if (!var107) {
-                                    var var781: LevelMap;
-                                    if (rod15._level == null) {
-                                        var781 = null;
-                                    } else {
-                                        var781 = rod15._level.map;
-                                    }
+                                    var var781: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                     var var783: Int;
                                     var783 = cast(null, Int);
                                     var wid9: Int;
@@ -1229,12 +1174,7 @@ class LightningRod extends Power {
                                         var var791: SpotFlags;
                                         var791 = var781.fastSpots[var786];
                                         if (var791 != null) {
-                                            var var795: Int;
-                                            if (var783 > 31) {
-                                                var795 = var791.high;
-                                            } else {
-                                                var795 = var791.low;
-                                            }
+                                            var var795: Int = (var783 > 31 ? var791.high : var791.low);
                                             var108 = var795 & 1 << var783 != 0;
                                         } else {
                                             var108 = false;
@@ -1294,12 +1234,7 @@ class LightningRod extends Power {
                                     var var115: Int;
                                     var115 = var96 + 1;
                                     for (var821 in var584...var115) {
-                                        var var823: LevelMap;
-                                        if (rod15._level == null) {
-                                            var823 = null;
-                                        } else {
-                                            var823 = rod15._level.map;
-                                        }
+                                        var var823: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                         var var856: LevelMap;
                                         var var862: Array<Int>;
                                         var var863: Int;
@@ -1381,12 +1316,7 @@ class LightningRod extends Power {
                                         }
                                         var var123: Bool;
                                         if (!var121) {
-                                            var var910: LevelMap;
-                                            if (rod15._level == null) {
-                                                var910 = null;
-                                            } else {
-                                                var910 = rod15._level.map;
-                                            }
+                                            var var910: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                             var var912: Int;
                                             var912 = cast(null, Int);
                                             var wid11: Int;
@@ -1401,12 +1331,7 @@ class LightningRod extends Power {
                                                 var var920: SpotFlags;
                                                 var920 = var910.fastSpots[var915];
                                                 if (var920 != null) {
-                                                    var var924: Int;
-                                                    if (var912 > 31) {
-                                                        var924 = var920.high;
-                                                    } else {
-                                                        var924 = var920.low;
-                                                    }
+                                                    var var924: Int = (var912 > 31 ? var920.high : var920.low);
                                                     var123 = var924 & 1 << var912 != 0;
                                                 } else {
                                                     var123 = false;
@@ -1431,12 +1356,7 @@ class LightningRod extends Power {
                                     var var936: Int;
                                     var936 = var96 + 1;
                                     for (var937 in var584...var936) {
-                                        var var939: LevelMap;
-                                        if (rod15._level == null) {
-                                            var939 = null;
-                                        } else {
-                                            var939 = rod15._level.map;
-                                        }
+                                        var var939: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                         var var975: LevelMap;
                                         var var981: Array<Int>;
                                         var var982: Int;
@@ -1518,12 +1438,7 @@ class LightningRod extends Power {
                                         }
                                         var var1040: Bool;
                                         if (!var1030) {
-                                            var var1032: LevelMap;
-                                            if (rod15._level == null) {
-                                                var1032 = null;
-                                            } else {
-                                                var1032 = rod15._level.map;
-                                            }
+                                            var var1032: LevelMap = (rod15._level == null ? null : rod15._level.map);
                                             var var1034: Int;
                                             var1034 = cast(null, Int);
                                             var wid14: Int;
@@ -1538,12 +1453,7 @@ class LightningRod extends Power {
                                                 var var1043: SpotFlags;
                                                 var1043 = var1032.fastSpots[var1037];
                                                 if (var1043 != null) {
-                                                    var var1047: Int;
-                                                    if (var1034 > 31) {
-                                                        var1047 = var1043.high;
-                                                    } else {
-                                                        var1047 = var1043.low;
-                                                    }
+                                                    var var1047: Int = (var1034 > 31 ? var1043.high : var1043.low);
                                                     var1040 = var1047 & 1 << var1034 != 0;
                                                 } else {
                                                     var1040 = false;
@@ -1576,12 +1486,7 @@ class LightningRod extends Power {
                             var1059 = var570;
                             var var1060: Int;
                             var1060 = var583;
-                            var var124: ((Int, Int) -> Bool);
-                            if (false) {
-                                var124 = rod15.isPositionEmptyWithoutOneWay;
-                            } else {
-                                var124 = rod15.isPositionEmpty;
-                            }
+                            var var124: ((Int, Int) -> Bool) = (false ? rod15.isPositionEmptyWithoutOneWay : rod15.isPositionEmpty);
                             if (var124(var548, var561) && var124(var570, var583)) {
                                 var var1064: Int;
                                 var1064 = var583 - var561;
@@ -2417,12 +2322,7 @@ class LightningRod extends Power {
                                     if (var1784 != String) {
                                         var1776 = 0.0;
                                     } else {
-                                        var var1905: String;
-                                        if (propsPower2 == null) {
-                                            var1905 = null;
-                                        } else {
-                                            var1905 = Std.string(propsPower2);
-                                        }
+                                        var var1905: String = (propsPower2 == null ? null : Std.string(propsPower2));
                                         var20 = var1905.substr(1, 999);
                                         var1776 = cast(Std.parseInt("0x" + var20), Int);
                                     }
@@ -2450,12 +2350,7 @@ class LightningRod extends Power {
                                             typeof5 = Type.typeof(var1788[0]);
                                             var var1837: Type.ValueType;
                                             var1837 = Type.ValueType.TInt;
-                                            var var1844: Float;
-                                            if (typeof5 == var1837) {
-                                                var1844 = Std.int((var1828 > 0.0 ? var1828 + 0.5 : (var1828 < 0.0 ? var1828 - 0.5 : 0.0)));
-                                            } else {
-                                                var1844 = var1828;
-                                            }
+                                            var var1844: Float = (typeof5 == var1837 ? Std.int((var1828 > 0.0 ? var1828 + 0.5 : (var1828 < 0.0 ? var1828 - 0.5 : 0.0))) : var1828);
                                             var1776 = var1844;
                                         } else {
                                             var1776 = var1788[0];
@@ -2898,12 +2793,7 @@ class LightningRod extends Power {
             if (!Std.is(area, en.inter.Door) && !Std.is(area, en.active.EtheralDoorSocle)) {
                 var25 = false;
             } else {
-                var var22: LevelMap;
-                if (rod3._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = rod3._level.map;
-                }
+                var var22: LevelMap = (rod3._level == null ? null : rod3._level.map);
                 var areaCx: Int;
                 areaCx = area.cx;
                 var areaCy: Int;
@@ -2931,12 +2821,7 @@ class LightningRod extends Power {
                     var36 = var154;
                     var var37: Int;
                     var37 = var167;
-                    var var170: LevelMap;
-                    if (rod3._level == null) {
-                        var170 = null;
-                    } else {
-                        var170 = rod3._level.map;
-                    }
+                    var var170: LevelMap = (rod3._level == null ? null : rod3._level.map);
                     var var28: LevelMap;
                     var var43: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
@@ -2992,12 +2877,7 @@ class LightningRod extends Power {
                     }
                     var var46: Bool;
                     if (!var43) {
-                        var var256: LevelMap;
-                        if (rod3._level == null) {
-                            var256 = null;
-                        } else {
-                            var256 = rod3._level.map;
-                        }
+                        var var256: LevelMap = (rod3._level == null ? null : rod3._level.map);
                         var var258: Int;
                         var258 = cast(null, Int);
                         var var261: Int;
@@ -3008,12 +2888,7 @@ class LightningRod extends Power {
                             var var47: SpotFlags;
                             var47 = var256.fastSpots[var261];
                             if (var47 != null) {
-                                var var266: Int;
-                                if (var258 > 31) {
-                                    var266 = var47.high;
-                                } else {
-                                    var266 = var47.low;
-                                }
+                                var var266: Int = (var258 > 31 ? var47.high : var47.low);
                                 var46 = var266 & 1 << var258 != 0;
                             } else {
                                 var46 = false;
@@ -3024,12 +2899,7 @@ class LightningRod extends Power {
                     }
                     var var382: Bool;
                     if (var46) {
-                        var var272: LevelMap;
-                        if (rod3._level == null) {
-                            var272 = null;
-                        } else {
-                            var272 = rod3._level.map;
-                        }
+                        var var272: LevelMap = (rod3._level == null ? null : rod3._level.map);
                         var var41: LevelMap;
                         var var50: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
@@ -3085,12 +2955,7 @@ class LightningRod extends Power {
                         }
                         var var51: Bool;
                         if (!var50) {
-                            var var363: LevelMap;
-                            if (rod3._level == null) {
-                                var363 = null;
-                            } else {
-                                var363 = rod3._level.map;
-                            }
+                            var var363: LevelMap = (rod3._level == null ? null : rod3._level.map);
                             var var365: Int;
                             var365 = cast(null, Int);
                             var var368: Int;
@@ -3101,12 +2966,7 @@ class LightningRod extends Power {
                                 var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
                                 if (var373 != null) {
-                                    var var377: Int;
-                                    if (var365 > 31) {
-                                        var377 = var373.high;
-                                    } else {
-                                        var377 = var373.low;
-                                    }
+                                    var var377: Int = (var365 > 31 ? var373.high : var373.low);
                                     var51 = var377 & 1 << var365 != 0;
                                 } else {
                                     var51 = false;
@@ -3166,12 +3026,7 @@ class LightningRod extends Power {
                             var var58: Int;
                             var58 = var36 + 1;
                             for (var403 in var168...var58) {
-                                var var405: LevelMap;
-                                if (rod3._level == null) {
-                                    var405 = null;
-                                } else {
-                                    var405 = rod3._level.map;
-                                }
+                                var var405: LevelMap = (rod3._level == null ? null : rod3._level.map);
                                 var var438: LevelMap;
                                 var var444: Array<Int>;
                                 var var445: Int;
@@ -3253,12 +3108,7 @@ class LightningRod extends Power {
                                 }
                                 var var66: Bool;
                                 if (!var64) {
-                                    var var492: LevelMap;
-                                    if (rod3._level == null) {
-                                        var492 = null;
-                                    } else {
-                                        var492 = rod3._level.map;
-                                    }
+                                    var var492: LevelMap = (rod3._level == null ? null : rod3._level.map);
                                     var var494: Int;
                                     var494 = cast(null, Int);
                                     var wid4: Int;
@@ -3273,12 +3123,7 @@ class LightningRod extends Power {
                                         var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
                                         if (var502 != null) {
-                                            var var506: Int;
-                                            if (var494 > 31) {
-                                                var506 = var502.high;
-                                            } else {
-                                                var506 = var502.low;
-                                            }
+                                            var var506: Int = (var494 > 31 ? var502.high : var502.low);
                                             var66 = var506 & 1 << var494 != 0;
                                         } else {
                                             var66 = false;
@@ -3303,12 +3148,7 @@ class LightningRod extends Power {
                             var var518: Int;
                             var518 = var36 + 1;
                             for (var519 in var168...var518) {
-                                var var521: LevelMap;
-                                if (rod3._level == null) {
-                                    var521 = null;
-                                } else {
-                                    var521 = rod3._level.map;
-                                }
+                                var var521: LevelMap = (rod3._level == null ? null : rod3._level.map);
                                 var var557: LevelMap;
                                 var var563: Array<Int>;
                                 var var564: Int;
@@ -3390,12 +3230,7 @@ class LightningRod extends Power {
                                 }
                                 var var622: Bool;
                                 if (!var612) {
-                                    var var614: LevelMap;
-                                    if (rod3._level == null) {
-                                        var614 = null;
-                                    } else {
-                                        var614 = rod3._level.map;
-                                    }
+                                    var var614: LevelMap = (rod3._level == null ? null : rod3._level.map);
                                     var var616: Int;
                                     var616 = cast(null, Int);
                                     var wid7: Int;
@@ -3410,12 +3245,7 @@ class LightningRod extends Power {
                                         var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
                                         if (var625 != null) {
-                                            var var629: Int;
-                                            if (var616 > 31) {
-                                                var629 = var625.high;
-                                            } else {
-                                                var629 = var625.low;
-                                            }
+                                            var var629: Int = (var616 > 31 ? var625.high : var625.low);
                                             var622 = var629 & 1 << var616 != 0;
                                         } else {
                                             var622 = false;
@@ -3448,12 +3278,7 @@ class LightningRod extends Power {
                     var641 = var154;
                     var var642: Int;
                     var642 = var167;
-                    var var67: ((Int, Int) -> Bool);
-                    if (false) {
-                        var67 = rod3.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var67 = rod3.isPositionEmpty;
-                    }
+                    var var67: ((Int, Int) -> Bool) = (false ? rod3.isPositionEmptyWithoutOneWay : rod3.isPositionEmpty);
                     if (var67(var132, var145) && var67(var154, var167)) {
                         var var646: Int;
                         var646 = var167 - var145;

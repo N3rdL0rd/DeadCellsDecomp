@@ -211,12 +211,7 @@ class TriggerTorch extends en.Deco {
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
-                var var21: LevelMap;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
+                var var21: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = gameHero2.cx;
                 var cy2: Int;
@@ -243,12 +238,7 @@ class TriggerTorch extends en.Deco {
                     var34 = var156;
                     var var35: Int;
                     var35 = var169;
-                    var var172: LevelMap;
-                    if (this._level == null) {
-                        var172 = null;
-                    } else {
-                        var172 = this._level.map;
-                    }
+                    var var172: LevelMap = (this._level == null ? null : this._level.map);
                     var var26: LevelMap;
                     var var41: Bool;
                     if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
@@ -304,12 +294,7 @@ class TriggerTorch extends en.Deco {
                     }
                     var var44: Bool;
                     if (!var41) {
-                        var var258: LevelMap;
-                        if (this._level == null) {
-                            var258 = null;
-                        } else {
-                            var258 = this._level.map;
-                        }
+                        var var258: LevelMap = (this._level == null ? null : this._level.map);
                         var var260: Int;
                         var260 = cast(null, Int);
                         var var263: Int;
@@ -320,12 +305,7 @@ class TriggerTorch extends en.Deco {
                             var var45: SpotFlags;
                             var45 = var258.fastSpots[var263];
                             if (var45 != null) {
-                                var var268: Int;
-                                if (var260 > 31) {
-                                    var268 = var45.high;
-                                } else {
-                                    var268 = var45.low;
-                                }
+                                var var268: Int = (var260 > 31 ? var45.high : var45.low);
                                 var44 = var268 & 1 << var260 != 0;
                             } else {
                                 var44 = false;
@@ -336,12 +316,7 @@ class TriggerTorch extends en.Deco {
                     }
                     var var384: Bool;
                     if (var44) {
-                        var var274: LevelMap;
-                        if (this._level == null) {
-                            var274 = null;
-                        } else {
-                            var274 = this._level.map;
-                        }
+                        var var274: LevelMap = (this._level == null ? null : this._level.map);
                         var var39: LevelMap;
                         var var48: Bool;
                         if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
@@ -397,12 +372,7 @@ class TriggerTorch extends en.Deco {
                         }
                         var var49: Bool;
                         if (!var48) {
-                            var var365: LevelMap;
-                            if (this._level == null) {
-                                var365 = null;
-                            } else {
-                                var365 = this._level.map;
-                            }
+                            var var365: LevelMap = (this._level == null ? null : this._level.map);
                             var var367: Int;
                             var367 = cast(null, Int);
                             var var370: Int;
@@ -413,12 +383,7 @@ class TriggerTorch extends en.Deco {
                                 var var375: SpotFlags;
                                 var375 = var365.fastSpots[var370];
                                 if (var375 != null) {
-                                    var var379: Int;
-                                    if (var367 > 31) {
-                                        var379 = var375.high;
-                                    } else {
-                                        var379 = var375.low;
-                                    }
+                                    var var379: Int = (var367 > 31 ? var375.high : var375.low);
                                     var49 = var379 & 1 << var367 != 0;
                                 } else {
                                     var49 = false;
@@ -478,12 +443,7 @@ class TriggerTorch extends en.Deco {
                             var var56: Int;
                             var56 = var34 + 1;
                             for (var405 in var170...var56) {
-                                var var407: LevelMap;
-                                if (this._level == null) {
-                                    var407 = null;
-                                } else {
-                                    var407 = this._level.map;
-                                }
+                                var var407: LevelMap = (this._level == null ? null : this._level.map);
                                 var var440: LevelMap;
                                 var var62: Bool;
                                 if (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) {
@@ -553,12 +513,7 @@ class TriggerTorch extends en.Deco {
                                 }
                                 var var64: Bool;
                                 if (!var62) {
-                                    var var494: LevelMap;
-                                    if (this._level == null) {
-                                        var494 = null;
-                                    } else {
-                                        var494 = this._level.map;
-                                    }
+                                    var var494: LevelMap = (this._level == null ? null : this._level.map);
                                     var var496: Int;
                                     var496 = cast(null, Int);
                                     var wid4: Int;
@@ -571,12 +526,7 @@ class TriggerTorch extends en.Deco {
                                         var var504: SpotFlags;
                                         var504 = var494.fastSpots[var499];
                                         if (var504 != null) {
-                                            var var508: Int;
-                                            if (var496 > 31) {
-                                                var508 = var504.high;
-                                            } else {
-                                                var508 = var504.low;
-                                            }
+                                            var var508: Int = (var496 > 31 ? var504.high : var504.low);
                                             var64 = var508 & 1 << var496 != 0;
                                         } else {
                                             var64 = false;
@@ -601,12 +551,7 @@ class TriggerTorch extends en.Deco {
                             var var520: Int;
                             var520 = var34 + 1;
                             for (var521 in var170...var520) {
-                                var var523: LevelMap;
-                                if (this._level == null) {
-                                    var523 = null;
-                                } else {
-                                    var523 = this._level.map;
-                                }
+                                var var523: LevelMap = (this._level == null ? null : this._level.map);
                                 var var559: LevelMap;
                                 var var614: Bool;
                                 if (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) {
@@ -676,12 +621,7 @@ class TriggerTorch extends en.Deco {
                                 }
                                 var var624: Bool;
                                 if (!var614) {
-                                    var var616: LevelMap;
-                                    if (this._level == null) {
-                                        var616 = null;
-                                    } else {
-                                        var616 = this._level.map;
-                                    }
+                                    var var616: LevelMap = (this._level == null ? null : this._level.map);
                                     var var618: Int;
                                     var618 = cast(null, Int);
                                     var wid7: Int;
@@ -694,12 +634,7 @@ class TriggerTorch extends en.Deco {
                                         var var627: SpotFlags;
                                         var627 = var616.fastSpots[var621];
                                         if (var627 != null) {
-                                            var var631: Int;
-                                            if (var618 > 31) {
-                                                var631 = var627.high;
-                                            } else {
-                                                var631 = var627.low;
-                                            }
+                                            var var631: Int = (var618 > 31 ? var627.high : var627.low);
                                             var624 = var631 & 1 << var618 != 0;
                                         } else {
                                             var624 = false;
@@ -732,12 +667,7 @@ class TriggerTorch extends en.Deco {
                     var643 = var156;
                     var var644: Int;
                     var644 = var169;
-                    var var65: ((Int, Int) -> Bool);
-                    if (false) {
-                        var65 = this.isPositionEmptyWithoutOneWay;
-                    } else {
-                        var65 = this.isPositionEmpty;
-                    }
+                    var var65: ((Int, Int) -> Bool) = (false ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
                     if (var65(var134, var147) && var65(var156, var169)) {
                         var var648: Int;
                         var648 = var169 - var147;

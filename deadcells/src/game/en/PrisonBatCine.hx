@@ -22,12 +22,7 @@ class PrisonBatCine extends Entity {
         }
         this.dir = var8;
         this.big = big;
-        var var26: Float;
-        if (big) {
-            var26 = 9.0;
-        } else {
-            var26 = 0.7 + Math.random() * 0.7;
-        }
+        var var26: Float = (big ? 9.0 : 0.7 + Math.random() * 0.7);
         this.speed = var26;
         this.isAlwaysUpdated = true;
         var cd2: tool.Cooldown = this.cd;
@@ -40,12 +35,7 @@ class PrisonBatCine extends Entity {
         var assetsFx: SpriteLib = Assets.fx;
         var var6: Null<Float> = 0.5;
         var var8: Null<Float> = cast 1;
-        var var9: Null<Int>;
-        if (this.big) {
-            var9 = Const.DP_FOREGROUND_FX;
-        } else {
-            var9 = Const.DP_FOREGROUND;
-        }
+        var var9: Null<Int> = (this.big ? Const.DP_FOREGROUND_FX : Const.DP_FOREGROUND);
         super.initSprite(assetsFx, "batDooku", var6, var8, var9, false, null, null);
         this.spr.get_anim().registerStateAnim("batDooku", 0, 0.5, () -> true, true, null);
         this.sprScaleX = this.sprScaleY = this.speed;
@@ -67,12 +57,7 @@ class PrisonBatCine extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var var2: Float;
-        if (this.big) {
-            var2 = 2.3;
-        } else {
-            var2 = this.dir * this.speed * 0.7;
-        }
+        var var2: Float = (this.big ? 2.3 : this.dir * this.speed * 0.7);
         this.dx = var2;
     }
 
@@ -96,12 +81,7 @@ class PrisonBatCine extends Entity {
         }
         if (var48) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var53: Int;
-            if (e == null) {
-                var53 = gameHero.dir;
-            } else {
-                var53 = ((e.cx + e.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
-            }
+            var var53: Int = (e == null ? gameHero.dir : ((e.cx + e.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1));
             e.bump(var53 * 0.11, 0.0, null);
             e.setAffectS(8, 1.5);
         }

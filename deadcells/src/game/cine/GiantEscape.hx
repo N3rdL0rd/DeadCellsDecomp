@@ -50,12 +50,7 @@ class GiantEscape extends GameCinematic {
         if (hero4._level == null) {
             var23 = null;
         } else {
-            var var25: LevelMap;
-            if (hero4._level == null) {
-                var25 = null;
-            } else {
-                var25 = hero4._level.map;
-            }
+            var var25: LevelMap = (hero4._level == null ? null : hero4._level.map);
             var23 = var25.getRoomAt(hero4.cx, hero4.cy);
         }
         var m: Marker = var23.getMarker("CustomSpot", "diveZone");
@@ -65,12 +60,7 @@ class GiantEscape extends GameCinematic {
         if (hero2._level == null) {
             var56 = null;
         } else {
-            var var58: LevelMap;
-            if (hero2._level == null) {
-                var58 = null;
-            } else {
-                var58 = hero2._level.map;
-            }
+            var var58: LevelMap = (hero2._level == null ? null : hero2._level.map);
             var56 = var58.getRoomAt(hero2.cx, hero2.cy);
         }
         var var67: Float = (var56.x + m.cx) * 24;
@@ -79,12 +69,7 @@ class GiantEscape extends GameCinematic {
         if (hero3._level == null) {
             var69 = null;
         } else {
-            var var71: LevelMap;
-            if (hero3._level == null) {
-                var71 = null;
-            } else {
-                var71 = hero3._level.map;
-            }
+            var var71: LevelMap = (hero3._level == null ? null : hero3._level.map);
             var69 = var71.getRoomAt(hero3.cx, hero3.cy);
         }
         var var31: Float = (var69.y + m.cy) * 24;
@@ -116,15 +101,10 @@ class GiantEscape extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
     }, 0, null);
         this.cm.__add(function() {
-        var var4: (Void -> Float);
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var var3: (Void -> Dynamic) = () -> this.head.y;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
+        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0Head: HSprite = this.head;
         arg0Head.posChanged = true;
@@ -202,19 +182,9 @@ class GiantEscape extends GameCinematic {
             var var72: Float = this.head.x - wid * 0.5;
             var var75: Float = this.diveZone.yMax + 8.0;
             var var76: Float = wid;
-            var var85: Null<Int>;
-            if (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null) {
-                var85 = this.hero._level.map.biome.lavaSurface;
-            } else {
-                var85 = 16567075;
-            }
+            var var85: Null<Int> = (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaSurface : 16567075);
             var var90: Int = cast(var85, Int);
-            var var103: Null<Int>;
-            if (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null) {
-                var103 = this.hero._level.map.biome.lavaBg;
-            } else {
-                var103 = 9115141;
-            }
+            var var103: Null<Int> = (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaBg : 9115141);
             curLevelFx.lavaDive(var72, var75, var76, var90, cast(var103, Int));
         }
     }

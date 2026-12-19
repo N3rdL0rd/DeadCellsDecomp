@@ -94,18 +94,8 @@ class Pan extends tool.Cooldown.Weapon {
             var fx2: Fx = this.owner._level.fx;
             var owner4: en.Hero = this.owner;
             var propsHitFx: String = super.get_curSkillInf().props.hitFx;
-            var var35: Null<Int>;
-            if (!this.oneCrit) {
-                var35 = super.get_curSkillInf().props.color;
-            } else {
-                var35 = null;
-            }
-            var var36: Null<Int>;
-            if (!this.oneCrit) {
-                var36 = super.get_curSkillInf().props.color2;
-            } else {
-                var36 = null;
-            }
+            var var35: Null<Int> = (!this.oneCrit ? super.get_curSkillInf().props.color : null);
+            var var36: Null<Int> = (!this.oneCrit ? super.get_curSkillInf().props.color2 : null);
             fx2.playWeaponFx(owner4, propsHitFx, 1.0, null, var35, var36);
         }
         return anyHit;

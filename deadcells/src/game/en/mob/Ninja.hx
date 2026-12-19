@@ -578,12 +578,7 @@ class Ninja extends en.Mob {
         if (var18) {
             var aSource4: Entity = a.source;
             var aSource: Entity = a.source;
-            var var75: Int;
-            if (aSource == null) {
-                var75 = this.dir;
-            } else {
-                var75 = ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var75: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var89: Float;
             if (aSource4.get_pf() == null) {
                 var89 = 0.0;
@@ -615,19 +610,9 @@ class Ninja extends en.Mob {
     public override function behaviourAi(): Void {
         var var20: Bool;
         if (this._level != null) {
-            var var4: LevelMap;
-            if (this._level == null) {
-                var4 = null;
-            } else {
-                var4 = this._level.map;
-            }
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
             if (var4 != null) {
-                var var70: LevelMap;
-                if (this._level == null) {
-                    var70 = null;
-                } else {
-                    var70 = this._level.map;
-                }
+                var var70: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
                 var var72: Int;
@@ -638,12 +623,7 @@ class Ninja extends en.Mob {
                 if (cx2 < 0 || cx2 >= var70.wid || var72 < 0 || var72 >= var70.hei || var70.collisions[cx2 + var72 * var70.wid] & 1 != 0) {
                     var yr2: Float;
                     yr2 = this.yr;
-                    var var10: LevelMap;
-                    if (this._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = this._level.map;
-                    }
+                    var var10: LevelMap = (this._level == null ? null : this._level.map);
                     var groundYr: Float;
                     groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
@@ -815,12 +795,7 @@ class Ninja extends en.Mob {
                             aTarget7 = this.aTarget;
                             var aTarget3: Entity;
                             aTarget3 = this.aTarget;
-                            var var387: Int;
-                            if (aTarget3 == null) {
-                                var387 = this.dir;
-                            } else {
-                                var387 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
+                            var var387: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             var var402: Float;
                             if (aTarget7.get_pf() == null) {
                                 var402 = 0.0;
@@ -876,18 +851,8 @@ class Ninja extends en.Mob {
                                         aTarget8 = this.aTarget;
                                         var aTarget9: Entity;
                                         aTarget9 = this.aTarget;
-                                        var var474: Int;
-                                        if (aTarget8 == null) {
-                                            var474 = e.dir;
-                                        } else {
-                                            var474 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
-                                        }
-                                        var var487: Int;
-                                        if (aTarget9 == null) {
-                                            var487 = this.dir;
-                                        } else {
-                                            var487 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                        }
+                                        var var474: Int = (aTarget8 == null ? e.dir : ((aTarget8.cx + aTarget8.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                                        var var487: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                                         var61 = var474 == var487;
                                     } else {
                                         var61 = false;
@@ -930,12 +895,7 @@ class Ninja extends en.Mob {
                         aTarget11 = this.aTarget;
                         var dir2: Int;
                         dir2 = this.dir;
-                        var var547: Int;
-                        if (aTarget11 == null) {
-                            var547 = this.dir;
-                        } else {
-                            var547 = ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var547: Int = (aTarget11 == null ? this.dir : ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var560 = dir2 == var547;
                     } else {
                         var560 = false;
@@ -943,12 +903,7 @@ class Ninja extends en.Mob {
                     if (var560) {
                         var aTarget12: Entity;
                         aTarget12 = this.aTarget;
-                        var var562: Int;
-                        if (aTarget12 == null) {
-                            var562 = this.dir;
-                        } else {
-                            var562 = ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var562: Int = (aTarget12 == null ? this.dir : ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var577: Float;
                         if (super.get_pf() == null) {
                             var577 = 0.0;
@@ -1075,12 +1030,7 @@ class Ninja extends en.Mob {
                     } else {
                         var aTarget14: Entity;
                         aTarget14 = this.aTarget;
-                        var var763: Int;
-                        if (aTarget14 == null) {
-                            var763 = this.dir;
-                        } else {
-                            var763 = ((aTarget14.cx + aTarget14.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
+                        var var763: Int = (aTarget14 == null ? this.dir : ((aTarget14.cx + aTarget14.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         var var778: Float;
                         if (super.get_pf() == null) {
                             var778 = 0.0;
@@ -1109,18 +1059,8 @@ class Ninja extends en.Mob {
                             pf5 = super.get_pf();
                             var aTarget15: Entity;
                             aTarget15 = this.aTarget;
-                            var var810: Int;
-                            if (aTarget15 == null) {
-                                var810 = this.dir;
-                            } else {
-                                var810 = ((aTarget15.cx + aTarget15.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                            }
-                            var var824: Int;
-                            if (var810 == -1) {
-                                var824 = pf5.left;
-                            } else {
-                                var824 = pf5.left + pf5.wid - 1;
-                            }
+                            var var810: Int = (aTarget15 == null ? this.dir : ((aTarget15.cx + aTarget15.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            var var824: Int = (var810 == -1 ? pf5.left : pf5.left + pf5.wid - 1);
                             var pf6: Platform;
                             pf6 = super.get_pf();
                             move2.goto(var824, pf6.walkY);

@@ -1198,12 +1198,7 @@ class Lang {
     }
 
     public static function set(l: String, forceReload: Bool = false): Void {
-        var fontUsed: String;
-        if (Main.ME != null) {
-            fontUsed = Main.ME.options.font;
-        } else {
-            fontUsed = "classic";
-        }
+        var fontUsed: String = (Main.ME != null ? Main.ME.options.font : "classic");
         var id: String = Lang.getId(l);
         if (id == null) {
             id = "en";
@@ -1717,12 +1712,7 @@ class Lang {
 
     public static function sanitize(): Void {
         var var1: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = cast Lang.LANGS;
-        var var4: ((Dynamic, Dynamic) -> Int);
-        if (__anon_8314 == null) {
-            var4 = null;
-        } else {
-            var4 = __anon_8314;
-        }
+        var var4: ((Dynamic, Dynamic) -> Int) = (__anon_8314 == null ? null : __anon_8314);
         var1.sort(var4);
     }
 

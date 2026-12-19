@@ -111,27 +111,12 @@ class BouncingStoneBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
-            var var16: LibGroup;
-            if (groupName2 == null) {
-                var16 = lib3.currentGroup;
-            } else {
-                var16 = lib3.groups.get(groupName2);
-            }
+            var var16: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
-            var var58: LibGroup;
-            if (groupName3 == null) {
-                var58 = lib2.currentGroup;
-            } else {
-                var58 = lib2.groups.get(groupName3);
-            }
-            var var21: FrameData;
-            if (var58 == null) {
-                var21 = null;
-            } else {
-                var21 = var58.frames[0];
-            }
+            var var58: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var21: FrameData = (var58 == null ? null : var58.frames[0]);
             spr2.frameData = var21;
             if (spr2.frameData == null) {
                 throw 'Unknown frame: ${spr2.groupName}(${0})';
@@ -387,12 +372,7 @@ class BouncingStoneBullet extends en.Bullet {
         var fx2: Fx = this._level.fx;
         var var57: Float = (this.cx + 1) * 24;
         var var66: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var68: Float;
-        if (wDir == 1) {
-            var68 = Math.PI;
-        } else {
-            var68 = 0.0;
-        }
+        var var68: Float = (wDir == 1 ? Math.PI : 0.0);
         fx2.bulletHit(var57, var66, var68, this.mainColor, this.hitLightIntensity * 0.5);
         var var77: Int;
         if (wDir == -1) {
@@ -403,12 +383,7 @@ class BouncingStoneBullet extends en.Bullet {
             var77 = -(dy3 > 0.0 ? 1 : (dy3 < 0.0 ? -1 : 0));
         }
         var part: HParticle = this.playCollisionAnim(this.cx + (wDir == -1 ? 1 : 0), this.cy, var77);
-        var var90: Float;
-        if (wDir == -1) {
-            var90 = Math.PI * 2.5;
-        } else {
-            var90 = -Math.PI / 2.0;
-        }
+        var var90: Float = (wDir == -1 ? Math.PI * 2.5 : -Math.PI / 2.0);
         part.rotation = var90;
         this.onCollision();
     }
@@ -437,18 +412,8 @@ class BouncingStoneBullet extends en.Bullet {
         this.cy += 1;
         this.yr = 1.0;
         this.dy *= -1.0;
-        var var52: Float;
-        if (this.spr != null) {
-            var52 = this.spr.x;
-        } else {
-            var52 = (this.cx + this.xr) * 24.0;
-        }
-        var var60: Float;
-        if (this.spr != null) {
-            var60 = this.spr.y;
-        } else {
-            var60 = (this.cy + this.yr) * 24.0;
-        }
+        var var52: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var var60: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         super.setPosPixel(var52, var60);
         this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.PI * 1.5, this.mainColor, this.hitLightIntensity * 0.5);
         var part: HParticle = this.playCollisionAnim(this.cx + (this.dir == 1 ? 0 : 1), this.cy + 1, -this.dir);
@@ -475,18 +440,8 @@ class BouncingStoneBullet extends en.Bullet {
         }
         var lAudio2: LevelAudio = this._level.lAudio;
         var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound) : hxd.res.Sound);
-        var var56: Float;
-        if (this.spr != null) {
-            var56 = this.spr.x;
-        } else {
-            var56 = (this.cx + this.xr) * 24.0;
-        }
-        var var64: Float;
-        if (this.spr != null) {
-            var64 = this.spr.y;
-        } else {
-            var64 = (this.cy + this.yr) * 24.0;
-        }
+        var var56: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var var64: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         lAudio2.playEventAt(loadCache2, var56, var64, null, null, null);
         this.accelerate();
     }

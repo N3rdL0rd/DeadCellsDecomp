@@ -29,12 +29,7 @@ class MagicBow extends tool.weap.BaseBow {
         var i: Int = 0;
         var hitEntityIds2: Array<Int> = this.hitEntityIds;
         (cast hitEntityIds2.splice(0, hitEntityIds2.length) : Array<Int>);
-        var arrowsToShoot: Float;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            arrowsToShoot = arrowCount;
-        } else {
-            arrowsToShoot = Math.min(arrowCount, this.item.ammo);
-        }
+        var arrowsToShoot: Float = (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo ? arrowCount : Math.min(arrowCount, this.item.ammo));
         while (i < arrowsToShoot) {
             if (!super.consumeAmmo()) {
                 break;
@@ -87,27 +82,12 @@ class MagicBow extends tool.weap.BaseBow {
             if (!bulletSpr.destroyed && bulletSpr.lib != null && bulletSpr.groupName != null) {
                 var lib3: SpriteLib = bulletSpr.lib;
                 var groupName2: String = bulletSpr.groupName;
-                var var58: LibGroup;
-                if (groupName2 == null) {
-                    var58 = lib3.currentGroup;
-                } else {
-                    var58 = lib3.groups.get(groupName2);
-                }
+                var var58: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bulletSpr.group = var58;
                 var lib2: SpriteLib = bulletSpr.lib;
                 var groupName3: String = bulletSpr.groupName;
-                var var169: LibGroup;
-                if (groupName3 == null) {
-                    var169 = lib2.currentGroup;
-                } else {
-                    var169 = lib2.groups.get(groupName3);
-                }
-                var var63: FrameData;
-                if (var169 == null) {
-                    var63 = null;
-                } else {
-                    var63 = var169.frames[0];
-                }
+                var var169: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var63: FrameData = (var169 == null ? null : var169.frames[0]);
                 bulletSpr.frameData = var63;
                 if (bulletSpr.frameData == null) {
                     throw 'Unknown frame: ${bulletSpr.groupName}(${0})';

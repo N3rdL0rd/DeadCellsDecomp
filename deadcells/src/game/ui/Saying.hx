@@ -133,19 +133,9 @@ class Saying extends Process {
         }
         this.chars = var55;
         this.onResize();
-        var var204: Int;
-        if (offsetX == null) {
-            var204 = (2 + Std.random(7)) * (Std.random(2) * 2 - 1);
-        } else {
-            var204 = cast(offsetX, Int);
-        }
+        var var204: Int = (offsetX == null ? (2 + Std.random(7)) * (Std.random(2) * 2 - 1) : cast(offsetX, Int));
         this.ox = var204;
-        var var207: Int;
-        if (offsetY == null) {
-            var207 = -Std.random(9);
-        } else {
-            var207 = cast(offsetY, Int);
-        }
+        var var207: Int = (offsetY == null ? -Std.random(9) : cast(offsetY, Int));
         this.oy = var207;
         this.onResize();
         this.tf.set_text("");
@@ -215,12 +205,7 @@ class Saying extends Process {
         root3.y = var85;
         while (true) {
             var rootY: Float = this.root.y;
-            var var93: Int;
-            if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var93 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var93 = hxd.Window.getInstance().get_height();
-            }
+            var var93: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             if (!(rootY < var93 * 0.11) || !(this.root.y < this.e.get_globalUiY())) {
                 break;
             }

@@ -42,12 +42,7 @@ class PiggyBankKid extends en.inter.Npc {
     public override function initGfx(): Void {
         this.piggy = (pr.Level.inlineL41(this._level.entitiesByClass, 31900) : Array<Dynamic>)[0];
         var piggy2: en.inter.PiggyBank = this.piggy;
-        var var33: Int;
-        if (piggy2 == null) {
-            var33 = this.dir;
-        } else {
-            var33 = ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
+        var var33: Int = (piggy2 == null ? this.dir : ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var var44: Int = (var33 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var44) {
             this.onDirChange(var44);
@@ -87,12 +82,7 @@ class PiggyBankKid extends en.inter.Npc {
         var heroCy: Float = this._level.game.hero.cy;
         if (Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy)) > 9.0) {
             var piggy2: en.inter.PiggyBank = this.piggy;
-            var var32: Int;
-            if (piggy2 == null) {
-                var32 = this.dir;
-            } else {
-                var32 = ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var32: Int = (piggy2 == null ? this.dir : ((piggy2.cx + piggy2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var var45: Int = (var32 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var45) {
                 this.onDirChange(var45);
@@ -103,12 +93,7 @@ class PiggyBankKid extends en.inter.Npc {
         }
         if (!this.crying) {
             var gameHero: en.Hero = this._level.game.hero;
-            var var53: Int;
-            if (gameHero == null) {
-                var53 = this.dir;
-            } else {
-                var53 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
+            var var53: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var53 != this.dir;
         }
     }

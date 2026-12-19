@@ -68,29 +68,14 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
                 lib3 = this.lib;
                 var groupName2: String;
                 groupName2 = this.groupName;
-                var var52: LibGroup;
-                if (groupName2 == null) {
-                    var52 = lib3.currentGroup;
-                } else {
-                    var52 = lib3.groups.get(groupName2);
-                }
+                var var52: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 this.group = var52;
                 var lib2: SpriteLib;
                 lib2 = this.lib;
                 var groupName3: String;
                 groupName3 = this.groupName;
-                var var54: LibGroup;
-                if (groupName3 == null) {
-                    var54 = lib2.currentGroup;
-                } else {
-                    var54 = lib2.groups.get(groupName3);
-                }
-                var var57: FrameData;
-                if (var54 == null) {
-                    var57 = null;
-                } else {
-                    var57 = var54.frames[f];
-                }
+                var var54: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                var var57: FrameData = (var54 == null ? null : var54.frames[f]);
                 this.frameData = var57;
                 if (this.frameData == null) {
                     throw 'Unknown frame: ${this.groupName}($f)';
@@ -166,27 +151,12 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             }
             var lib3: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
-            var var54: LibGroup;
-            if (groupName2 == null) {
-                var54 = lib3.currentGroup;
-            } else {
-                var54 = lib3.groups.get(groupName2);
-            }
+            var var54: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
             this.group = var54;
             var lib2: SpriteLib = this.lib;
             var groupName3: String = this.groupName;
-            var var56: LibGroup;
-            if (groupName3 == null) {
-                var56 = lib2.currentGroup;
-            } else {
-                var56 = lib2.groups.get(groupName3);
-            }
-            var var59: FrameData;
-            if (var56 == null) {
-                var59 = null;
-            } else {
-                var59 = var56.frames[frame];
-            }
+            var var56: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+            var var59: FrameData = (var56 == null ? null : var56.frames[frame]);
             this.frameData = var59;
             if (this.frameData == null) {
                 throw 'Unknown frame: ${this.groupName}($frame)';
@@ -246,19 +216,9 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     public function fitToBox(w: Float, h: Null<Float>, useFrameDataRealSize: Null<Bool> = false): Void {
         if (cast(useFrameDataRealSize, Bool) && this.frameData != null) {
             var var7: Float = w / this.frameData.realWid;
-            var var10: Null<Float>;
-            if (h == null) {
-                var10 = w;
-            } else {
-                var10 = h;
-            }
+            var var10: Null<Float> = (h == null ? w : h);
             var var32: Float = cast(var10, Float) / this.frameData.realHei;
-            var var33: Float;
-            if (var7 < var32) {
-                var33 = var7;
-            } else {
-                var33 = var32;
-            }
+            var var33: Float = (var7 < var32 ? var7 : var32);
             this.posChanged = true;
             this.scaleX = var33;
             this.posChanged = true;
@@ -349,19 +309,9 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             }
             this.rawTile.dx = var131.x;
             this.rawTile.dy = var131.y;
-            var var197: Null<Float>;
-            if (h == null) {
-                var197 = w;
-            } else {
-                var197 = h;
-            }
+            var var197: Null<Float> = (h == null ? w : h);
             var var202: Float = cast(var197, Float) / this.rawTile.height;
-            var var203: Float;
-            if (var111 < var202) {
-                var203 = var111;
-            } else {
-                var203 = var202;
-            }
+            var var203: Float = (var111 < var202 ? var111 : var202);
             this.posChanged = true;
             this.scaleX = var203;
             this.posChanged = true;
@@ -652,12 +602,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
         super.sync(ctx);
         if (this._animManager != null) {
             var anim: AnimManager = this.get_anim();
-            var var13: Float;
-            if (!Math.isNaN(SpriteLib.TMOD)) {
-                var13 = SpriteLib.TMOD;
-            } else {
-                var13 = ctx.elapsedTime * hxd.Timer.wantedFPS;
-            }
+            var var13: Float = (!Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : ctx.elapsedTime * hxd.Timer.wantedFPS);
             if (anim.needUpdates) {
                 anim._update(var13);
             }

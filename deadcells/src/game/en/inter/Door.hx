@@ -72,12 +72,7 @@ class Door extends en.Interactive {
     }
 
     public function applyPermanentlyOpen(): Void {
-        var var2: LevelMap;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.map;
-        }
+        var var2: LevelMap = (this._level == null ? null : this._level.map);
         var2.removeSpot(3, this.cx, this.cy);
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
     }
@@ -347,12 +342,7 @@ class Door extends en.Interactive {
         if (lib == null) {
             lib = Assets.common;
         }
-        var var94: SpriteLib;
-        if (lib == Assets.common) {
-            var94 = this.getLevelAtlas(hingeId);
-        } else {
-            var94 = lib;
-        }
+        var var94: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(hingeId) : lib);
         this.hinge = new HSprite(var94, hingeId, 0, null);
         var hingePivot: SpritePivot = this.hinge.pivot;
         hingePivot.centerFactorX = 0.5;
@@ -360,12 +350,7 @@ class Door extends en.Interactive {
         hingePivot.usingFactor = true;
         hingePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.hinge, Const.DP_ROOM_BACK);
-        var var102: SpriteLib;
-        if (lib == Assets.common) {
-            var102 = this.getLevelAtlas(faceId);
-        } else {
-            var102 = lib;
-        }
+        var var102: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(faceId) : lib);
         this.face = new HSprite(var102, faceId, 0, null);
         var facePivot: SpritePivot = this.face.pivot;
         facePivot.centerFactorX = 0.0;
@@ -587,12 +572,7 @@ class Door extends en.Interactive {
         color2.w = (var285 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
-        var var318: SpriteLib;
-        if (lib == Assets.common) {
-            var318 = this.getLevelAtlas(sideId);
-        } else {
-            var318 = lib;
-        }
+        var var318: SpriteLib = (lib == Assets.common ? this.getLevelAtlas(sideId) : lib);
         this.side = new HSprite(var318, sideId, 0, null);
         var sidePivot: SpritePivot = this.side.pivot;
         sidePivot.centerFactorX = 0.5;
@@ -717,47 +697,27 @@ class Door extends en.Interactive {
         if (cast(finalRatio, Float) < 1.0) {
             var tw2: Tweenie = this.tw;
             var var15: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var16: (Void -> Float);
-            if (var15 == null) {
-                var16 = null;
-            } else {
-                var16 = () -> cast(var15(), Float);
-            }
+            var var16: (Void -> Float) = (var15 == null ? null : () -> cast(var15(), Float));
             var var17: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
             var var18: ((Float) -> Void);
             var18 = var17;
             var var11: Null<Float> = cast 0;
             var var49: Float = this.openFactor + 0.09;
             var var19: TType = TType.TLinear;
-            var var20: Null<Float>;
-            if (durationMs != null) {
-                var20 = (cast(durationMs, Int) : Float);
-            } else {
-                var20 = null;
-            }
+            var var20: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
             _tween = tw2.create_(var16, var18, var11, var49, var19, var20);
             _tween.chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
         } else {
             var tw3: Tweenie = this.tw;
             var var59: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var60: (Void -> Float);
-            if (var59 == null) {
-                var60 = null;
-            } else {
-                var60 = () -> cast(var59(), Float);
-            }
+            var var60: (Void -> Float) = (var59 == null ? null : () -> cast(var59(), Float));
             var var61: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
             var var62: ((Float) -> Void);
             var62 = var61;
             var var65: Null<Float> = cast 0;
             var openFactor2: Float = this.openFactor;
             var var67: TType = TType.TEaseOut;
-            var var70: Null<Float>;
-            if (durationMs != null) {
-                var70 = (cast(durationMs, Int) : Float);
-            } else {
-                var70 = null;
-            }
+            var var70: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
             _tween = tw3.create_(var60, var62, var65, openFactor2, var67, var70);
         }
         var cd2: tool.Cooldown = this.cd;
@@ -825,12 +785,7 @@ class Door extends en.Interactive {
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        var var39: (Void -> Float);
-        if (var38 == null) {
-            var39 = null;
-        } else {
-            var39 = () -> cast(var38(), Float);
-        }
+        var var39: (Void -> Float) = (var38 == null ? null : () -> cast(var38(), Float));
         var var40: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
         var var41: ((Float) -> Void);
         var41 = var40;
@@ -863,12 +818,7 @@ class Door extends en.Interactive {
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var31: (Void -> Dynamic) = () -> this.fxOpenFactor;
-        var var32: (Void -> Float);
-        if (var31 == null) {
-            var32 = null;
-        } else {
-            var32 = () -> cast(var31(), Float);
-        }
+        var var32: (Void -> Float) = (var31 == null ? null : () -> cast(var31(), Float));
         var var33: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
         var var34: ((Float) -> Void);
         var34 = var33;
@@ -1005,12 +955,7 @@ class Door extends en.Interactive {
         if (this.life > 0) {
             var tw2: Tweenie = this.tw;
             var var8: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var9: (Void -> Float);
-            if (var8 == null) {
-                var9 = null;
-            } else {
-                var9 = () -> cast(var8(), Float);
-            }
+            var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
             var var10: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
             var var11: ((Float) -> Void);
             var11 = var10;
@@ -2361,12 +2306,7 @@ class Door extends en.Interactive {
             var r: Float = 0.6;
             var side7: HSprite = this.side;
             side7.posChanged = true;
-            var var393: Float;
-            if (this.fxOpenFactor < r) {
-                var393 = this.dir * (1.0 - this.fxOpenFactor);
-            } else {
-                var393 = this.dir * (1.0 - (this.fxOpenFactor - r) / (1.0 - r));
-            }
+            var var393: Float = (this.fxOpenFactor < r ? this.dir * (1.0 - this.fxOpenFactor) : this.dir * (1.0 - (this.fxOpenFactor - r) / (1.0 - r)));
             side7.scaleX = var393;
             if (this.fxOpenFactor >= r && this.side.groupName != this.openSideId) {
                 var side8: HSprite;
@@ -2406,29 +2346,14 @@ class Door extends en.Interactive {
                     lib3 = side8.lib;
                     var groupName2: String;
                     groupName2 = side8.groupName;
-                    var var433: LibGroup;
-                    if (groupName2 == null) {
-                        var433 = lib3.currentGroup;
-                    } else {
-                        var433 = lib3.groups.get(groupName2);
-                    }
+                    var var433: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                     side8.group = var433;
                     var lib2: SpriteLib;
                     lib2 = side8.lib;
                     var groupName3: String;
                     groupName3 = side8.groupName;
-                    var var435: LibGroup;
-                    if (groupName3 == null) {
-                        var435 = lib2.currentGroup;
-                    } else {
-                        var435 = lib2.groups.get(groupName3);
-                    }
-                    var var438: FrameData;
-                    if (var435 == null) {
-                        var438 = null;
-                    } else {
-                        var438 = var435.frames[0];
-                    }
+                    var var435: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                    var var438: FrameData = (var435 == null ? null : var435.frames[0]);
                     side8.frameData = var438;
                     if (side8.frameData == null) {
                         throw 'Unknown frame: ${side8.groupName}(${0})';
@@ -2485,29 +2410,14 @@ class Door extends en.Interactive {
                     lib4 = side9.lib;
                     var groupName4: String;
                     groupName4 = side9.groupName;
-                    var var507: LibGroup;
-                    if (groupName4 == null) {
-                        var507 = lib4.currentGroup;
-                    } else {
-                        var507 = lib4.groups.get(groupName4);
-                    }
+                    var var507: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
                     side9.group = var507;
                     var lib5: SpriteLib;
                     lib5 = side9.lib;
                     var groupName5: String;
                     groupName5 = side9.groupName;
-                    var var512: LibGroup;
-                    if (groupName5 == null) {
-                        var512 = lib5.currentGroup;
-                    } else {
-                        var512 = lib5.groups.get(groupName5);
-                    }
-                    var var515: FrameData;
-                    if (var512 == null) {
-                        var515 = null;
-                    } else {
-                        var515 = var512.frames[0];
-                    }
+                    var var512: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
+                    var var515: FrameData = (var512 == null ? null : var512.frames[0]);
                     side9.frameData = var515;
                     if (side9.frameData == null) {
                         throw 'Unknown frame: ${side9.groupName}(${0})';

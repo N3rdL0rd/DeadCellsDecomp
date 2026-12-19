@@ -800,12 +800,7 @@ class Architect extends en.inter.Npc {
     }
 
     public function checkForCine(hero: en.Hero): Void {
-        var var4: User;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var4 = this._level.game.user;
-        }
+        var var4: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var4.story.getNpcProgress(NpcId.Architect), Int);
         if (this.progress == 0 && !pr.Game.ME.isBossRush()) {
             new BrArchitectFirstMet(this, hero);
@@ -813,29 +808,14 @@ class Architect extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.incNpcProgress(NpcId.Architect);
-        var var11: User;
-        if (this._level == null) {
-            var11 = null;
-        } else {
-            var11 = this._level.game.user;
-        }
+        var var11: User = (this._level == null ? null : this._level.game.user);
         this.progress = cast(var11.story.getNpcProgress(NpcId.Architect), Int);
     }
 
     public function onSelectorClose(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.game.user;
-        }
+        var var3: User = (this._level == null ? null : this._level.game.user);
         var3.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 1, true);
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");
