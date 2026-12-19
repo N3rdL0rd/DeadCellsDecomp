@@ -349,72 +349,7 @@ class BossSelector extends GridSelector {
         var var62: LibGroup;
         var var65: FrameData;
         var var39: String = 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}';
-        var zzLib0: Dynamic = null;
-        if (zzLib0 != null) {
-            if (zzLib0.pages == null || zzLib0.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var39 == null) {
-                bossSpr.groupName = null;
-                bossSpr.group = null;
-                bossSpr.frameData = null;
-            }
-            if (bossSpr.allocated && bossSpr.lib != null) {
-                bossSpr.lib.removeChild(bossSpr);
-            }
-            bossSpr.lib = zzLib0;
-            if (bossSpr.allocated) {
-                bossSpr.lib.addChild(bossSpr);
-            }
-            if (bossSpr.pivot.isUndefined) {
-                bossSprPivot = bossSpr.pivot;
-                bossSprPivot.centerFactorX = bossSpr.lib.defaultCenterX;
-                bossSprPivot.centerFactorY = bossSpr.lib.defaultCenterY;
-                bossSprPivot.usingFactor = true;
-                bossSprPivot.isUndefined = false;
-            }
-        }
-        if (var39 != null && var39 != bossSpr.groupName) {
-            bossSpr.groupName = var39;
-        }
-        if (!bossSpr.destroyed && bossSpr.lib != null && bossSpr.groupName != null) {
-            var bossSprLib2: SpriteLib = bossSpr.lib;
-            var bossSprGroupName: String = bossSpr.groupName;
-            if (bossSprGroupName == null) {
-                var59 = bossSprLib2.currentGroup;
-            } else {
-                var59 = bossSprLib2.groups.get(bossSprGroupName);
-            }
-            bossSpr.group = var59;
-            var bossSprLib: SpriteLib = bossSpr.lib;
-            var bossSprGroupName2: String = bossSpr.groupName;
-            if (bossSprGroupName2 == null) {
-                var62 = bossSprLib.currentGroup;
-            } else {
-                var62 = bossSprLib.groups.get(bossSprGroupName2);
-            }
-            if (var62 == null) {
-                var65 = null;
-            } else {
-                var65 = var62.frames[0];
-            }
-            bossSpr.frameData = var65;
-            if (bossSpr.frameData == null) {
-                throw 'Unknown frame: ${bossSpr.groupName}(${0})';
-            }
-            if (bossSpr.rawTile == null) {
-                bossSpr.rawTile = bossSpr.lib.pages[bossSpr.frameData.page].clone();
-            } else {
-                bossSpr.rawTile.setTexture(bossSpr.lib.pages[bossSpr.frameData.page].innerTex);
-            }
-            if (bossSpr.lastPage != bossSpr.frameData.page && bossSpr.onPageChange != null) {
-                bossSpr.onPageChange();
-            }
-            bossSpr.lastPage = bossSpr.frameData.page;
-            bossSpr.setFrame(0);
-        } else {
-            bossSpr.setEmptyTexture();
-        }
+                bossSpr.set(null, var39);
     }
 
     public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {

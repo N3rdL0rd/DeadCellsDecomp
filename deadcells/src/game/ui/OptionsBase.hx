@@ -683,8 +683,7 @@ class OptionsBase extends Process {
                 var26 = var171.length;
                 if (!var171[this.curWidgetId].selectionIsMiddle) {
                     var177 = this.selection;
-                    var zzLib0: Dynamic = null;
-                                        var177.set(zzLib0, "selectLeftRight");
+                                        var177.set(null, "selectLeftRight");
                     var257 = this.selection.pivot;
                     var257.centerFactorX = 0.0;
                     var257.centerFactorY = 0.0;
@@ -698,8 +697,7 @@ class OptionsBase extends Process {
             if (widgets3[this.curWidgetId].selectionIsMiddle) {
                 var selection5: HSprite;
                 selection5 = this.selection;
-                var zzLib1: Dynamic = null;
-                                selection5.set(zzLib1, "selectMid");
+                                selection5.set(null, "selectMid");
                 var selectionPivot: SpritePivot;
                 selectionPivot = this.selection.pivot;
                 selectionPivot.centerFactorX = 0.5;
@@ -712,8 +710,7 @@ class OptionsBase extends Process {
                     var26 = var171.length;
                     if (!var171[this.curWidgetId].selectionIsMiddle) {
                         var177 = this.selection;
-                        var zzLib2: Dynamic = null;
-                                                var177.set(zzLib2, "selectLeftRight");
+                                                var177.set(null, "selectLeftRight");
                         var257 = this.selection.pivot;
                         var257.centerFactorX = 0.0;
                         var257.centerFactorY = 0.0;
@@ -1084,85 +1081,7 @@ class OptionsBase extends Process {
         var v: Bool = onVal();
         Main.ME.options.apply();
         var var9: String = (v ? "checkOn" : "checkOff");
-        var zzLib3: Dynamic = null;
-        if (zzLib3 != null) {
-            if (zzLib3.pages == null || zzLib3.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var9 == null) {
-                bmp.groupName = null;
-                bmp.group = null;
-                bmp.frameData = null;
-            }
-            if (bmp.allocated && bmp.lib != null) {
-                bmp.lib.removeChild(bmp);
-            }
-            bmp.lib = zzLib3;
-            if (bmp.allocated) {
-                bmp.lib.addChild(bmp);
-            }
-            var pivot2: SpritePivot = bmp.pivot;
-            if (pivot2.isUndefined) {
-                libDefaultCenterY = bmp.lib.defaultCenterY;
-                pivot3 = bmp.pivot;
-                pivot3.centerFactorX = bmp.lib.defaultCenterX;
-                pivot3.centerFactorY = libDefaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (var9 != null && var9 != bmp.groupName) {
-            bmp.groupName = var9;
-        }
-        if (!bmp.destroyed) {
-            if (bmp.lib != null) {
-                if (bmp.groupName != null) {
-                    lib3 = bmp.lib;
-                    groupName2 = bmp.groupName;
-                    if (groupName2 == null) {
-                        var80 = lib3.currentGroup;
-                    } else {
-                        var80 = lib3.groups.get(groupName2);
-                    }
-                    bmp.group = var80;
-                    lib2 = bmp.lib;
-                    groupName3 = bmp.groupName;
-                    if (groupName3 == null) {
-                        var28 = lib2.currentGroup;
-                    } else {
-                        var28 = lib2.groups.get(groupName3);
-                    }
-                    var87 = bmp;
-                    if (var28 == null) {
-                        var88 = null;
-                    } else {
-                        var88 = var28.frames[0];
-                    }
-                    var87.frameData = var88;
-                    if (bmp.frameData == null) {
-                        throw 'Unknown frame: ${bmp.groupName}(${0})';
-                    }
-                    if (bmp.rawTile == null) {
-                        bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
-                    } else {
-                        bmp.rawTile.setTexture(bmp.lib.pages[bmp.frameData.page].innerTex);
-                    }
-                    lastPage2 = bmp.lastPage;
-                    frameData2 = bmp.frameData;
-                    if (lastPage2 != frameData2.page && bmp.onPageChange != null) {
-                        bmp.onPageChange();
-                    }
-                    bmp.lastPage = bmp.frameData.page;
-                    bmp.setFrame(0);
-                } else {
-                    bmp.setEmptyTexture();
-                }
-            } else {
-                bmp.setEmptyTexture();
-            }
-        } else {
-            bmp.setEmptyTexture();
-        }
+                bmp.set(null, var9);
         if (optionWidget.needResize) {
             this.onResize();
         }
@@ -2217,85 +2136,7 @@ class OptionsBase extends Process {
         } else {
             var711 = buttonOn;
         }
-        var zzLib4: Dynamic = null;
-        if (zzLib4 != null) {
-            if (zzLib4.pages == null || zzLib4.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var711 == null) {
-                slider.groupName = null;
-                slider.group = null;
-                slider.frameData = null;
-            }
-            if (slider.allocated && slider.lib != null) {
-                slider.lib.removeChild(slider);
-            }
-            slider.lib = zzLib4;
-            if (slider.allocated) {
-                slider.lib.addChild(slider);
-            }
-            var pivot2: SpritePivot = slider.pivot;
-            if (pivot2.isUndefined) {
-                libDefaultCenterY = slider.lib.defaultCenterY;
-                pivot3 = slider.pivot;
-                pivot3.centerFactorX = slider.lib.defaultCenterX;
-                pivot3.centerFactorY = libDefaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (var711 != null && var711 != slider.groupName) {
-            slider.groupName = var711;
-        }
-        if (!slider.destroyed) {
-            if (slider.lib != null) {
-                if (slider.groupName != null) {
-                    lib3 = slider.lib;
-                    groupName2 = slider.groupName;
-                    if (groupName2 == null) {
-                        var758 = lib3.currentGroup;
-                    } else {
-                        var758 = lib3.groups.get(groupName2);
-                    }
-                    slider.group = var758;
-                    lib2 = slider.lib;
-                    groupName3 = slider.groupName;
-                    if (groupName3 == null) {
-                        var57 = lib2.currentGroup;
-                    } else {
-                        var57 = lib2.groups.get(groupName3);
-                    }
-                    var766 = slider;
-                    if (var57 == null) {
-                        var767 = null;
-                    } else {
-                        var767 = var57.frames[0];
-                    }
-                    var766.frameData = var767;
-                    if (slider.frameData == null) {
-                        throw 'Unknown frame: ${slider.groupName}(${0})';
-                    }
-                    if (slider.rawTile == null) {
-                        slider.rawTile = slider.lib.pages[slider.frameData.page].clone();
-                    } else {
-                        slider.rawTile.setTexture(slider.lib.pages[slider.frameData.page].innerTex);
-                    }
-                    lastPage2 = slider.lastPage;
-                    frameData2 = slider.frameData;
-                    if (lastPage2 != frameData2.page && slider.onPageChange != null) {
-                        slider.onPageChange();
-                    }
-                    slider.lastPage = slider.frameData.page;
-                    slider.setFrame(0);
-                } else {
-                    slider.setEmptyTexture();
-                }
-            } else {
-                slider.setEmptyTexture();
-            }
-        } else {
-            slider.setEmptyTexture();
-        }
+                slider.set(null, var711);
         return;
     };
         var mouseIsDown: Array<Dynamic> = [false];
@@ -2789,165 +2630,9 @@ class OptionsBase extends Process {
             nextEntry(false);
         }
         var var241: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowLOff" : "listArrowLOn");
-        var zzLib5: Dynamic = null;
-        if (zzLib5 != null) {
-            if (zzLib5.pages == null || zzLib5.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var241 == null) {
-                arrowL.groupName = null;
-                arrowL.group = null;
-                arrowL.frameData = null;
-            }
-            if (arrowL.allocated && arrowL.lib != null) {
-                arrowL.lib.removeChild(arrowL);
-            }
-            arrowL.lib = zzLib5;
-            if (arrowL.allocated) {
-                arrowL.lib.addChild(arrowL);
-            }
-            var pivot2: SpritePivot = arrowL.pivot;
-            if (pivot2.isUndefined) {
-                libDefaultCenterY = arrowL.lib.defaultCenterY;
-                pivot3 = arrowL.pivot;
-                pivot3.centerFactorX = arrowL.lib.defaultCenterX;
-                pivot3.centerFactorY = libDefaultCenterY;
-                pivot3.usingFactor = true;
-                pivot3.isUndefined = false;
-            }
-        }
-        if (var241 != null && var241 != arrowL.groupName) {
-            arrowL.groupName = var241;
-        }
-        if (!arrowL.destroyed) {
-            if (arrowL.lib != null) {
-                if (arrowL.groupName != null) {
-                    lib3 = arrowL.lib;
-                    groupName2 = arrowL.groupName;
-                    if (groupName2 == null) {
-                        var288 = lib3.currentGroup;
-                    } else {
-                        var288 = lib3.groups.get(groupName2);
-                    }
-                    arrowL.group = var288;
-                    lib2 = arrowL.lib;
-                    groupName3 = arrowL.groupName;
-                    if (groupName3 == null) {
-                        v07 = lib2.currentGroup;
-                    } else {
-                        v07 = lib2.groups.get(groupName3);
-                    }
-                    var296 = arrowL;
-                    if (v07 == null) {
-                        var297 = null;
-                    } else {
-                        var297 = v07.frames[0];
-                    }
-                    var296.frameData = var297;
-                    if (arrowL.frameData == null) {
-                        throw 'Unknown frame: ${arrowL.groupName}(${0})';
-                    }
-                    if (arrowL.rawTile == null) {
-                        arrowL.rawTile = arrowL.lib.pages[arrowL.frameData.page].clone();
-                    } else {
-                        arrowL.rawTile.setTexture(arrowL.lib.pages[arrowL.frameData.page].innerTex);
-                    }
-                    lastPage2 = arrowL.lastPage;
-                    frameData2 = arrowL.frameData;
-                    if (lastPage2 != frameData2.page && arrowL.onPageChange != null) {
-                        arrowL.onPageChange();
-                    }
-                    arrowL.lastPage = arrowL.frameData.page;
-                    arrowL.setFrame(0);
-                } else {
-                    arrowL.setEmptyTexture();
-                }
-            } else {
-                arrowL.setEmptyTexture();
-            }
-        } else {
-            arrowL.setEmptyTexture();
-        }
+                arrowL.set(null, var241);
         var var360: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowROff" : "listArrowROn");
-        var zzLib6: Dynamic = null;
-        if (zzLib6 != null) {
-            if (zzLib6.pages == null || zzLib6.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (var360 == null) {
-                arrowR.groupName = null;
-                arrowR.group = null;
-                arrowR.frameData = null;
-            }
-            if (arrowR.allocated && arrowR.lib != null) {
-                arrowR.lib.removeChild(arrowR);
-            }
-            arrowR.lib = zzLib6;
-            if (arrowR.allocated) {
-                arrowR.lib.addChild(arrowR);
-            }
-            var pivot4: SpritePivot = arrowR.pivot;
-            if (pivot4.isUndefined) {
-                libDefaultCenterY2 = arrowR.lib.defaultCenterY;
-                pivot5 = arrowR.pivot;
-                pivot5.centerFactorX = arrowR.lib.defaultCenterX;
-                pivot5.centerFactorY = libDefaultCenterY2;
-                pivot5.usingFactor = true;
-                pivot5.isUndefined = false;
-            }
-        }
-        if (var360 != null && var360 != arrowR.groupName) {
-            arrowR.groupName = var360;
-        }
-        if (!arrowR.destroyed) {
-            if (arrowR.lib != null) {
-                if (arrowR.groupName != null) {
-                    lib4 = arrowR.lib;
-                    groupName4 = arrowR.groupName;
-                    if (groupName4 == null) {
-                        var414 = lib4.currentGroup;
-                    } else {
-                        var414 = lib4.groups.get(groupName4);
-                    }
-                    arrowR.group = var414;
-                    lib5 = arrowR.lib;
-                    groupName5 = arrowR.groupName;
-                    if (groupName5 == null) {
-                        var422 = lib5.currentGroup;
-                    } else {
-                        var422 = lib5.groups.get(groupName5);
-                    }
-                    var425 = arrowR;
-                    if (var422 == null) {
-                        var426 = null;
-                    } else {
-                        var426 = var422.frames[0];
-                    }
-                    var425.frameData = var426;
-                    if (arrowR.frameData == null) {
-                        throw 'Unknown frame: ${arrowR.groupName}(${0})';
-                    }
-                    if (arrowR.rawTile == null) {
-                        arrowR.rawTile = arrowR.lib.pages[arrowR.frameData.page].clone();
-                    } else {
-                        arrowR.rawTile.setTexture(arrowR.lib.pages[arrowR.frameData.page].innerTex);
-                    }
-                    lastPage3 = arrowR.lastPage;
-                    frameData3 = arrowR.frameData;
-                    if (lastPage3 != frameData3.page && arrowR.onPageChange != null) {
-                        arrowR.onPageChange();
-                    }
-                    arrowR.lastPage = arrowR.frameData.page;
-                    arrowR.setFrame(0);
-                } else {
-                    arrowR.setEmptyTexture();
-                }
-            } else {
-                arrowR.setEmptyTexture();
-            }
-        } else {
-            arrowR.setEmptyTexture();
-        }
+                arrowR.set(null, var360);
         return;
     };
         optionWidget.interactive.propagateEvents = true;

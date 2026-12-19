@@ -810,12 +810,10 @@ class Skill extends h2d.Layers {
         if (i.hasAffix("Legendary")) {
             this.iconFg.set_visible(this.mainBg != null);
             var iconFg2: HSprite = this.iconFg;
-            var zzLib0: Dynamic = null;
-                        iconFg2.set(zzLib0, "skillSlotLegendary");
+                        iconFg2.set(null, "skillSlotLegendary");
             var iconBg2: HSprite = this.iconBg;
-            var zzLib1: Dynamic = null;
                         var var211: String = iconBg2.groupName;
-            iconBg2.set(zzLib1, "skillSlotFull");
+            iconBg2.set(null, "skillSlotFull");
             if (i._itemData == null) {
                 dataItem3 = Data.item;
                 iKind = i.kind;
@@ -858,12 +856,10 @@ class Skill extends h2d.Layers {
             if (i.hasAffix("Colorless")) {
                 this.iconFg.set_visible(this.mainBg != null);
                 iconFg3 = this.iconFg;
-                var zzLib2: Dynamic = null;
-                                iconFg3.set(zzLib2, "skillSlotColorless");
+                                iconFg3.set(null, "skillSlotColorless");
                 iconBg3 = this.iconBg;
-                var zzLib3: Dynamic = null;
                                 var423 = iconBg3.groupName;
-                iconBg3.set(zzLib3, "skillSlotFull");
+                iconBg3.set(null, "skillSlotFull");
                 if (i._itemData == null) {
                     dataItem4 = Data.item;
                     iKind2 = i.kind;
@@ -905,8 +901,7 @@ class Skill extends h2d.Layers {
             } else {
                 if (this.availableTiers.length == 1) {
                     iconBg4 = this.iconBg;
-                    var zzLib4: Dynamic = null;
-                                        iconBg4.set(zzLib4, "skillSlotFull");
+                                        iconBg4.set(null, "skillSlotFull");
                     this.setIconBgColors(Main.ME.options.getTierColor(newActiveTiers[0].id), null);
                 } else {
                     if (this.availableTiers.length >= 2) {
@@ -917,13 +912,11 @@ class Skill extends h2d.Layers {
                         if (isInit) {
                             if (newActiveTiers.length == 2) {
                                 iconBg5 = this.iconBg;
-                                var zzLib5: Dynamic = null;
-                                                                iconBg5.set(zzLib5, "skillSlotBi");
+                                                                iconBg5.set(null, "skillSlotBi");
                             } else {
                                 iconBg6 = this.iconBg;
                                 var752 = (this.activeTiers[0] == this.availableTiers[0] ? "skillSlotBot" : "skillSlotTop");
-                                var zzLib6: Dynamic = null;
-                                                                iconBg6.set(zzLib6, var752);
+                                                                iconBg6.set(null, var752);
                             }
                         } else {
                             if (this.activeTiers.length == 2) {
@@ -1408,8 +1401,7 @@ class Skill extends h2d.Layers {
             }
             this.partialAmmoIcon = null;
             var iconBg2: HSprite = this.iconBg;
-            var zzLib7: Dynamic = null;
-                        iconBg2.set(zzLib7, "skillSlotFull");
+                        iconBg2.set(null, "skillSlotFull");
             this.setIconBgColors(null, null);
             return;
         }
@@ -1741,9 +1733,8 @@ class Skill extends h2d.Layers {
             }
             this.partialAmmoIcon = null;
             var iconBg3: HSprite = this.iconBg;
-            var zzLib8: Dynamic = null;
                         var var497: String = iconBg3.groupName;
-            iconBg3.set(zzLib8, "skillSlotFull");
+            iconBg3.set(null, "skillSlotFull");
             this.setIconBgColors(null, null);
             this.ii = i;
             this.availableTiers = ([] : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>);

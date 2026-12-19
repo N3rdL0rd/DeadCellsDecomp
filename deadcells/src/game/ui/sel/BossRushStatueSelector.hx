@@ -304,8 +304,7 @@ class BossRushStatueSelector extends GridSelector {
         if (hasCursor) {
             bgGroup = bgGroup + "Highlight";
         }
-        var zzLib0: Dynamic = null;
-                bgSpr.set(zzLib0, bgGroup);
+                bgSpr.set(null, bgGroup);
     }
 
     public override function setMainFlowPos(): Void {

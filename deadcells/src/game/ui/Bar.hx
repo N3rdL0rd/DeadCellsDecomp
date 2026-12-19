@@ -226,8 +226,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
-        var zzLib0: Dynamic = null;
-                icon2.set(zzLib0, "locked");
+                icon2.set(null, "locked");
         var icon3: HSprite = this.icon;
         icon3.posChanged = true;
         icon3.x = this.outerWid >> 1;
@@ -240,8 +239,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
-        var zzLib1: Dynamic = null;
-                icon2.set(zzLib1, "unlocked");
+                icon2.set(null, "unlocked");
         var icon3: HSprite = this.icon;
         icon3.posChanged = true;
         icon3.x = this.outerWid >> 1;

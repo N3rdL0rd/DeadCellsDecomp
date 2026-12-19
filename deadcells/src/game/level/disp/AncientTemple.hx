@@ -916,62 +916,8 @@ class AncientTemple extends BiomeDisp {
         for (fx in this.lightFxs) {
             var assetsFx: SpriteLib;
             assetsFx = Assets.fx;
-            var var182: Bool;
-            var182 = false;
-            if (assetsFx != null && fx.lib != assetsFx) {
-                var182 = true;
-                if (lightFxTile == null) {
-                    fx.groupName = null;
-                    fx.group = null;
-                    fx.frameData = null;
-                }
-                if (fx.allocated && fx.lib != null) {
-                    fx.lib.removeChild(fx);
-                }
-                fx.lib = assetsFx;
-                if (fx.allocated) {
-                    fx.lib.addChild(fx);
-                }
-                if (fx.pivot.isUndefined) {
-                    var fxPivot: SpritePivot;
-                    fxPivot = fx.pivot;
-                    fxPivot.centerFactorX = fx.lib.defaultCenterX;
-                    fxPivot.centerFactorY = fx.lib.defaultCenterY;
-                    fxPivot.usingFactor = true;
-                    fxPivot.isUndefined = false;
-                    fx.updateTile();
-                }
-            }
-            if (lightFxTile != null && lightFxTile != fx.groupName) {
-                var182 = true;
-                fx.groupName = lightFxTile;
-            }
-            if (fx.frame != 0) {
-                var182 = true;
-                fx.frame = 0;
-            }
-            if (!fx.destroyed && fx.groupName != null && var182) {
-                var fxLib2: SpriteLib;
-                fxLib2 = fx.lib;
-                var fxGroupName: String;
-                fxGroupName = fx.groupName;
-                var var204: LibGroup = (fxGroupName == null ? fxLib2.currentGroup : fxLib2.groups.get(fxGroupName));
-                fx.group = var204;
-                var fxLib: SpriteLib;
-                fxLib = fx.lib;
-                var fxGroupName2: String;
-                fxGroupName2 = fx.groupName;
-                var var207: LibGroup = (fxGroupName2 == null ? fxLib.currentGroup : fxLib.groups.get(fxGroupName2));
-                var var210: FrameData = (var207 == null ? null : var207.frames[0]);
-                fx.frameData = var210;
-                if (fx.frameData == null) {
-                    throw 'Unknown frame: ${fx.groupName}(${0})';
-                }
-                fx.updateTile();
-                if (fx.onFrameChange != null) {
-                    fx.onFrameChange();
-                }
-            }
+            fx.set(assetsFx, lightFxTile);
+
         }
         for (l in this.torchLights) {
             l.setColor(lightColor);

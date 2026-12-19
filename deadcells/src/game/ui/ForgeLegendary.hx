@@ -604,16 +604,13 @@ class ForgeLegendary extends Process {
         if (Main.ME.user.itemMeta.f_isBarComplete(upLevel)) {
             var primaryLeft2: HSprite = bar2.primaryLeft;
             var var283: String = "life" + "StartEnd";
-            var zzLib0: Dynamic = null;
-                        primaryLeft2.set(zzLib0, var283);
+                        primaryLeft2.set(null, var283);
             var primaryRight2: HSprite = bar2.primaryRight;
             var var351: String = "life" + "StartEnd";
-            var zzLib1: Dynamic = null;
-                        primaryRight2.set(zzLib1, var351);
+                        primaryRight2.set(null, var351);
             var primary2: HSprite = bar2.primary;
             var var435: String = "life" + "Full";
-            var zzLib2: Dynamic = null;
-                        primary2.set(zzLib2, var435);
+                        primary2.set(null, var435);
             tf.set_textColor(2415488);
         } else {
             var textLength: Int = tf.text.length;
