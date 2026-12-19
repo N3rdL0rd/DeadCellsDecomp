@@ -17,6 +17,8 @@ import argparse, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import variants as V
 
+CONST_INIT = re.compile(r'[ \t]*var (\w+): ([^\n=]+?) = (-?\d+(?:\.\d+)?|true|false|null|"[^"\n]*");[ \t]*\n')
+SINK_CONST = False  # net negative on its own (see git log); kept for experiments
 MERGE_INIT = True
 BARE = re.compile(r'[ \t]*var (\w+): ([^\n]*);[ \t]*\n')
 
@@ -47,21 +49,34 @@ def _blocks(s: str) -> list[tuple[int, int]]:
     return pairs
 
 
+
+def _balanced(body: str) -> bool:
+    """The braced block must end exactly at the brace that closes its first `{`."""
+    if not body.startswith('{'):
+        return False
+    return any(o == 0 and c == len(body.rstrip()) - 1 for o, c in _blocks(body))
+
+
 def _indent(line: str) -> int:
     return len(line) - len(line.lstrip(' \t'))
 
 
 def sink_body(body: str) -> tuple[str, int]:
     """`body` is the braced method block `{ ... }`."""
-    if not body.startswith('{'):
+    if not _balanced(body):
         return body, 0
     pos = body.index('\n') + 1 if '\n' in body else len(body)
     head, decls = body[:pos], []
     while True:
         m = BARE.match(body, pos)
-        if not m or '=' in m.group(0):
+        if m and '=' not in m.group(0):
+            decls.append((m.group(1), m.group(2), None))
+            pos = m.end()
+            continue
+        m = CONST_INIT.match(body, pos) if SINK_CONST else None
+        if not m:
             break
-        decls.append((m.group(1), m.group(2)))
+        decls.append((m.group(1), m.group(2), m.group(3)))
         pos = m.end()
     if not decls:
         return body, 0
@@ -80,12 +95,15 @@ def sink_body(body: str) -> tuple[str, int]:
 
     inserts: list[tuple[int, int, str]] = []
     merges: list[tuple[int, int, str]] = []
-    top_back: list[tuple[str, str]] = []
+    top_back: list[tuple[str, str, str | None]] = []
     count = 0
-    for name, typ in decls:
+    for name, typ, init in decls:
         occ = [m.start() for m in re.finditer(r'\b' + re.escape(name) + r'\b', full)]
         if not occ:
             continue  # unused (drop_unused handles these)
+        if re.search(r'\bvar ' + re.escape(name) + r'\b', full) or re.search(r'[(,]\s*' + re.escape(name) + r'\s*:', full):
+            top_back.append((name, typ, init))  # shadowed/redeclared in a nested scope: leave hoisted
+            continue
         chains = [[pr for pr in pairs if pr[0] < p < pr[1]] for p in occ]
         common = chains[0]
         for ch in chains[1:]:
@@ -95,8 +113,11 @@ def sink_body(body: str) -> tuple[str, int]:
             common = common[:k]
         first = chains[0]
         # a switch body only holds case arms: declare outside the whole switch
-        while common and line_text(line_start(common[-1][0])).lstrip().startswith(('switch', '} switch')):
-            common = common[:-1]
+        def _opener(pr):
+            return line_text(line_start(pr[0])).strip()
+        while common and (re.search(r'\bswitch\b', _opener(common[-1])) or (
+                init is not None and re.match(r'(?:\}\s*)?(?:while|for|do)\b', _opener(common[-1])))):
+            common = common[:-1]  # switch arms hold no declarations; constants must not be re-initialised per iteration
         target_open = common[-1][0] if common else 0
         # statement-level indent of the target block
         after = full.find('\n', target_open) + 1
@@ -119,16 +140,17 @@ def sink_body(body: str) -> tuple[str, int]:
             if _indent(line_text(ls)) == stmt_indent and not line_text(ls).lstrip().startswith('}'):
                 break
         if _indent(line_text(ls)) != stmt_indent or ls < after:
-            top_back.append((name, typ))
+            top_back.append((name, typ, init))
             continue
         # `x = expr;` as the first statement in the declaring block: declare it right there
         le = full.find('\n', ls)
         line = full[ls:le if le >= 0 else len(full)]
         am = re.match(r'([ \t]*)' + re.escape(name) + r' = (.+);$', line)
-        if MERGE_INIT and am and len(first) == len(common) and ls == line_start(occ[0]) and occ[0] == ls + len(am.group(1)):
+        if MERGE_INIT and am and not re.search(r'\b' + re.escape(name) + r'\b', am.group(2)) and len(first) == len(common) and ls == line_start(occ[0]) and occ[0] == ls + len(am.group(1)):
             merges.append((ls, le if le >= 0 else len(full), f'{am.group(1)}var {name}: {typ} = {am.group(2)};'))
         else:
-            inserts.append((ls, len(inserts), ' ' * stmt_indent + f'var {name}: {typ};\n'))
+            decl_text = f'var {name}: {typ} = {init};' if init is not None else f'var {name}: {typ};'
+            inserts.append((ls, len(inserts), ' ' * stmt_indent + decl_text + '\n'))
         count += 1
     # one descending pass: positions refer to `full`, so later edits go first.
     # at equal start a merge (line replacement) is applied before inserts, which then land above it.
@@ -140,7 +162,7 @@ def sink_body(body: str) -> tuple[str, int]:
         ind = body[len(head):len(head) + _indent(body[len(head):])] if False else ''
         first_line = body[len(head):body.find('\n', len(head))] if '\n' in body[len(head):] else ''
         ind = ' ' * _indent(first_line)
-        hoist = ''.join(f'{ind}var {n}: {t};\n' for n, t in top_back)
+        hoist = ''.join(f'{ind}var {n}: {t}' + (f' = {i}' if i is not None else '') + ';\n' for n, t, i in top_back)
         out = out[:off] + hoist + out[off:]
     return out, count
 
@@ -150,6 +172,8 @@ _BARE_ANY = re.compile(r'^([ \t]*)var (\w+): ([^\n=]*);[ \t]*\n', re.M)
 
 def merge_body(body: str) -> tuple[str, int]:
     """`var x: T;` + the next statement `x = e;` in the same block  ->  `var x: T = e;`."""
+    if not _balanced(body):
+        return body, 0
     pairs = sorted(_blocks(body))
 
     def chain(p: int):
@@ -205,6 +229,8 @@ def ternary_body(body: str) -> tuple[str, int]:
     """`var x: T;` + `if (c) { x = a; } else { x = b; }`  ->  `var x: T = (c ? a : b);`
 
     The original wrote `var x = c ? a : b`, which allocates x before the condition's temporaries."""
+    if not _balanced(body):
+        return body, 0
     edits, n = [], 0
     for m in _TERN.finditer(body):
         indent, name = m.group('i'), m.group('n')
