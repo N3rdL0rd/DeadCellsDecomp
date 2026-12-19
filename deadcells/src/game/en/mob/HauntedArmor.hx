@@ -679,7 +679,8 @@ class HauntedArmor extends en.Mob {
                         }
                         var391 = var32 - var165;
                         var392 = var33 - var31;
-                        var394 = Math.floor((var33 - var31 < 0 ? -var392 : var392));
+                        var var394T: Int = (var392 < 0 ? -var392 : var392);
+                        var394 = Math.floor(var394T);
                         var398 = Math.floor(var391 / 2.0);
                         var51 = var31;
                         var52 = (var31 < var33 ? 1 : -1);
@@ -917,7 +918,8 @@ class HauntedArmor extends en.Mob {
                         }
                         var652 = var638 - var636;
                         var653 = var639 - var637;
-                        var657 = Math.floor((var639 - var637 < 0 ? -var653 : var653));
+                        var var657T: Int = (var653 < 0 ? -var653 : var653);
+                        var657 = Math.floor(var657T);
                         var661 = Math.floor(var652 / 2.0);
                         var662 = var637;
                         var663 = (var637 < var639 ? 1 : -1);
@@ -1306,7 +1308,8 @@ class HauntedArmor extends en.Mob {
                             }
                             var366 = var32 - var139;
                             var367 = var33 - var31;
-                            var369 = Math.floor((var33 - var31 < 0 ? -var367 : var367));
+                            var var369T: Int = (var367 < 0 ? -var367 : var367);
+                            var369 = Math.floor(var369T);
                             var373 = Math.floor(var366 / 2.0);
                             var49 = var31;
                             var50 = (var31 < var33 ? 1 : -1);
@@ -1544,7 +1547,8 @@ class HauntedArmor extends en.Mob {
                             }
                             var627 = var613 - var611;
                             var628 = var614 - var612;
-                            var632 = Math.floor((var614 - var612 < 0 ? -var628 : var628));
+                            var var632T: Int = (var628 < 0 ? -var628 : var628);
+                            var632 = Math.floor(var632T);
                             var636 = Math.floor(var627 / 2.0);
                             var637 = var612;
                             var638 = (var612 < var614 ? 1 : -1);

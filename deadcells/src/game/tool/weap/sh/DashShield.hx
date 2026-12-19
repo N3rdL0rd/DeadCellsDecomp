@@ -1224,7 +1224,8 @@ class DashShield extends tool.weap.BaseShield {
                                 var var1160: Int;
                                 var1160 = var59 - var57;
                                 var var1162: Int;
-                                var1162 = Math.floor((var59 - var57 < 0 ? -var1160 : var1160));
+                                var var1162T: Int = (var1160 < 0 ? -var1160 : var1160);
+                                var1162 = Math.floor(var1162T);
                                 var var1166: Int;
                                 var1166 = Math.floor(var1159 / 2.0);
                                 var var74: Int;
@@ -1512,7 +1513,8 @@ class DashShield extends tool.weap.BaseShield {
                                 var var1421: Int;
                                 var1421 = var1407 - var1405;
                                 var var1425: Int;
-                                var1425 = Math.floor((var1407 - var1405 < 0 ? -var1421 : var1421));
+                                var var1425T: Int = (var1421 < 0 ? -var1421 : var1421);
+                                var1425 = Math.floor(var1425T);
                                 var var1429: Int;
                                 var1429 = Math.floor(var1420 / 2.0);
                                 var var1430: Int;

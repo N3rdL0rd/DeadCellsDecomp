@@ -785,7 +785,8 @@ class PressurePlate extends en.Interactive {
                                 var var436: Int;
                                 var436 = var46 - var205;
                                 var var438: Int;
-                                var438 = Math.floor((var46 - var205 < 0 ? -var436 : var436));
+                                var var438T: Int = (var436 < 0 ? -var436 : var436);
+                                var438 = Math.floor(var438T);
                                 var var442: Int;
                                 var442 = Math.floor(var435 / 2.0);
                                 var var60: Int;
@@ -1073,7 +1074,8 @@ class PressurePlate extends en.Interactive {
                                 var var697: Int;
                                 var697 = var683 - var681;
                                 var var701: Int;
-                                var701 = Math.floor((var683 - var681 < 0 ? -var697 : var697));
+                                var var701T: Int = (var697 < 0 ? -var697 : var697);
+                                var701 = Math.floor(var701T);
                                 var var705: Int;
                                 var705 = Math.floor(var696 / 2.0);
                                 var var706: Int;
@@ -1544,7 +1546,8 @@ class PressurePlate extends en.Interactive {
                                 var var1141: Int;
                                 var1141 = var898 - var896;
                                 var var1145: Int;
-                                var1145 = Math.floor((var898 - var896 < 0 ? -var1141 : var1141));
+                                var var1145T: Int = (var1141 < 0 ? -var1141 : var1141);
+                                var1145 = Math.floor(var1145T);
                                 var var1149: Int;
                                 var1149 = Math.floor(var1140 / 2.0);
                                 var var1150: Int;
@@ -1832,7 +1835,8 @@ class PressurePlate extends en.Interactive {
                                 var var1417: Int;
                                 var1417 = var1402 - var1400;
                                 var var1421: Int;
-                                var1421 = Math.floor((var1402 - var1400 < 0 ? -var1417 : var1417));
+                                var var1421T: Int = (var1417 < 0 ? -var1417 : var1417);
+                                var1421 = Math.floor(var1421T);
                                 var var1425: Int;
                                 var1425 = Math.floor(var1416 / 2.0);
                                 var var1426: Int;
@@ -2302,7 +2306,8 @@ class PressurePlate extends en.Interactive {
                                 var var1877: Int;
                                 var1877 = var1634 - var1632;
                                 var var1881: Int;
-                                var1881 = Math.floor((var1634 - var1632 < 0 ? -var1877 : var1877));
+                                var var1881T: Int = (var1877 < 0 ? -var1877 : var1877);
+                                var1881 = Math.floor(var1881T);
                                 var var1885: Int;
                                 var1885 = Math.floor(var1876 / 2.0);
                                 var var1886: Int;
@@ -2590,7 +2595,8 @@ class PressurePlate extends en.Interactive {
                                 var var2153: Int;
                                 var2153 = var2138 - var2136;
                                 var var2157: Int;
-                                var2157 = Math.floor((var2138 - var2136 < 0 ? -var2153 : var2153));
+                                var var2157T: Int = (var2153 < 0 ? -var2153 : var2153);
+                                var2157 = Math.floor(var2157T);
                                 var var2161: Int;
                                 var2161 = Math.floor(var2152 / 2.0);
                                 var var2162: Int;

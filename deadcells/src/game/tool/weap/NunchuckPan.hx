@@ -623,7 +623,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var var1068: Int;
                             var1068 = var60 - var58;
                             var var1070: Int;
-                            var1070 = Math.floor((var60 - var58 < 0 ? -var1068 : var1068));
+                            var var1070T: Int = (var1068 < 0 ? -var1068 : var1068);
+                            var1070 = Math.floor(var1070T);
                             var var1074: Int;
                             var1074 = Math.floor(var1067 / 2.0);
                             var var75: Int;
@@ -911,7 +912,8 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var var1329: Int;
                             var1329 = var1315 - var1313;
                             var var1333: Int;
-                            var1333 = Math.floor((var1315 - var1313 < 0 ? -var1329 : var1329));
+                            var var1333T: Int = (var1329 < 0 ? -var1329 : var1329);
+                            var1333 = Math.floor(var1333T);
                             var var1337: Int;
                             var1337 = Math.floor(var1328 / 2.0);
                             var var1338: Int;

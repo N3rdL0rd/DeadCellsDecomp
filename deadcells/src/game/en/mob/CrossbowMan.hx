@@ -982,7 +982,8 @@ class CrossbowMan extends en.Mob {
                             var var466: Int;
                             var466 = var59 - var57;
                             var var468: Int;
-                            var468 = Math.floor((var59 - var57 < 0 ? -var466 : var466));
+                            var var468T: Int = (var466 < 0 ? -var466 : var466);
+                            var468 = Math.floor(var468T);
                             var var472: Int;
                             var472 = Math.floor(var465 / 2.0);
                             var var76: Int;
@@ -1242,7 +1243,8 @@ class CrossbowMan extends en.Mob {
                             var var727: Int;
                             var727 = var713 - var711;
                             var var731: Int;
-                            var731 = Math.floor((var713 - var711 < 0 ? -var727 : var727));
+                            var var731T: Int = (var727 < 0 ? -var727 : var727);
+                            var731 = Math.floor(var731T);
                             var var735: Int;
                             var735 = Math.floor(var726 / 2.0);
                             var var736: Int;
@@ -1613,7 +1615,8 @@ class CrossbowMan extends en.Mob {
             }
             var var418: Int = var33 - var189;
             var var419: Int = var34 - var32;
-            var var421: Int = Math.floor((var34 - var32 < 0 ? -var419 : var419));
+            var var421T: Int = (var419 < 0 ? -var419 : var419);
+            var var421: Int = Math.floor(var421T);
             var var425: Int = Math.floor(var418 / 2.0);
             var var49: Int = var32;
             var var50: Int = (var32 < var34 ? 1 : -1);
@@ -1884,7 +1887,8 @@ class CrossbowMan extends en.Mob {
         }
         var var679: Int = var665 - var663;
         var var680: Int = var666 - var664;
-        var var684: Int = Math.floor((var666 - var664 < 0 ? -var680 : var680));
+        var var684T: Int = (var680 < 0 ? -var680 : var680);
+        var var684: Int = Math.floor(var684T);
         var var688: Int = Math.floor(var679 / 2.0);
         var var689: Int = var664;
         var var690: Int = (var664 < var666 ? 1 : -1);

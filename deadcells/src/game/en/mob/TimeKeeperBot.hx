@@ -1153,7 +1153,8 @@ class TimeKeeperBot extends en.Mob {
                         }
                         var367 = var34 - var141;
                         var368 = var35 - var33;
-                        var370 = Math.floor((var35 - var33 < 0 ? -var368 : var368));
+                        var var370T: Int = (var368 < 0 ? -var368 : var368);
+                        var370 = Math.floor(var370T);
                         var374 = Math.floor(var367 / 2.0);
                         var53 = var33;
                         var54 = (var33 < var35 ? 1 : -1);
@@ -1391,7 +1392,8 @@ class TimeKeeperBot extends en.Mob {
                         }
                         var628 = var614 - var612;
                         var629 = var615 - var613;
-                        var633 = Math.floor((var615 - var613 < 0 ? -var629 : var629));
+                        var var633T: Int = (var629 < 0 ? -var629 : var629);
+                        var633 = Math.floor(var633T);
                         var637 = Math.floor(var628 / 2.0);
                         var638 = var613;
                         var639 = (var613 < var615 ? 1 : -1);

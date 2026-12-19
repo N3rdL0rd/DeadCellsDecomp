@@ -384,7 +384,8 @@ class Examinable extends en.Interactive {
             }
             var var422: Int = var195 - var193;
             var var423: Int = var38 - var194;
-            var var425: Int = Math.floor((var38 - var194 < 0 ? -var423 : var423));
+            var var425T: Int = (var423 < 0 ? -var423 : var423);
+            var var425: Int = Math.floor(var425T);
             var var429: Int = Math.floor(var422 / 2.0);
             var var54: Int = var194;
             var var55: Int = (var194 < var38 ? 1 : -1);
@@ -630,7 +631,8 @@ class Examinable extends en.Interactive {
         }
         var var683: Int = var669 - var667;
         var var684: Int = var670 - var668;
-        var var688: Int = Math.floor((var670 - var668 < 0 ? -var684 : var684));
+        var var688T: Int = (var684 < 0 ? -var684 : var684);
+        var var688: Int = Math.floor(var688T);
         var var692: Int = Math.floor(var683 / 2.0);
         var var693: Int = var668;
         var var694: Int = (var668 < var670 ? 1 : -1);
@@ -1069,7 +1071,8 @@ class Examinable extends en.Interactive {
                                 var var405: Int;
                                 var405 = var42 - var40;
                                 var var407: Int;
-                                var407 = Math.floor((var42 - var40 < 0 ? -var405 : var405));
+                                var var407T: Int = (var405 < 0 ? -var405 : var405);
+                                var407 = Math.floor(var407T);
                                 var var411: Int;
                                 var411 = Math.floor(var404 / 2.0);
                                 var var57: Int;
@@ -1329,7 +1332,8 @@ class Examinable extends en.Interactive {
                                 var var666: Int;
                                 var666 = var652 - var650;
                                 var var670: Int;
-                                var670 = Math.floor((var652 - var650 < 0 ? -var666 : var666));
+                                var var670T: Int = (var666 < 0 ? -var666 : var666);
+                                var670 = Math.floor(var670T);
                                 var var674: Int;
                                 var674 = Math.floor(var665 / 2.0);
                                 var var675: Int;

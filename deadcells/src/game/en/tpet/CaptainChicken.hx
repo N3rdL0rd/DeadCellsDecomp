@@ -1365,7 +1365,8 @@ class CaptainChicken extends en.TwitchPet {
                                     var var979: Int;
                                     var979 = var70 - var749;
                                     var var981: Int;
-                                    var981 = Math.floor((var70 - var749 < 0 ? -var979 : var979));
+                                    var var981T: Int = (var979 < 0 ? -var979 : var979);
+                                    var981 = Math.floor(var981T);
                                     var var985: Int;
                                     var985 = Math.floor(var978 / 2.0);
                                     var var85: Int;
@@ -1678,7 +1679,8 @@ class CaptainChicken extends en.TwitchPet {
                                     var var1240: Int;
                                     var1240 = var1226 - var1224;
                                     var var1244: Int;
-                                    var1244 = Math.floor((var1226 - var1224 < 0 ? -var1240 : var1240));
+                                    var var1244T: Int = (var1240 < 0 ? -var1240 : var1240);
+                                    var1244 = Math.floor(var1244T);
                                     var var1248: Int;
                                     var1248 = Math.floor(var1239 / 2.0);
                                     var var1249: Int;

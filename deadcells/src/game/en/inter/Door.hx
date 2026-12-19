@@ -1627,7 +1627,8 @@ class Door extends en.Interactive {
                             }
                             var457 = var43 - var228;
                             var458 = var44 - var42;
-                            var460 = Math.floor((var44 - var42 < 0 ? -var458 : var458));
+                            var var460T: Int = (var458 < 0 ? -var458 : var458);
+                            var460 = Math.floor(var460T);
                             var464 = Math.floor(var457 / 2.0);
                             var59 = var42;
                             var60 = (var42 < var44 ? 1 : -1);
@@ -1867,7 +1868,8 @@ class Door extends en.Interactive {
                             }
                             var720 = var704 - var702;
                             var721 = var705 - var703;
-                            var725 = Math.floor((var705 - var703 < 0 ? -var721 : var721));
+                            var var725T: Int = (var721 < 0 ? -var721 : var721);
+                            var725 = Math.floor(var725T);
                             var729 = Math.floor(var720 / 2.0);
                             var730 = var703;
                             var731 = (var703 < var705 ? 1 : -1);

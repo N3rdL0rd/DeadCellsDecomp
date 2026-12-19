@@ -8162,7 +8162,8 @@ class Weapon {
                         var var1031: Int;
                         var1031 = var44 - var42;
                         var var1033: Int;
-                        var1033 = Math.floor((var44 - var42 < 0 ? -var1031 : var1031));
+                        var var1033T: Int = (var1031 < 0 ? -var1031 : var1031);
+                        var1033 = Math.floor(var1033T);
                         var var1037: Int;
                         var1037 = Math.floor(var1030 / 2.0);
                         var var59: Int;
@@ -8450,7 +8451,8 @@ class Weapon {
                         var var1292: Int;
                         var1292 = var1278 - var1276;
                         var var1296: Int;
-                        var1296 = Math.floor((var1278 - var1276 < 0 ? -var1292 : var1292));
+                        var var1296T: Int = (var1292 < 0 ? -var1292 : var1292);
+                        var1296 = Math.floor(var1296T);
                         var var1300: Int;
                         var1300 = Math.floor(var1291 / 2.0);
                         var var1301: Int;
@@ -9791,7 +9793,8 @@ class Weapon {
                         var var520: Int;
                         var520 = var72 - var70;
                         var var522: Int;
-                        var522 = Math.floor((var72 - var70 < 0 ? -var520 : var520));
+                        var var522T: Int = (var520 < 0 ? -var520 : var520);
+                        var522 = Math.floor(var522T);
                         var var526: Int;
                         var526 = Math.floor(var519 / 2.0);
                         var var87: Int;
@@ -10079,7 +10082,8 @@ class Weapon {
                         var var781: Int;
                         var781 = var767 - var765;
                         var var785: Int;
-                        var785 = Math.floor((var767 - var765 < 0 ? -var781 : var781));
+                        var var785T: Int = (var781 < 0 ? -var781 : var781);
+                        var785 = Math.floor(var785T);
                         var var789: Int;
                         var789 = Math.floor(var780 / 2.0);
                         var var790: Int;
@@ -10425,7 +10429,8 @@ class Weapon {
                         var var1310: Int;
                         var1310 = var1067 - var1065;
                         var var1314: Int;
-                        var1314 = Math.floor((var1067 - var1065 < 0 ? -var1310 : var1310));
+                        var var1314T: Int = (var1310 < 0 ? -var1310 : var1310);
+                        var1314 = Math.floor(var1314T);
                         var var1318: Int;
                         var1318 = Math.floor(var1309 / 2.0);
                         var var1319: Int;
@@ -10713,7 +10718,8 @@ class Weapon {
                         var var1585: Int;
                         var1585 = var1570 - var1568;
                         var var1589: Int;
-                        var1589 = Math.floor((var1570 - var1568 < 0 ? -var1585 : var1585));
+                        var var1589T: Int = (var1585 < 0 ? -var1585 : var1585);
+                        var1589 = Math.floor(var1589T);
                         var var1593: Int;
                         var1593 = Math.floor(var1584 / 2.0);
                         var var1594: Int;
@@ -11055,7 +11061,8 @@ class Weapon {
                         var var2113: Int;
                         var2113 = var1870 - var1868;
                         var var2117: Int;
-                        var2117 = Math.floor((var1870 - var1868 < 0 ? -var2113 : var2113));
+                        var var2117T: Int = (var2113 < 0 ? -var2113 : var2113);
+                        var2117 = Math.floor(var2117T);
                         var var2121: Int;
                         var2121 = Math.floor(var2112 / 2.0);
                         var var2122: Int;
@@ -11343,7 +11350,8 @@ class Weapon {
                         var var2388: Int;
                         var2388 = var2373 - var2371;
                         var var2392: Int;
-                        var2392 = Math.floor((var2373 - var2371 < 0 ? -var2388 : var2388));
+                        var var2392T: Int = (var2388 < 0 ? -var2388 : var2388);
+                        var2392 = Math.floor(var2392T);
                         var var2396: Int;
                         var2396 = Math.floor(var2387 / 2.0);
                         var var2397: Int;

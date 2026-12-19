@@ -327,7 +327,8 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var364: Int;
                         var364 = var35 - var33;
                         var var366: Int;
-                        var366 = Math.floor((var35 - var33 < 0 ? -var364 : var364));
+                        var var366T: Int = (var364 < 0 ? -var364 : var364);
+                        var366 = Math.floor(var366T);
                         var var370: Int;
                         var370 = Math.floor(var363 / 2.0);
                         var var53: Int;
@@ -615,7 +616,8 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var625: Int;
                         var625 = var611 - var609;
                         var var629: Int;
-                        var629 = Math.floor((var611 - var609 < 0 ? -var625 : var625));
+                        var var629T: Int = (var625 < 0 ? -var625 : var625);
+                        var629 = Math.floor(var629T);
                         var var633: Int;
                         var633 = Math.floor(var624 / 2.0);
                         var var634: Int;
@@ -978,7 +980,8 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var1136: Int;
                         var1136 = var894 - var892;
                         var var1140: Int;
-                        var1140 = Math.floor((var894 - var892 < 0 ? -var1136 : var1136));
+                        var var1140T: Int = (var1136 < 0 ? -var1136 : var1136);
+                        var1140 = Math.floor(var1140T);
                         var var1144: Int;
                         var1144 = Math.floor(var1135 / 2.0);
                         var var1145: Int;
@@ -1266,7 +1269,8 @@ class SmallBlacksmith extends en.inter.Npc {
                         var var1410: Int;
                         var1410 = var1395 - var1393;
                         var var1414: Int;
-                        var1414 = Math.floor((var1395 - var1393 < 0 ? -var1410 : var1410));
+                        var var1414T: Int = (var1410 < 0 ? -var1410 : var1410);
+                        var1414 = Math.floor(var1414T);
                         var var1418: Int;
                         var1418 = Math.floor(var1409 / 2.0);
                         var var1419: Int;

@@ -738,7 +738,8 @@ class TeleJump extends tool.skill.OldMobSkill {
                             var var534: Int;
                             var534 = var58 - var56;
                             var var536: Int;
-                            var536 = Math.floor((var58 - var56 < 0 ? -var534 : var534));
+                            var var536T: Int = (var534 < 0 ? -var534 : var534);
+                            var536 = Math.floor(var536T);
                             var var540: Int;
                             var540 = Math.floor(var533 / 2.0);
                             var var74: Int;
@@ -1002,7 +1003,8 @@ class TeleJump extends tool.skill.OldMobSkill {
                             var var795: Int;
                             var795 = var781 - var779;
                             var var799: Int;
-                            var799 = Math.floor((var781 - var779 < 0 ? -var795 : var795));
+                            var var799T: Int = (var795 < 0 ? -var795 : var795);
+                            var799 = Math.floor(var799T);
                             var var803: Int;
                             var803 = Math.floor(var794 / 2.0);
                             var var804: Int;

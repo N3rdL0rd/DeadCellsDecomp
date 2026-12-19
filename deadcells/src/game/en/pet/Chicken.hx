@@ -2012,7 +2012,8 @@ class Chicken extends en.Pet {
                             }
                             var431 = var51 - var204;
                             var432 = var52 - var50;
-                            var434 = Math.floor((var52 - var50 < 0 ? -var432 : var432));
+                            var var434T: Int = (var432 < 0 ? -var432 : var432);
+                            var434 = Math.floor(var434T);
                             var438 = Math.floor(var431 / 2.0);
                             var69 = var50;
                             var70 = (var50 < var52 ? 1 : -1);
@@ -2250,7 +2251,8 @@ class Chicken extends en.Pet {
                             }
                             var692 = var678 - var676;
                             var693 = var679 - var677;
-                            var697 = Math.floor((var679 - var677 < 0 ? -var693 : var693));
+                            var var697T: Int = (var693 < 0 ? -var693 : var693);
+                            var697 = Math.floor(var697T);
                             var701 = Math.floor(var692 / 2.0);
                             var702 = var677;
                             var703 = (var677 < var679 ? 1 : -1);
@@ -3200,7 +3202,8 @@ class Chicken extends en.Pet {
                             }
                             var680 = var72 - var453;
                             var681 = var73 - var71;
-                            var683 = Math.floor((var73 - var71 < 0 ? -var681 : var681));
+                            var var683T: Int = (var681 < 0 ? -var681 : var681);
+                            var683 = Math.floor(var683T);
                             var687 = Math.floor(var680 / 2.0);
                             var90 = var71;
                             var91 = (var71 < var73 ? 1 : -1);
@@ -3456,7 +3459,8 @@ class Chicken extends en.Pet {
                             }
                             var941 = var927 - var925;
                             var942 = var928 - var926;
-                            var946 = Math.floor((var928 - var926 < 0 ? -var942 : var942));
+                            var var946T: Int = (var942 < 0 ? -var942 : var942);
+                            var946 = Math.floor(var946T);
                             var950 = Math.floor(var941 / 2.0);
                             var951 = var926;
                             var952 = (var926 < var928 ? 1 : -1);
@@ -4433,7 +4437,8 @@ class Chicken extends en.Pet {
                             }
                             var2030 = var1787 - var1785;
                             var2031 = var1788 - var1786;
-                            var2035 = Math.floor((var1788 - var1786 < 0 ? -var2031 : var2031));
+                            var var2035T: Int = (var2031 < 0 ? -var2031 : var2031);
+                            var2035 = Math.floor(var2035T);
                             var2039 = Math.floor(var2030 / 2.0);
                             var2040 = var1786;
                             var2041 = (var1786 < var1788 ? 1 : -1);
@@ -4689,7 +4694,8 @@ class Chicken extends en.Pet {
                             }
                             var2304 = var2289 - var2287;
                             var2305 = var2290 - var2288;
-                            var2309 = Math.floor((var2290 - var2288 < 0 ? -var2305 : var2305));
+                            var var2309T: Int = (var2305 < 0 ? -var2305 : var2305);
+                            var2309 = Math.floor(var2309T);
                             var2313 = Math.floor(var2304 / 2.0);
                             var2314 = var2288;
                             var2315 = (var2288 < var2290 ? 1 : -1);

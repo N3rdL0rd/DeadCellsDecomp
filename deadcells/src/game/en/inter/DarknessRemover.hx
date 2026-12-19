@@ -929,7 +929,8 @@ class DarknessRemover extends en.Interactive {
                                 var var436: Int;
                                 var436 = var41 - var39;
                                 var var438: Int;
-                                var438 = Math.floor((var41 - var39 < 0 ? -var436 : var436));
+                                var var438T: Int = (var436 < 0 ? -var436 : var436);
+                                var438 = Math.floor(var438T);
                                 var var442: Int;
                                 var442 = Math.floor(var435 / 2.0);
                                 var var56: Int;
@@ -1193,7 +1194,8 @@ class DarknessRemover extends en.Interactive {
                                 var var697: Int;
                                 var697 = var683 - var681;
                                 var var701: Int;
-                                var701 = Math.floor((var683 - var681 < 0 ? -var697 : var697));
+                                var var701T: Int = (var697 < 0 ? -var697 : var697);
+                                var701 = Math.floor(var701T);
                                 var var705: Int;
                                 var705 = Math.floor(var696 / 2.0);
                                 var var706: Int;

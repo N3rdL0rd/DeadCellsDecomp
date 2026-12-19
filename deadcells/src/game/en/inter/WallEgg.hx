@@ -1600,7 +1600,8 @@ class WallEgg extends en.Interactive {
                             var var436: Int;
                             var436 = var42 - var40;
                             var var438: Int;
-                            var438 = Math.floor((var42 - var40 < 0 ? -var436 : var436));
+                            var var438T: Int = (var436 < 0 ? -var436 : var436);
+                            var438 = Math.floor(var438T);
                             var var442: Int;
                             var442 = Math.floor(var435 / 2.0);
                             var var57: Int;
@@ -1888,7 +1889,8 @@ class WallEgg extends en.Interactive {
                             var var697: Int;
                             var697 = var683 - var681;
                             var var701: Int;
-                            var701 = Math.floor((var683 - var681 < 0 ? -var697 : var697));
+                            var var701T: Int = (var697 < 0 ? -var697 : var697);
+                            var701 = Math.floor(var701T);
                             var var705: Int;
                             var705 = Math.floor(var696 / 2.0);
                             var var706: Int;
@@ -2378,7 +2380,8 @@ class WallEgg extends en.Interactive {
                                 var var407: Int;
                                 var407 = var41 - var39;
                                 var var409: Int;
-                                var409 = Math.floor((var41 - var39 < 0 ? -var407 : var407));
+                                var var409T: Int = (var407 < 0 ? -var407 : var407);
+                                var409 = Math.floor(var409T);
                                 var var413: Int;
                                 var413 = Math.floor(var406 / 2.0);
                                 var var56: Int;
@@ -2638,7 +2641,8 @@ class WallEgg extends en.Interactive {
                                 var var668: Int;
                                 var668 = var654 - var652;
                                 var var672: Int;
-                                var672 = Math.floor((var654 - var652 < 0 ? -var668 : var668));
+                                var var672T: Int = (var668 < 0 ? -var668 : var668);
+                                var672 = Math.floor(var672T);
                                 var var676: Int;
                                 var676 = Math.floor(var667 / 2.0);
                                 var var677: Int;

@@ -852,7 +852,8 @@ class Defender extends en.Mob {
                                     var var731: Int;
                                     var731 = var68 - var66;
                                     var var733: Int;
-                                    var733 = Math.floor((var68 - var66 < 0 ? -var731 : var731));
+                                    var var733T: Int = (var731 < 0 ? -var731 : var731);
+                                    var733 = Math.floor(var733T);
                                     var var737: Int;
                                     var737 = Math.floor(var730 / 2.0);
                                     var var82: Int;
@@ -1140,7 +1141,8 @@ class Defender extends en.Mob {
                                     var var992: Int;
                                     var992 = var978 - var976;
                                     var var996: Int;
-                                    var996 = Math.floor((var978 - var976 < 0 ? -var992 : var992));
+                                    var var996T: Int = (var992 < 0 ? -var992 : var992);
+                                    var996 = Math.floor(var996T);
                                     var var1000: Int;
                                     var1000 = Math.floor(var991 / 2.0);
                                     var var1001: Int;
@@ -1581,7 +1583,8 @@ class Defender extends en.Mob {
                             var var385: Int;
                             var385 = var36 - var34;
                             var var387: Int;
-                            var387 = Math.floor((var36 - var34 < 0 ? -var385 : var385));
+                            var var387T: Int = (var385 < 0 ? -var385 : var385);
+                            var387 = Math.floor(var387T);
                             var var391: Int;
                             var391 = Math.floor(var384 / 2.0);
                             var var54: Int;
@@ -1869,7 +1872,8 @@ class Defender extends en.Mob {
                             var var646: Int;
                             var646 = var632 - var630;
                             var var650: Int;
-                            var650 = Math.floor((var632 - var630 < 0 ? -var646 : var646));
+                            var var650T: Int = (var646 < 0 ? -var646 : var646);
+                            var650 = Math.floor(var650T);
                             var var654: Int;
                             var654 = Math.floor(var645 / 2.0);
                             var var655: Int;
@@ -2334,7 +2338,8 @@ class Defender extends en.Mob {
                                 var var1107: Int;
                                 var1107 = var866 - var864;
                                 var var1111: Int;
-                                var1111 = Math.floor((var866 - var864 < 0 ? -var1107 : var1107));
+                                var var1111T: Int = (var1107 < 0 ? -var1107 : var1107);
+                                var1111 = Math.floor(var1111T);
                                 var var1115: Int;
                                 var1115 = Math.floor(var1106 / 2.0);
                                 var var1116: Int;
@@ -2622,7 +2627,8 @@ class Defender extends en.Mob {
                                 var var1380: Int;
                                 var1380 = var1365 - var1363;
                                 var var1384: Int;
-                                var1384 = Math.floor((var1365 - var1363 < 0 ? -var1380 : var1380));
+                                var var1384T: Int = (var1380 < 0 ? -var1380 : var1380);
+                                var1384 = Math.floor(var1384T);
                                 var var1388: Int;
                                 var1388 = Math.floor(var1379 / 2.0);
                                 var var1389: Int;

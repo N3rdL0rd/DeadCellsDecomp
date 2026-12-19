@@ -580,7 +580,7 @@ class RootTrap extends en.Active {
                                     var498 = var41 - var269;
                                     var var499: Int;
                                     var499 = var42 - var40;
-                                    var15 = (var42 - var40 < 0 ? -var499 : var499);
+                                    var15 = (var499 < 0 ? -var499 : var499);
                                     var var500: Int;
                                     var500 = Math.floor(var15);
                                     var15 = var498;
@@ -871,7 +871,7 @@ class RootTrap extends en.Active {
                                     var756 = var742 - var740;
                                     var var757: Int;
                                     var757 = var743 - var741;
-                                    var15 = (var743 - var741 < 0 ? -var757 : var757);
+                                    var15 = (var757 < 0 ? -var757 : var757);
                                     var var760: Int;
                                     var760 = Math.floor(var15);
                                     var15 = var756;

@@ -802,7 +802,8 @@ class AxeStatue extends en.Mob {
                     }
                     var372 = var31 - var146;
                     var373 = var32 - var30;
-                    var375 = Math.floor((var32 - var30 < 0 ? -var373 : var373));
+                    var var375T: Int = (var373 < 0 ? -var373 : var373);
+                    var375 = Math.floor(var375T);
                     var379 = Math.floor(var372 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -1040,7 +1041,8 @@ class AxeStatue extends en.Mob {
                     }
                     var635 = var619 - var617;
                     var636 = var620 - var618;
-                    var640 = Math.floor((var620 - var618 < 0 ? -var636 : var636));
+                    var var640T: Int = (var636 < 0 ? -var636 : var636);
+                    var640 = Math.floor(var640T);
                     var644 = Math.floor(var635 / 2.0);
                     var645 = var618;
                     var646 = (var618 < var620 ? 1 : -1);

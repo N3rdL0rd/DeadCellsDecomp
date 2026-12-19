@@ -320,7 +320,8 @@ class FireBall extends en.Bullet {
             }
             var var295: Int = var9 - var7;
             var var296: Int = var10 - var8;
-            var var297: Int = Math.floor((var10 - var8 < 0 ? -var296 : var296));
+            var var297T: Int = (var296 < 0 ? -var296 : var296);
+            var var297: Int = Math.floor(var297T);
             var var300: Int = Math.floor(var295 / 2.0);
             var var34: Int = var8;
             var var35: Int = (var8 < var10 ? 1 : -1);

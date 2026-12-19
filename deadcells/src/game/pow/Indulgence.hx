@@ -933,7 +933,8 @@ class Indulgence extends Power {
                                 var var389: Int;
                                 var389 = var42 - var40;
                                 var var391: Int;
-                                var391 = Math.floor((var42 - var40 < 0 ? -var389 : var389));
+                                var var391T: Int = (var389 < 0 ? -var389 : var389);
+                                var391 = Math.floor(var391T);
                                 var var395: Int;
                                 var395 = Math.floor(var388 / 2.0);
                                 var var57: Int;
@@ -1206,7 +1207,8 @@ class Indulgence extends Power {
                                 var var650: Int;
                                 var650 = var636 - var634;
                                 var var654: Int;
-                                var654 = Math.floor((var636 - var634 < 0 ? -var650 : var650));
+                                var var654T: Int = (var650 < 0 ? -var650 : var650);
+                                var654 = Math.floor(var654T);
                                 var var658: Int;
                                 var658 = Math.floor(var649 / 2.0);
                                 var var659: Int;

@@ -350,7 +350,8 @@ class AlchemicGun extends tool.weap.BaseBow {
             }
             var var313: Int = var11 - var8;
             var var314: Int = var12 - var10;
-            var var315: Int = Math.floor((var12 - var10 < 0 ? -var314 : var314));
+            var var315T: Int = (var314 < 0 ? -var314 : var314);
+            var var315: Int = Math.floor(var315T);
             var var318: Int = Math.floor(var313 / 2.0);
             var var36: Int = var10;
             var var37: Int = (var10 < var12 ? 1 : -1);

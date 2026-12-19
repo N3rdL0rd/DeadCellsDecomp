@@ -1629,7 +1629,8 @@ if (var109 <= 0.0) {
                     var var332: Int;
                     var332 = var86 - var16;
                     var var333: Int;
-                    var333 = Math.floor((var86 - var16 < 0 ? -var332 : var332));
+                    var var333T: Int = (var332 < 0 ? -var332 : var332);
+                    var333 = Math.floor(var333T);
                     var var336: Int;
                     var336 = Math.floor(var331 / 2.0);
                     var var43: Int;
@@ -2217,7 +2218,8 @@ if (var109 <= 0.0) {
                     var var885: Int;
                     var885 = var623 - var618;
                     var var889: Int;
-                    var889 = Math.floor((var623 - var618 < 0 ? -var885 : var885));
+                    var var889T: Int = (var885 < 0 ? -var885 : var885);
+                    var889 = Math.floor(var889T);
                     var var893: Int;
                     var893 = Math.floor(var884 / 2.0);
                     var var894: Int;
@@ -2805,7 +2807,8 @@ if (var109 <= 0.0) {
                     var var1452: Int;
                     var1452 = var1190 - var1183;
                     var var1456: Int;
-                    var1456 = Math.floor((var1190 - var1183 < 0 ? -var1452 : var1452));
+                    var var1456T: Int = (var1452 < 0 ? -var1452 : var1452);
+                    var1456 = Math.floor(var1456T);
                     var var1460: Int;
                     var1460 = Math.floor(var1451 / 2.0);
                     var var1461: Int;

@@ -420,7 +420,8 @@ class TriggerTorch extends en.Deco {
                         var var397: Int;
                         var397 = var35 - var33;
                         var var399: Int;
-                        var399 = Math.floor((var35 - var33 < 0 ? -var397 : var397));
+                        var var399T: Int = (var397 < 0 ? -var397 : var397);
+                        var399 = Math.floor(var399T);
                         var var403: Int;
                         var403 = Math.floor(var396 / 2.0);
                         var var53: Int;
@@ -680,7 +681,8 @@ class TriggerTorch extends en.Deco {
                         var var658: Int;
                         var658 = var644 - var642;
                         var var662: Int;
-                        var662 = Math.floor((var644 - var642 < 0 ? -var658 : var658));
+                        var var662T: Int = (var658 < 0 ? -var658 : var658);
+                        var662 = Math.floor(var662T);
                         var var666: Int;
                         var666 = Math.floor(var657 / 2.0);
                         var var667: Int;

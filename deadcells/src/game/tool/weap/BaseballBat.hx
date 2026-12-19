@@ -1025,7 +1025,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             var var1008: Int;
                             var1008 = var44 - var42;
                             var var1010: Int;
-                            var1010 = Math.floor((var44 - var42 < 0 ? -var1008 : var1008));
+                            var var1010T: Int = (var1008 < 0 ? -var1008 : var1008);
+                            var1010 = Math.floor(var1010T);
                             var var1014: Int;
                             var1014 = Math.floor(var1007 / 2.0);
                             var var59: Int;
@@ -1313,7 +1314,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             var var1269: Int;
                             var1269 = var1255 - var1253;
                             var var1273: Int;
-                            var1273 = Math.floor((var1255 - var1253 < 0 ? -var1269 : var1269));
+                            var var1273T: Int = (var1269 < 0 ? -var1269 : var1269);
+                            var1273 = Math.floor(var1273T);
                             var var1277: Int;
                             var1277 = Math.floor(var1268 / 2.0);
                             var var1278: Int;

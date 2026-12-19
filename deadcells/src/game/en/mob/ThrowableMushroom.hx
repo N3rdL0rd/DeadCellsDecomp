@@ -632,7 +632,8 @@ class ThrowableMushroom extends en.Mob {
                         var var395: Int;
                         var395 = var32 - var30;
                         var var397: Int;
-                        var397 = Math.floor((var32 - var30 < 0 ? -var395 : var395));
+                        var var397T: Int = (var395 < 0 ? -var395 : var395);
+                        var397 = Math.floor(var397T);
                         var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
                         var var50: Int;
@@ -877,7 +878,8 @@ class ThrowableMushroom extends en.Mob {
                         var var656: Int;
                         var656 = var642 - var640;
                         var var660: Int;
-                        var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var660T: Int = (var656 < 0 ? -var656 : var656);
+                        var660 = Math.floor(var660T);
                         var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
                         var var665: Int;
@@ -1340,7 +1342,8 @@ class ThrowableMushroom extends en.Mob {
                     }
                     var363 = var29 - var137;
                     var364 = var30 - var28;
-                    var366 = Math.floor((var30 - var28 < 0 ? -var364 : var364));
+                    var var366T: Int = (var364 < 0 ? -var364 : var364);
+                    var366 = Math.floor(var366T);
                     var370 = Math.floor(var363 / 2.0);
                     var48 = var28;
                     var49 = (var28 < var30 ? 1 : -1);
@@ -1558,7 +1561,8 @@ class ThrowableMushroom extends en.Mob {
                     }
                     var624 = var610 - var608;
                     var625 = var611 - var609;
-                    var629 = Math.floor((var611 - var609 < 0 ? -var625 : var625));
+                    var var629T: Int = (var625 < 0 ? -var625 : var625);
+                    var629 = Math.floor(var629T);
                     var633 = Math.floor(var624 / 2.0);
                     var634 = var609;
                     var635 = (var609 < var611 ? 1 : -1);
@@ -1843,7 +1847,8 @@ class ThrowableMushroom extends en.Mob {
                         var var395: Int;
                         var395 = var38 - var36;
                         var var397: Int;
-                        var397 = Math.floor((var38 - var36 < 0 ? -var395 : var395));
+                        var var397TT: Int = (var395 < 0 ? -var395 : var395);
+                        var397 = Math.floor(var397TT);
                         var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
                         var var55: Int;
@@ -2088,7 +2093,8 @@ class ThrowableMushroom extends en.Mob {
                         var var656: Int;
                         var656 = var642 - var640;
                         var var660: Int;
-                        var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var660TT: Int = (var656 < 0 ? -var656 : var656);
+                        var660 = Math.floor(var660TT);
                         var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
                         var var665: Int;

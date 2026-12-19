@@ -28,7 +28,8 @@ class Bresenham {
         }
         var deltax: Int = x1 - x0;
         var var33: Int = y1 - y0;
-        var var19: Float = (y1 - y0 < 0 ? -var33 : var33);
+        var var19T: Int = (var33 < 0 ? -var33 : var33);
+        var var19: Float = var19T;
         var deltay: Int;
         if (var19 >= 0.0) {
             deltay = Std.int(var19);

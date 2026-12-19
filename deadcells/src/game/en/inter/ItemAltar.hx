@@ -845,7 +845,8 @@ class ItemAltar extends en.Interactive {
             }
             var var440: Int = var37 - var214;
             var var441: Int = var38 - var36;
-            var var443: Int = Math.floor((var38 - var36 < 0 ? -var441 : var441));
+            var var443T: Int = (var441 < 0 ? -var441 : var441);
+            var var443: Int = Math.floor(var443T);
             var var447: Int = Math.floor(var440 / 2.0);
             var var55: Int = var36;
             var var56: Int = (var36 < var38 ? 1 : -1);
@@ -1116,7 +1117,8 @@ class ItemAltar extends en.Interactive {
         }
         var var701: Int = var687 - var685;
         var var702: Int = var688 - var686;
-        var var706: Int = Math.floor((var688 - var686 < 0 ? -var702 : var702));
+        var var706T: Int = (var702 < 0 ? -var702 : var702);
+        var var706: Int = Math.floor(var706T);
         var var710: Int = Math.floor(var701 / 2.0);
         var var711: Int = var686;
         var var712: Int = (var686 < var688 ? 1 : -1);

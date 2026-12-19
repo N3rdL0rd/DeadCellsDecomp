@@ -640,7 +640,8 @@ class Blobby extends en.Mob {
                     }
                     var376 = var31 - var150;
                     var377 = var32 - var30;
-                    var379 = Math.floor((var32 - var30 < 0 ? -var377 : var377));
+                    var var379T: Int = (var377 < 0 ? -var377 : var377);
+                    var379 = Math.floor(var379T);
                     var383 = Math.floor(var376 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -878,7 +879,8 @@ class Blobby extends en.Mob {
                     }
                     var639 = var623 - var621;
                     var640 = var624 - var622;
-                    var644 = Math.floor((var624 - var622 < 0 ? -var640 : var640));
+                    var var644T: Int = (var640 < 0 ? -var640 : var640);
+                    var644 = Math.floor(var644T);
                     var648 = Math.floor(var639 / 2.0);
                     var649 = var622;
                     var650 = (var622 < var624 ? 1 : -1);
@@ -1779,7 +1781,8 @@ class Blobby extends en.Mob {
                     var var536: Int;
                     var536 = var276 - var271;
                     var var537: Int;
-                    var537 = Math.floor((var276 - var271 < 0 ? -var536 : var536));
+                    var var537T: Int = (var536 < 0 ? -var536 : var536);
+                    var537 = Math.floor(var537T);
                     var var540: Int;
                     var540 = Math.floor(var535 / 2.0);
                     var var49: Int;

@@ -237,7 +237,8 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 } else {
                     var128 = null;
                 }
-                var var133: Float = (var123 < 0 ? -var123 : var123);
+                var var133T: Int = (var123 < 0 ? -var123 : var123);
+                var var133: Float = var133T;
                 var widPx2: Float = var128.widPx;
                 var29 = var133 < var128.widPx / 24.0;
             } else {

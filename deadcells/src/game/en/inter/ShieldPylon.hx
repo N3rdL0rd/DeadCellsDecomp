@@ -331,7 +331,8 @@ class ShieldPylon extends en.Interactive {
                         var var366: Int;
                         var366 = var32 - var30;
                         var var368: Int;
-                        var368 = Math.floor((var32 - var30 < 0 ? -var366 : var366));
+                        var var368T: Int = (var366 < 0 ? -var366 : var366);
+                        var368 = Math.floor(var368T);
                         var var372: Int;
                         var372 = Math.floor(var365 / 2.0);
                         var var50: Int;
@@ -591,7 +592,8 @@ class ShieldPylon extends en.Interactive {
                         var var627: Int;
                         var627 = var613 - var611;
                         var var631: Int;
-                        var631 = Math.floor((var613 - var611 < 0 ? -var627 : var627));
+                        var var631T: Int = (var627 < 0 ? -var627 : var627);
+                        var631 = Math.floor(var631T);
                         var var635: Int;
                         var635 = Math.floor(var626 / 2.0);
                         var var636: Int;

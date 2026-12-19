@@ -1262,7 +1262,8 @@ class UpgradeShrine extends en.Interactive {
                     }
                     var483 = var256 - var254;
                     var484 = var40 - var255;
-                    var486 = Math.floor((var40 - var255 < 0 ? -var484 : var484));
+                    var var486T: Int = (var484 < 0 ? -var484 : var484);
+                    var486 = Math.floor(var486T);
                     var490 = Math.floor(var483 / 2.0);
                     var57 = var255;
                     var58 = (var255 < var40 ? 1 : -1);
@@ -1500,7 +1501,8 @@ class UpgradeShrine extends en.Interactive {
                     }
                     var744 = var730 - var728;
                     var745 = var731 - var729;
-                    var749 = Math.floor((var731 - var729 < 0 ? -var745 : var745));
+                    var var749T: Int = (var745 < 0 ? -var745 : var745);
+                    var749 = Math.floor(var749T);
                     var753 = Math.floor(var744 / 2.0);
                     var754 = var729;
                     var755 = (var729 < var731 ? 1 : -1);

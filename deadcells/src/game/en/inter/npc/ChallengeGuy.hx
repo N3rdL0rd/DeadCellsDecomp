@@ -394,7 +394,8 @@ class ChallengeGuy extends en.inter.Npc {
                         var var385: Int;
                         var385 = var34 - var32;
                         var var387: Int;
-                        var387 = Math.floor((var34 - var32 < 0 ? -var385 : var385));
+                        var var387T: Int = (var385 < 0 ? -var385 : var385);
+                        var387 = Math.floor(var387T);
                         var var391: Int;
                         var391 = Math.floor(var384 / 2.0);
                         var var52: Int;
@@ -654,7 +655,8 @@ class ChallengeGuy extends en.inter.Npc {
                         var var646: Int;
                         var646 = var632 - var630;
                         var var650: Int;
-                        var650 = Math.floor((var632 - var630 < 0 ? -var646 : var646));
+                        var var650T: Int = (var646 < 0 ? -var646 : var646);
+                        var650 = Math.floor(var650T);
                         var var654: Int;
                         var654 = Math.floor(var645 / 2.0);
                         var var655: Int;

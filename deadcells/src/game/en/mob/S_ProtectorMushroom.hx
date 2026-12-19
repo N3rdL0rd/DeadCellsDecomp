@@ -1410,7 +1410,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                 }
                                 var458 = var38 - var232;
                                 var459 = var39 - var37;
-                                var461 = Math.floor((var39 - var37 < 0 ? -var459 : var459));
+                                var var461T: Int = (var459 < 0 ? -var459 : var459);
+                                var461 = Math.floor(var461T);
                                 var465 = Math.floor(var458 / 2.0);
                                 var57 = var37;
                                 var58 = (var37 < var39 ? 1 : -1);
@@ -1647,7 +1648,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                 }
                                 var720 = var705 - var703;
                                 var721 = var706 - var704;
-                                var725 = Math.floor((var706 - var704 < 0 ? -var721 : var721));
+                                var var725T: Int = (var721 < 0 ? -var721 : var721);
+                                var725 = Math.floor(var725T);
                                 var729 = Math.floor(var720 / 2.0);
                                 var730 = var704;
                                 var731 = (var704 < var706 ? 1 : -1);

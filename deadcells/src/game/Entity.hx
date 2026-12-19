@@ -5771,7 +5771,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     }
                                     var441 = var39 - var212;
                                     var442 = var40 - var38;
-                                    var444 = Math.floor((var40 - var38 < 0 ? -var442 : var442));
+                                    var var444T: Int = (var442 < 0 ? -var442 : var442);
+                                    var444 = Math.floor(var444T);
                                     var448 = Math.floor(var441 / 2.0);
                                     var55 = var38;
                                     var56 = (var38 < var40 ? 1 : -1);
@@ -6021,7 +6022,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     }
                                     var702 = var688 - var686;
                                     var703 = var689 - var687;
-                                    var707 = Math.floor((var689 - var687 < 0 ? -var703 : var703));
+                                    var var707T: Int = (var703 < 0 ? -var703 : var703);
+                                    var707 = Math.floor(var707T);
                                     var711 = Math.floor(var702 / 2.0);
                                     var712 = var687;
                                     var713 = (var687 < var689 ? 1 : -1);
@@ -6289,7 +6291,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 }
                                 var441 = var39 - var212;
                                 var442 = var40 - var38;
-                                var444 = Math.floor((var40 - var38 < 0 ? -var442 : var442));
+                                var var444TT: Int = (var442 < 0 ? -var442 : var442);
+                                var444 = Math.floor(var444TT);
                                 var448 = Math.floor(var441 / 2.0);
                                 var55 = var38;
                                 var56 = (var38 < var40 ? 1 : -1);
@@ -6539,7 +6542,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 }
                                 var702 = var688 - var686;
                                 var703 = var689 - var687;
-                                var707 = Math.floor((var689 - var687 < 0 ? -var703 : var703));
+                                var var707TT: Int = (var703 < 0 ? -var703 : var703);
+                                var707 = Math.floor(var707TT);
                                 var711 = Math.floor(var702 / 2.0);
                                 var712 = var687;
                                 var713 = (var687 < var689 ? 1 : -1);

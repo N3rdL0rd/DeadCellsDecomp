@@ -486,7 +486,8 @@ class FrostBow extends tool.weap.BaseBow {
                                 var var499: Int;
                                 var499 = var49 - var47;
                                 var var501: Int;
-                                var501 = Math.floor((var49 - var47 < 0 ? -var499 : var499));
+                                var var501T: Int = (var499 < 0 ? -var499 : var499);
+                                var501 = Math.floor(var501T);
                                 var var505: Int;
                                 var505 = Math.floor(var498 / 2.0);
                                 var var67: Int;
@@ -746,7 +747,8 @@ class FrostBow extends tool.weap.BaseBow {
                                 var var762: Int;
                                 var762 = var746 - var744;
                                 var var766: Int;
-                                var766 = Math.floor((var746 - var744 < 0 ? -var762 : var762));
+                                var var766T: Int = (var762 < 0 ? -var762 : var762);
+                                var766 = Math.floor(var766T);
                                 var var770: Int;
                                 var770 = Math.floor(var761 / 2.0);
                                 var var771: Int;

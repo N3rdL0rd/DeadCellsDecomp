@@ -417,7 +417,8 @@ class TeslaCoil extends en.active.Turret {
                             var var403: Int;
                             var403 = var37 - var35;
                             var var405: Int;
-                            var405 = Math.floor((var37 - var35 < 0 ? -var403 : var403));
+                            var var405T: Int = (var403 < 0 ? -var403 : var403);
+                            var405 = Math.floor(var405T);
                             var var409: Int;
                             var409 = Math.floor(var402 / 2.0);
                             var var52: Int;
@@ -677,7 +678,8 @@ class TeslaCoil extends en.active.Turret {
                             var var664: Int;
                             var664 = var650 - var648;
                             var var668: Int;
-                            var668 = Math.floor((var650 - var648 < 0 ? -var664 : var664));
+                            var var668T: Int = (var664 < 0 ? -var664 : var664);
+                            var668 = Math.floor(var668T);
                             var var672: Int;
                             var672 = Math.floor(var663 / 2.0);
                             var var673: Int;

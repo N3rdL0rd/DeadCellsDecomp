@@ -1310,7 +1310,8 @@ class Game extends Process implements hxbit.Serializable {
                             }
                             var468 = var41 - var242;
                             var469 = var42 - var40;
-                            var471 = Math.floor((var42 - var40 < 0 ? -var469 : var469));
+                            var var471T: Int = (var469 < 0 ? -var469 : var469);
+                            var471 = Math.floor(var471T);
                             var475 = Math.floor(var468 / 2.0);
                             var60 = var40;
                             var61 = (var40 < var42 ? 1 : -1);
@@ -1550,7 +1551,8 @@ class Game extends Process implements hxbit.Serializable {
                             }
                             var731 = var715 - var713;
                             var732 = var716 - var714;
-                            var736 = Math.floor((var716 - var714 < 0 ? -var732 : var732));
+                            var var736T: Int = (var732 < 0 ? -var732 : var732);
+                            var736 = Math.floor(var736T);
                             var740 = Math.floor(var731 / 2.0);
                             var741 = var714;
                             var742 = (var714 < var716 ? 1 : -1);

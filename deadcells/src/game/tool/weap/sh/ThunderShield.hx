@@ -426,7 +426,8 @@ class ThunderShield extends tool.weap.BaseShield {
                             var var393: Int;
                             var393 = var41 - var39;
                             var var395: Int;
-                            var395 = Math.floor((var41 - var39 < 0 ? -var393 : var393));
+                            var var395T: Int = (var393 < 0 ? -var393 : var393);
+                            var395 = Math.floor(var395T);
                             var var399: Int;
                             var399 = Math.floor(var392 / 2.0);
                             var var59: Int;
@@ -719,7 +720,8 @@ class ThunderShield extends tool.weap.BaseShield {
                             var var654: Int;
                             var654 = var640 - var638;
                             var var658: Int;
-                            var658 = Math.floor((var640 - var638 < 0 ? -var654 : var654));
+                            var var658T: Int = (var654 < 0 ? -var654 : var654);
+                            var658 = Math.floor(var658T);
                             var var662: Int;
                             var662 = Math.floor(var653 / 2.0);
                             var var663: Int;
@@ -2236,7 +2238,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var var1122: Int;
                                 var1122 = var78 - var76;
                                 var var1124: Int;
-                                var1124 = Math.floor((var78 - var76 < 0 ? -var1122 : var1122));
+                                var var1124T: Int = (var1122 < 0 ? -var1122 : var1122);
+                                var1124 = Math.floor(var1124T);
                                 var var1128: Int;
                                 var1128 = Math.floor(var1121 / 2.0);
                                 var var93: Int;
@@ -2524,7 +2527,8 @@ class ThunderShield extends tool.weap.BaseShield {
                                 var var1383: Int;
                                 var1383 = var1369 - var1367;
                                 var var1387: Int;
-                                var1387 = Math.floor((var1369 - var1367 < 0 ? -var1383 : var1383));
+                                var var1387T: Int = (var1383 < 0 ? -var1383 : var1383);
+                                var1387 = Math.floor(var1387T);
                                 var var1391: Int;
                                 var1391 = Math.floor(var1382 / 2.0);
                                 var var1392: Int;

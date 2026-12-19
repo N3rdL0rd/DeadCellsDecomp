@@ -934,7 +934,8 @@ class Enforcer extends en.Mob {
                             }
                             var405 = var47 - var179;
                             var406 = var48 - var46;
-                            var408 = Math.floor((var48 - var46 < 0 ? -var406 : var406));
+                            var var408T: Int = (var406 < 0 ? -var406 : var406);
+                            var408 = Math.floor(var408T);
                             var412 = Math.floor(var405 / 2.0);
                             var66 = var46;
                             var67 = (var46 < var48 ? 1 : -1);
@@ -1172,7 +1173,8 @@ class Enforcer extends en.Mob {
                             }
                             var668 = var652 - var650;
                             var669 = var653 - var651;
-                            var673 = Math.floor((var653 - var651 < 0 ? -var669 : var669));
+                            var var673T: Int = (var669 < 0 ? -var669 : var669);
+                            var673 = Math.floor(var673T);
                             var677 = Math.floor(var668 / 2.0);
                             var678 = var651;
                             var679 = (var651 < var653 ? 1 : -1);
@@ -1921,7 +1923,8 @@ class Enforcer extends en.Mob {
                     var var368: Int;
                     var368 = var32 - var30;
                     var var370: Int;
-                    var370 = Math.floor((var32 - var30 < 0 ? -var368 : var368));
+                    var var370T: Int = (var368 < 0 ? -var368 : var368);
+                    var370 = Math.floor(var370T);
                     var var374: Int;
                     var374 = Math.floor(var367 / 2.0);
                     var var50: Int;
@@ -2181,7 +2184,8 @@ class Enforcer extends en.Mob {
                     var var631: Int;
                     var631 = var615 - var613;
                     var var635: Int;
-                    var635 = Math.floor((var615 - var613 < 0 ? -var631 : var631));
+                    var var635T: Int = (var631 < 0 ? -var631 : var631);
+                    var635 = Math.floor(var635T);
                     var var639: Int;
                     var639 = Math.floor(var630 / 2.0);
                     var var640: Int;

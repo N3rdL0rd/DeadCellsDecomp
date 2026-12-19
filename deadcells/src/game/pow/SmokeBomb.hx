@@ -1248,7 +1248,8 @@ class SmokeBomb extends Power {
                                 var var1168: Int;
                                 var1168 = var75 - var73;
                                 var var1170: Int;
-                                var1170 = Math.floor((var75 - var73 < 0 ? -var1168 : var1168));
+                                var var1170T: Int = (var1168 < 0 ? -var1168 : var1168);
+                                var1170 = Math.floor(var1170T);
                                 var var1174: Int;
                                 var1174 = Math.floor(var1167 / 2.0);
                                 var var90: Int;
@@ -1536,7 +1537,8 @@ class SmokeBomb extends Power {
                                 var var1429: Int;
                                 var1429 = var1415 - var1413;
                                 var var1433: Int;
-                                var1433 = Math.floor((var1415 - var1413 < 0 ? -var1429 : var1429));
+                                var var1433T: Int = (var1429 < 0 ? -var1429 : var1429);
+                                var1433 = Math.floor(var1433T);
                                 var var1437: Int;
                                 var1437 = Math.floor(var1428 / 2.0);
                                 var var1438: Int;

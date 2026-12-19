@@ -2529,7 +2529,8 @@ class CollectorSpin extends Power {
                                 var var1158: Int;
                                 var1158 = var68 - var66;
                                 var var1160: Int;
-                                var1160 = Math.floor((var68 - var66 < 0 ? -var1158 : var1158));
+                                var var1160T: Int = (var1158 < 0 ? -var1158 : var1158);
+                                var1160 = Math.floor(var1160T);
                                 var var1164: Int;
                                 var1164 = Math.floor(var1157 / 2.0);
                                 var var83: Int;
@@ -2817,7 +2818,8 @@ class CollectorSpin extends Power {
                                 var var1419: Int;
                                 var1419 = var1405 - var1403;
                                 var var1423: Int;
-                                var1423 = Math.floor((var1405 - var1403 < 0 ? -var1419 : var1419));
+                                var var1423T: Int = (var1419 < 0 ? -var1419 : var1419);
+                                var1423 = Math.floor(var1423T);
                                 var var1427: Int;
                                 var1427 = Math.floor(var1418 / 2.0);
                                 var var1428: Int;

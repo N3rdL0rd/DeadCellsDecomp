@@ -869,7 +869,8 @@ class Knight extends en.inter.Npc {
                         }
                         var389 = var35 - var163;
                         var390 = var36 - var34;
-                        var392 = Math.floor((var36 - var34 < 0 ? -var390 : var390));
+                        var var392T: Int = (var390 < 0 ? -var390 : var390);
+                        var392 = Math.floor(var392T);
                         var396 = Math.floor(var389 / 2.0);
                         var54 = var34;
                         var55 = (var34 < var36 ? 1 : -1);
@@ -1107,7 +1108,8 @@ class Knight extends en.inter.Npc {
                         }
                         var650 = var636 - var634;
                         var651 = var637 - var635;
-                        var655 = Math.floor((var637 - var635 < 0 ? -var651 : var651));
+                        var var655T: Int = (var651 < 0 ? -var651 : var651);
+                        var655 = Math.floor(var655T);
                         var659 = Math.floor(var650 / 2.0);
                         var660 = var635;
                         var661 = (var635 < var637 ? 1 : -1);

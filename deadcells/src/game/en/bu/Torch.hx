@@ -425,7 +425,8 @@ class Torch extends en.Bullet {
             }
             var var300: Int = var11 - var8;
             var var301: Int = var12 - var10;
-            var var302: Int = Math.floor((var12 - var10 < 0 ? -var301 : var301));
+            var var302T: Int = (var301 < 0 ? -var301 : var301);
+            var var302: Int = Math.floor(var302T);
             var var305: Int = Math.floor(var300 / 2.0);
             var var36: Int = var10;
             var var37: Int = (var10 < var12 ? 1 : -1);

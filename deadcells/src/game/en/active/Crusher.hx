@@ -474,7 +474,8 @@ class Crusher extends en.Active {
             }
             var var389: Int = var34 - var163;
             var var390: Int = var35 - var33;
-            var var392: Int = Math.floor((var35 - var33 < 0 ? -var390 : var390));
+            var var392T: Int = (var390 < 0 ? -var390 : var390);
+            var var392: Int = Math.floor(var392T);
             var var396: Int = Math.floor(var389 / 2.0);
             var var52: Int = var33;
             var var53: Int = (var33 < var35 ? 1 : -1);
@@ -720,7 +721,8 @@ class Crusher extends en.Active {
         }
         var var650: Int = var636 - var634;
         var var651: Int = var637 - var635;
-        var var655: Int = Math.floor((var637 - var635 < 0 ? -var651 : var651));
+        var var655T: Int = (var651 < 0 ? -var651 : var651);
+        var var655: Int = Math.floor(var655T);
         var var659: Int = Math.floor(var650 / 2.0);
         var var660: Int = var635;
         var var661: Int = (var635 < var637 ? 1 : -1);

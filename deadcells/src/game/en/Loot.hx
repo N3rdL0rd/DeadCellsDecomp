@@ -730,7 +730,8 @@ class Loot extends Entity {
                             var var398: Int;
                             var398 = var38 - var36;
                             var var400: Int;
-                            var400 = Math.floor((var38 - var36 < 0 ? -var398 : var398));
+                            var var400T: Int = (var398 < 0 ? -var398 : var398);
+                            var400 = Math.floor(var400T);
                             var var404: Int;
                             var404 = Math.floor(var397 / 2.0);
                             var var53: Int;
@@ -1018,7 +1019,8 @@ class Loot extends Entity {
                             var var659: Int;
                             var659 = var645 - var643;
                             var var663: Int;
-                            var663 = Math.floor((var645 - var643 < 0 ? -var659 : var659));
+                            var var663T: Int = (var659 < 0 ? -var659 : var659);
+                            var663 = Math.floor(var663T);
                             var var667: Int;
                             var667 = Math.floor(var658 / 2.0);
                             var var668: Int;
@@ -1447,7 +1449,8 @@ class Loot extends Entity {
                             var var1074: Int;
                             var1074 = var831 - var829;
                             var var1078: Int;
-                            var1078 = Math.floor((var831 - var829 < 0 ? -var1074 : var1074));
+                            var var1078T: Int = (var1074 < 0 ? -var1074 : var1074);
+                            var1078 = Math.floor(var1078T);
                             var var1082: Int;
                             var1082 = Math.floor(var1073 / 2.0);
                             var var1083: Int;
@@ -1735,7 +1738,8 @@ class Loot extends Entity {
                             var var1350: Int;
                             var1350 = var1335 - var1333;
                             var var1354: Int;
-                            var1354 = Math.floor((var1335 - var1333 < 0 ? -var1350 : var1350));
+                            var var1354T: Int = (var1350 < 0 ? -var1350 : var1350);
+                            var1354 = Math.floor(var1354T);
                             var var1358: Int;
                             var1358 = Math.floor(var1349 / 2.0);
                             var var1359: Int;

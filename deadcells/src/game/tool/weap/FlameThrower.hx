@@ -1207,7 +1207,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 var var1150: Int;
                                 var1150 = var68 - var919;
                                 var var1152: Int;
-                                var1152 = Math.floor((var68 - var919 < 0 ? -var1150 : var1150));
+                                var var1152T: Int = (var1150 < 0 ? -var1150 : var1150);
+                                var1152 = Math.floor(var1152T);
                                 var var1156: Int;
                                 var1156 = Math.floor(var1149 / 2.0);
                                 var var83: Int;
@@ -1495,7 +1496,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 var var1411: Int;
                                 var1411 = var1397 - var1395;
                                 var var1415: Int;
-                                var1415 = Math.floor((var1397 - var1395 < 0 ? -var1411 : var1411));
+                                var var1415T: Int = (var1411 < 0 ? -var1411 : var1411);
+                                var1415 = Math.floor(var1415T);
                                 var var1419: Int;
                                 var1419 = Math.floor(var1410 / 2.0);
                                 var var1420: Int;

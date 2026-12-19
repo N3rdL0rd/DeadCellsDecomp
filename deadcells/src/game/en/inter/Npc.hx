@@ -397,7 +397,8 @@ class Npc extends en.Interactive {
                         var var402: Int;
                         var402 = var35 - var33;
                         var var404: Int;
-                        var404 = Math.floor((var35 - var33 < 0 ? -var402 : var402));
+                        var var404T: Int = (var402 < 0 ? -var402 : var402);
+                        var404 = Math.floor(var404T);
                         var var408: Int;
                         var408 = Math.floor(var401 / 2.0);
                         var var53: Int;
@@ -657,7 +658,8 @@ class Npc extends en.Interactive {
                         var var663: Int;
                         var663 = var649 - var647;
                         var var667: Int;
-                        var667 = Math.floor((var649 - var647 < 0 ? -var663 : var663));
+                        var var667T: Int = (var663 < 0 ? -var663 : var663);
+                        var667 = Math.floor(var667T);
                         var var671: Int;
                         var671 = Math.floor(var662 / 2.0);
                         var var672: Int;
@@ -962,7 +964,8 @@ class Npc extends en.Interactive {
                         var var402: Int;
                         var402 = var35 - var33;
                         var var404: Int;
-                        var404 = Math.floor((var35 - var33 < 0 ? -var402 : var402));
+                        var var404TT: Int = (var402 < 0 ? -var402 : var402);
+                        var404 = Math.floor(var404TT);
                         var var408: Int;
                         var408 = Math.floor(var401 / 2.0);
                         var var53: Int;
@@ -1222,7 +1225,8 @@ class Npc extends en.Interactive {
                         var var663: Int;
                         var663 = var649 - var647;
                         var var667: Int;
-                        var667 = Math.floor((var649 - var647 < 0 ? -var663 : var663));
+                        var var667TT: Int = (var663 < 0 ? -var663 : var663);
+                        var667 = Math.floor(var667TT);
                         var var671: Int;
                         var671 = Math.floor(var662 / 2.0);
                         var var672: Int;

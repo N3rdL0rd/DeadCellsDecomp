@@ -657,7 +657,8 @@ class Comboter extends en.Mob {
                     }
                     var368 = var31 - var142;
                     var369 = var32 - var30;
-                    var371 = Math.floor((var32 - var30 < 0 ? -var369 : var369));
+                    var var371T: Int = (var369 < 0 ? -var369 : var369);
+                    var371 = Math.floor(var371T);
                     var375 = Math.floor(var368 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -895,7 +896,8 @@ class Comboter extends en.Mob {
                     }
                     var631 = var615 - var613;
                     var632 = var616 - var614;
-                    var636 = Math.floor((var616 - var614 < 0 ? -var632 : var632));
+                    var var636T: Int = (var632 < 0 ? -var632 : var632);
+                    var636 = Math.floor(var636T);
                     var640 = Math.floor(var631 / 2.0);
                     var641 = var614;
                     var642 = (var614 < var616 ? 1 : -1);
@@ -1293,7 +1295,8 @@ class Comboter extends en.Mob {
                     }
                     var368 = var31 - var142;
                     var369 = var32 - var30;
-                    var371 = Math.floor((var32 - var30 < 0 ? -var369 : var369));
+                    var var371TT: Int = (var369 < 0 ? -var369 : var369);
+                    var371 = Math.floor(var371TT);
                     var375 = Math.floor(var368 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -1531,7 +1534,8 @@ class Comboter extends en.Mob {
                     }
                     var631 = var615 - var613;
                     var632 = var616 - var614;
-                    var636 = Math.floor((var616 - var614 < 0 ? -var632 : var632));
+                    var var636TT: Int = (var632 < 0 ? -var632 : var632);
+                    var636 = Math.floor(var636TT);
                     var640 = Math.floor(var631 / 2.0);
                     var641 = var614;
                     var642 = (var614 < var616 ? 1 : -1);
@@ -2032,7 +2036,8 @@ class Comboter extends en.Mob {
                     }
                     var373 = var31 - var147;
                     var374 = var32 - var30;
-                    var376 = Math.floor((var32 - var30 < 0 ? -var374 : var374));
+                    var var376T: Int = (var374 < 0 ? -var374 : var374);
+                    var376 = Math.floor(var376T);
                     var380 = Math.floor(var373 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -2270,7 +2275,8 @@ class Comboter extends en.Mob {
                     }
                     var636 = var620 - var618;
                     var637 = var621 - var619;
-                    var641 = Math.floor((var621 - var619 < 0 ? -var637 : var637));
+                    var var641T: Int = (var637 < 0 ? -var637 : var637);
+                    var641 = Math.floor(var641T);
                     var645 = Math.floor(var636 / 2.0);
                     var646 = var619;
                     var647 = (var619 < var621 ? 1 : -1);

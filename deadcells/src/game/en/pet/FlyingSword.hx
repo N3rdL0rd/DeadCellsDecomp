@@ -3722,7 +3722,8 @@ class FlyingSword extends en.Pet {
                             }
                             var533 = var54 - var304;
                             var534 = var55 - var53;
-                            var536 = Math.floor((var55 - var53 < 0 ? -var534 : var534));
+                            var var536T: Int = (var534 < 0 ? -var534 : var534);
+                            var536 = Math.floor(var536T);
                             var540 = Math.floor(var533 / 2.0);
                             var70 = var53;
                             var71 = (var53 < var55 ? 1 : -1);
@@ -3958,7 +3959,8 @@ class FlyingSword extends en.Pet {
                             }
                             var794 = var780 - var778;
                             var795 = var781 - var779;
-                            var799 = Math.floor((var781 - var779 < 0 ? -var795 : var795));
+                            var var799T: Int = (var795 < 0 ? -var795 : var795);
+                            var799 = Math.floor(var799T);
                             var803 = Math.floor(var794 / 2.0);
                             var804 = var779;
                             var805 = (var779 < var781 ? 1 : -1);

@@ -730,7 +730,8 @@ class PirateChief extends en.Mob {
                         }
                         var356 = var33 - var130;
                         var357 = var34 - var32;
-                        var359 = Math.floor((var34 - var32 < 0 ? -var357 : var357));
+                        var var359T: Int = (var357 < 0 ? -var357 : var357);
+                        var359 = Math.floor(var359T);
                         var363 = Math.floor(var356 / 2.0);
                         var52 = var32;
                         var53 = (var32 < var34 ? 1 : -1);
@@ -968,7 +969,8 @@ class PirateChief extends en.Mob {
                         }
                         var617 = var603 - var601;
                         var618 = var604 - var602;
-                        var622 = Math.floor((var604 - var602 < 0 ? -var618 : var618));
+                        var var622T: Int = (var618 < 0 ? -var618 : var618);
+                        var622 = Math.floor(var622T);
                         var626 = Math.floor(var617 / 2.0);
                         var627 = var602;
                         var628 = (var602 < var604 ? 1 : -1);
@@ -1334,7 +1336,8 @@ class PirateChief extends en.Mob {
                         }
                         var386 = var31 - var160;
                         var387 = var32 - var30;
-                        var389 = Math.floor((var32 - var30 < 0 ? -var387 : var387));
+                        var var389T: Int = (var387 < 0 ? -var387 : var387);
+                        var389 = Math.floor(var389T);
                         var393 = Math.floor(var386 / 2.0);
                         var50 = var30;
                         var51 = (var30 < var32 ? 1 : -1);
@@ -1572,7 +1575,8 @@ class PirateChief extends en.Mob {
                         }
                         var647 = var633 - var631;
                         var648 = var634 - var632;
-                        var652 = Math.floor((var634 - var632 < 0 ? -var648 : var648));
+                        var var652T: Int = (var648 < 0 ? -var648 : var648);
+                        var652 = Math.floor(var652T);
                         var656 = Math.floor(var647 / 2.0);
                         var657 = var632;
                         var658 = (var632 < var634 ? 1 : -1);
@@ -1967,7 +1971,8 @@ class PirateChief extends en.Mob {
                             var var453: Int;
                             var453 = var43 - var41;
                             var var455: Int;
-                            var455 = Math.floor((var43 - var41 < 0 ? -var453 : var453));
+                            var var455T: Int = (var453 < 0 ? -var453 : var453);
+                            var455 = Math.floor(var455T);
                             var var459: Int;
                             var459 = Math.floor(var452 / 2.0);
                             var var61: Int;
@@ -2231,7 +2236,8 @@ class PirateChief extends en.Mob {
                             var var714: Int;
                             var714 = var700 - var698;
                             var var718: Int;
-                            var718 = Math.floor((var700 - var698 < 0 ? -var714 : var714));
+                            var var718T: Int = (var714 < 0 ? -var714 : var714);
+                            var718 = Math.floor(var718T);
                             var var722: Int;
                             var722 = Math.floor(var713 / 2.0);
                             var var723: Int;
@@ -3496,7 +3502,8 @@ class PirateChief extends en.Mob {
                             var var1090: Int;
                             var1090 = var59 - var57;
                             var var1092: Int;
-                            var1092 = Math.floor((var59 - var57 < 0 ? -var1090 : var1090));
+                            var var1092T: Int = (var1090 < 0 ? -var1090 : var1090);
+                            var1092 = Math.floor(var1092T);
                             var var1096: Int;
                             var1096 = Math.floor(var1089 / 2.0);
                             var var74: Int;
@@ -3784,7 +3791,8 @@ class PirateChief extends en.Mob {
                             var var1351: Int;
                             var1351 = var1337 - var1335;
                             var var1355: Int;
-                            var1355 = Math.floor((var1337 - var1335 < 0 ? -var1351 : var1351));
+                            var var1355T: Int = (var1351 < 0 ? -var1351 : var1351);
+                            var1355 = Math.floor(var1355T);
                             var var1359: Int;
                             var1359 = Math.floor(var1350 / 2.0);
                             var var1360: Int;
@@ -4157,7 +4165,8 @@ class PirateChief extends en.Mob {
                             var var462: Int;
                             var462 = var46 - var233;
                             var var464: Int;
-                            var464 = Math.floor((var46 - var233 < 0 ? -var462 : var462));
+                            var var464T: Int = (var462 < 0 ? -var462 : var462);
+                            var464 = Math.floor(var464T);
                             var var468: Int;
                             var468 = Math.floor(var461 / 2.0);
                             var var62: Int;
@@ -4445,7 +4454,8 @@ class PirateChief extends en.Mob {
                             var var723: Int;
                             var723 = var709 - var707;
                             var var727: Int;
-                            var727 = Math.floor((var709 - var707 < 0 ? -var723 : var723));
+                            var var727T: Int = (var723 < 0 ? -var723 : var723);
+                            var727 = Math.floor(var727T);
                             var var731: Int;
                             var731 = Math.floor(var722 / 2.0);
                             var var732: Int;

@@ -612,7 +612,8 @@ class BodyPart extends Entity {
                                 var var475: Int;
                                 var475 = var59 - var57;
                                 var var477: Int;
-                                var477 = Math.floor((var59 - var57 < 0 ? -var475 : var475));
+                                var var477T: Int = (var475 < 0 ? -var475 : var475);
+                                var477 = Math.floor(var477T);
                                 var var481: Int;
                                 var481 = Math.floor(var474 / 2.0);
                                 var var74: Int;
@@ -876,7 +877,8 @@ class BodyPart extends Entity {
                                 var var736: Int;
                                 var736 = var722 - var720;
                                 var var740: Int;
-                                var740 = Math.floor((var722 - var720 < 0 ? -var736 : var736));
+                                var var740T: Int = (var736 < 0 ? -var736 : var736);
+                                var740 = Math.floor(var740T);
                                 var var744: Int;
                                 var744 = Math.floor(var735 / 2.0);
                                 var var745: Int;

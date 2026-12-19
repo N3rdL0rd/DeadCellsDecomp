@@ -2431,7 +2431,8 @@ class WeakHomunculusHead extends Entity {
                                     var var589: Int;
                                     var589 = var58 - var56;
                                     var var591: Int;
-                                    var591 = Math.floor((var58 - var56 < 0 ? -var589 : var589));
+                                    var var591T: Int = (var589 < 0 ? -var589 : var589);
+                                    var591 = Math.floor(var591T);
                                     var var595: Int;
                                     var595 = Math.floor(var588 / 2.0);
                                     var var73: Int;
@@ -2719,7 +2720,8 @@ class WeakHomunculusHead extends Entity {
                                     var var850: Int;
                                     var850 = var836 - var834;
                                     var var854: Int;
-                                    var854 = Math.floor((var836 - var834 < 0 ? -var850 : var850));
+                                    var var854T: Int = (var850 < 0 ? -var850 : var850);
+                                    var854 = Math.floor(var854T);
                                     var var858: Int;
                                     var858 = Math.floor(var849 / 2.0);
                                     var var859: Int;

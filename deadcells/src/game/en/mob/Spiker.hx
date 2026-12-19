@@ -425,7 +425,8 @@ class Spiker extends en.Mob {
                             }
                             var410 = var34 - var184;
                             var411 = var35 - var33;
-                            var413 = Math.floor((var35 - var33 < 0 ? -var411 : var411));
+                            var var413T: Int = (var411 < 0 ? -var411 : var411);
+                            var413 = Math.floor(var413T);
                             var417 = Math.floor(var410 / 2.0);
                             var52 = var33;
                             var53 = (var33 < var35 ? 1 : -1);
@@ -663,7 +664,8 @@ class Spiker extends en.Mob {
                             }
                             var673 = var657 - var655;
                             var674 = var658 - var656;
-                            var678 = Math.floor((var658 - var656 < 0 ? -var674 : var674));
+                            var var678T: Int = (var674 < 0 ? -var674 : var674);
+                            var678 = Math.floor(var678T);
                             var682 = Math.floor(var673 / 2.0);
                             var683 = var656;
                             var684 = (var656 < var658 ? 1 : -1);

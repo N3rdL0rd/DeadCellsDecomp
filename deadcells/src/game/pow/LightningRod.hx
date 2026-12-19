@@ -1191,7 +1191,8 @@ class LightningRod extends Power {
                                 var var813: Int;
                                 var813 = var97 - var95;
                                 var var815: Int;
-                                var815 = Math.floor((var97 - var95 < 0 ? -var813 : var813));
+                                var var815T: Int = (var813 < 0 ? -var813 : var813);
+                                var815 = Math.floor(var815T);
                                 var var819: Int;
                                 var819 = Math.floor(var812 / 2.0);
                                 var var112: Int;
@@ -1479,7 +1480,8 @@ class LightningRod extends Power {
                                 var var1074: Int;
                                 var1074 = var1060 - var1058;
                                 var var1078: Int;
-                                var1078 = Math.floor((var1060 - var1058 < 0 ? -var1074 : var1074));
+                                var var1078T: Int = (var1074 < 0 ? -var1074 : var1074);
+                                var1078 = Math.floor(var1078T);
                                 var var1082: Int;
                                 var1082 = Math.floor(var1073 / 2.0);
                                 var var1083: Int;
@@ -2943,7 +2945,8 @@ class LightningRod extends Power {
                         var var395: Int;
                         var395 = var37 - var35;
                         var var397: Int;
-                        var397 = Math.floor((var37 - var35 < 0 ? -var395 : var395));
+                        var var397T: Int = (var395 < 0 ? -var395 : var395);
+                        var397 = Math.floor(var397T);
                         var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
                         var var55: Int;
@@ -3231,7 +3234,8 @@ class LightningRod extends Power {
                         var var656: Int;
                         var656 = var642 - var640;
                         var var660: Int;
-                        var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var660T: Int = (var656 < 0 ? -var656 : var656);
+                        var660 = Math.floor(var660T);
                         var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
                         var var665: Int;

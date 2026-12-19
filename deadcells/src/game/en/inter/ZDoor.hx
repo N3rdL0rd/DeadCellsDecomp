@@ -724,7 +724,8 @@ class ZDoor extends en.Interactive {
                                 var var431: Int;
                                 var431 = var44 - var42;
                                 var var433: Int;
-                                var433 = Math.floor((var44 - var42 < 0 ? -var431 : var431));
+                                var var433T: Int = (var431 < 0 ? -var431 : var431);
+                                var433 = Math.floor(var433T);
                                 var var437: Int;
                                 var437 = Math.floor(var430 / 2.0);
                                 var var59: Int;
@@ -984,7 +985,8 @@ class ZDoor extends en.Interactive {
                                 var var692: Int;
                                 var692 = var678 - var676;
                                 var var696: Int;
-                                var696 = Math.floor((var678 - var676 < 0 ? -var692 : var692));
+                                var var696T: Int = (var692 < 0 ? -var692 : var692);
+                                var696 = Math.floor(var696T);
                                 var var700: Int;
                                 var700 = Math.floor(var691 / 2.0);
                                 var var701: Int;

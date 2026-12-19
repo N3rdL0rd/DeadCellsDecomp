@@ -345,7 +345,8 @@ class Architect extends en.inter.Npc {
                         var var419: Int;
                         var419 = var37 - var35;
                         var var421: Int;
-                        var421 = Math.floor((var37 - var35 < 0 ? -var419 : var419));
+                        var var421T: Int = (var419 < 0 ? -var419 : var419);
+                        var421 = Math.floor(var421T);
                         var var425: Int;
                         var425 = Math.floor(var418 / 2.0);
                         var var55: Int;
@@ -630,7 +631,8 @@ class Architect extends en.inter.Npc {
                         var var680: Int;
                         var680 = var666 - var664;
                         var var684: Int;
-                        var684 = Math.floor((var666 - var664 < 0 ? -var680 : var680));
+                        var var684T: Int = (var680 < 0 ? -var680 : var680);
+                        var684 = Math.floor(var684T);
                         var var688: Int;
                         var688 = Math.floor(var679 / 2.0);
                         var var689: Int;

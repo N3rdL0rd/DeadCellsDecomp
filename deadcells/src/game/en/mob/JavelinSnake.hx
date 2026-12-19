@@ -557,7 +557,8 @@ class JavelinSnake extends en.Mob {
             }
             var var492: Int = var263 - var261;
             var var493: Int = var38 - var262;
-            var var495: Int = Math.floor((var38 - var262 < 0 ? -var493 : var493));
+            var var495T: Int = (var493 < 0 ? -var493 : var493);
+            var var495: Int = Math.floor(var495T);
             var var499: Int = Math.floor(var492 / 2.0);
             var var53: Int = var262;
             var var54: Int = (var262 < var38 ? 1 : -1);
@@ -803,7 +804,8 @@ class JavelinSnake extends en.Mob {
         }
         var var753: Int = var739 - var737;
         var var754: Int = var740 - var738;
-        var var758: Int = Math.floor((var740 - var738 < 0 ? -var754 : var754));
+        var var758T: Int = (var754 < 0 ? -var754 : var754);
+        var var758: Int = Math.floor(var758T);
         var var762: Int = Math.floor(var753 / 2.0);
         var var763: Int = var738;
         var var764: Int = (var738 < var740 ? 1 : -1);
@@ -1198,7 +1200,8 @@ class JavelinSnake extends en.Mob {
                                             var var506: Int;
                                             var506 = var40 - var38;
                                             var var508: Int;
-                                            var508 = Math.floor((var40 - var38 < 0 ? -var506 : var506));
+                                            var var508T: Int = (var506 < 0 ? -var506 : var506);
+                                            var508 = Math.floor(var508T);
                                             var var512: Int;
                                             var512 = Math.floor(var505 / 2.0);
                                             var var57: Int;
@@ -1486,7 +1489,8 @@ class JavelinSnake extends en.Mob {
                                             var var767: Int;
                                             var767 = var753 - var751;
                                             var var771: Int;
-                                            var771 = Math.floor((var753 - var751 < 0 ? -var767 : var767));
+                                            var var771T: Int = (var767 < 0 ? -var767 : var767);
+                                            var771 = Math.floor(var771T);
                                             var var775: Int;
                                             var775 = Math.floor(var766 / 2.0);
                                             var var776: Int;
@@ -1801,7 +1805,8 @@ class JavelinSnake extends en.Mob {
                                                 var var1172: Int;
                                                 var1172 = var929 - var927;
                                                 var var1176: Int;
-                                                var1176 = Math.floor((var929 - var927 < 0 ? -var1172 : var1172));
+                                                var var1176T: Int = (var1172 < 0 ? -var1172 : var1172);
+                                                var1176 = Math.floor(var1176T);
                                                 var var1180: Int;
                                                 var1180 = Math.floor(var1171 / 2.0);
                                                 var var1181: Int;
@@ -2089,7 +2094,8 @@ class JavelinSnake extends en.Mob {
                                                 var var1448: Int;
                                                 var1448 = var1433 - var1431;
                                                 var var1452: Int;
-                                                var1452 = Math.floor((var1433 - var1431 < 0 ? -var1448 : var1448));
+                                                var var1452T: Int = (var1448 < 0 ? -var1448 : var1448);
+                                                var1452 = Math.floor(var1452T);
                                                 var var1456: Int;
                                                 var1456 = Math.floor(var1447 / 2.0);
                                                 var var1457: Int;

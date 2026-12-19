@@ -406,7 +406,8 @@ class MagicBowArrow extends en.Bullet {
                             var var368: Int;
                             var368 = var37 - var35;
                             var var370: Int;
-                            var370 = Math.floor((var37 - var35 < 0 ? -var368 : var368));
+                            var var370T: Int = (var368 < 0 ? -var368 : var368);
+                            var370 = Math.floor(var370T);
                             var var374: Int;
                             var374 = Math.floor(var367 / 2.0);
                             var var52: Int;
@@ -670,7 +671,8 @@ class MagicBowArrow extends en.Bullet {
                             var var629: Int;
                             var629 = var615 - var613;
                             var var633: Int;
-                            var633 = Math.floor((var615 - var613 < 0 ? -var629 : var629));
+                            var var633T: Int = (var629 < 0 ? -var629 : var629);
+                            var633 = Math.floor(var633T);
                             var var637: Int;
                             var637 = Math.floor(var628 / 2.0);
                             var var638: Int;

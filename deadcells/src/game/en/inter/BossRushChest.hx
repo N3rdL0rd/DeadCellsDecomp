@@ -966,7 +966,8 @@ class BossRushChest extends en.Interactive {
                         var var426: Int;
                         var426 = var38 - var36;
                         var var428: Int;
-                        var428 = Math.floor((var38 - var36 < 0 ? -var426 : var426));
+                        var var428T: Int = (var426 < 0 ? -var426 : var426);
+                        var428 = Math.floor(var428T);
                         var var432: Int;
                         var432 = Math.floor(var425 / 2.0);
                         var var56: Int;
@@ -1254,7 +1255,8 @@ class BossRushChest extends en.Interactive {
                         var var687: Int;
                         var687 = var673 - var671;
                         var var691: Int;
-                        var691 = Math.floor((var673 - var671 < 0 ? -var687 : var687));
+                        var var691T: Int = (var687 < 0 ? -var687 : var687);
+                        var691 = Math.floor(var691T);
                         var var695: Int;
                         var695 = Math.floor(var686 / 2.0);
                         var var696: Int;
@@ -1541,7 +1543,8 @@ class BossRushChest extends en.Interactive {
                         var var1115: Int;
                         var1115 = var872 - var870;
                         var var1119: Int;
-                        var1119 = Math.floor((var872 - var870 < 0 ? -var1115 : var1115));
+                        var var1119T: Int = (var1115 < 0 ? -var1115 : var1115);
+                        var1119 = Math.floor(var1119T);
                         var var1123: Int;
                         var1123 = Math.floor(var1114 / 2.0);
                         var var1124: Int;
@@ -1829,7 +1832,8 @@ class BossRushChest extends en.Interactive {
                         var var1390: Int;
                         var1390 = var1375 - var1373;
                         var var1394: Int;
-                        var1394 = Math.floor((var1375 - var1373 < 0 ? -var1390 : var1390));
+                        var var1394T: Int = (var1390 < 0 ? -var1390 : var1390);
+                        var1394 = Math.floor(var1394T);
                         var var1398: Int;
                         var1398 = Math.floor(var1389 / 2.0);
                         var var1399: Int;
@@ -2119,7 +2123,8 @@ class BossRushChest extends en.Interactive {
                             var var1800: Int;
                             var1800 = var1557 - var1555;
                             var var1804: Int;
-                            var1804 = Math.floor((var1557 - var1555 < 0 ? -var1800 : var1800));
+                            var var1804T: Int = (var1800 < 0 ? -var1800 : var1800);
+                            var1804 = Math.floor(var1804T);
                             var var1808: Int;
                             var1808 = Math.floor(var1799 / 2.0);
                             var var1809: Int;
@@ -2407,7 +2412,8 @@ class BossRushChest extends en.Interactive {
                             var var2075: Int;
                             var2075 = var2060 - var2058;
                             var var2079: Int;
-                            var2079 = Math.floor((var2060 - var2058 < 0 ? -var2075 : var2075));
+                            var var2079T: Int = (var2075 < 0 ? -var2075 : var2075);
+                            var2079 = Math.floor(var2079T);
                             var var2083: Int;
                             var2083 = Math.floor(var2074 / 2.0);
                             var var2084: Int;

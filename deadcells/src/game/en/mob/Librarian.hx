@@ -787,7 +787,8 @@ class Librarian extends en.Mob {
                         }
                         var386 = var30 - var160;
                         var387 = var31 - var29;
-                        var389 = Math.floor((var31 - var29 < 0 ? -var387 : var387));
+                        var var389T: Int = (var387 < 0 ? -var387 : var387);
+                        var389 = Math.floor(var389T);
                         var393 = Math.floor(var386 / 2.0);
                         var49 = var29;
                         var50 = (var29 < var31 ? 1 : -1);
@@ -1005,7 +1006,8 @@ class Librarian extends en.Mob {
                         }
                         var647 = var633 - var631;
                         var648 = var634 - var632;
-                        var652 = Math.floor((var634 - var632 < 0 ? -var648 : var648));
+                        var var652T: Int = (var648 < 0 ? -var648 : var648);
+                        var652 = Math.floor(var652T);
                         var656 = Math.floor(var647 / 2.0);
                         var657 = var632;
                         var658 = (var632 < var634 ? 1 : -1);

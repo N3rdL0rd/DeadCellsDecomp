@@ -719,7 +719,8 @@ class Harpy extends en.Mob {
             }
             var var387: Int = var31 - var161;
             var var388: Int = var32 - var30;
-            var var390: Int = Math.floor((var32 - var30 < 0 ? -var388 : var388));
+            var var390T: Int = (var388 < 0 ? -var388 : var388);
+            var var390: Int = Math.floor(var390T);
             var var394: Int = Math.floor(var387 / 2.0);
             var var49: Int = var30;
             var var50: Int = (var30 < var32 ? 1 : -1);
@@ -990,7 +991,8 @@ class Harpy extends en.Mob {
         }
         var var648: Int = var634 - var632;
         var var649: Int = var635 - var633;
-        var var653: Int = Math.floor((var635 - var633 < 0 ? -var649 : var649));
+        var var653T: Int = (var649 < 0 ? -var649 : var649);
+        var var653: Int = Math.floor(var653T);
         var var657: Int = Math.floor(var648 / 2.0);
         var var658: Int = var633;
         var var659: Int = (var633 < var635 ? 1 : -1);

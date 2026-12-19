@@ -2688,7 +2688,8 @@ class Mob extends Entity {
             var var102: en.Mob = this;
             var cx2: Int = var102.cx;
             var var8: Int = fcx - var102.cx;
-            var var11: Float = (var8 < 0 ? -var8 : var8);
+            var var11T: Int = (var8 < 0 ? -var8 : var8);
+            var var11: Float = var11T;
             var var14: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
             var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = var14.props;
             if (cast(var14.props.distance, Float) >= var11) {
@@ -2721,7 +2722,8 @@ class Mob extends Entity {
             var var125: en.Mob = this;
             var cx3: Int = var125.cx;
             var var127: Int = tcx - var125.cx;
-            var var130: Float = (var127 < 0 ? -var127 : var127);
+            var var130T: Int = (var127 < 0 ? -var127 : var127);
+            var var130: Float = var130T;
             var var131: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
             var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = var131.props;
             if (cast(var131.props.distance, Float) >= var130) {
@@ -3054,7 +3056,8 @@ class Mob extends Entity {
                                     }
                                     var611 = var52 - var382;
                                     var612 = var53 - var383;
-                                    var614 = Math.floor((var53 - var383 < 0 ? -var612 : var612));
+                                    var var614T: Int = (var612 < 0 ? -var612 : var612);
+                                    var614 = Math.floor(var614T);
                                     var618 = Math.floor(var611 / 2.0);
                                     var69 = var383;
                                     cy6 = (var383 < var53 ? 1 : -1);
@@ -3310,7 +3313,8 @@ class Mob extends Entity {
                                     }
                                     var874 = var858 - var856;
                                     var875 = var859 - var857;
-                                    var879 = Math.floor((var859 - var857 < 0 ? -var875 : var875));
+                                    var var879T: Int = (var875 < 0 ? -var875 : var875);
+                                    var879 = Math.floor(var879T);
                                     var883 = Math.floor(var874 / 2.0);
                                     var884 = var857;
                                     var885 = (var857 < var859 ? 1 : -1);
@@ -4277,7 +4281,8 @@ class Mob extends Entity {
                                         }
                                         var1242 = var57 - var1012;
                                         var1243 = var58 - var1013;
-                                        var1245 = Math.floor((var58 - var1013 < 0 ? -var1243 : var1243));
+                                        var var1245T: Int = (var1243 < 0 ? -var1243 : var1243);
+                                        var1245 = Math.floor(var1245T);
                                         var1249 = Math.floor(var1242 / 2.0);
                                         var73 = var1013;
                                         var74 = (var1013 < var58 ? 1 : -1);
@@ -4533,7 +4538,8 @@ class Mob extends Entity {
                                         }
                                         var1505 = var1489 - var1487;
                                         var1506 = var1490 - var1488;
-                                        var1510 = Math.floor((var1490 - var1488 < 0 ? -var1506 : var1506));
+                                        var var1510T: Int = (var1506 < 0 ? -var1506 : var1506);
+                                        var1510 = Math.floor(var1510T);
                                         var1514 = Math.floor(var1505 / 2.0);
                                         var1515 = var1488;
                                         var1516 = (var1488 < var1490 ? 1 : -1);
@@ -9281,7 +9287,8 @@ class Mob extends Entity {
                                     var var607: Int;
                                     var607 = var61 - var59;
                                     var var609: Int;
-                                    var609 = Math.floor((var61 - var59 < 0 ? -var607 : var607));
+                                    var var609T: Int = (var607 < 0 ? -var607 : var607);
+                                    var609 = Math.floor(var609T);
                                     var var613: Int;
                                     var613 = Math.floor(var606 / 2.0);
                                     var var76: Int;
@@ -9545,7 +9552,8 @@ class Mob extends Entity {
                                     var var868: Int;
                                     var868 = var854 - var852;
                                     var var872: Int;
-                                    var872 = Math.floor((var854 - var852 < 0 ? -var868 : var868));
+                                    var var872T: Int = (var868 < 0 ? -var868 : var868);
+                                    var872 = Math.floor(var872T);
                                     var var876: Int;
                                     var876 = Math.floor(var867 / 2.0);
                                     var var877: Int;
@@ -10561,7 +10569,8 @@ class Mob extends Entity {
                             var var415: Int;
                             var415 = var42 - var40;
                             var var417: Int;
-                            var417 = Math.floor((var42 - var40 < 0 ? -var415 : var415));
+                            var var417T: Int = (var415 < 0 ? -var415 : var415);
+                            var417 = Math.floor(var417T);
                             var var421: Int;
                             var421 = Math.floor(var414 / 2.0);
                             var var57: Int;
@@ -10821,7 +10830,8 @@ class Mob extends Entity {
                             var var676: Int;
                             var676 = var662 - var660;
                             var var680: Int;
-                            var680 = Math.floor((var662 - var660 < 0 ? -var676 : var676));
+                            var var680T: Int = (var676 < 0 ? -var676 : var676);
+                            var680 = Math.floor(var680T);
                             var var684: Int;
                             var684 = Math.floor(var675 / 2.0);
                             var var685: Int;
@@ -13006,7 +13016,8 @@ class Mob extends Entity {
                         var var409: Int;
                         var409 = var39 - var37;
                         var var411: Int;
-                        var411 = Math.floor((var39 - var37 < 0 ? -var409 : var409));
+                        var var411T: Int = (var409 < 0 ? -var409 : var409);
+                        var411 = Math.floor(var411T);
                         var var415: Int;
                         var415 = Math.floor(var408 / 2.0);
                         var var54: Int;
@@ -13291,7 +13302,8 @@ class Mob extends Entity {
                         var var670: Int;
                         var670 = var656 - var654;
                         var var674: Int;
-                        var674 = Math.floor((var656 - var654 < 0 ? -var670 : var670));
+                        var var674T: Int = (var670 < 0 ? -var670 : var670);
+                        var674 = Math.floor(var674T);
                         var var678: Int;
                         var678 = Math.floor(var669 / 2.0);
                         var var679: Int;
@@ -16046,7 +16058,8 @@ class Mob extends Entity {
                             var var484: Int;
                             var484 = var44 - var42;
                             var var486: Int;
-                            var486 = Math.floor((var44 - var42 < 0 ? -var484 : var484));
+                            var var486T: Int = (var484 < 0 ? -var484 : var484);
+                            var486 = Math.floor(var486T);
                             var var490: Int;
                             var490 = Math.floor(var483 / 2.0);
                             var var59: Int;
@@ -16334,7 +16347,8 @@ class Mob extends Entity {
                             var var747: Int;
                             var747 = var731 - var729;
                             var var751: Int;
-                            var751 = Math.floor((var731 - var729 < 0 ? -var747 : var747));
+                            var var751T: Int = (var747 < 0 ? -var747 : var747);
+                            var751 = Math.floor(var751T);
                             var var755: Int;
                             var755 = Math.floor(var746 / 2.0);
                             var var756: Int;
@@ -16969,7 +16983,8 @@ class Mob extends Entity {
                                 var var410: Int;
                                 var410 = var38 - var36;
                                 var var412: Int;
-                                var412 = Math.floor((var38 - var36 < 0 ? -var410 : var410));
+                                var var412T: Int = (var410 < 0 ? -var410 : var410);
+                                var412 = Math.floor(var412T);
                                 var var416: Int;
                                 var416 = Math.floor(var409 / 2.0);
                                 var var56: Int;
@@ -17229,7 +17244,8 @@ class Mob extends Entity {
                                 var var673: Int;
                                 var673 = var657 - var655;
                                 var var677: Int;
-                                var677 = Math.floor((var657 - var655 < 0 ? -var673 : var673));
+                                var var677T: Int = (var673 < 0 ? -var673 : var673);
+                                var677 = Math.floor(var677T);
                                 var var681: Int;
                                 var681 = Math.floor(var672 / 2.0);
                                 var var682: Int;

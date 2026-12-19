@@ -699,7 +699,8 @@ class BankEntrance extends en.Interactive {
                         var var469: Int;
                         var469 = var47 - var45;
                         var var471: Int;
-                        var471 = Math.floor((var47 - var45 < 0 ? -var469 : var469));
+                        var var471T: Int = (var469 < 0 ? -var469 : var469);
+                        var471 = Math.floor(var471T);
                         var var475: Int;
                         var475 = Math.floor(var468 / 2.0);
                         var var62: Int;
@@ -987,7 +988,8 @@ class BankEntrance extends en.Interactive {
                         var var730: Int;
                         var730 = var716 - var714;
                         var var734: Int;
-                        var734 = Math.floor((var716 - var714 < 0 ? -var730 : var730));
+                        var var734T: Int = (var730 < 0 ? -var730 : var730);
+                        var734 = Math.floor(var734T);
                         var var738: Int;
                         var738 = Math.floor(var729 / 2.0);
                         var var739: Int;
@@ -1274,7 +1276,8 @@ class BankEntrance extends en.Interactive {
                         var var1160: Int;
                         var1160 = var917 - var915;
                         var var1164: Int;
-                        var1164 = Math.floor((var917 - var915 < 0 ? -var1160 : var1160));
+                        var var1164T: Int = (var1160 < 0 ? -var1160 : var1160);
+                        var1164 = Math.floor(var1164T);
                         var var1168: Int;
                         var1168 = Math.floor(var1159 / 2.0);
                         var var1169: Int;
@@ -1562,7 +1565,8 @@ class BankEntrance extends en.Interactive {
                         var var1435: Int;
                         var1435 = var1420 - var1418;
                         var var1439: Int;
-                        var1439 = Math.floor((var1420 - var1418 < 0 ? -var1435 : var1435));
+                        var var1439T: Int = (var1435 < 0 ? -var1435 : var1435);
+                        var1439 = Math.floor(var1439T);
                         var var1443: Int;
                         var1443 = Math.floor(var1434 / 2.0);
                         var var1444: Int;
@@ -1852,7 +1856,8 @@ class BankEntrance extends en.Interactive {
                             var var1845: Int;
                             var1845 = var1602 - var1600;
                             var var1849: Int;
-                            var1849 = Math.floor((var1602 - var1600 < 0 ? -var1845 : var1845));
+                            var var1849T: Int = (var1845 < 0 ? -var1845 : var1845);
+                            var1849 = Math.floor(var1849T);
                             var var1853: Int;
                             var1853 = Math.floor(var1844 / 2.0);
                             var var1854: Int;
@@ -2140,7 +2145,8 @@ class BankEntrance extends en.Interactive {
                             var var2120: Int;
                             var2120 = var2105 - var2103;
                             var var2124: Int;
-                            var2124 = Math.floor((var2105 - var2103 < 0 ? -var2120 : var2120));
+                            var var2124T: Int = (var2120 < 0 ? -var2120 : var2120);
+                            var2124 = Math.floor(var2124T);
                             var var2128: Int;
                             var2128 = Math.floor(var2119 / 2.0);
                             var var2129: Int;

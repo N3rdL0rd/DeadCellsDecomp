@@ -593,7 +593,8 @@ class QueenRapier extends tool.Cooldown.Weapon {
                     }
                     var362 = var159 - var148;
                     var363 = var171 - var23;
-                    var365 = Math.floor((var171 - var23 < 0 ? -var363 : var363));
+                    var var365T: Int = (var363 < 0 ? -var363 : var363);
+                    var365 = Math.floor(var365T);
                     var369 = Math.floor(var362 / 2.0);
                     var43 = var23;
                     var44 = (var23 < var171 ? 1 : -1);

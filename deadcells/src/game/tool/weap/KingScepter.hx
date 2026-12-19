@@ -474,7 +474,8 @@ class KingScepter extends tool.Cooldown.Weapon {
                         }
                         var413 = var34 - var187;
                         var414 = var35 - var33;
-                        var416 = Math.floor((var35 - var33 < 0 ? -var414 : var414));
+                        var var416T: Int = (var414 < 0 ? -var414 : var414);
+                        var416 = Math.floor(var416T);
                         var420 = Math.floor(var413 / 2.0);
                         var53 = var33;
                         var54 = (var33 < var35 ? 1 : -1);
@@ -712,7 +713,8 @@ class KingScepter extends tool.Cooldown.Weapon {
                         }
                         var674 = var660 - var658;
                         var675 = var661 - var659;
-                        var679 = Math.floor((var661 - var659 < 0 ? -var675 : var675));
+                        var var679T: Int = (var675 < 0 ? -var675 : var675);
+                        var679 = Math.floor(var679T);
                         var683 = Math.floor(var674 / 2.0);
                         var684 = var659;
                         var685 = (var659 < var661 ? 1 : -1);

@@ -773,7 +773,8 @@ class TimedItem extends en.Interactive {
                     var var422: Int;
                     var422 = var39 - var193;
                     var var424: Int;
-                    var424 = Math.floor((var39 - var193 < 0 ? -var422 : var422));
+                    var var424T: Int = (var422 < 0 ? -var422 : var422);
+                    var424 = Math.floor(var424T);
                     var var428: Int;
                     var428 = Math.floor(var421 / 2.0);
                     var var55: Int;
@@ -1058,7 +1059,8 @@ class TimedItem extends en.Interactive {
                     var var683: Int;
                     var683 = var669 - var667;
                     var var687: Int;
-                    var687 = Math.floor((var669 - var667 < 0 ? -var683 : var683));
+                    var var687T: Int = (var683 < 0 ? -var683 : var683);
+                    var687 = Math.floor(var687T);
                     var var691: Int;
                     var691 = Math.floor(var682 / 2.0);
                     var var692: Int;

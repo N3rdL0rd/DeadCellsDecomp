@@ -903,7 +903,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             }
             var var1032: Int = var41 - var803;
             var var1033: Int = var42 - var40;
-            var var1035: Int = Math.floor((var42 - var40 < 0 ? -var1033 : var1033));
+            var var1035T: Int = (var1033 < 0 ? -var1033 : var1033);
+            var var1035: Int = Math.floor(var1035T);
             var var1039: Int = Math.floor(var1032 / 2.0);
             var var57: Int = var40;
             var var58: Int = (var40 < var42 ? 1 : -1);
@@ -1145,7 +1146,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         var var1293: Int = var1279 - var1277;
         var var1294: Int = var1280 - var1278;
-        var var1298: Int = Math.floor((var1280 - var1278 < 0 ? -var1294 : var1294));
+        var var1298T: Int = (var1294 < 0 ? -var1294 : var1294);
+        var var1298: Int = Math.floor(var1298T);
         var var1302: Int = Math.floor(var1293 / 2.0);
         var var1303: Int = var1278;
         var var1304: Int = (var1278 < var1280 ? 1 : -1);

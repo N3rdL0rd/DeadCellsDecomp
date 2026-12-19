@@ -1310,7 +1310,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367T: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367T);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -1548,7 +1549,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632T: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632T);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);
@@ -2285,7 +2287,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367TT: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367TT);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -2523,7 +2526,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632TT: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632TT);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);
@@ -4069,7 +4073,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var369 = var31 - var143;
                     var370 = var32 - var30;
-                    var372 = Math.floor((var32 - var30 < 0 ? -var370 : var370));
+                    var var372T: Int = (var370 < 0 ? -var370 : var370);
+                    var372 = Math.floor(var372T);
                     var376 = Math.floor(var369 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -4307,7 +4312,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var632 = var616 - var614;
                     var633 = var617 - var615;
-                    var637 = Math.floor((var617 - var615 < 0 ? -var633 : var633));
+                    var var637T: Int = (var633 < 0 ? -var633 : var633);
+                    var637 = Math.floor(var637T);
                     var641 = Math.floor(var632 / 2.0);
                     var642 = var615;
                     var643 = (var615 < var617 ? 1 : -1);
@@ -12181,7 +12187,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var374: Int;
                     var374 = var32 - var30;
                     var var376: Int;
-                    var376 = Math.floor((var32 - var30 < 0 ? -var374 : var374));
+                    var var376T: Int = (var374 < 0 ? -var374 : var374);
+                    var376 = Math.floor(var376T);
                     var var380: Int;
                     var380 = Math.floor(var373 / 2.0);
                     var var50: Int;
@@ -12441,7 +12448,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var637: Int;
                     var637 = var621 - var619;
                     var var641: Int;
-                    var641 = Math.floor((var621 - var619 < 0 ? -var637 : var637));
+                    var var641T: Int = (var637 < 0 ? -var637 : var637);
+                    var641 = Math.floor(var641T);
                     var var645: Int;
                     var645 = Math.floor(var636 / 2.0);
                     var var646: Int;

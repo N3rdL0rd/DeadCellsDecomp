@@ -578,7 +578,8 @@ class Wings extends Power {
                             var var485: Int;
                             var485 = var63 - var61;
                             var var487: Int;
-                            var487 = Math.floor((var63 - var61 < 0 ? -var485 : var485));
+                            var var487T: Int = (var485 < 0 ? -var485 : var485);
+                            var487 = Math.floor(var487T);
                             var var491: Int;
                             var491 = Math.floor(var484 / 2.0);
                             var var80: Int;
@@ -866,7 +867,8 @@ class Wings extends Power {
                             var var746: Int;
                             var746 = var732 - var730;
                             var var750: Int;
-                            var750 = Math.floor((var732 - var730 < 0 ? -var746 : var746));
+                            var var750T: Int = (var746 < 0 ? -var746 : var746);
+                            var750 = Math.floor(var750T);
                             var var754: Int;
                             var754 = Math.floor(var745 / 2.0);
                             var var755: Int;
@@ -1487,7 +1489,8 @@ class Wings extends Power {
                             var var443: Int;
                             var443 = var52 - var50;
                             var var445: Int;
-                            var445 = Math.floor((var52 - var50 < 0 ? -var443 : var443));
+                            var var445T: Int = (var443 < 0 ? -var443 : var443);
+                            var445 = Math.floor(var445T);
                             var var449: Int;
                             var449 = Math.floor(var442 / 2.0);
                             var var69: Int;
@@ -1775,7 +1778,8 @@ class Wings extends Power {
                             var var704: Int;
                             var704 = var690 - var688;
                             var var708: Int;
-                            var708 = Math.floor((var690 - var688 < 0 ? -var704 : var704));
+                            var var708T: Int = (var704 < 0 ? -var704 : var704);
+                            var708 = Math.floor(var708T);
                             var var712: Int;
                             var712 = Math.floor(var703 / 2.0);
                             var var713: Int;
@@ -2404,7 +2408,8 @@ class Wings extends Power {
                         }
                         var414 = var44 - var187;
                         var415 = var45 - var43;
-                        var417 = Math.floor((var45 - var43 < 0 ? -var415 : var415));
+                        var var417T: Int = (var415 < 0 ? -var415 : var415);
+                        var417 = Math.floor(var417T);
                         var421 = Math.floor(var414 / 2.0);
                         var62 = var43;
                         var63 = (var43 < var45 ? 1 : -1);
@@ -2642,7 +2647,8 @@ class Wings extends Power {
                         }
                         var675 = var661 - var659;
                         var676 = var662 - var660;
-                        var680 = Math.floor((var662 - var660 < 0 ? -var676 : var676));
+                        var var680T: Int = (var676 < 0 ? -var676 : var676);
+                        var680 = Math.floor(var680T);
                         var684 = Math.floor(var675 / 2.0);
                         var685 = var660;
                         var686 = (var660 < var662 ? 1 : -1);

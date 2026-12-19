@@ -1694,7 +1694,8 @@ class BoilerRoom extends en.Mob {
                                     var var1086: Int;
                                     var1086 = var17 - var855;
                                     var var1088: Int;
-                                    var1088 = Math.floor((var17 - var855 < 0 ? -var1086 : var1086));
+                                    var var1088T: Int = (var1086 < 0 ? -var1086 : var1086);
+                                    var1088 = Math.floor(var1088T);
                                     var var1092: Int;
                                     var1092 = Math.floor(var1085 / 2.0);
                                     var var71: Int;
@@ -1982,7 +1983,8 @@ class BoilerRoom extends en.Mob {
                                     var var1347: Int;
                                     var1347 = var1333 - var1331;
                                     var var1351: Int;
-                                    var1351 = Math.floor((var1333 - var1331 < 0 ? -var1347 : var1347));
+                                    var var1351T: Int = (var1347 < 0 ? -var1347 : var1347);
+                                    var1351 = Math.floor(var1351T);
                                     var var1355: Int;
                                     var1355 = Math.floor(var1346 / 2.0);
                                     var var1356: Int;
@@ -2343,7 +2345,8 @@ class BoilerRoom extends en.Mob {
                                     var var1716: Int;
                                     var1716 = var1473 - var1471;
                                     var var1720: Int;
-                                    var1720 = Math.floor((var1473 - var1471 < 0 ? -var1716 : var1716));
+                                    var var1720T: Int = (var1716 < 0 ? -var1716 : var1716);
+                                    var1720 = Math.floor(var1720T);
                                     var var1724: Int;
                                     var1724 = Math.floor(var1715 / 2.0);
                                     var var1725: Int;
@@ -2616,7 +2619,8 @@ class BoilerRoom extends en.Mob {
                                     var var1992: Int;
                                     var1992 = var1977 - var1975;
                                     var var1996: Int;
-                                    var1996 = Math.floor((var1977 - var1975 < 0 ? -var1992 : var1992));
+                                    var var1996T: Int = (var1992 < 0 ? -var1992 : var1992);
+                                    var1996 = Math.floor(var1996T);
                                     var var2000: Int;
                                     var2000 = Math.floor(var1991 / 2.0);
                                     var var2001: Int;
@@ -3677,7 +3681,8 @@ class BoilerRoom extends en.Mob {
                                     var var3005: Int;
                                     var3005 = var2763 - var2761;
                                     var var3009: Int;
-                                    var3009 = Math.floor((var2763 - var2761 < 0 ? -var3005 : var3005));
+                                    var var3009T: Int = (var3005 < 0 ? -var3005 : var3005);
+                                    var3009 = Math.floor(var3009T);
                                     var var3013: Int;
                                     var3013 = Math.floor(var3004 / 2.0);
                                     var var3014: Int;
@@ -3965,7 +3970,8 @@ class BoilerRoom extends en.Mob {
                                     var var3279: Int;
                                     var3279 = var3264 - var3262;
                                     var var3283: Int;
-                                    var3283 = Math.floor((var3264 - var3262 < 0 ? -var3279 : var3279));
+                                    var var3283T: Int = (var3279 < 0 ? -var3279 : var3279);
+                                    var3283 = Math.floor(var3283T);
                                     var var3287: Int;
                                     var3287 = Math.floor(var3278 / 2.0);
                                     var var3288: Int;
@@ -4327,7 +4333,8 @@ class BoilerRoom extends en.Mob {
                                     var var3648: Int;
                                     var3648 = var3405 - var3403;
                                     var var3652: Int;
-                                    var3652 = Math.floor((var3405 - var3403 < 0 ? -var3648 : var3648));
+                                    var var3652T: Int = (var3648 < 0 ? -var3648 : var3648);
+                                    var3652 = Math.floor(var3652T);
                                     var var3656: Int;
                                     var3656 = Math.floor(var3647 / 2.0);
                                     var var3657: Int;
@@ -4600,7 +4607,8 @@ class BoilerRoom extends en.Mob {
                                     var var3924: Int;
                                     var3924 = var3909 - var3907;
                                     var var3928: Int;
-                                    var3928 = Math.floor((var3909 - var3907 < 0 ? -var3924 : var3924));
+                                    var var3928T: Int = (var3924 < 0 ? -var3924 : var3924);
+                                    var3928 = Math.floor(var3928T);
                                     var var3932: Int;
                                     var3932 = Math.floor(var3923 / 2.0);
                                     var var3933: Int;

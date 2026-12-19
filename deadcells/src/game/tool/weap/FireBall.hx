@@ -380,7 +380,8 @@ class FireBall extends tool.Cooldown.Weapon {
             }
             var var297: Int = var11 - var9;
             var var298: Int = var12 - var10;
-            var var299: Int = Math.floor((var12 - var10 < 0 ? -var298 : var298));
+            var var299T: Int = (var298 < 0 ? -var298 : var298);
+            var var299: Int = Math.floor(var299T);
             var var302: Int = Math.floor(var297 / 2.0);
             var var36: Int = var10;
             var var37: Int = (var10 < var12 ? 1 : -1);

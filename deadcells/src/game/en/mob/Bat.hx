@@ -323,7 +323,8 @@ class Bat extends en.Mob {
                         var var387: Int;
                         var387 = var32 - var30;
                         var var389: Int;
-                        var389 = Math.floor((var32 - var30 < 0 ? -var387 : var387));
+                        var var389T: Int = (var387 < 0 ? -var387 : var387);
+                        var389 = Math.floor(var389T);
                         var var393: Int;
                         var393 = Math.floor(var386 / 2.0);
                         var var50: Int;
@@ -608,7 +609,8 @@ class Bat extends en.Mob {
                         var var648: Int;
                         var648 = var634 - var632;
                         var var652: Int;
-                        var652 = Math.floor((var634 - var632 < 0 ? -var648 : var648));
+                        var var652T: Int = (var648 < 0 ? -var648 : var648);
+                        var652 = Math.floor(var652T);
                         var var656: Int;
                         var656 = Math.floor(var647 / 2.0);
                         var var657: Int;

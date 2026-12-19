@@ -396,7 +396,8 @@ class AreaShield extends tool.weap.BaseShield {
                             var var439: Int;
                             var439 = var50 - var48;
                             var var441: Int;
-                            var441 = Math.floor((var50 - var48 < 0 ? -var439 : var439));
+                            var var441T: Int = (var439 < 0 ? -var439 : var439);
+                            var441 = Math.floor(var441T);
                             var var445: Int;
                             var445 = Math.floor(var438 / 2.0);
                             var var68: Int;
@@ -660,7 +661,8 @@ class AreaShield extends tool.weap.BaseShield {
                             var var700: Int;
                             var700 = var686 - var684;
                             var var704: Int;
-                            var704 = Math.floor((var686 - var684 < 0 ? -var700 : var700));
+                            var var704T: Int = (var700 < 0 ? -var700 : var700);
+                            var704 = Math.floor(var704T);
                             var var708: Int;
                             var708 = Math.floor(var699 / 2.0);
                             var var709: Int;

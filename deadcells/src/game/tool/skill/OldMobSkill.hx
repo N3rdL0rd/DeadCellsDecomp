@@ -416,7 +416,8 @@ class OldMobSkill extends OldSkill {
                         var var375: Int;
                         var375 = var33 - var31;
                         var var377: Int;
-                        var377 = Math.floor((var33 - var31 < 0 ? -var375 : var375));
+                        var var377T: Int = (var375 < 0 ? -var375 : var375);
+                        var377 = Math.floor(var377T);
                         var var381: Int;
                         var381 = Math.floor(var374 / 2.0);
                         var var50: Int;
@@ -704,7 +705,8 @@ class OldMobSkill extends OldSkill {
                         var var636: Int;
                         var636 = var622 - var620;
                         var var640: Int;
-                        var640 = Math.floor((var622 - var620 < 0 ? -var636 : var636));
+                        var var640T: Int = (var636 < 0 ? -var636 : var636);
+                        var640 = Math.floor(var640T);
                         var var644: Int;
                         var644 = Math.floor(var635 / 2.0);
                         var var645: Int;

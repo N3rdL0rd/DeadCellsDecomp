@@ -1381,7 +1381,8 @@ class CursedChest extends en.Interactive {
                         var var448: Int;
                         var448 = var38 - var36;
                         var var450: Int;
-                        var450 = Math.floor((var38 - var36 < 0 ? -var448 : var448));
+                        var var450T: Int = (var448 < 0 ? -var448 : var448);
+                        var450 = Math.floor(var450T);
                         var var454: Int;
                         var454 = Math.floor(var447 / 2.0);
                         var var56: Int;
@@ -1669,7 +1670,8 @@ class CursedChest extends en.Interactive {
                         var var709: Int;
                         var709 = var695 - var693;
                         var var713: Int;
-                        var713 = Math.floor((var695 - var693 < 0 ? -var709 : var709));
+                        var var713T: Int = (var709 < 0 ? -var709 : var709);
+                        var713 = Math.floor(var713T);
                         var var717: Int;
                         var717 = Math.floor(var708 / 2.0);
                         var var718: Int;
@@ -1959,7 +1961,8 @@ class CursedChest extends en.Interactive {
                         var var1158: Int;
                         var1158 = var915 - var913;
                         var var1162: Int;
-                        var1162 = Math.floor((var915 - var913 < 0 ? -var1158 : var1158));
+                        var var1162T: Int = (var1158 < 0 ? -var1158 : var1158);
+                        var1162 = Math.floor(var1162T);
                         var var1166: Int;
                         var1166 = Math.floor(var1157 / 2.0);
                         var var1167: Int;
@@ -2247,7 +2250,8 @@ class CursedChest extends en.Interactive {
                         var var1433: Int;
                         var1433 = var1418 - var1416;
                         var var1437: Int;
-                        var1437 = Math.floor((var1418 - var1416 < 0 ? -var1433 : var1433));
+                        var var1437T: Int = (var1433 < 0 ? -var1433 : var1433);
+                        var1437 = Math.floor(var1437T);
                         var var1441: Int;
                         var1441 = Math.floor(var1432 / 2.0);
                         var var1442: Int;
@@ -2537,7 +2541,8 @@ class CursedChest extends en.Interactive {
                             var var1844: Int;
                             var1844 = var1601 - var1599;
                             var var1848: Int;
-                            var1848 = Math.floor((var1601 - var1599 < 0 ? -var1844 : var1844));
+                            var var1848T: Int = (var1844 < 0 ? -var1844 : var1844);
+                            var1848 = Math.floor(var1848T);
                             var var1852: Int;
                             var1852 = Math.floor(var1843 / 2.0);
                             var var1853: Int;
@@ -2825,7 +2830,8 @@ class CursedChest extends en.Interactive {
                             var var2119: Int;
                             var2119 = var2104 - var2102;
                             var var2123: Int;
-                            var2123 = Math.floor((var2104 - var2102 < 0 ? -var2119 : var2119));
+                            var var2123T: Int = (var2119 < 0 ? -var2119 : var2119);
+                            var2123 = Math.floor(var2123T);
                             var var2127: Int;
                             var2127 = Math.floor(var2118 / 2.0);
                             var var2128: Int;

@@ -637,7 +637,8 @@ class EliteShrine extends en.Interactive {
                                 var var395: Int;
                                 var395 = var39 - var37;
                                 var var397: Int;
-                                var397 = Math.floor((var39 - var37 < 0 ? -var395 : var395));
+                                var var397T: Int = (var395 < 0 ? -var395 : var395);
+                                var397 = Math.floor(var397T);
                                 var var401: Int;
                                 var401 = Math.floor(var394 / 2.0);
                                 var var54: Int;
@@ -897,7 +898,8 @@ class EliteShrine extends en.Interactive {
                                 var var656: Int;
                                 var656 = var642 - var640;
                                 var var660: Int;
-                                var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                                var var660T: Int = (var656 < 0 ? -var656 : var656);
+                                var660 = Math.floor(var660T);
                                 var var664: Int;
                                 var664 = Math.floor(var655 / 2.0);
                                 var var665: Int;
@@ -1251,7 +1253,8 @@ class EliteShrine extends en.Interactive {
                             var var367: Int;
                             var367 = var39 - var37;
                             var var369: Int;
-                            var369 = Math.floor((var39 - var37 < 0 ? -var367 : var367));
+                            var var369T: Int = (var367 < 0 ? -var367 : var367);
+                            var369 = Math.floor(var369T);
                             var var373: Int;
                             var373 = Math.floor(var366 / 2.0);
                             var var54: Int;
@@ -1511,7 +1514,8 @@ class EliteShrine extends en.Interactive {
                             var var628: Int;
                             var628 = var614 - var612;
                             var var632: Int;
-                            var632 = Math.floor((var614 - var612 < 0 ? -var628 : var628));
+                            var var632T: Int = (var628 < 0 ? -var628 : var628);
+                            var632 = Math.floor(var632T);
                             var var636: Int;
                             var636 = Math.floor(var627 / 2.0);
                             var var637: Int;

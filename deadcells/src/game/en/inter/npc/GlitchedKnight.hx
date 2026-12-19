@@ -432,7 +432,8 @@ class GlitchedKnight extends en.inter.Npc {
                         var var391: Int;
                         var391 = var35 - var33;
                         var var393: Int;
-                        var393 = Math.floor((var35 - var33 < 0 ? -var391 : var391));
+                        var var393T: Int = (var391 < 0 ? -var391 : var391);
+                        var393 = Math.floor(var393T);
                         var var397: Int;
                         var397 = Math.floor(var390 / 2.0);
                         var var53: Int;
@@ -692,7 +693,8 @@ class GlitchedKnight extends en.inter.Npc {
                         var var652: Int;
                         var652 = var638 - var636;
                         var var656: Int;
-                        var656 = Math.floor((var638 - var636 < 0 ? -var652 : var652));
+                        var var656T: Int = (var652 < 0 ? -var652 : var652);
+                        var656 = Math.floor(var656T);
                         var var660: Int;
                         var660 = Math.floor(var651 / 2.0);
                         var var661: Int;

@@ -1093,7 +1093,8 @@ class AdeleScytheGhost extends en.Mob {
                         }
                         var407 = infosFlagsProps - var181;
                         var408 = var36 - var34;
-                        var410 = Math.floor((var36 - var34 < 0 ? -var408 : var408));
+                        var var410T: Int = (var408 < 0 ? -var408 : var408);
+                        var410 = Math.floor(var410T);
                         var414 = Math.floor(var407 / 2.0);
                         var54 = var34;
                         var55 = (var34 < var36 ? 1 : -1);
@@ -1329,7 +1330,8 @@ class AdeleScytheGhost extends en.Mob {
                         }
                         var669 = var654 - var652;
                         var670 = var655 - var653;
-                        var674 = Math.floor((var655 - var653 < 0 ? -var670 : var670));
+                        var var674T: Int = (var670 < 0 ? -var670 : var670);
+                        var674 = Math.floor(var674T);
                         var678 = Math.floor(var669 / 2.0);
                         var679 = var653;
                         var680 = (var653 < var655 ? 1 : -1);
@@ -1560,7 +1562,8 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var1039 = var796 - var794;
                             var1040 = var797 - var795;
-                            var1044 = Math.floor((var797 - var795 < 0 ? -var1040 : var1040));
+                            var var1044T: Int = (var1040 < 0 ? -var1040 : var1040);
+                            var1044 = Math.floor(var1044T);
                             var1048 = Math.floor(var1039 / 2.0);
                             var1049 = var795;
                             var1050 = (var795 < var797 ? 1 : -1);
@@ -1796,7 +1799,8 @@ class AdeleScytheGhost extends en.Mob {
                             }
                             var1314 = var1299 - var1297;
                             var1315 = var1300 - var1298;
-                            var1319 = Math.floor((var1300 - var1298 < 0 ? -var1315 : var1315));
+                            var var1319T: Int = (var1315 < 0 ? -var1315 : var1315);
+                            var1319 = Math.floor(var1319T);
                             var1323 = Math.floor(var1314 / 2.0);
                             var1324 = var1298;
                             var1325 = (var1298 < var1300 ? 1 : -1);
@@ -2315,7 +2319,8 @@ class AdeleScytheGhost extends en.Mob {
                                 var var320: Int;
                                 var320 = var41 - var39;
                                 var var322: Int;
-                                var322 = Math.floor((var41 - var39 < 0 ? -var320 : var320));
+                                var var322T: Int = (var320 < 0 ? -var320 : var320);
+                                var322 = Math.floor(var322T);
                                 var var326: Int;
                                 var326 = Math.floor(var319 / 2.0);
                                 var var54: Int;
@@ -2522,7 +2527,8 @@ class AdeleScytheGhost extends en.Mob {
                                 var var468: Int;
                                 var468 = var454 - var452;
                                 var var472: Int;
-                                var472 = Math.floor((var454 - var452 < 0 ? -var468 : var468));
+                                var var472T: Int = (var468 < 0 ? -var468 : var468);
+                                var472 = Math.floor(var472T);
                                 var var476: Int;
                                 var476 = Math.floor(var467 / 2.0);
                                 var var477: Int;
@@ -2882,7 +2888,8 @@ class AdeleScytheGhost extends en.Mob {
                                 var var834: Int;
                                 var834 = var592 - var590;
                                 var var838: Int;
-                                var838 = Math.floor((var592 - var590 < 0 ? -var834 : var834));
+                                var var838T: Int = (var834 < 0 ? -var834 : var834);
+                                var838 = Math.floor(var838T);
                                 var var842: Int;
                                 var842 = Math.floor(var833 / 2.0);
                                 var var843: Int;
@@ -3155,7 +3162,8 @@ class AdeleScytheGhost extends en.Mob {
                                 var var1107: Int;
                                 var1107 = var1092 - var1090;
                                 var var1111: Int;
-                                var1111 = Math.floor((var1092 - var1090 < 0 ? -var1107 : var1107));
+                                var var1111T: Int = (var1107 < 0 ? -var1107 : var1107);
+                                var1111 = Math.floor(var1111T);
                                 var var1115: Int;
                                 var1115 = Math.floor(var1106 / 2.0);
                                 var var1116: Int;

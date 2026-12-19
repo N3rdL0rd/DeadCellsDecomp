@@ -807,7 +807,8 @@ class Whip extends tool.Cooldown.Weapon {
             }
             var var1021: Int = var41 - var792;
             var var1022: Int = var42 - var40;
-            var var1024: Int = Math.floor((var42 - var40 < 0 ? -var1022 : var1022));
+            var var1024T: Int = (var1022 < 0 ? -var1022 : var1022);
+            var var1024: Int = Math.floor(var1024T);
             var var1028: Int = Math.floor(var1021 / 2.0);
             var var57: Int = var40;
             var var58: Int = (var40 < var42 ? 1 : -1);
@@ -1057,7 +1058,8 @@ class Whip extends tool.Cooldown.Weapon {
         }
         var var1282: Int = var1268 - var1266;
         var var1283: Int = var1269 - var1267;
-        var var1287: Int = Math.floor((var1269 - var1267 < 0 ? -var1283 : var1283));
+        var var1287T: Int = (var1283 < 0 ? -var1283 : var1283);
+        var var1287: Int = Math.floor(var1287T);
         var var1291: Int = Math.floor(var1282 / 2.0);
         var var1292: Int = var1267;
         var var1293: Int = (var1267 < var1269 ? 1 : -1);

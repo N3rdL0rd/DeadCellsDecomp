@@ -740,7 +740,8 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                             }
                             var458 = var45 - var232;
                             var459 = var46 - var44;
-                            var461 = Math.floor((var46 - var44 < 0 ? -var459 : var459));
+                            var var461T: Int = (var459 < 0 ? -var459 : var459);
+                            var461 = Math.floor(var461T);
                             var465 = Math.floor(var458 / 2.0);
                             var63 = var44;
                             var64 = (var44 < var46 ? 1 : -1);
@@ -978,7 +979,8 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                             }
                             var721 = var705 - var703;
                             var722 = var706 - var704;
-                            var726 = Math.floor((var706 - var704 < 0 ? -var722 : var722));
+                            var var726T: Int = (var722 < 0 ? -var722 : var722);
+                            var726 = Math.floor(var726T);
                             var730 = Math.floor(var721 / 2.0);
                             var731 = var704;
                             var732 = (var704 < var706 ? 1 : -1);

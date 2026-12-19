@@ -536,7 +536,8 @@ class Blacksmith extends en.inter.Npc {
                         }
                         var363 = var33 - var137;
                         var364 = var34 - var32;
-                        var366 = Math.floor((var34 - var32 < 0 ? -var364 : var364));
+                        var var366T: Int = (var364 < 0 ? -var364 : var364);
+                        var366 = Math.floor(var366T);
                         var370 = Math.floor(var363 / 2.0);
                         var52 = var32;
                         var53 = (var32 < var34 ? 1 : -1);
@@ -792,7 +793,8 @@ class Blacksmith extends en.inter.Npc {
                         }
                         var624 = var610 - var608;
                         var625 = var611 - var609;
-                        var629 = Math.floor((var611 - var609 < 0 ? -var625 : var625));
+                        var var629T: Int = (var625 < 0 ? -var625 : var625);
+                        var629 = Math.floor(var629T);
                         var633 = Math.floor(var624 / 2.0);
                         var634 = var609;
                         var635 = (var609 < var611 ? 1 : -1);
@@ -1135,7 +1137,8 @@ class Blacksmith extends en.inter.Npc {
                         }
                         var1139 = var898 - var896;
                         var1140 = var899 - var897;
-                        var1144 = Math.floor((var899 - var897 < 0 ? -var1140 : var1140));
+                        var var1144T: Int = (var1140 < 0 ? -var1140 : var1140);
+                        var1144 = Math.floor(var1144T);
                         var1148 = Math.floor(var1139 / 2.0);
                         var1149 = var897;
                         var1150 = (var897 < var899 ? 1 : -1);
@@ -1391,7 +1394,8 @@ class Blacksmith extends en.inter.Npc {
                         }
                         var1413 = var1398 - var1396;
                         var1414 = var1399 - var1397;
-                        var1418 = Math.floor((var1399 - var1397 < 0 ? -var1414 : var1414));
+                        var var1418T: Int = (var1414 < 0 ? -var1414 : var1414);
+                        var1418 = Math.floor(var1418T);
                         var1422 = Math.floor(var1413 / 2.0);
                         var1423 = var1397;
                         var1424 = (var1397 < var1399 ? 1 : -1);

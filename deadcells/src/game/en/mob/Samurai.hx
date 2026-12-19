@@ -713,7 +713,8 @@ class Samurai extends en.Mob {
                             }
                             var459 = var58 - var233;
                             var460 = var59 - var57;
-                            var462 = Math.floor((var59 - var57 < 0 ? -var460 : var460));
+                            var var462T: Int = (var460 < 0 ? -var460 : var460);
+                            var462 = Math.floor(var462T);
                             var466 = Math.floor(var459 / 2.0);
                             var77 = var57;
                             var78 = (var57 < var59 ? 1 : -1);
@@ -953,7 +954,8 @@ class Samurai extends en.Mob {
                             }
                             var722 = var706 - var704;
                             var723 = var707 - var705;
-                            var727 = Math.floor((var707 - var705 < 0 ? -var723 : var723));
+                            var var727T: Int = (var723 < 0 ? -var723 : var723);
+                            var727 = Math.floor(var727T);
                             var731 = Math.floor(var722 / 2.0);
                             var732 = var705;
                             var733 = (var705 < var707 ? 1 : -1);

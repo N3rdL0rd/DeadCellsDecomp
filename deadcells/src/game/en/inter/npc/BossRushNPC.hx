@@ -870,7 +870,8 @@ class BossRushNPC extends en.inter.Npc {
                         var var416: Int;
                         var416 = var37 - var35;
                         var var418: Int;
-                        var418 = Math.floor((var37 - var35 < 0 ? -var416 : var416));
+                        var var418T: Int = (var416 < 0 ? -var416 : var416);
+                        var418 = Math.floor(var418T);
                         var var422: Int;
                         var422 = Math.floor(var415 / 2.0);
                         var var55: Int;
@@ -1130,7 +1131,8 @@ class BossRushNPC extends en.inter.Npc {
                         var var677: Int;
                         var677 = var663 - var661;
                         var var681: Int;
-                        var681 = Math.floor((var663 - var661 < 0 ? -var677 : var677));
+                        var var681T: Int = (var677 < 0 ? -var677 : var677);
+                        var681 = Math.floor(var681T);
                         var var685: Int;
                         var685 = Math.floor(var676 / 2.0);
                         var var686: Int;

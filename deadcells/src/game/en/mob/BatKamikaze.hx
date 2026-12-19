@@ -379,7 +379,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             var var401: Int;
                             var401 = var39 - var37;
                             var var403: Int;
-                            var403 = Math.floor((var39 - var37 < 0 ? -var401 : var401));
+                            var var403T: Int = (var401 < 0 ? -var401 : var401);
+                            var403 = Math.floor(var403T);
                             var var407: Int;
                             var407 = Math.floor(var400 / 2.0);
                             var var57: Int;
@@ -643,7 +644,8 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                             var var662: Int;
                             var662 = var648 - var646;
                             var var666: Int;
-                            var666 = Math.floor((var648 - var646 < 0 ? -var662 : var662));
+                            var var666T: Int = (var662 < 0 ? -var662 : var662);
+                            var666 = Math.floor(var666T);
                             var var670: Int;
                             var670 = Math.floor(var661 / 2.0);
                             var var671: Int;

@@ -877,7 +877,8 @@ class Stomper extends en.Mob {
                             var var421: Int;
                             var421 = var43 - var192;
                             var var423: Int;
-                            var423 = Math.floor((var43 - var192 < 0 ? -var421 : var421));
+                            var var423T: Int = (var421 < 0 ? -var421 : var421);
+                            var423 = Math.floor(var423T);
                             var var427: Int;
                             var427 = Math.floor(var420 / 2.0);
                             var var59: Int;
@@ -1166,7 +1167,8 @@ class Stomper extends en.Mob {
                             var var682: Int;
                             var682 = var668 - var666;
                             var var686: Int;
-                            var686 = Math.floor((var668 - var666 < 0 ? -var682 : var682));
+                            var var686T: Int = (var682 < 0 ? -var682 : var682);
+                            var686 = Math.floor(var686T);
                             var var690: Int;
                             var690 = Math.floor(var681 / 2.0);
                             var var691: Int;

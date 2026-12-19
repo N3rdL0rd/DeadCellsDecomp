@@ -1319,7 +1319,8 @@ class CastleKnight extends en.Mob {
                                     var var1047: Int;
                                     var1047 = var53 - var51;
                                     var var1049: Int;
-                                    var1049 = Math.floor((var53 - var51 < 0 ? -var1047 : var1047));
+                                    var var1049T: Int = (var1047 < 0 ? -var1047 : var1047);
+                                    var1049 = Math.floor(var1049T);
                                     var var1053: Int;
                                     var1053 = Math.floor(var1046 / 2.0);
                                     var var68: Int;
@@ -1607,7 +1608,8 @@ class CastleKnight extends en.Mob {
                                     var var1308: Int;
                                     var1308 = var1294 - var1292;
                                     var var1312: Int;
-                                    var1312 = Math.floor((var1294 - var1292 < 0 ? -var1308 : var1308));
+                                    var var1312T: Int = (var1308 < 0 ? -var1308 : var1308);
+                                    var1312 = Math.floor(var1312T);
                                     var var1316: Int;
                                     var1316 = Math.floor(var1307 / 2.0);
                                     var var1317: Int;

@@ -1247,7 +1247,8 @@ class Mimic extends en.Mob {
                             var var434: Int;
                             var434 = var47 - var45;
                             var var436: Int;
-                            var436 = Math.floor((var47 - var45 < 0 ? -var434 : var434));
+                            var var436T: Int = (var434 < 0 ? -var434 : var434);
+                            var436 = Math.floor(var436T);
                             var var440: Int;
                             var440 = Math.floor(var433 / 2.0);
                             var var65: Int;
@@ -1511,7 +1512,8 @@ class Mimic extends en.Mob {
                             var var697: Int;
                             var697 = var681 - var679;
                             var var701: Int;
-                            var701 = Math.floor((var681 - var679 < 0 ? -var697 : var697));
+                            var var701T: Int = (var697 < 0 ? -var697 : var697);
+                            var701 = Math.floor(var701T);
                             var var705: Int;
                             var705 = Math.floor(var696 / 2.0);
                             var var706: Int;

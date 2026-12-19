@@ -1013,7 +1013,8 @@ class LeapingDuelyst extends en.Mob {
                             }
                             var426 = var38 - var200;
                             var427 = var39 - var37;
-                            var429 = Math.floor((var39 - var37 < 0 ? -var427 : var427));
+                            var var429T: Int = (var427 < 0 ? -var427 : var427);
+                            var429 = Math.floor(var429T);
                             var433 = Math.floor(var426 / 2.0);
                             pivot2 = var37;
                             var58 = (var37 < var39 ? 1 : -1);
@@ -1253,7 +1254,8 @@ class LeapingDuelyst extends en.Mob {
                             }
                             var689 = var673 - var671;
                             var690 = var674 - var672;
-                            var694 = Math.floor((var674 - var672 < 0 ? -var690 : var690));
+                            var var694T: Int = (var690 < 0 ? -var690 : var690);
+                            var694 = Math.floor(var694T);
                             var698 = Math.floor(var689 / 2.0);
                             var699 = var672;
                             var700 = (var672 < var674 ? 1 : -1);

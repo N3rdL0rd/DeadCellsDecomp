@@ -570,7 +570,8 @@ class Merchant extends en.Interactive {
                         var var397: Int;
                         var397 = var34 - var32;
                         var var399: Int;
-                        var399 = Math.floor((var34 - var32 < 0 ? -var397 : var397));
+                        var var399T: Int = (var397 < 0 ? -var397 : var397);
+                        var399 = Math.floor(var399T);
                         var var403: Int;
                         var403 = Math.floor(var396 / 2.0);
                         var var52: Int;
@@ -858,7 +859,8 @@ class Merchant extends en.Interactive {
                         var var658: Int;
                         var658 = var644 - var642;
                         var var662: Int;
-                        var662 = Math.floor((var644 - var642 < 0 ? -var658 : var658));
+                        var var662T: Int = (var658 < 0 ? -var658 : var658);
+                        var662 = Math.floor(var662T);
                         var var666: Int;
                         var666 = Math.floor(var657 / 2.0);
                         var var667: Int;
@@ -1151,7 +1153,8 @@ class Merchant extends en.Interactive {
                         var var1094: Int;
                         var1094 = var851 - var849;
                         var var1098: Int;
-                        var1098 = Math.floor((var851 - var849 < 0 ? -var1094 : var1094));
+                        var var1098T: Int = (var1094 < 0 ? -var1094 : var1094);
+                        var1098 = Math.floor(var1098T);
                         var var1102: Int;
                         var1102 = Math.floor(var1093 / 2.0);
                         var var1103: Int;
@@ -1439,7 +1442,8 @@ class Merchant extends en.Interactive {
                         var var1369: Int;
                         var1369 = var1354 - var1352;
                         var var1373: Int;
-                        var1373 = Math.floor((var1354 - var1352 < 0 ? -var1369 : var1369));
+                        var var1373T: Int = (var1369 < 0 ? -var1369 : var1369);
+                        var1373 = Math.floor(var1373T);
                         var var1377: Int;
                         var1377 = Math.floor(var1368 / 2.0);
                         var var1378: Int;

@@ -462,7 +462,8 @@ class Heart extends en.Loot {
                             var var429: Int;
                             var429 = var41 - var39;
                             var var431: Int;
-                            var431 = Math.floor((var41 - var39 < 0 ? -var429 : var429));
+                            var var431T: Int = (var429 < 0 ? -var429 : var429);
+                            var431 = Math.floor(var431T);
                             var var435: Int;
                             var435 = Math.floor(var428 / 2.0);
                             var var56: Int;
@@ -724,7 +725,8 @@ class Heart extends en.Loot {
                             var var690: Int;
                             var690 = var676 - var674;
                             var var694: Int;
-                            var694 = Math.floor((var676 - var674 < 0 ? -var690 : var690));
+                            var var694T: Int = (var690 < 0 ? -var690 : var690);
+                            var694 = Math.floor(var694T);
                             var var698: Int;
                             var698 = Math.floor(var689 / 2.0);
                             var var699: Int;

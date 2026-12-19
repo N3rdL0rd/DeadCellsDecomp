@@ -1662,7 +1662,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var var1182: Int;
                                     var1182 = var107 - var105;
                                     var var1184: Int;
-                                    var1184 = Math.floor((var107 - var105 < 0 ? -var1182 : var1182));
+                                    var var1184T: Int = (var1182 < 0 ? -var1182 : var1182);
+                                    var1184 = Math.floor(var1184T);
                                     var var1188: Int;
                                     var1188 = Math.floor(var1181 / 2.0);
                                     var var121: Int;
@@ -1975,7 +1976,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var var1443: Int;
                                     var1443 = var1429 - var1427;
                                     var var1447: Int;
-                                    var1447 = Math.floor((var1429 - var1427 < 0 ? -var1443 : var1443));
+                                    var var1447T: Int = (var1443 < 0 ? -var1443 : var1443);
+                                    var1447 = Math.floor(var1447T);
                                     var var1451: Int;
                                     var1451 = Math.floor(var1442 / 2.0);
                                     var var1452: Int;
@@ -2499,7 +2501,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var var1883: Int;
                                         var1883 = var1640 - var1638;
                                         var var1887: Int;
-                                        var1887 = Math.floor((var1640 - var1638 < 0 ? -var1883 : var1883));
+                                        var var1887T: Int = (var1883 < 0 ? -var1883 : var1883);
+                                        var1887 = Math.floor(var1887T);
                                         var var1891: Int;
                                         var1891 = Math.floor(var1882 / 2.0);
                                         var var1892: Int;
@@ -2812,7 +2815,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var var2157: Int;
                                         var2157 = var2142 - var2140;
                                         var var2161: Int;
-                                        var2161 = Math.floor((var2142 - var2140 < 0 ? -var2157 : var2157));
+                                        var var2161T: Int = (var2157 < 0 ? -var2157 : var2157);
+                                        var2161 = Math.floor(var2161T);
                                         var var2165: Int;
                                         var2165 = Math.floor(var2156 / 2.0);
                                         var var2166: Int;
@@ -3318,7 +3322,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                             var var2586: Int;
                                             var2586 = var2343 - var2341;
                                             var var2590: Int;
-                                            var2590 = Math.floor((var2343 - var2341 < 0 ? -var2586 : var2586));
+                                            var var2590T: Int = (var2586 < 0 ? -var2586 : var2586);
+                                            var2590 = Math.floor(var2590T);
                                             var var2594: Int;
                                             var2594 = Math.floor(var2585 / 2.0);
                                             var var2595: Int;
@@ -3631,7 +3636,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                             var var2860: Int;
                                             var2860 = var2845 - var2843;
                                             var var2864: Int;
-                                            var2864 = Math.floor((var2845 - var2843 < 0 ? -var2860 : var2860));
+                                            var var2864T: Int = (var2860 < 0 ? -var2860 : var2860);
+                                            var2864 = Math.floor(var2864T);
                                             var var2868: Int;
                                             var2868 = Math.floor(var2859 / 2.0);
                                             var var2869: Int;
@@ -4137,7 +4143,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 var var3288: Int;
                                                 var3288 = var3045 - var3043;
                                                 var var3292: Int;
-                                                var3292 = Math.floor((var3045 - var3043 < 0 ? -var3288 : var3288));
+                                                var var3292T: Int = (var3288 < 0 ? -var3288 : var3288);
+                                                var3292 = Math.floor(var3292T);
                                                 var var3296: Int;
                                                 var3296 = Math.floor(var3287 / 2.0);
                                                 var var3297: Int;
@@ -4450,7 +4457,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 var var3562: Int;
                                                 var3562 = var3547 - var3545;
                                                 var var3566: Int;
-                                                var3566 = Math.floor((var3547 - var3545 < 0 ? -var3562 : var3562));
+                                                var var3566T: Int = (var3562 < 0 ? -var3562 : var3562);
+                                                var3566 = Math.floor(var3566T);
                                                 var var3570: Int;
                                                 var3570 = Math.floor(var3561 / 2.0);
                                                 var var3571: Int;
@@ -5090,7 +5098,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var var4084: Int;
                                                                     var4084 = var3843 - var3841;
                                                                     var var4088: Int;
-                                                                    var4088 = Math.floor((var3843 - var3841 < 0 ? -var4084 : var4084));
+                                                                    var var4088T: Int = (var4084 < 0 ? -var4084 : var4084);
+                                                                    var4088 = Math.floor(var4088T);
                                                                     var var4092: Int;
                                                                     var4092 = Math.floor(var4083 / 2.0);
                                                                     var var4093: Int;
@@ -5403,7 +5412,8 @@ class Viewport extends Process implements hxbit.Serializable {
                                                                     var var4358: Int;
                                                                     var4358 = var4343 - var4341;
                                                                     var var4362: Int;
-                                                                    var4362 = Math.floor((var4343 - var4341 < 0 ? -var4358 : var4358));
+                                                                    var var4362T: Int = (var4358 < 0 ? -var4358 : var4358);
+                                                                    var4362 = Math.floor(var4362T);
                                                                     var var4366: Int;
                                                                     var4366 = Math.floor(var4357 / 2.0);
                                                                     var var4367: Int;

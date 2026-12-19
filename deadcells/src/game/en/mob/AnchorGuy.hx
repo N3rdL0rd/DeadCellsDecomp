@@ -692,7 +692,8 @@ class AnchorGuy extends en.Mob {
                     }
                     var367 = var31 - var141;
                     var368 = var32 - var30;
-                    var370 = Math.floor((var32 - var30 < 0 ? -var368 : var368));
+                    var var370T: Int = (var368 < 0 ? -var368 : var368);
+                    var370 = Math.floor(var370T);
                     var374 = Math.floor(var367 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -930,7 +931,8 @@ class AnchorGuy extends en.Mob {
                     }
                     var630 = var614 - var612;
                     var631 = var615 - var613;
-                    var635 = Math.floor((var615 - var613 < 0 ? -var631 : var631));
+                    var var635T: Int = (var631 < 0 ? -var631 : var631);
+                    var635 = Math.floor(var635T);
                     var639 = Math.floor(var630 / 2.0);
                     var640 = var613;
                     var641 = (var613 < var615 ? 1 : -1);
@@ -1263,7 +1265,8 @@ class AnchorGuy extends en.Mob {
             }
             var var457: Int = var231 - var229;
             var var458: Int = var35 - var230;
-            var var460: Int = Math.floor((var35 - var230 < 0 ? -var458 : var458));
+            var var460T: Int = (var458 < 0 ? -var458 : var458);
+            var var460: Int = Math.floor(var460T);
             var var464: Int = Math.floor(var457 / 2.0);
             var var52: Int = var230;
             var var53: Int = (var230 < var35 ? 1 : -1);
@@ -1493,7 +1496,8 @@ class AnchorGuy extends en.Mob {
         }
         var var718: Int = var704 - var702;
         var var719: Int = var705 - var703;
-        var var723: Int = Math.floor((var705 - var703 < 0 ? -var719 : var719));
+        var var723T: Int = (var719 < 0 ? -var719 : var719);
+        var var723: Int = Math.floor(var723T);
         var var727: Int = Math.floor(var718 / 2.0);
         var var728: Int = var703;
         var var729: Int = (var703 < var705 ? 1 : -1);

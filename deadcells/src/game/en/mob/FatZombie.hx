@@ -1130,7 +1130,8 @@ class FatZombie extends en.Mob {
                             var var648: Int;
                             var648 = var62 - var416;
                             var var650: Int;
-                            var650 = Math.floor((var62 - var416 < 0 ? -var648 : var648));
+                            var var650T: Int = (var648 < 0 ? -var648 : var648);
+                            var650 = Math.floor(var650T);
                             var var654: Int;
                             var654 = Math.floor(var647 / 2.0);
                             var var76: Int;
@@ -1394,7 +1395,8 @@ class FatZombie extends en.Mob {
                             var var911: Int;
                             var911 = var895 - var893;
                             var var915: Int;
-                            var915 = Math.floor((var895 - var893 < 0 ? -var911 : var911));
+                            var var915T: Int = (var911 < 0 ? -var911 : var911);
+                            var915 = Math.floor(var915T);
                             var var919: Int;
                             var919 = Math.floor(var910 / 2.0);
                             var var920: Int;

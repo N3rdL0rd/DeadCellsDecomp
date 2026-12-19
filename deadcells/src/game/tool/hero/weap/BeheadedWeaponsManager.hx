@@ -1607,7 +1607,8 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 var var1105: Int;
                                 var1105 = var53 - var51;
                                 var var1107: Int;
-                                var1107 = Math.floor((var53 - var51 < 0 ? -var1105 : var1105));
+                                var var1107T: Int = (var1105 < 0 ? -var1105 : var1105);
+                                var1107 = Math.floor(var1107T);
                                 var var1111: Int;
                                 var1111 = Math.floor(var1104 / 2.0);
                                 var var68: Int;
@@ -1895,7 +1896,8 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                                 var var1366: Int;
                                 var1366 = var1352 - var1350;
                                 var var1370: Int;
-                                var1370 = Math.floor((var1352 - var1350 < 0 ? -var1366 : var1366));
+                                var var1370T: Int = (var1366 < 0 ? -var1366 : var1366);
+                                var1370 = Math.floor(var1370T);
                                 var var1374: Int;
                                 var1374 = Math.floor(var1365 / 2.0);
                                 var var1375: Int;

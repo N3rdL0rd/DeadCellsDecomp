@@ -1541,7 +1541,8 @@ class U28_Steal extends en.Mob {
                             var var805: Int;
                             var805 = var73 - var573;
                             var var807: Int;
-                            var807 = Math.floor((var73 - var573 < 0 ? -var805 : var805));
+                            var var807T: Int = (var805 < 0 ? -var805 : var805);
+                            var807 = Math.floor(var807T);
                             var var811: Int;
                             var811 = Math.floor(var804 / 2.0);
                             var var87: Int;
@@ -1854,7 +1855,8 @@ class U28_Steal extends en.Mob {
                             var var1066: Int;
                             var1066 = var1052 - var1050;
                             var var1070: Int;
-                            var1070 = Math.floor((var1052 - var1050 < 0 ? -var1066 : var1066));
+                            var var1070T: Int = (var1066 < 0 ? -var1066 : var1066);
+                            var1070 = Math.floor(var1070T);
                             var var1074: Int;
                             var1074 = Math.floor(var1065 / 2.0);
                             var var1075: Int;

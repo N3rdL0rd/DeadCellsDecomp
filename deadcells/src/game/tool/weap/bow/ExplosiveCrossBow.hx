@@ -426,7 +426,8 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var var504: Int;
                             var504 = var55 - var53;
                             var var506: Int;
-                            var506 = Math.floor((var55 - var53 < 0 ? -var504 : var504));
+                            var var506T: Int = (var504 < 0 ? -var504 : var504);
+                            var506 = Math.floor(var506T);
                             var var510: Int;
                             var510 = Math.floor(var503 / 2.0);
                             var var72: Int;
@@ -690,7 +691,8 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var var765: Int;
                             var765 = var751 - var749;
                             var var769: Int;
-                            var769 = Math.floor((var751 - var749 < 0 ? -var765 : var765));
+                            var var769T: Int = (var765 < 0 ? -var765 : var765);
+                            var769 = Math.floor(var769T);
                             var var773: Int;
                             var773 = Math.floor(var764 / 2.0);
                             var var774: Int;

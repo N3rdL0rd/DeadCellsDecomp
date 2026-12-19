@@ -1014,7 +1014,8 @@ class Blowgunner extends en.Mob {
             }
             var var449: Int = var34 - var223;
             var var450: Int = var35 - var33;
-            var var452: Int = Math.floor((var35 - var33 < 0 ? -var450 : var450));
+            var var452T: Int = (var450 < 0 ? -var450 : var450);
+            var var452: Int = Math.floor(var452T);
             var var456: Int = Math.floor(var449 / 2.0);
             var var52: Int = var33;
             var var53: Int = (var33 < var35 ? 1 : -1);
@@ -1234,7 +1235,8 @@ class Blowgunner extends en.Mob {
         }
         var var710: Int = var696 - var694;
         var var711: Int = var697 - var695;
-        var var715: Int = Math.floor((var697 - var695 < 0 ? -var711 : var711));
+        var var715T: Int = (var711 < 0 ? -var711 : var711);
+        var var715: Int = Math.floor(var715T);
         var var719: Int = Math.floor(var710 / 2.0);
         var var720: Int = var695;
         var var721: Int = (var695 < var697 ? 1 : -1);
@@ -1545,7 +1547,8 @@ class Blowgunner extends en.Mob {
             }
             var var417: Int = var32 - var188;
             var var418: Int = var33 - var31;
-            var var420: Int = Math.floor((var33 - var31 < 0 ? -var418 : var418));
+            var var420T: Int = (var418 < 0 ? -var418 : var418);
+            var var420: Int = Math.floor(var420T);
             var var424: Int = Math.floor(var417 / 2.0);
             var var48: Int = var31;
             var var49: Int = (var31 < var33 ? 1 : -1);
@@ -1795,7 +1798,8 @@ class Blowgunner extends en.Mob {
         }
         var var678: Int = var664 - var662;
         var var679: Int = var665 - var663;
-        var var683: Int = Math.floor((var665 - var663 < 0 ? -var679 : var679));
+        var var683T: Int = (var679 < 0 ? -var679 : var679);
+        var var683: Int = Math.floor(var683T);
         var var687: Int = Math.floor(var678 / 2.0);
         var var688: Int = var663;
         var var689: Int = (var663 < var665 ? 1 : -1);
@@ -2233,7 +2237,8 @@ class Blowgunner extends en.Mob {
                             var var482: Int;
                             var482 = var54 - var52;
                             var var484: Int;
-                            var484 = Math.floor((var54 - var52 < 0 ? -var482 : var482));
+                            var var484T: Int = (var482 < 0 ? -var482 : var482);
+                            var484 = Math.floor(var484T);
                             var var488: Int;
                             var488 = Math.floor(var481 / 2.0);
                             var var70: Int;
@@ -2493,7 +2498,8 @@ class Blowgunner extends en.Mob {
                             var var743: Int;
                             var743 = var729 - var727;
                             var var747: Int;
-                            var747 = Math.floor((var729 - var727 < 0 ? -var743 : var743));
+                            var var747T: Int = (var743 < 0 ? -var743 : var743);
+                            var747 = Math.floor(var747T);
                             var var751: Int;
                             var751 = Math.floor(var742 / 2.0);
                             var var752: Int;
@@ -3084,7 +3090,8 @@ class Blowgunner extends en.Mob {
                                 var var561: Int;
                                 var561 = var50 - var332;
                                 var var563: Int;
-                                var563 = Math.floor((var50 - var332 < 0 ? -var561 : var561));
+                                var var563T: Int = (var561 < 0 ? -var561 : var561);
+                                var563 = Math.floor(var563T);
                                 var var567: Int;
                                 var567 = Math.floor(var560 / 2.0);
                                 var var66: Int;
@@ -3333,7 +3340,8 @@ class Blowgunner extends en.Mob {
                                 var var822: Int;
                                 var822 = var808 - var806;
                                 var var826: Int;
-                                var826 = Math.floor((var808 - var806 < 0 ? -var822 : var822));
+                                var var826T: Int = (var822 < 0 ? -var822 : var822);
+                                var826 = Math.floor(var826T);
                                 var var830: Int;
                                 var830 = Math.floor(var821 / 2.0);
                                 var var831: Int;

@@ -532,7 +532,8 @@ class Decoy extends en.Mob {
                             }
                             var566 = var70 - var337;
                             var567 = var71 - var69;
-                            var569 = Math.floor((var71 - var69 < 0 ? -var567 : var567));
+                            var var569T: Int = (var567 < 0 ? -var567 : var567);
+                            var569 = Math.floor(var569T);
                             var573 = Math.floor(var566 / 2.0);
                             var86 = var69;
                             var87 = (var69 < var71 ? 1 : -1);
@@ -772,7 +773,8 @@ class Decoy extends en.Mob {
                             }
                             var827 = var813 - var811;
                             var828 = var814 - var812;
-                            var832 = Math.floor((var814 - var812 < 0 ? -var828 : var828));
+                            var var832T: Int = (var828 < 0 ? -var828 : var828);
+                            var832 = Math.floor(var832T);
                             var836 = Math.floor(var827 / 2.0);
                             var837 = var812;
                             var838 = (var812 < var814 ? 1 : -1);
@@ -1671,7 +1673,8 @@ class Decoy extends en.Mob {
                             }
                             var633 = var67 - var406;
                             var634 = var68 - var66;
-                            var636 = Math.floor((var68 - var66 < 0 ? -var634 : var634));
+                            var var636T: Int = (var634 < 0 ? -var634 : var634);
+                            var636 = Math.floor(var636T);
                             var640 = Math.floor(var633 / 2.0);
                             var85 = var66;
                             var86 = (var66 < var68 ? 1 : -1);
@@ -1927,7 +1930,8 @@ class Decoy extends en.Mob {
                             }
                             var894 = var880 - var878;
                             var895 = var881 - var879;
-                            var899 = Math.floor((var881 - var879 < 0 ? -var895 : var895));
+                            var var899T: Int = (var895 < 0 ? -var895 : var895);
+                            var899 = Math.floor(var899T);
                             var903 = Math.floor(var894 / 2.0);
                             var904 = var879;
                             var905 = (var879 < var881 ? 1 : -1);

@@ -1100,7 +1100,8 @@ class Active extends Entity {
                             }
                             var473 = var43 - var247;
                             var474 = var44 - gCd;
-                            var476 = Math.floor((var44 - gCd < 0 ? -var474 : var474));
+                            var var476T: Int = (var474 < 0 ? -var474 : var474);
+                            var476 = Math.floor(var476T);
                             var480 = Math.floor(var473 / 2.0);
                             var62 = gCd;
                             var63 = (gCd < var44 ? 1 : -1);
@@ -1340,7 +1341,8 @@ class Active extends Entity {
                             }
                             var736 = var720 - var718;
                             var737 = var721 - var719;
-                            var741 = Math.floor((var721 - var719 < 0 ? -var737 : var737));
+                            var var741T: Int = (var737 < 0 ? -var737 : var737);
+                            var741 = Math.floor(var741T);
                             var745 = Math.floor(var736 / 2.0);
                             var746 = var719;
                             var747 = (var719 < var721 ? 1 : -1);
@@ -1985,7 +1987,8 @@ class Active extends Entity {
                                 var var783: Int;
                                 var783 = var82 - var553;
                                 var var785: Int;
-                                var785 = Math.floor((var82 - var553 < 0 ? -var783 : var783));
+                                var var785T: Int = (var783 < 0 ? -var783 : var783);
+                                var785 = Math.floor(var785T);
                                 var var789: Int;
                                 var789 = Math.floor(var782 / 2.0);
                                 var var97: Int;
@@ -2274,7 +2277,8 @@ class Active extends Entity {
                                 var var1044: Int;
                                 var1044 = var1030 - var1028;
                                 var var1048: Int;
-                                var1048 = Math.floor((var1030 - var1028 < 0 ? -var1044 : var1044));
+                                var var1048T: Int = (var1044 < 0 ? -var1044 : var1044);
+                                var1048 = Math.floor(var1048T);
                                 var var1052: Int;
                                 var1052 = Math.floor(var1043 / 2.0);
                                 var var1053: Int;

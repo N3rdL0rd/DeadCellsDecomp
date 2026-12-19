@@ -361,7 +361,8 @@ class OldShopCategory extends en.Interactive {
             }
             var var351: Int = var29 - var125;
             var var352: Int = var30 - var28;
-            var var354: Int = Math.floor((var30 - var28 < 0 ? -var352 : var352));
+            var var354T: Int = (var352 < 0 ? -var352 : var352);
+            var var354: Int = Math.floor(var354T);
             var var358: Int = Math.floor(var351 / 2.0);
             var var47: Int = var28;
             var var48: Int = (var28 < var30 ? 1 : -1);
@@ -607,7 +608,8 @@ class OldShopCategory extends en.Interactive {
         }
         var var612: Int = var598 - var596;
         var var613: Int = var599 - var597;
-        var var617: Int = Math.floor((var599 - var597 < 0 ? -var613 : var613));
+        var var617T: Int = (var613 < 0 ? -var613 : var613);
+        var var617: Int = Math.floor(var617T);
         var var621: Int = Math.floor(var612 / 2.0);
         var var622: Int = var597;
         var var623: Int = (var597 < var599 ? 1 : -1);

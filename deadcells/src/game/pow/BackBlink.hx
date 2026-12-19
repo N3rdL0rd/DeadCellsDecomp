@@ -488,7 +488,8 @@ class BackBlink extends Power {
                                 var var509: Int;
                                 var509 = var63 - var61;
                                 var var511: Int;
-                                var511 = Math.floor((var63 - var61 < 0 ? -var509 : var509));
+                                var var511T: Int = (var509 < 0 ? -var509 : var509);
+                                var511 = Math.floor(var511T);
                                 var var515: Int;
                                 var515 = Math.floor(var508 / 2.0);
                                 var var78: Int;
@@ -776,7 +777,8 @@ class BackBlink extends Power {
                                 var var770: Int;
                                 var770 = var756 - var754;
                                 var var774: Int;
-                                var774 = Math.floor((var756 - var754 < 0 ? -var770 : var770));
+                                var var774T: Int = (var770 < 0 ? -var770 : var770);
+                                var774 = Math.floor(var774T);
                                 var var778: Int;
                                 var778 = Math.floor(var769 / 2.0);
                                 var var779: Int;

@@ -703,7 +703,8 @@ class CellShrine extends en.Interactive {
             }
             var var508: Int = var40 - var282;
             var var509: Int = var41 - var39;
-            var var511: Int = Math.floor((var41 - var39 < 0 ? -var509 : var509));
+            var var511T: Int = (var509 < 0 ? -var509 : var509);
+            var var511: Int = Math.floor(var511T);
             var var515: Int = Math.floor(var508 / 2.0);
             var var58: Int = var39;
             var var59: Int = (var39 < var41 ? 1 : -1);
@@ -974,7 +975,8 @@ class CellShrine extends en.Interactive {
         }
         var var769: Int = var755 - var753;
         var var770: Int = var756 - var754;
-        var var774: Int = Math.floor((var756 - var754 < 0 ? -var770 : var770));
+        var var774T: Int = (var770 < 0 ? -var770 : var770);
+        var var774: Int = Math.floor(var774T);
         var var778: Int = Math.floor(var769 / 2.0);
         var var779: Int = var754;
         var var780: Int = (var754 < var756 ? 1 : -1);

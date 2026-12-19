@@ -374,7 +374,8 @@ class Pokecharge extends Power {
                             var var449: Int;
                             var449 = var45 - var43;
                             var var451: Int;
-                            var451 = Math.floor((var45 - var43 < 0 ? -var449 : var449));
+                            var var451T: Int = (var449 < 0 ? -var449 : var449);
+                            var451 = Math.floor(var451T);
                             var var455: Int;
                             var455 = Math.floor(var448 / 2.0);
                             var var60: Int;
@@ -662,7 +663,8 @@ class Pokecharge extends Power {
                             var var710: Int;
                             var710 = var696 - var694;
                             var var714: Int;
-                            var714 = Math.floor((var696 - var694 < 0 ? -var710 : var710));
+                            var var714T: Int = (var710 < 0 ? -var710 : var710);
+                            var714 = Math.floor(var714T);
                             var var718: Int;
                             var718 = Math.floor(var709 / 2.0);
                             var var719: Int;

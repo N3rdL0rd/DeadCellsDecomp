@@ -295,7 +295,8 @@ class ShopBooth extends en.Interactive {
             }
             var var352: Int = var30 - var126;
             var var353: Int = var31 - var29;
-            var var355: Int = Math.floor((var31 - var29 < 0 ? -var353 : var353));
+            var var355T: Int = (var353 < 0 ? -var353 : var353);
+            var var355: Int = Math.floor(var355T);
             var var359: Int = Math.floor(var352 / 2.0);
             var var48: Int = var29;
             var var49: Int = (var29 < var31 ? 1 : -1);
@@ -541,7 +542,8 @@ class ShopBooth extends en.Interactive {
         }
         var var613: Int = var599 - var597;
         var var614: Int = var600 - var598;
-        var var618: Int = Math.floor((var600 - var598 < 0 ? -var614 : var614));
+        var var618T: Int = (var614 < 0 ? -var614 : var614);
+        var var618: Int = Math.floor(var618T);
         var var622: Int = Math.floor(var613 / 2.0);
         var var623: Int = var598;
         var var624: Int = (var598 < var600 ? 1 : -1);

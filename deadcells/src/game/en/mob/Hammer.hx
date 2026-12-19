@@ -847,7 +847,8 @@ class Hammer extends en.Mob {
             }
             var var385: Int = var31 - var159;
             var var386: Int = var32 - var30;
-            var var388: Int = Math.floor((var32 - var30 < 0 ? -var386 : var386));
+            var var388T: Int = (var386 < 0 ? -var386 : var386);
+            var var388: Int = Math.floor(var388T);
             var var392: Int = Math.floor(var385 / 2.0);
             var var49: Int = var30;
             var var50: Int = (var30 < var32 ? 1 : -1);
@@ -1118,7 +1119,8 @@ class Hammer extends en.Mob {
         }
         var var646: Int = var632 - var630;
         var var647: Int = var633 - var631;
-        var var651: Int = Math.floor((var633 - var631 < 0 ? -var647 : var647));
+        var var651T: Int = (var647 < 0 ? -var647 : var647);
+        var var651: Int = Math.floor(var651T);
         var var655: Int = Math.floor(var646 / 2.0);
         var var656: Int = var631;
         var var657: Int = (var631 < var633 ? 1 : -1);
@@ -1433,7 +1435,8 @@ class Hammer extends en.Mob {
                             var var412: Int;
                             var412 = var37 - var35;
                             var var414: Int;
-                            var414 = Math.floor((var37 - var35 < 0 ? -var412 : var412));
+                            var var414T: Int = (var412 < 0 ? -var412 : var412);
+                            var414 = Math.floor(var414T);
                             var var418: Int;
                             var418 = Math.floor(var411 / 2.0);
                             var var54: Int;
@@ -1718,7 +1721,8 @@ class Hammer extends en.Mob {
                             var var673: Int;
                             var673 = var659 - var657;
                             var var677: Int;
-                            var677 = Math.floor((var659 - var657 < 0 ? -var673 : var673));
+                            var var677T: Int = (var673 < 0 ? -var673 : var673);
+                            var677 = Math.floor(var677T);
                             var var681: Int;
                             var681 = Math.floor(var672 / 2.0);
                             var var682: Int;

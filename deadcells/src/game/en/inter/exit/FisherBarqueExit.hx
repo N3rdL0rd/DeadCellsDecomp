@@ -480,7 +480,8 @@ class FisherBarqueExit extends en.inter.Exit {
                         var var458: Int;
                         var458 = var45 - var43;
                         var var460: Int;
-                        var460 = Math.floor((var45 - var43 < 0 ? -var458 : var458));
+                        var var460T: Int = (var458 < 0 ? -var458 : var458);
+                        var460 = Math.floor(var460T);
                         var var464: Int;
                         var464 = Math.floor(var457 / 2.0);
                         var var63: Int;
@@ -740,7 +741,8 @@ class FisherBarqueExit extends en.inter.Exit {
                         var var719: Int;
                         var719 = var705 - var703;
                         var var723: Int;
-                        var723 = Math.floor((var705 - var703 < 0 ? -var719 : var719));
+                        var var723T: Int = (var719 < 0 ? -var719 : var719);
+                        var723 = Math.floor(var723T);
                         var var727: Int;
                         var727 = Math.floor(var718 / 2.0);
                         var var728: Int;

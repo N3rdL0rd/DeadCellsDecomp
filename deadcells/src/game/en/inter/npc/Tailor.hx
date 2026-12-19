@@ -623,7 +623,8 @@ class Tailor extends en.inter.Npc {
                         var var386: Int;
                         var386 = var35 - var33;
                         var var388: Int;
-                        var388 = Math.floor((var35 - var33 < 0 ? -var386 : var386));
+                        var var388T: Int = (var386 < 0 ? -var386 : var386);
+                        var388 = Math.floor(var388T);
                         var var392: Int;
                         var392 = Math.floor(var385 / 2.0);
                         var var53: Int;
@@ -883,7 +884,8 @@ class Tailor extends en.inter.Npc {
                         var var647: Int;
                         var647 = var633 - var631;
                         var var651: Int;
-                        var651 = Math.floor((var633 - var631 < 0 ? -var647 : var647));
+                        var var651T: Int = (var647 < 0 ? -var647 : var647);
+                        var651 = Math.floor(var651T);
                         var var655: Int;
                         var655 = Math.floor(var646 / 2.0);
                         var var656: Int;

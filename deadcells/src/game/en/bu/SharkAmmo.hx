@@ -507,7 +507,8 @@ class SharkAmmo extends en.loot.Ammo {
                         var var358: Int;
                         var358 = var32 - var30;
                         var var360: Int;
-                        var360 = Math.floor((var32 - var30 < 0 ? -var358 : var358));
+                        var var360T: Int = (var358 < 0 ? -var358 : var358);
+                        var360 = Math.floor(var360T);
                         var var364: Int;
                         var364 = Math.floor(var357 / 2.0);
                         var var50: Int;
@@ -792,7 +793,8 @@ class SharkAmmo extends en.loot.Ammo {
                         var var619: Int;
                         var619 = var605 - var603;
                         var var623: Int;
-                        var623 = Math.floor((var605 - var603 < 0 ? -var619 : var619));
+                        var var623T: Int = (var619 < 0 ? -var619 : var619);
+                        var623 = Math.floor(var623T);
                         var var627: Int;
                         var627 = Math.floor(var618 / 2.0);
                         var var628: Int;

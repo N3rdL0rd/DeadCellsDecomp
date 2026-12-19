@@ -1219,7 +1219,8 @@ class PureNail extends tool.Cooldown.Weapon {
                                 var var1047: Int;
                                 var1047 = var51 - var49;
                                 var var1049: Int;
-                                var1049 = Math.floor((var51 - var49 < 0 ? -var1047 : var1047));
+                                var var1049T: Int = (var1047 < 0 ? -var1047 : var1047);
+                                var1049 = Math.floor(var1049T);
                                 var var1053: Int;
                                 var1053 = Math.floor(var1046 / 2.0);
                                 var var66: Int;
@@ -1507,7 +1508,8 @@ class PureNail extends tool.Cooldown.Weapon {
                                 var var1308: Int;
                                 var1308 = var1294 - var1292;
                                 var var1312: Int;
-                                var1312 = Math.floor((var1294 - var1292 < 0 ? -var1308 : var1308));
+                                var var1312T: Int = (var1308 < 0 ? -var1308 : var1308);
+                                var1312 = Math.floor(var1312T);
                                 var var1316: Int;
                                 var1316 = Math.floor(var1307 / 2.0);
                                 var var1317: Int;
@@ -2179,7 +2181,8 @@ class PureNail extends tool.Cooldown.Weapon {
             }
             var var1034: Int = var46 - var805;
             var var1035: Int = var47 - var45;
-            var var1037: Int = Math.floor((var47 - var45 < 0 ? -var1035 : var1035));
+            var var1037T: Int = (var1035 < 0 ? -var1035 : var1035);
+            var var1037: Int = Math.floor(var1037T);
             var var1041: Int = Math.floor(var1034 / 2.0);
             var var62: Int = var45;
             var var63: Int = (var45 < var47 ? 1 : -1);
@@ -2453,7 +2456,8 @@ class PureNail extends tool.Cooldown.Weapon {
         }
         var var1295: Int = var1281 - var1279;
         var var1296: Int = var1282 - var1280;
-        var var1300: Int = Math.floor((var1282 - var1280 < 0 ? -var1296 : var1296));
+        var var1300T: Int = (var1296 < 0 ? -var1296 : var1296);
+        var var1300: Int = Math.floor(var1300T);
         var var1304: Int = Math.floor(var1295 / 2.0);
         var var1305: Int = var1280;
         var var1306: Int = (var1280 < var1282 ? 1 : -1);

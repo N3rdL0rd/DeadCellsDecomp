@@ -1121,7 +1121,8 @@ class Demon extends en.Mob {
                     var var309: Int;
                     var309 = var13 - var62;
                     var var310: Int;
-                    var310 = Math.floor((var13 - var62 < 0 ? -var309 : var309));
+                    var var310T: Int = (var309 < 0 ? -var309 : var309);
+                    var310 = Math.floor(var310T);
                     var var313: Int;
                     var313 = Math.floor(var308 / 2.0);
                     var var37: Int;

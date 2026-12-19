@@ -1049,7 +1049,8 @@ class DeathMage extends en.Mob {
                             var var432: Int;
                             var432 = var40 - var203;
                             var var434: Int;
-                            var434 = Math.floor((var40 - var203 < 0 ? -var432 : var432));
+                            var var434T: Int = (var432 < 0 ? -var432 : var432);
+                            var434 = Math.floor(var434T);
                             var var438: Int;
                             var438 = Math.floor(var431 / 2.0);
                             var var56: Int;
@@ -1313,7 +1314,8 @@ class DeathMage extends en.Mob {
                             var var693: Int;
                             var693 = var679 - var677;
                             var var697: Int;
-                            var697 = Math.floor((var679 - var677 < 0 ? -var693 : var693));
+                            var var697T: Int = (var693 < 0 ? -var693 : var693);
+                            var697 = Math.floor(var697T);
                             var var701: Int;
                             var701 = Math.floor(var692 / 2.0);
                             var var702: Int;

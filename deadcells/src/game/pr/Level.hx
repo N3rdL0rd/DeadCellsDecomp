@@ -1831,7 +1831,8 @@ import ui.hud.MiniMap;
         }
         var var43: Int = var14 - var10;
         var var44: Int = var15 - var13;
-        var var46: Int = Math.floor((var15 - var13 < 0 ? -var44 : var44));
+        var var46T: Int = (var44 < 0 ? -var44 : var44);
+        var var46: Int = Math.floor(var46T);
         var var50: Int = Math.floor(var43 / 2.0);
         var var24: Int = var13;
         var var25: Int = (var13 < var15 ? 1 : -1);
@@ -3931,7 +3932,8 @@ import ui.hud.MiniMap;
                     }
                     var133 = var59 - var57;
                     var134 = var14 - var58;
-                    var135 = Math.floor((var14 - var58 < 0 ? -var134 : var134));
+                    var var135T: Int = (var134 < 0 ? -var134 : var134);
+                    var135 = Math.floor(var135T);
                     var138 = Math.floor(var133 / 2.0);
                     var28 = var58;
                     var29 = (var58 < var14 ? 1 : -1);

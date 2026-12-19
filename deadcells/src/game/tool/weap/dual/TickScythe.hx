@@ -1003,7 +1003,8 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var var1029: Int = var42 - var800;
             var var1030: Int = var43 - var41;
-            var var1032: Int = Math.floor((var43 - var41 < 0 ? -var1030 : var1030));
+            var var1032T: Int = (var1030 < 0 ? -var1030 : var1030);
+            var var1032: Int = Math.floor(var1032T);
             var var1036: Int = Math.floor(var1029 / 2.0);
             var var58: Int = var41;
             var var59: Int = (var41 < var43 ? 1 : -1);
@@ -1277,7 +1278,8 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         }
         var var1290: Int = var1276 - var1274;
         var var1291: Int = var1277 - var1275;
-        var var1295: Int = Math.floor((var1277 - var1275 < 0 ? -var1291 : var1291));
+        var var1295T: Int = (var1291 < 0 ? -var1291 : var1291);
+        var var1295: Int = Math.floor(var1295T);
         var var1299: Int = Math.floor(var1290 / 2.0);
         var var1300: Int = var1275;
         var var1301: Int = (var1275 < var1277 ? 1 : -1);
@@ -1801,7 +1803,8 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var var544: Int;
                             var544 = var58 - var56;
                             var var546: Int;
-                            var546 = Math.floor((var58 - var56 < 0 ? -var544 : var544));
+                            var var546T: Int = (var544 < 0 ? -var544 : var544);
+                            var546 = Math.floor(var546T);
                             var var550: Int;
                             var550 = Math.floor(var543 / 2.0);
                             var var73: Int;
@@ -2065,7 +2068,8 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var var805: Int;
                             var805 = var791 - var789;
                             var var809: Int;
-                            var809 = Math.floor((var791 - var789 < 0 ? -var805 : var805));
+                            var var809T: Int = (var805 < 0 ? -var805 : var805);
+                            var809 = Math.floor(var809T);
                             var var813: Int;
                             var813 = Math.floor(var804 / 2.0);
                             var var814: Int;

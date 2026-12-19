@@ -2349,7 +2349,8 @@ class ItemDrop extends en.Interactive {
                             var var444: Int;
                             var444 = var38 - var36;
                             var var446: Int;
-                            var446 = Math.floor((var38 - var36 < 0 ? -var444 : var444));
+                            var var446T: Int = (var444 < 0 ? -var444 : var444);
+                            var446 = Math.floor(var446T);
                             var var450: Int;
                             var450 = Math.floor(var443 / 2.0);
                             var var56: Int;
@@ -2634,7 +2635,8 @@ class ItemDrop extends en.Interactive {
                             var var705: Int;
                             var705 = var691 - var689;
                             var var709: Int;
-                            var709 = Math.floor((var691 - var689 < 0 ? -var705 : var705));
+                            var var709T: Int = (var705 < 0 ? -var705 : var705);
+                            var709 = Math.floor(var709T);
                             var var713: Int;
                             var713 = Math.floor(var704 / 2.0);
                             var var714: Int;

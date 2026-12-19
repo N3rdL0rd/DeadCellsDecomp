@@ -1025,7 +1025,8 @@ class TargetHelper {
                             var var435: Int;
                             var435 = var52 - var50;
                             var var437: Int;
-                            var437 = Math.floor((var52 - var50 < 0 ? -var435 : var435));
+                            var var437T: Int = (var435 < 0 ? -var435 : var435);
+                            var437 = Math.floor(var437T);
                             var var441: Int;
                             var441 = Math.floor(var434 / 2.0);
                             var var67: Int;
@@ -1338,7 +1339,8 @@ class TargetHelper {
                             var var696: Int;
                             var696 = var682 - var680;
                             var var700: Int;
-                            var700 = Math.floor((var682 - var680 < 0 ? -var696 : var696));
+                            var var700T: Int = (var696 < 0 ? -var696 : var696);
+                            var700 = Math.floor(var700T);
                             var var704: Int;
                             var704 = Math.floor(var695 / 2.0);
                             var var705: Int;
@@ -1745,7 +1747,8 @@ class TargetHelper {
                             var var1066: Int;
                             var1066 = var823 - var821;
                             var var1070: Int;
-                            var1070 = Math.floor((var823 - var821 < 0 ? -var1066 : var1066));
+                            var var1070T: Int = (var1066 < 0 ? -var1066 : var1066);
+                            var1070 = Math.floor(var1070T);
                             var var1074: Int;
                             var1074 = Math.floor(var1065 / 2.0);
                             var var1075: Int;
@@ -2058,7 +2061,8 @@ class TargetHelper {
                             var var1341: Int;
                             var1341 = var1326 - var1324;
                             var var1345: Int;
-                            var1345 = Math.floor((var1326 - var1324 < 0 ? -var1341 : var1341));
+                            var var1345T: Int = (var1341 < 0 ? -var1341 : var1341);
+                            var1345 = Math.floor(var1345T);
                             var var1349: Int;
                             var1349 = Math.floor(var1340 / 2.0);
                             var var1350: Int;

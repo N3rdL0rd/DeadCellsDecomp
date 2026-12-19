@@ -1482,7 +1482,8 @@ class AnathemaProjectile extends Entity {
                         }
                         var353 = var30 - var127;
                         var354 = var31 - var29;
-                        var356 = Math.floor((var31 - var29 < 0 ? -var354 : var354));
+                        var var356T: Int = (var354 < 0 ? -var354 : var354);
+                        var356 = Math.floor(var356T);
                         var360 = Math.floor(var353 / 2.0);
                         var49 = var29;
                         var50 = (var29 < var31 ? 1 : -1);
@@ -1720,7 +1721,8 @@ class AnathemaProjectile extends Entity {
                         }
                         var614 = var600 - var598;
                         var615 = var601 - var599;
-                        var619 = Math.floor((var601 - var599 < 0 ? -var615 : var615));
+                        var var619T: Int = (var615 < 0 ? -var615 : var615);
+                        var619 = Math.floor(var619T);
                         var623 = Math.floor(var614 / 2.0);
                         var624 = var599;
                         var625 = (var599 < var601 ? 1 : -1);

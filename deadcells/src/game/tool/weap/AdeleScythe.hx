@@ -754,7 +754,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var var1070: Int;
                             var1070 = var56 - var54;
                             var var1072: Int;
-                            var1072 = Math.floor((var56 - var54 < 0 ? -var1070 : var1070));
+                            var var1072T: Int = (var1070 < 0 ? -var1070 : var1070);
+                            var1072 = Math.floor(var1072T);
                             var var1076: Int;
                             var1076 = Math.floor(var1069 / 2.0);
                             var var71: Int;
@@ -1042,7 +1043,8 @@ class AdeleScythe extends tool.Cooldown.Weapon {
                             var var1331: Int;
                             var1331 = var1317 - var1315;
                             var var1335: Int;
-                            var1335 = Math.floor((var1317 - var1315 < 0 ? -var1331 : var1331));
+                            var var1335T: Int = (var1331 < 0 ? -var1331 : var1331);
+                            var1335 = Math.floor(var1335T);
                             var var1339: Int;
                             var1339 = Math.floor(var1330 / 2.0);
                             var var1340: Int;

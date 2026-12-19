@@ -467,7 +467,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                     }
                     var392 = var36 - var166;
                     var393 = var37 - var35;
-                    var395 = Math.floor((var37 - var35 < 0 ? -var393 : var393));
+                    var var395T: Int = (var393 < 0 ? -var393 : var393);
+                    var395 = Math.floor(var395T);
                     var399 = Math.floor(var392 / 2.0);
                     var55 = var35;
                     var56 = (var35 < var37 ? 1 : -1);
@@ -685,7 +686,8 @@ class QuickFists extends tool.Cooldown.Weapon {
                     }
                     var653 = var639 - var637;
                     var654 = var640 - var638;
-                    var658 = Math.floor((var640 - var638 < 0 ? -var654 : var654));
+                    var var658T: Int = (var654 < 0 ? -var654 : var654);
+                    var658 = Math.floor(var658T);
                     var662 = Math.floor(var653 / 2.0);
                     var663 = var638;
                     var664 = (var638 < var640 ? 1 : -1);

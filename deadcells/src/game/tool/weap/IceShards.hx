@@ -706,7 +706,8 @@ class IceShards extends tool.Cooldown.Weapon {
                                 }
                                 var508 = var60 - var281;
                                 var509 = var61 - var59;
-                                var511 = Math.floor((var61 - var59 < 0 ? -var509 : var509));
+                                var var511T: Int = (var509 < 0 ? -var509 : var509);
+                                var511 = Math.floor(var511T);
                                 var515 = Math.floor(var508 / 2.0);
                                 var78 = var59;
                                 var79 = (var59 < var61 ? 1 : -1);
@@ -962,7 +963,8 @@ class IceShards extends tool.Cooldown.Weapon {
                                 }
                                 var771 = var755 - var753;
                                 var772 = var756 - var754;
-                                var776 = Math.floor((var756 - var754 < 0 ? -var772 : var772));
+                                var var776T: Int = (var772 < 0 ? -var772 : var772);
+                                var776 = Math.floor(var776T);
                                 var780 = Math.floor(var771 / 2.0);
                                 var781 = var754;
                                 var782 = (var754 < var756 ? 1 : -1);

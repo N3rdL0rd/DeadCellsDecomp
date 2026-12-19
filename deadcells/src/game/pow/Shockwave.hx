@@ -811,7 +811,8 @@ class Shockwave extends Power {
                                 var var625: Int;
                                 var625 = var76 - var74;
                                 var var627: Int;
-                                var627 = Math.floor((var76 - var74 < 0 ? -var625 : var625));
+                                var var627T: Int = (var625 < 0 ? -var625 : var625);
+                                var627 = Math.floor(var627T);
                                 var var631: Int;
                                 var631 = Math.floor(var624 / 2.0);
                                 var var93: Int;
@@ -1099,7 +1100,8 @@ class Shockwave extends Power {
                                 var var886: Int;
                                 var886 = var872 - var870;
                                 var var890: Int;
-                                var890 = Math.floor((var872 - var870 < 0 ? -var886 : var886));
+                                var var890T: Int = (var886 < 0 ? -var886 : var886);
+                                var890 = Math.floor(var890T);
                                 var var894: Int;
                                 var894 = Math.floor(var885 / 2.0);
                                 var var895: Int;

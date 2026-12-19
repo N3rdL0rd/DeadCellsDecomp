@@ -2744,7 +2744,8 @@ class Owl extends en.Pet {
                             }
                             var454 = var54 - var225;
                             var455 = var55 - var53;
-                            var457 = Math.floor((var55 - var53 < 0 ? -var455 : var455));
+                            var var457T: Int = (var455 < 0 ? -var455 : var455);
+                            var457 = Math.floor(var457T);
                             var461 = Math.floor(var454 / 2.0);
                             var70 = var53;
                             var71 = (var53 < var55 ? 1 : -1);
@@ -2984,7 +2985,8 @@ class Owl extends en.Pet {
                             }
                             var715 = var701 - var699;
                             var716 = var702 - var700;
-                            var720 = Math.floor((var702 - var700 < 0 ? -var716 : var716));
+                            var var720T: Int = (var716 < 0 ? -var716 : var716);
+                            var720 = Math.floor(var720T);
                             var724 = Math.floor(var715 / 2.0);
                             var725 = var700;
                             var726 = (var700 < var702 ? 1 : -1);

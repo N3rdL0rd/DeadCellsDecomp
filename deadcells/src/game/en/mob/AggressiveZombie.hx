@@ -566,7 +566,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367T: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367T);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -804,7 +805,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632T: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632T);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);
@@ -1202,7 +1204,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367TT: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367TT);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -1440,7 +1443,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632TT: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632TT);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);
@@ -1838,7 +1842,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367TTT: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367TTT);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -2076,7 +2081,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632TTT: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632TTT);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);
@@ -2495,7 +2501,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var364 = var31 - var138;
                     var365 = var32 - var30;
-                    var367 = Math.floor((var32 - var30 < 0 ? -var365 : var365));
+                    var var367TTTT: Int = (var365 < 0 ? -var365 : var365);
+                    var367 = Math.floor(var367TTTT);
                     var371 = Math.floor(var364 / 2.0);
                     var50 = var30;
                     var51 = (var30 < var32 ? 1 : -1);
@@ -2733,7 +2740,8 @@ class AggressiveZombie extends en.Mob {
                     }
                     var627 = var611 - var609;
                     var628 = var612 - var610;
-                    var632 = Math.floor((var612 - var610 < 0 ? -var628 : var628));
+                    var var632TTTT: Int = (var628 < 0 ? -var628 : var628);
+                    var632 = Math.floor(var632TTTT);
                     var636 = Math.floor(var627 / 2.0);
                     var637 = var610;
                     var638 = (var610 < var612 ? 1 : -1);

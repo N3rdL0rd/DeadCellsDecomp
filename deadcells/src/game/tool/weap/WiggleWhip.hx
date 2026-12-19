@@ -884,7 +884,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var var356: Int;
                     var356 = var34 - var32;
                     var var358: Int;
-                    var358 = Math.floor((var34 - var32 < 0 ? -var356 : var356));
+                    var var358T: Int = (var356 < 0 ? -var356 : var356);
+                    var358 = Math.floor(var358T);
                     var var362: Int;
                     var362 = Math.floor(var355 / 2.0);
                     var var52: Int;
@@ -1144,7 +1145,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var var617: Int;
                     var617 = var603 - var601;
                     var var621: Int;
-                    var621 = Math.floor((var603 - var601 < 0 ? -var617 : var617));
+                    var var621T: Int = (var617 < 0 ? -var617 : var617);
+                    var621 = Math.floor(var621T);
                     var var625: Int;
                     var625 = Math.floor(var616 / 2.0);
                     var var626: Int;

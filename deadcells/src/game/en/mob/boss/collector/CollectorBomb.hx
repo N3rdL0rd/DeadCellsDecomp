@@ -543,7 +543,8 @@ class CollectorBomb extends en.Grenade {
                             }
                             var471 = var41 - var245;
                             var472 = var42 - var40;
-                            var474 = Math.floor((var42 - var40 < 0 ? -var472 : var472));
+                            var var474T: Int = (var472 < 0 ? -var472 : var472);
+                            var474 = Math.floor(var474T);
                             var478 = Math.floor(var471 / 2.0);
                             var60 = var40;
                             var61 = (var40 < var42 ? 1 : -1);
@@ -783,7 +784,8 @@ class CollectorBomb extends en.Grenade {
                             }
                             var734 = var718 - var716;
                             var735 = var719 - var717;
-                            var739 = Math.floor((var719 - var717 < 0 ? -var735 : var735));
+                            var var739T: Int = (var735 < 0 ? -var735 : var735);
+                            var739 = Math.floor(var739T);
                             var743 = Math.floor(var734 / 2.0);
                             var744 = var717;
                             var745 = (var717 < var719 ? 1 : -1);

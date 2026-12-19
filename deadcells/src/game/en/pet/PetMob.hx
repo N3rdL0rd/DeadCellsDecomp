@@ -756,7 +756,8 @@ class PetMob extends en.Mob {
                         var var395: Int;
                         var395 = var32 - var30;
                         var var397: Int;
-                        var397 = Math.floor((var32 - var30 < 0 ? -var395 : var395));
+                        var var397T: Int = (var395 < 0 ? -var395 : var395);
+                        var397 = Math.floor(var397T);
                         var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
                         var var50: Int;
@@ -1001,7 +1002,8 @@ class PetMob extends en.Mob {
                         var var656: Int;
                         var656 = var642 - var640;
                         var var660: Int;
-                        var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var660T: Int = (var656 < 0 ? -var656 : var656);
+                        var660 = Math.floor(var660T);
                         var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
                         var var665: Int;

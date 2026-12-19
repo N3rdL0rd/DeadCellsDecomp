@@ -591,7 +591,8 @@ class Starfury extends tool.Cooldown.Weapon {
                             var var425: Int;
                             var425 = var48 - var46;
                             var var427: Int;
-                            var427 = Math.floor((var48 - var46 < 0 ? -var425 : var425));
+                            var var427T: Int = (var425 < 0 ? -var425 : var425);
+                            var427 = Math.floor(var427T);
                             var var431: Int;
                             var431 = Math.floor(var424 / 2.0);
                             var var64: Int;
@@ -840,7 +841,8 @@ class Starfury extends tool.Cooldown.Weapon {
                             var var686: Int;
                             var686 = var672 - var670;
                             var var690: Int;
-                            var690 = Math.floor((var672 - var670 < 0 ? -var686 : var686));
+                            var var690T: Int = (var686 < 0 ? -var686 : var686);
+                            var690 = Math.floor(var690T);
                             var var694: Int;
                             var694 = Math.floor(var685 / 2.0);
                             var var695: Int;

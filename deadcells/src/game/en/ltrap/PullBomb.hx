@@ -565,7 +565,8 @@ class PullBomb extends en.LevelTrap {
                                     var var380: Int;
                                     var380 = var38 - var36;
                                     var var382: Int;
-                                    var382 = Math.floor((var38 - var36 < 0 ? -var380 : var380));
+                                    var var382T: Int = (var380 < 0 ? -var380 : var380);
+                                    var382 = Math.floor(var382T);
                                     var var386: Int;
                                     var386 = Math.floor(var379 / 2.0);
                                     var var53: Int;
@@ -825,7 +826,8 @@ class PullBomb extends en.LevelTrap {
                                     var var641: Int;
                                     var641 = var627 - var625;
                                     var var645: Int;
-                                    var645 = Math.floor((var627 - var625 < 0 ? -var641 : var641));
+                                    var var645T: Int = (var641 < 0 ? -var641 : var641);
+                                    var645 = Math.floor(var645T);
                                     var var649: Int;
                                     var649 = Math.floor(var640 / 2.0);
                                     var var650: Int;

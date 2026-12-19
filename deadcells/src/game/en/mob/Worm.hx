@@ -712,7 +712,8 @@ class Worm extends en.Mob {
                                     var var477: Int;
                                     var477 = var47 - var248;
                                     var var479: Int;
-                                    var479 = Math.floor((var47 - var248 < 0 ? -var477 : var477));
+                                    var var479T: Int = (var477 < 0 ? -var477 : var477);
+                                    var479 = Math.floor(var479T);
                                     var var483: Int;
                                     var483 = Math.floor(var476 / 2.0);
                                     var var63: Int;
@@ -1000,7 +1001,8 @@ class Worm extends en.Mob {
                                     var var738: Int;
                                     var738 = var724 - var722;
                                     var var742: Int;
-                                    var742 = Math.floor((var724 - var722 < 0 ? -var738 : var738));
+                                    var var742T: Int = (var738 < 0 ? -var738 : var738);
+                                    var742 = Math.floor(var742T);
                                     var var746: Int;
                                     var746 = Math.floor(var737 / 2.0);
                                     var var747: Int;
@@ -1372,7 +1374,8 @@ class Worm extends en.Mob {
                                     var var1228: Int;
                                     var1228 = var985 - var983;
                                     var var1232: Int;
-                                    var1232 = Math.floor((var985 - var983 < 0 ? -var1228 : var1228));
+                                    var var1232T: Int = (var1228 < 0 ? -var1228 : var1228);
+                                    var1232 = Math.floor(var1232T);
                                     var var1236: Int;
                                     var1236 = Math.floor(var1227 / 2.0);
                                     var var1237: Int;
@@ -1660,7 +1663,8 @@ class Worm extends en.Mob {
                                     var var1504: Int;
                                     var1504 = var1489 - var1487;
                                     var var1508: Int;
-                                    var1508 = Math.floor((var1489 - var1487 < 0 ? -var1504 : var1504));
+                                    var var1508T: Int = (var1504 < 0 ? -var1504 : var1504);
+                                    var1508 = Math.floor(var1508T);
                                     var var1512: Int;
                                     var1512 = Math.floor(var1503 / 2.0);
                                     var var1513: Int;

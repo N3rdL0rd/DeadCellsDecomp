@@ -352,7 +352,8 @@ class ShopReroll extends en.Interactive {
                         }
                         var355 = var29 - var129;
                         var356 = var30 - var28;
-                        var358 = Math.floor((var30 - var28 < 0 ? -var356 : var356));
+                        var var358T: Int = (var356 < 0 ? -var356 : var356);
+                        var358 = Math.floor(var358T);
                         var362 = Math.floor(var355 / 2.0);
                         var48 = var28;
                         var49 = (var28 < var30 ? 1 : -1);
@@ -590,7 +591,8 @@ class ShopReroll extends en.Interactive {
                         }
                         var616 = var602 - var600;
                         var617 = var603 - var601;
-                        var621 = Math.floor((var603 - var601 < 0 ? -var617 : var617));
+                        var var621T: Int = (var617 < 0 ? -var617 : var617);
+                        var621 = Math.floor(var621T);
                         var625 = Math.floor(var616 / 2.0);
                         var626 = var601;
                         var627 = (var601 < var603 ? 1 : -1);

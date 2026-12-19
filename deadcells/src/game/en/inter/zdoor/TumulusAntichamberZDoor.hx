@@ -580,7 +580,8 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         var var362: Int;
                         var362 = var32 - var30;
                         var var364: Int;
-                        var364 = Math.floor((var32 - var30 < 0 ? -var362 : var362));
+                        var var364T: Int = (var362 < 0 ? -var362 : var362);
+                        var364 = Math.floor(var364T);
                         var var368: Int;
                         var368 = Math.floor(var361 / 2.0);
                         var var50: Int;
@@ -840,7 +841,8 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         var var623: Int;
                         var623 = var609 - var607;
                         var var627: Int;
-                        var627 = Math.floor((var609 - var607 < 0 ? -var623 : var623));
+                        var var627T: Int = (var623 < 0 ? -var623 : var623);
+                        var627 = Math.floor(var627T);
                         var var631: Int;
                         var631 = Math.floor(var622 / 2.0);
                         var var632: Int;

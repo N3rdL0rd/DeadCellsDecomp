@@ -683,7 +683,8 @@ class LegendaryAltar extends en.Interactive {
                     var var420: Int;
                     var420 = var37 - var191;
                     var var422: Int;
-                    var422 = Math.floor((var37 - var191 < 0 ? -var420 : var420));
+                    var var422T: Int = (var420 < 0 ? -var420 : var420);
+                    var422 = Math.floor(var422T);
                     var var426: Int;
                     var426 = Math.floor(var419 / 2.0);
                     var var54: Int;
@@ -943,7 +944,8 @@ class LegendaryAltar extends en.Interactive {
                     var var681: Int;
                     var681 = var667 - var665;
                     var var685: Int;
-                    var685 = Math.floor((var667 - var665 < 0 ? -var681 : var681));
+                    var var685T: Int = (var681 < 0 ? -var681 : var681);
+                    var685 = Math.floor(var685T);
                     var var689: Int;
                     var689 = Math.floor(var680 / 2.0);
                     var var690: Int;

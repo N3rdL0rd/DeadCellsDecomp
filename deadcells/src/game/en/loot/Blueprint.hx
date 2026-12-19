@@ -359,7 +359,8 @@ class Blueprint extends en.Loot {
                         }
                         var352 = var29 - var126;
                         var353 = var30 - var28;
-                        var355 = Math.floor((var30 - var28 < 0 ? -var353 : var353));
+                        var var355T: Int = (var353 < 0 ? -var353 : var353);
+                        var355 = Math.floor(var355T);
                         var359 = Math.floor(var352 / 2.0);
                         var48 = var28;
                         var49 = (var28 < var30 ? 1 : -1);
@@ -597,7 +598,8 @@ class Blueprint extends en.Loot {
                         }
                         var613 = var599 - var597;
                         var614 = var600 - var598;
-                        var618 = Math.floor((var600 - var598 < 0 ? -var614 : var614));
+                        var var618T: Int = (var614 < 0 ? -var614 : var614);
+                        var618 = Math.floor(var618T);
                         var622 = Math.floor(var613 / 2.0);
                         var623 = var598;
                         var624 = (var598 < var600 ? 1 : -1);

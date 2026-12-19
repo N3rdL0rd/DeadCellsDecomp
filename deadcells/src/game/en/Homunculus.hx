@@ -6836,7 +6836,8 @@ class Homunculus extends Entity {
                         var var438: Int;
                         var438 = var38 - var36;
                         var var440: Int;
-                        var440 = Math.floor((var38 - var36 < 0 ? -var438 : var438));
+                        var var440T: Int = (var438 < 0 ? -var438 : var438);
+                        var440 = Math.floor(var440T);
                         var var444: Int;
                         var444 = Math.floor(var437 / 2.0);
                         var var55: Int;
@@ -7096,7 +7097,8 @@ class Homunculus extends Entity {
                         var var699: Int;
                         var699 = var685 - var683;
                         var var703: Int;
-                        var703 = Math.floor((var685 - var683 < 0 ? -var699 : var699));
+                        var var703T: Int = (var699 < 0 ? -var699 : var699);
+                        var703 = Math.floor(var703T);
                         var var707: Int;
                         var707 = Math.floor(var698 / 2.0);
                         var var708: Int;
@@ -9275,7 +9277,8 @@ class Homunculus extends Entity {
                                     var var2982: Int;
                                     var2982 = var2739 - var2737;
                                     var var2985: Int;
-                                    var2985 = Math.floor((var2739 - var2737 < 0 ? -var2982 : var2982));
+                                    var var2985T: Int = (var2982 < 0 ? -var2982 : var2982);
+                                    var2985 = Math.floor(var2985T);
                                     var var2989: Int;
                                     var2989 = Math.floor(var2981 / 2.0);
                                     var var125: Int;
@@ -9587,7 +9590,8 @@ class Homunculus extends Entity {
                                     var var3246: Int;
                                     var3246 = var3232 - var3230;
                                     var var3250: Int;
-                                    var3250 = Math.floor((var3232 - var3230 < 0 ? -var3246 : var3246));
+                                    var var3250T: Int = (var3246 < 0 ? -var3246 : var3246);
+                                    var3250 = Math.floor(var3250T);
                                     var var3254: Int;
                                     var3254 = Math.floor(var3245 / 2.0);
                                     var var3255: Int;
@@ -10098,7 +10102,8 @@ class Homunculus extends Entity {
                             }
                             var375 = var30 - var149;
                             var376 = var31 - var29;
-                            var378 = Math.floor((var31 - var29 < 0 ? -var376 : var376));
+                            var var378T: Int = (var376 < 0 ? -var376 : var376);
+                            var378 = Math.floor(var378T);
                             var382 = Math.floor(var375 / 2.0);
                             var49 = var29;
                             var50 = (var29 < var31 ? 1 : -1);
@@ -10336,7 +10341,8 @@ class Homunculus extends Entity {
                             }
                             var636 = var622 - var620;
                             var637 = var623 - var621;
-                            var641 = Math.floor((var623 - var621 < 0 ? -var637 : var637));
+                            var var641T: Int = (var637 < 0 ? -var637 : var637);
+                            var641 = Math.floor(var641T);
                             var645 = Math.floor(var636 / 2.0);
                             var646 = var621;
                             var647 = (var621 < var623 ? 1 : -1);

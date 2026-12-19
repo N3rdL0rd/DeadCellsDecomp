@@ -1122,7 +1122,8 @@ class Taunt extends Power {
                             var var503: Int;
                             var503 = var58 - var56;
                             var var505: Int;
-                            var505 = Math.floor((var58 - var56 < 0 ? -var503 : var503));
+                            var var505T: Int = (var503 < 0 ? -var503 : var503);
+                            var505 = Math.floor(var505T);
                             var var509: Int;
                             var509 = Math.floor(var502 / 2.0);
                             var var73: Int;
@@ -1386,7 +1387,8 @@ class Taunt extends Power {
                             var var764: Int;
                             var764 = var750 - var748;
                             var var768: Int;
-                            var768 = Math.floor((var750 - var748 < 0 ? -var764 : var764));
+                            var var768T: Int = (var764 < 0 ? -var764 : var764);
+                            var768 = Math.floor(var768T);
                             var var772: Int;
                             var772 = Math.floor(var763 / 2.0);
                             var var773: Int;

@@ -754,7 +754,8 @@ class DamageAura extends Power {
                             var var450: Int;
                             var450 = var41 - var39;
                             var var452: Int;
-                            var452 = Math.floor((var41 - var39 < 0 ? -var450 : var450));
+                            var var452T: Int = (var450 < 0 ? -var450 : var450);
+                            var452 = Math.floor(var452T);
                             var var456: Int;
                             var456 = Math.floor(var449 / 2.0);
                             var var59: Int;
@@ -1042,7 +1043,8 @@ class DamageAura extends Power {
                             var var711: Int;
                             var711 = var697 - var695;
                             var var715: Int;
-                            var715 = Math.floor((var697 - var695 < 0 ? -var711 : var711));
+                            var var715T: Int = (var711 < 0 ? -var711 : var711);
+                            var715 = Math.floor(var715T);
                             var var719: Int;
                             var719 = Math.floor(var710 / 2.0);
                             var var720: Int;

@@ -664,7 +664,8 @@ class BootlegBowman extends en.mob.BootlegBase {
                         var var446: Int;
                         var446 = var191 - var187;
                         var var447: Int;
-                        var447 = Math.floor((var191 - var187 < 0 ? -var446 : var446));
+                        var var447T: Int = (var446 < 0 ? -var446 : var446);
+                        var447 = Math.floor(var447T);
                         var var450: Int;
                         var450 = Math.floor(var445 / 2.0);
                         var var52: Int;

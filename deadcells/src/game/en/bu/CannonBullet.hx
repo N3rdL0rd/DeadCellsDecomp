@@ -439,7 +439,8 @@ class CannonBullet extends en.Bullet {
                             var var470: Int;
                             var470 = var53 - var51;
                             var var472: Int;
-                            var472 = Math.floor((var53 - var51 < 0 ? -var470 : var470));
+                            var var472T: Int = (var470 < 0 ? -var470 : var470);
+                            var472 = Math.floor(var472T);
                             var var476: Int;
                             var476 = Math.floor(var469 / 2.0);
                             var var71: Int;
@@ -703,7 +704,8 @@ class CannonBullet extends en.Bullet {
                             var var731: Int;
                             var731 = var717 - var715;
                             var var735: Int;
-                            var735 = Math.floor((var717 - var715 < 0 ? -var731 : var731));
+                            var var735T: Int = (var731 < 0 ? -var731 : var731);
+                            var735 = Math.floor(var735T);
                             var var739: Int;
                             var739 = Math.floor(var730 / 2.0);
                             var var740: Int;

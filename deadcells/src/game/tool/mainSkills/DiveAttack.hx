@@ -1532,7 +1532,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 }
                                 var811 = var583 - var581;
                                 var812 = var90 - var582;
-                                var814 = Math.floor((var90 - var582 < 0 ? -var812 : var812));
+                                var var814T: Int = (var812 < 0 ? -var812 : var812);
+                                var814 = Math.floor(var814T);
                                 var818 = Math.floor(var811 / 2.0);
                                 var105 = var582;
                                 var106 = (var582 < var90 ? 1 : -1);
@@ -1788,7 +1789,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 }
                                 var1072 = var1058 - var1056;
                                 var1073 = var1059 - var1057;
-                                var1077 = Math.floor((var1059 - var1057 < 0 ? -var1073 : var1073));
+                                var var1077T: Int = (var1073 < 0 ? -var1073 : var1073);
+                                var1077 = Math.floor(var1077T);
                                 var1081 = Math.floor(var1072 / 2.0);
                                 var1082 = var1057;
                                 var1083 = (var1057 < var1059 ? 1 : -1);
@@ -2174,7 +2176,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             }
                             var1494 = var1251 - var1249;
                             var1495 = var1252 - var1250;
-                            var1499 = Math.floor((var1252 - var1250 < 0 ? -var1495 : var1495));
+                            var var1499T: Int = (var1495 < 0 ? -var1495 : var1495);
+                            var1499 = Math.floor(var1499T);
                             var1503 = Math.floor(var1494 / 2.0);
                             var1504 = var1250;
                             var1505 = (var1250 < var1252 ? 1 : -1);
@@ -2430,7 +2433,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             }
                             var1769 = var1754 - var1752;
                             var1770 = var1755 - var1753;
-                            var1774 = Math.floor((var1755 - var1753 < 0 ? -var1770 : var1770));
+                            var var1774T: Int = (var1770 < 0 ? -var1770 : var1770);
+                            var1774 = Math.floor(var1774T);
                             var1778 = Math.floor(var1769 / 2.0);
                             var1779 = var1753;
                             var1780 = (var1753 < var1755 ? 1 : -1);

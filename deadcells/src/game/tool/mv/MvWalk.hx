@@ -292,7 +292,8 @@ class MvWalk extends tool.AutoMove {
         var30.tx = (this.parent.cx + 0.5 + dcx) * 24.0;
         var30.y = (parent2.cy + parent2.yr) * 24.0;
         var30.ratio = cast 0;
-        var var118: Float = (dcx < 0 ? -dcx : dcx);
+        var var118T: Int = (dcx < 0 ? -dcx : dcx);
+        var var118: Float = var118T;
         var30.spd = spd * 0.3 / var118;
         var30.hei = cHei * 24.0;
         this.curJump = var30;

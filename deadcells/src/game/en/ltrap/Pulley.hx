@@ -1059,7 +1059,8 @@ class Pulley extends en.LevelTrap {
                         var var997: Int;
                         var997 = var42 - var40;
                         var var999: Int;
-                        var999 = Math.floor((var42 - var40 < 0 ? -var997 : var997));
+                        var var999T: Int = (var997 < 0 ? -var997 : var997);
+                        var999 = Math.floor(var999T);
                         var var1003: Int;
                         var1003 = Math.floor(var996 / 2.0);
                         var var57: Int;
@@ -1323,7 +1324,8 @@ class Pulley extends en.LevelTrap {
                         var var1258: Int;
                         var1258 = var1244 - var1242;
                         var var1262: Int;
-                        var1262 = Math.floor((var1244 - var1242 < 0 ? -var1258 : var1258));
+                        var var1262T: Int = (var1258 < 0 ? -var1258 : var1258);
+                        var1262 = Math.floor(var1262T);
                         var var1266: Int;
                         var1266 = Math.floor(var1257 / 2.0);
                         var var1267: Int;
