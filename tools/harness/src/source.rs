@@ -196,10 +196,11 @@ pub fn check_body(body: &str) -> Result<()> {
     Ok(())
 }
 
+/// The functions agents may work on: the game's own code, not the libraries under `src/vendor`.
 pub fn index(root: &Path) -> Result<HashMap<String, Func>> {
     let mut all: HashMap<String, Func> = HashMap::new();
     let mut dup = Vec::new();
-    let mut dirs = vec![root.join("src")];
+    let mut dirs = vec![root.join("src/game")];
     while let Some(dir) = dirs.pop() {
         for entry in std::fs::read_dir(dir)? {
             let path = entry?.path();

@@ -41,6 +41,8 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 
 ## Design
 
+- **Game code only.** Only functions under `deadcells/src/game` are queued; `src/vendor` is not.
+  Regression scoring still covers every function.
 - **Bodies only.** The source index finds each method's braces; signatures are out of reach.
 - **Eviction.** Haxe reports type errors from many functions in one pass, so all offenders leave at
   once and the rest rebuild. Syntax errors stop at the first but fail in seconds. Errors that cannot
