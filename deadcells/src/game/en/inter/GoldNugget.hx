@@ -171,15 +171,10 @@ class GoldNugget extends en.Interactive {
         var e: LightTip = super.createLightTip(null);
         var h: en.Hero = this._level.game.hero;
         var validWeaponFound: Bool = false;
-        var mainWeaponsLength: Int = h.weaponsManager.mainWeapons.length;
-        for (i in 0...mainWeaponsLength) {
-            var weapon: tool.Cooldown.Weapon;
-            weapon = h.weaponsManager.mainWeapons[i];
+        for (i in 0...h.weaponsManager.mainWeapons.length) {
+            var weapon: tool.Cooldown.Weapon = h.weaponsManager.mainWeapons[i];
             if (weapon != null && !weapon.item.hasTag("NoDamage")) {
-                var var22: hl.Bytes;
-                var22 = new hl.Bytes(4);
-                var22.setI32(0 << 2, h.weaponsManager.weaponInputs[i]);
-                e.addControlLabel(cast hl.types.ArrayBase.allocI32(var22, 1), GetText.inlineL113(Lang.t, "Briser", null), null);
+                e.addControlLabel([h.weaponsManager.weaponInputs[i]], GetText.inlineL113(Lang.t, "Briser", null), null);
                 validWeaponFound = true;
                 break;
             }

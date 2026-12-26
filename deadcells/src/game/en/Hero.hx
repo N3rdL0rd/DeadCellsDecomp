@@ -965,18 +965,7 @@ class Hero extends Entity {
             return;
         }
         var infectionMax: Float = this.getInfectionMax();
-        var gameData: tool.GameData = this._level.game.data;
-        var var40: Float;
-        if (n < 0.0) {
-            var40 = 0.0;
-        } else {
-            if (infectionMax < n) {
-                var40 = infectionMax;
-            } else {
-                var40 = n;
-            }
-        }
-        gameData.heroInfection = var40;
+        this._level.game.data.heroInfection = (n < 0.0 ? 0.0 : (infectionMax < n ? infectionMax : n));
         var oldTier: Int = this._level.game.data.infectionTier;
         var tierInfectionValue: Float = this.getInfectionMax() / this.getTierInfectionCount();
         this._level.game.data.infectionTier = Std.int(this._level.game.data.heroInfection / tierInfectionValue);

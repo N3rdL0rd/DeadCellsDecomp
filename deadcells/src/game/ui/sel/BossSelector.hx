@@ -332,12 +332,7 @@ class BossSelector extends GridSelector {
     }
 
     public function setBossSpr(bossSpr: HSprite, i: Int, modified: Bool = false): Void {
-        var bossSprPivot: SpritePivot;
-        var var59: LibGroup;
-        var var62: LibGroup;
-        var var65: FrameData;
-        var var39: String = 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}';
-                bossSpr.set(null, var39);
+        bossSpr.set(null, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}');
     }
 
     public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {

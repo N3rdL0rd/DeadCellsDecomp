@@ -728,152 +728,89 @@ class Inventory implements hxbit.Serializable {
     public function equip(gi: tool.InventItem): Bool {
         var giKind: tool.InventItemKind = gi.kind;
         var logMessage: String;
-        var logMessage1: String;
         switch (giKind) {
             case Weapon(_):
                 if (gi._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var giKind2: tool.InventItemKind;
-                    giKind2 = gi.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var giKind2: tool.InventItemKind = gi.kind;
                     var var12: String;
                     switch (giKind2) {
-                        case Weapon(enumParam110):
-                            var12 = enumParam110;
-                        case Active(enumParam111):
-                            var12 = enumParam111;
-                        case Talisman(enumParam112):
-                            var12 = enumParam112;
-                        case BagItem(enumParam113):
-                            var12 = enumParam113;
-                        case __D_Passive:
-                            var12 = null;
-                        case Consumable(enumParam114):
-                            var12 = enumParam114;
-                        case PreciousLoot(enumParam115):
-                            var12 = enumParam115;
-                        case Meta(enumParam116):
-                            var12 = enumParam116;
-                        case Perk(enumParam117):
-                            var12 = enumParam117;
-                        case Skin(enumParam118):
-                            var12 = enumParam118;
-                        case Head(enumParam119):
-                            var12 = enumParam119;
-                        case Aspect(enumParam120):
-                            var12 = enumParam120;
-                        case BossRushStatueUnlock(enumParam121):
-                            var12 = enumParam121;
+                        case Weapon(enumParam110): var12 = enumParam110;
+                        case Active(enumParam111): var12 = enumParam111;
+                        case Talisman(enumParam112): var12 = enumParam112;
+                        case BagItem(enumParam113): var12 = enumParam113;
+                        case __D_Passive: var12 = null;
+                        case Consumable(enumParam114): var12 = enumParam114;
+                        case PreciousLoot(enumParam115): var12 = enumParam115;
+                        case Meta(enumParam116): var12 = enumParam116;
+                        case Perk(enumParam117): var12 = enumParam117;
+                        case Skin(enumParam118): var12 = enumParam118;
+                        case Head(enumParam119): var12 = enumParam119;
+                        case Aspect(enumParam120): var12 = enumParam120;
+                        case BossRushStatueUnlock(enumParam121): var12 = enumParam121;
                     }
                     gi._itemData = dataItem.byId.get(var12);
                 }
                 var var36: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = gi._itemData;
                 if (var36.group == 4 || var36.group == 5 || var36.group == 6) {
-                    var nbWeapons2: Int;
-                    nbWeapons2 = this.nbWeapons;
-                    for (i in 0...nbWeapons2) {
+                    for (i in 0...this.nbWeapons) {
                         if (this.getEquippedWeaponOn(i) == null) {
                             gi.posID = i;
                             return true;
                         }
                     }
                     logMessage = "Weapons full: {" + Std.string(this.getEquippedWeaponOn(0));
-                    var nbWeapons3: Int;
-                    nbWeapons3 = this.nbWeapons;
-                    for (i in 1...nbWeapons3) {
+                    for (i in 1...this.nbWeapons) {
                         logMessage = logMessage + " - " + Std.string(this.getEquippedWeaponOn(i));
                     }
-                    logMessage1 = logMessage + "}";
-                    var var20: haxe.PosInfos;
-                    var20 = cast {};
-                    var20.fileName = "src/tool/Inventory.hx";
-                    var20.lineNumber = 206;
-                    var20.className = "tool.Inventory";
+                    tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 206, className: "tool.Inventory", methodName: "equip" });
+                    var giKind3: tool.InventItemKind = gi.kind;
                     var var55: String;
-                    var55 = "equip";
-                    var20.methodName = "equip";
-                    tool.log.LogUtils.logFatal(logMessage1, var20);
-                    var giKind3: tool.InventItemKind;
-                    giKind3 = gi.kind;
                     switch (giKind3) {
-                        case Weapon(enumParam122):
-                            var55 = enumParam122;
-                        case Active(enumParam123):
-                            var55 = enumParam123;
-                        case Talisman(enumParam124):
-                            var55 = enumParam124;
-                        case BagItem(enumParam125):
-                            var55 = enumParam125;
-                        case __D_Passive:
-                            var55 = null;
-                        case Consumable(enumParam126):
-                            var55 = enumParam126;
-                        case PreciousLoot(enumParam127):
-                            var55 = enumParam127;
-                        case Meta(enumParam128):
-                            var55 = enumParam128;
-                        case Perk(enumParam129):
-                            var55 = enumParam129;
-                        case Skin(enumParam130):
-                            var55 = enumParam130;
-                        case Head(enumParam131):
-                            var55 = enumParam131;
-                        case Aspect(enumParam132):
-                            var55 = enumParam132;
-                        case BossRushStatueUnlock(enumParam133):
-                            var55 = enumParam133;
+                        case Weapon(enumParam122): var55 = enumParam122;
+                        case Active(enumParam123): var55 = enumParam123;
+                        case Talisman(enumParam124): var55 = enumParam124;
+                        case BagItem(enumParam125): var55 = enumParam125;
+                        case __D_Passive: var55 = null;
+                        case Consumable(enumParam126): var55 = enumParam126;
+                        case PreciousLoot(enumParam127): var55 = enumParam127;
+                        case Meta(enumParam128): var55 = enumParam128;
+                        case Perk(enumParam129): var55 = enumParam129;
+                        case Skin(enumParam130): var55 = enumParam130;
+                        case Head(enumParam131): var55 = enumParam131;
+                        case Aspect(enumParam132): var55 = enumParam132;
+                        case BossRushStatueUnlock(enumParam133): var55 = enumParam133;
                     }
                     throw "You can't stock Weapon : " + var55 + " - Use ReplaceItem UI";
                 }
             case Active(_):
-                var nbActives2: Int = this.nbActives;
-                for (i in 0...nbActives2) {
+                for (i in 0...this.nbActives) {
                     if (this.getActiveOn(i) == null) {
                         gi.posID = i;
                         return true;
                     }
                 }
                 logMessage = "Actives full: {" + Std.string(this.getActiveOn(0));
-                var nbActives3: Int = this.nbActives;
-                for (i in 1...nbActives3) {
+                for (i in 1...this.nbActives) {
                     logMessage = logMessage + " - " + Std.string(this.getActiveOn(i));
                 }
-                logMessage1 = logMessage + "}";
-                var var74: haxe.PosInfos = cast {};
-                var74.fileName = "src/tool/Inventory.hx";
-                var74.lineNumber = 225;
-                var74.className = "tool.Inventory";
-                var var78: String = "equip";
-                var74.methodName = "equip";
-                tool.log.LogUtils.logFatal(logMessage1, var74);
+                tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 225, className: "tool.Inventory", methodName: "equip" });
                 var giKind4: tool.InventItemKind = gi.kind;
+                var var78: String;
                 switch (giKind4) {
-                    case Weapon(enumParam134):
-                        var78 = enumParam134;
-                    case Active(enumParam135):
-                        var78 = enumParam135;
-                    case Talisman(enumParam136):
-                        var78 = enumParam136;
-                    case BagItem(enumParam137):
-                        var78 = enumParam137;
-                    case __D_Passive:
-                        var78 = null;
-                    case Consumable(enumParam138):
-                        var78 = enumParam138;
-                    case PreciousLoot(enumParam139):
-                        var78 = enumParam139;
-                    case Meta(enumParam140):
-                        var78 = enumParam140;
-                    case Perk(enumParam141):
-                        var78 = enumParam141;
-                    case Skin(enumParam142):
-                        var78 = enumParam142;
-                    case Head(enumParam143):
-                        var78 = enumParam143;
-                    case Aspect(enumParam144):
-                        var78 = enumParam144;
-                    case BossRushStatueUnlock(enumParam145):
-                        var78 = enumParam145;
+                    case Weapon(enumParam134): var78 = enumParam134;
+                    case Active(enumParam135): var78 = enumParam135;
+                    case Talisman(enumParam136): var78 = enumParam136;
+                    case BagItem(enumParam137): var78 = enumParam137;
+                    case __D_Passive: var78 = null;
+                    case Consumable(enumParam138): var78 = enumParam138;
+                    case PreciousLoot(enumParam139): var78 = enumParam139;
+                    case Meta(enumParam140): var78 = enumParam140;
+                    case Perk(enumParam141): var78 = enumParam141;
+                    case Skin(enumParam142): var78 = enumParam142;
+                    case Head(enumParam143): var78 = enumParam143;
+                    case Aspect(enumParam144): var78 = enumParam144;
+                    case BossRushStatueUnlock(enumParam145): var78 = enumParam145;
                 }
                 throw "You can't stock Actives : " + var78 + " - Use ReplaceItem UI";
             case Talisman(_):

@@ -335,12 +335,15 @@ class DookuArena extends DynamicBiomeDisp {
     public function incDestroyPhase(): Void {
         this.destroyPhase++;
         for (par in this.destroyedParralaxesPerPhase) {
-            if (!par.destroyed && this.destroyPhase >= par.phase) {
+            if (!par.destroyed && par.phase <= this.destroyPhase) {
                 var p: Parallax;
                 p = this.getParallax(par.pClean);
                 var pDest: Parallax;
                 pDest = null;
-                for (pInf in this.parallaxInfo) {
+                var parallaxInfo = this.parallaxInfo;
+                var i: Int = 0;
+                while (i < parallaxInfo.length) {
+                    var pInf = parallaxInfo[i++];
                     if (pInf.name == par.pDestroy) {
                         pDest = super.generateParallax(pInf);
                         break;
@@ -619,72 +622,17 @@ class DookuArena extends DynamicBiomeDisp {
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
         var cd2: Cooldown = this.cd;
-        var var38: Int = 654311424 | (thunderDepth & 4194303);
-        var var43: Float = (thunderDepth + 1) * 0.6 * this.cd.baseFps;
-        var var10: (Void -> Void) = () -> {
-        var var18: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var22: Array<Float>;
-        var volume: Float = 1.0 - thunderDepth * 0.1;
-        if (volume > 0.0) {
-            var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
-            var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
-            if (Data.truelle == null) {
-                var18 = null;
-            } else {
-                var18 = Data.truelle.byId.get("DookuParallaxThunderLowPass");
+        cd2._setCd(654311424 | (thunderDepth & 4194303), (thunderDepth + 1) * 0.6 * this.cd.baseFps, false, () -> {
+            var volume: Float = 1.0 - thunderDepth * 0.1;
+            if (volume > 0.0) {
+                var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
+                var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
+                var var18: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxThunderLowPass"));
+                var var22: Array<Float> = (var18 == null ? null : var18.value0);
+                var lowPassGain: Float = var22[thunderDepth];
+                event.lowPass = lowPassGain;
             }
-            if (var18 == null) {
-                var22 = null;
-            } else {
-                var22 = var18.value0;
-            }
-            var lowPassGain: Float = var22[thunderDepth];
-            event.lowPass = lowPassGain;
-        }
-        return;
-    };
-        var var47: Float = Math.ffloor(var43 * 1000.0) / 1000.0;
-        var var48: Float = var47;
-        var var13: CdInst = cd2._getCdObject(var38);
-        if (var13 == null || !(var47 < var13.frames) || !false) {
-            if (var47 <= 0.0) {
-                if (var13 != null) {
-                    cd2.cdList.remove(var13);
-                    var13.frames = 0.0;
-                    var13.cb = null;
-                    cd2.fastCheck.remove(var13.k);
-                }
-            } else {
-                cd2.fastCheck.set(var38, true);
-                if (var13 != null) {
-                    var13.frames = var47;
-                } else {
-                    cd2.cdList.push(new CdInst(var38, var47));
-                }
-            }
-            if (var10 != null) {
-                if (var48 <= 0.0) {
-                    var var63: Float;
-                    var63 = 1.0 - thunderDepth * 0.1;
-                    if (var63 > 0.0) {
-                        var arrayPick2: hxd.res.Sound;
-                        arrayPick2 = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
-                        var playEvent2: Event;
-                        playEvent2 = this.level.lAudio.playEvent(arrayPick2, var63, null, null);
-                        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("DookuParallaxThunderLowPass"));
-                        var var34: Array<Float> = (var30 == null ? null : var30.value0);
-                        playEvent2.lowPass = var34[thunderDepth];
-                    }
-                } else {
-                    var var77: CdInst;
-                    var77 = cd2._getCdObject(var38);
-                    if (var77 == null) {
-                        throw 'cannot bind onComplete($var38): cooldown $var38 isn\'t running';
-                    }
-                    var77.cb = var10;
-                }
-            }
-        }
+        });
     }
 
     public function stopThunder(): Void {
@@ -946,10 +894,11 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public override function getDepthFromInfos(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Int {
+        var parralaxesPhase1 = this.parralaxesPhase1;
         var infName: String = inf.name;
         var var4: Int = -1;
         var var5: Int = -1;
-        for (var9 in this.parralaxesPhase1) {
+        for (var9 in parralaxesPhase1) {
             var5++;
             if (var9 == infName) {
                 var4 = var5;
@@ -962,51 +911,29 @@ class DookuArena extends DynamicBiomeDisp {
         if (inf.props.customDepth == null) {
             return Const.DP_ROOM_WALLS_BG;
         }
-        var propsCustomDepth: Int = cast(inf.props.customDepth, Int);
-        switch (propsCustomDepth) {
-            case 0:
-                return Const.DP_BACKGROUND;
-            case 1:
-                return Const.DP_ROOM_WALLS_BG;
-            case 2:
-                return Const.DP_ROOM_WALLS;
-            case 3:
-                return Const.DP_ROOM_WALLS_FX;
-            case 4:
-                return Const.DP_ROOM_BACK_DECO;
-            case 5:
-                return Const.DP_ROOM_BACK;
-            case 6:
-                return Const.DP_ROOM_BACK_FX;
-            case 7:
-                return Const.DP_ROOM_MAIN_BACK;
-            case 8:
-                return Const.DP_ROOM_MAIN;
-            case 9:
-                return Const.DP_ROOM_MAIN_HERO;
-            case 10:
-                return Const.DP_ROOM_FRONT_HERO;
-            case 11:
-                return Const.DP_ROOM_MAIN_FX;
-            case 12:
-                return Const.DP_ROOM_FRONT;
-            case 13:
-                return Const.DP_ROOM_SMOKE;
-            case 14:
-                return Const.DP_FOREGROUND_BG;
-            case 15:
-                return Const.DP_FOREGROUND;
-            case 16:
-                return Const.DP_FOREGROUND_FX;
-            case 17:
-                return Const.DP_CTX_UI;
-            case 18:
-                return Const.DP_DEBUG;
-            case 19:
-                return Const.DP_MAX;
-            default:
-                return 0;
-        }
+        return switch (cast(inf.props.customDepth, Int)) {
+            case 0: Const.DP_BACKGROUND;
+            case 1: Const.DP_ROOM_WALLS_BG;
+            case 2: Const.DP_ROOM_WALLS;
+            case 3: Const.DP_ROOM_WALLS_FX;
+            case 4: Const.DP_ROOM_BACK_DECO;
+            case 5: Const.DP_ROOM_BACK;
+            case 6: Const.DP_ROOM_BACK_FX;
+            case 7: Const.DP_ROOM_MAIN_BACK;
+            case 8: Const.DP_ROOM_MAIN;
+            case 9: Const.DP_ROOM_MAIN_HERO;
+            case 10: Const.DP_ROOM_FRONT_HERO;
+            case 11: Const.DP_ROOM_MAIN_FX;
+            case 12: Const.DP_ROOM_FRONT;
+            case 13: Const.DP_ROOM_SMOKE;
+            case 14: Const.DP_FOREGROUND_BG;
+            case 15: Const.DP_FOREGROUND;
+            case 16: Const.DP_FOREGROUND_FX;
+            case 17: Const.DP_CTX_UI;
+            case 18: Const.DP_DEBUG;
+            case 19: Const.DP_MAX;
+            default: 0;
+        };
     }
 
     public override function onDispose(): Void {

@@ -1186,12 +1186,9 @@ class MiniMap extends Process {
         this.fControl.reflow();
         this.setSize(this.innerWid, this.innerHei, this.baseScale);
         for (t in targets) {
-            var var16: Null<Int>;
-            var16 = 0;
-            var var17: Null<Float>;
-            var17 = 0.5;
-            var var18: Null<Float>;
-            var18 = 0.5;
+            var var16: Null<Int> = 0;
+            var var17: Null<Float> = 0.5;
+            var var18: Null<Float> = 0.5;
             if (var18 == null) {
                 var18 = 0.0;
             }
@@ -1201,14 +1198,8 @@ class MiniMap extends Process {
             if (var16 == null) {
                 var16 = 0;
             }
-            var tpSonar: HSprite;
-            tpSonar = new HSprite(Assets.ui, "mapCircleTeleport", var16);
-            var zzParent4: h2d.Object<Dynamic> = null;
-            if (zzParent4 != null) {
-                zzParent4.addChild(tpSonar);
-            }
-            var tpSonarPivot: SpritePivot;
-            tpSonarPivot = tpSonar.pivot;
+            var tpSonar: HSprite = new HSprite(Assets.ui, "mapCircleTeleport", var16, null);
+            var tpSonarPivot: SpritePivot = tpSonar.pivot;
             tpSonarPivot.centerFactorX = cast(var17, Float);
             tpSonarPivot.centerFactorY = cast(var18, Float);
             tpSonarPivot.usingFactor = true;
@@ -1220,17 +1211,12 @@ class MiniMap extends Process {
             tpSonar.posChanged = true;
             tpSonar.x = t.cx;
             tpSonar.posChanged = true;
-            var tCy: Int;
-            tCy = t.cy;
             tpSonar.y = t.cy - 1;
             tpSonar.blendMode = h2d.BlendMode.Add;
             this.map.addChildAt(tpSonar, 3);
-            var var63: Null<Int>;
-            var63 = 0;
-            var var65: Null<Float>;
-            var65 = 0.5;
-            var var35: Null<Float>;
-            var35 = 0.5;
+            var var63: Null<Int> = 0;
+            var var65: Null<Float> = 0.5;
+            var var35: Null<Float> = 0.5;
             if (var35 == null) {
                 var35 = 0.0;
             }
@@ -1240,14 +1226,8 @@ class MiniMap extends Process {
             if (var63 == null) {
                 var63 = 0;
             }
-            var tpGlow: HSprite;
-            tpGlow = new HSprite(Assets.fx, "fxGlowBlue", var63);
-            var zzParent5: h2d.Object<Dynamic> = null;
-            if (zzParent5 != null) {
-                zzParent5.addChild(tpGlow);
-            }
-            var tpGlowPivot: SpritePivot;
-            tpGlowPivot = tpGlow.pivot;
+            var tpGlow: HSprite = new HSprite(Assets.fx, "fxGlowBlue", var63, null);
+            var tpGlowPivot: SpritePivot = tpGlow.pivot;
             tpGlowPivot.centerFactorX = cast(var65, Float);
             tpGlowPivot.centerFactorY = cast(var35, Float);
             tpGlowPivot.usingFactor = true;
@@ -1261,12 +1241,7 @@ class MiniMap extends Process {
             tpGlow.posChanged = true;
             tpGlow.y = t.cy - 1;
             tpGlow.blendMode = h2d.BlendMode.Add;
-            var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataGui = Data.gui;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataGui.byId;
-            var v02: Null<Float>;
-            v02 = (cast dataGui.byId.get("mm_alphaBlueGlow") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var v02: Null<Float> = (cast Data.gui.byId.get("mm_alphaBlueGlow") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "mm_alphaBlueGlow";
             }

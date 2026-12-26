@@ -52,30 +52,15 @@ class PureNail extends tool.Cooldown.Weapon {
             this.checkLevelCollisionsHit();
         }
         if (this.anyRecoilHit) {
-            var var41: Int = Type.enumIndex(this.currentNailAttackType);
-            var owner3: en.Hero;
-            var ownerDir: Int;
-            var propsThreshold: Float;
-            var ownerDy: Float;
-            var ownerBdy: Float;
-            switch (var41) {
+            switch (Type.enumIndex(this.currentNailAttackType)) {
                 case 0:
-                    owner3 = this.owner;
-                    ownerDir = this.owner.dir;
-                    propsThreshold = cast(super.get_curSkillInf().props.threshold, Float);
-                    owner3.bump(-ownerDir * propsThreshold, 0.0, null);
+                    this.owner.bump(-this.owner.dir * cast(super.get_curSkillInf().props.threshold, Float), 0.0, null);
                 case 1:
-                    ownerDy = this.owner.dy;
-                    if (ownerDy < 0.0) {
-                        var owner4: en.Hero;
-                        owner4 = this.owner;
-                        owner4.dy *= 0.01;
+                    if (this.owner.dy < 0.0) {
+                        this.owner.dy *= 0.01;
                     }
-                    ownerBdy = this.owner.bdy;
-                    if (ownerBdy < 0.0) {
-                        var owner5: en.Hero;
-                        owner5 = this.owner;
-                        owner5.bdy *= 0.01;
+                    if (this.owner.bdy < 0.0) {
+                        this.owner.bdy *= 0.01;
                     }
                     this.owner.bump(0.0, cast(super.get_curSkillInf().props.threshold, Float), null);
                 case 2:

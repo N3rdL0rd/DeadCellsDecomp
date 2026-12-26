@@ -99,6 +99,7 @@ class TriggeredDoor extends en.inter.Door {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
+        var msg: String;
         var var6: Room;
         if (this._level == null) {
             var6 = null;
@@ -111,10 +112,11 @@ class TriggeredDoor extends en.inter.Door {
             }
             var6 = var8.getRoomAt(this.cx, this.cy);
         }
-        if (var6.rType == "Collector") {
-            var var34: String = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.", null);
+        msg = var6.rType;
+        if (msg == "Collector") {
+            msg = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas si j'ai encore des cellules sur moi.", null);
             if (by.life > 0 && !by.destroyed) {
-                by.say(var34, null, null, null);
+                by.say(msg, null, null, null);
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown;
                     byCd = by.cd;
@@ -122,13 +124,7 @@ class TriggeredDoor extends en.inter.Door {
                     byCd2 = by.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = by.cd.fastCheck.get(226492416);
-                    var var24: Float;
-                    if (get2 == null) {
-                        var24 = 0.0;
-                    } else {
-                        var24 = get2.frames;
-                    }
-                    byCd._setF(226492416, var24 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    byCd._setF(226492416, (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -146,11 +142,11 @@ class TriggeredDoor extends en.inter.Door {
                 }
                 var70 = var72.getRoomAt(this.cx, this.cy);
             }
-            if (var70.rTemplate == "PerkShop") {
-                var var82: String;
-                var82 = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.", null);
+            msg = var70.rTemplate;
+            if (msg == "PerkShop") {
+                msg = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.", null);
                 if (by.life > 0 && !by.destroyed) {
-                    by.say(var82, null, null, null);
+                    by.say(msg, null, null, null);
                     if (by.lastSay != null) {
                         var byCd3: tool.Cooldown;
                         byCd3 = by.cd;
@@ -158,13 +154,7 @@ class TriggeredDoor extends en.inter.Door {
                         byCd4 = by.cd;
                         var get4: tool.Cooldown.CdInst;
                         get4 = by.cd.fastCheck.get(226492416);
-                        var var97: Float;
-                        if (get4 == null) {
-                            var97 = 0.0;
-                        } else {
-                            var97 = get4.frames;
-                        }
-                        byCd3._setF(226492416, var97 / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
+                        byCd3._setF(226492416, (get4 == null ? 0.0 : get4.frames) / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
                         by.lastSay.tf.set_textColor(16777215);
                     }
@@ -182,11 +172,11 @@ class TriggeredDoor extends en.inter.Door {
                     }
                     var135 = var137.getRoomAt(this.cx, this.cy);
                 }
-                if (var135.rTemplate == "BossRushUpChoice") {
-                    var var147: String;
-                    var147 = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_TIER_DOOR_HINT", null);
+                msg = var135.rTemplate;
+                if (msg == "BossRushUpChoice") {
+                    msg = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_TIER_DOOR_HINT", null);
                     if (by.life > 0 && !by.destroyed) {
-                        by.say(var147, null, null, null);
+                        by.say(msg, null, null, null);
                         if (by.lastSay != null) {
                             var byCd5: tool.Cooldown;
                             byCd5 = by.cd;
@@ -194,29 +184,21 @@ class TriggeredDoor extends en.inter.Door {
                             byCd6 = by.cd;
                             var get6: tool.Cooldown.CdInst;
                             get6 = by.cd.fastCheck.get(226492416);
-                            var var162: Float;
-                            if (get6 == null) {
-                                var162 = 0.0;
-                            } else {
-                                var162 = get6.frames;
-                            }
-                            byCd5._setF(226492416, var162 / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
+                            byCd5._setF(226492416, (get6 == null ? 0.0 : get6.frames) / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 } else {
-                    var random2: Int;
-                    random2 = Std.random(4);
-                    var var205: String;
-                    var205 = switch (random2) {
+                    var msg2: String;
+                    msg2 = switch (Std.random(4)) {
                         case 1: GetText.inlineL113(Lang.t, "Je ne peux pas l'ouvrir d'ici.", null);
                         case 2: GetText.inlineL113(Lang.t, "Cette porte est bloquée...", null);
                         case 3: GetText.inlineL113(Lang.t, "Un mécanisme bloque la porte.", null);
                         default: GetText.inlineL113(Lang.t, "Cette porte s'ouvre depuis un autre endroit.", null);
                     }
                     if (by.life > 0 && !by.destroyed) {
-                        by.say(var205, null, null, null);
+                        by.say(msg2, null, null, null);
                         if (by.lastSay != null) {
                             var byCd7: tool.Cooldown;
                             byCd7 = by.cd;
@@ -224,13 +206,7 @@ class TriggeredDoor extends en.inter.Door {
                             byCd8 = by.cd;
                             var get8: tool.Cooldown.CdInst;
                             get8 = by.cd.fastCheck.get(226492416);
-                            var var232: Float;
-                            if (get8 == null) {
-                                var232 = 0.0;
-                            } else {
-                                var232 = get8.frames;
-                            }
-                            byCd7._setF(226492416, var232 / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
+                            byCd7._setF(226492416, (get8 == null ? 0.0 : get8.frames) / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }

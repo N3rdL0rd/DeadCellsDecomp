@@ -26,7 +26,7 @@ class SSReflection extends hxsl.Shader {
         this.constBits = 0;
         var v: Int = this.steps__;
         if (v >>> 8 != 0) {
-            throw 'steps is out of range $v>${255}';
+            throw 'steps' + ' is out of range $v>${255}';
         }
         this.constBits = this.constBits | v;
         if (this.applyNoiseOnOriginalColor__) {

@@ -814,7 +814,7 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-                bSpr.set(null, "explosiveArrow");
+        bSpr.set(null, "explosiveArrow");
         b.ammoSkin = "brokenExplosiveArrow";
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         var var137: Null<Float> = cast 2;
@@ -825,12 +825,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         var var143: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor2, 1.2 * cast(var137, Float), 5.0 * var143, 0.35);
         b.onBulletHit = (this_, e) -> {
-        if (!this_.dontStopBullets) {
-            this.explode(b, this_);
-        }
-        return;
-    };
-        b.onBlock = (__lam0: Bool) -> __anon_36321(__ClosureCtx_23352.Ctx(b, this), __lam0);
+            if (!this_.dontStopBullets) {
+                this.explode(b, this_);
+            }
+            return;
+        };
+        b.onBlock = (__lam0: Bool) -> {
+            explode(b, null);
+        };
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

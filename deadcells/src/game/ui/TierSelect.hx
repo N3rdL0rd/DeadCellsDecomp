@@ -3448,7 +3448,7 @@ class TierSelect extends Process {
         var var60: Float = this.get_pixelScale() * 12.0;
         var var61: Int = cast(fTierMinWidth, Int) - Std.int(var60);
         var line3: HSprite = this.line;
-        var var27: h2d.col.IPoint;
+        var offset: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
             var frameData2: FrameData = line3.frameData;
             line3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -3457,34 +3457,36 @@ class TierSelect extends Process {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var27 = new h2d.col.IPoint();
-            var pivot2: SpritePivot = line3.pivot;
-            if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                var27.x = -Std.int(line3.pivot.coordX + realX2);
-                var27.y = -Std.int(line3.pivot.coordY + realY2);
+            offset = new h2d.col.IPoint();
+            var pivot1: SpritePivot = line3.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
+                offset.x = -Std.int(line3.pivot.coordX + realX2);
+                offset.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
-                    var27.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
-                    var27.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
+                var pivot2: SpritePivot = line3.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
+                    offset.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
+                    offset.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
-            var27 = new h2d.col.IPoint();
+            offset = new h2d.col.IPoint();
             var pivot3: SpritePivot = line3.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var27.x = -Std.int(line3.pivot.coordX);
-                var27.y = -Std.int(line3.pivot.coordY);
+                offset.x = -Std.int(line3.pivot.coordX);
+                offset.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
-                    var27.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
-                    var27.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
+                var pivot4: SpritePivot = line3.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
+                    offset.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }
             }
         }
-        line3.rawTile.dx = var27.x;
-        line3.rawTile.dy = var27.y;
+        line3.rawTile.dx = offset.x;
+        line3.rawTile.dy = offset.y;
         line2.posChanged = true;
         line2.scaleX = var61 / line3.rawTile.width;
         var line4: HSprite = this.line;

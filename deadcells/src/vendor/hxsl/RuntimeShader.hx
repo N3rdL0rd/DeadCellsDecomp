@@ -8,7 +8,7 @@ class RuntimeShader {
     public var fragment: hxsl.RuntimeShader.RuntimeShaderData;
     public var globals: haxe.ds.IntMap<Dynamic>;
     public var signature: String;
-    public var spec: { var instances: Array<Dynamic>; var signature: String; };
+    public var spec: { var instances: Array<hxsl.RuntimeShader.ShaderInstanceDesc>; var signature: String; };
 
     public function new() {
         this.id = hxsl.RuntimeShader.UID++;

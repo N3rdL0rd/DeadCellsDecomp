@@ -76,6 +76,8 @@ class BreakableGround extends en.Interactive {
         var var17: Null<Int> = 0;
         var var19: Null<Float> = 0.5;
         var var20: Null<Float> = 0.5;
+        var smooth1: Null<Bool> = null;
+        var parent1: h2d.Object<Dynamic> = null;
         if (var20 == null) {
             var20 = 0.0;
         }
@@ -85,17 +87,17 @@ class BreakableGround extends en.Interactive {
         if (var17 == null) {
             var17 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", var17);
-        if (null != null) {
-            null.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "stompRune", var17, null);
+        if (parent1 != null) {
+            parent1.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var19, Float);
         pivot2.centerFactorY = cast(var20, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smooth1 != null) {
+            hSprite.smooth = smooth1;
         }
         this.rune = hSprite;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
@@ -108,33 +110,23 @@ class BreakableGround extends en.Interactive {
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
         var midY: Int = (this.cy + (this.chei >> 1)) * 24;
         this.lightSegment.setValues(this.cx * 24 + 0.1, midY, (this.cx + this.cwid) * 24 - 0.1, midY);
-        var chei2: Int = this.chei;
-        for (y in 0...chei2) {
-            var cwid2: Int;
-            cwid2 = this.cwid;
-            for (x in 0...cwid2) {
-                var upper: Bool;
-                upper = y == 0;
-                var var46: Int;
-                var46 = this.chei;
-                var46 = this.chei - 1;
-                var lower: Bool;
-                lower = y == var46;
-                var root3: h2d.Object<Dynamic>;
-                root3 = this.root;
-                var b: HSprite;
-                b = new HSprite(this._level.slib, "dirt");
+        for (y in 0...this.chei) {
+            for (x in 0...this.cwid) {
+                var upper: Bool = y == 0;
+                var lower: Bool = y == this.chei - 1;
+                var smoothB: Null<Bool> = null;
+                var root3: h2d.Object<Dynamic> = this.root;
+                var b: HSprite = new HSprite(this._level.slib, "dirt", 0, null);
                 if (root3 != null) {
                     root3.addChild(b);
                 }
-                var bPivot: SpritePivot;
-                bPivot = b.pivot;
+                var bPivot: SpritePivot = b.pivot;
                 bPivot.centerFactorX = 0.0;
                 bPivot.centerFactorY = 0.0;
                 bPivot.usingFactor = true;
                 bPivot.isUndefined = false;
-                if (null != null) {
-                    b.smooth = null;
+                if (smoothB != null) {
+                    b.smooth = smoothB;
                 }
                 b.posChanged = true;
                 b.x = x * 24;
@@ -142,64 +134,53 @@ class BreakableGround extends en.Interactive {
                 b.y = y * 24;
                 b.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
-                var blocks2: Array<HSprite>;
-                blocks2 = cast this.blocks;
-                var46 = y * this.cwid + x;
-                var length2: Int;
-                length2 = blocks2.length;
-                blocks2[var46] = b;
+                this.blocks[y * this.cwid + x] = b;
                 if (upper) {
-                    var var124: Null<Float>;
-                    var124 = 0.0;
-                    var var56: Null<Float>;
-                    var56 = 1.0;
+                    var var124: Null<Float> = 0.0;
+                    var var56: Null<Float> = 1.0;
+                    var smoothE: Null<Bool> = null;
                     if (var56 == null) {
                         var56 = 0.0;
                     }
                     if (var124 == null) {
                         var124 = 0.0;
                     }
-                    var e: HSprite;
-                    e = new HSprite(this._level.slib, "ground");
+                    var e: HSprite = new HSprite(this._level.slib, "ground", 0, null);
                     if (b != null) {
                         b.addChild(e);
                     }
-                    var ePivot: SpritePivot;
-                    ePivot = e.pivot;
+                    var ePivot: SpritePivot = e.pivot;
                     ePivot.centerFactorX = cast(var124, Float);
                     ePivot.centerFactorY = cast(var56, Float);
                     ePivot.usingFactor = true;
                     ePivot.isUndefined = false;
-                    if (null != null) {
-                        e.smooth = null;
+                    if (smoothE != null) {
+                        e.smooth = smoothE;
                     }
                     e.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
                 if (lower) {
-                    var var146: Null<Float>;
-                    var146 = 0.0;
-                    var var148: Null<Float>;
-                    var148 = -1.0;
+                    var var146: Null<Float> = 0.0;
+                    var var148: Null<Float> = -1.0;
+                    var smoothE1: Null<Bool> = null;
                     if (var148 == null) {
                         var148 = 0.0;
                     }
                     if (var146 == null) {
                         var146 = 0.0;
                     }
-                    var e1: HSprite;
-                    e1 = new HSprite(this._level.slib, "ceiling");
+                    var e1: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
                     if (b != null) {
                         b.addChild(e1);
                     }
-                    var e1Pivot: SpritePivot;
-                    e1Pivot = e1.pivot;
+                    var e1Pivot: SpritePivot = e1.pivot;
                     e1Pivot.centerFactorX = cast(var146, Float);
                     e1Pivot.centerFactorY = cast(var148, Float);
                     e1Pivot.usingFactor = true;
                     e1Pivot.isUndefined = false;
-                    if (null != null) {
-                        e1.smooth = null;
+                    if (smoothE1 != null) {
+                        e1.smooth = smoothE1;
                     }
                     e1.blendMode = h2d.BlendMode.None;
                     this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
@@ -209,6 +190,8 @@ class BreakableGround extends en.Interactive {
         var var170: Null<Int> = 0;
         var var172: Null<Float> = 0.5;
         var var174: Null<Float> = 0.5;
+        var smooth2: Null<Bool> = null;
+        var parent2: h2d.Object<Dynamic> = null;
         if (var174 == null) {
             var174 = 0.0;
         }
@@ -218,17 +201,17 @@ class BreakableGround extends en.Interactive {
         if (var170 == null) {
             var170 = 0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var170);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var hSprite2: HSprite = new HSprite(Assets.common, "wallSecret", var170, null);
+        if (parent2 != null) {
+            parent2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var172, Float);
         pivot3.centerFactorY = cast(var174, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;

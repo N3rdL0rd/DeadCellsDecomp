@@ -97,7 +97,8 @@ class HealDrop extends en.Loot {
         super.postUpdate();
         if (!this.cd.fastCheck.exists(455081984) && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * this.cd.baseFps, false);
+            var cdB: tool.Cooldown = this.cd;
+            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * cdB.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
         if (!this.cd.fastCheck.exists(459276288)) {
@@ -105,9 +106,10 @@ class HealDrop extends en.Loot {
             spr2.posChanged = true;
             spr2.y -= 8.0;
         } else {
-            var dr2: Float = this.dr;
-            var sprRotation: Float = this.spr.rotation;
+            var e = this;
+            var dr2: Float = e.dr;
             var var80: Float = 0.0;
+            var sprRotation: Float = this.spr.rotation;
             while (var80 < -3.141592653589793) {
                 var80 += 6.283185307179586;
             }
@@ -128,7 +130,7 @@ class HealDrop extends en.Loot {
             while (var92 > 3.141592653589793) {
                 var92 -= 6.283185307179586;
             }
-            this.dr = dr2 + var92 * 0.15;
+            e.dr = dr2 + var92 * 0.15;
         }
         this.dr *= Math.pow(0.94, super.get_tmod());
         var spr3: HSprite = this.spr;

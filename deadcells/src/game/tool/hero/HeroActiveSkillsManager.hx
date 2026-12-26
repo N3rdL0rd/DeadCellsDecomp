@@ -1075,19 +1075,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         if (as != null && as.skill != null) {
             as.startCooldown(overrideTime);
             this.saveItemCooldowns();
-        } else {
-            if (item != null) {
-                var baseCD: Float;
-                baseCD = item.getActiveCooldown(this.hero.brutalityTier, this.hero.tacticTier, this.hero.survivalTier);
-                var savedCooldowns2: haxe.ds.IntMap<Float>;
-                savedCooldowns2 = this.savedCooldowns;
-                var itemPermanentId: Int;
-                itemPermanentId = item.permanentId;
-                var dataGameTimeS: Float;
-                dataGameTimeS = this.hero._level.game.data.gameTimeS;
-                var var6: Null<Float> = (overrideTime == null ? baseCD : overrideTime);
-                savedCooldowns2.set(itemPermanentId, dataGameTimeS + cast(var6, Float));
-            }
+        } else if (item != null) {
+            var baseCD: Float = item.getActiveCooldown(this.hero.brutalityTier, this.hero.tacticTier, this.hero.survivalTier);
+            this.savedCooldowns.set(item.permanentId, this.hero._level.game.data.gameTimeS + cast(overrideTime == null ? baseCD : overrideTime, Float));
         }
         if (ui.Console.ME.flags.exists("itemId")) {
             var var38: ui.Console = ui.Console.ME;
@@ -1095,15 +1085,14 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var hero2: en.Hero = this.hero;
             var asSkill: OldSkill = as.skill;
             var framesToSec2: Float = asSkill.framesToSec(asSkill.coolDownF);
+            var precision: Int = 1;
             var var54: Float;
-            if (0 >= 1) {
+            if (precision <= 0) {
                 var54 = Std.int((framesToSec2 > 0.0 ? framesToSec2 + 0.5 : (framesToSec2 < 0.0 ? framesToSec2 - 0.5 : 0.0)));
             } else {
-                var var57: Float;
-                var57 = Math.pow(10.0, cast 1);
-                var var58: Float;
-                var58 = framesToSec2 * var57;
-                var54 = Std.int((framesToSec2 * var57 > 0.0 ? var58 + 0.5 : (var58 < 0.0 ? var58 - 0.5 : 0.0))) / var57;
+                var pow: Float = Math.pow(10.0, precision);
+                var t: Float = framesToSec2 * pow;
+                var54 = Std.int((t > 0.0 ? t + 0.5 : (t < 0.0 ? t - 0.5 : 0.0))) / pow;
             }
             var38.log(var42 + var54 + "s", 65462);
         }

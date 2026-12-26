@@ -52,8 +52,7 @@ class FlashLight {
         var e: FlashLight = FlashLight.getOne(lvl);
         e.createTime = Sys.time();
         e.active = true;
-        var var18: Float = cast(durationS, Float);
-        e.life = e.maxLife = 60.0 * var18;
+        e.life = e.maxLife = 60.0 * cast(durationS, Float);
         var eLight: PointLight = e.light;
         eLight.posChanged = true;
         eLight.x = x;
@@ -67,9 +66,7 @@ class FlashLight {
         e.light.shader.decayStart__ = cast(conf.decayStart, Float);
         e.light.shader.decayPower__ = cast(conf.decayPower, Float);
         e.light.visibilityGroup = 2;
-        var eLight2: PointLight = e.light;
-        var var51: Float = (depth != null ? cast(depth, Float) : cast(conf.depth, Float));
-        eLight2.depth = var51;
+        e.light.depth = depth != null ? cast(depth, Float) : cast(conf.depth, Float);
         e.light.ignoredByHero = true;
         e.light.setColor(col);
         e.light.set_range(radiusPx);

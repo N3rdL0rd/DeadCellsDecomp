@@ -26,21 +26,14 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.removeIf(function(e: Entity): Bool {
-        var dir2: Int;
-        var var7: Int;
-        if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
-            var arg0Owner: en.Hero = this.owner;
-            dir2 = arg0Owner.dir;
-            if (e == null) {
-                var7 = arg0Owner.dir;
-            } else {
-                var7 = ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1);
+            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
+                var arg0Owner: en.Hero = this.owner;
+                var dir2: Int = arg0Owner.dir;
+                var var7: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+                return dir2 != var7;
             }
-        } else {
             return true;
-        }
-        return dir2 != var7;
-    });
+        });
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
@@ -74,60 +67,14 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(c, Int), 0.4, null);
         var bSpr: HSprite = b.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (bSpr.allocated && bSpr.lib != null) {
-                bSpr.lib.removeChild(bSpr);
-            }
-            bSpr.lib = null;
-            if (bSpr.allocated) {
-                bSpr.lib.addChild(bSpr);
-            }
-            if (bSpr.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = bSpr.pivot;
-                pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (bSpr.groupName != "kunai") {
-            bSpr.groupName = "kunai";
-        }
-        if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-            var lib3: SpriteLib = bSpr.lib;
-            var groupName2: String = bSpr.groupName;
-            var var40: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            bSpr.group = var40;
-            var lib2: SpriteLib = bSpr.lib;
-            var groupName3: String = bSpr.groupName;
-            var var141: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var var45: FrameData = (var141 == null ? null : var141.frames[0]);
-            bSpr.frameData = var45;
-            if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}(${0})';
-            }
-            if (bSpr.rawTile == null) {
-                bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-            } else {
-                bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-            }
-            if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                bSpr.onPageChange();
-            }
-            bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(0);
-        } else {
-            bSpr.setEmptyTexture();
-        }
+        var old: SpriteLib = bSpr.lib;
+        var oldName: String = bSpr.groupName;
+        bSpr.set(null, "kunai");
+        b.removeAllLights(true);
         var var180: Null<Float> = cast 2;
         if (var180 == null) {
             var180 = 1.0;
         }
-        b.removeAllLights(true);
         b.createLight(cast(c, Int), 1.2 * cast(var180, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
         if (a.isSuccess()) {

@@ -1609,37 +1609,31 @@ class LevelMap implements hxbit.Serializable {
                 var cx: Int;
                 cx = r.x + m.cx;
                 var cy: Int;
-                var y: Int;
                 cy = r.y + m.cy;
                 var mKind: String;
                 mKind = m.kind;
-                var var87: Int;
                 var h: Int;
                 switch (mKind) {
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
-                        var87 = 4;
                         h = 4;
                     case "Door":
-                        var87 = 3;
                         h = 3;
                     default:
-                        var87 = 0;
                         h = 0;
                 }
-                if (var87 > 0) {
+                if (h > 0) {
+                    var y: Int;
                     y = cy - h;
                     while (y >= 0) {
-                        if (cx < 0 || cx >= this.wid || y < 0 || y >= this.hei || this.collisions[cx + y * this.wid] & 1 != 0) {
+                        var stop: Bool;
+                        stop = cx < 0 || cx >= this.wid || y < 0 || y >= this.hei || this.collisions[cx + y * this.wid] & 1 != 0;
+                        if (stop) {
                             break;
                         }
                         var d: Int;
                         d = this.collisions[cx + y * this.wid];
                         d = d | 1;
-                        var collisions2: Array<Int>;
-                        collisions2 = this.collisions;
-                        var var114: Int;
-                        var114 = cx + y * this.wid;
-                        collisions2[var114] = d;
+                        this.collisions[cx + y * this.wid] = d;
                         y--;
                     }
                 }

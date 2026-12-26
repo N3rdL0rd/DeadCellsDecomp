@@ -739,17 +739,13 @@ class LineSelector extends Process {
             this.controlsUpdate();
         }
         var leftArrow2: HSprite = this.leftArrow;
-        var var14: Int = Std.int(this.get_pixelScale() * this.arrowsOffset);
-        var var17: Float = Math.cos(this.ftime / 10.0);
-        var var20: Float = -var14 + var17 * 10.0;
+        var var20: Float = -Std.int(this.arrowsOffset * this.get_pixelScale()) + Math.cos(this.ftime / 10.0) * 10.0;
         leftArrow2.posChanged = true;
         leftArrow2.x = var20;
         leftArrow2.posChanged = true;
         leftArrow2.y = 0.0;
         var rightArrow2: HSprite = this.rightArrow;
-        var var29: Int = Std.int(this.get_pixelScale() * this.arrowsOffset);
-        var var34: Float = Math.cos(this.ftime / 10.0);
-        var var37: Float = var29 - var34 * 10.0;
+        var var37: Float = Std.int(this.arrowsOffset * this.get_pixelScale()) - Math.cos(this.ftime / 10.0) * 10.0;
         rightArrow2.posChanged = true;
         rightArrow2.x = var37;
         rightArrow2.posChanged = true;

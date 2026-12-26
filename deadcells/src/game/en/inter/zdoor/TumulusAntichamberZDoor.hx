@@ -42,7 +42,8 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public function decrementNbOfDefenders(): Void {
-        this.currentNumberOfDefenders = --this.currentNumberOfDefenders;
+        this.currentNumberOfDefenders--;
+        this.currentNumberOfDefenders = (this.currentNumberOfDefenders : Int);
         this.checkChallengeCondition();
     }
 

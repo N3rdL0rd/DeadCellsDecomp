@@ -146,29 +146,11 @@ class TrainingKnight extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var gc: GameCinematic;
-        var gc1: GameCinematic;
-        var sentenceIndex: Int;
-        var var232: String;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
-        var var241: Float;
-        var var280: String;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
-        var var295: Float;
-        var var336: String;
-        var cd7: tool.Cooldown;
-        var cd8: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
-        var var351: Float;
         super.onGreet(h);
         if (this.isInMobsRoom) {
             if (this.progress < 2) {
                 this.setHeadFlip(false);
-                gc = new GameCinematic();
+                var gc: GameCinematic = new GameCinematic();
                 gc.cm.__beginNewQueue();
                 gc.cm.__add(() -> h.lookAt(this), 0, null);
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
@@ -198,7 +180,7 @@ class TrainingKnight extends en.inter.Npc {
             switch (progress2) {
                 case 0:
                     this.setHeadFlip(false);
-                    gc1 = new GameCinematic();
+                    var gc1: GameCinematic = new GameCinematic();
                     gc1.cm.__beginNewQueue();
                     gc1.cm.__add(() -> h.lookAt(this), 0, null);
                     gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
@@ -225,16 +207,17 @@ class TrainingKnight extends en.inter.Npc {
                     gc1.onSkip = this.onCompleteProgress;
                     this.cd._setS(878706688, 99999.0, false);
                 case 1, 2:
-                    sentenceIndex = Std.random(3);
+                    var sentenceIndex: Int = Std.random(3);
                     switch (sentenceIndex) {
                         case 0:
-                            var232 = GetText.inlineL113(Lang.t, "Hello again! || TutoKnight training room emote", null);
+                            var var232: String = GetText.inlineL113(Lang.t, "Hello again! || TutoKnight training room emote", null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(var232, null, null, null);
                                 if (this.lastSay != null) {
-                                    cd3 = this.cd;
-                                    cd4 = this.cd;
-                                    get3 = this.cd.fastCheck.get(226492416);
+                                    var cd3: tool.Cooldown = this.cd;
+                                    var cd4: tool.Cooldown = this.cd;
+                                    var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                                    var var241: Float;
                                     if (get3 == null) {
                                         var241 = 0.0;
                                     } else {
@@ -246,13 +229,14 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 1:
-                            var280 = GetText.inlineL113(Lang.t, "It's great to see you invested in your training!", null);
+                            var var280: String = GetText.inlineL113(Lang.t, "It's great to see you invested in your training!", null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(var280, null, null, null);
                                 if (this.lastSay != null) {
-                                    cd5 = this.cd;
-                                    cd6 = this.cd;
-                                    get5 = this.cd.fastCheck.get(226492416);
+                                    var cd5: tool.Cooldown = this.cd;
+                                    var cd6: tool.Cooldown = this.cd;
+                                    var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                                    var var295: Float;
                                     if (get5 == null) {
                                         var295 = 0.0;
                                     } else {
@@ -264,13 +248,14 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 2:
-                            var336 = GetText.inlineL113(Lang.t, "No pain, no gain!", null);
+                            var var336: String = GetText.inlineL113(Lang.t, "No pain, no gain!", null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(var336, null, null, null);
                                 if (this.lastSay != null) {
-                                    cd7 = this.cd;
-                                    cd8 = this.cd;
-                                    get7 = this.cd.fastCheck.get(226492416);
+                                    var cd7: tool.Cooldown = this.cd;
+                                    var cd8: tool.Cooldown = this.cd;
+                                    var get7: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                                    var var351: Float;
                                     if (get7 == null) {
                                         var351 = 0.0;
                                     } else {

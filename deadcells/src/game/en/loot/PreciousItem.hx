@@ -89,14 +89,12 @@ class PreciousItem extends en.Loot {
         super.postUpdate();
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        icon2.x = var4;
+        icon2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         icon2.posChanged = true;
-        var var26: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        icon2.y = var26;
+        icon2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (!this.cd.fastCheck.exists(455081984)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
+            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

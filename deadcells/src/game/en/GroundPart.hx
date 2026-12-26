@@ -94,6 +94,7 @@ class GroundPart extends Entity {
         }
         if (var57 && e.canBeHitBy(this) && this.canHit && e._team == this._level.teamMob && Std.is(e, en.Mob) && (this.source == null || !Std.is(this.source, en.Mob))) {
             var var25: Array<Float> = [50.0];
+            var rand: libs.Rand = null;
             var var81: Float;
             if (var25.length == 1) {
                 if (Cdb.NO_RANDOM) {
@@ -102,12 +103,12 @@ class GroundPart extends Entity {
                     var var84: Float;
                     var84 = var25[0];
                     var var91: Float;
-                    if (null == null) {
+                    if (rand == null) {
                         var91 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
                         var var96: Float;
-                        var96 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var96;
+                        var96 = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = var96;
                         var91 = 0.9 + ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
                     var var108: Float;
@@ -116,17 +117,19 @@ class GroundPart extends Entity {
                     var81 = var122;
                 }
             } else {
-                if (null == null) {
+                if (rand == null) {
                     var var125: Float;
                     var125 = var25[0];
-                    var81 = var125 + Math.random() * (var25[1] - var125);
+                    var var120: Float;
+                    var120 = var25[1];
+                    var81 = var125 + Math.random() * (var120 - var125);
                 } else {
-                    var var141: Float;
-                    var141 = var25[0];
-                    var var149: Float;
-                    var149 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var149;
-                    var81 = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var141);
+                    var var135: Float;
+                    var135 = var25[0];
+                    var var143: Float;
+                    var143 = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = var143;
+                    var81 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var135);
                 }
             }
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, var81, null, e);

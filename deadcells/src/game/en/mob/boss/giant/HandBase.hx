@@ -21,11 +21,9 @@ class ShootGridPattern implements hxbit.Serializable {
     public var __uid: Int;
 
     public function new(grid: Array<Int>, wid: Int, hei: Int) {
-        var var17: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var17 | (++hxbit.Serializer.UID);
-        var var7: Array<Null<Bool>> = [];
-        var gridLength: Int = grid.length;
-        for (i in 0...gridLength) {
+        this.__uid = hxbit.Serializer.SEQ << 24 | (++hxbit.Serializer.UID);
+        var var7 = [];
+        for (i in 0...grid.length) {
             var7.push(grid[i] > 0);
         }
         this.grid = var7;

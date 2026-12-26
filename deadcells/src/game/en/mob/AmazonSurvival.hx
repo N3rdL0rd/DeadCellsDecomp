@@ -1243,11 +1243,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
     public function pullBack(_atkType: en.mob.BallAtkType): Void {
         this.atkType = _atkType;
         var shouldBePulledBack: Bool = false;
+        var var11: Float;
         var var12: Bool;
         switch (_atkType) {
             case Front:
                 if (super.inBossRoom()) {
-                    var var11: Float;
                     var11 = this._level.game.hero.cx - this.cx;
                     var12 = (var11 > 0.0 ? 1 : (var11 < 0.0 ? -1 : 0)) == this.dir;
                 } else {
@@ -1263,14 +1263,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     if (Math.sqrt(var52 * var52 + var65 * var65) > 7.0) {
                         shouldBePulledBack = true;
                     } else {
-                        var var19: hl.Bytes;
-                        var19 = new hl.Bytes(24);
-                        var19.setF64(0 << 3, 0.25);
+                        var var19: hl.Bytes = new hl.Bytes(24);
                         var var77: Int;
+                        var forcePullProba: Array<Float>;
+                        var19.setF64(0 << 3, 0.25);
                         var77 = 0 + 1;
                         var19.setF64(var77 << 3, 0.75);
                         var19.setF64(var77 + 1 << 3, 1.0);
-                        var forcePullProba: Array<Float>;
                         forcePullProba = cast hl.types.ArrayBase.allocF64(var19, 3);
                         if (this.ballAttackNoPullCount > 2) {
                             this.ballAttackNoPullCount = 2;
@@ -1290,20 +1289,15 @@ class AmazonSurvival extends en.mob.AmazonBase {
             this.frict = 1.0;
             this.hasGravity = false;
             this.baseWeight = 0.0;
-            var var113: Int = Type.enumIndex(this.atkType);
-            var cd2: tool.Cooldown;
-            var cd3: tool.Cooldown;
-            switch (var113) {
+            switch (Type.enumIndex(this.atkType)) {
                 case 0:
                     this.spr.get_anim().play("atkBPull", null, null).stopOnLastFrame();
                     this.bump(this.dir * cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 5.0, 0.0, null);
-                    cd2 = this.cd;
-                    cd2._setF(-1692401664, 0.4 * this.cd.baseFps, false);
+                    this.cd._setF(-1692401664, 0.4 * this.cd.baseFps, false);
                 case 1:
                     this.spr.get_anim().play("atkCPull", null, null).stopOnLastFrame();
                     this.bump(0.0, cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 2.5 * -1.0, null);
-                    cd3 = this.cd;
-                    cd3._setF(-1692401664, 0.4 * this.cd.baseFps, false);
+                    this.cd._setF(-1692401664, 0.4 * this.cd.baseFps, false);
                 case 2:
                     this.spr.get_anim().play("atkDPull", null, null).stopOnLastFrame();
             }

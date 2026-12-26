@@ -48,33 +48,27 @@ class Runner extends en.Mob {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/heroTracker_n.png", hxd.res.Image) : hxd.res.Image)));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var var2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                var2 = null;
             } else {
-                get2 = this._level.map;
+                var2 = this._level.map;
             }
-            if (get2 != null) {
+            if (var2 != null) {
                 if (this._level == null) {
                     var26 = null;
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -91,9 +85,7 @@ class Runner extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -105,9 +97,7 @@ class Runner extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -127,32 +117,26 @@ class Runner extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var var2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                var2 = null;
             } else {
-                get2 = this._level.map;
+                var2 = this._level.map;
             }
-            if (get2 != null) {
+            if (var2 != null) {
                 if (this._level == null) {
                     var26 = null;
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -169,9 +153,7 @@ class Runner extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -183,9 +165,7 @@ class Runner extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -202,33 +182,27 @@ class Runner extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
-        var get2: LevelMap;
-        var var28: LevelMap;
-        var arg0Cx: Int;
-        var var30: Int;
+        var var2: LevelMap;
+        var var26: LevelMap;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
-        var var53: LevelMap;
-        var var55: Int;
-        var var56: Int;
+        var var51: LevelMap;
         var var21: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                var2 = null;
             } else {
-                get2 = this._level.map;
+                var2 = this._level.map;
             }
-            if (get2 != null) {
+            if (var2 != null) {
                 if (this._level == null) {
-                    var28 = null;
+                    var26 = null;
                 } else {
-                    var28 = this._level.map;
+                    var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var30 = this.cy + 1;
-                if (var28.hasColl(arg0Cx, var30)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -241,13 +215,11 @@ class Runner extends en.Mob {
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                             if (this._level == null) {
-                                var53 = null;
+                                var51 = null;
                             } else {
-                                var53 = this._level.map;
+                                var51 = this._level.map;
                             }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -255,13 +227,11 @@ class Runner extends en.Mob {
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            var53 = null;
+                            var51 = null;
                         } else {
-                            var53 = this._level.map;
+                            var51 = this._level.map;
                         }
-                        var55 = this.cx;
-                        var56 = this.cy;
-                        var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -281,33 +251,27 @@ class Runner extends en.Mob {
         return var21 && !this.isUnconscious() && !this.moveBlocked() && !this.aiLocked() && this.aTarget != null;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, 0.6, function(): Bool {
-        var get2: LevelMap;
+        var var2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var21: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                var2 = null;
             } else {
-                get2 = this._level.map;
+                var2 = this._level.map;
             }
-            if (get2 != null) {
+            if (var2 != null) {
                 if (this._level == null) {
                     var26 = null;
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -324,9 +288,7 @@ class Runner extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -338,9 +300,7 @@ class Runner extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }

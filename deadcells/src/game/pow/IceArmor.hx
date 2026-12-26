@@ -15,9 +15,9 @@ class IceArmor extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var var7: Array<pow.IceArmor> = ([] : Array<pow.IceArmor>);
-        for (var17 in o._level.getRunningPowers(pow.IceArmor, o, i, ([] : Array<Power>))) {
+        for (var17 in (cast o._level.getRunningPowers(pow.IceArmor, o, i, ([] : Array<Power>)) : Array<pow.IceArmor>)) {
             if (var17 != this) {
-                var7.push(cast(var17, pow.IceArmor));
+                var7.push(var17);
             }
         }
         var runningPowers: Array<pow.IceArmor> = var7;

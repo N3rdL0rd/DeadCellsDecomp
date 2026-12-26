@@ -65,15 +65,13 @@ class BleedAxeBullet extends en.Bullet {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.sprScaleX = this.sprScaleY = 1.0;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "bleedAxe");
+        this.spr.set(null, "bleedAxe");
         this.rot = this.spr.rotation;
         super.setGlowColor(this.glowColIn, this.glowColOut, null, null);
         var var129: Array<HSprite> = ([] : Array<HSprite>);
         var129[2] = cast null;
         this.retinas = var129;
-        var retinasLength: Int = this.retinas.length;
-        for (i in 0...retinasLength) {
+        for (i in 0...this.retinas.length) {
             var var135: Null<Int>;
             var135 = 0;
             var var137: Null<Float>;
@@ -89,10 +87,12 @@ class BleedAxeBullet extends en.Bullet {
             if (var135 == null) {
                 var135 = 0;
             }
+            var parent: h2d.Object<Dynamic> = null;
+            var smooth: Null<Bool> = null;
             var e: HSprite;
             e = new HSprite(Assets.gameElements, "bleedAxe", var135);
-            if (null != null) {
-                null.addChild(e);
+            if (parent != null) {
+                parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -100,18 +100,15 @@ class BleedAxeBullet extends en.Bullet {
             ePivot.centerFactorY = cast(var139, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (smooth != null) {
+                e.smooth = smooth;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
             this.retinas[i] = e;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
             e.blendMode = h2d.BlendMode.Alpha;
-            var var167: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-            var167 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var167[0] = cast { inner: this.glowColIn, outer: this.glowColOut };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-            colorsData = cast hl.types.ArrayObj.alloc(var167);
+            colorsData = [ { inner: this.glowColIn, outer: this.glowColOut } ];
             var s: GlowKey;
             s = new GlowKey(colorsData);
             (cast e.addShader(s) : GlowKey);

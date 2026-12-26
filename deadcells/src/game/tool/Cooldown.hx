@@ -3858,7 +3858,7 @@ class TwitchVote implements hxbit.Serializable {
         }
         this.timeFlow.removeChildren();
         this.timeFlow.set_horizontalAlign(h2d.FlowAlign.Right);
-        this.timeText = new Text(this.timeFlow, null, null, 1.0, null, null);
+        this.timeText = new Text(this.timeFlow, null, null, null, null, null);
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
         var var15: Float = (get2 == null ? 0.0 : get2.frames);
         if (var15 / this.cd.baseFps > 600.0) {
@@ -8516,6 +8516,7 @@ class Weapon {
             for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
                 var var47: Bool;
                 if (e.item == this.item) {
+                    var target: Entity = null;
                     var var45: Bool;
                     if (e.snappedEnt != null) {
                         var eSnappedEnt: Entity;
@@ -8524,7 +8525,7 @@ class Weapon {
                     } else {
                         var45 = false;
                     }
-                    var47 = var45 && (null == null || e.snappedEnt == null);
+                    var47 = var45 && (target == null || e.snappedEnt == target);
                 } else {
                     var47 = false;
                 }
@@ -8540,6 +8541,7 @@ class Weapon {
                 if (e.item == this.item) {
                     var var93: Bool;
                     if (e.allowManualRecovery) {
+                        var target: Entity = null;
                         var var90: Bool;
                         if (e.snappedEnt != null) {
                             var eSnappedEnt2: Entity;
@@ -8548,9 +8550,7 @@ class Weapon {
                         } else {
                             var90 = false;
                         }
-                        var var32: Bool;
-                        var32 = var90 && (null == null || e.snappedEnt == null);
-                        var93 = !var32;
+                        var93 = !(var90 && (target == null || e.snappedEnt == target));
                     } else {
                         var93 = false;
                     }

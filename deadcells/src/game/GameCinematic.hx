@@ -269,15 +269,15 @@ class GameCinematic extends Process {
         var36.setF64(0 << 3, framesToSec2);
         var last: Array<Float> = cast hl.types.ArrayBase.allocF64(var36, 1);
         var tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> v;
-        var var17: (Void -> Float) = (var16 == null ? null : () -> cast(var16(), Float));
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, var17, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, cast 0, 1.0, totalDurationS * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return v; }, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, cast 0, 1.0, totalDurationS * 1000.0);
         var var26: (Void -> Void) = () -> cb(0.0);
         var var27: (Void -> Void) = () -> cb(1.0);
-        _tween.start(var26).updateT((__lam0: Float) -> __anon_8282(__ClosureCtx_5491.Ctx(cb, freqS, last), __lam0)).end(var27);
+        _tween.start(var26).updateT(function(__lam0: Float): Void {
+            if (pr.Game.ME.framesToSec(pr.Game.ME.ftime) - last[0] >= freqS) {
+                cb(__lam0);
+                last[0] = pr.Game.ME.framesToSec(pr.Game.ME.ftime);
+            }
+        }).end(var27);
     }
 
     public function heroWalkUntilEntity(h: en.Hero, e: Entity, distPx: Float = 0.0, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
@@ -362,13 +362,55 @@ class GameCinematic extends Process {
 
     public function walkUntil(e: Entity, px: Float, dir: Null<Int>, spd: Float, walking: Bool, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
         var px1: Int = Std.int(px);
-        var var29: Int = (((e.cx + e.xr) * 24.0 < px1 ? 1 : -1) >= 0 ? 1 : -1);
+        var var29: Int = ((px1 > (e.cx + e.xr) * 24.0 ? 1 : -1) >= 0 ? 1 : -1);
         if (e.onDirChange != null && e.dir != var29) {
             e.onDirChange(var29);
         }
         e.dir = var29;
-        var frames: Array<Float> = [0.0];
-        super.createChildProcess((__lam0: Process) -> __anon_8300(__ClosureCtx_5497.Ctx(e, spd, walking, timeLimitS, px1, frames), __lam0), (__lam0: Process) -> __anon_8301(__ClosureCtx_5499.Ctx(e, dir, onEnd, px1, this), __lam0), null);
+        var var36: hl.Bytes = new hl.Bytes(8);
+        var36.setF64(0 << 3, 0.0);
+        var frames: Array<Float> = cast hl.types.ArrayBase.allocF64(var36, 1);
+        super.createChildProcess(function(proc: Process): Void {
+            if ((e.dir > 0 && (e.cx + e.xr) * 24.0 >= px1) || (e.dir < 0 && px1 >= (e.cx + e.xr) * 24.0)) {
+                proc.destroyed = true;
+                return;
+            }
+            frames[0] += pr.Game.ME.tmod;
+            if (frames[0] >= 60.0 * timeLimitS) {
+                proc.destroyed = true;
+                return;
+            }
+            if (walking) {
+                e.cd._setF(222298112, 3.0, false);
+            }
+            e.dx = e.dir * spd * (0.85 + 0.15 * Math.sin(pr.Game.ME.ftime * 0.25));
+        }, function(proc: Process): Void {
+            var cx: Int = Std.int(px1 / 24);
+            var xr: Float = (px1 - cx * 24) / 24.0;
+            e.setPosCase(cx, e.cy, xr, e.yr);
+            e.dx = 0.0;
+            if (dir == null || e.dir == dir) {
+                if (onEnd != null) {
+                    onEnd();
+                } else {
+                    this.cm.signal("walk");
+                }
+            } else {
+                this.delayer.addMs(null, function(): Void {
+                    var ent: Entity = e;
+                    var dir2: Int = (ent.dir * -1 >= 0 ? 1 : -1);
+                    if (ent.onDirChange != null && ent.dir != dir2) {
+                        ent.onDirChange(dir2);
+                    }
+                    ent.dir = dir2;
+                    if (onEnd != null) {
+                        onEnd();
+                    } else {
+                        this.cm.signal("walk");
+                    }
+                }, 100.0);
+            }
+        }, null);
     }
 
     public function heroPlayAnim(h: en.Hero, animId: String): Void {

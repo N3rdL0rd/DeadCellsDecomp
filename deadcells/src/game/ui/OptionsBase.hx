@@ -903,6 +903,7 @@ class OptionsBase extends Process {
             var10 = Std.int(this.get_pixelScale() * 10.0);
             parentFlow.getProperties(text).paddingTop = var10;
         }
+        var zzSmooth4: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (parentFlow != null) {
             parentFlow.addChild(line);
@@ -912,23 +913,21 @@ class OptionsBase extends Process {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             line.smooth = zzSmooth4;
         }
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var id: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + id;
         }
         line.alpha = cast(v02, Float);
         var var52: Int = Std.int(this.get_pixelScale() * 60.0);
         parentFlow.getProperties(line).paddingLeft = var52;
-        var var31: Int = Std.int(this.get_pixelScale() * (mainStr != null ? -5.0 : 5.0));
-        parentFlow.getProperties(line).paddingTop = var31;
-        var var60: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var64: Int = parentFlow.getProperties(line).paddingLeft * 2;
+        parentFlow.getProperties(line).paddingTop = Std.int(this.get_pixelScale() * (mainStr != null ? -5.0 : 5.0));
+        var var60: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - parentFlow.getProperties(line).paddingLeft * 2;
         line.posChanged = true;
-        line.scaleX = var60 - var64;
+        line.scaleX = var60;
         var pixelScale: Float = this.get_pixelScale();
         line.posChanged = true;
         line.scaleY = pixelScale;

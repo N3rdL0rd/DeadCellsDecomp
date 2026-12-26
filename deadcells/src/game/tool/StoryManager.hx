@@ -41,8 +41,7 @@ class StoryManager implements hxbit.Serializable {
     public function onNewGame(gameSeed: Int): Void {
         var rseed: Rand = new Rand(gameSeed);
         this.plannedLores = [0, 1, 2, 4, 5, 7, 9];
-        var var11: User = (Main.ME != null ? Main.ME.user : null);
-        if (var11.itemMeta.hasUnlockedItem("KingDefault")) {
+        if ((Main.ME != null ? Main.ME.user : null).itemMeta.hasUnlockedItem("KingDefault")) {
             this.counters.set("kingKilled", 1);
             this.counters.set("collectorKilled", 0);
         } else {
@@ -56,42 +55,10 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
-        var var93: Null<Int> = (this.counters.exists("kingKilled") ? this.counters.get("kingKilled") : 0);
-        var var111: User;
-        var var113: Int;
-        var var119: User;
-        if (var93 != 1) {
-            var var103: Null<Int> = (this.counters.exists("kickedBackByBerserk") ? this.counters.get("kickedBackByBerserk") : 0);
-            if (var103 == 1) {
-                if (Main.ME != null) {
-                    var111 = Main.ME.user;
-                } else {
-                    var111 = null;
-                }
-                var113 = cast(var111.story.getNpcProgress(NpcId.Knight), Int);
-                if (var113 < 3) {
-                    if (Main.ME != null) {
-                        var119 = Main.ME.user;
-                    } else {
-                        var119 = null;
-                    }
-                    var119.story.setNpcProgress(NpcId.Knight, 3);
-                }
-            }
-        } else {
-            if (Main.ME != null) {
-                var111 = Main.ME.user;
-            } else {
-                var111 = null;
-            }
-            var113 = cast(var111.story.getNpcProgress(NpcId.Knight), Int);
+        if ((this.counters.exists("kingKilled") ? cast(this.counters.get("kingKilled"), Null<Int>) : 0) == 1 || (this.counters.exists("kickedBackByBerserk") ? cast(this.counters.get("kickedBackByBerserk"), Null<Int>) : 0) == 1) {
+            var var113: Int = cast((Main.ME != null ? Main.ME.user : null).story.getNpcProgress(NpcId.Knight), Int);
             if (var113 < 3) {
-                if (Main.ME != null) {
-                    var119 = Main.ME.user;
-                } else {
-                    var119 = null;
-                }
-                var119.story.setNpcProgress(NpcId.Knight, 3);
+                (Main.ME != null ? Main.ME.user : null).story.setNpcProgress(NpcId.Knight, 3);
             }
         }
     }

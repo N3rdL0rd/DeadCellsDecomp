@@ -201,15 +201,10 @@ class GenericCell extends en.Loot {
         super.pickUp(h);
         h.addCells(this.value, this.disableStats);
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
-        var fx2: Fx = this._level.fx;
-        var cellOutColor: Int = this.cell.outColor;
-        var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length;
-        var var48: Null<Int> = (length2 >= 4 ? 7 : 50);
-        fx2.pickUpUpgrade(h, cellOutColor, var48);
+        this._level.fx.pickUpUpgrade(h, this.cell.outColor, (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length >= 4 ? 7 : 50);
         super.destroy();
         if (!this._level.cd.fastCheck.exists(130023424)) {
-            var cd2: Cooldown = this._level.cd;
-            cd2._setCd(130023424, 0.1 * this._level.cd.baseFps, false, null);
+            this._level.cd._setCd(130023424, 0.1 * this._level.cd.baseFps, false, null);
             var audioRecv = Audio.ME;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/absorb.wav", hxd.res.Sound) : hxd.res.Sound), null);

@@ -1268,29 +1268,33 @@ class CarnivorousPlant extends en.LevelTrap {
         var c: Int = var2.collisions[this.cx + this.cy * var2.wid];
         c = c | 4;
         c = c | 32;
-        c = (!this.placedOnGround ? c | 8 : c & -9);
+        var notOnGround: Bool = !this.placedOnGround;
+        c = notOnGround ? c | 8 : c & -9;
         c = c | 256;
-        c = (opened || this.placedOnGround ? c | 2 : c & -3);
-        c = (opened || this.placedOnGround ? c | 1 : c & -2);
-        var var6: LevelMap = (this._level == null ? null : this._level.map);
-        var6.collisions[this.cx + this.cy * var6.wid] = c;
-        var var47: LevelMap = (this._level == null ? null : this._level.map);
-        var47.collisions[this.cx + 1 + this.cy * var47.wid] = c;
-        var var62: LevelMap = (this._level == null ? null : this._level.map);
-        var62.collisions[this.cx - 1 + this.cy * var62.wid] = c;
+        var open2: Bool = opened || this.placedOnGround;
+        c = open2 ? c | 2 : c & -3;
+        open2 = opened || this.placedOnGround;
+        c = open2 ? c | 1 : c & -2;
+        var map: Null<LevelMap>;
+        map = this._level == null ? null : this._level.map;
+        map.collisions[this.cx + this.cy * map.wid] = c;
+        map = this._level == null ? null : this._level.map;
+        map.collisions[this.cx + 1 + this.cy * map.wid] = c;
+        map = this._level == null ? null : this._level.map;
+        map.collisions[this.cx - 1 + this.cy * map.wid] = c;
         if (this.roomSide == 0) {
-            var var79: LevelMap = (this._level == null ? null : this._level.map);
-            var79.addSpot(15, this.cx - 2, this.cy);
-            var var87: LevelMap = (this._level == null ? null : this._level.map);
-            var87.addSpot(14, this.cx + 2, this.cy);
-            var var97: LevelMap = (this._level == null ? null : this._level.map);
-            var97.addSpot(15, this.cx - 2, this.cy + 1);
-            var var109: LevelMap = (this._level == null ? null : this._level.map);
-            var109.addSpot(14, this.cx + 2, this.cy + 1);
-            var var121: LevelMap = (this._level == null ? null : this._level.map);
-            var121.addSpot(15, this.cx - 2, this.cy + 2);
-            var var133: LevelMap = (this._level == null ? null : this._level.map);
-            var133.addSpot(14, this.cx + 2, this.cy + 2);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(15, this.cx - 2, this.cy);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(14, this.cx + 2, this.cy);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(15, this.cx - 2, this.cy + 1);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(14, this.cx + 2, this.cy + 1);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(15, this.cx - 2, this.cy + 2);
+            map = this._level == null ? null : this._level.map;
+            map.addSpot(14, this.cx + 2, this.cy + 2);
         }
     }
 

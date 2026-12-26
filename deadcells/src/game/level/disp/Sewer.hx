@@ -182,15 +182,18 @@ class Sewer extends BiomeDisp {
         this.groupBackWallProps.add(cx * 24, cy * 24, this.level.slib.getTileRandom("alcove", cast 0, cast 1, this.rng.random, null));
         var lmap6: LevelMap = this.lmap;
         var var38: DecoFlag = DecoFlag.WallUsed;
+        var var187: Int = cy - hei;
         for (var190 in 0...hei) {
             for (var193 in 0...wid) {
                 var var195: Int;
-                var195 = cx + var193 + (cy - hei + var190) * lmap6.wid;
+                var195 = cx + var193 + (var187 + var190) * lmap6.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap6.decoGrid;
                 var var199: Int;
                 var199 = 1 << Type.enumIndex(var38);
-                decoGrid2[var195] = decoGrid2[var195] | var199;
+                var var201: Int;
+                var201 = decoGrid2[var195];
+                decoGrid2[var195] = var201 | var199;
             }
         }
     }

@@ -40,8 +40,9 @@ class Slot {
             darkColor2.a = dataDarkColor.a;
         }
         if (this.data.attachmentName == null) {
-            if (this.attachment != null) {
-                this.attachment = null;
+            var attachment: spine.attachments.Attachment = null;
+            if (this.attachment != attachment) {
+                this.attachment = attachment;
                 this.attachmentTime = this.bone.skeleton.time;
                 var attachmentVertices2: Array<Float>;
                 attachmentVertices2 = this.attachmentVertices;

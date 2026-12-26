@@ -112,10 +112,7 @@ class DeathChain extends Entity {
         this.chain.canCollide = false;
         this.chain.gravity = 0.0;
         this.chain.mode = tool.ChainMode.InverseKinematic;
-        var chain2: en.mob.boss.death.DeathChain.DeathCustomChain = this.chain;
-        var var6: pr.Level = this._level;
-        var var9: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
-        chain2.init(var6, 1, this, var9);
+        this.chain.init(this._level, 1, this, this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
         this.chain.getEndX = () -> this.originX;
         this.chain.getEndY = () -> this.originY;
         this.chain.getStartX = function(): Float {
@@ -190,81 +187,62 @@ class DeathChain extends Entity {
                 this.targetReached = true;
                 this.dx = 0.0;
                 this.dy = 0.0;
-                var target2: Entity;
-                target2 = this.target;
+                var target2: Entity = this.target;
                 a = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5), (this.cx + this.xr) * 24.0 - (target2.cx + target2.xr) * 24.0);
                 this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
-                var firstTimeCaught: Bool;
-                firstTimeCaught = this.parent == null || this.get_parentDeath().onHeroCaughtByChain();
+                var firstTimeCaught: Bool = this.parent == null || this.get_parentDeath().onHeroCaughtByChain();
                 if (this.gameCine != null) {
                     this.gameCine.cm.signal("heroCaught");
                 }
                 if (firstTimeCaught) {
                     this.chainGrabSprite = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "fx_AdelechainGrab");
-                    var chainGrabSpritePivot: SpritePivot;
-                    chainGrabSpritePivot = this.chainGrabSprite.pivot;
+                    var chainGrabSpritePivot: SpritePivot = this.chainGrabSprite.pivot;
                     chainGrabSpritePivot.centerFactorX = 0.5;
                     chainGrabSpritePivot.centerFactorY = 1.0;
                     chainGrabSpritePivot.usingFactor = true;
                     chainGrabSpritePivot.isUndefined = false;
-                    var chainGrabSprite2: HSprite;
-                    chainGrabSprite2 = this.chainGrabSprite;
+                    var chainGrabSprite2: HSprite = this.chainGrabSprite;
                     chainGrabSprite2.posChanged = true;
                     chainGrabSprite2.x = this.target.spr.x;
                     chainGrabSprite2.posChanged = true;
                     chainGrabSprite2.y = this.target.spr.y + 72.0;
-                    var chainGrabSprite3: HSprite;
-                    chainGrabSprite3 = this.chainGrabSprite;
+                    var chainGrabSprite3: HSprite = this.chainGrabSprite;
                     chainGrabSprite3.posChanged = true;
                     chainGrabSprite3.scaleX = (this.target.dir > 0 ? 1.0 : -1.0);
                     if (this.gameCine != null && Std.is(this.gameCine, EnterDeathArena)) {
                         this.chainGrabSprite.setFrame(this.chainGrabSprite.group.frames.length - 1);
                     } else {
-                        var play2: AnimManager;
-                        play2 = this.chainGrabSprite.get_anim().play("fx_AdelechainGrab", null, null);
+                        var play2: AnimManager = this.chainGrabSprite.get_anim().play("fx_AdelechainGrab", null, null);
                         if (!play2.destroyed && play2.stack.length > 0) {
                             play2.stack[play2.stack.length - 1].speed = 0.5;
                         }
                         play2.stopOnLastFrame();
                     }
-                    var scroller2: LightedLayers;
-                    scroller2 = this._level.scroller;
-                    var chainGrabSprite4: HSprite;
-                    chainGrabSprite4 = this.chainGrabSprite;
-                    var var191: Int = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN_FX);
-                    scroller2.addChildAt(chainGrabSprite4, var191);
+                    this._level.scroller.addChildAt(this.chainGrabSprite, this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN_FX);
                 }
             } else {
-                var target4: Entity;
-                target4 = this.target;
+                var target4: Entity = this.target;
                 if (target4 == null) {
                     a = 0.0;
                 } else {
                     a = Math.atan2((target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target4.cx + target4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
-                var target5: Entity;
-                target5 = this.target;
+                var target5: Entity = this.target;
                 var var230: Float;
                 if (target5 == null) {
                     var230 = 99999.0;
                 } else {
-                    var var236: Float;
-                    var236 = (this.cx + this.xr) * 24.0;
-                    var var246: Float;
-                    var246 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var252: Float;
-                    var252 = (target5.cx + target5.xr) * 24.0;
-                    var var261: Float;
-                    var261 = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
+                    var var236: Float = (this.cx + this.xr) * 24.0;
+                    var var246: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var252: Float = (target5.cx + target5.xr) * 24.0;
+                    var var261: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
                     var230 = Math.sqrt((var236 - var252) * (var236 - var252) + (var246 - var261) * (var246 - var261));
                 }
-                var var270: Float;
-                var270 = var230 / 240.0;
+                var var270: Float = var230 / 240.0;
                 speed = (var270 < 0.7 ? 0.7 : (var270 > 1.5 ? 1.5 : var270));
                 this.dx = speed * Math.cos(a);
                 this.dy = speed * Math.sin(a);
-                var var288: Int;
-                var288 = (((this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
+                var var288: Int = (((this.cx + this.xr) * 24.0 - this.originX > 0.0 ? 1 : -1) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var288) {
                     this.onDirChange(var288);
                 }

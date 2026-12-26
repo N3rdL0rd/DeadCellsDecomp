@@ -614,13 +614,14 @@ class Ammo extends en.Loot {
         }
         var homunculusEnts: Array<en.Homunculus> = pr.Level.inlineL41(this._level.entitiesByClass, 17969);
         if (this.allowManualRecovery) {
+            var e: Entity = null;
             if (this.snappedEnt != null) {
                 snappedEnt3 = this.snappedEnt;
                 var41 = snappedEnt3.life > 0 && !snappedEnt3.destroyed;
             } else {
                 var41 = false;
             }
-            var var15: Bool = var41 && (null == null || this.snappedEnt == null);
+            var var15: Bool = var41 && (e == null || this.snappedEnt == e);
             var44 = !var15;
         } else {
             var44 = false;

@@ -693,35 +693,12 @@ class Door extends en.Interactive {
         }
         this.dir = var40;
         this.openFactor = cast(finalRatio, Float);
-        var _tween: Tween;
         if (cast(finalRatio, Float) < 1.0) {
-            var tw2: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var var11: Null<Float> = cast 0;
-            var var49: Float = this.openFactor + 0.09;
-            var var19: TType = TType.TLinear;
-            var var20: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
-            _tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, var11, var49, var19, var20);
-            _tween.chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
+            this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
         } else {
-            var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var var65: Null<Float> = cast 0;
-            var openFactor2: Float = this.openFactor;
-            var var67: TType = TType.TEaseOut;
-            var var70: Null<Float> = (durationMs != null ? (cast(durationMs, Int) : Float) : null);
-            _tween = tw3.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, var65, openFactor2, var67, var70);
+            this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
+        this.cd._setF(50331648, 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

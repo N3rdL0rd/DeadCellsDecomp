@@ -12,7 +12,12 @@ class MusicManager {
     }
 
     public static function isMusicFolderDlcUnlock(musicFolder: String): Bool {
-        for (pack in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+        var packs = (cast (cast Data.musicPack.all) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>);
+        var i = 0;
+        while (i < packs.length) {
+            var idx = i;
+            i++;
+            var pack = packs[idx];
             var var14: Bool;
             if (pack.folderName == musicFolder) {
                 var packDlc: String;
@@ -20,8 +25,7 @@ class MusicManager {
                 if (packDlc != null) {
                     var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
-                    var14 = tool.DLC.installMaskCacheDirty;
-                    if (var14) {
+                    if (tool.DLC.installMaskCacheDirty) {
                         var var24: Int;
                         var24 = 0;
                         var var25: Int;
@@ -33,7 +37,6 @@ class MusicManager {
                             var25 = var25 << 1;
                         }
                         tool.DLC.installMask = var24;
-                        var14 = false;
                         tool.DLC.installMaskCacheDirty = false;
                     }
                     switch (enumFromCdbId) {
@@ -47,6 +50,8 @@ class MusicManager {
                             var14 = tool.DLC.installMask & 8 != 0;
                         case Purple:
                             var14 = tool.DLC.installMask & 16 != 0;
+                        default:
+                            var14 = false;
                     }
                 } else {
                     var14 = true;

@@ -648,10 +648,8 @@ class Torch extends en.Bullet {
         super.reachMaxDist();
         if (this.fireActive && super.distToGroundCase() > 1.5) {
             this.fireActive = false;
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, "torchBulletOff");
-            var sec2: HSprite = this.sec;
-                        sec2.set(null, "torchBulletOff");
+            this.spr.set(null, "torchBulletOff");
+            this.sec.set(null, "torchBulletOff");
             this.tail = en.BulletTail.None;
             this._level.fx.torchDepleted((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }

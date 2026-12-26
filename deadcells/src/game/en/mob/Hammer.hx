@@ -52,8 +52,6 @@ class Hammer extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -86,9 +84,7 @@ class Hammer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -100,9 +96,7 @@ class Hammer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -130,8 +124,6 @@ class Hammer extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -163,9 +155,7 @@ class Hammer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -177,9 +167,7 @@ class Hammer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -205,8 +193,6 @@ class Hammer extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var21: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -239,9 +225,7 @@ class Hammer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -253,9 +237,7 @@ class Hammer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }

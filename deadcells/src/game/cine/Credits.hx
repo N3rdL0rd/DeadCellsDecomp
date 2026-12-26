@@ -51,7 +51,7 @@ class Section extends h2d.Flow {
 
     public function addTitle(str: String): Void {
         this.removeRole();
-        var t: Text = new Text(null, true, true, 1.0, null, null);
+        var t: Text = new Text(null, true, true, null, null, null);
         this.texts.push(t);
         t.charset = "latin";
         t.set_text(str);
@@ -820,19 +820,20 @@ class Credits extends GameCinematic {
             var gc: Array<Pkg_cine_Credits_Section> = ([] : Array<Pkg_cine_Credits_Section>);
             var lastY: Float = 0.0;
             var s: Pkg_cine_Credits_Section;
-            var s: Pkg_cine_Credits_Section;
-            for (s_it in this.activeSections) {
-                s = s_it;
+            var s2: Pkg_cine_Credits_Section;
+            for (s2 in this.activeSections) {
+                s = s2;
                 s.posChanged = true;
-                s.y -= step;
-                lastY = s.y + s.get_outerHeight();
+                s.y = s.y - step;
+                lastY = s.y;
+                lastY += s.get_outerHeight();
                 if (lastY < 0.0) {
                     gc.push(s);
                 }
             }
-            var s: Pkg_cine_Credits_Section;
-            for (s_it in gc) {
-                s = s_it;
+            var s3: Pkg_cine_Credits_Section;
+            for (s3 in gc) {
+                s = s3;
                 this.activeSections.remove(s);
                 if (s != null && s.parent != null) {
                     s.parent.removeChild(s);
@@ -852,7 +853,8 @@ class Credits extends GameCinematic {
                     s = this.createRandomSection(false, lastWasBig);
                     s.posChanged = true;
                     s.y = lastY;
-                    lastY = s.y + s.get_outerHeight();
+                    lastY = s.y;
+                    lastY += s.get_outerHeight();
                     this.cont.addChild(s);
                     this.activeSections.push(s);
                     this.onResize();

@@ -349,7 +349,7 @@ class Exit extends en.Interactive {
         var e: LightTip = super.createLightTip(null);
         e.addActivate(GetText.inlineL113(Lang.t, "Sortir", null), null, null);
         if (this.explorationIncentive && this._level.game.user.tutorial.dones.get("explorationBonusIncentive") != true) {
-            var msgBox: ModalPopUp = new ModalPopUp(true, null);
+            var msgBox: ModalPopUp = new ModalPopUp();
             msgBox.text(GetText.inlineL113(Lang.t, "Incentivized biomes || Incentive door desc", null), 16774541, true);
             var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
             msgBox.icon(Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
@@ -359,7 +359,7 @@ class Exit extends en.Interactive {
             this._level.game.user.tutorial.complete("explorationBonusIncentive", true);
         }
         if (this.cursed && this._level.game.user.tutorial.dones.get("seenCursedLevel") != true) {
-            var msgBox1: ModalPopUp = new ModalPopUp(true, null);
+            var msgBox1: ModalPopUp = new ModalPopUp();
             msgBox1.text(GetText.inlineL113(Lang.t, "U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level", null), 16774541, true);
             var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
             msgBox1.icon(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size));

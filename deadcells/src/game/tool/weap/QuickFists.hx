@@ -140,22 +140,13 @@ class QuickFists extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var22: Bool;
-        if (super.get_curSkillInf().canCrit) {
-            var lifeRatio: Float = e.getLifeRatio();
-            var22 = cast(this.itemInf.props.prct, Float) >= lifeRatio;
-        } else {
-            var22 = false;
-        }
-        atk.setTag(2, var22);
+        atk.setTag(2, super.get_curSkillInf().canCrit && e.getLifeRatio() <= cast(this.itemInf.props.prct, Float));
         tool.atk.AttackUtils.hit(atk, e);
         if (this.item.hasAffix("OmaeWaMou") && atk.isSuccess() && e.life <= 0) {
             this.explode(e);
         }
         if (atk.isSuccess() && super.isLastCycle() && super.get_curSkillInf().props.bump != null) {
-            var ownerDir: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            e.bump(ownerDir * propsBump, 0.0, null);
+            e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
         }
     }
 

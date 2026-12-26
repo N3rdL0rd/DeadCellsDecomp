@@ -42,12 +42,8 @@ class GiantStaff extends tool.Cooldown.Weapon {
         var blockAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getAffect(100, (this.item.permanentId : Float));
         if (a.hitResult == HitResult.Block && !a.hasTag(7) && blockAffect != null) {
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-                var aSource: Entity;
-                aSource = a.source;
-                aSource.dx *= 0.5;
-                var aSource2: Entity;
-                aSource2 = a.source;
-                aSource2.dy *= 0.5;
+                a.source.dx *= 0.5;
+                a.source.dy *= 0.5;
                 a.source.bump(this.owner.dir * 0.05, 0.0, null);
                 if (!a.hasTag(22)) {
                     a.source.setAffectS(8, cast(super.get_curSkillInf().props.duration, Float));
@@ -60,7 +56,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
             super.playHitSfx(null, null, false, null, null);
             this.owner.recoil(a.dirSourceToTarget() * 7);
             this.shouldCrit = true;
-            super.setCritFeedback((cast 1) * this.skills.length - 1.0);
+            super.setCritFeedback((cast 1 : Float) * this.skills.length - 1.0);
             var owner4: en.Hero = this.owner;
             var e: tool.Team.TeamIterator;
             if (owner4._team == null) {

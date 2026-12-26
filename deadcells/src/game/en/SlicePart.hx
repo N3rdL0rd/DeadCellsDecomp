@@ -89,19 +89,17 @@ class SlicePart extends Entity {
         alphaMapUvScale__.w = 1.0;
         var modulX: Float = Math.max(sprFrameData.wid, sprFrameData.x) % Math.min(sprFrameData.wid, sprFrameData.x);
         var modulY: Float = Math.max(sprFrameData.hei, sprFrameData.y) % Math.min(sprFrameData.hei, sprFrameData.y);
-        var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta__;
-        alphaMapUvDelta__.x = -modulX / sprFrameData.wid;
-        alphaMapUvDelta__.y = -modulY / sprFrameData.hei;
-        alphaMapUvDelta__.z = 0.0;
-        alphaMapUvDelta__.w = 1.0;
+        alphaMapUvScale__ = this.alphaMap.uvDelta__;
+        alphaMapUvScale__.x = -modulX / sprFrameData.wid;
+        alphaMapUvScale__.y = -modulY / sprFrameData.hei;
+        alphaMapUvScale__.z = 0.0;
+        alphaMapUvScale__.w = 1.0;
         (cast this.spr.addShader(this.alphaMap) : h3d.shader.AlphaMap);
         if (this.baseSpr.shaders != null) {
             var var119: hxsl.ShaderList = this.baseSpr.shaders;
-            while (var119 != null) {
-                var s: hxsl.Shader;
-                s = var119.s;
-                var next2: hxsl.ShaderList;
-                next2 = var119.next;
+            var end: hxsl.ShaderList = null;
+            while (var119 != end) {
+                var s: hxsl.Shader = var119.s;
                 var119 = var119.next;
                 if (!Std.is(s, Outline)) {
                     this.spr.addShader(s);

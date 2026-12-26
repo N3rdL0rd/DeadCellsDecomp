@@ -1383,19 +1383,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossRushModifiers.enabled == true) {
             dirPath = dirPath + "/bossRush";
         }
-        var elements: Array<hxd.res.Any> = ([] : Array<hxd.res.Any>);
-        var var17: Int;
+        var elements: Array<hxd.res.Any> = [];
         for (i in 0...count) {
-            var var41: String;
-            var41 = dirPath + "/" + name;
-            var17 = i + 1;
-            var var21: hl.Ref<Int>;
-            var21 = new hl.Ref(var17);
-            var var22: hl.Bytes;
-            var22 = Native.n6267_itos(var17, var21);
-            var var43: String;
-            var43 = var41 + (@:privateAccess String.__alloc__(var22, var17));
-            var17 = elements.push(hxd.Res.load(var43 + ".png"));
+            elements.push(hxd.Res.load(dirPath + "/" + name + (i + 1) + ".png"));
         }
         for (element in elements) {
             if (!StringTools.startsWith(element.entry.name, name)) {
@@ -1409,11 +1399,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             width = pixels.width;
             var height: Int;
             height = pixels.height;
-            var17 = 0;
-            var var52: hl.NativeArray<Dynamic>;
-            var52 = new hl.NativeArray<Dynamic>(var17);
             var pattern: en.mob.boss.Dooku.Pattern;
-            pattern = new en.mob.boss.Dooku.Pattern(cast hl.types.ArrayObj.alloc(var52), width, height);
+            pattern = new en.mob.boss.Dooku.Pattern(cast ([] : Array<Bool>), width, height);
             for (y in 0...height) {
                 for (x in 0...width) {
                     var pixel: Int;

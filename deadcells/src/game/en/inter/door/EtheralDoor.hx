@@ -268,9 +268,8 @@ class EtheralDoor extends en.inter.Door {
         super.updateDoorSkin();
         this.side.set_visible(this.spr.visible && this.life > 0);
         var face2: HSprite = this.face;
-        var var8: String = (this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
-                face2.set(null, var8, 0);
-    }
+        face2.set(null, this.life <= 0 ? "grenadeDoorBroken" : "grenadeDoor");
+   }
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -791,8 +790,7 @@ class EtheralDoor extends en.inter.Door {
         gradient2.posChanged = true;
         side2.posChanged = true;
         face2.posChanged = true;
-        var sprY: Float = this.spr.y;
-        face2.y = side2.y = gradient2.y = sprY - 5.0;
+        face2.y = side2.y = gradient2.y = this.spr.y - 5.0;
         var ratioAlpha: Float = Math.sin(itime2 * Math.PI * 0.8);
         var otherAlpha: Float = 0.8 + 0.19999999999999996 * ratioAlpha;
         var finalAlpha: Float = Math.min(this.opacity, otherAlpha);
@@ -800,9 +798,7 @@ class EtheralDoor extends en.inter.Door {
             this.hinge.blendMode = h2d.BlendMode.Add;
         }
         this.hinge.alpha = this.opacity;
-        var face3: HSprite = this.face;
-        this.side.alpha = finalAlpha;
-        face3.alpha = finalAlpha;
+        this.face.alpha = this.side.alpha = finalAlpha;
         this.gradient.alpha = finalAlpha * 0.5;
     }
 

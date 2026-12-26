@@ -185,43 +185,36 @@ class RorMagmaWorm extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd._hasSetF(283115520, 0.1 * this.cd.baseFps, false)) {
-            var bodyHeight: Int = 0;
+            var bodyHeight:Int = 0;
+            var var27:h2d.col.IPoint;
             for (bodySpr in this.bodySprites) {
-                var var27: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
-                    var bodySprFrameData: FrameData;
-                    bodySprFrameData = bodySpr.frameData;
+                    var bodySprFrameData:FrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData.x, bodySprFrameData.y);
                     bodySpr.rawTile.setSize(bodySprFrameData.wid, bodySprFrameData.hei);
-                    var realX2: Float;
-                    realX2 = bodySprFrameData.realX;
-                    var realY2: Float;
-                    realY2 = bodySprFrameData.realY;
-                    var realWid3: Float;
-                    realWid3 = bodySprFrameData.realWid;
-                    var realHei2: Float;
-                    realHei2 = bodySprFrameData.realHei;
+                    var realX:Float = bodySprFrameData.realX;
+                    var realY:Float = bodySprFrameData.realY;
+                    var realWid:Float = bodySprFrameData.realWid;
+                    var realHei:Float = bodySprFrameData.realHei;
                     var27 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var27.x = -Std.int(bodySpr.pivot.coordX + realX2);
-                        var27.y = -Std.int(bodySpr.pivot.coordY + realY2);
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX + realX);
+                        var27.y = -Std.int(bodySpr.pivot.coordY + realY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var27.x = -Std.int(realWid3 * bodySpr.pivot.centerFactorX + realX2);
-                            var27.y = -Std.int(realHei2 * bodySpr.pivot.centerFactorY + realY2);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(realWid * bodySpr.pivot.centerFactorX + realX);
+                            var27.y = -Std.int(realHei * bodySpr.pivot.centerFactorY + realY);
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = bodySpr.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = bodySpr.rawTile.height;
+                    var rawTileWidth:Float = bodySpr.rawTile.width;
+                    var rawTileHeight:Float = bodySpr.rawTile.height;
                     var27 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
+                    if (bodySpr.pivot.isUsingCoord()) {
                         var27.x = -Std.int(bodySpr.pivot.coordX);
                         var27.y = -Std.int(bodySpr.pivot.coordY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
+                        if (bodySpr.pivot.isUsingFactor()) {
                             var27.x = -Std.int(rawTileWidth * bodySpr.pivot.centerFactorX);
                             var27.y = -Std.int(rawTileHeight * bodySpr.pivot.centerFactorY);
                         }
@@ -230,196 +223,153 @@ class RorMagmaWorm extends Entity {
                 bodySpr.rawTile.dx = var27.x;
                 bodySpr.rawTile.dy = var27.y;
                 bodyHeight += bodySpr.rawTile.height;
-                var dNorm: Float;
-                dNorm = Math.sqrt(this.dx * this.dx + this.dy * this.dy);
-                var dirX: Float;
-                dirX = this.dx / dNorm;
-                var dirY: Float;
-                dirY = this.dy / dNorm;
-                var var153: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                var posX: Float;
-                posX = var153 - dirX * bodyHeight;
-                var var163: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var posY: Float;
-                posY = var163 - dirY * bodyHeight;
-                var sBatch: HSpriteBatch = (this.dy > 0.0 ? this._level.fx.midAddSb : this.fxBgBatch);
-                var var190: h2d.col.IPoint;
+                var dNorm:Float = Math.sqrt(this.dx * this.dx + this.dy * this.dy);
+                var dirX:Float = this.dx / dNorm;
+                var dirY:Float = this.dy / dNorm;
+                var posX:Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - dirX * bodyHeight;
+                var posY:Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - dirY * bodyHeight;
+                var sBatch:HSpriteBatch = this.dy > 0.0 ? this._level.fx.midAddSb : this.fxBgBatch;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
-                    var bodySprFrameData2: FrameData;
-                    bodySprFrameData2 = bodySpr.frameData;
+                    var bodySprFrameData2:FrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData2.x, bodySprFrameData2.y);
                     bodySpr.rawTile.setSize(bodySprFrameData2.wid, bodySprFrameData2.hei);
-                    var realX3: Float;
-                    realX3 = bodySprFrameData2.realX;
-                    var realY3: Float;
-                    realY3 = bodySprFrameData2.realY;
-                    var realWid2: Float;
-                    realWid2 = bodySprFrameData2.realWid;
-                    var realHei3: Float;
-                    realHei3 = bodySprFrameData2.realHei;
-                    var190 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var190.x = -Std.int(bodySpr.pivot.coordX + realX3);
-                        var190.y = -Std.int(bodySpr.pivot.coordY + realY3);
+                    var realX2:Float = bodySprFrameData2.realX;
+                    var realY2:Float = bodySprFrameData2.realY;
+                    var realWid2:Float = bodySprFrameData2.realWid;
+                    var realHei2:Float = bodySprFrameData2.realHei;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX + realX2);
+                        var27.y = -Std.int(bodySpr.pivot.coordY + realY2);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var190.x = -Std.int(realWid2 * bodySpr.pivot.centerFactorX + realX3);
-                            var190.y = -Std.int(realHei3 * bodySpr.pivot.centerFactorY + realY3);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(realWid2 * bodySpr.pivot.centerFactorX + realX2);
+                            var27.y = -Std.int(realHei2 * bodySpr.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
-                    var rawTileWidth2: Float;
-                    rawTileWidth2 = bodySpr.rawTile.width;
-                    var rawTileHeight2: Float;
-                    rawTileHeight2 = bodySpr.rawTile.height;
-                    var190 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var190.x = -Std.int(bodySpr.pivot.coordX);
-                        var190.y = -Std.int(bodySpr.pivot.coordY);
+                    var rawTileWidth2:Float = bodySpr.rawTile.width;
+                    var rawTileHeight2:Float = bodySpr.rawTile.height;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX);
+                        var27.y = -Std.int(bodySpr.pivot.coordY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var190.x = -Std.int(rawTileWidth2 * bodySpr.pivot.centerFactorX);
-                            var190.y = -Std.int(rawTileHeight2 * bodySpr.pivot.centerFactorY);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(rawTileWidth2 * bodySpr.pivot.centerFactorX);
+                            var27.y = -Std.int(rawTileHeight2 * bodySpr.pivot.centerFactorY);
                         }
                     }
                 }
-                bodySpr.rawTile.dx = var190.x;
-                bodySpr.rawTile.dy = var190.y;
-                var leftX: Float;
-                leftX = posX - dirY * bodySpr.rawTile.width / 2.0;
-                var var279: h2d.col.IPoint;
+                bodySpr.rawTile.dx = var27.x;
+                bodySpr.rawTile.dy = var27.y;
+                var leftX:Float = posX - dirY * bodySpr.rawTile.width / 2.0;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
-                    var bodySprFrameData3: FrameData;
-                    bodySprFrameData3 = bodySpr.frameData;
+                    var bodySprFrameData3:FrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData3.x, bodySprFrameData3.y);
                     bodySpr.rawTile.setSize(bodySprFrameData3.wid, bodySprFrameData3.hei);
-                    var realX4: Float;
-                    realX4 = bodySprFrameData3.realX;
-                    var realY4: Float;
-                    realY4 = bodySprFrameData3.realY;
-                    var realWid4: Float;
-                    realWid4 = bodySprFrameData3.realWid;
-                    var realHei4: Float;
-                    realHei4 = bodySprFrameData3.realHei;
-                    var279 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var279.x = -Std.int(bodySpr.pivot.coordX + realX4);
-                        var279.y = -Std.int(bodySpr.pivot.coordY + realY4);
+                    var realX3:Float = bodySprFrameData3.realX;
+                    var realY3:Float = bodySprFrameData3.realY;
+                    var realWid3:Float = bodySprFrameData3.realWid;
+                    var realHei3:Float = bodySprFrameData3.realHei;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX + realX3);
+                        var27.y = -Std.int(bodySpr.pivot.coordY + realY3);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var279.x = -Std.int(realWid4 * bodySpr.pivot.centerFactorX + realX4);
-                            var279.y = -Std.int(realHei4 * bodySpr.pivot.centerFactorY + realY4);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(realWid3 * bodySpr.pivot.centerFactorX + realX3);
+                            var27.y = -Std.int(realHei3 * bodySpr.pivot.centerFactorY + realY3);
                         }
                     }
                 } else {
-                    var rawTileWidth3: Float;
-                    rawTileWidth3 = bodySpr.rawTile.width;
-                    var rawTileHeight3: Float;
-                    rawTileHeight3 = bodySpr.rawTile.height;
-                    var279 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var279.x = -Std.int(bodySpr.pivot.coordX);
-                        var279.y = -Std.int(bodySpr.pivot.coordY);
+                    var rawTileWidth3:Float = bodySpr.rawTile.width;
+                    var rawTileHeight3:Float = bodySpr.rawTile.height;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX);
+                        var27.y = -Std.int(bodySpr.pivot.coordY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var279.x = -Std.int(rawTileWidth3 * bodySpr.pivot.centerFactorX);
-                            var279.y = -Std.int(rawTileHeight3 * bodySpr.pivot.centerFactorY);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(rawTileWidth3 * bodySpr.pivot.centerFactorX);
+                            var27.y = -Std.int(rawTileHeight3 * bodySpr.pivot.centerFactorY);
                         }
                     }
                 }
-                bodySpr.rawTile.dx = var279.x;
-                bodySpr.rawTile.dy = var279.y;
-                var leftY: Float;
-                leftY = posY + dirX * bodySpr.rawTile.width / 2.0;
+                bodySpr.rawTile.dx = var27.x;
+                bodySpr.rawTile.dy = var27.y;
+                var leftY:Float = posY + dirX * bodySpr.rawTile.width / 2.0;
                 this._level.fx.riskOfRainMagmaWorm(leftX, leftY, dirX, dirY, true, sBatch);
-                var var373: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
-                    var bodySprFrameData4: FrameData;
-                    bodySprFrameData4 = bodySpr.frameData;
+                    var bodySprFrameData4:FrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData4.x, bodySprFrameData4.y);
                     bodySpr.rawTile.setSize(bodySprFrameData4.wid, bodySprFrameData4.hei);
-                    var realX5: Float;
-                    realX5 = bodySprFrameData4.realX;
-                    var realY5: Float;
-                    realY5 = bodySprFrameData4.realY;
-                    var realWid5: Float;
-                    realWid5 = bodySprFrameData4.realWid;
-                    var realHei5: Float;
-                    realHei5 = bodySprFrameData4.realHei;
-                    var373 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var373.x = -Std.int(bodySpr.pivot.coordX + realX5);
-                        var373.y = -Std.int(bodySpr.pivot.coordY + realY5);
+                    var realX4:Float = bodySprFrameData4.realX;
+                    var realY4:Float = bodySprFrameData4.realY;
+                    var realWid4:Float = bodySprFrameData4.realWid;
+                    var realHei4:Float = bodySprFrameData4.realHei;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX + realX4);
+                        var27.y = -Std.int(bodySpr.pivot.coordY + realY4);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var373.x = -Std.int(realWid5 * bodySpr.pivot.centerFactorX + realX5);
-                            var373.y = -Std.int(realHei5 * bodySpr.pivot.centerFactorY + realY5);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(realWid4 * bodySpr.pivot.centerFactorX + realX4);
+                            var27.y = -Std.int(realHei4 * bodySpr.pivot.centerFactorY + realY4);
                         }
                     }
                 } else {
-                    var rawTileWidth4: Float;
-                    rawTileWidth4 = bodySpr.rawTile.width;
-                    var rawTileHeight4: Float;
-                    rawTileHeight4 = bodySpr.rawTile.height;
-                    var373 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var373.x = -Std.int(bodySpr.pivot.coordX);
-                        var373.y = -Std.int(bodySpr.pivot.coordY);
+                    var rawTileWidth4:Float = bodySpr.rawTile.width;
+                    var rawTileHeight4:Float = bodySpr.rawTile.height;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX);
+                        var27.y = -Std.int(bodySpr.pivot.coordY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var373.x = -Std.int(rawTileWidth4 * bodySpr.pivot.centerFactorX);
-                            var373.y = -Std.int(rawTileHeight4 * bodySpr.pivot.centerFactorY);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(rawTileWidth4 * bodySpr.pivot.centerFactorX);
+                            var27.y = -Std.int(rawTileHeight4 * bodySpr.pivot.centerFactorY);
                         }
                     }
                 }
-                bodySpr.rawTile.dx = var373.x;
-                bodySpr.rawTile.dy = var373.y;
-                var rightX: Float;
-                rightX = posX + dirY * bodySpr.rawTile.width / 2.0;
-                var var464: h2d.col.IPoint;
+                bodySpr.rawTile.dx = var27.x;
+                bodySpr.rawTile.dy = var27.y;
+                var rightX:Float = posX + dirY * bodySpr.rawTile.width / 2.0;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
-                    var bodySprFrameData5: FrameData;
-                    bodySprFrameData5 = bodySpr.frameData;
+                    var bodySprFrameData5:FrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData5.x, bodySprFrameData5.y);
                     bodySpr.rawTile.setSize(bodySprFrameData5.wid, bodySprFrameData5.hei);
-                    var realX6: Float;
-                    realX6 = bodySprFrameData5.realX;
-                    var realY6: Float;
-                    realY6 = bodySprFrameData5.realY;
-                    var realWid6: Float;
-                    realWid6 = bodySprFrameData5.realWid;
-                    var realHei6: Float;
-                    realHei6 = bodySprFrameData5.realHei;
-                    var464 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var464.x = -Std.int(bodySpr.pivot.coordX + realX6);
-                        var464.y = -Std.int(bodySpr.pivot.coordY + realY6);
+                    var realX5:Float = bodySprFrameData5.realX;
+                    var realY5:Float = bodySprFrameData5.realY;
+                    var realWid5:Float = bodySprFrameData5.realWid;
+                    var realHei5:Float = bodySprFrameData5.realHei;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX + realX5);
+                        var27.y = -Std.int(bodySpr.pivot.coordY + realY5);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var464.x = -Std.int(realWid6 * bodySpr.pivot.centerFactorX + realX6);
-                            var464.y = -Std.int(realHei6 * bodySpr.pivot.centerFactorY + realY6);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(realWid5 * bodySpr.pivot.centerFactorX + realX5);
+                            var27.y = -Std.int(realHei5 * bodySpr.pivot.centerFactorY + realY5);
                         }
                     }
                 } else {
-                    var rawTileWidth5: Float;
-                    rawTileWidth5 = bodySpr.rawTile.width;
-                    var rawTileHeight5: Float;
-                    rawTileHeight5 = bodySpr.rawTile.height;
-                    var464 = new h2d.col.IPoint();
-                    if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
-                        var464.x = -Std.int(bodySpr.pivot.coordX);
-                        var464.y = -Std.int(bodySpr.pivot.coordY);
+                    var rawTileWidth5:Float = bodySpr.rawTile.width;
+                    var rawTileHeight5:Float = bodySpr.rawTile.height;
+                    var27 = new h2d.col.IPoint();
+                    if (bodySpr.pivot.isUsingCoord()) {
+                        var27.x = -Std.int(bodySpr.pivot.coordX);
+                        var27.y = -Std.int(bodySpr.pivot.coordY);
                     } else {
-                        if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
-                            var464.x = -Std.int(rawTileWidth5 * bodySpr.pivot.centerFactorX);
-                            var464.y = -Std.int(rawTileHeight5 * bodySpr.pivot.centerFactorY);
+                        if (bodySpr.pivot.isUsingFactor()) {
+                            var27.x = -Std.int(rawTileWidth5 * bodySpr.pivot.centerFactorX);
+                            var27.y = -Std.int(rawTileHeight5 * bodySpr.pivot.centerFactorY);
                         }
                     }
                 }
-                bodySpr.rawTile.dx = var464.x;
-                bodySpr.rawTile.dy = var464.y;
-                var rightY: Float;
-                rightY = posY - dirX * bodySpr.rawTile.width / 2.0;
+                bodySpr.rawTile.dx = var27.x;
+                bodySpr.rawTile.dy = var27.y;
+                var rightY:Float = posY - dirX * bodySpr.rawTile.width / 2.0;
                 this._level.fx.riskOfRainMagmaWorm(rightX, rightY, dirX, dirY, false, sBatch);
             }
         }

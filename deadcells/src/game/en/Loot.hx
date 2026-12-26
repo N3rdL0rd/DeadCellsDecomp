@@ -50,17 +50,7 @@ class Loot extends Entity {
                             var63 = 0;
                             var var64: Int;
                             var64 = 1;
-                            var var65: Int;
-                            var65 = 0;
-                            var allEnums2: Array<tool.DLCId>;
-                            allEnums2 = Type.allEnums(tool.DLCId);
-                            while (true) {
-                                if (var65 >= allEnums2.length) {
-                                    break;
-                                }
-                                var var40: tool.DLCId;
-                                var40 = allEnums2[var65];
-                                var65++;
+                            for (var40 in Type.allEnums(tool.DLCId)) {
                                 if (Api.isDlcInstalled(tool.DLC.getSteamId(var40))) {
                                     var63 = var63 | var64;
                                 }
@@ -85,7 +75,8 @@ class Loot extends Entity {
                     } else {
                         var24 = true;
                     }
-                    var42 = !var24;
+                    var var43: Bool = !var24;
+                    var42 = var43;
                 } else {
                     var42 = true;
                 }

@@ -2993,18 +2993,6 @@ class Collector extends en.mob.Boss {
     }
 
     public function endDashPhase(interrupt: Bool): Void {
-        var cd3: tool.Cooldown;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var224: Float;
-        var currentSay2: Int;
-        var cd10: tool.Cooldown;
-        var cd15: tool.Cooldown;
-        var cd16: tool.Cooldown;
-        var get15: tool.Cooldown.CdInst;
-        var var438: Float;
-        var currentSay3: Int;
         this.mode = en.mob.boss.BCMode.Idle;
         super.get_mvWalk().cancelJump();
         this.smallDashSkill.startCooldown(null);
@@ -3014,29 +3002,30 @@ class Collector extends en.mob.Boss {
                 var30 = cast -1;
             }
             if (cast(var30, Float) >= 0.0) {
-                this.cd._setS(528482304, cast(var30, Float), false);
+                this.cd._setF(528482304, cast(var30, Float) * this.cd.baseFps, false);
             } else {
                 if (this.phase == 4) {
-                    cd3 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     cd3._setF(528482304, this.cd.baseFps, false);
                 } else {
                     if (this.numAtkBeforePause > 0) {
-                        this.cd._setS(528482304, 1.5, false);
+                        this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 1) {
-                            this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 2) {
-                                this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                                this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             } else {
                                 if (this.phase == 3) {
-                                    this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                    this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                                 }
                             }
                         }
-                        cd8 = this.cd;
-                        cd9 = this.cd;
-                        get8 = this.cd.fastCheck.get(528482304);
+                        var cd8: tool.Cooldown = this.cd;
+                        var cd9: tool.Cooldown = this.cd;
+                        var get8: tool.Cooldown.CdInst = this.cd.fastCheck.get(528482304);
+                        var var224: Float;
                         if (get8 == null) {
                             var224 = 0.0;
                         } else {
@@ -3045,7 +3034,7 @@ class Collector extends en.mob.Boss {
                         cd8._setF(31457280, var224 / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
                         this.currentSay++;
-                        currentSay2 = this.currentSay;
+                        var currentSay2: Int = this.currentSay;
                         if (currentSay2 >= this.randomSay.length) {
                             this.currentSay = 0;
                         }
@@ -3055,26 +3044,27 @@ class Collector extends en.mob.Boss {
             }
         } else {
             if (this.phase == 4) {
-                cd10 = this.cd;
+                var cd10: tool.Cooldown = this.cd;
                 cd10._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    this.cd._setS(528482304, 1.5, false);
+                    this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
-                    cd15 = this.cd;
-                    cd16 = this.cd;
-                    get15 = this.cd.fastCheck.get(528482304);
+                    var cd15: tool.Cooldown = this.cd;
+                    var cd16: tool.Cooldown = this.cd;
+                    var get15: tool.Cooldown.CdInst = this.cd.fastCheck.get(528482304);
+                    var var438: Float;
                     if (get15 == null) {
                         var438 = 0.0;
                     } else {
@@ -3083,7 +3073,7 @@ class Collector extends en.mob.Boss {
                     cd15._setF(31457280, var438 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
-                    currentSay3 = this.currentSay;
+                    var currentSay3: Int = this.currentSay;
                     if (currentSay3 >= this.randomSay.length) {
                         this.currentSay = 0;
                     }
@@ -3092,8 +3082,7 @@ class Collector extends en.mob.Boss {
             }
         }
         this.spr.get_anim().stopWithStateAnims();
-        var cd17: tool.Cooldown = this.cd;
-        cd17._unsetK(-1579155456);
+        this.cd._unsetK(-1579155456);
     }
 
     public function canSpin(): Bool {

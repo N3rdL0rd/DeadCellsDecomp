@@ -626,7 +626,7 @@ class OldShopCategory extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var12: String = "";
+        var var12: String;
         var var27: Room;
         var var29: LevelMap;
         var var34: Int;
@@ -660,13 +660,12 @@ class OldShopCategory extends en.Interactive {
                     }
                     var27 = var29.getRoomAt(this.cx, this.cy);
                 }
-                var34 = Type.enumIndex(var27.merchant.type);
-                switch (var34) {
-                    case 0, 2, 4:
+                switch (var27.merchant.type) {
+                    case level.MerchantType.Mini, level.MerchantType.Heals, level.MerchantType.Talismans:
                         var12 = GetText.inlineL113(Lang.t, "Obtenir des équipements aléatoires (Choix définitif).", null);
-                    case 1:
+                    case level.MerchantType.Actives:
                         var12 = GetText.inlineL113(Lang.t, "Obtenir des Capacités aléatoires (Choix définitif).", null);
-                    case 3:
+                    case level.MerchantType.Weapons:
                         var12 = GetText.inlineL113(Lang.t, "Obtenir des Armes aléatoires (Choix définitif)", null);
                 }
             }

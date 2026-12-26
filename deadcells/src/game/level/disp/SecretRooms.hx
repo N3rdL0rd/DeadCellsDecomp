@@ -275,34 +275,16 @@ class SecretRooms extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var rngRandom: ((Int) -> Int);
-            rngRandom = this.rng.random;
-            if (0 < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            var levelSlib: SpriteLib = this.level.slib;
+            var rngRandom: ((Int) -> Int) = this.rng.random;
+            var zero: Int = 0;
+            if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "alcove";
             }
-            var var37: ((Int) -> Int);
-            var37 = (rngRandom == null ? Std.random : rngRandom);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = levelSlib.groups;
-            var get2: LibGroup;
-            get2 = levelSlib.groups.get("alcove");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var frame: Int;
-            frame = var37(get2.frames.length);
+            var var37: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
+            var frame: Int = var37(levelSlib.groups.get("alcove").frames.length);
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var var40: Float;
-            var40 = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var var104: Float;
-            var104 = var40 + (margin + tile.width) * (i + 1);
-            var tileWidth2: Int;
-            tileWidth2 = tile.width;
-            var px: Int;
-            px = Std.int(var104 - (tile.width >> 1));
+            var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             this.groupBackWallProps.add(px, floorY, tile);
             if (frame == 1) {
                 (new en.deco.TrainingPuppet(this.level, px + 24, floorY - 49)).init();
@@ -313,12 +295,9 @@ class SecretRooms extends BiomeDisp {
                 this.addWallLight(r, lightX, lightY);
             }
             if (nalcoves == 1) {
-                var var141: Int;
-                var141 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var147: Float;
-                var147 = (rng2.seed * 16807.0) % 2147483647.0;
+                var var141: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var rng2: Rand = this.rng;
+                var var147: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var147;
                 lightX = px + var141 * (((Std.int(var147) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
                 this.addWallLight(r, lightX, lightY);
@@ -332,14 +311,10 @@ class SecretRooms extends BiomeDisp {
         var var162: Int = z.ymax - z.ymin;
         for (var163 in 0...var162) {
             for (var166 in 0...var158) {
-                var var170: Int;
-                var170 = zXmin + var166 + (zYmin + var163) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var var173: Int;
-                var173 = 1 << Type.enumIndex(var54);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var170];
+                var var170: Int = zXmin + var166 + (zYmin + var163) * lmap2.wid;
+                var decoGrid2: Array<Int> = lmap2.decoGrid;
+                var var173: Int = 1 << Type.enumIndex(var54);
+                var varrmw0: Int = decoGrid2[var170];
                 decoGrid2[var170] = varrmw0 | var173;
             }
         }

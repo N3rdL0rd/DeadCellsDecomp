@@ -39,7 +39,7 @@ class EnterRoomBoss extends GameCinematic {
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var82: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Int = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var var90: Float = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
             var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -85,6 +85,7 @@ class EnterRoomBoss extends GameCinematic {
         
         
         
+        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
@@ -108,18 +109,7 @@ class EnterRoomBoss extends GameCinematic {
                 }
             } else {
                 if (bossDoors.length > 0) {
-                    var var157: Int;
-                    var157 = 0;
-                    while (var157 < bossDoors.length) {
-                        var var51: en.inter.door.BossDoor;
-                        if ((var157 : UInt) >= (bossDoors.length : UInt)) {
-                            var51 = null;
-                        } else {
-                            var e4: en.inter.door.BossDoor;
-                            e4 = bossDoors[var157];
-                            var51 = e4;
-                        }
-                        var157++;
+                    for (var51 in bossDoors) {
                         this.cm.__add(function(): Void {
 
         var51.closeAndLock(function() {
@@ -151,6 +141,7 @@ class EnterRoomBoss extends GameCinematic {
         
         
         
+        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
     
@@ -178,18 +169,7 @@ class EnterRoomBoss extends GameCinematic {
 
     
         }, 2000, null);
-                var var202: Int;
-                var202 = 0;
-                while (var202 < forceFields.length) {
-                    var var52: en.inter.ForceField;
-                    if ((var202 : UInt) >= (forceFields.length : UInt)) {
-                        var52 = null;
-                    } else {
-                        var e12: en.inter.ForceField;
-                        e12 = forceFields[var202];
-                        var52 = e12;
-                    }
-                    var202++;
+                for (var52 in forceFields) {
                     this.cm.__add(function(): Void {
         var52.close(null);
     }, 0, null);
@@ -206,6 +186,7 @@ class EnterRoomBoss extends GameCinematic {
 
         
         var tw2: Tweenie = game.tw;
+        
         
         
         
@@ -230,6 +211,7 @@ class EnterRoomBoss extends GameCinematic {
         
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
+        
         
         
         

@@ -2267,16 +2267,7 @@ class Greenhouse extends DynamicBiomeDisp {
         var px: Int = z.xmin * 24;
         while (remainingWid > 0) {
             var peekResult: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck).peek();
-            var tile: h2d.Tile;
-            if (peekResult.foreground != null) {
-                tile = peekResult.foreground;
-            } else {
-                if (peekResult.background != null) {
-                    tile = peekResult.background;
-                } else {
-                    tile = peekResult.alpha;
-                }
-            }
+            var tile: h2d.Tile = if (peekResult.foreground != null) peekResult.foreground else if (peekResult.background != null) peekResult.background else peekResult.alpha;
             if (tile == null || remainingWid < tile.width) {
                 break;
             }
@@ -2303,50 +2294,39 @@ class Greenhouse extends DynamicBiomeDisp {
             i++;
             tiles.pop();
         }
-        var var106: Int = z.ymax * 24;
+        var py: Int = z.ymax * 24;
         var ranges: Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }>);
-        var pushRange: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void) = (xmin, xmax, ymin, ymax, pxmin, pxmax, pymin, pymax) -> ranges.push({ xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
+        var pushRange: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void) = function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
+            ranges.push({ xmin: xmin, xmax: xmax, ymin: ymin, ymax: ymax });
+        };
         for (t in tiles) {
             if (t.foreground != null) {
-                super.addPixelTile(this.groupMainProps, t.foreground, t.px, var106, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupMainProps, t.foreground, t.px, py, null, 524288, null, pushRange, null, null);
             }
             if (t.alpha != null) {
-                super.addPixelTile(this.groupAlpha, t.alpha, t.px, var106, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupAlpha, t.alpha, t.px, py, null, 524288, null, pushRange, null, null);
             }
             if (t.background != null) {
-                super.addPixelTile(this.groupBackProps, t.background, t.px, var106, null, 524288, null, pushRange, null, null);
+                super.addPixelTile(this.groupBackProps, t.background, t.px, py, null, 524288, null, pushRange, null, null);
             }
         }
         for (r in ranges) {
-            var rXmax: Int;
-            rXmax = r.xmax;
+            var rXmax: Int = r.xmax;
             for (cx in r.xmin...rXmax) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var157: Int;
-                var157 = z.ymax - 1;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var wid2: Int;
-                wid2 = lmap2.wid;
-                var var158: Int;
-                var158 = cx + var157 * lmap2.wid;
-                var wid3: Int;
-                wid3 = lmap2.wid;
+                var lmap2: LevelMap = this.lmap;
+                var var157: Int = z.ymax - 1;
+                var decoGrid2: Array<Int> = lmap2.decoGrid;
+                var wid2: Int = lmap2.wid;
+                var var158: Int = cx + var157 * lmap2.wid;
+                var wid3: Int = lmap2.wid;
                 decoGrid2[var158] = lmap2.decoGrid[cx + var157 * lmap2.wid] | 524288;
-                var rYmax: Int;
-                rYmax = r.ymax;
+                var rYmax: Int = r.ymax;
                 for (cy in r.ymin...rYmax) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var decoGrid3: Array<Int>;
-                    decoGrid3 = lmap3.decoGrid;
-                    var wid4: Int;
-                    wid4 = lmap3.wid;
-                    var var176: Int;
-                    var176 = cx + cy * lmap3.wid;
-                    var wid5: Int;
-                    wid5 = lmap3.wid;
+                    var lmap3: LevelMap = this.lmap;
+                    var decoGrid3: Array<Int> = lmap3.decoGrid;
+                    var wid4: Int = lmap3.wid;
+                    var var176: Int = cx + cy * lmap3.wid;
+                    var wid5: Int = lmap3.wid;
                     decoGrid3[var176] = lmap3.decoGrid[cx + cy * lmap3.wid] | 262144;
                 }
             }

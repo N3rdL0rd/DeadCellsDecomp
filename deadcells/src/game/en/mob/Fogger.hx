@@ -55,49 +55,46 @@ class Fogger extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var range: Float = cast(this._infos.props.range, Float) * 24.0;
-        var viewport2: Viewport = this._level.viewport;
-        var var44: Float = this.cx + this.xr;
-        var var54: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var57: Int = Std.int(range * 2.0);
-        var var59: Float = var44 * 24.0 - viewport2.x;
-        var var21: Bool;
-        if (((viewport2.wid >> 1) + var57 : Float) >= (var59 < 0.0 ? -var59 : var59)) {
-            var var65: Float = var54 - viewport2.y;
-            var21 = (var65 < 0.0 ? -var65 : var65) <= ((viewport2.hei >> 1) + var57 : Float);
+        var range:Float = cast(this._infos.props.range, Float) * 24.0;
+        var viewport:Viewport = this._level.viewport;
+        var x:Float = (this.cx + this.xr) * 24.0;
+        var y:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var pad:Int = Std.int(range * 2.0);
+        var inView:Bool;
+        var dx:Float = x - viewport.x;
+        if ((dx < 0.0 ? -dx : dx) <= ((viewport.wid >> 1) + pad : Float)) {
+            var dy:Float = y - viewport.y;
+            inView = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + pad : Float);
         } else {
-            var21 = false;
+            inView = false;
         }
-        if (var21) {
-            var smokeEmitInterval: Float = 0.2;
-            var allowSmoke: Bool = true;
+        if (inView) {
+            var smokeEmitInterval:Float = 0.2;
+            var allowSmoke:Bool = true;
             if (allowSmoke && !this.cd._hasSetF(417333248, smokeEmitInterval * this.cd.baseFps, false)) {
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var var100: Float;
-                var100 = this.cx + this.xr;
-                var var112: Float;
-                var112 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var fx2:Fx = this._level.fx;
+                var smokeX:Float = (this.cx + this.xr) * 24.0;
+                var smokeY:Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                fx2.foggerSmoke(var100 * 24.0, var112, cast(this._infos.props.range, Float) * 24.0, (this._level.map.id == "PrisonDepths" ? 4091509 : 5074065));
+                fx2.foggerSmoke(smokeX, smokeY, cast(this._infos.props.range, Float) * 24.0, (this._level.map.id == "PrisonDepths" ? 4091509 : 5074065));
             }
         }
-        var spr2: HSprite = this.spr;
-        var sprScaleX: Float = this.spr.scaleX;
+        var spr2:HSprite = this.spr;
+        var sprScaleX:Float = this.spr.scaleX;
         spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        var var140: Float = this.da + (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
-        this.da = var140;
-        if ((var140 < 0.0 ? -var140 : var140) >= 0.5) {
-            var da2: Float = this.da;
-            this.da = (da2 > 0.0 ? 1 : (da2 < 0.0 ? -1 : 0)) * 0.5;
+        this.da = this.da + (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
+        var curDa:Float = this.da;
+        if ((curDa < 0.0 ? -curDa : curDa) >= 0.5) {
+            var da2:Float = this.da;
+            this.da = (da2 > 0 ? 1 : (da2 < 0 ? -1 : 0)) * 0.5;
         }
-        var spr3: HSprite = this.spr;
-        var var157: Float = this.spr.rotation + this.da * super.get_tmod();
+        var spr3:HSprite = this.spr;
+        var rot:Float = this.spr.rotation + this.da * super.get_tmod();
         spr3.posChanged = true;
-        spr3.rotation = (var157 < -1.57 ? -1.57 : (var157 > 1.57 ? 1.57 : var157));
+        spr3.rotation = (rot < -1.57 ? -1.57 : (rot > 1.57 ? 1.57 : rot));
         this.da *= Math.pow(0.9, super.get_tmod());
     }
 

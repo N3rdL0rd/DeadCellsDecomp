@@ -234,20 +234,7 @@ class TimedDoor extends en.inter.Door {
         dGlow5.scaleX = dLight3.scaleX = this.side.scaleX;
     }
 
-    public function updateDoorLights(): Void {
-        var var35: Float = this.limitS - this._level.game.data.gameTimeS;
-        if ((var35 < 0.0 ? 0.0 : var35) > 0.0) {
-            var dLight2: HSprite = this.dLight;
-                        dLight2.set(null, "timeDoorLightOn");
-            var dGlow2: HSprite = this.dGlow;
-                        dGlow2.set(null, "timeDoorLightOnGlow");
-        } else {
-            var dLight3: HSprite = this.dLight;
-                        dLight3.set(null, "timeDoorLightOff");
-            var dGlow3: HSprite = this.dGlow;
-                        dGlow3.set(null, "timeDoorLightOffGlow");
-        }
-    }
+    public function updateDoorLights(): Void { var var35: Float = this.limitS - this._level.game.data.gameTimeS; if ((var35 < 0.0 ? 0.0 : var35) > 0.0) { this.dLight.set(null, "timeDoorLightOn"); this.dGlow.set(null, "timeDoorLightOnGlow"); } else { this.dLight.set(null, "timeDoorLightOff"); this.dGlow.set(null, "timeDoorLightOffGlow"); } }
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();

@@ -732,20 +732,16 @@ class TitleScreen extends Pkg_ui_Process {
         }
         for (mi in this.menuItems) {
             mi.t.onResize();
-            var textWidth: Int;
-            textWidth = mi.t.get_textWidth();
-            var var84: Int;
-            var84 = Std.int(this.get_pixelScale() * 200.0);
-            var miInter: h2d.Interactive;
-            miInter = mi.inter;
-            var var30: Int = (var84 < textWidth ? textWidth : var84);
-            miInter.width = var30;
+            var textWidth: Int = mi.t.get_textWidth();
+            var var84: Int = Std.int(this.get_pixelScale() * 200.0);
+            mi.inter.width = cast(var84 < textWidth ? textWidth : var84, Int);
             mi.inter.height = mi.t.get_textHeight();
         }
         var menuItemsWrapper2: h2d.Flow = this.menuItemsWrapper;
-        var v02: Null<Float> = (cast Data.gui.byId.get("ts_spacingVert") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var id2: String = "ts_spacingVert";
+        var v02: Null<Float> = (cast Data.gui.byId.get(id2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "ts_spacingVert";
+            throw "Castle - GUI : there is no float value for " + id2;
         }
         menuItemsWrapper2.set_verticalSpacing(Std.int(cast(v02, Float) * this.get_pixelScale()));
         this.menuItemsWrapper.reflow();

@@ -45,7 +45,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var82: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var90: Int = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+            var var90: Float = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
             var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -79,28 +79,28 @@ class EnterRoomGardenerBoss extends GameCinematic {
             }
             this.cm.__add(function(): Void {
 
-    
+
+
+
         }, 750, null);
             this.cm.__add(function() {
-        
+
         var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
-        (viewport2).set_zoom(cast(var1, Float));
-    
-        }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
+
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
+
+        viewport2.set_zoom(cast(var1, Float));
+
+    }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             if (skipCine) {
                 for (e2 in bossDoors) {
                     this.cm.__add(function(): Void {
         e2.closeAndLock(function(): Void {
 
-    
+
         });
     }, 0, null);
                 }
@@ -111,32 +111,21 @@ class EnterRoomGardenerBoss extends GameCinematic {
                 }
             } else {
                 if (bossDoors.length > 0) {
-                    var var152: Int;
-                    var152 = 0;
-                    while (var152 < bossDoors.length) {
-                        var var47: en.inter.door.BossDoor;
-                        if ((var152 : UInt) >= (bossDoors.length : UInt)) {
-                            var47 = null;
-                        } else {
-                            var e4: en.inter.door.BossDoor;
-                            e4 = bossDoors[var152];
-                            var47 = e4;
-                        }
-                        var152++;
+                    for (e in bossDoors) {
                         this.cm.__add(function(): Void {
 
-        var47.closeAndLock(function() {
-        if (var47.isMain) {
-            hero.lookAt(var47);
+        e.closeAndLock(function() {
+        if (e.isMain) {
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
-    
+
         }, 0, null);
                     }
                     this.cm.__add(function(): Void {
 
-    
+
         }, 750, null);
                 }
                 this.cm.__add(function(): Void {
@@ -147,18 +136,13 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-        
-        var tw2: Tweenie = this.tw;
-        
-        
-        
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-    
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
+
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
                 this.cm.__add(function() {
         var arg0Boss: en.mob.Boss = this.boss;
@@ -169,7 +153,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
                 if (game.isScoring()) {
                     this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
@@ -177,27 +161,16 @@ class EnterRoomGardenerBoss extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
-                var var197: Int;
-                var197 = 0;
-                while (var197 < forceFields.length) {
-                    var var48: en.inter.ForceField;
-                    if ((var197 : UInt) >= (forceFields.length : UInt)) {
-                        var48 = null;
-                    } else {
-                        var e12: en.inter.ForceField;
-                        e12 = forceFields[var197];
-                        var48 = e12;
-                    }
-                    var197++;
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        var48.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             }
             this.cm.__add(function(): Void {
@@ -205,16 +178,11 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        
-        var tw2: Tweenie = game.tw;
-        
-        
-        
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
+        var _tween: Tween = Tweenie.inlineL357(game.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-    
-        }, 0, null);
+
+    }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
     }, 0, null);
@@ -225,18 +193,16 @@ class EnterRoomGardenerBoss extends GameCinematic {
         this.boss.setNemesisTarget(hero);
     }, 0, null);
             this.cm.__add(function() {
-        
+
         var viewport2: Viewport = this.boss._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
 
-        (viewport2).set_zoom(cast(var1, Float));
-    
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
+
+        viewport2.set_zoom(cast(var1, Float));
+
+    }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.destroyed = true;

@@ -2561,22 +2561,18 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function getSlicingForWallTransition(trSize: Int, tname: String, pool: Array<Int>): Array<Int> {
-        var poolAvailability: Array<Null<Bool>> = [];
-        var size: Int;
-        var size: Int;
-        for (size_it in pool) {
-            size = size_it;
+        var poolAvailability = [];
+        for (size in pool) {
             poolAvailability.push(this.groupBackWalls.exists('$tname$size', 0, !(Main.ME != null && Main.ME.options.noBlood == false)));
         }
-        var prevSize: Int = trSize;
-        var slicing: Array<Int> = ([] : Array<Int>);
+        var prevSize:Int = trSize;
+        var slicing:Array<Int> = [];
         while (trSize > 0) {
-            var poolLength: Int = pool.length;
-            for (i in 0...poolLength) {
+            for (i in 0...pool.length) {
                 if (!poolAvailability[i]) {
                     continue;
                 }
-                size = pool[i];
+                var size:Int = pool[i];
                 if (trSize >= size) {
                     trSize -= size;
                     slicing.push(size);
@@ -2584,7 +2580,7 @@ class BiomeDisp extends LevelDisp {
                 }
             }
             if (prevSize == trSize) {
-                return ([] : Array<Int>);
+                return [];
             }
         }
         return slicing;
@@ -2979,12 +2975,11 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function getOverStructureRects(marker: String, yOffset: Int): Array<Pkg_level_BiomeDisp_MarkerRect> {
+        var self = this;
         var get2: LibGroup = this.level.slib.groups.get("roofLeft");
         var var13: FrameData = (get2 == null ? null : get2.frames[0]);
         var thei: Int = Std.int(var13.realHei / 24.0);
         var rects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
-        var r: Room;
-        var r: Room = null;
         var cy: Int;
         var xmin: Int;
         var xmax: Int;
@@ -2992,8 +2987,7 @@ class BiomeDisp extends LevelDisp {
         var ymax: Int;
         var cx: Int;
         var rect: Pkg_level_BiomeDisp_MarkerRect;
-        for (r_it in this.level.map.rooms) {
-            r = r_it;
+        for (r in this.level.map.rooms) {
             for (m in r.getMarkersOfType(marker)) {
                 cy = r.y + m.cy + yOffset;
                 xmin = r.x + m.cx;
@@ -3004,12 +2998,12 @@ class BiomeDisp extends LevelDisp {
                 while (cx < xmax) {
                     while (true) {
                         var lmap3: LevelMap;
-                        lmap3 = this.lmap;
+                        lmap3 = self.lmap;
                         var var69: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                         var var39: Bool;
                         if (var69 & 64 == 0) {
                             var lmap2: LevelMap;
-                            lmap2 = this.lmap;
+                            lmap2 = self.lmap;
                             var var84: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                             var39 = var84 & 8 == 0;
                         } else {
@@ -3025,12 +3019,12 @@ class BiomeDisp extends LevelDisp {
                     cx++;
                     while (true) {
                         var lmap4: LevelMap;
-                        lmap4 = this.lmap;
+                        lmap4 = self.lmap;
                         var var101: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
                         var var125: Bool;
                         if (var101 & 64 == 0) {
                             var lmap5: LevelMap;
-                            lmap5 = this.lmap;
+                            lmap5 = self.lmap;
                             var var118: Int = (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + cy * lmap5.wid] : 0);
                             var125 = var118 & 8 == 0;
                         } else {
@@ -3057,14 +3051,11 @@ class BiomeDisp extends LevelDisp {
         for (rect in rects) {
             var valid: Bool;
             valid = true;
-            var rectXmax: Int;
-            rectXmax = rect.xmax;
-            for (cx in rect.xmin...rectXmax) {
+            for (cx in rect.xmin...rect.xmax) {
                 var cRoom: Room;
                 cRoom = this.lmap.getRoomAt(cx, rect.ymax - 1);
-                var rectYmax: Int;
-                rectYmax = rect.ymax;
-                for (cy in rect.ymin...rectYmax) {
+                for (cy in rect.ymin...rect.ymax) {
+                    var r: Room;
                     r = this.lmap.getRoomAt(cx, cy);
                     if (r != null && r != cRoom) {
                         valid = false;

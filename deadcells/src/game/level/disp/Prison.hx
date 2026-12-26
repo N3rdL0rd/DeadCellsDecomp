@@ -518,54 +518,35 @@ class Prison extends BiomeDisp {
         var lightY: Int = floorY - 72;
         for (i in 0...ndoors) {
             tile = this.level.slib.getTileRandom(d.tile, 0.5, 1.0, this.rng.random, null);
-            var var35: Float;
-            var35 = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var var37: Float;
-            var37 = margin + tile.width;
+            var var35: Float = z.xmin * 24;
+            var var37: Float = margin + tile.width;
             var37 *= i + 1;
-            var tileWidth2: Int;
-            tileWidth2 = tile.width;
-            var doorX: Int;
-            doorX = Std.int(var35 + var37 - (tile.width >> 1));
+            var doorX: Int = Std.int(var35 + var37 - (tile.width >> 1));
             super.addPixelTile(this.groupBackWallProps, tile, doorX, floorY, 262144, null, null, null, null, null);
             var var51: Bool;
             if (d.tile == "prisonBigAlcove") {
-                var rng2: Rand;
-                rng2 = this.rng;
-                var levelSlib: SpriteLib;
-                levelSlib = this.level.slib;
+                var rng2: Rand = this.rng;
+                var levelSlib: SpriteLib = this.level.slib;
                 if (0 < 0 || !levelSlib.groups.exists("railing") || (levelSlib.groups.get("railing") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "railing";
                 }
-                var groups2: haxe.ds.StringMap<LibGroup>;
-                groups2 = levelSlib.groups;
-                var get2: Dynamic;
-                get2 = levelSlib.groups.get("railing");
-                var var116: LibGroup;
-                var116 = get2;
-                var frames2: Array<Dynamic>;
-                frames2 = var116.frames;
-                var framesLength: Int;
-                framesLength = var116.frames.length;
+                var var116: LibGroup = levelSlib.groups.get("railing");
+                var framesLength: Int = var116.frames.length;
                 var37 = rng2.seed;
                 var37 = rng2.seed * 16807.0;
                 var37 %= 2147483647.0;
                 rng2.seed = var37;
-                var51 = ((Std.int(var37) & 1073741823) : Int) % ((framesLength + 1) : Int) > 0;
+                var51 = ((Std.int(var37) & 1073741823) : Int) % (framesLength + 1) > 0;
             } else {
                 var51 = false;
             }
             if (var51) {
-                var rt: h2d.Tile;
-                rt = this.level.slib.getTileRandom("railing", 0.5, 1.0, this.rng.random, null);
+                var rt: h2d.Tile = this.level.slib.getTileRandom("railing", 0.5, 1.0, this.rng.random, null);
                 super.addPixelTile(this.groupBackWallProps, rt, doorX, floorY, null, null, null, null, null, null);
             }
             if (r.rType == "Boss") {
                 if (i < ndoors - 1) {
-                    var px: Int;
-                    px = doorX + (Std.int(tile.width + margin) >> 1);
+                    var px: Int = doorX + (Std.int(tile.width + margin) >> 1);
                     super.addBrasero(px, floorY);
                     this.addBanner(px, floorY - 240, 144);
                 }
@@ -577,12 +558,9 @@ class Prison extends BiomeDisp {
                     this.addWallLight(r, lightX, lightY);
                 }
                 if (ndoors == 1) {
-                    var var184: Int;
-                    var184 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var190: Float;
-                    var190 = (rng3.seed * 16807.0) % 2147483647.0;
+                    var var184: Int = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                    var rng3: Rand = this.rng;
+                    var var190: Float = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var190;
                     lightX = doorX + var184 * (((Std.int(var190) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
                     this.addWallLight(r, lightX, lightY);
@@ -657,21 +635,17 @@ class Prison extends BiomeDisp {
     public function addBanner(px: Float, py: Float, phei: Int): Void {
         var px1: Int = Std.int(px);
         var py1: Int = Std.int(py);
-        var top: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTop", 0, 0.5, 0.0, null);
-        var mid: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTiled", 0, 0.5, 0.0, null);
-        var bot: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomBot", 0, 0.5, 0.0, null);
+        var top: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTop", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
+        var mid: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomTiled", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
+        var bot: h2d.Tile = this.groupBackWallProps.getTile("bannerRoomBot", 0, 0.5, (null : Null<Float>), (null : Null<Bool>));
         var flags: Int = 262144;
         var ymax: Int = py1 + phei - bot.height;
         super.addPixelTile(this.groupBackWallProps, top, px1, py1, flags, null, null, null, null, null);
         py1 += top.height;
         while (true) {
-            var var50: Float = px1;
-            var var51: Float = py1;
-            super.addPixelTile(this.groupBackWallProps, mid, var50, var51, flags, null, null, null, null, null);
-            var var60: Int;
-            var60 = py1 + mid.height;
-            py1 = var60;
-            if (var60 >= ymax) {
+            super.addPixelTile(this.groupBackWallProps, mid, px1, py1, flags, null, null, null, null, null);
+            py1 += mid.height;
+            if (py1 >= ymax) {
                 break;
             }
         }

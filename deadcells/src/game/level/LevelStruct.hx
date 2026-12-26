@@ -421,7 +421,7 @@ class LevelStruct {
 
     public function createExit(dest: String, templateId: String, group: Null<Int>, id: String): RoomNode {
         if (pr.Game.ME.nextLevelOverridenExit != null && pr.Game.ME.nextLevelOverridenExit.exists(dest)) {
-            var _newExitMap: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = pr.Game.ME.nextLevelOverridenExit.get(dest);
+            var _newExitMap: haxe.Constraints.IMap<String, String> = cast pr.Game.ME.nextLevelOverridenExit.get(dest);
             var _newLvl: String = null;
             var _newId: String = "";
             var ex: { function hasNext(): Bool; function next(): String; } = _newExitMap.keys();
@@ -440,13 +440,7 @@ class LevelStruct {
                 return moddedExit;
             }
         }
-        var n: RoomNode;
-        if (templateId != null) {
-            n = this.createNode(null, templateId, null, id);
-        } else {
-            var var37: String = (id == null ? dest : id);
-            n = this.createNode("Exit", null, group, var37);
-        }
+        var n: RoomNode = (templateId != null ? this.createNode(null, templateId, null, id) : this.createNode("Exit", null, group, (id == null ? dest : id)));
         n.setExit(dest);
         return n;
     }

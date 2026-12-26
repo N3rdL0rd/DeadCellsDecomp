@@ -202,16 +202,7 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function openHeadSelectUI(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        var var44: Float = 1.5 * this.cd.baseFps;
-        var var9: Bool;
-        if (cd2.fastCheck.exists(1021313024)) {
-            var9 = true;
-        } else {
-            cd2._setF(1021313024, var44, false);
-            var9 = false;
-        }
-        if (!var9) {
+        if (!this.cd._hasSetF(1021313024, 1.5 * this.cd.baseFps, false)) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(cd2: Dynamic): Void { viewport2.set_zoom(cast(cd2, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
@@ -219,14 +210,12 @@ class TailorDaughter extends en.inter.Npc {
             var viewport3: Viewport = this._level.viewport;
             var var91: Float = (this.cx + this.xr) * 24.0;
             var var103: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            var tw3: Tweenie = viewport3.tw;
-            tw3.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, var91, null, 500.0);
-            var tw4: Tweenie = viewport3.tw;
-            tw4.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, var103, null, 500.0);
-            var cd3: Cooldown = viewport3.cd;
-            cd3._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
+            viewport3.tw.create_(function(): Dynamic { return viewport3.realX; }, function(cd2: Dynamic): Void { viewport3.realX = cast(cd2, Float); }, null, var91, null, 500.0);
+            viewport3.tw.create_(function(): Dynamic { return viewport3.realY; }, function(cd2: Dynamic): Void { viewport3.realY = cast(cd2, Float); }, null, var103, null, 500.0);
+            var cd2: Cooldown = viewport3.cd;
+            cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
             viewport3.goTo(var91, var103, true);
-            this.delayer.addS(null, () -> new HeadSelector(), 0.25);
+            this.delayer.addS(null, function(): Void { new HeadSelector(); }, 0.25);
         }
     }
 

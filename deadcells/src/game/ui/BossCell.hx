@@ -340,26 +340,18 @@ class BossCell extends Pkg_libs_Process {
     }
 
     public function fxPlanets(): Void {
-        var z: Float;
-        var assetsFxTile: tool.FxTileCache;
-        var var20: Array<tool.FxTileCache.FxTile>;
-        var var22: tool.FxTileCache.FxTile;
-        var var57: Float;
-        var var67: Float;
-        var p: HParticle;
         var r: Int = 14;
         var a: Float = this.id + this.ftime * 0.09;
         var count: Int = (this.inTube ? 1 : 5);
         for (j in 0...count) {
             for (i in 0...8) {
-                a = this.id + a + i * 0.1 + j / count * 6.28;
-                z = 0.5 + 0.5 * Math.cos(a - 1.57);
-                assetsFxTile = Assets.fxTile;
-                var20 = cast assetsFxTile._fxDotWhite;
-                var22 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
-                var57 = Math.cos(a) * r;
-                var67 = Math.sin(a + j * 1.5 + this.ftime * 0.01) * r;
-                p = this.fxPool.alloc(this.fxAddSb, var22, var57, var67, false, null, null);
+                var a2: Float = this.id + a + i * 0.1 + j / count * 6.28;
+                var z: Float = 0.5 + 0.5 * Math.cos(a2 - 1.57);
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+                var tile: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+                var x: Float = Math.cos(a2) * r;
+                var y: Float = Math.sin(a2 + j * 1.5 + this.ftime * 0.01) * r;
+                var p: HParticle = this.fxPool.alloc(this.fxAddSb, tile, x, y, false, null, null, false, 1.0);
                 p.colorAnimS(16754176, 2442170, 0.1 + Math.random() * 0.1);
                 p.setFadeS(0.1 + 0.4 * z * (1.0 - i * 0.15), 0.0, 0.15);
                 p.scaleX = p.scaleY = 1.0 + 0.8 * z;

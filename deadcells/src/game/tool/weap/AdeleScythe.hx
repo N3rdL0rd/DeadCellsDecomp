@@ -48,60 +48,58 @@ class AdeleScythe extends tool.Cooldown.Weapon {
     }
 
     public static function createGhost(mob: en.Mob, item: tool.InventItem): Void {
-        if (!(mob != null && mob._level != null && mob._level.fx != null && mob._level.game != null) || tool.weap.AdeleScythe.isExclude(mob)) {
-            return;
-        }
-        var lvl: pr.Level = mob._level;
-        lvl.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_scytheGhost_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
-        var var22: Null<Int> = 1;
-        var var23: Null<Bool> = true;
-        if (var23 == null) {
-            var23 = false;
-        }
-        if (var22 == null) {
-            var22 = 99999;
-        }
-        var p: HSprite = new HSprite(Assets.fxWeapon, "FXghostTransformation");
-        if (null != null) {
-            null.addChild(p);
-        }
-        var pPivot: SpritePivot = p.pivot;
-        pPivot.centerFactorX = 0.0;
-        pPivot.centerFactorY = 0.0;
-        pPivot.usingFactor = true;
-        pPivot.isUndefined = false;
-        if (null != null) {
-            p.smooth = null;
-        }
-        p.get_anim().play("FXghostTransformation", var22, null);
-        if (cast(var23, Bool)) {
-            p.get_anim().killAfterPlay();
-        }
-        var pPivot2: SpritePivot = p.pivot;
-        pPivot2.centerFactorX = 0.5;
-        pPivot2.centerFactorY = 0.5;
-        pPivot2.usingFactor = true;
-        pPivot2.isUndefined = false;
-        var anim: AnimManager = p.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 0.5;
-        }
+    if (!(mob != null && mob._level != null && mob._level.fx != null && mob._level.game != null) || tool.weap.AdeleScythe.isExclude(mob)) {
+        return;
+    }
+    var lvl: pr.Level = mob._level;
+    lvl.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_scytheGhost_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, null, null, null);
+    var plays: Null<Int> = 1;
+    var queueAnim: Null<Bool> = true;
+    if (queueAnim == null) {
+        queueAnim = false;
+    }
+    if (plays == null) {
+        plays = 99999;
+    }
+    var p: HSprite = new HSprite(Assets.fxWeapon, "FXghostTransformation", 0, null);
+    if (null != null) {
+        null.addChild(p);
+    }
+    var pPivot: SpritePivot = p.pivot;
+    pPivot.centerFactorX = 0.0;
+    pPivot.centerFactorY = 0.0;
+    pPivot.usingFactor = true;
+    pPivot.isUndefined = false;
+    if (null != null) {
+        p.smooth = null;
+    }
+    p.get_anim().play("FXghostTransformation", plays, null);
+    if (cast(queueAnim, Bool)) {
         p.get_anim().killAfterPlay();
-        var var92: Float = mob.cx + mob.xr;
-        p.posChanged = true;
-        p.x = var92 * 24.0;
-        var var105: Float = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-        p.posChanged = true;
-        p.y = var105;
-        lvl.scroller.addChildAt(p, Const.DP_ROOM_BACK_FX);
-        var sprData: SprData = new SprData();
-        sprData.mob = mob;
-        sprData.lib = mob.spr.lib;
-        sprData.pivotY = mob.spr.pivot.centerFactorY;
-        sprData.stateAnims = mob.spr.get_anim().stateAnims;
-        lvl.delayer.addF(null, () -> {
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
+    }
+    var pPivot2: SpritePivot = p.pivot;
+    pPivot2.centerFactorX = 0.5;
+    pPivot2.centerFactorY = 0.5;
+    pPivot2.usingFactor = true;
+    pPivot2.isUndefined = false;
+    var anim: AnimManager = p.get_anim();
+    if (!anim.destroyed && anim.stack.length > 0) {
+        anim.stack[anim.stack.length - 1].speed = 0.5;
+    }
+    p.get_anim().killAfterPlay();
+    var var92: Float = mob.cx + mob.xr;
+    p.posChanged = true;
+    p.x = var92 * 24.0;
+    var var105: Float = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+    p.posChanged = true;
+    p.y = var105;
+    lvl.scroller.addChildAt(p, Const.DP_ROOM_BACK_FX);
+    var sprData: SprData = new SprData();
+    sprData.mob = mob;
+    sprData.lib = mob.spr.lib;
+    sprData.pivotY = mob.spr.pivot.centerFactorY;
+    sprData.stateAnims = mob.spr.get_anim().stateAnims;
+    lvl.delayer.addF(null, () -> {
         lvl.viewport.shakeS(0.45, 0.45, 0.2);
         var tier: Int = lvl.game.hero.getRelevantTierFor(item);
         var ghost: en.pet.AdeleScytheGhost = new en.pet.AdeleScytheGhost(lvl, mob.cx, mob.cy, tier, tier, lvl.game.hero, item, sprData);
@@ -113,23 +111,10 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         ghost.dir = var37;
         ghost.setPosPixel((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - 1.0);
         ghost.set_sprAlpha(0.0);
-        var ghostTw: Tweenie = ghost.tw;
-        var var20: (Void -> Dynamic) = () -> ghost.sprAlpha;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> __anon_6276(var20);
-        }
-        var var22: ((Dynamic) -> Void) = (_setV) -> ghost.set_sprAlpha(cast(_setV, Float));
-        if (var22 == null) {
-            var23 = null;
-        } else {
-            var23 = (__lam0: Float) -> __anon_6278(var22, __lam0);
-        }
-        var _tween: Tween = Tweenie.inlineL357(ghostTw, var21, var23, cast 0, 0.85, 300.0);
+        var _tween: Tween = Tweenie.inlineL357(ghost.tw, function(): Dynamic { return ghost.sprAlpha; }, function(_setV: Dynamic): Void { ghost.set_sprAlpha(cast(_setV, Float)); }, cast 0, 0.85, 300.0);
         return;
     }, 22.0);
-    }
+}
 
     public override function onExecute(): Bool {
         var var84: Float;

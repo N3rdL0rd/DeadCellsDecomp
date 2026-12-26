@@ -247,8 +247,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.beatFxActivated = true;
         this.beatFx.set_visible(true);
         var beatFx2: HSprite = this.beatFx;
-        var var55: String = (correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
-                beatFx2.set(null, var55, 0);
+        beatFx2.set(null, correct ? "fxOudeNoteGreen" : "fxOudeNoteRed");
         if (correct) {
             this.owner._level.fx.wakeUpFree(this.beatFx.x, this.beatFx.y, 7864216, 2.0);
         }

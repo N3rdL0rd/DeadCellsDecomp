@@ -1332,39 +1332,48 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, null);
         var gameHero: en.Hero = this._level.game.hero;
-        var var45: Float;
+        var dist: Float;
         if (gameHero == null) {
-            var45 = 99999.0;
+            dist = 99999.0;
         } else {
-            var var46: Float;
+            var dist2: Float;
             if (gameHero == null) {
-                var46 = 99999.0;
+                dist2 = 99999.0;
             } else {
-                var var53: Float;
-                var53 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var var66: Float;
-                var66 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                var46 = var53 * var53 + var66 * var66;
+                var k: Float = 0.020833333333333332;
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var dy: Float = this.cy + this.yr - k * this.hei - (gameHero.cy + gameHero.yr - k * gameHero.hei);
+                dist2 = dx * dx + dy * dy;
             }
-            var45 = Math.sqrt(var46);
+            dist = Math.sqrt(dist2);
         }
-        if (var45 <= 5.0) {
+        if (dist <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var78: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var95: Float = Math.random() * 0.19999999999999996;
-            gameHero3.bump(var78 * (1.0 + var95), -(0.2 + Math.random() * 0.3), null);
+            gameHero3.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
             gc.cm.__add(() -> e.open(), 0, null);
         }
-        gc.cm.__add(() -> __anon_29703(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
-        gc.cm.__add(() -> __anon_29705(__ClosureCtx_14991.Ctx(gc, this)), 0, null);
-        gc.cm.__add(__anon_29707, 500, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function(): Void {
+            gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+            gc.cm.__addParallel(function(): Void {
+                this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            }, 1600, null);
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+
+        }, 500, null);
+        gc.cm.__add(function(): Void {
+            this.kill();
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+            gc.destroyed = true;
+        }, 0, null);
         super.notifyHeroOfDeath();
         return true;
     }

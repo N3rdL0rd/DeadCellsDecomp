@@ -860,15 +860,12 @@ class SpriteLib {
             if (sGroupName2 == null || zero2 < 0 || !this.groups.exists(sGroupName2) || !(zero2 < (this.groups.get(sGroupName2) : LibGroup).frames.length)) {
                 throw "Unknown group " + sGroupName2;
             }
-            var var60: LibGroup = (sGroupName2 == null ? this.currentGroup : this.groups.get(sGroupName2));
-            var var8: Int = (sFrame >= var60.frames.length ? 0 : s.frame);
-            s.set(this, sGroupName, var8, false);
+            s.set(this, sGroupName, sFrame >= (sGroupName2 == null ? this.currentGroup : this.groups.get(sGroupName2)).frames.length ? 0 : s.frame, false);
             var sAnim: AnimManager = s.get_anim();
             if (!sAnim.destroyed && sAnim.stack.length > 0) {
-                var var30: AnimInstance = s.get_anim().stack[0];
+                var anim: AnimInstance = (s.get_anim().stack[0] : AnimInstance);
                 var sGroupName3: String = s.groupName;
-                var var73: LibGroup = (sGroupName3 == null ? this.currentGroup : this.groups.get(sGroupName3));
-                var30.frames = var73.anim;
+                anim.frames = (sGroupName3 == null ? this.currentGroup : this.groups.get(sGroupName3)).anim;
             }
         }
     }

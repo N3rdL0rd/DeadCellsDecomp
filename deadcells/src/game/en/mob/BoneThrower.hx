@@ -564,63 +564,17 @@ class BoneThrower extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var oldSkill: OldSkill;
         if (!super.inDetectArea(e)) {
-            oldSkill = super.getOldSkill("ThrowBone");
+            var oldSkill: OldSkill = super.getOldSkill("ThrowBone");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ThrowBone";
             }
-        } else {
-            return true;
+            return Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null
+                && (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) != null
+                && ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))
+                    || (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)).isConnected(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)));
         }
-        var var9: Room;
-        if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null) {
-            if (e._level == null) {
-                var9 = null;
-            } else {
-                var var11: LevelMap = (e._level == null ? null : e._level.map);
-                var9 = var11.getRoomAt(e.cx, e.cy);
-            }
-        } else {
-            return false;
-        }
-        var var23: Room;
-        if (var9 != null) {
-            if (e._level == null) {
-                var23 = null;
-            } else {
-                var var25: LevelMap = (e._level == null ? null : e._level.map);
-                var23 = var25.getRoomAt(e.cx, e.cy);
-            }
-        } else {
-            return false;
-        }
-        var var14: Room;
-        if (this._level == null) {
-            var14 = null;
-        } else {
-            var var31: LevelMap = (this._level == null ? null : this._level.map);
-            var14 = var31.getRoomAt(this.cx, this.cy);
-        }
-        var var36: Room;
-        if (var23 != var14) {
-            if (e._level == null) {
-                var36 = null;
-            } else {
-                var var38: LevelMap = (e._level == null ? null : e._level.map);
-                var36 = var38.getRoomAt(e.cx, e.cy);
-            }
-        } else {
-            return true;
-        }
-        var var43: Room;
-        if (this._level == null) {
-            var43 = null;
-        } else {
-            var var45: LevelMap = (this._level == null ? null : this._level.map);
-            var43 = var45.getRoomAt(this.cx, this.cy);
-        }
-        return var36.isConnected(var43);
+        return true;
     }
 
     public override function behaviourAi(): Void {

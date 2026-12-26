@@ -27,9 +27,7 @@ class BasicDoor extends en.inter.Door {
     public override function updateDoorSkin(): Void {
         super.updateDoorSkin();
         this.side.set_visible(this.spr.visible && this.life > 0);
-        var face2: HSprite = this.face;
-        var var8: String = (this.life <= 0 ? "normalDoorBroken" : "normalDoor");
-                face2.set(null, var8, 0);
+        this.face.set(null, this.life <= 0 ? "normalDoorBroken" : "normalDoor");
     }
 
     public override function initGfx(): Void {

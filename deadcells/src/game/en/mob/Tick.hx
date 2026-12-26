@@ -250,8 +250,8 @@ class Tick extends en.Mob {
             return;
         }
         Boot.ME.slowMo(0.4, 0.2, null, null);
-        var var41: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        this.sprScaleX = this.sprScaleY = var41 + 0.05;
+        var var41: Float = ((this : Entity).sprScaleX + (this : Entity).sprScaleY) * 0.5;
+        (this : Entity).sprScaleX = (this : Entity).sprScaleY = var41 + 0.05;
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         super.setAffectS(34, 99999.0);
         super.setAffectS(8, 1.0);

@@ -1090,13 +1090,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
         var preshotFx0: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 1.0);
         preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
-        preshotFx0.onUpdate = (this_) -> this_.y = this.groundY + preshotFxOffsetY;
+        preshotFx0.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
         var preshotFx1: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 0.6);
         preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx1.onUpdate = (this_) -> this_.y = this.groundY + preshotFxOffsetY;
+        preshotFx1.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
         var preshotFx2: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 0.3);
         preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx2.onUpdate = (this_) -> this_.y = this.groundY + preshotFxOffsetY;
+        preshotFx2.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
         var gradientHei: Int = 960;
         var preshotFx_gradient: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_gradient", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
         preshotFx_gradient.x = (this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0 * 0.5;
@@ -1104,8 +1104,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         preshotFx_gradient.scaleX = this.dir * inf.radius * 24.0 / preshotFx_gradient.t.width;
         preshotFx_gradient.scaleY = gradientHei / preshotFx_gradient.t.height;
         var preshotFx_gradientBorderR: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_gradientBorder", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
-        var tHeight: Int = preshotFx_gradient.t.height;
-        preshotFx_gradientBorderR.scaleX = preshotFx_gradientBorderR.scaleY = gradientHei / tHeight;
+        preshotFx_gradientBorderR.scaleX = preshotFx_gradientBorderR.scaleY = gradientHei / preshotFx_gradient.t.height;
         var var218: Float = preshotFx_gradient.t.width * preshotFx_gradient.scaleX * 0.5;
         var var225: Float = preshotFx_gradientBorderR.t.width * preshotFx_gradientBorderR.scaleX * 0.6;
         preshotFx_gradientBorderR.x = preshotFx_gradient.x + (var218 < 0.0 ? -var218 : var218) + (var225 < 0.0 ? -var225 : var225);

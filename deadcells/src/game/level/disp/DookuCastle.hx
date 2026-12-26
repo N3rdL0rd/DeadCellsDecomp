@@ -136,127 +136,130 @@ class DookuCastle extends BiomeDisp {
         super.postUpdate();
         var vp: Viewport = this.level.viewport;
         for (e in this.customParallaxElements) {
-            if (!(e.speedX < 1.0) && !(e.speedY < 1.0)) {
-                continue;
+            if (e.speedX < 1.0 || e.speedY < 1.0) {
+                var ePosX: Int;
+                ePosX = e.posX;
+                var eSprite: HSprite;
+                eSprite = e.sprite;
+                var var23: h2d.col.IPoint;
+                if (!eSprite.destroyed && eSprite.lib != null && eSprite.groupName != null && eSprite.frameData != null) {
+                    var frameData2: FrameData;
+                    frameData2 = eSprite.frameData;
+                    eSprite.rawTile.setPosition(frameData2.x, frameData2.y);
+                    eSprite.rawTile.setSize(frameData2.wid, frameData2.hei);
+                    var realX2: Float;
+                    realX2 = frameData2.realX;
+                    var realY2: Float;
+                    realY2 = frameData2.realY;
+                    var realWid2: Float;
+                    realWid2 = frameData2.realWid;
+                    var realHei2: Float;
+                    realHei2 = frameData2.realHei;
+                    var23 = new h2d.col.IPoint();
+                    var pivot: libs.heaps.slib.SpritePivot;
+                    pivot = eSprite.pivot;
+                    if (!pivot.isUndefined && !pivot.usingFactor) {
+                        var23.x = -Std.int(eSprite.pivot.coordX + realX2);
+                        var23.y = -Std.int(eSprite.pivot.coordY + realY2);
+                    } else {
+                        var pivot2: libs.heaps.slib.SpritePivot;
+                        pivot2 = eSprite.pivot;
+                        if (!pivot2.isUndefined && pivot2.usingFactor) {
+                            var23.x = -Std.int(realWid2 * eSprite.pivot.centerFactorX + realX2);
+                            var23.y = -Std.int(realHei2 * eSprite.pivot.centerFactorY + realY2);
+                        }
+                    }
+                } else {
+                    var rawTileWidth: Float;
+                    rawTileWidth = eSprite.rawTile.width;
+                    var rawTileHeight: Float;
+                    rawTileHeight = eSprite.rawTile.height;
+                    var23 = new h2d.col.IPoint();
+                    var pivot: libs.heaps.slib.SpritePivot;
+                    pivot = eSprite.pivot;
+                    if (!pivot.isUndefined && !pivot.usingFactor) {
+                        var23.x = -Std.int(eSprite.pivot.coordX);
+                        var23.y = -Std.int(eSprite.pivot.coordY);
+                    } else {
+                        var pivot2: libs.heaps.slib.SpritePivot;
+                        pivot2 = eSprite.pivot;
+                        if (!pivot2.isUndefined && pivot2.usingFactor) {
+                            var23.x = -Std.int(rawTileWidth * eSprite.pivot.centerFactorX);
+                            var23.y = -Std.int(rawTileHeight * eSprite.pivot.centerFactorY);
+                        }
+                    }
+                }
+                eSprite.rawTile.dx = var23.x;
+                eSprite.rawTile.dy = var23.y;
+                var xmid: Float;
+                xmid = ePosX + eSprite.rawTile.width * 0.5;
+                var ePosY: Int;
+                ePosY = e.posY;
+                var eSprite2: HSprite;
+                eSprite2 = e.sprite;
+                var var132: h2d.col.IPoint;
+                if (!eSprite2.destroyed && eSprite2.lib != null && eSprite2.groupName != null && eSprite2.frameData != null) {
+                    var frameData3: FrameData;
+                    frameData3 = eSprite2.frameData;
+                    eSprite2.rawTile.setPosition(frameData3.x, frameData3.y);
+                    eSprite2.rawTile.setSize(frameData3.wid, frameData3.hei);
+                    var realX3: Float;
+                    realX3 = frameData3.realX;
+                    var realY3: Float;
+                    realY3 = frameData3.realY;
+                    var realWid3: Float;
+                    realWid3 = frameData3.realWid;
+                    var realHei3: Float;
+                    realHei3 = frameData3.realHei;
+                    var132 = new h2d.col.IPoint();
+                    var pivot3: libs.heaps.slib.SpritePivot;
+                    pivot3 = eSprite2.pivot;
+                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                        var132.x = -Std.int(eSprite2.pivot.coordX + realX3);
+                        var132.y = -Std.int(eSprite2.pivot.coordY + realY3);
+                    } else {
+                        var pivot4: libs.heaps.slib.SpritePivot;
+                        pivot4 = eSprite2.pivot;
+                        if (!pivot4.isUndefined && pivot4.usingFactor) {
+                            var132.x = -Std.int(realWid3 * eSprite2.pivot.centerFactorX + realX3);
+                            var132.y = -Std.int(realHei3 * eSprite2.pivot.centerFactorY + realY3);
+                        }
+                    }
+                } else {
+                    var rawTileWidth2: Float;
+                    rawTileWidth2 = eSprite2.rawTile.width;
+                    var rawTileHeight2: Float;
+                    rawTileHeight2 = eSprite2.rawTile.height;
+                    var132 = new h2d.col.IPoint();
+                    var pivot3: libs.heaps.slib.SpritePivot;
+                    pivot3 = eSprite2.pivot;
+                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                        var132.x = -Std.int(eSprite2.pivot.coordX);
+                        var132.y = -Std.int(eSprite2.pivot.coordY);
+                    } else {
+                        var pivot4: libs.heaps.slib.SpritePivot;
+                        pivot4 = eSprite2.pivot;
+                        if (!pivot4.isUndefined && pivot4.usingFactor) {
+                            var132.x = -Std.int(rawTileWidth2 * eSprite2.pivot.centerFactorX);
+                            var132.y = -Std.int(rawTileHeight2 * eSprite2.pivot.centerFactorY);
+                        }
+                    }
+                }
+                eSprite2.rawTile.dx = var132.x;
+                eSprite2.rawTile.dy = var132.y;
+                var ymid: Float;
+                ymid = ePosY + eSprite2.rawTile.height * 0.5;
+                var dx: Float;
+                dx = (vp.x - xmid) * (1.0 - e.speedX);
+                var dy: Float;
+                dy = (vp.y - ymid) * (1.0 - e.speedY);
+                var eSprite3: HSprite;
+                eSprite3 = e.sprite;
+                eSprite3.posChanged = true;
+                eSprite3.x = e.posX + dx;
+                eSprite3.posChanged = true;
+                eSprite3.y = e.posY + dy;
             }
-            var ePosX: Int;
-            ePosX = e.posX;
-            var eSprite: HSprite;
-            eSprite = e.sprite;
-            var var23: h2d.col.IPoint;
-            if (!eSprite.destroyed && eSprite.lib != null && eSprite.groupName != null && eSprite.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = eSprite.frameData;
-                eSprite.rawTile.setPosition(frameData2.x, frameData2.y);
-                eSprite.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var23 = new h2d.col.IPoint();
-                if (!eSprite.pivot.isUndefined && !eSprite.pivot.usingFactor) {
-                    var23.x = -Std.int(eSprite.pivot.coordX + realX2);
-                    var23.y = -Std.int(eSprite.pivot.coordY + realY2);
-                } else {
-                    if (!eSprite.pivot.isUndefined && eSprite.pivot.usingFactor) {
-                        var23.x = -Std.int(realWid2 * eSprite.pivot.centerFactorX + realX2);
-                        var23.y = -Std.int(realHei2 * eSprite.pivot.centerFactorY + realY2);
-                    }
-                }
-            } else {
-                var rawTileWidth: Float;
-                rawTileWidth = eSprite.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = eSprite.rawTile.height;
-                var23 = new h2d.col.IPoint();
-                if (!eSprite.pivot.isUndefined && !eSprite.pivot.usingFactor) {
-                    var23.x = -Std.int(eSprite.pivot.coordX);
-                    var23.y = -Std.int(eSprite.pivot.coordY);
-                } else {
-                    if (!eSprite.pivot.isUndefined && eSprite.pivot.usingFactor) {
-                        var23.x = -Std.int(rawTileWidth * eSprite.pivot.centerFactorX);
-                        var23.y = -Std.int(rawTileHeight * eSprite.pivot.centerFactorY);
-                    }
-                }
-            }
-            var rawTile2: h2d.Tile;
-            rawTile2 = eSprite.rawTile;
-            var dx: Float;
-            eSprite.rawTile.dx = var23.x;
-            var rawTile3: h2d.Tile;
-            rawTile3 = eSprite.rawTile;
-            var dy: Float;
-            eSprite.rawTile.dy = var23.y;
-            var rawTile4: h2d.Tile;
-            rawTile4 = eSprite.rawTile;
-            var xmid: Float;
-            xmid = ePosX + eSprite.rawTile.width * 0.5;
-            var ePosY: Int;
-            ePosY = e.posY;
-            var eSprite2: HSprite;
-            eSprite2 = e.sprite;
-            var var132: h2d.col.IPoint;
-            if (!eSprite2.destroyed && eSprite2.lib != null && eSprite2.groupName != null && eSprite2.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = eSprite2.frameData;
-                eSprite2.rawTile.setPosition(frameData3.x, frameData3.y);
-                eSprite2.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
-                var132 = new h2d.col.IPoint();
-                if (!eSprite2.pivot.isUndefined && !eSprite2.pivot.usingFactor) {
-                    var132.x = -Std.int(eSprite2.pivot.coordX + realX3);
-                    var132.y = -Std.int(eSprite2.pivot.coordY + realY3);
-                } else {
-                    if (!eSprite2.pivot.isUndefined && eSprite2.pivot.usingFactor) {
-                        var132.x = -Std.int(realWid3 * eSprite2.pivot.centerFactorX + realX3);
-                        var132.y = -Std.int(realHei3 * eSprite2.pivot.centerFactorY + realY3);
-                    }
-                }
-            } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = eSprite2.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = eSprite2.rawTile.height;
-                var132 = new h2d.col.IPoint();
-                if (!eSprite2.pivot.isUndefined && !eSprite2.pivot.usingFactor) {
-                    var132.x = -Std.int(eSprite2.pivot.coordX);
-                    var132.y = -Std.int(eSprite2.pivot.coordY);
-                } else {
-                    if (!eSprite2.pivot.isUndefined && eSprite2.pivot.usingFactor) {
-                        var132.x = -Std.int(rawTileWidth2 * eSprite2.pivot.centerFactorX);
-                        var132.y = -Std.int(rawTileHeight2 * eSprite2.pivot.centerFactorY);
-                    }
-                }
-            }
-            var rawTile5: h2d.Tile;
-            rawTile5 = eSprite2.rawTile;
-            eSprite2.rawTile.dx = var132.x;
-            var rawTile6: h2d.Tile;
-            rawTile6 = eSprite2.rawTile;
-            eSprite2.rawTile.dy = var132.y;
-            var rawTile7: h2d.Tile;
-            rawTile7 = eSprite2.rawTile;
-            var ymid: Float;
-            ymid = ePosY + eSprite2.rawTile.height * 0.5;
-            dx = (vp.x - xmid) * (1.0 - e.speedX);
-            dy = (vp.y - ymid) * (1.0 - e.speedY);
-            var eSprite3: HSprite;
-            eSprite3 = e.sprite;
-            eSprite3.posChanged = true;
-            eSprite3.x = e.posX + dx;
-            eSprite3.posChanged = true;
-            eSprite3.y = e.posY + dy;
         }
     }
 

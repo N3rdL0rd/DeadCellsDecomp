@@ -85,7 +85,7 @@ class LevelTransition extends GameCinematic {
             pr.Game.ME.loadMainLevel(this, this.mainId, true, pr.Game.ME.curLevel.map.seed);
         } else {
             if (this.mainId != null) {
-                pr.Game.ME.loadMainLevel(this, this.mainId, false, null);
+                pr.Game.ME.loadMainLevel(this, this.mainId, (null : Null<Bool>), null);
             } else {
                 pr.Game.ME.activateSubLevel(this.map, this.linkId, true, this.playAfterZDoorCine);
             }

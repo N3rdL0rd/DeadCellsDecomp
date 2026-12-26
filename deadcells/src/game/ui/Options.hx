@@ -384,49 +384,48 @@ class Options extends OptionsBase {
     }
 
     public function showGP(): Void {
-        var var24: (Void -> Void);
-        var var179: (Void -> Void);
-        var var198: (Void -> Void);
         var localBG: h2d.Graphics = super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "GAMEPLAY", null));
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Rester appuyé pour attaquer", null), GetText.inlineL113(Lang.t, "Restez appuyé sur le bouton d'attaque pour enchaîner les coups de l'arme.", null), __anon_37152, Main.ME.options.holdToAttack, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_HOLD_TO_JUMP || XBox terminology", null), GetText.inlineL113(Lang.t, "U34_HOLD_TO_JUMP_DESC", null), __anon_37153, Main.ME.options.holdToJump, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_PRESS_TOGGLE_SHIELD", null), GetText.inlineL113(Lang.t, "U29_PRESS_TOGGLE_SHIELD_DESC || XBox terminology", null), __anon_37154, Main.ME.options.pressToggleShield, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Rester appuyé pour rouler", null), GetText.inlineL113(Lang.t, "Restez appuyé sur le bouton pour enchaîner les roulades.", null), __anon_37155, Main.ME.options.holdToDodge, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Roulade intelligente", null), GetText.inlineL113(Lang.t, "Interrompt la roulade si elle vous fait tomber d'une plate-forme sur une longue distance.", null), __anon_37156, Main.ME.options.stopDodgeOnCliff, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Rester appuyé pour attaquer", null), GetText.inlineL113(Lang.t, "Restez appuyé sur le bouton d'attaque pour enchaîner les coups de l'arme.", null), function(): Bool {
+        return Main.ME.options.holdToAttack = !Main.ME.options.holdToAttack;
+    }, Main.ME.options.holdToAttack, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_HOLD_TO_JUMP || XBox terminology", null), GetText.inlineL113(Lang.t, "U34_HOLD_TO_JUMP_DESC", null), function(): Bool {
+        return Main.ME.options.holdToJump = !Main.ME.options.holdToJump;
+    }, Main.ME.options.holdToJump, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_PRESS_TOGGLE_SHIELD", null), GetText.inlineL113(Lang.t, "U29_PRESS_TOGGLE_SHIELD_DESC || XBox terminology", null), function(): Bool {
+        return Main.ME.options.pressToggleShield = !Main.ME.options.pressToggleShield;
+    }, Main.ME.options.pressToggleShield, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Rester appuyé pour rouler", null), GetText.inlineL113(Lang.t, "Restez appuyé sur le bouton pour enchaîner les roulades.", null), function(): Bool {
+        return Main.ME.options.holdToDodge = !Main.ME.options.holdToDodge;
+    }, Main.ME.options.holdToDodge, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Roulade intelligente", null), GetText.inlineL113(Lang.t, "Interrompt la roulade si elle vous fait tomber d'une plate-forme sur une longue distance.", null), function(): Bool {
+        return Main.ME.options.stopDodgeOnCliff = !Main.ME.options.stopDodgeOnCliff;
+    }, Main.ME.options.stopDodgeOnCliff, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_GAMEPLAY_SEPARATOR_TIMER", null), this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            var var155: String = GetText.inlineL113(Lang.t, "Timer par défaut", null);
-            var var160: String = GetText.inlineL113(Lang.t, "Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.", null);
-            if (__anon_37157 == null) {
-                var24 = null;
-            } else {
-                var24 = __anon_37157;
+            super.addRadioWidget(GetText.inlineL113(Lang.t, "Timer par défaut", null), GetText.inlineL113(Lang.t, "Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.", null), function(): Bool {
+            if (Main.ME.options.timerPermanent != 0) {
+                Main.ME.options.timerPermanent = 0;
             }
-            super.addRadioWidget(var155, var160, var24, Main.ME.options.timerPermanent == 0, this.scrollerFlow);
-            var var172: String = GetText.inlineL113(Lang.t, "Timer semi-permanent", null);
-            var var177: String = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales.", null);
-            if (__anon_37158 == null) {
-                var179 = null;
-            } else {
-                var179 = __anon_37158;
+            return Main.ME.options.timerPermanent == 0;
+        }, Main.ME.options.timerPermanent == 0, this.scrollerFlow);
+            super.addRadioWidget(GetText.inlineL113(Lang.t, "Timer semi-permanent", null), GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales.", null), function(): Bool {
+            if (Main.ME.options.timerPermanent != 1) {
+                Main.ME.options.timerPermanent = 1;
             }
-            super.addRadioWidget(var172, var177, var179, Main.ME.options.timerPermanent == 1, this.scrollerFlow);
-            var var191: String = GetText.inlineL113(Lang.t, "Timer permanent", null);
-            var var196: String = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.", null);
-            if (__anon_37159 == null) {
-                var198 = null;
-            } else {
-                var198 = __anon_37159;
+            return Main.ME.options.timerPermanent == 1;
+        }, Main.ME.options.timerPermanent == 1, this.scrollerFlow);
+            super.addRadioWidget(GetText.inlineL113(Lang.t, "Timer permanent", null), GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.", null), function(): Bool {
+            if (Main.ME.options.timerPermanent != 2) {
+                Main.ME.options.timerPermanent = 2;
             }
-            super.addRadioWidget(var191, var196, var198, Main.ME.options.timerPermanent == 2, this.scrollerFlow);
+            return Main.ME.options.timerPermanent == 2;
+        }, Main.ME.options.timerPermanent == 2, this.scrollerFlow);
         }
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U34_SPEEDRUN_PANEL", null), null, function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsSpeedrunPanel: Bool = Main.ME.options.speedrunPanel;
-        options2.speedrunPanel = !optionsSpeedrunPanel;
+        Main.ME.options.speedrunPanel = !Main.ME.options.speedrunPanel;
         if (HUD.ME != null) {
             HUD.ME.initSpeedrunPanel();
         }
@@ -442,33 +441,71 @@ class Options extends OptionsBase {
         return Main.ME.options.speedrunMode;
     }, Main.ME.options.speedrunMode, this.scrollerFlow);
         if (Main.ME.options.speedrunPanel && Main.ME.user != null && Main.ME.user.userStats != null && Main.ME.user.userStats.speedrunData != null && Main.ME.user.userStats.speedrunData.bestTimePerLevel.length > 0) {
-            super.addSimpleWidget(GetText.inlineL113(Lang.t, "U34_SPEEDRUN_PANEL_RESET", null), null, () -> new Confirmation(this, GetText.inlineL113(Lang.t, "U34_SPEEDRUN_CONFIRM_PANEL_RESET", null), () -> Main.ME.user.userStats.speedrunData.reset(), __anon_37166, null, null, null), 5, this.scrollerFlow);
+            super.addSimpleWidget(GetText.inlineL113(Lang.t, "U34_SPEEDRUN_PANEL_RESET", null), null, function(): Void {
+            new Confirmation(this, GetText.inlineL113(Lang.t, "U34_SPEEDRUN_CONFIRM_PANEL_RESET", null), () -> Main.ME.user.userStats.speedrunData.reset(), function(): Void {
+            }, null, null, null);
+        }, 5, this.scrollerFlow);
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_GAMEPLAY_SEPARATOR_FEEEDBACK", null), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Tutorial contrôles", null), GetText.inlineL113(Lang.t, "Affiche les explications des contrôles en début de partie.", null), __anon_37167, Main.ME.options.controlTuto, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Roulade prête", null), GetText.inlineL113(Lang.t, "Léger feedback indiquant que la compétence d'esquive est prête.", null), __anon_37168, Main.ME.options.showDodgeCd, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Annonce d'attaques", null), GetText.inlineL113(Lang.t, "Affiche un \"{!@CC}\" lorsqu'un ennemi va attaquer.", null), __anon_37169, Main.ME.options.enemyAnnounce, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Désactiver les annonces d'attaques hors écran", null), GetText.inlineL113(Lang.t, "Cache le \"{!@CC}\" lorsqu'un ennemi va attaquer depuis l'extérieur de l'écran.", null), __anon_37170, Main.ME.options.offScreenAnnounceOff, this.scrollerFlow);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ATTACK_ANNOUNCE_SCALE", null), (v) -> Main.ME.options.attackAnnounceScale = v, Main.ME.options.attackAnnounceScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Tutorial contrôles", null), GetText.inlineL113(Lang.t, "Affiche les explications des contrôles en début de partie.", null), function(): Bool {
+        return Main.ME.options.controlTuto = !Main.ME.options.controlTuto;
+    }, Main.ME.options.controlTuto, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Roulade prête", null), GetText.inlineL113(Lang.t, "Léger feedback indiquant que la compétence d'esquive est prête.", null), function(): Bool {
+        return Main.ME.options.showDodgeCd = !Main.ME.options.showDodgeCd;
+    }, Main.ME.options.showDodgeCd, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Annonce d'attaques", null), GetText.inlineL113(Lang.t, "Affiche un \"{!@CC}\" lorsqu'un ennemi va attaquer.", null), function(): Bool {
+        return Main.ME.options.enemyAnnounce = !Main.ME.options.enemyAnnounce;
+    }, Main.ME.options.enemyAnnounce, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Désactiver les annonces d'attaques hors écran", null), GetText.inlineL113(Lang.t, "Cache le \"{!@CC}\" lorsqu'un ennemi va attaquer depuis l'extérieur de l'écran.", null), function(): Bool {
+        return Main.ME.options.offScreenAnnounceOff = !Main.ME.options.offScreenAnnounceOff;
+    }, Main.ME.options.offScreenAnnounceOff, this.scrollerFlow);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ATTACK_ANNOUNCE_SCALE", null), function(v: Float): Void {
+        Main.ME.options.attackAnnounceScale = v;
+    }, Main.ME.options.attackAnnounceScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_GAMEPLAY_SEPARATOR_MISC", null), this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_DISABLE_LORE_ROOMS", null), GetText.inlineL113(Lang.t, "Les salles de narration optionnelles ne seront plus générées dans les niveaux.", null), __anon_37172, Main.ME.options.disableLoreRooms, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_DISABLE_LORE_ROOMS", null), GetText.inlineL113(Lang.t, "Les salles de narration optionnelles ne seront plus générées dans les niveaux.", null), function(): Bool {
+            return Main.ME.options.disableLoreRooms = !Main.ME.options.disableLoreRooms;
+        }, Main.ME.options.disableLoreRooms, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "Passer les cinématiques", null), GetText.inlineL113(Lang.t, "Passe automatiquement les cinématiques.", null), __anon_37173, Main.ME.options.skipCinematics, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "Passer les cinématiques", null), GetText.inlineL113(Lang.t, "Passe automatiquement les cinématiques.", null), function(): Bool {
+            return Main.ME.options.skipCinematics = !Main.ME.options.skipCinematics;
+        }, Main.ME.options.skipCinematics, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "Disable Gameplay Slow Motion", null), null, __anon_37174, Main.ME.options.disableSlowMo, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "Disable Gameplay Slow Motion", null), null, function(): Bool {
+            return Main.ME.options.disableSlowMo = !Main.ME.options.disableSlowMo;
+        }, Main.ME.options.disableSlowMo, this.scrollerFlow);
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_GAMEPLAY_SEPARATOR_STEAM", null), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer la synchronisation Steam Cloud", null), GetText.inlineL113(Lang.t, "Il est conseillé de désactiver cette fonctionnalité si vous souhaitez jouer hors-ligne.", null), __anon_37175, Cloud.isEnabledForApp(), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer l'interface des mods", null), GetText.inlineL113(Lang.t, "Permet d'afficher une page supplémentaire pour toute nouvelle partie afin d'activer ou désactiver des mods.", null), __anon_37180, Main.ME.options.showModsUI, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer la synchronisation Steam Cloud", null), GetText.inlineL113(Lang.t, "Il est conseillé de désactiver cette fonctionnalité si vous souhaitez jouer hors-ligne.", null), function(): Bool {
+        Cloud.enable(!Cloud.isEnabledForApp());
+        tool.File.saveSteamCloudStatus();
+        if (tool.File.canTransfer()) {
+            if (Cloud.isEnabledForApp()) {
+                new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), function(): Void {
+                    tool.File.transferLocalToCloud();
+                }, function(): Void {
+                }, null, null, null);
+            } else {
+                new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes Steam Cloud sur votre ordinateur ?\nAttention, si vous aviez déjà des sauvegarde locales, elles seront définitivement perdues !", null), function(): Void {
+                    tool.File.transferCloudToLocal();
+                }, function(): Void {
+                }, null, null, null);
+            }
+        }
+        return Cloud.isEnabledForApp();
+    }, Cloud.isEnabledForApp(), this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer l'interface des mods", null), GetText.inlineL113(Lang.t, "Permet d'afficher une page supplémentaire pour toute nouvelle partie afin d'activer ou désactiver des mods.", null), function(): Bool {
+        return Main.ME.options.showModsUI = !Main.ME.options.showModsUI;
+    }, Main.ME.options.showModsUI, this.scrollerFlow);
         super.updateScroller();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(localBG.set_visible(this.scrollerFlow.get_outerHeight() > this.cbmpScroller.height)));
     }

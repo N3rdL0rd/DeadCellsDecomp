@@ -313,7 +313,7 @@ class AlucardShield extends tool.weap.BaseShield {
         if (this.owner.inventory.getBackpackWeapon() == this.item) {
             return;
         }
-        if ((super.get_cycle() == 0 || super.get_cycle() == 3) && this.parriedSomething && 0.0 < super.get_curSkill().chargeF && this.owner.weaponsManager.hasButtonPressedForWeapon(this)) {
+        if ((super.get_cycle() == 0 || super.get_cycle() == 3) && this.parriedSomething && super.get_curSkill().chargeF > 0.0 && this.owner.weaponsManager.hasButtonPressedForWeapon(this)) {
             var curSkill2: tool.Weapon.WeaponSkill = super.get_curSkill();
             if (curSkill2.chargeF > 0.0) {
                 var var44: Float;
@@ -321,8 +321,7 @@ class AlucardShield extends tool.weap.BaseShield {
                 curSkill2.chargeF = (var44 > 1.0 ? var44 : 1.0);
             }
             var curSkill3: tool.Weapon.WeaponSkill = super.get_curSkill();
-            var var50: Float = (curSkill3.chargeF > 0.0 ? curSkill3.framesToSec(curSkill3.chargeF) : 0.0);
-            this.parryForS(var50);
+            this.parryForS(curSkill3.chargeF > 0.0 ? curSkill3.framesToSec(curSkill3.chargeF) : 0.0);
             var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
             var animId: String = (super.get_cycle() < 3 && hasAlucardSword ? super.get_curSkillInf().props.altAnim : super.get_curSkillInf().animId);
             var play2: AnimManager = this.owner.spr.get_anim().play(animId, null, null);
@@ -333,10 +332,7 @@ class AlucardShield extends tool.weap.BaseShield {
             if (!play2.destroyed && play2.stack.length > 0) {
                 var var32: AnimInstance;
                 var32 = play2.stack[play2.stack.length - 1];
-                var var68: Float;
-                var68 = animLength;
-                var var71: Float = (curSkill.chargeF > 0.0 ? curSkill.chargeF : 0.0);
-                var32.speed = var68 / (var71 * 0.5);
+                var32.speed = animLength / ((curSkill.chargeF > 0.0 ? curSkill.chargeF : 0.0) * 0.5);
             }
         }
     }

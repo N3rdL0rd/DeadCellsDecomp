@@ -76,12 +76,12 @@ class EntranceTeleporter extends en.Interactive {
         }
         var tr2: Room = tr.getZParent();
         var m2: Marker = tr2.getMarker("ZDoor", null, false);
-        if (tr2 != null && m2 != null) {
-            var destMap: LevelMap = tr.zLinks[0].map;
-            var var44: { var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; } = tr.zLinks[0];
-            new cine.EntranceTeleportation(by, this, new tool.CPoint(tr2.x + m2.cx + (m2.width >> 1), tr2.y + m2.cy + m2.height - 1), destMap, var44.id);
-        } else {
+        if (tr2 == null || m2 == null) {
             new cine.EntranceTeleportation(by, this, new tool.CPoint(tr.x + m.cx + (m.width >> 1), tr.y + m.cy + m.height - 1), null, null);
+        } else {
+            var destMap: LevelMap = tr.zLinks[0].map;
+            var linkId: Int = tr.zLinks[0].id;
+            new cine.EntranceTeleportation(by, this, new tool.CPoint(tr2.x + m2.cx + (m2.width >> 1), tr2.y + m2.cy + m2.height - 1), destMap, linkId);
         }
     }
 

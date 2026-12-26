@@ -259,7 +259,7 @@ class EndScoreMode extends Process {
 
     public function growTotalScore(scoreAdded: Int): Void {
         var nt: Int = this.totalScore + scoreAdded;
-        var tween = this.tw.create_(() -> this.totalScore, value -> this.totalScore = cast(value, Int), null, nt, null, 200.0);
+        var tween = this.tw.create_(function(): Dynamic { return this.totalScore; }, function(_setV: Dynamic): Void { this.totalScore = cast(_setV, Int); }, null, nt, null, 200);
         tween.onUpdate = function(): Void {
             this.stepTotal.v.set_text(Lang.t.untranslated(this.totalScore));
         };

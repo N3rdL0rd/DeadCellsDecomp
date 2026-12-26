@@ -422,42 +422,21 @@ class PurpleBridge extends en.Interactive {
     }
 
     public function setBridgeCollisions(): Void {
-        var gapLength2: Int = this.gapLength;
-        for (i in 0...gapLength2) {
+        for (i in 0...this.gapLength) {
             var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
-            var cx2: Int;
-            cx2 = this.cx;
-            var var14: Int;
-            var14 = this.cy - i;
-            var var10: ColType;
-            if (this.isBridgeUp) {
-                var10 = ColType.Invisible;
-            } else {
-                var10 = ColType.Empty;
-            }
-            var6.setCell(cx2, var14, var10);
+            var6.setCell(this.cx, this.cy - i, this.isBridgeUp ? ColType.Invisible : ColType.Empty);
             var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
                 var16 = this._level.map;
             }
-            var var22: Int;
-            var22 = this.cx + (i + 1) * this.dir;
-            var var25: Int;
-            var25 = this.cy + 1;
-            var var27: ColType;
-            if (this.isBridgeUp) {
-                var27 = ColType.Empty;
-            } else {
-                var27 = ColType.Invisible;
-            }
-            var16.setCell(var22, var25, var27);
+            var16.setCell(this.cx + (i + 1) * this.dir, this.cy + 1, this.isBridgeUp ? ColType.Empty : ColType.Invisible);
         }
         this._level.needReparsePlatforms(new tool.CPoint(this.cx + this.gapLength * this.dir, this.cy));
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));

@@ -246,7 +246,7 @@ class Fisherfish extends en.inter.Npc {
                 var x = (this.cx + this.xr) * 24.0;
                 (h.cx + h.xr) * 24.0 < x ? -1 : 1;
             };
-            this.setHeadFlip(facing != this.dir && Math.abs(h.cx - this.cx) >= 2.0);
+            this.setHeadFlip(facing != this.dir && { var dx:Float = h.cx - this.cx; (dx < 0 ? -dx : dx) >= 2.0; });
         }
     }
 

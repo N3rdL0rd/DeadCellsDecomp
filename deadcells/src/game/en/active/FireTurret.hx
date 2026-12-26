@@ -777,7 +777,7 @@ class FireTurret extends en.active.Turret {
         while (true) {
             var var5: Float = this.cx - this.rightMax;
             var var36: Bool;
-            if ((this.rangeCase : Float) >= (var5 < 0.0 ? -var5 : var5)) {
+            if ((var5 < 0.0 ? -var5 : var5) <= (this.rangeCase : Float)) {
                 var var8: LevelMap;
                 if (this._level == null) {
                     var8 = null;
@@ -786,7 +786,7 @@ class FireTurret extends en.active.Turret {
                 }
                 var var23: Int = this.rightMax + 1;
                 var cy2: Int = this.cy;
-                var36 = !(var8.hasColl(var23, cy2));
+                var36 = !var8.hasColl(var23, cy2);
             } else {
                 var36 = false;
             }
@@ -799,7 +799,7 @@ class FireTurret extends en.active.Turret {
         while (true) {
             var var44: Float = this.cx - this.leftMax;
             var var73: Bool;
-            if ((this.rangeCase : Float) >= (var44 < 0.0 ? -var44 : var44)) {
+            if ((var44 < 0.0 ? -var44 : var44) <= (this.rangeCase : Float)) {
                 var var50: LevelMap;
                 if (this._level == null) {
                     var50 = null;
@@ -808,7 +808,7 @@ class FireTurret extends en.active.Turret {
                 }
                 var var54: Int = this.leftMax - 1;
                 var cy3: Int = this.cy;
-                var73 = !(var50.hasColl(var54, cy3));
+                var73 = !var50.hasColl(var54, cy3);
             } else {
                 var73 = false;
             }

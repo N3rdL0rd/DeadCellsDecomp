@@ -2852,13 +2852,14 @@ class Cliff extends DynamicBiomeDisp {
         }
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (spriteName == null || 0 < 0 || !levelSlib.groups.exists(spriteName) || (levelSlib.groups.get(spriteName) : LibGroup).frames.length <= 0) {
+        var zero: Int = 0;
+        if (spriteName == null || zero < 0 || !levelSlib.groups.exists(spriteName) || (levelSlib.groups.get(spriteName) : LibGroup).frames.length <= zero) {
             throw "Unknown group " + spriteName;
         }
         var var64: LibGroup = (spriteName == null ? levelSlib.currentGroup : levelSlib.groups.get(spriteName));
         var idFrame: Int = (rngRandom == null ? Std.random : rngRandom)(var64.frames.length);
         var opaqueTile: h2d.Tile = this.level.slib.getTile(spriteName, idFrame, pivotX, pivotY, flipMode);
-        var alphaTile: h2d.Tile;
+        var alphaTile: h2d.Tile = null;
         var levelSlib2: SpriteLib = this.level.slib;
         var var72: String = spriteName + "_alpha";
         var var34: LibGroup = (var72 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var72));
@@ -2866,7 +2867,7 @@ class Cliff extends DynamicBiomeDisp {
         if (var41 != null) {
             alphaTile = this.level.slib.getTile(spriteName + "_alpha", idFrame, pivotX, pivotY, flipMode);
         }
-        var addTile: h2d.Tile;
+        var addTile: h2d.Tile = null;
         var levelSlib3: SpriteLib = this.level.slib;
         var var83: String = spriteName + "_add";
         var var42: LibGroup = (var83 == null ? levelSlib3.currentGroup : levelSlib3.groups.get(var83));
@@ -2874,7 +2875,17 @@ class Cliff extends DynamicBiomeDisp {
         if (var86 != null) {
             addTile = this.level.slib.getTile(spriteName + "_add", idFrame, pivotX, pivotY, flipMode);
         }
-        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_32819(pixelPosX, pixelPosY, groupAlpha, groupAdd, onBounds, alphaTile, addTile, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null);
+        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void {
+            if (alphaTile != null) {
+                addPixelTile(groupAlpha, alphaTile, pixelPosX, pixelPosY, null, null, null, null, null, null);
+            }
+            if (addTile != null) {
+                addPixelTile(groupAdd, addTile, pixelPosX, pixelPosY, null, null, null, null, null, null);
+            }
+            if (onBounds != null) {
+                onBounds(__a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7);
+            }
+        }, null, null);
     }
 
     public function addWater(): Void {

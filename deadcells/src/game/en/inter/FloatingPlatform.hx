@@ -866,6 +866,7 @@ class FloatingPlatform extends en.Interactive {
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         var var13: Array<Entity>;
+        var var54: Array<Entity>;
         var e0: Entity;
         var var27: String;
         super.unserialize(__ctx);
@@ -878,10 +879,12 @@ class FloatingPlatform extends en.Interactive {
             __ctx.inPos += 4;
         }
         if (var44 == 0) {
-            var13 = null;
+            var54 = null;
+            var13 = var54;
         } else {
-            var var52: Int = var44 - 1;
-            var var54: Array<Entity> = ([] : Array<Entity>);
+            var var52: Int = var44;
+            var52--;
+            var54 = ([] : Array<Entity>);
             if (var52 > 0) {
                 var54[var52 - 1] = cast null;
             }
@@ -927,11 +930,13 @@ class FloatingPlatform extends en.Interactive {
             var129 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var130: Int = var129;
         if (var129 == 0) {
             var27 = null;
         } else {
-            var27 = __ctx.input.getString(__ctx.inPos, var129 - 1, null);
-            __ctx.inPos += var129 - 1;
+            var130--;
+            var27 = __ctx.input.getString(__ctx.inPos, var130, null);
+            __ctx.inPos += var130;
         }
         this.customId = var27;
     }

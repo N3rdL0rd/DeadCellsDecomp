@@ -88,7 +88,7 @@ class TopClockTower extends BiomeDisp {
                         var var109: Int;
                         var109 = ceil - 1;
                         var var28: Bool;
-                        if (var107 >= 0 && var107 < lmap2.wid && ceil - 1 >= 0 && ceil - 1 < lmap2.hei) {
+                        if (var107 >= 0 && var107 < lmap2.wid && var109 >= 0 && var109 < lmap2.hei) {
                             if (var107 >= 0 && var107 < lmap2.wid && var109 >= 0 && var109 < lmap2.hei) {
                                 if (lmap2.collisions[var107 + var109 * lmap2.wid] & 8 != 0) {
                                     if (lmap2.hasColl(var107, var109 + 1)) {
@@ -128,7 +128,7 @@ class TopClockTower extends BiomeDisp {
                         var var194: Int;
                         var194 = ceil - 1;
                         var var251: Bool;
-                        if (var192 >= 0 && var192 < lmap5.wid && ceil - 1 >= 0 && ceil - 1 < lmap5.hei) {
+                        if (var192 >= 0 && var192 < lmap5.wid && var194 >= 0 && var194 < lmap5.hei) {
                             if (var192 >= 0 && var192 < lmap5.wid && var194 >= 0 && var194 < lmap5.hei) {
                                 if (lmap5.collisions[var192 + var194 * lmap5.wid] & 8 != 0) {
                                     if (lmap5.hasColl(var192, var194 + 1)) {
@@ -200,22 +200,17 @@ class TopClockTower extends BiomeDisp {
                     hbePivot2.usingFactor = true;
                     hbePivot2.isUndefined = false;
                     hbe.updateTile();
-                    var rng2: Rand;
-                    var var316: Int;
-                    var seed2: Float;
-                    var var320: Float;
-                    var var330: Int;
-                    var rng3: Rand;
-                    var var338: Int;
-                    var seed3: Float;
-                    var var343: Float;
-                    var var353: Int;
                     switch (id) {
                         case "engrenageBig":
                             startX += 2;
                             hbe.x = startX * 24;
                             startX += 2;
                         case "engrenageMedium":
+                            var rng2: Rand;
+                            var var316: Int;
+                            var seed2: Float;
+                            var var320: Float;
+                            var var330: Int;
                             rng2 = this.rng;
                             var316 = startX + (offsetX > 3 ? 3 : offsetX);
                             seed2 = rng2.seed;
@@ -226,6 +221,11 @@ class TopClockTower extends BiomeDisp {
                             hbe.x = (var316 + var330) * 24;
                             startX++;
                         case "engrenageSmall":
+                            var rng3: Rand;
+                            var var338: Int;
+                            var seed3: Float;
+                            var var343: Float;
+                            var var353: Int;
                             rng3 = this.rng;
                             var338 = startX + (offsetX > 3 ? 3 : offsetX);
                             seed3 = rng3.seed;
@@ -238,8 +238,8 @@ class TopClockTower extends BiomeDisp {
                     }
                     hbe.y = ceil * 24;
                     var rng4: Rand;
-                    rng4 = this.rng;
                     var var366: Float;
+                    rng4 = this.rng;
                     var366 = (rng4.seed * 16807.0) % 2147483647.0;
                     rng4.seed = var366;
                     this.gears.push({ hbe: hbe, delay: ((Std.int(var366) & 1073741823) : Int) % 10007 / 10007.0 });

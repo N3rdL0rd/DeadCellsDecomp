@@ -1079,31 +1079,29 @@ class Distillery extends BiomeDisp {
         var ymax: Int = py + phei;
         var chain: String = (broken ? "bottleBehindChain" : "bottleChain");
         var bottle: String = (broken ? "bottleBehind" : "bottle");
-        var level2: pr.Level = this.level;
+        var lvl: pr.Level = this.level;
+        var rng: Rand = this.rng;
+        var seed1: Float = (rng.seed * 16807.0) % 2147483647.0;
+        rng.seed = seed1;
+        var x: Float = px + (-12.0 + (((Std.int(seed1) & 1073741823) : Int) % 10007 / 10007.0) * 24.0);
+        var chainName: String = chain;
+        var botName: String = bottle;
         var rng2: Rand = this.rng;
-        var var37: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var37;
-        var var46: Float = px + (-12.0 + ((Std.int(var37) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
-        var var21: String = chain;
-        var var22: String = bottle;
-        var rng3: Rand = this.rng;
-        var var51: Float = (rng3.seed * 16807.0) % 2147483647.0;
-        rng3.seed = var51;
-        var var59: Float = ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0;
-        var flip: Bool = var59 >= 0.5;
-        if (bottle == null) {
-            var22 = "chainBot";
+        var seed2: Float = (rng2.seed * 16807.0) % 2147483647.0;
+        rng2.seed = seed2;
+        var flip: Bool = ((((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0) >= 0.5);
+        if (botName == null) {
+            botName = "chainBot";
         }
-        if (chain == null) {
-            var21 = "chainTile";
+        if (chainName == null) {
+            chainName = "chainTile";
         }
-        (new en.deco.SuspendedCage(level2, var46, ymax, var21, var22, flip, null)).init();
-        var lmap2: LevelMap = this.lmap;
-        var var66: Int = Math.floor(px / 24.0);
-        var var70: Int = Math.floor(ymax / 24.0);
-        var varrmw0: Int;
-        varrmw0 = lmap2.decoGrid[var66 + var70 * lmap2.wid];
-        lmap2.decoGrid[var66 + var70 * lmap2.wid] = varrmw0 | 262144;
+        (new en.deco.SuspendedCage(lvl, x, ymax, chainName, botName, flip, null)).init();
+        var lmap: LevelMap = this.lmap;
+        var cx: Int = Math.floor(px / 24.0);
+        var cy: Int = Math.floor(ymax / 24.0);
+        var idx: Int = cx + cy * lmap.wid;
+        lmap.decoGrid[idx] = (lmap.decoGrid[idx] : Int) | 262144;
     }
 
     public override function render(): Void {

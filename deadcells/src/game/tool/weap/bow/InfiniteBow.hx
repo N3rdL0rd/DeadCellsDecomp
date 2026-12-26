@@ -28,9 +28,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), (atk.hasTag(2) ? 1.5 : 0.7), null);
-        var bSpr: HSprite = b.spr;
-        var var71: String = (atk.hasTag(2) ? "markArrow" : "smallArrow");
-                bSpr.set(null, var71, 0);
+        b.spr.set(null, atk.hasTag(2) ? "markArrow" : "smallArrow");
         var bSpr2: HSprite = b.spr;
         var var137: Float = (atk.hasTag(2) ? 0.8 : 0.5);
         bSpr2.posChanged = true;

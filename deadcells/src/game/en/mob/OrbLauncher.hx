@@ -200,7 +200,7 @@ class OrbLauncher extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("launch");
+        var inf = super.getOldSkillInfos("launch");
         this.launchAtk = super.createOldMobSkill(inf);
         this.launchAtk.addFrontRect(cast(super.getOldSkillInfos("launch").props.range, Int), 3.0, cast 5, null, null);
         this.launchAtk.dynOnChargeStart = function() {
@@ -228,52 +228,42 @@ class OrbLauncher extends en.Mob {
         this.smokeBombAttk.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, r, 1370595); };
         this.smokeBombAttk.dynOnAttackAnim = () -> {};
         this.smokeBombAttk.dynOnExecute = function(r: Float) {
-        var item2: Int;
-        var viewport2: Viewport;
-        var var25: Float;
-        var arg0OnScreenPadding: Int;
-        var var70: Float;
-        var var78: Float;
-        var var30: Bool;
-        var var85: Bool;
-        var var112: Float;
-        var var115: tool.DecisionHelper.DecisionElement;
         if (this.get_pf() != null && this.aTarget != null) {
             var pf: Platform = this.get_pf();
             var var5: Array<Int> = ([] : Array<Int>);
             var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (intIterator.hasNext()) {
-                var5.push(intIterator.next());
+                var n: Int = intIterator.next();
+                var5.push(n);
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var58 in 0...dhElementsCount) {
-                if (!dh.all[var58].out) {
-                    item2 = cast(dh.all[var58].item, Int);
-                    viewport2 = this._level.viewport;
-                    var25 = this.get_pf().walkY * 24;
-                    arg0OnScreenPadding = this.onScreenPadding;
-                    var70 = item2 * 24 - viewport2.x;
-                    if (((viewport2.wid >> 1) + arg0OnScreenPadding : Float) >= (var70 < 0.0 ? -var70 : var70)) {
-                        var78 = var25 - viewport2.y;
-                        var30 = (var78 < 0.0 ? -var78 : var78) <= ((viewport2.hei >> 1) + arg0OnScreenPadding : Float);
+            for (i in 0...dh.elementsCount) {
+                var var85: Bool;
+                if (!dh.all[i].out) {
+                    var item: Int = cast(dh.all[i].item, Int);
+                    var viewport: Viewport = this._level.viewport;
+                    var var25: Float = this.get_pf().walkY * 24;
+                    var pad: Int = this.onScreenPadding;
+                    var var70: Float = item * 24 - viewport.x;
+                    var onScreen: Bool;
+                    if ((var70 < 0.0 ? -var70 : var70) <= (viewport.wid >> 1) + pad) {
+                        var var78: Float = var25 - viewport.y;
+                        onScreen = (var78 < 0.0 ? -var78 : var78) <= (viewport.hei >> 1) + pad;
                     } else {
-                        var30 = false;
+                        onScreen = false;
                     }
-                    var85 = !var30;
+                    var85 = !onScreen;
                 } else {
                     var85 = false;
                 }
                 if (var85) {
-                    dh.all[var58].out = true;
+                    dh.all[i].out = true;
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var95 in 0...dhElementsCount2) {
-                if (!dh.all[var95].out) {
-                    var112 = this.aTarget.cx - (cast(dh.all[var95].item, Int) : Int);
-                    var115 = dh.all[var95];
-                    var115.score += (var112 < 0.0 ? -var112 : var112);
+            for (i in 0...dh.elementsCount) {
+                if (!dh.all[i].out) {
+                    var var112: Float = this.aTarget.cx - cast(dh.all[i].item, Int);
+                    dh.all[i].score += (var112 < 0.0 ? -var112 : var112);
                 }
             }
             var nextX: Null<Int> = dh.getBest();

@@ -42,8 +42,9 @@ class Confirmation extends Process {
         if (from != null) {
             from.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
         var zzParent0: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -52,7 +53,6 @@ class Confirmation extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -78,46 +78,49 @@ class Confirmation extends Process {
         this.text = Assets.makeText(str, null, true, this.fb);
         this.text.set_textAlign(h2d.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
-        var var55: Array<Int> = [14];
-        var var134: String = (validateStr == null ? GetText.inlineL113(Lang.t, "Oui", null) : validateStr);
-        this.clYes = new ControlLabel(var55, var134, null, null, null, null);
+        this.clYes = new ControlLabel([14], validateStr == null ? GetText.inlineL113(Lang.t, "Oui", null) : validateStr, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
-        this.clYes.interactive.onClick = (__lam0: hxd.Event) -> __anon_36545(__ClosureCtx_23768.Ctx(onValidate, this), __lam0);
+        this.clYes.interactive.onClick = function(__lam0: hxd.Event) {
+            if (!this.closing) {
+                Audio.ME.playUIEvent(this.validSfx, null);
+                this.close();
+                onValidate();
+            }
+        };
         this.fControl.addChild(this.clYes);
         if (onCancel != null) {
-            var var155: Array<Int> = [16];
-            var var160: String = (cancelStr == null ? GetText.inlineL113(Lang.t, "Non", null) : cancelStr);
-            this.clNo = new ControlLabel(var155, var160, null, null, null, null);
+            this.clNo = new ControlLabel([16], cancelStr == null ? GetText.inlineL113(Lang.t, "Non", null) : cancelStr, null, null, null, null);
             this.fControl.addChild(this.clNo);
             this.clNo.set_enableInteractive(true);
             this.clNo.interactive.set_cursor(hxd.Cursor.Button);
             this.clNo.interactive.onClick = (this_) -> {
-        if (!this.closing) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.close();
-            onCancel();
-        }
-        return;
-    };
+                if (!this.closing) {
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    this.close();
+                    onCancel();
+                }
+                return;
+            };
         }
         this.fControl.onBeforeReflow = function() {
-        this.clYes.reflow();
-        if (this.clNo != null) {
-            this.clNo.reflow();
-        }
-    };
+            this.clYes.reflow();
+            if (this.clNo != null) {
+                this.clNo.reflow();
+            }
+        };
         this.fControl.onAfterReflow = function() {
-        var arg0FControl: h2d.Flow = this.fControl;
-        var var7: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
-        var fbBox: UIBox = this.fb.box;
-        var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
-        var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
-        arg0FControl.posChanged = true;
-        arg0FControl.x = var7;
-        arg0FControl.posChanged = true;
-        arg0FControl.y = var27 - hSprite;
-    };
+            var arg0FControl: h2d.Flow = this.fControl;
+            var var7: Float = this.fb.get_outerWidth() - this.fControl.get_outerWidth() >> 1;
+            var fbBox: UIBox = this.fb.box;
+            var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
+            var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
+            var varY: Float = var27 - hSprite;
+            arg0FControl.posChanged = true;
+            arg0FControl.x = var7;
+            arg0FControl.posChanged = true;
+            arg0FControl.y = varY;
+        };
         this.fb.addChild(this.fControl);
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
         this.onResize();
@@ -126,19 +129,11 @@ class Confirmation extends Process {
         var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.posChanged = true;
         fb2.y = y2 + var191;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var200: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(_setV, Float);
-    }, null, fbY - var200, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+            var arg0Fb: FlowBox = this.fb;
+            arg0Fb.posChanged = true;
+            arg0Fb.y = cast(_setV, Float);
+        }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
     }
 
     public override function onResize(): Void {

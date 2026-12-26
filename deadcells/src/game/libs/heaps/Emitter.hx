@@ -128,48 +128,18 @@ class Emitter {
         this.dt = dt;
         this.cd.update(dt);
         this.delayer.update(dt);
-        if (this.tickS > 0.0) {
+        if (this.tickS <= 0.0) {
+            var72 = true;
+        } else {
             var cd2: Cooldown = this.cd;
             var var34: Float = this.tickS * this.cd.baseFps;
             if (cd2.fastCheck.exists(763363328)) {
                 var36 = true;
             } else {
-                var cb: (Void -> Void) = null;
-                var40 = Math.ffloor(var34 * 1000.0) / 1000.0;
-                var18 = cd2._getCdObject(763363328);
-                if (var18 == null || !(var40 < var18.frames) || cb != null) {
-                    if (var40 <= 0.0) {
-                        if (var18 != null) {
-                            cd2.cdList.remove(var18);
-                            var18.frames = 0.0;
-                            var18.cb = null;
-                            cd2.fastCheck.remove(var18.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(763363328, true);
-                        if (var18 != null) {
-                            var18.frames = var40;
-                        } else {
-                            cd2.cdList.push(new CdInst(763363328, var40));
-                        }
-                    }
-                    if (cb != null) {
-                        if (var40 <= 0.0) {
-                            cb();
-                        } else {
-                            var59 = cd2._getCdObject(763363328);
-                            if (var59 == null) {
-                                throw 'cannot bind onComplete(${763363328}): cooldown ${763363328} isn\'t running';
-                            }
-                            var59.cb = cb;
-                        }
-                    }
-                }
+                cd2._setCd(763363328, var34, false, null);
                 var36 = false;
             }
             var72 = !var36;
-        } else {
-            var72 = true;
         }
         if (var72) {
             this.onUpdate();

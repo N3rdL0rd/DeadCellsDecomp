@@ -1299,49 +1299,18 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function addLightOnBlorg(px: Float, py: Float, frame: Int): Void {
-        var var8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var14: Array<Float>;
-        var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var36: Array<Float>;
-        var var45: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var53: Array<Float>;
         var offsetX: Float = 0.0;
         var offsetY: Float = 0.0;
         if (frame < 5 && frame >= 0) {
-            if (Data.truelle == null) {
-                var8 = null;
-            } else {
-                var8 = Data.truelle.byId.get("ShipwreckBlorgLightOffset");
-            }
-            if (var8 == null) {
-                var14 = null;
-            } else {
-                var14 = var8.value0;
-            }
+            var var8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var var14: Array<Float> = var8 == null ? null : var8.value0;
             offsetX = var14[frame];
-            if (Data.truelle == null) {
-                var15 = null;
-            } else {
-                var15 = Data.truelle.byId.get("ShipwreckBlorgLightOffset");
-            }
-            if (var15 == null) {
-                var36 = null;
-            } else {
-                var36 = var15.value1;
-            }
+            var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var var36: Array<Float> = var15 == null ? null : var15.value1;
             offsetY = var36[frame];
         }
-        if (Data.truelle == null) {
-            var45 = null;
-        } else {
-            var45 = Data.truelle.byId.get("ShipwreckBlorgLightRadius");
-        }
-        if (var45 == null) {
-            var53 = null;
-        } else {
-            var53 = var45.value0;
-        }
-        super.addDecoLight(px + offsetX, py + offsetY, "Torch", var53[frame]);
+        var var45: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightRadius");
+        super.addDecoLight(px + offsetX, py + offsetY, "Torch", (var45 == null ? null : var45.value0)[frame]);
     }
 
     public override function applyLightConf(light_: PointLight, lightKind: String, radius: Float = -1.0): Void {

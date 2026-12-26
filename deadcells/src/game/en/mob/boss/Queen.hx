@@ -5252,7 +5252,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var fxQueen: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxQueen);
         var p: HParticle = null;
         if (fxQueen != null) {
-            var tile: tool.FxTileCache.FxTile = this._level.fx.makeFxTile(fxQueen.getTileRandom(fxId, 0.0, 0.0, null, null), null);
+            var tile: tool.FxTileCache.FxTile = this._level.fx.makeFxTile(fxQueen.getTileRandom(fxId, (null : Null<Float>), (null : Null<Float>), null, null), null);
             var p1: HParticle = this._level.fx.allocExternal(this.sbQueenFx, tile, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, true, null);
             p1.scaleX = this.dir;
             p1.playAnimAndKill(fxQueen, fxId, speed);
@@ -5261,10 +5261,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var ret: { var p: HParticle; var skill: OldSkill; var speed: Float; } = { p: p1, skill: skill, speed: speed };
             p1.animSpd = speed * skill.getCastSpeed();
             this.registeredFx.push(ret);
-            var var31: (Void -> Bool) = () -> this.registeredFx.remove(ret);
-            var var33: (Void -> Void);
-            var33 = var31;
-            p1.onKill = var33;
+            p1.onKill = () -> this.registeredFx.remove(ret);
         }
         return p;
     }

@@ -60,59 +60,57 @@ class TriggerTrap extends en.LevelTrap {
     public override function initGfx(): Void {
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        var var57: Float = this.radius / Assets.gameElements.getTile("chain").width;
-        var var8: Int;
-        var var21: Int;
-        if (var57 > 0.0) {
-            var8 = Std.int(var57 + 0.5);
-            var21 = (var8 < var57 ? var8 + 1 : var8);
+        var var49: Float = this.radius / Assets.gameElements.getTile("chain").width;
+        var var14: Int;
+        if (var49 > 0.0) {
+            var var52: Int = Std.int(var49 + 0.5);
+            var14 = (var52 < var49 ? var52 + 1 : var52);
         } else {
-            if (var57 < 0.0) {
-                var8 = Std.int(var57 - 0.5);
-                var21 = (var8 < var57 ? var8 + 1 : var8);
+            if (var49 < 0.0) {
+                var var57: Int;
+                var57 = Std.int(var49 - 0.5);
+                var14 = (var57 < var49 ? var57 + 1 : var57);
             } else {
-                var21 = 0;
+                var14 = 0;
             }
         }
-        var var24: Array<HSprite> = ([] : Array<HSprite>);
-        if (var21 > 0) {
-            var24[var21 - 1] = cast null;
+        var var17: Array<HSprite> = ([] : Array<HSprite>);
+        if (var14 > 0) {
+            var17[var14 - 1] = cast null;
         }
-        this.chains = var24;
-        var chainsLength: Int = this.chains.length;
-        for (i in 0...chainsLength) {
-            var var72: Null<Int>;
-            var72 = 0;
-            var var74: Null<Float>;
-            var74 = cast 0;
-            var var76: Null<Float>;
-            var76 = 0.5;
-            if (var76 == null) {
-                var76 = 0.0;
+        this.chains = var17;
+        for (i in 0...this.chains.length) {
+            var var24: Null<Int> = 0;
+            var var25: Null<Float> = 0;
+            var var26: Null<Float> = 0.5;
+            var __dcNs: Null<Bool> = null;
+            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            if (var26 == null) {
+                var26 = 0.0;
             }
-            if (var74 == null) {
-                var74 = 0.0;
+            if (var25 == null) {
+                var25 = 0.0;
             }
-            if (var72 == null) {
-                var72 = 0;
+            if (var24 == null) {
+                var24 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "chain", var72);
-            if (null != null) {
-                null.addChild(e);
+            e = new HSprite(Assets.gameElements, "chain", var24, null);
+            if (__dcNp != null) {
+                __dcNp.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var74, Float);
-            ePivot.centerFactorY = cast(var76, Float);
+            ePivot.centerFactorX = cast(var25, Float);
+            ePivot.centerFactorY = cast(var26, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (__dcNs != null) {
+                e.smooth = __dcNs;
             }
-            var var92: Float;
-            var92 = this.radius / this.chains.length;
-            var var44: h2d.col.IPoint;
+            var var85: Float;
+            var85 = this.radius / this.chains.length;
+            var var41: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData;
                 eFrameData = e.frameData;
@@ -126,14 +124,14 @@ class TriggerTrap extends en.LevelTrap {
                 realWid2 = eFrameData.realWid;
                 var realHei2: Float;
                 realHei2 = eFrameData.realHei;
-                var44 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                    var44.x = -Std.int(e.pivot.coordX + realX2);
-                    var44.y = -Std.int(e.pivot.coordY + realY2);
+                var41 = new h2d.col.IPoint();
+                if (e.pivot.isUsingCoord()) {
+                    var41.x = -Std.int(e.pivot.coordX + realX2);
+                    var41.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                        var44.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
-                        var44.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
+                    if (e.pivot.isUsingFactor()) {
+                        var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
+                        var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -141,57 +139,53 @@ class TriggerTrap extends en.LevelTrap {
                 rawTileWidth = e.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
-                var44 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                    var44.x = -Std.int(e.pivot.coordX);
-                    var44.y = -Std.int(e.pivot.coordY);
+                var41 = new h2d.col.IPoint();
+                if (e.pivot.isUsingCoord()) {
+                    var41.x = -Std.int(e.pivot.coordX);
+                    var41.y = -Std.int(e.pivot.coordY);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                        var44.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
-                        var44.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
+                    if (e.pivot.isUsingFactor()) {
+                        var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
+                        var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
                 }
             }
-            var eRawTile: h2d.Tile;
-            eRawTile = e.rawTile;
-            e.rawTile.dx = var44.x;
-            var eRawTile2: h2d.Tile;
-            eRawTile2 = e.rawTile;
-            e.rawTile.dy = var44.y;
-            var eRawTile3: h2d.Tile;
-            eRawTile3 = e.rawTile;
-            var var170: Float;
-            var170 = var92 / e.rawTile.width;
+            e.rawTile.dx = var41.x;
+            e.rawTile.dy = var41.y;
+            var var163: Float;
+            var163 = var85 / e.rawTile.width;
             e.posChanged = true;
-            e.scaleX = var170;
+            e.scaleX = var163;
             e.posChanged = true;
-            e.scaleY = var170;
+            e.scaleY = var163;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
         }
-        var var177: Null<Int> = 0;
-        var var179: Null<Float> = 0.5;
-        var var181: Null<Float> = 0.5;
-        if (var181 == null) {
-            var181 = 0.0;
+        var var2: Null<Int> = 0;
+        var var5: Null<Float> = 0.5;
+        var var6: Null<Float> = 0.5;
+        var __dcNs2: Null<Bool> = null;
+        var __dcNp2: Null<h2d.Object<Dynamic>> = null;
+        if (var6 == null) {
+            var6 = 0.0;
         }
-        if (var179 == null) {
-            var179 = 0.0;
+        if (var5 == null) {
+            var5 = 0.0;
         }
-        if (var177 == null) {
-            var177 = 0;
+        if (var2 == null) {
+            var2 = 0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "rondin", var177);
-        if (null != null) {
-            null.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "rondin", var2);
+        if (__dcNp2 != null) {
+            __dcNp2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var179, Float);
-        pivot2.centerFactorY = cast(var181, Float);
+        pivot2.centerFactorX = cast(var5, Float);
+        pivot2.centerFactorY = cast(var6, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs2 != null) {
+            hSprite.smooth = __dcNs2;
         }
         this.ball = hSprite;
         if (!this.isTemplateFlipped) {

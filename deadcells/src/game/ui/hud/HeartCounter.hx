@@ -64,7 +64,7 @@ class HeartCounter extends h2d.Layers {
     }
 
     public function couterIncrementAnim(): Void {
-        var _tween: Tween = HUD.ME.tw.create_(() -> this.cptTxt.customScale, (_setV) -> this.cptTxt.customScale = cast(_setV, Float), 1.0, 1.5, TType.TEaseOut, 200.0);
+        var _tween: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.cptTxt.customScale; }, function(_setV: Dynamic): Void { this.cptTxt.customScale = cast(_setV, Float); }, 1.0, 1.5, TType.TEaseOut, 200.0);
         var txtGrow: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;
@@ -83,15 +83,8 @@ class HeartCounter extends h2d.Layers {
         this.cptTxt.onResize();
     };
         _tween.onEnd = function() {
-        
-        
         this.cptTxt.set_text("" + this.value);
-        var tw2: Tweenie = HUD.ME.tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cptTxt.customScale; }, function(_setV: Dynamic): Void { this.cptTxt.customScale = cast(_setV, Float); }, 1.5, 1.0, TType.TEaseIn, 200.0);
+        var _tween: Tween = HUD.ME.tw.create_(function(): Dynamic { return this.cptTxt.customScale; }, function(_setV: Dynamic): Void { this.cptTxt.customScale = cast(_setV, Float); }, 1.5, 1.0, TType.TEaseIn, 200.0);
         var txtReduce: Tween = _tween;
         _tween.onUpdate = function() {
         var arg0CptTxt: Text = this.cptTxt;

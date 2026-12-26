@@ -264,7 +264,7 @@ class S_ZombieFly extends en.Mob {
                     var var60: Float;
                     var60 = this.cx + this.xr - (e1001.cx + e1001.xr);
                     var var73: Float;
-                    var73 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1001.cy + e1001.yr - 0.020833333333333332 * e1001.hei);
+                    var73 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1001.cy + e1001.yr - 0.020833333333333333332 * e1001.hei);
                     var14 = var60 * var60 + var73 * var73;
                 }
                 var21 = var14 <= 36.0;
@@ -317,7 +317,7 @@ class S_ZombieFly extends en.Mob {
         var parent6: Entity = this.parent;
         var linked6: en.mob.S_ZombieFly = this.linked;
         var parent2: Entity = this.parent;
-        var dirCompare: Int = (((parent6.cx + parent6.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked6.cy + linked6.yr) * 24.0 - linked6.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((this.linked.cx + this.linked.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
+        var dirCompare: Int = (((parent6.cx + parent6.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked6.cy + linked6.yr) * 24.0 - linked6.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked6.cx + linked6.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -337,7 +337,7 @@ class S_ZombieFly extends en.Mob {
             var var309: Float = (linked3.cy + linked3.yr) * 24.0 - linked3.hei * 0.5;
             var var315: Float = (var283 - var299) * (var283 - var299) + (var293 - var309) * (var293 - var309);
             var var322: Float;
-            if ((var283 - var299) * (var283 - var299) + (var293 - var309) * (var293 - var309) == 0.0) {
+            if (var315 == 0.0) {
                 var322 = (var267 - var283) * (var267 - var283) + (var277 - var293) * (var277 - var293);
             } else {
                 var var330: Float = ((var267 - var283) * (var299 - var283) + (var277 - var293) * (var309 - var293)) / var315;
@@ -348,7 +348,7 @@ class S_ZombieFly extends en.Mob {
             d = Math.sqrt(var322);
             if (d < this.arcSkill.radius * 24.0) {
                 var linked4: en.mob.S_ZombieFly = this.linked;
-                var dir: Int = (((e1.cx + e1.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked4.cy + linked4.yr) * 24.0 - linked4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((this.linked.cx + this.linked.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
+                var dir: Int = (((e1.cx + e1.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked4.cy + linked4.yr) * 24.0 - linked4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked4.cx + linked4.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
                 var var418: Int = (dir == dirCompare ? 1 : -1);
                 dir = var418;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e1).isSuccess()) {

@@ -215,11 +215,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
-            var endMask2: h2d.Graphics = this.endMask;
-            var var19: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var13: Float = var19;
-            var var24: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            endMask2.drawRect(0.0, 0.0, var13, var24);
+            this.endMask.drawRect(0.0, 0.0, cast((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int), cast((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), Int));
             this.endMask.endFill();
         }
     }

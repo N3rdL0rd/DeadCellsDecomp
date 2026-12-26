@@ -614,31 +614,16 @@ class Bullet extends Entity {
 
     public function doTail(): Void {
         var tail2: en.BulletTail = this.tail;
-        var a: Float;
-        var c: Int;
-        var var9: Float;
         switch (tail2) {
             case None:
-            case Line(enumParam40, enumParam39, thick):
-                a = enumParam39;
-                c = enumParam40;
-                var fx2: Fx = this._level.fx;
-                if (thick == null) {
-                    var9 = 1.0;
-                } else {
-                    var9 = cast(thick, Float);
-                }
-                fx2.tailLine(this, enumParam40, enumParam39, var9, this.tailDuration);
-            case Dots(enumParam41):
-                c = enumParam41;
-                this._level.fx.tailDots(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), enumParam41, null);
-            case LineDots(enumParam42):
-                c = enumParam42;
-                this._level.fx.tailLineDots(this, enumParam42, 1.0, 1.0, this.tailDuration);
-            case Custom(sprId, enumParam44, enumParam43, d):
-                a = enumParam43;
-                c = enumParam44;
-                this._level.fx.tailLineCustom(this, sprId, enumParam44, enumParam43, d);
+            case Line(c, a, thick):
+                this._level.fx.tailLine(this, c, a, thick == null ? 1.0 : cast(thick, Float), this.tailDuration);
+            case Dots(c):
+                this._level.fx.tailDots(this, Math.atan2(this.dy + this.bdy, this.dx + this.bdx), c, null);
+            case LineDots(c):
+                this._level.fx.tailLineDots(this, c, 1.0, 1.0, this.tailDuration);
+            case Custom(sprId, c, a, d):
+                this._level.fx.tailLineCustom(this, sprId, c, a, d);
         }
         if (this.doExtraTail != null) {
             this.doExtraTail();

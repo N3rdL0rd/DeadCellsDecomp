@@ -41,6 +41,7 @@ class Pointer extends Process {
         var var18: Null<Int> = 0;
         var var19: Null<Float> = cast 0;
         var var20: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
         var root2: h2d.Layers = this.root;
         if (var20 == null) {
             var20 = 0.0;
@@ -60,7 +61,6 @@ class Pointer extends Process {
         pivot2.centerFactorY = cast(var20, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

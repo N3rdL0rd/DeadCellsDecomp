@@ -295,37 +295,34 @@ class Scarecrow extends en.Mob {
         var var46: Float;
         if (var41 > 0.0) {
             var var44: Int = Std.int(var41 + 0.5);
-            var46 = (var44 < var41 ? var44 + 1 : var44);
+            var var45: Int = (var44 < var41 ? var44 + 1 : var44);
+            var46 = var45;
         } else {
             if (var41 < 0.0) {
-                var var49: Int;
-                var49 = Std.int(var41 - 0.5);
-                var46 = (var49 < var41 ? var49 + 1 : var49);
+                var var49: Int = Std.int(var41 - 0.5);
+                var var50: Int = (var49 < var41 ? var49 + 1 : var49);
+                var46 = var50;
             } else {
                 var46 = 0.0;
             }
         }
         var t: Float = var46 / 60.0;
         var dps: Float = (t < 1.0 ? this.totalDmg : this.totalDmg / t);
-        var highest2: Float = this.highest;
-        var var13: Float = (highest2 < dps ? dps : highest2);
-        this.highest = var13;
+        this.highest = (this.highest < dps ? dps : this.highest);
         if (this.avg < 0.0) {
             this.avg = dps;
         } else {
             this.avg = (this.avg + dps) * 0.5;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(2095054848, 2.1 * this.cd.baseFps, false);
-        var var81: Entity = (a.carrier != null ? a.carrier : a.source);
-        if (var81 != null && !a.hasTag(29)) {
+        this.cd._setF(2095054848, 2.1 * this.cd.baseFps, false);
+        if ((a.carrier != null ? a.carrier : a.source) != null && !a.hasTag(29)) {
             var aRawFinalDmg: Float = a.rawFinalDmg;
             var var93: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (var93 < 0.0 ? 0.0 : (var93 > 1.0 ? 1.0 : var93));
             var spr2: HSprite = this.spr;
             var var96: Entity = (a.carrier != null ? a.carrier : a.source);
             spr2.posChanged = true;
-            spr2.rotation += -((this.cx + this.xr) * 24.0 < (var96.cx + var96.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
+            spr2.rotation += -((var96.cx + var96.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.sourceWeapon != null || a.sourceItem != null) {
             var var119: tool.InventItem = (a.sourceWeapon != null ? a.sourceWeapon.item : a.sourceItem);

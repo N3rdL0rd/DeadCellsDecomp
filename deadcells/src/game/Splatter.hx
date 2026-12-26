@@ -315,16 +315,14 @@ class Splatter {
             var var67: Float = Math.random() * 6.28;
             s.spr.rotation = var67;
             var sSpr: HSpriteBE = s.spr;
-            var var72: Float = Math.random() * 0.19999999999999996;
-            sSpr.scaleX = sSpr.scaleY = 0.5 + var72;
+            sSpr.scaleX = sSpr.scaleY = 0.5 + Math.random() * 0.19999999999999996;
         }
         s = Splatter.create(e._level, "bloodDots", x, y, null);
         if (s != null) {
             var var79: Float = Math.random() * 6.28;
             s.spr.rotation = var79;
             var sSpr2: HSpriteBE = s.spr;
-            var var85: Float = Math.random() * 0.30000000000000004;
-            sSpr2.scaleX = sSpr2.scaleY = 0.7 + var85;
+            sSpr2.scaleX = sSpr2.scaleY = 0.7 + Math.random() * 0.30000000000000004;
             var var91: Float = 0.2 + Math.random() * 0.09999999999999998;
             if (!(var91 < 0.0)) {
                 var sCd: Cooldown;
@@ -332,7 +330,9 @@ class Splatter {
                 var var94: Float;
                 var94 = var91 * s.cd.baseFps;
                 var var25: (Void -> Void);
-                var25 = () -> s.spr.visible = true;
+                var25 = function(): Void {
+                    s.spr.visible = true;
+                };
                 var var98: Float;
                 var98 = Math.ffloor(var94 * 1000.0) / 1000.0;
                 var var27: CdInst;

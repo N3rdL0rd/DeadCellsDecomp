@@ -1551,148 +1551,107 @@ class Swamp extends BiomeDisp {
     }
 
     public function renderBackground(): Void {
-        var atlas: SpriteLib = this.level.slib;
-        var tile: { var angleSize: Int; var tileName: String; };
-        if (atlas.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        var t: h2d.Tile = atlas.pages[0];
-        var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_ROOM_WALLS);
-        p.blendMode = h2d.BlendMode.None;
-        super.applyLayerConf(p, "MainBackWalls");
-        for (zone in this.waterZones) {
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var tiles: Array<h2d.Tile>;
-            tiles = ([] : Array<h2d.Tile>);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = levelSlib.groups;
-            var get2: Dynamic;
-            get2 = levelSlib.groups.get("floorTileParalax");
-            var var26: LibGroup;
-            var26 = get2;
-            for (var113 in var26.anim) {
-                tiles.push(this.level.slib.getTile("floorTileParalax", var113, 0.0, 0.5, null));
-            }
-            var l: ParallaxLayer;
-            l = p.createLayer(0, 0.95, 1.0);
-            var left: Float;
-            left = (zone.left : Int) * 24;
-            var var39: Float;
-            var39 = (zone.waterLevel : Int) * 24;
-            var39 -= 48.0;
-            l.hfill(tiles, var39, left, ((zone.right : Int) * 24 : Float), 1.0, this.rng.random, null);
-        }
-        this.createInsects(InsectType.Small, 5);
-        if (this.waterZones.length > 0) {
-            this.addWater();
-        }
-        var var137: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(2);
-        var137[0] = cast { tileName: "Swamp_convexBot_big", angleSize: 8 };
-        var137[1] = cast { tileName: "Swamp_convexBot_medium", angleSize: 6 };
-        var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var137);
-        var innerSel: Selector = new Selector(0, 72, Compare.NotEqual, 0, null);
-        var outerSel: Selector = new Selector(0, 328, Compare.Equal, 64, null);
-        var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
-        for (c in corners) {
-            if (c.type != CornerType.TopRight && c.type != CornerType.TopLeft) {
-                var dir: Int;
-                dir = (c.type == CornerType.BotRight ? 1 : -1);
-                var i: Int;
-                i = 0;
-                while (i < cornerTiles.length) {
-                    if (c.wid >= cornerTiles[i].angleSize) {
-                        if (c.hei >= cornerTiles[i].angleSize) {
-                            break;
-                        }
-                    }
-                    i++;
-                }
-                if (i >= cornerTiles.length) {
-                    continue;
-                }
-                tile = cornerTiles[i + Std.random(cornerTiles.length - 1 - i + 1)];
-                t = this.level.slib.getTileRandom(tile.tileName, cast 0, cast 0, this.rng.random, null);
-                var dx: Int = (dir > 0 ? -tile.angleSize : tile.angleSize);
-                var dy: Int;
-                dy = -tile.angleSize;
-                if (dir < 0) {
-                    t.flipX();
-                }
-                var px: Int;
-                px = (c.x + dx) * 24;
-                var py: Int;
-                py = (c.y + dy) * 24;
-                var xmin: Int;
-                xmin = Math.floor((px + t.dx) / 24.0);
-                var ymin: Int;
-                ymin = Math.floor((py + t.dy) / 24.0);
-                var xmax: Int;
-                xmax = Math.ceil((px + t.dx + t.width) / 24.0);
-                var ymax: Int;
-                ymax = Math.ceil((py + t.dy + t.height) / 24.0);
-                var xminIgnore: Int = (dir > 0 ? xmin : xmax - tile.angleSize);
-                var xmaxIgnore: Int = (dir > 0 ? xmin + tile.angleSize : xmax);
-                var yminIgnore: Int;
-                yminIgnore = ymin;
-                var ymaxIgnore: Int;
-                ymaxIgnore = ymin + tile.angleSize;
-                for (cy in ymin...ymax) {
-                    for (cx in xmin...xmax) {
-                        if (cx >= xminIgnore && cx < xmaxIgnore && cy >= ymin && cy < ymaxIgnore) {
-                            continue;
-                        }
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
-                        var wid2: Int;
-                        wid2 = lmap2.wid;
-                        var var80: Int;
-                        var80 = cx + cy * lmap2.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap2.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid2[var80];
-                        decoGrid2[var80] = varrmw0 | 2;
-                    }
-                }
-                super.addPixelTile(this.groupFrontWalls, t, px, py, null, null, null, null, null, null);
-            }
-        }
-        this.addWallDeco(3);
-        this.addWallDeco(1);
-        var perlin: hxd.Perlin = new hxd.Perlin();
-        var scale: Float = 0.5;
-        var threshold: Float = 0.25;
-        var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
-        var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
-        for (rect in rects) {
-            var rectWid: Int;
-            rectWid = rect.wid;
-            for (x in 0...rectWid) {
-                var rectHei: Int;
-                rectHei = rect.hei;
-                for (y in 0...rectHei) {
-                    var mapSeed: Int;
-                    mapSeed = this.level.map.seed;
-                    var var262: Float;
-                    var262 = x * scale;
-                    var var93: Float;
-                    var93 = y;
-                    var93 *= scale;
-                    var perlin2: Float;
-                    perlin2 = perlin.perlin(mapSeed, var262, var93, 4);
-                    if ((perlin2 + 1.0) * 0.5 < threshold) {
-                        var var271: Int;
-                        var271 = (rect.x + x) * 24;
-                        var var275: Int;
-                        var275 = (rect.y + y) * 24;
-                        t = this.level.slib.getTileRandom("wallStampBranch", cast 0, cast 0, this.rng.random, null);
-                        super.addPixelTile(this.groupFrontWallProps, t, var271, var275, 262144, 262152, 64, null, null, null);
-                    }
-                }
-            }
-        }
-    }
+	var atlas: SpriteLib = this.level.slib;
+	var tile: { var angleSize: Int; var tileName: String; };
+	if (atlas.pages.length > 1) {
+		throw "Cannot access tile when there is multiple pages";
+	}
+	var t: h2d.Tile = atlas.pages[0];
+	var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_ROOM_WALLS);
+	p.blendMode = h2d.BlendMode.None;
+	super.applyLayerConf(p, "MainBackWalls");
+	for (zone in this.waterZones) {
+		var var15: Swamp = this;
+		var levelSlib: SpriteLib = this.level.slib;
+		var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+		for (var113 in (levelSlib.groups.get("floorTileParalax") : LibGroup).anim) {
+			tiles.push(var15.level.slib.getTile("floorTileParalax", var113, 0.0, 0.5, null));
+		}
+		var l: ParallaxLayer = p.createLayer(0, 0.95, 1.0);
+		var left: Float = (zone.left : Int) * 24;
+		var var39: Float = (zone.waterLevel : Int) * 24;
+		var39 -= 48.0;
+		l.hfill(tiles, var39, left, ((zone.right : Int) * 24 : Float), 1.0, this.rng.random, null);
+	}
+	this.createInsects(InsectType.Small, 5);
+	if (this.waterZones.length > 0) {
+		this.addWater();
+	}
+	var var137: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(2);
+	var137[0] = cast { tileName: "Swamp_convexBot_big", angleSize: 8 };
+	var137[1] = cast { tileName: "Swamp_convexBot_medium", angleSize: 6 };
+	var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var137);
+	var innerSel: Selector = new Selector(0, 72, Compare.NotEqual, 0, null);
+	var outerSel: Selector = new Selector(0, 328, Compare.Equal, 64, null);
+	var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
+	for (c in corners) {
+		if (c.type == CornerType.TopRight || c.type == CornerType.TopLeft) {
+			continue;
+		}
+		var dir: Int = (c.type == CornerType.BotRight ? 1 : -1);
+		var i: Int = 0;
+		while (i < cornerTiles.length) {
+			if (cornerTiles[i].angleSize <= c.wid && cornerTiles[i].angleSize <= c.hei) {
+				break;
+			}
+			i++;
+		}
+		if (i >= cornerTiles.length) {
+			continue;
+		}
+		tile = cornerTiles[i + Std.random(cornerTiles.length - 1 - i + 1)];
+		t = this.level.slib.getTileRandom(tile.tileName, cast 0, cast 0, this.rng.random, null);
+		var dx: Int = (dir > 0 ? -tile.angleSize : tile.angleSize);
+		var dy: Int = -tile.angleSize;
+		if (dir < 0) {
+			t.flipX();
+		}
+		var px: Int = (c.x + dx) * 24;
+		var py: Int = (c.y + dy) * 24;
+		var xmin: Int = Math.floor((px + t.dx) / 24.0);
+		var ymin: Int = Math.floor((py + t.dy) / 24.0);
+		var xmax: Int = Math.ceil((px + t.dx + t.width) / 24.0);
+		var ymax: Int = Math.ceil((py + t.dy + t.height) / 24.0);
+		var xminIgnore: Int = (dir > 0 ? xmin : xmax - tile.angleSize);
+		var xmaxIgnore: Int = (dir > 0 ? xmin + tile.angleSize : xmax);
+		var yminIgnore: Int = ymin;
+		var ymaxIgnore: Int = ymin + tile.angleSize;
+		for (cy in ymin...ymax) {
+			for (cx in xmin...xmax) {
+				if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore) {
+					continue;
+				}
+				var lmap2: LevelMap = this.lmap;
+				var wid2: Int = lmap2.wid;
+				var var80: Int = cx + cy * lmap2.wid;
+				var decoGrid2: Array<Int> = lmap2.decoGrid;
+				var varrmw0: Int = decoGrid2[var80];
+				decoGrid2[var80] = varrmw0 | 2;
+			}
+		}
+		super.addPixelTile(this.groupFrontWalls, t, px, py, null, null, null, null, null, null);
+	}
+	this.addWallDeco(3);
+	this.addWallDeco(1);
+	var perlin: hxd.Perlin = new hxd.Perlin();
+	var scale: Float = 0.5;
+	var threshold: Float = 0.25;
+	var selector: Selector = new Selector(64, 285475008, Compare.Equal, null, null);
+	var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+	for (rect in rects) {
+		for (x in 0...rect.wid) {
+			for (y in 0...rect.hei) {
+				var p: Float = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
+				if (p < threshold) {
+					var px: Int = (rect.x + x) * 24;
+					var py: Int = (rect.y + y) * 24;
+					t = this.level.slib.getTileRandom("wallStampBranch", cast 0, cast 0, this.rng.random, null);
+					super.addPixelTile(this.groupFrontWallProps, t, px, py, 262144, 262152, 64, null, null, null);
+				}
+			}
+		}
+	}
+}
 
     public function addWallDeco(dir: Int): Void {
         var rmap: RandMap;

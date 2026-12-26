@@ -37,7 +37,8 @@ class Loading extends h2d.Layers {
         this.loadingFlow.set_verticalAlign(h2d.FlowAlign.Middle);
         super.addChildAt(this.loadingFlow, 100);
         var loadingFlow2: h2d.Flow = this.loadingFlow;
-        var hSprite: HSprite = new HSprite(Assets.loading, "loading");
+        var zzSmooth0: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.loading, "loading", 0, null);
         if (loadingFlow2 != null) {
             loadingFlow2.addChild(hSprite);
         }
@@ -46,7 +47,6 @@ class Loading extends h2d.Layers {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

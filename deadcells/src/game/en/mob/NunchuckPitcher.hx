@@ -92,7 +92,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
 
     public override function dropLoot(): Void {
         super.dropLoot();
-        var var4: User;
+        var var4:User;
         if (this._level == null) {
             var4 = null;
         } else {
@@ -100,14 +100,14 @@ class NunchuckPitcher extends en.mob.Pitcher {
         }
         if (!var4.itemMeta.hasRevealedItem("NunchuckPan")) {
             this._level.game.user.itemMeta.unlockItem("NunchuckPan");
-            var r: String = Cdb.getBlueprintRarity("NunchuckPan");
+            var r:String = Cdb.getBlueprintRarity("NunchuckPan");
             this._level.game.log.blueprint("NunchuckPan", r, true, false);
             this._level.viewport.shakeS(0.4, 0.4, 0.6);
             Boot.ME.slowMo(1.5, 0.4, true, null);
-            var i: tool.InventItem = tool.InventItem.fromItem("NunchuckPan", this._level.map.lootLevel);
-            var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
-            lootGen.finalizeItem(i, null, false, null, null);
-            var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.lastStablePt.cx, this.lastStablePt.cy, i, true, false);
+            var i:tool.InventItem = tool.InventItem.fromItem("NunchuckPan", this._level.map.lootLevel);
+            var lootGen:level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
+            lootGen.finalizeItem(i, null, (null : Null<Bool>), null, null);
+            var e:en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.lastStablePt.cx, this.lastStablePt.cy, i, true, false);
             e.init();
             e.onDropAsLoot();
             e.dx = 0.15 * this._level.game.hero.dir;

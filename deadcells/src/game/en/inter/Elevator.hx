@@ -1502,11 +1502,12 @@ class Elevator extends en.Interactive {
             if (var98 > 0) {
                 var100[var98 - 1] = cast null;
             }
+            var var102: Array<Entity> = var100;
             for (var23 in 0...var98) {
                 e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-                var100[var23] = e0;
+                var102[var23] = e0;
             }
-            var16 = var100;
+            var16 = var102;
         }
         this.snappeds = var16;
         var var114: Int = __ctx.input.get(__ctx.inPos++);

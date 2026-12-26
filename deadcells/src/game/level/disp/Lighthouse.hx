@@ -469,39 +469,32 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public function renderRockBackground(): Void {
-        var y: Float;
-        var p: ParallaxBatch;
-        var sx: Float;
-        var l: ParallaxLayer;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
+        var self: Lighthouse = this;
         var levelSlib: SpriteLib = this.level.slib;
         var var58: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (var62 in (levelSlib.groups.get("bgRock") : LibGroup).anim) {
-            var58.push(this.level.slib.getTile("bgRock", var62, 0.0, 1.0, null));
+            var58.push(self.level.slib.getTile("bgRock", var62, 0.0, 1.0, null));
         }
         var rocks: Array<h2d.Tile> = var58;
         var nlayers: Int = 2;
         for (i in 0...nlayers) {
-            y = this.reflectY - 48.0 + (i + 1) * 24;
-            p = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+            var y: Float = this.reflectY - 48.0 + (i + 1) * 24;
+            var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
             (cast p.addShader(new Reflected(y)) : Reflected);
             p.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p, "MainFrontWalls", false, this.ratio);
-            sx = 0.995 + i * 0.015;
-            l = p.createLayer(0, sx, 1.0);
+            var sx: Float = 0.995 + i * 0.015;
+            var l: ParallaxLayer = p.createLayer(0, sx, 1.0);
             l.hfill(rocks, y + 2.0, cast 0, (this.lmap.wid * 24 : Float), 0.5, this.rng.random, null);
         }
     }
 
     public function renderForeground(): Void {
-        var y: Float;
-        var p: ParallaxBatch;
-        var sx: Float;
-        var l: ParallaxLayer;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -510,10 +503,15 @@ class Lighthouse extends DynamicBiomeDisp {
         var levelSlib: SpriteLib = this.level.slib;
         var var58: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (var62 in (levelSlib.groups.get("waterRock") : LibGroup).anim) {
-            var58.push(this.level.slib.getTile("waterRock", var62, 0.0, 1.0, null));
+            var var6: Lighthouse = this;
+            var58.push(var6.level.slib.getTile("waterRock", var62, 0.0, 1.0, null));
         }
         var rocks: Array<h2d.Tile> = var58;
         var nlayers: Int = 3;
+        var y: Float;
+        var p: ParallaxBatch;
+        var sx: Float;
+        var l: ParallaxLayer;
         for (i in 0...nlayers) {
             y = this.reflectY - 48.0 + (i + 1) * 24;
             p = super.createParallaxBatch(t, Const.DP_FOREGROUND_FX);
@@ -1831,31 +1829,53 @@ class Lighthouse extends DynamicBiomeDisp {
             ty = cy;
             var var18: Int;
             var18 = Type.enumIndex(t.dir);
-            var var71: String;
-            var var74: String;
             switch (var18) {
                 case 0:
                     cy = t.ymax - hei;
                     ty = cy;
                 case 1:
-                    var71 = tname + "Down";
-                    tname = var71;
+                    tname = tname + "Down";
                     ty = cy - 1;
                 case 2:
-                    var74 = tname + "Left";
-                    tname = var74;
+                    tname = tname + "Left";
                     cx = t.xmax - wid;
                     tx = cx;
                 case 3:
                     tx = cx - 1;
             }
             var tn: String;
-            if (t.dir != Direction.Left && t.dir != Direction.Right) {
+            if (t.dir == Direction.Left || t.dir == Direction.Right) {
+                var heights: Array<Int>;
+                heights = ([] : Array<Int>);
+                var thei: Int;
+                thei = hei;
+                while (thei > 0) {
+                    var h: Int;
+                    h = 1;
+                    if (thei >= 5) {
+                        h = 5;
+                    } else {
+                        if (thei >= 3) {
+                            h = 3;
+                        }
+                    }
+                    heights.push(h);
+                    thei -= h;
+                }
+                Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
+                while (heights.length > 0) {
+                    var h2: Null<Int>;
+                    h2 = heights.pop();
+                    tn = tname + (h2 == null ? null : Std.string(h2));
+                    super.addTile(this.groupBackWalls, tn, tx, ty, null, null, null, null, null, null, null, null, null, null);
+                    ty += cast(h2, Int);
+                }
+            } else {
                 var widths: Array<Int>;
                 widths = ([] : Array<Int>);
                 var twid: Int;
                 twid = wid;
-                var w: Null<Int>;
+                var w: Int;
                 while (twid > 0) {
                     w = 1;
                     if (twid >= 3) {
@@ -1866,55 +1886,24 @@ class Lighthouse extends DynamicBiomeDisp {
                 }
                 Lib.shuffleArray((cast widths : Array<Dynamic>), this.rng.random);
                 while (widths.length > 0) {
-                    w = widths.pop();
-                    var var110: String = (w == null ? null : Std.string(w));
-                    tn = tname + var110;
+                    var w2: Null<Int>;
+                    w2 = widths.pop();
+                    tn = tname + (w2 == null ? null : Std.string(w2));
                     super.addTile(this.groupBackWalls, tn, tx, ty, null, null, null, null, null, null, null, null, null, null);
-                    tx += cast(w, Int);
-                }
-            } else {
-                var heights: Array<Int>;
-                heights = ([] : Array<Int>);
-                var thei: Int;
-                thei = hei;
-                while (thei > 0) {
-                    var h1: Int;
-                    h1 = 1;
-                    if (thei >= 5) {
-                        h1 = 5;
-                    } else {
-                        if (thei >= 3) {
-                            h1 = 3;
-                        }
-                    }
-                    heights.push(h1);
-                    thei -= h1;
-                }
-                Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
-                while (heights.length > 0) {
-                    var h: Null<Int>;
-                    h = heights.pop();
-                    var var93: String = (h == null ? null : Std.string(h));
-                    tn = tname + var93;
-                    super.addTile(this.groupBackWalls, tn, tx, ty, null, null, null, null, null, null, null, null, null, null);
-                    ty += cast(h, Int);
+                    tx += cast(w2, Int);
                 }
             }
-            var var126: Int;
-            var126 = cy + hei;
-            for (ty in cy...var126) {
-                var var40: Int;
-                var40 = cx + wid;
-                for (tx in cx...var40) {
+            for (ty in cy...cy + hei) {
+                for (tx in cx...cx + wid) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var wid2: Int;
-                    wid2 = lmap2.wid;
                     var var42: Int;
                     var42 = tx + ty * lmap2.wid;
                     var decoGrid2: Array<Int>;
                     decoGrid2 = lmap2.decoGrid;
-                    decoGrid2[var42] = decoGrid2[var42] | 16;
+                    var cur: Int;
+                    cur = decoGrid2[var42];
+                    decoGrid2[var42] = cur | 16;
                 }
             }
         }

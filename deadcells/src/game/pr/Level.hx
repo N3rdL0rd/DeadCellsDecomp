@@ -6831,7 +6831,7 @@ import ui.hud.MiniMap;
                         var618 = 0;
                     }
                     (new en.mob.boss.gardener.Mushroom(this, cx, cy, null, var618)).init();
-                case "AmazonFatalFalls", "behindDoor", "dashMode", "noChase", "noChaseBelow", "slowScroll", "unlockSanic", "verticalGate", "queenCine":
+                case "AmazonFatalFalls", "behindDoor", "dashMode", "noChase", "noChaseBelow", "slowScroll", "unlockSanic", "verticalGate":
                 case "nunchuckShrooms":
                     dmgTier = this.map.mobDmgTier;
                     lifeTier = this.map.mobLifeTier;
@@ -6849,6 +6849,7 @@ import ui.hud.MiniMap;
                     (new en.inter.PurpleBridge(this, cx, cy)).init();
                 case "purpleElevatorButton":
                     (new PurpleElevatorButton(this, cx, cy)).init();
+                case "queenCine":
                 case "richterExit":
                     (new en.inter.ExitToRichterCastle(this, cx, cy)).init();
                 case "rockPile":
@@ -9556,188 +9557,120 @@ import ui.hud.MiniMap;
     }
 
     public function attachNpcs(r: Room): Void {
-        var e: en.inter.Npc = cast null;
-        var scribe: en.inter.npc.Scribe;
-        var collector: en.inter.npc.Collector;
-        var docker: en.inter.npc.Docker;
-        var plagueDoctor: en.inter.npc.PlagueDoctor;
-        var sewerCreature: en.inter.npc.SewerCreature;
-        var cryptDemon: en.inter.npc.CryptDemon;
-        var scoringGuy: en.inter.npc.ScoringGuy;
-        var internMerchant: en.inter.npc.InternMerchant;
-        var blacksmith: en.inter.npc.Blacksmith;
-        var perkMaster: en.inter.npc.PerkMaster;
-        var smallBlacksmith: en.inter.npc.SmallBlacksmith;
-        var challengeGuy: en.inter.npc.ChallengeGuy;
-        var tailor: en.inter.npc.Tailor;
-        var glitchedKnight: en.inter.npc.GlitchedKnight;
-        var tickPriest: en.inter.npc.TickPriest;
-        var collectorIntern: en.inter.npc.CollectorIntern;
-        var trainingKnight: en.inter.npc.TrainingKnight;
-        var trainingKnightBoss: en.inter.npc.TrainingKnightBoss;
-        var aspectMaster: en.inter.npc.AspectMaster;
-        var fisherfish: en.inter.npc.Fisherfish;
-        var banker: en.inter.npc.Banker;
-        var piggyBankKid: en.inter.npc.PiggyBankKid;
-        var guillainLibrarian: en.inter.npc.GuillainLibrarian;
-        var guillainMimic: en.inter.npc.GuillainMimic;
-        var guillainHidden: en.inter.npc.GuillainHidden;
-        var soulKnightBug: en.inter.npc.SoulKnightBug;
-        var bossRushNPC: en.inter.npc.BossRushNPC;
-        var architect: en.inter.npc.Architect;
-        var slayTheSpireNeow: en.inter.npc.SlayTheSpireNeow;
-        var alucardNpc: en.inter.npc.AlucardNpc;
-        var richterNpc: en.inter.npc.RichterNpc;
-        var collectorShanoa: en.inter.npc.CollectorShanoa;
-        var maria: en.inter.npc.Maria;
-        var tailorDaughter: en.inter.npc.TailorDaughter;
         for (n in r.npcs) {
             var knight: en.inter.npc.Knight;
+            var e: en.inter.Npc;
             switch ((n : NpcId)) {
                 case Knight:
                     knight = new en.inter.npc.Knight(this, r);
                     knight.init();
                     e = knight;
                 case Scribe:
-                    scribe = new en.inter.npc.Scribe(this, r);
-                    scribe.init();
-                    e = scribe;
+                    e = new en.inter.npc.Scribe(this, r);
+                    e.init();
                 case Collector:
-                    collector = new en.inter.npc.Collector(this, r);
-                    collector.init();
-                    e = collector;
+                    e = new en.inter.npc.Collector(this, r);
+                    e.init();
                 case Docker:
-                    docker = new en.inter.npc.Docker(this, r);
-                    docker.init();
-                    e = docker;
+                    e = new en.inter.npc.Docker(this, r);
+                    e.init();
                 case PlagueDoctor:
-                    plagueDoctor = new en.inter.npc.PlagueDoctor(this, r);
-                    plagueDoctor.init();
-                    e = plagueDoctor;
+                    e = new en.inter.npc.PlagueDoctor(this, r);
+                    e.init();
                 case SewerCreature:
-                    sewerCreature = new en.inter.npc.SewerCreature(this, r);
-                    sewerCreature.init();
-                    e = sewerCreature;
+                    e = new en.inter.npc.SewerCreature(this, r);
+                    e.init();
                 case CryptDemon:
-                    cryptDemon = new en.inter.npc.CryptDemon(this, r);
-                    cryptDemon.init();
-                    e = cryptDemon;
+                    e = new en.inter.npc.CryptDemon(this, r);
+                    e.init();
                 case Sign:
                     e = null;
                 case Berserk:
                     e = null;
                 case ScoringGuy:
-                    scoringGuy = new en.inter.npc.ScoringGuy(this, r);
-                    scoringGuy.init();
-                    e = scoringGuy;
+                    e = new en.inter.npc.ScoringGuy(this, r);
+                    e.init();
                 case InternMerchant:
-                    internMerchant = new en.inter.npc.InternMerchant(this, r);
-                    internMerchant.init();
-                    e = internMerchant;
+                    e = new en.inter.npc.InternMerchant(this, r);
+                    e.init();
                 case Blacksmith:
-                    blacksmith = new en.inter.npc.Blacksmith(this, r);
-                    blacksmith.init();
-                    e = blacksmith;
+                    e = new en.inter.npc.Blacksmith(this, r);
+                    e.init();
                 case PerkMaster:
-                    perkMaster = new en.inter.npc.PerkMaster(this, r);
-                    perkMaster.init();
-                    e = perkMaster;
+                    e = new en.inter.npc.PerkMaster(this, r);
+                    e.init();
                 case SmallBlacksmith:
-                    smallBlacksmith = new en.inter.npc.SmallBlacksmith(this, r);
-                    smallBlacksmith.init();
-                    e = smallBlacksmith;
+                    e = new en.inter.npc.SmallBlacksmith(this, r);
+                    e.init();
                 case ChallengeGuy:
-                    challengeGuy = new en.inter.npc.ChallengeGuy(this, r);
-                    challengeGuy.init();
-                    e = challengeGuy;
+                    e = new en.inter.npc.ChallengeGuy(this, r);
+                    e.init();
                 case Tailor:
-                    tailor = new en.inter.npc.Tailor(this, r);
-                    tailor.init();
-                    e = tailor;
+                    e = new en.inter.npc.Tailor(this, r);
+                    e.init();
                 case GlitchedKnight:
-                    glitchedKnight = new en.inter.npc.GlitchedKnight(this, r);
-                    glitchedKnight.init();
-                    e = glitchedKnight;
+                    e = new en.inter.npc.GlitchedKnight(this, r);
+                    e.init();
                 case TickPriest:
-                    tickPriest = new en.inter.npc.TickPriest(this, r);
-                    tickPriest.init();
-                    e = tickPriest;
+                    e = new en.inter.npc.TickPriest(this, r);
+                    e.init();
                 case CollectorIntern:
-                    collectorIntern = new en.inter.npc.CollectorIntern(this, r);
-                    collectorIntern.init();
-                    e = collectorIntern;
+                    e = new en.inter.npc.CollectorIntern(this, r);
+                    e.init();
                 case TrainingKnight:
-                    trainingKnight = new en.inter.npc.TrainingKnight(this, r, false);
-                    trainingKnight.init();
-                    e = trainingKnight;
+                    e = new en.inter.npc.TrainingKnight(this, r, false);
+                    e.init();
                 case TrainingKnightBoss:
-                    trainingKnightBoss = new en.inter.npc.TrainingKnightBoss(this, r);
-                    trainingKnightBoss.init();
-                    e = trainingKnightBoss;
+                    e = new en.inter.npc.TrainingKnightBoss(this, r);
+                    e.init();
                 case AspectMaster:
-                    aspectMaster = new en.inter.npc.AspectMaster(this, r);
-                    aspectMaster.init();
-                    e = aspectMaster;
+                    e = new en.inter.npc.AspectMaster(this, r);
+                    e.init();
                 case Fisherfish:
-                    fisherfish = new en.inter.npc.Fisherfish(this, r);
-                    fisherfish.init();
-                    e = fisherfish;
+                    e = new en.inter.npc.Fisherfish(this, r);
+                    e.init();
                 case Banker:
-                    banker = new en.inter.npc.Banker(this, r);
-                    banker.init();
-                    e = banker;
+                    e = new en.inter.npc.Banker(this, r);
+                    e.init();
                 case PiggyBankKid:
-                    piggyBankKid = new en.inter.npc.PiggyBankKid(this, r);
-                    piggyBankKid.init();
-                    e = piggyBankKid;
+                    e = new en.inter.npc.PiggyBankKid(this, r);
+                    e.init();
                 case GuillainLibrarian:
-                    guillainLibrarian = new en.inter.npc.GuillainLibrarian(this, r);
-                    guillainLibrarian.init();
-                    e = guillainLibrarian;
+                    e = new en.inter.npc.GuillainLibrarian(this, r);
+                    e.init();
                 case GuillainMimic:
-                    guillainMimic = new en.inter.npc.GuillainMimic(this, r);
-                    guillainMimic.init();
-                    e = guillainMimic;
+                    e = new en.inter.npc.GuillainMimic(this, r);
+                    e.init();
                 case GuillainHidden:
-                    guillainHidden = new en.inter.npc.GuillainHidden(this, r);
-                    guillainHidden.init();
-                    e = guillainHidden;
+                    e = new en.inter.npc.GuillainHidden(this, r);
+                    e.init();
                 case SoulKnightBug:
-                    soulKnightBug = new en.inter.npc.SoulKnightBug(this, r);
-                    soulKnightBug.init();
-                    e = soulKnightBug;
+                    e = new en.inter.npc.SoulKnightBug(this, r);
+                    e.init();
                 case BossRushNPC:
-                    bossRushNPC = new en.inter.npc.BossRushNPC(this, r);
-                    bossRushNPC.init();
-                    e = bossRushNPC;
+                    e = new en.inter.npc.BossRushNPC(this, r);
+                    e.init();
                 case Architect:
-                    architect = new en.inter.npc.Architect(this, r);
-                    architect.init();
-                    e = architect;
+                    e = new en.inter.npc.Architect(this, r);
+                    e.init();
                 case SlayTheSpireNeow:
-                    slayTheSpireNeow = new en.inter.npc.SlayTheSpireNeow(this, r);
-                    slayTheSpireNeow.init();
-                    e = slayTheSpireNeow;
+                    e = new en.inter.npc.SlayTheSpireNeow(this, r);
+                    e.init();
                 case AlucardNpc:
-                    alucardNpc = new en.inter.npc.AlucardNpc(this, r);
-                    alucardNpc.init();
-                    e = alucardNpc;
+                    e = new en.inter.npc.AlucardNpc(this, r);
+                    e.init();
                 case RichterNpc:
-                    richterNpc = new en.inter.npc.RichterNpc(this, r);
-                    richterNpc.init();
-                    e = richterNpc;
+                    e = new en.inter.npc.RichterNpc(this, r);
+                    e.init();
                 case CollectorShanoa:
-                    collectorShanoa = new en.inter.npc.CollectorShanoa(this, r);
-                    collectorShanoa.init();
-                    e = collectorShanoa;
+                    e = new en.inter.npc.CollectorShanoa(this, r);
+                    e.init();
                 case Maria:
-                    maria = new en.inter.npc.Maria(this, r);
-                    maria.init();
-                    e = maria;
+                    e = new en.inter.npc.Maria(this, r);
+                    e.init();
                 case TailorDaughter:
-                    tailorDaughter = new en.inter.npc.TailorDaughter(this, r);
-                    tailorDaughter.init();
-                    e = tailorDaughter;
+                    e = new en.inter.npc.TailorDaughter(this, r);
+                    e.init();
             }
             if (e != null) {
                 this.map.addPlatformOccupation(e.cx, e.cy, 5);

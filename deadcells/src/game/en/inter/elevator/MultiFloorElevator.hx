@@ -960,8 +960,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         super.onArrival(aDir);
         this.acceleration = 0.013;
         var currentDoor: en.inter.door.ElevatorDoor = this.elevatorDoors[this.currentFloor];
-        var var26: Int = (currentDoor == null ? this.dir : ((currentDoor.cx + currentDoor.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        currentDoor.open(var26, 400, 0.8);
+        currentDoor.open(currentDoor == null ? this.dir : ((currentDoor.cx + currentDoor.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);
         var currentDoorLight: tool.EntityLight = currentDoor.light;
         currentDoorLight.invalidateDebug = true;
         currentDoorLight.l.shader.intensity__ = 0.0 * currentDoorLight.globalAlpha;

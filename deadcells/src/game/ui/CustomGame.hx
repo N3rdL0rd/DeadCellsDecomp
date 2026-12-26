@@ -2905,8 +2905,7 @@ class CustomGame extends Process {
         this.widgets.push(wrapper);
         var metas: Array<String> = ["RandomCC", "RandomBow", "RandomShield", "ShopRerolls", "ShopCategories", "PokebombUnlock", "ArmoryUnlock", "ExploKey"];
         var var20: ((String, String) -> Int) = (a, b) -> (this.user.itemMeta.hasUnlockedItem(a) && !this.user.itemMeta.hasUnlockedItem(b) ? -1 : 1);
-        var var21: ((Dynamic, Dynamic) -> Int) = (var20 == null ? null : (__anon_6724).bind(var20, _, _));
-        metas.sort(var21);
+        metas.sort(var20);
         for (s in metas) {
             if (!this.user.itemMeta.hasUnlockedItem(s) && this.cgData.itemIsLocked(s)) {
                 this.cgData.unlockItem(s);
@@ -2916,7 +2915,10 @@ class CustomGame extends Process {
             items.push(iw);
         }
         wrapper.reflow();
-        wrapper.onValidate = () -> new CustomItemManager(this, null, cast metas);
+        wrapper.onValidate = function(): Void {
+            new CustomItemManager(this, null, metas);
+            return;
+        };
     }
 
     public function createItemsGroupWidget(group: Int): Void {

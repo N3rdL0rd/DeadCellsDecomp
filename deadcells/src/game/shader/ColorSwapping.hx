@@ -21,61 +21,36 @@ class ColorSwapping extends hxsl.Shader {
     }
 
     public function setColorsData(colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>): Void {
-        if (colorsData == null) {
-            this.colorsCount__ = 0;
-            return;
-        }
-        if (this.MAX_COLORS_COUNT__ < colorsData.length) {
-            tool.log.LogUtils.logError("Trying to set too many colors data. Keeping only the " + this.MAX_COLORS_COUNT__ + " first.", cast { fileName: "src/shader/ColorSwapping.hx", lineNumber: 89, className: "shader.ColorSwapping", methodName: "setColorsData" });
-            var slice2: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }> = colorsData.slice(0, this.MAX_COLORS_COUNT__);
-            colorsData = slice2;
-        }
-        this.colorsCount__ = colorsData.length;
-        var colorsCount__2: Int = this.colorsCount__;
-        for (i in 0...colorsCount__2) {
-            var colorData: { var source: Int; var target: Int; @:optional var tolerance: Null<Float>; };
-            colorData = colorsData[i];
-            var colorDataSource: Int;
-            colorDataSource = colorData.source;
-            colorData.source = -16777216 | colorDataSource;
-            var colorDataTarget: Int;
-            colorDataTarget = colorData.target;
-            colorData.target = -16777216 | colorDataTarget;
-            var colorDataSource2: Int;
-            colorDataSource2 = colorData.source;
-            var sources__2: Array<h3d.Vector>;
-            sources__2 = this.sources__;
-            var var22: Float;
-            var22 = colorDataSource2 >> 16 & 255;
-            var22 *= 0.00392156862745098;
-            var var25: Float;
-            var25 = colorDataSource2 >> 8 & 255;
-            var25 *= 0.00392156862745098;
-            var var27: Float;
-            var27 = colorDataSource2 & 255;
-            var27 *= 0.00392156862745098;
-            var vector: h3d.Vector;
-            vector = new h3d.Vector(var22, var25, var27, (colorDataSource2 >>> 24) * 0.00392156862745098);
-            sources__2[i] = vector;
-            var colorDataTarget2: Int;
-            colorDataTarget2 = colorData.target;
-            var targets__2: Array<h3d.Vector>;
-            targets__2 = cast this.targets__;
-            var var33: Float;
-            var33 = colorDataTarget2 >> 16 & 255;
-            var33 *= 0.00392156862745098;
-            var var35: Float;
-            var35 = colorDataTarget2 >> 8 & 255;
-            var35 *= 0.00392156862745098;
-            var var36: Float;
-            var36 = colorDataTarget2 & 255;
-            var36 *= 0.00392156862745098;
-            var vector2: h3d.Vector;
-            vector2 = new h3d.Vector(var33, var35, var36, (colorDataTarget2 >>> 24) * 0.00392156862745098);
-            targets__2[i] = vector2;
-            this.targets__[i].w = cast(colorData.tolerance, Float);
-        }
+    if (colorsData == null) {
+        this.colorsCount__ = 0;
+        return;
     }
+    if (colorsData.length > this.MAX_COLORS_COUNT__) {
+        tool.log.LogUtils.logError("Trying to set too many colors data. Keeping only the " + this.MAX_COLORS_COUNT__ + " first.", cast { fileName: "src/shader/ColorSwapping.hx", lineNumber: 89, className: "shader.ColorSwapping", methodName: "setColorsData" });
+        colorsData = colorsData.slice(0, this.MAX_COLORS_COUNT__);
+    }
+    this.colorsCount__ = colorsData.length;
+    for (i in 0...this.colorsCount__) {
+        var colorData = colorsData[i];
+        colorData.source = -16777216 | colorData.source;
+        colorData.target = -16777216 | colorData.target;
+        var colorDataSource = colorData.source;
+        this.sources__[i] = new h3d.Vector(
+            (colorDataSource >> 16 & 255) * 0.00392156862745098,
+            (colorDataSource >> 8 & 255) * 0.00392156862745098,
+            (colorDataSource & 255) * 0.00392156862745098,
+            (colorDataSource >>> 24) * 0.00392156862745098
+        );
+        var colorDataTarget = colorData.target;
+        this.targets__[i] = new h3d.Vector(
+            (colorDataTarget >> 16 & 255) * 0.00392156862745098,
+            (colorDataTarget >> 8 & 255) * 0.00392156862745098,
+            (colorDataTarget & 255) * 0.00392156862745098,
+            (colorDataTarget >>> 24) * 0.00392156862745098
+        );
+        this.targets__[i].w = cast colorData.tolerance;
+    }
+}
 
     public override function updateConstants(globals: hxsl.Globals): Void {
         this.constBits = 0;

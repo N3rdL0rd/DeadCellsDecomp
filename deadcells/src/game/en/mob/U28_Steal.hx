@@ -1986,15 +1986,13 @@ class U28_Steal extends en.Mob {
         cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
         if (this.onGoldPile && !this.cd.fastCheck.exists(1746927616)) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1746927616, (0.3 + (0.1 + Math.random() * 0.19999999999999998)) * this.cd.baseFps, false);
+            var cd4: tool.Cooldown = this.cd;
+            cd3._setF(1746927616, (0.3 + (0.1 + Math.random() * 0.19999999999999998)) * cd4.baseFps, false);
             var goldPile2: en.inter.PileOfGold = this.goldPile;
             var goldPile3: en.inter.PileOfGold = this.goldPile;
             var goldPile4: Entity = this.goldPile;
             var fx2: Fx = this._level.fx;
-            var var85: Float = goldPile2.cx + goldPile2.xr;
-            var var97: Float = (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5;
-            var var98: Int = (goldPile4 == null ? this.dir : ((goldPile4.cx + goldPile4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            fx2.hitLooseGold(var85 * 24.0, var97, -var98, 5, 10);
+            fx2.hitLooseGold((goldPile2.cx + goldPile2.xr) * 24.0, (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5, -((goldPile4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (goldPile4.cx + goldPile4.xr) * 24.0 ? -1 : 1))), 5, 10);
         }
         if (this.aTarget != null) {
             if (this.aTarget.affects[48].length > 0 && this.cd.fastCheck.exists(1744830464)) {

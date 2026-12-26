@@ -58,18 +58,28 @@ class TierInfoFree extends TierInfo {
         var scaleFactor: Float = 1.15;
         var totalScale: Array<Float> = ([] : Array<Float>);
         var scaledLife: Array<Int> = ([] : Array<Int>);
-        var calculateScale: ((Int) -> Void) = (__lam0: Int) -> __anon_37639(__ClosureCtx_24375.Ctx(scaleFactor, totalScale, scaledLife, this), __lam0);
+        var calculateScale: ((Int) -> Void) = function(totalScale2: Int): Void {
+            var var20: Float = 100.0 * (Math.pow(scaleFactor, totalScale2 - 1) - 1.0);
+            var var26: Int = Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0)));
+            totalScale[0] = var26;
+            var heroInventory: tool.Inventory = this.hero.inventory;
+            var brutTier: Int = this.get_brutTier();
+            var tactTier: Int = this.get_tactTier();
+            var survTier: Int = this.get_survTier();
+            var scaleHeroLifeToTier2: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
+            scaledLife[0] = scaleHeroLifeToTier2;
+        };
         var tier2: String = this.tier;
         switch (tier2) {
             case "Brutality":
                 calculateScale(this.get_brutTier());
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "U34_FREE_TIER_SELECT_DMG +::prct::% dmg {BRUTALITY@BR}", { _prct: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {BRUTALITY@BR}", { _prct: totalScale[0] }));
             case "Survival":
                 calculateScale(this.get_survTier());
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "U34_FREE_TIER_SELECT_DMG +::prct::% dmg {SURVIVAL@SU}", { _prct: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {SURVIVAL@SU}", { _prct: totalScale[0] }));
             case "Tactic":
                 calculateScale(this.get_tactTier());
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "U34_FREE_TIER_SELECT_DMG +::prct::% dmg {TACTIC@TA}", { _prct: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("U34_FREE_TIER_SELECT_DMG +::prct::% dmg {TACTIC@TA}", { _prct: totalScale[0] }));
         }
         if (this.statCountText != null) {
             var statCountStr: String = "";

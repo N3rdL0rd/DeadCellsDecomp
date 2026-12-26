@@ -235,8 +235,8 @@ class CrossEntity extends Entity {
         var var65: Int = Type.enumIndex(Type.typeof(propsColor));
         switch (var65) {
             case 1:
-                var var66: Int = cast(propsColor, Int);
-                var var24: Int = cast(propsColor2, Int);
+                var var66: UInt = cast(propsColor, UInt);
+                var var24: UInt = cast(propsColor2, UInt);
                 var var67: Float = var66 >>> 16;
                 var var73: Float = var67 + ((var24 >>> 16) - var67) * var64;
                 var var78: Float = var66 >>> 8 & 255;
@@ -248,7 +248,6 @@ class CrossEntity extends Entity {
                 var var33: { var b: Int; var g: Int; var r: Int; } = cast propsColor;
                 var var34: { var b: Int; var g: Int; var r: Int; } = cast propsColor2;
                 var var114: Float = (var64 < 0.0 ? 0.0 : (var64 > 1.0 ? 1.0 : var64));
-                var var116: Float = var114;
                 var var125: Int = Std.int(var33.r + (var34.r - var33.r) * var114);
                 var var134: Int = Std.int(var33.g + (var34.g - var33.g) * var114);
                 color = cast({ r: var125, g: var134, b: Std.int(var33.b + (var34.b - var33.b) * var114) }, Int);
