@@ -133,21 +133,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         this.comeBack();
         this.dx = 0.0;
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_blade.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var var30: Float;
-        if (this.spr != null) {
-            var30 = this.spr.x;
-        } else {
-            var30 = (this.cx + this.xr) * 24.0;
-        }
-        var var37: Float;
-        if (this.spr != null) {
-            var37 = this.spr.y;
-        } else {
-            var37 = (this.cy + this.yr) * 24.0;
-        }
-        lAudio2.playEventAt(loadCache2, var30, var37, 0.5, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_blade.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, 0.5, null, null);
         while (true) {
             var var20: LevelMap;
             if (this._level == null) {

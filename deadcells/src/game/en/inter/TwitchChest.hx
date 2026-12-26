@@ -435,9 +435,7 @@ class TwitchChest extends en.Interactive {
             return false;
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(null, 1, null);
-        var i: Int = 0;
-        while (i < en.inter.TwitchChest.DMG_PER_VOTE) {
-            i++;
+        for (i in 0...en.inter.TwitchChest.DMG_PER_VOTE) {
             tool.atk.AttackUtils.hit(a, this);
         }
         this.hitNearbyMobs(25.0);

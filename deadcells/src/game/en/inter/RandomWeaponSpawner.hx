@@ -138,19 +138,14 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public function applyQualities(item: tool.InventItem): Void {
-        var var11: Float;
-        var var24: Float;
         var newQual: Int = item.getUpgradeLevel();
-        var var4: Int = 0;
-        while (var4 < en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT) {
-            var i: Int = var4;
-            var4++;
-            var11 = this.qualityProbabilities[i];
+        for (i in 0...en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT) {
+            var prob: Float = this.qualityProbabilities[i];
             var rseed2: Rand = this.rseed;
-            var seed2: Float = rseed2.seed;
-            var24 = (rseed2.seed * 16807.0) % 2147483647.0;
-            rseed2.seed = var24;
-            if (var11 >= ((Std.int(var24) & 1073741823) : Int) % 10007 / 10007.0) {
+            var seed2: Float = (rseed2.seed * 16807.0) % 2147483647.0;
+            rseed2.seed = seed2;
+            var randValue: Float = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0;
+            if (prob >= randValue) {
                 newQual++;
             }
         }

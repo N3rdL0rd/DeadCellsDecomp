@@ -3596,12 +3596,9 @@ class LevelMap implements hxbit.Serializable {
     public function addSpot(k: Int, cx: Float, cy: Float): Void {
         var cx1: Int = Std.int(cx);
         var cy1: Int = Std.int(cy);
-        (this.spots.get(k) : Array<Dynamic>).push(new tool.CPoint(cx1, cy1));
+        (this.spots.get(k) : Array<tool.CPoint>).push(new tool.CPoint(cx1, cy1));
         if (this.fastSpots[cx1 + cy1 * this.wid] == null) {
-            var fastSpots2: Array<SpotFlags> = cast this.fastSpots;
-            var var26: Int = cx1 + cy1 * this.wid;
-            var spotFlags2: SpotFlags = new SpotFlags();
-            fastSpots2[var26] = spotFlags2;
+            this.fastSpots[cx1 + cy1 * this.wid] = new SpotFlags();
         }
         var spotFlags: SpotFlags = this.fastSpots[cx1 + cy1 * this.wid];
         if (k > 31) {

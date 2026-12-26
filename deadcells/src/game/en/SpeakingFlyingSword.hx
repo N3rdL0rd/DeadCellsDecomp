@@ -72,14 +72,9 @@ class SpeakingFlyingSword extends Entity {
         this.cachedPositionX = startX;
         this.cachedPositionY = (this.cy + this.yr) * 24.0 + 24.0;
         this.anchorPositionX = targetX;
-        var tw2: Tweenie = this.tw;
-        var var18: TType = TType.TLinear;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.cachedPositionX; }, function(_setV: Dynamic): Void { this.cachedPositionX = cast(_setV, Float); }, null, targetX, var18, 500.0);
-        var tweenie: Tween = _tween;
-        var tw3: Tweenie = this.tw;
-        var var69: TType = TType.TLinear;
-        var _tween1: Tween = tw3.create_(function(): Dynamic { return this.cachedPositionY; }, function(_setV: Dynamic): Void { this.cachedPositionY = cast(_setV, Float); }, null, targetY, var69, 500.0);
-        _tween.onEnd = () -> this.moveState = false;
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.cachedPositionX; }, function(_setV: Dynamic): Void { this.cachedPositionX = cast(_setV, Float); }, null, targetX, TType.TLinear, 500.0);
+        this.tw.create_(function(): Dynamic { return this.cachedPositionY; }, function(_setV: Dynamic): Void { this.cachedPositionY = cast(_setV, Float); }, null, targetY, TType.TLinear, 500.0);
+        _tween.onEnd = function(): Void { this.moveState = false; };
         var play2: AnimManager = this.spr.get_anim().play("atkC", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.8;

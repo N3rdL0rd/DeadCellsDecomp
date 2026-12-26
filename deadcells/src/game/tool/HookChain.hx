@@ -265,7 +265,12 @@ class HookChain extends Process {
         var cd6: Pkg_libs_Cooldown = this.cd;
         var cd7: Pkg_libs_Cooldown = this.cd;
         var var120: CdInst = this.cd._getCdObject(633339904);
-        var var17: Float = (var120 == null ? 0.0 : var120.frames);
+        var var17: Float;
+        if (var120 == null) {
+            var17 = 0.0;
+        } else {
+            var17 = var120.frames;
+        }
         var17 /= this.cd.baseFps;
         var17 += 0.2;
         var17 *= cd7.baseFps;

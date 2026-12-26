@@ -11320,22 +11320,11 @@ this.applyHudLockFade();
         if (i.hasAffix("OilAndFireOnUse")) {
             var inf3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("OilAndFireOnUse");
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, x) -> this._level.addAreaAffectS(inf, x, cast(inf3.props.aoeDuration, Float), 94, cast(inf3.props.aoeDuration, Float), 0.0, null));
-            var var25: pr.Level = this._level;
-            var cx2: Int = this.cx;
-            var var26: LevelMap;
-            if (this._level == null) {
-                var26 = null;
-            } else {
-                var26 = this._level.map;
-            }
-            var25.addTickAreaAffectS(cx2, var26.getGroundY(this.cx, this.cy), 88, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
+            this._level.addTickAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), 88, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
         }
         if (i.hasAffix("LightningAoe")) {
             var inf4: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("LightningAoe");
-            var propsDuration: Float = cast(inf4.props.duration, Float);
-            var var16: Float = Const.scaleHeroValueToTier(cast(inf4.props.dps, Int) * cast(inf4.props.coolDown, Float), super.getRelevantTierFor(i));
-            var16 *= 1.0 + i.getDamageBonus();
-            this.setAffectS(114, propsDuration, var16, null);
+            this.setAffectS(114, cast(inf4.props.duration, Float), Const.scaleHeroValueToTier(inf4.props.dps * cast(inf4.props.coolDown, Float), super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         if (i.hasAffix("AmmoBackOnUse")) {
             for (ammo in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
@@ -20523,13 +20512,7 @@ this.applyHudLockFade();
             super.initIceClones();
             for (c in this.iceClones) {
                 c.e.pivot.copyFrom(this.spr.pivot);
-                var cE: HSprite;
-                cE = c.e;
-                var sprGroupName: String;
-                sprGroupName = this.spr.groupName;
-                var sprFrame: Int;
-                sprFrame = this.spr.frame;
-                                cE.set(null, sprGroupName, sprFrame);
+                c.e.set(null, this.spr.groupName, this.spr.frame);
                 var cE2: HSprite;
                 cE2 = c.e;
                 var sprScaleX2: Float;

@@ -293,15 +293,13 @@ class Cemetery extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var10 in this.all) {
-            if (!var10.isInZBranch()) {
-                var1.push(var10);
+        var nodes: Array<RoomNode> = [];
+        for (n_it in this.all) {
+            if (!n_it.isInZBranch()) {
+                nodes.push(n_it);
             }
         }
-        var nodes: Array<RoomNode> = var1;
-        var var15: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        nodes.sort(var15);
+        nodes.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         var n: RoomNode = null;
         for (n_it in nodes) {
             n = n_it;
@@ -309,14 +307,12 @@ class Cemetery extends level.LevelStruct {
                 n.rType = "Teleport";
             }
         }
-        var n: RoomNode = null;
         for (n_it in nodes) {
             n = n_it;
             if (n.flags & 8 == 0 && n.children.length == 0 && n.calcTypeDistance("Teleport", false) > 1) {
                 super.createTeleportAfter(n, null);
             }
         }
-        var n: RoomNode = null;
         for (n_it in nodes) {
             n = n_it;
             if (n.flags & 8 == 0 && n.spawnDistance > 1 && n.parent != null && n.calcTypeDistance("Teleport", true) > 3) {
@@ -326,7 +322,8 @@ class Cemetery extends level.LevelStruct {
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addAfter(super.getId("start"), null);
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(super.getId("end"), null);
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(super.getId("bigCrypt"), null);
-        for (n in nodes) {
+        for (n_it in nodes) {
+            n = n_it;
             if (n.flags & 8 != 0 && n.parent != null && n.calcTypeDistance("Teleport", true) > 2) {
                 super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(n, null);
             }

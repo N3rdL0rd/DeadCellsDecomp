@@ -1047,17 +1047,15 @@ class Lighthouse extends DynamicBiomeDisp {
         
         
         
-
-        var smogGradientMaxAlpha2: Float = this.smogGradientMaxAlpha;
-        var var15: Float = (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0);
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, smogGradientMaxAlpha2 * var15, TType.TEaseIn, 1500.0);
+        
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0), TType.TEaseIn, 1500.0);
         this.smogGradientFrontSB.alpha = 0.0;
         var tw3: Tweenie = this.tw;
         
         
         
         
-
+        
         _tween = tw3.create_(function(): Dynamic { return this.smogGradientFrontSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientFrontSB.alpha = cast(_setV, Float); }, null, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
     }
 

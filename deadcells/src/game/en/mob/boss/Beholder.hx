@@ -1523,17 +1523,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function endDash(aborted: Bool): Void {
         if (aborted) {
             this.hasSpikesOut = false;
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, "bodyNaked");
+            this.spr.set(null, "bodyNaked");
         } else {
             this._level.viewport.shakeS(Math.abs(Math.cos(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), Math.abs(Math.sin(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), 1.0);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1656750080, 0.1 * this.cd.baseFps, false);
+            this.cd._setF(-1656750080, 0.1 * this.cd.baseFps, false);
         }
         this.dx = this.dy = 0.0;
         this.speedDash = null;
-        var eye2: HSprite = this.eye;
-                eye2.set(null, null);
+        this.eye.set(null, null, 0);
     }
 
     public function setGlobalCD(): Void {

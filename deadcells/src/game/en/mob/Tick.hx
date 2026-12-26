@@ -531,17 +531,10 @@ class Tick extends en.Mob {
                 var var14: LevelMap = (this._level == null ? null : this._level.map);
                 var13 = var14.getRoomAt(this.cx, this.cy);
             }
-            var children2: Array<Dynamic>;
+            var children2: Array<Room>;
             children2 = var13.children;
-            var var26: Room;
-            if (d._level == null) {
-                var26 = null;
-            } else {
-                var var28: LevelMap = (d._level == null ? null : d._level.map);
-                var26 = var28.getRoomAt(d.cx, d.cy);
-            }
             var indexOf2: Int;
-            indexOf2 = children2.indexOf(var26, null);
+            indexOf2 = children2.indexOf((d._level == null ? null : (d._level == null ? null : d._level.map).getRoomAt(d.cx, d.cy)), null);
             if (indexOf2 == -1) {
                 var var35: Room;
                 if (this._level == null) {

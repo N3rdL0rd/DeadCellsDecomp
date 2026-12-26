@@ -18,15 +18,12 @@ class PopDamageSts extends PopDamage {
         this.dx = 0.0;
         this.dy = 0.0;
         super(e, ad, dmgIdx, big, customFont);
-        var text2: Text = this.text;
-        var var9: Int = (big ? 16711680 : this.text.textColor);
-        var lerpC: ColorLerpText = (cast text2.addShader(new ColorLerpText(var9, 16777215, null)) : ColorLerpText);
-        var tw2: Tweenie = e._level.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos__; }, function(_setV: Dynamic): Void { lerpC.lerpPos__ = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
+        var lerpC:ColorLerpText = (cast this.text.addShader(new ColorLerpText(big ? 16711680 : this.text.textColor, 16777215, null)) : ColorLerpText);
+        var tw2:Tweenie = e._level.tw;
+        var _tween:Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos__; }, function(_setV:Dynamic):Void { lerpC.lerpPos__ = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
         this.dy = 2.9 + Math.random() * 0.6000000000000001;
-        var dirSourceToTarget2: Int = ad.dirSourceToTarget();
-        var var45: Float = Math.random() * 1.1;
-        this.dx = dirSourceToTarget2 * (1.1 + var45);
+        var dirSourceToTarget2:Int = ad.dirSourceToTarget();
+        this.dx = dirSourceToTarget2 * (1.1 + Math.random() * 1.1);
     }
 
     public static function create(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }): PopDamageSts {

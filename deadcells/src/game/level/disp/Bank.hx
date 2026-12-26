@@ -442,32 +442,22 @@ class Bank extends BiomeDisp {
                 var18 = false;
             }
             if (var18) {
-                var var113: Int;
-                var113 = z.xmax - z.xmin - 1;
-                var var310: Int;
-                var310 = (var113 == 0 ? 1 : var113);
-                var dx: Float;
-                dx = (z.xmax - z.xmin) * 24 / (var310 + 1);
-                var dy: Float;
-                dy = (z.ymax - z.ymin) * 24 / (var310 + 1);
-                var var20: Array<Int>;
-                var20 = ([] : Array<Int>);
-                for (i in 0...var310) {
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var seed2: Float;
-                    seed2 = rng3.seed;
-                    var var144: Float;
-                    var144 = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var144;
-                    var20.push(Std.int((i + 1) * dy + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
+                var n: Int = z.xmax - z.xmin - 1;
+                if (n == 0) {
+                    n = 1;
                 }
-                var heights: Array<Int>;
-                heights = var20;
+                var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
+                var dy: Float = (z.ymax - z.ymin) * 24 / (n + 1);
+                var heights: Array<Int> = [];
+                for (i in 0...n) {
+                    var rng3: Rand = this.rng;
+                    var var144: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                    rng3.seed = var144;
+                    heights.push(Std.int((i + 1) * dy + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
+                }
                 Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
-                for (i in 0...var310) {
-                    var px: Int;
-                    px = Std.int(z.xmin * 24 + dx * (i + 1));
+                for (i in 0...n) {
+                    var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
                     this.addSuspendedChest(z, px, z.ymin * 24, cast(heights.pop(), Int));
                 }
             }

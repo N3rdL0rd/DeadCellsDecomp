@@ -140,15 +140,9 @@ class Splatter {
             var e: Splatter;
             e = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
-                var eSpr: HSpriteBE;
-                eSpr = e.spr;
-                eSpr.scaleX *= (0.6 + Math.random() * 0.20000000000000007) * (0.5 + 0.5 * (1.0 - i / n));
-                var eSpr2: HSpriteBE;
-                eSpr2 = e.spr;
-                eSpr2.scaleY *= (0.3 + Math.random() * 0.2) * (0.5 + 0.5 * (1.0 - i / n));
-                var eSpr3: HSpriteBE;
-                eSpr3 = e.spr;
-                eSpr3.a *= 0.7 + 0.3 * (1.0 - i / n);
+                e.spr.scaleX *= (0.6 + Math.random() * 0.20000000000000007) * (0.5 + 0.5 * (1.0 - i / n));
+                e.spr.scaleY *= (0.3 + Math.random() * 0.2) * (0.5 + 0.5 * (1.0 - i / n));
+                e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
                 var var183: Float;
                 var183 = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
                 e.spr.rotation = a + var183;
@@ -159,8 +153,9 @@ class Splatter {
                     eCd = e.cd;
                     var var204: Float;
                     var204 = var201 * e.cd.baseFps;
-                    var var36: (Void -> Void);
-                    var36 = () -> e.spr.visible = true;
+                    var var36 = function(): Void {
+                        e.spr.visible = true;
+                    };
                     var var209: Float;
                     var209 = Math.ffloor(var204 * 1000.0) / 1000.0;
                     var var37: CdInst;

@@ -627,21 +627,15 @@ class User implements hxbit.Serializable {
             this.mainGameData = null;
             return;
         }
-        var var4: Int = this.mainGame.data.money;
-        if (var4 > 0) {
+        if (this.mainGame.data.money > 0) {
             if (this.mainGame.data.isCustom && this.mainGame.data.cgData != null && this.mainGame.data.cgData.numSaveMoney >= 0) {
-                var4 = this.itemMeta.getDeathMoneyRetrieval(this.mainGame.data.cgData.numSaveMoney);
-                var dataMoney: Int;
-                dataMoney = this.mainGame.data.money;
-                var var11: Int = (var4 < dataMoney ? var4 : dataMoney);
-                this.deathMoney = var11;
+                var retrieval: Int = this.itemMeta.getDeathMoneyRetrieval(this.mainGame.data.cgData.numSaveMoney);
+                var m1: Int = this.mainGame.data.money;
+                this.deathMoney = (retrieval < m1 ? retrieval : m1);
             } else {
-                var deathMoneyRetrieval: Int;
-                deathMoneyRetrieval = this.itemMeta.getDeathMoneyRetrieval();
-                var dataMoney2: Int;
-                dataMoney2 = this.mainGame.data.money;
-                var var36: Int = (deathMoneyRetrieval < dataMoney2 ? deathMoneyRetrieval : dataMoney2);
-                this.deathMoney = var36;
+                var retrieval2: Int = this.itemMeta.getDeathMoneyRetrieval();
+                var m2: Int = this.mainGame.data.money;
+                this.deathMoney = (retrieval2 < m2 ? retrieval2 : m2);
             }
         }
         if (this.userStats != null && this.userStats.speedrunData != null) {

@@ -3392,22 +3392,22 @@ class Collector extends en.mob.Boss {
         this.mode = en.mob.boss.BCMode.Idle;
         super.removeAllAffects(43);
         super.lockAiS(0.3);
-        this.cd._setS(-1570766848, 0.3, false);
+        this.cd._setF(-1570766848, 0.3 * this.cd.baseFps, false);
         if (this.phase == 4) {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                this.cd._setS(528482304, 1.5, false);
+                this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
             } else {
                 if (this.phase == 1) {
-                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                    this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 2) {
-                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 3) {
-                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         }
                     }
                 }

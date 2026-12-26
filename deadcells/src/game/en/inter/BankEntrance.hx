@@ -2239,19 +2239,16 @@ class BankEntrance extends en.Interactive {
         this._level.fx.customMask(8936388, cast(var9, Float), 0.04, cast(var10, Float), cast(var10, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
-        this.delayer.addS(null, () -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null), 0.2);
+        this.delayer.addS(null, function() {
+            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
+        }, 0.2);
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-        
-
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this.isFocused = false;
         this.chestOpenTop.alpha = 1.0;
         var spr2: HSprite = this.spr;
-                spr2.set(null, "U28Bank/chestBankOpenBottom");
+        spr2.set(null, "U28Bank/chestBankOpenBottom");
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/chest_open1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);

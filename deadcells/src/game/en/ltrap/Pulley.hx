@@ -164,11 +164,13 @@ class Pulley extends en.LevelTrap {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!gearLeft2.pivot.isUndefined && !gearLeft2.pivot.usingFactor) {
+            var pivot: libs.heaps.slib.SpritePivot = gearLeft2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(gearLeft2.pivot.coordX + realX2);
                 var15.y = -Std.int(gearLeft2.pivot.coordY + realY2);
             } else {
-                if (!gearLeft2.pivot.isUndefined && gearLeft2.pivot.usingFactor) {
+                var pivot2: libs.heaps.slib.SpritePivot = gearLeft2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * gearLeft2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * gearLeft2.pivot.centerFactorY + realY2);
                 }
@@ -177,11 +179,13 @@ class Pulley extends en.LevelTrap {
             var rawTileWidth: Float = gearLeft2.rawTile.width;
             var rawTileHeight: Float = gearLeft2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!gearLeft2.pivot.isUndefined && !gearLeft2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = gearLeft2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(gearLeft2.pivot.coordX);
                 var15.y = -Std.int(gearLeft2.pivot.coordY);
             } else {
-                if (!gearLeft2.pivot.isUndefined && gearLeft2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot = gearLeft2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * gearLeft2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * gearLeft2.pivot.centerFactorY);
                 }
@@ -271,11 +275,13 @@ class Pulley extends en.LevelTrap {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!gearRight2.pivot.isUndefined && !gearRight2.pivot.usingFactor) {
+            var pivot: libs.heaps.slib.SpritePivot = gearRight2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(gearRight2.pivot.coordX + realX2);
                 var15.y = -Std.int(gearRight2.pivot.coordY + realY2);
             } else {
-                if (!gearRight2.pivot.isUndefined && gearRight2.pivot.usingFactor) {
+                var pivot2: libs.heaps.slib.SpritePivot = gearRight2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * gearRight2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * gearRight2.pivot.centerFactorY + realY2);
                 }
@@ -284,11 +290,13 @@ class Pulley extends en.LevelTrap {
             var rawTileWidth: Float = gearRight2.rawTile.width;
             var rawTileHeight: Float = gearRight2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!gearRight2.pivot.isUndefined && !gearRight2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = gearRight2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(gearRight2.pivot.coordX);
                 var15.y = -Std.int(gearRight2.pivot.coordY);
             } else {
-                if (!gearRight2.pivot.isUndefined && gearRight2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot = gearRight2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * gearRight2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * gearRight2.pivot.centerFactorY);
                 }

@@ -448,17 +448,10 @@ class Harpy extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
+        this.cd._setS(559939584, (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
-        var var42: Float;
-        if (aTarget2 == null) {
-            var42 = 0.0;
-        } else {
-            var42 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
-        var a: Float = 3.14 + var42 + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+        var a: Float = 3.14 + (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         var s: Float = 0.25 + Math.random() * 0.15000000000000002;
         super.bump(Math.cos(a) * s, Math.sin(a) * s, null);
     }

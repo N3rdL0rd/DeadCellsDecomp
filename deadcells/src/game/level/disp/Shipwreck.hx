@@ -1252,31 +1252,16 @@ class Shipwreck extends DynamicBiomeDisp {
     }
 
     public function placeBlorg(frame: Int, cx: Int, cy: Int, withGlow: Bool): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
-        var var86: Int;
-        var decoGrid2: Array<Int>;
-        var var89: Int;
         var spriteName: String = "blorg/blorg";
         if (withGlow) {
             spriteName = spriteName + "Glow";
         }
-        var var11: Null<Int> = frame;
-        if (var11 == null) {
-            var11 = 0;
-        }
-        var hSprite: HSprite = new HSprite(this.level.slib, spriteName, var11);
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
-        }
+        var hSprite: HSprite = new HSprite(this.level.slib, spriteName, frame);
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
         var blorg: HSprite = hSprite;
         this.blorgSprites.push(blorg);
         this.level.scroller.addChildAt(blorg, Const.DP_ROOM_WALLS);
@@ -1301,11 +1286,10 @@ class Shipwreck extends DynamicBiomeDisp {
         var var84: Int = Math.ceil(tileSize.cy * 0.041666666666666664);
         for (var50 in 0...var84) {
             for (var53 in 0...var80) {
-                var86 = cx + var53 + (cy + var50) * lmap2.wid;
-                decoGrid2 = lmap2.decoGrid;
-                var89 = 1 << Type.enumIndex(var46);
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var86];
+                var var86: Int = cx + var53 + (cy + var50) * lmap2.wid;
+                var decoGrid2: Array<Int> = lmap2.decoGrid;
+                var var89: Int = 1 << Type.enumIndex(var46);
+                var varrmw0: Int = decoGrid2[var86];
                 decoGrid2[var86] = varrmw0 | var89;
             }
         }

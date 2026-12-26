@@ -120,11 +120,11 @@ class PurpleBridge extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var22 = new h2d.col.IPoint();
-            if (!bridgeSpr2.pivot.isUndefined && !bridgeSpr2.pivot.usingFactor) {
+            if (bridgeSpr2.pivot.isUsingCoord()) {
                 var22.x = -Std.int(bridgeSpr2.pivot.coordX + realX2);
                 var22.y = -Std.int(bridgeSpr2.pivot.coordY + realY2);
             } else {
-                if (!bridgeSpr2.pivot.isUndefined && bridgeSpr2.pivot.usingFactor) {
+                if (bridgeSpr2.pivot.isUsingFactor()) {
                     var22.x = -Std.int(realWid2 * bridgeSpr2.pivot.centerFactorX + realX2);
                     var22.y = -Std.int(realHei2 * bridgeSpr2.pivot.centerFactorY + realY2);
                 }
@@ -133,11 +133,11 @@ class PurpleBridge extends en.Interactive {
             var rawTileWidth: Float = bridgeSpr2.rawTile.width;
             var rawTileHeight: Float = bridgeSpr2.rawTile.height;
             var22 = new h2d.col.IPoint();
-            if (!bridgeSpr2.pivot.isUndefined && !bridgeSpr2.pivot.usingFactor) {
+            if (bridgeSpr2.pivot.isUsingCoord()) {
                 var22.x = -Std.int(bridgeSpr2.pivot.coordX);
                 var22.y = -Std.int(bridgeSpr2.pivot.coordY);
             } else {
-                if (!bridgeSpr2.pivot.isUndefined && bridgeSpr2.pivot.usingFactor) {
+                if (bridgeSpr2.pivot.isUsingFactor()) {
                     var22.x = -Std.int(rawTileWidth * bridgeSpr2.pivot.centerFactorX);
                     var22.y = -Std.int(rawTileHeight * bridgeSpr2.pivot.centerFactorY);
                 }
@@ -163,11 +163,11 @@ class PurpleBridge extends en.Interactive {
             var realWid3: Float = endBridgeFrameData.realWid;
             var realHei3: Float = endBridgeFrameData.realHei;
             var155 = new h2d.col.IPoint();
-            if (!endBridge.pivot.isUndefined && !endBridge.pivot.usingFactor) {
+            if (endBridge.pivot.isUsingCoord()) {
                 var155.x = -Std.int(endBridge.pivot.coordX + realX3);
                 var155.y = -Std.int(endBridge.pivot.coordY + realY3);
             } else {
-                if (!endBridge.pivot.isUndefined && endBridge.pivot.usingFactor) {
+                if (endBridge.pivot.isUsingFactor()) {
                     var155.x = -Std.int(realWid3 * endBridge.pivot.centerFactorX + realX3);
                     var155.y = -Std.int(realHei3 * endBridge.pivot.centerFactorY + realY3);
                 }
@@ -176,11 +176,11 @@ class PurpleBridge extends en.Interactive {
             var rawTileWidth2: Float = endBridge.rawTile.width;
             var rawTileHeight2: Float = endBridge.rawTile.height;
             var155 = new h2d.col.IPoint();
-            if (!endBridge.pivot.isUndefined && !endBridge.pivot.usingFactor) {
+            if (endBridge.pivot.isUsingCoord()) {
                 var155.x = -Std.int(endBridge.pivot.coordX);
                 var155.y = -Std.int(endBridge.pivot.coordY);
             } else {
-                if (!endBridge.pivot.isUndefined && endBridge.pivot.usingFactor) {
+                if (endBridge.pivot.isUsingFactor()) {
                     var155.x = -Std.int(rawTileWidth2 * endBridge.pivot.centerFactorX);
                     var155.y = -Std.int(rawTileHeight2 * endBridge.pivot.centerFactorY);
                 }
@@ -212,11 +212,11 @@ class PurpleBridge extends en.Interactive {
                 var realWid4: Float = middleBridgeFrameData.realWid;
                 var realHei4: Float = middleBridgeFrameData.realHei;
                 var256 = new h2d.col.IPoint();
-                if (!middleBridge.pivot.isUndefined && !middleBridge.pivot.usingFactor) {
+                if (middleBridge.pivot.isUsingCoord()) {
                     var256.x = -Std.int(middleBridge.pivot.coordX + realX4);
                     var256.y = -Std.int(middleBridge.pivot.coordY + realY4);
                 } else {
-                    if (!middleBridge.pivot.isUndefined && middleBridge.pivot.usingFactor) {
+                    if (middleBridge.pivot.isUsingFactor()) {
                         var256.x = -Std.int(realWid4 * middleBridge.pivot.centerFactorX + realX4);
                         var256.y = -Std.int(realHei4 * middleBridge.pivot.centerFactorY + realY4);
                     }
@@ -225,11 +225,11 @@ class PurpleBridge extends en.Interactive {
                 var rawTileWidth3: Float = middleBridge.rawTile.width;
                 var rawTileHeight3: Float = middleBridge.rawTile.height;
                 var256 = new h2d.col.IPoint();
-                if (!middleBridge.pivot.isUndefined && !middleBridge.pivot.usingFactor) {
+                if (middleBridge.pivot.isUsingCoord()) {
                     var256.x = -Std.int(middleBridge.pivot.coordX);
                     var256.y = -Std.int(middleBridge.pivot.coordY);
                 } else {
-                    if (!middleBridge.pivot.isUndefined && middleBridge.pivot.usingFactor) {
+                    if (middleBridge.pivot.isUsingFactor()) {
                         var256.x = -Std.int(rawTileWidth3 * middleBridge.pivot.centerFactorX);
                         var256.y = -Std.int(rawTileHeight3 * middleBridge.pivot.centerFactorY);
                     }
@@ -255,11 +255,11 @@ class PurpleBridge extends en.Interactive {
             var realWid5: Float = frameData3.realWid;
             var realHei5: Float = frameData3.realHei;
             var362 = new h2d.col.IPoint();
-            if (!bridgeSpr4.pivot.isUndefined && !bridgeSpr4.pivot.usingFactor) {
+            if (bridgeSpr4.pivot.isUsingCoord()) {
                 var362.x = -Std.int(bridgeSpr4.pivot.coordX + realX5);
                 var362.y = -Std.int(bridgeSpr4.pivot.coordY + realY5);
             } else {
-                if (!bridgeSpr4.pivot.isUndefined && bridgeSpr4.pivot.usingFactor) {
+                if (bridgeSpr4.pivot.isUsingFactor()) {
                     var362.x = -Std.int(realWid5 * bridgeSpr4.pivot.centerFactorX + realX5);
                     var362.y = -Std.int(realHei5 * bridgeSpr4.pivot.centerFactorY + realY5);
                 }
@@ -268,11 +268,11 @@ class PurpleBridge extends en.Interactive {
             var rawTileWidth4: Float = bridgeSpr4.rawTile.width;
             var rawTileHeight4: Float = bridgeSpr4.rawTile.height;
             var362 = new h2d.col.IPoint();
-            if (!bridgeSpr4.pivot.isUndefined && !bridgeSpr4.pivot.usingFactor) {
+            if (bridgeSpr4.pivot.isUsingCoord()) {
                 var362.x = -Std.int(bridgeSpr4.pivot.coordX);
                 var362.y = -Std.int(bridgeSpr4.pivot.coordY);
             } else {
-                if (!bridgeSpr4.pivot.isUndefined && bridgeSpr4.pivot.usingFactor) {
+                if (bridgeSpr4.pivot.isUsingFactor()) {
                     var362.x = -Std.int(rawTileWidth4 * bridgeSpr4.pivot.centerFactorX);
                     var362.y = -Std.int(rawTileHeight4 * bridgeSpr4.pivot.centerFactorY);
                 }

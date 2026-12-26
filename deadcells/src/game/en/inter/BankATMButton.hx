@@ -67,7 +67,7 @@ class BankATMButton extends en.Interactive {
             }
             if (var53) {
                 var banker: en.inter.npc.Banker;
-                banker = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<Dynamic>)[0];
+                banker = (cast this._level.entitiesByClass.get(37380) : Array<en.inter.npc.Banker>)[0];
                 if (banker != null) {
                     new BankAtm(by, banker, this);
                     return;
@@ -77,27 +77,27 @@ class BankATMButton extends en.Interactive {
             this._level.game.hud.setDebtCountVisibility();
             this.giveMoney();
             this.reduceUseLeft();
-            return;
-        }
-        this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
-        var var73: String = GetText.inlineL113(Lang.t, "U28_ATM_LIMIT", null);
-        var var76: Null<Int> = Text.COLORS.get("BR");
-        if (var76 == null) {
-            var76 = 16777215;
-        }
-        if (this.life > 0 && !this.destroyed) {
-            super.say(var73, null, null, null);
-            if (this.lastSay != null) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
-                get2 = this.cd.fastCheck.get(226492416);
-                var var40: Float = (get2 == null ? 0.0 : get2.frames);
-                cd2._setF(226492416, var40 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(cast(var76, Int));
+        } else {
+            this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
+            var var73: String = GetText.inlineL113(Lang.t, "U28_ATM_LIMIT", null);
+            var var76: Null<Int> = Text.COLORS.get("BR");
+            if (var76 == null) {
+                var76 = 16777215;
+            }
+            if (this.life > 0 && !this.destroyed) {
+                super.say(var73, null, null, null);
+                if (this.lastSay != null) {
+                    var cd2: tool.Cooldown;
+                    cd2 = this.cd;
+                    var cd3: tool.Cooldown;
+                    cd3 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
+                    get2 = this.cd.fastCheck.get(226492416);
+                    var var40: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, var40 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    this.lastSay.hideBg();
+                    this.lastSay.tf.set_textColor(cast(var76, Int));
+                }
             }
         }
     }

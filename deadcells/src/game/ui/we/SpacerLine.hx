@@ -15,10 +15,11 @@ class SpacerLine extends WindowElement {
         super(win);
         this.uHei = cast(uHei, Float);
         this.contentWrapper.set_horizontalAlign(h2d.FlowAlign.Middle);
+        var zzSmooth0: Null<Bool> = null;
         var var10: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
         var var11: Null<Float> = cast 0;
-        var contentWrapper2: h2d.Flow = this.contentWrapper;
+        var contentWrapper2 = this.contentWrapper;
         if (var11 == null) {
             var11 = 0.0;
         }
@@ -37,14 +38,14 @@ class SpacerLine extends WindowElement {
         pivot2.centerFactorY = cast(var11, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var id: String = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(id) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + id;
         }
         this.line.alpha = cast(v02, Float);
         var lineColor2: h3d.Vector = this.line.color;

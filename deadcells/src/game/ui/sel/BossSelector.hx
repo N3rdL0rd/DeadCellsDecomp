@@ -139,29 +139,17 @@ class BossSelector extends GridSelector {
             }
         }
         if (filteredPickedBoss.length > 0) {
-            var entry: { var idx: Int; var kind: String; var state: Int; } = filteredPickedBoss[0];
-            var var30: Int;
-            if (state != null) {
-                var30 = cast(state, Int);
-            } else {
-                if (entry.state + 1 > 2) {
-                    var30 = 0;
-                } else {
-                    var30 = entry.state + 1;
-                }
-            }
-            entry.state = var30;
+            var entry = filteredPickedBoss[0];
+            entry.state = (state != null ? cast(state, Int) : (entry.state + 1 > 2 ? 0 : entry.state + 1));
             if (entry.state == 0) {
                 this.pickedBoss.remove(entry);
             }
         } else {
-            var pickedBoss2: Array<{ var idx: Int; var kind: String; var state: Int; }> = cast this.pickedBoss;
-            var var40: { var idx: Int; var kind: String; var state: Int; } = cast {};
-            var40.kind = bossId;
-            var var41: Int = (state != null ? cast(state, Int) : 1);
-            var40.state = var41;
-            var40.idx = i;
-            pickedBoss2.push(var40);
+            this.pickedBoss.push({
+                kind: bossId,
+                state: (state != null ? cast(state, Int) : 1),
+                idx: i
+            });
         }
     }
 

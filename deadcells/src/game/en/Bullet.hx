@@ -87,10 +87,7 @@ class Bullet extends Entity {
         this.radius = 24.0 * (Std.is(from, en.Hero) ? 0.66 : 0.4);
         this.ammoDropped = false;
         this.destroyOnCinematic = true;
-        var var90: Float = from.get_shootX() + Math.cos(ang) * 15.0;
-        var var20: Float = from.get_shootY();
-        var20 += Math.sin(ang) * 15.0;
-        this.initOrigin(var90, var20);
+        this.initOrigin(from.get_shootX() + Math.cos(ang) * 15.0, from.get_shootY() + Math.sin(ang) * 15.0);
         this.dx = Math.cos(ang) * 0.9 * cast(spd, Float);
         this.dy = Math.sin(ang) * 0.9 * cast(spd, Float);
         if (this.parent.affects[24].length > 0) {
@@ -99,8 +96,7 @@ class Bullet extends Entity {
         }
         if (this.parent.affects[48].length > 0) {
             if (this.parent.affects[123].length > 0) {
-                var20 = this.parent.getHighestAffectValue(123);
-                this.setAffectS(123, 99999.0, var20, null);
+                this.setAffectS(123, 99999.0, this.parent.getHighestAffectValue(123), null);
             }
         }
         if (a != null && a.hasAffix("Pierce")) {

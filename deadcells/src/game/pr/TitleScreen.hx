@@ -439,7 +439,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (this.news != null) {
                 var news2: NewsPanel;
                 news2 = this.news;
-                news2.hidden = this.leaderboard.visible;
+                news2.hidden = !(!this.leaderboard.visible);
                 news2.updateVisible();
                 if (NewsPanel.data != null) {
                 }
@@ -457,12 +457,7 @@ class TitleScreen extends Pkg_ui_Process {
                 var gameExistsOnTwitch: Bool;
                 gameExistsOnTwitch = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData._twitchMode;
                 if (gameExistsOnTwitch) {
-                    var var68: String;
-                    if (gameExistAndIsCustom) {
-                        var68 = GetText.inlineL113(Lang.t, "Continuer (mode personnalisé - streaming)", null);
-                    } else {
-                        var68 = GetText.inlineL113(Lang.t, "Continuer (mode normal - streaming)", null);
-                    }
+                    var var68: String = gameExistAndIsCustom ? GetText.inlineL113(Lang.t, "Continuer (mode personnalisé - streaming)", null) : GetText.inlineL113(Lang.t, "Continuer (mode normal - streaming)", null);
                     var var22: (Void -> Void);
                     var22 = function() {
         if (!Main.ME.isStreamConfigured()) {
@@ -471,23 +466,13 @@ class TitleScreen extends Pkg_ui_Process {
             this.close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8));
         }
     };
-                    var var78: String;
-                    if (!Main.ME.isStreamConfigured()) {
-                        var78 = GetText.inlineL113(Lang.t, "Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.", null);
-                    } else {
-                        var78 = null;
-                    }
+                    var var78: String = !Main.ME.isStreamConfigured() ? GetText.inlineL113(Lang.t, "Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.", null) : null;
                     this.addMenu(var68, var22, var78, null);
                 } else {
                     if (!gameExistsOnTwitch) {
                         var close2: (((Void -> Void)) -> Void);
                         close2 = this.close;
-                        var var83: String;
-                        if (gameExistAndIsCustom) {
-                            var83 = GetText.inlineL113(Lang.t, "Continuer (mode personnalisé)", null);
-                        } else {
-                            var83 = GetText.inlineL113(Lang.t, "Continuer (mode normal)", null);
-                        }
+                        var var83: String = gameExistAndIsCustom ? GetText.inlineL113(Lang.t, "Continuer (mode personnalisé)", null) : GetText.inlineL113(Lang.t, "Continuer (mode normal)", null);
                         this.addMenu(var83, () -> close2(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
                     }
                 }
@@ -504,33 +489,14 @@ class TitleScreen extends Pkg_ui_Process {
         }
         return;
     };
-            var var105: String;
-            if (gameExists) {
-                var105 = GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null);
-            } else {
-                var105 = null;
-            }
+            var var105: String = gameExists ? GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null) : null;
             this.addMenu(var99, var100, var105, null);
             var customIsEnabled: Bool = this.user != null && this.user.canPlayCustomGame();
-            var var112: (Void -> Void) = function(): Void {
-
-        (this.customModeMenu)(false);
-    
-        };
+            var var112: (Void -> Void) = this.customModeMenu.bind(false);
             var var117: String = GetText.inlineL113(Lang.t, "Mode personnalisé", null);
-            var var118: String;
-            if (customIsEnabled) {
-                var118 = null;
-            } else {
-                var118 = GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
-            }
+            var var118: String = customIsEnabled ? null : GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
             this.addMenu(var117, var112, var118, customIsEnabled);
-            var var131: String;
-            if (this.isStreamEnable) {
-                var131 = GetText.inlineL113(Lang.t, "Streaming : Activé", null);
-            } else {
-                var131 = GetText.inlineL113(Lang.t, "Streaming : Désactivé", null);
-            }
+            var var131: String = this.isStreamEnable ? GetText.inlineL113(Lang.t, "Streaming : Activé", null) : GetText.inlineL113(Lang.t, "Streaming : Désactivé", null);
             this.addMenu(var131, function() {
         if (!Main.ME.isStreamConfigured()) {
             this.showOptions(OptionsSection.S_Stream);
@@ -544,12 +510,7 @@ class TitleScreen extends Pkg_ui_Process {
                 this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
             }
             var scoreEnabled: Bool = this.user != null && this.user.itemMeta.hasPermanentItem("ScoringKey");
-            var help: String;
-            if (!scoreEnabled) {
-                help = GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
-            } else {
-                help = GetText.inlineL113(Lang.t, "Vous devez être connecté à Internet pour pouvoir jouer à ce mode.", null);
-            }
+            var help: String = !scoreEnabled ? GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null) : GetText.inlineL113(Lang.t, "Vous devez être connecté à Internet pour pouvoir jouer à ce mode.", null);
             this.addMenu(GetText.inlineL113(Lang.t, "Défi Quotidien", null), () -> this.close(() -> Main.ME.launchGame(LaunchMode.NewScoringGame, false, 0.8)), help, scoreEnabled);
         } else {
             this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), function(): Void {
@@ -562,10 +523,11 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var var200: String = GetText.inlineL113(Lang.t, "UPDATE_POPUP_SHOW", null);
         var var201: (Void -> Void);
-        if ((() -> new UpdatePopUp(null, null)) == null) {
+        var popupFn: (Void -> Void) = () -> new UpdatePopUp(null, null);
+        if (popupFn == null) {
             var201 = null;
         } else {
-            var201 = () -> new UpdatePopUp(null, null);
+            var201 = popupFn;
         }
         this.addMenu(var200, var201, null, null);
         this.fControlLabel.set_visible(true);

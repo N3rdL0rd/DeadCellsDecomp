@@ -197,16 +197,8 @@ class ShovelCampFire extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var11: Null<Int>;
         var fx2: Fx = this._level.fx;
-        var var23: Float = this.cx + this.xr;
-        var var34: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        if (this.lastAtkData != null) {
-            var11 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var11 = 0;
-        }
-        fx2.jarExplosion(var23 * 24.0, var34, 15704666, 8859423, var11);
+        fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         var lAudio2: LevelAudio = this._level.lAudio;
         var random2: Int = Std.random(4);
         var var19: hxd.res.Sound = switch (random2) {

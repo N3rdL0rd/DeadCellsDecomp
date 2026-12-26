@@ -54,19 +54,16 @@ class LevelGen {
             this.countTryWithDifferentSeed = 0;
         }
         var root: RoomNode = this.generateGraph(user, ldat, rnd);
-        var stack: Array<RoomNode>;
         var alts: Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }> = ([] : Array<{ var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }>);
         var roomErrors: haxe.ds.StringMap<Int> = new haxe.ds.StringMap<Int>();
-        var i: Int = 0;
-        while (i < LevelGen.GENMAP_TRY) {
-            i++;
+        for (i in 0...LevelGen.GENMAP_TRY) {
             var m: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; };
             m = this.generateMaps(ldat, RoomNode.copyRec(root), rnd);
             if (m.valid) {
                 alts.push(m);
             } else {
                 for (map in m.maps) {
-                    stack = [map.root];
+                    var stack: Array<RoomNode> = [map.root];
                     while (stack.length > 0) {
                         var room: RoomNode;
                         room = stack.shift();
@@ -97,8 +94,7 @@ class LevelGen {
         if (alts.length == 0 && this.countTryWithDifferentSeed >= 2) {
             throw new SeedErrorException('LevelGen: id=${ldat.id} seed=$seed over 2 seed retry, e=Seed error', root, roomErrors);
         }
-        var var42: ((Dynamic, Dynamic) -> Int) = (((a, b) -> b.score - a.score) == null ? null : (a, b) -> b.score - a.score);
-        alts.sort(var42);
+        alts.sort((a, b) -> b.score - a.score);
         var best: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; } = alts[0];
         return this.buildData(user, ldat, seed, best, rnd);
     }

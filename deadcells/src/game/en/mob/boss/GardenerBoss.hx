@@ -4936,42 +4936,24 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function endAirSickle(): Void {
         this.action = en.mob.boss.BossAction.Sickles;
-        this.gravity = 0.065 * 3.0 * this.currentSpeed;
+        this.gravity = 0.065 * 3 * this.currentSpeed;
         this.hasGravity = true;
         this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
         this.spr.get_anim().play("stomp", null, null).loop(null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1990197248, 1.25 * this.cd.baseFps, false);
         var ox: Int = 3;
-        var fx2: Fx = this._level.fx;
-        var var81: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var25: LevelMap = (this._level == null ? null : this._level.map);
-        fx2.diveAttack(var81, var25.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 2;
-        var fx3: Fx = this._level.fx;
-        var var103: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var105: LevelMap = (this._level == null ? null : this._level.map);
-        fx3.diveAttack(var103, var105.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 1;
-        var fx4: Fx = this._level.fx;
-        var var126: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var128: LevelMap = (this._level == null ? null : this._level.map);
-        fx4.diveAttack(var126, var128.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = 0;
-        var fx5: Fx = this._level.fx;
-        var var149: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var151: LevelMap = (this._level == null ? null : this._level.map);
-        fx5.diveAttack(var149, var151.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -1;
-        var fx6: Fx = this._level.fx;
-        var var172: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var174: LevelMap = (this._level == null ? null : this._level.map);
-        fx6.diveAttack(var172, var174.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
         ox = -2;
-        var fx7: Fx = this._level.fx;
-        var var195: Float = (this.cx + this.xr) * 24.0 + ox * 24;
-        var var197: LevelMap = (this._level == null ? null : this._level.map);
-        fx7.diveAttack(var195, var197.getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
+        this._level.fx.diveAttack((this.cx + this.xr) * 24.0 + ox * 24, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24, 16724787, 0.7);
     }
 
     public function atkSickleReverse(s: en.mob.boss.gardener.Sickle): Void {

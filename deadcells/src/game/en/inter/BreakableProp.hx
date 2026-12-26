@@ -145,11 +145,13 @@ class BreakableProp extends en.Interactive {
     public override function fixedUpdate(): Void {
         this.dx = 0.0;
         super.fixedUpdate();
-        if (!this.cd._hasSetF(478150656, (0.4 + Math.random() * 0.6) * this.cd.baseFps, false)) {
+        var cd2: tool.Cooldown = this.cd;
+        if (!cd2._hasSetF(478150656, (0.4 + Math.random() * 0.6) * cd2.baseFps, false)) {
             var var16: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var var19: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < var16.map.wid && cy2 >= 0 && cy2 < var16.map.hei ? var16.fastAoeAccess[cx2 + cy2 * var16.map.wid] : null);
+            var map2: level.LevelMap = var16.map;
+            var var19: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < map2.wid && cy2 >= 0 && cy2 < map2.hei ? var16.fastAoeAccess[cx2 + cy2 * var16.map.wid] : null);
             if (var19 != null && var19.a == 88) {
                 super.kill();
             }

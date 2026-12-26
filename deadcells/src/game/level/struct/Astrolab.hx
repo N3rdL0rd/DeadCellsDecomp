@@ -25,8 +25,7 @@ class Astrolab extends level.LevelStruct {
         this.createAstrolabBranch(super.createNode(null, "ALKeyB", null, null)).addBetween("start", "towerBase", null);
         var var11: hl.NativeArray<RoomNode> = new hl.NativeArray<RoomNode>(3);
         var createNode4: RoomNode = super.createNode("Shop", null, null, null);
-        var var16: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; } = cast { forcedMerchantType: MerchantType.Heals };
-        var11[0] = createNode4.addGenData(var16);
+        var11[0] = createNode4.addGenData(cast { forcedMerchantType: MerchantType.Heals });
         var11[1] = super.createNode("Shop", null, null, null);
         var11[2] = super.createNode("Treasure", null, null, null);
         var pois: Array<RoomNode> = cast hl.types.ArrayObj.alloc(var11);

@@ -3709,11 +3709,7 @@ class Assets {
         if (modeInfo == null) {
             return false;
         }
-        var varArr0_73 = modeInfo;
-        var varI0_73: Int = 0;
-        while (true) {
-            if (varI0_73 >= varArr0_73.length) break;
-            var window = varArr0_73[varI0_73++];
+        for (window in modeInfo) {
             var anim: AnimManager;
             anim = spr.get_anim();
             var var38: Int;

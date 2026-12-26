@@ -30,41 +30,26 @@ class PopText extends Process {
         var tw2: Tweenie = this.tw;
         var textX: Float = this.text.x;
         var pixelScale: Float = this.get_pixelScale();
-        var var26: Float = switch (textIdx) {
-            case 0: 0.0;
-            case 1: -15.0;
-            default: 15.0;
-        }
-        
-        
-        
-        
-
+        var var26: Float = if (textIdx == 0) 0.0 else if (textIdx == 1) -15.0 else 15.0;
+        var toX: Float = textX + Std.int(pixelScale * var26);
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.text.x; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
         arg0Text.x = cast(_setV, Float);
-    }, null, textX + Std.int(pixelScale * var26), 200.0);
+    }, null, toX, 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
-        var random2: Int = Std.random(11);
-        var var72: Float = this.get_pixelScale() * (25 + random2);
+        var var72: Float = (25 + Std.random(11)) * this.get_pixelScale();
+        var toY: Float = textY - Std.int(var72);
         
-        
-        
-        
-
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.posChanged = true;
         arg0Text.y = cast(_setV, Float);
-    }, null, textY - Std.int(var72), 200.0);
+    }, null, toY, 200.0);
         var tw4: Tweenie = this.tw;
         
         
-        
-        
-
         _tween = tw4.create_(function(): Dynamic { return this.text.alpha; }, function(_setV: Dynamic): Void { this.text.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 500);
         _tween.delayMs(1200 + str.length * 50);
         _tween.end(this.destroy);

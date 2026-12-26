@@ -2314,6 +2314,7 @@ class CustomGame extends Process {
     public function createRadioWidget(str: String, subStr: String, onValidate: (Void -> Void), isEnable: Bool): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
+        var zzSmooth9: Null<Bool> = null;
         var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "radioButtonOn" : "radioButtonOff"));
         if (cgw != null) {
             cgw.addChild(bmp);
@@ -2323,7 +2324,6 @@ class CustomGame extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        var zzSmooth9: Null<Bool> = null;
         if (zzSmooth9 != null) {
             bmp.smooth = zzSmooth9;
         }

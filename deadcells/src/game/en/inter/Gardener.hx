@@ -17,14 +17,7 @@ class Gardener extends en.Interactive {
         var var9: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var9.story;
         var var11: Null<Int> = (story2.counters.exists("greenhouseReached") ? story2.counters.get("greenhouseReached") : 0);
-        var var28: Bool;
-        if (var11 == 1) {
-            var var23: User = (this._level == null ? null : this._level.game.user);
-            var28 = var23.itemMeta.hasRevealedItem("RoyalGardener");
-        } else {
-            var28 = false;
-        }
-        this.isGone = var28;
+        this.isGone = var11 == 1 && (this._level == null ? null : this._level.game.user).itemMeta.hasRevealedItem("RoyalGardener");
     }
 
     public override function initGfx(): Void {

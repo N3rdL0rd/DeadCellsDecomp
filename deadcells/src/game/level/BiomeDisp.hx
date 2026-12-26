@@ -4106,20 +4106,18 @@ class BiomeDisp extends LevelDisp {
         bmp.y = ymin * 24;
         bmp.blendMode = blendMode;
         t.setSize((xmax - xmin) * 24, (ymax - ymin) * 24);
-        var bgScrolls2: Array<{ @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; }> = cast this.bgScrolls;
-        var var26: { @:optional var bmp: h2d.Bitmap; var hei: Int; @:optional var moveX: Null<Float>; var speedX: Float; var speedY: Float; var wid: Int; var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } = cast {};
-        var26.xmin = xmin;
-        var26.xmax = xmax;
-        var26.ymin = ymin;
-        var26.ymax = ymax;
-        var26.bmp = bmp;
-        var26.wid = wid;
-        var26.hei = hei;
-        var26.speedX = speedX;
-        var var42: Float = (speedY != null ? cast(speedY, Float) : speedX);
-        var26.speedY = var42;
-        var26.moveX = moveX;
-        bgScrolls2.push(var26);
+        this.bgScrolls.push({
+            xmin: xmin,
+            xmax: xmax,
+            ymin: ymin,
+            ymax: ymax,
+            bmp: bmp,
+            wid: wid,
+            hei: hei,
+            speedX: speedX,
+            speedY: (speedY != null ? cast(speedY, Float) : speedX),
+            moveX: moveX
+        });
         this.level.scroller.addChildAt(bmp, Const.DP_BACKGROUND);
         return bmp;
     }

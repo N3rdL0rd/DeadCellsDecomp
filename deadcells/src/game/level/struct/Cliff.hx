@@ -67,48 +67,26 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addBetween("start", (["startBorder0"] : Array<String>), null);
-        var countBranch: Int = 0;
-        for (branch in this.branches) {
-            countBranch++;
-            var var50: String;
-            var50 = Std.string(countBranch);
-            var nameTurnRoom: String;
-            nameTurnRoom = "turn" + var50;
-            var createNode2: RoomNode;
-            createNode2 = super.createNode("Corridor", null, 96, nameTurnRoom);
-            var addToList2: RoomNode;
-            addToList2 = createNode2.addToList(cast this.mainPath, null);
-            var addToList3: RoomNode;
-            addToList3 = addToList2.addToList(cast this.zDoorHost, null);
-            var setChildPriority2: RoomNode;
-            setChildPriority2 = addToList3.setChildPriority(100);
-            var addToList4: RoomNode;
-            addToList4 = setChildPriority2.addToList(cast this.verticalSpacers, null);
-            var setConstraint2: RoomNode;
-            setConstraint2 = addToList4.setConstraint(LinkConstraint.LeftOnly);
-            var turnRoom: RoomNode;
-            turnRoom = setConstraint2.addBetween(branch.start, ([branch.end] : Array<String>), null);
-            var addGenData2: RoomNode;
-            addGenData2 = super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.LeftOnly).addGenData({ isCliffPath: true });
-            var branchStart: String;
-            branchStart = branch.start;
-            var var96: Array<String>;
-            var96 = [nameTurnRoom];
-            addGenData2.addBetween(branchStart, var96, null);
-            super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).addToList(cast this.loreHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addGenData({ isCliffPath: true }).addBetween(nameTurnRoom, ([branch.end] : Array<String>), null);
-        }
-        this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }).addToList(cast this.zDoorHost, null));
-        this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addToList(cast this.zDoorHost, null));
-        this.addInside(super.createNode("Treasure", null, null, null).addToList(cast this.zDoorHost, null));
-        this.addInside(super.createNode("CellTreasure", null, null, null).addToList(cast this.zDoorHost, null));
-        for (node in super.createCursedChestNodes(0.1)) {
-            this.addInside(node.addToList(cast this.zDoorHost, null));
-        }
-        if (!this.user.itemMeta.hasRevealedItem("BubbleShieldPower")) {
-            this.createCliffEnigma();
-        }
-    }
+		super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addBetween("start", (["startBorder0"] : Array<String>), null);
+		var countBranch: Int = 0;
+		for (branch in this.branches) {
+			countBranch++;
+			var nameTurnRoom = "turn" + countBranch;
+			var turnRoom = super.createNode("Corridor", null, 96, nameTurnRoom).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).addToList(cast this.verticalSpacers, null).setConstraint(LinkConstraint.LeftOnly).addBetween(branch.start, ([branch.end] : Array<String>), null);
+			super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.LeftOnly).addGenData({ isCliffPath: true }).addBetween(branch.start, ([nameTurnRoom] : Array<String>), null);
+			super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).addToList(cast this.loreHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addGenData({ isCliffPath: true }).addBetween(nameTurnRoom, ([branch.end] : Array<String>), null);
+		}
+		this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Actives }).addToList(cast this.zDoorHost, null));
+		this.addInside(super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Weapons }).addToList(cast this.zDoorHost, null));
+		this.addInside(super.createNode("Treasure", null, null, null).addToList(cast this.zDoorHost, null));
+		this.addInside(super.createNode("CellTreasure", null, null, null).addToList(cast this.zDoorHost, null));
+		for (node in super.createCursedChestNodes(0.1)) {
+			this.addInside(node.addToList(cast this.zDoorHost, null));
+		}
+		if (!this.user.itemMeta.hasRevealedItem("BubbleShieldPower")) {
+			this.createCliffEnigma();
+		}
+	}
 
     public function createCliffEnigma(): Void {
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.zDoorHost : Array<Dynamic>));

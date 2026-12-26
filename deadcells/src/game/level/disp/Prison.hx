@@ -930,19 +930,19 @@ class Prison extends BiomeDisp {
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
         super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
         if (this.biome == "PrisonStart" || this.biome == "PrisonDepths") {
-            var var16: Bool;
+            var var16:Bool;
             if (!stonePF) {
-                var lmap2: LevelMap;
+                var spotK:Int = 5;
+                var lmap2:LevelMap;
                 lmap2 = this.lmap;
-                var var9: Int;
+                var var9:Int;
                 var9 = cx + cy * lmap2.wid;
                 if (var9 >= lmap2.fastSpots.length) {
                     var16 = false;
                 } else {
-                    var var17: SpotFlags;
+                    var var17:SpotFlags;
                     var17 = lmap2.fastSpots[var9];
-                    var spotK: Int = 5;
-                    if (var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0) { var16 = true; } else { var16 = false; }
+                    var16 = var17 != null && (spotK > 31 ? var17.high : var17.low) & 1 << spotK != 0;
                 }
             } else {
                 var16 = true;
@@ -950,32 +950,25 @@ class Prison extends BiomeDisp {
             if (var16) {
                 return;
             }
-            var tname: String = "web";
-            var tname1: String;
-            var var132: String;
+            var tname:String = "web";
             if (wid >= 2 && hei >= 2) {
-                tname1 = tname + "Big";
-                var132 = tname1;
+                tname = tname + "Big";
             } else {
-                var var131: String;
                 if (wid >= 2) {
-                    tname1 = tname + "Medium";
-                    var131 = tname1;
+                    tname = tname + "Medium";
                 } else {
                     tname = tname + "Small";
-                    var131 = tname;
                 }
-                var132 = var131;
             }
             switch (type) {
                 case TopLeft:
-                    super.addTile(this.groupBackProps, var132 + "TR", cx, cy, 0.0, 0.0, 0.0, 0.0, null, null, null, null, null, null);
+                    super.addTile(this.groupBackProps, tname + "TR", cx, cy, 0.0, 0.0, 0.0, 0.0, null, null, null, null, null, null);
                 case TopRight:
-                    super.addTile(this.groupBackProps, var132 + "TL", cx, cy, 1.0, 0.0, 1.0, 0.0, null, null, null, null, null, null);
+                    super.addTile(this.groupBackProps, tname + "TL", cx, cy, 1.0, 0.0, 1.0, 0.0, null, null, null, null, null, null);
                 case BotRight:
-                    super.addTile(this.groupBackProps, var132 + "BL", cx, cy, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                    super.addTile(this.groupBackProps, tname + "BL", cx, cy, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                 case BotLeft:
-                    super.addTile(this.groupBackProps, var132 + "BR", cx, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    super.addTile(this.groupBackProps, tname + "BR", cx, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
             }
         }
     }

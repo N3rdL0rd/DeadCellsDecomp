@@ -580,7 +580,9 @@ class CursedChest extends en.Interactive {
         this._level.fx.customMask(8936388, cast(var13, Float), 0.04, cast(var14, Float), cast(var14, Float) * 1.5, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(855638016, 1.6 * this.cd.baseFps, false);
-        this.delayer.addS(null, () -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null), 0.2);
+        this.delayer.addS(null, function() {
+            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 49151, 240.0, cast 1, cast 2, null);
+        }, 0.2);
         this.popIdx = 0;
         var cd3: tool.Cooldown = this.cd;
         cd3._setF(859832320, 0.4 * this.cd.baseFps, false);
@@ -589,70 +591,7 @@ class CursedChest extends en.Interactive {
         var userUserStats: UserStats = this._level.game.user.userStats;
         userUserStats.cursedChestOpened++;
         var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                var pivot2: SpritePivot;
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "chestOpen") {
-            spr2.groupName = "chestOpen";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            var var41: LibGroup;
-            if (groupName2 == null) {
-                var41 = lib3.currentGroup;
-            } else {
-                var41 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var41;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            var var200: LibGroup;
-            if (groupName3 == null) {
-                var200 = lib2.currentGroup;
-            } else {
-                var200 = lib2.groups.get(groupName3);
-            }
-            var var46: FrameData;
-            if (var200 == null) {
-                var46 = null;
-            } else {
-                var46 = var200.frames[0];
-            }
-            spr2.frameData = var46;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+        spr2.set(null, "chestOpen");
         this.top.set_visible(this.eye0.set_visible(this.eye1.set_visible(false)));
         this.headSurprise.set_visible(this.headTop.set_visible(this.headBot.set_visible(false)));
         var var55: LevelMap;
@@ -721,21 +660,10 @@ class CursedChest extends en.Interactive {
         var var163: Float;
         var cd2: tool.Cooldown;
         var viewport2: Viewport;
-        var tw2: Tweenie;
-        var var49: (Void -> Dynamic);
-        var var50: (Void -> Float);
-        var var51: ((Dynamic) -> Void);
-        var var52: ((Float) -> Void);
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "curse":
-                var gameHero: en.Hero = this._level.game.hero;
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.cursedChestNumCurse >= 0) {
-                    var84 = this._level.game.data.cgData.cursedChestNumCurse;
-                } else {
-                    var84 = Std.int(cast 10);
-                }
-                gameHero.curse(var84, null);
+                this._level.game.hero.curse(this._level.game.data.cgData != null && this._level.game.data.cgData.cursedChestNumCurse >= 0 ? this._level.game.data.cgData.cursedChestNumCurse : Std.int(cast 10), null);
             case "dropContent":
                 var c: tool.InventItem = this.contents.shift();
                 if (c != null) {
@@ -797,16 +725,7 @@ class CursedChest extends en.Interactive {
                     cd2._setF(859832320, 0.15 * this.cd.baseFps, false);
                 } else {
                     viewport2 = this._level.viewport;
-                    tw2 = viewport2.tw;
-                    var49 = () -> viewport2.zoom;
-                    if (var49 == null) {
-                        var50 = null;
-                    } else {
-                        var50 = () -> cast(var49(), Float);
-                    }
-                    var51 = (var1) -> viewport2.set_zoom(cast(var1, Float));
-                    var52 = var51;
-                    tw2.create_(var50, var52, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+                    viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
                     this.isFocused = false;
                 }
             case "gag":

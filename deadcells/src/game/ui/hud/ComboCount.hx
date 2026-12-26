@@ -312,9 +312,7 @@ class ComboCount extends h2d.Flow {
 
     public function playFx(fxName: String): Void {
         var p1: HParticle = HUD.ME.createPart(Assets.fx.getTile(fxName), null, null, true);
-        var var18: Main = Main.ME;
-        var var22: Float = super.get_innerHeight() * 0.75;
-        var pt: h2d.col.Point = var18.localToGlobal(this, cast 0, var22);
+        var pt: h2d.col.Point = Main.ME.localToGlobal(this, cast 0, super.get_innerHeight() * 0.75);
         var ps: Float = this.get_pixelScale();
         p1.playAnimAndKill(Assets.fx, fxName, 0.33);
         var p1T: h2d.Tile = p1.t;

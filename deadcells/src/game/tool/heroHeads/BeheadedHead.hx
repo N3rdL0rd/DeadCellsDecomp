@@ -116,9 +116,6 @@ class BeheadedHead extends tool.HeroHead {
                 color2 = eye2.color;
                 var var16: Null<Float>;
                 var16 = 1.0;
-                if (var16 == null) {
-                    var16 = 1.0;
-                }
                 var var56: Int;
                 var56 = Std.int(cast(var16, Float) * 255.0) << 24 | (var49 ? 16760576 : 16711680);
                 color2.x = (var56 >> 16 & 255) / 255.0;
@@ -129,7 +126,7 @@ class BeheadedHead extends tool.HeroHead {
             if (this.eye.visible && !this.cd.fastCheck.exists(1558183936) && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(1558183936, (3.0 + Math.random() * 12.0) * this.cd.baseFps, false);
+                cd2._setS(1558183936, (3.0 + Math.random() * 12.0), false);
                 super.eyeShine(16760576);
             }
         }

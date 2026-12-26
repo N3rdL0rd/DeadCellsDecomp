@@ -1745,47 +1745,12 @@ class Options extends OptionsBase {
 
     public function refreshStreamStatus(): Void {
         this.autoRefreshStreamStatus = true;
-        var cd2: Cooldown = this.cd;
-        var var23: Float = 5.0 * this.cd.baseFps;
-        var var7: (Void -> Void) = function() {
-        if (this.curSection != OptionsSection.S_Stream) {
-            return;
-        }
-        tool.ServerApi.getStreamStatus(this.onStreamStatus);
-    };
-        var var27: Float = Math.ffloor(var23 * 1000.0) / 1000.0;
-        var var9: CdInst = cd2._getCdObject(310378496);
-        if (var9 == null || var27 >= var9.frames) {
-            if (var27 <= 0.0) {
-                if (var9 != null) {
-                    cd2.cdList.remove(var9);
-                    var9.frames = 0.0;
-                    var9.cb = null;
-                    cd2.fastCheck.remove(var9.k);
-                }
-            } else {
-                cd2.fastCheck.set(310378496, true);
-                if (var9 != null) {
-                    var9.frames = var27;
-                } else {
-                    cd2.cdList.push(new CdInst(310378496, var27));
-                }
+        this.cd._setCd(310378496, 5.0 * this.cd.baseFps, true, function() {
+            if (this.curSection != OptionsSection.S_Stream) {
+                return;
             }
-            if (var7 != null) {
-                if (var27 <= 0.0) {
-                    if (this.curSection == OptionsSection.S_Stream) {
-                        tool.ServerApi.getStreamStatus(this.onStreamStatus);
-                    }
-                } else {
-                    var var43: CdInst;
-                    var43 = cd2._getCdObject(310378496);
-                    if (var43 == null) {
-                        throw 'cannot bind onComplete(${310378496}): cooldown ${310378496} isn\'t running';
-                    }
-                    var43.cb = var7;
-                }
-            }
-        }
+            tool.ServerApi.getStreamStatus(this.onStreamStatus);
+        });
     }
 
     public function onStreamStatus(r: tool.Result): Void {

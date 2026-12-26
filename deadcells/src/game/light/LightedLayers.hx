@@ -1589,25 +1589,21 @@ class RenderContextExtender {
         ctx.initShaders(ctx.baseShaderList);
         var t: h3d.mat.Texture = ts[0];
         if (width < 0) {
-            var var27: Int = (t == null ? ctx.scene.width : t.width);
-            width = var27;
+            width = (t == null ? ctx.scene.width : t.width);
         }
         if (height < 0) {
-            var var30: Int = (t == null ? ctx.scene.height : t.height);
-            height = var30;
+            height = (t == null ? ctx.scene.height : t.height);
         }
-        var baseShaderHalfPixelInverse__: h3d.Vector = ctx.baseShader.halfPixelInverse__;
-        var var32: Int = (t == null ? ctx.engine.width : t.width);
-        baseShaderHalfPixelInverse__.x = 0.5 / var32;
-        var var36: Int = (t == null ? ctx.engine.height : t.height);
-        baseShaderHalfPixelInverse__.y = 0.5 / var36;
-        baseShaderHalfPixelInverse__.z = 0.0;
-        baseShaderHalfPixelInverse__.w = 1.0;
-        var baseShaderViewport__: h3d.Vector = ctx.baseShader.viewport__;
-        baseShaderViewport__.x = -width * 0.5 - startX;
-        baseShaderViewport__.y = -height * 0.5 - startY;
-        baseShaderViewport__.z = 2.0 / width;
-        baseShaderViewport__.w = -2.0 * ctx.targetFlipY / height;
+        var v: h3d.Vector = ctx.baseShader.halfPixelInverse__;
+        v.x = 0.5 / (t == null ? ctx.engine.width : t.width);
+        v.y = 0.5 / (t == null ? ctx.engine.height : t.height);
+        v.z = 0.0;
+        v.w = 1.0;
+        var vp: h3d.Vector = ctx.baseShader.viewport__;
+        vp.x = -width * 0.5 - startX;
+        vp.y = -height * 0.5 - startY;
+        vp.z = 2.0 / width;
+        vp.w = -2.0 * ctx.targetFlipY / height;
         ctx.targetsStackIndex++;
         if (ctx.targetsStack.length < ctx.targetsStackIndex) {
             ctx.targetsStack.push({ t: t, x: startX, y: startY, w: width, h: height, hasRZ: ctx.hasRenderZone, rzX: ctx.renderX, rzY: ctx.renderY, rzW: ctx.renderW, rzH: ctx.renderH });

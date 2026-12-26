@@ -197,30 +197,18 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var5: Int;
-        var var59: Float;
         super.onDamage(a);
         this.hitDistort = 1.0;
         if (a.source != null) {
             var aSource: Entity = a.source;
-            if (aSource == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var dir:Int = aSource != null ? ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) : this.dir;
+            dir = (dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != dir) {
+                this.onDirChange(dir);
             }
-            var var35: Int = (var5 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var35) {
-                this.onDirChange(var35);
-            }
-            this.dir = var35;
+            this.dir = dir;
             this.lightSegment.x = (this.cx + this.xr) * 24.0 + 11.76 * -this.dir;
-            var fx2: Fx = this._level.fx;
-            if (this.dir == 1) {
-                var59 = (this.cx + this.xr) * 24.0 + this.radius;
-            } else {
-                var59 = (this.cx + this.xr) * 24.0 - this.radius;
-            }
-            fx2.hiddenBlockHit(var59, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
+            this._level.fx.hiddenBlockHit(this.dir == 1 ? (this.cx + this.xr) * 24.0 + this.radius : (this.cx + this.xr) * 24.0 - this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
         }
         if (this.life <= 0) {
             this._level.lAudio.playEventAt(this.dieSounds[Std.random(this.dieSounds.length)], (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

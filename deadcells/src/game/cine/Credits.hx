@@ -592,15 +592,14 @@ class Credits extends GameCinematic {
             return;
         }
         var user: User = pr.Game.ME.user;
-        if (user != null && !user.itemMeta.hasUnlockedItem("EvilEmpire")) {
-            lastEESection.onDisplayEnd = function(): Void {
-
-        user.itemMeta.unlockItem("EvilEmpire");
-        pr.Game.ME.log.head("EvilEmpire");
-    
-        };
+        var itemName: String = "EvilEmpire";
+        if (user == null || user.itemMeta.hasUnlockedItem(itemName)) {
             return;
         }
+        lastEESection.onDisplayEnd = function(): Void {
+            user.itemMeta.unlockItem(itemName);
+            pr.Game.ME.log.head(itemName);
+        };
     }
 
     public function createSpecialThanks(fadeSections: Array<Pkg_cine_Credits_Section>): Void {

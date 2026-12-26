@@ -81,7 +81,7 @@ class ColorSwapping extends hxsl.Shader {
         this.constBits = 0;
         var v: Int = this.MAX_COLORS_COUNT__;
         if (v >>> 8 != 0) {
-            throw 'MAX_COLORS_COUNT is out of range $v>${255}';
+            throw 'MAX_COLORS_COUNT' + ' is out of range $v>${255}';
         }
         this.constBits = this.constBits | v;
         super.updateConstantsFinal(globals);

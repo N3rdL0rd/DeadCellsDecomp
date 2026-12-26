@@ -68,14 +68,9 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
         }
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];
-            var displayName: String;
-            if (this.userDisplayNames != null && this.userDisplayNames.exists(u)) {
-                displayName = this.userDisplayNames.get(u);
-            } else {
-                displayName = "@" + u;
-            }
+            var displayName: String = (this.userDisplayNames != null && this.userDisplayNames.exists(u)) ? this.userDisplayNames.get(u) : "@" + u;
             super.send(GetText.inlineL113(Lang.t, "Le Boss est ::user:: !", { _user: displayName }));
-            super.send(GetText.inlineL113(Lang.t, "::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !", { _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", _t: cast 20, _user: displayName }));
+            super.send(GetText.inlineL113(Lang.t, "::user:: est le Boss ! Il peut lancer une attaque spéciale toutes les ::t:: secondes (commandes : ::cmds::) !", { _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"", _t: (20 : Float), _user: displayName }));
             pr.Game.ME.log.twitch(GetText.inlineL113(Lang.t, "Le Boss est ::user:: !", { _user: displayName }), null, null, Assets.getItem("Flask1"));
             pr.Game.ME.data.twitchBossUser = u;
             pr.Game.ME.data.twitchBossDisplayName = displayName;

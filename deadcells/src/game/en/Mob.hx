@@ -1687,7 +1687,9 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var arr: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }> = cast this._infos.skill;
-        for (s in arr) {
+        var i = 0;
+        while (i < arr.length) {
+            var s = arr[i++];
             if (s.id == id) {
                 return s;
             }
@@ -5728,8 +5730,9 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var tags: Array<{ var tag: String; }> = cast this._infos.mobTags;
-        for (it in tags) {
-            if (it.tag == t) {
+        var i: Int = 0;
+        while (i < tags.length) {
+            if (tags[i++].tag == t) {
                 return true;
             }
         }
@@ -9742,8 +9745,7 @@ class Mob extends Entity {
         var f: Float;
         if (x == 133) {
             if (this.affects[23].length <= 0 && val > 0.0 && sec > 0.0) {
-                f = this.getThawDiminishingFactor();
-                sec *= f;
+                sec *= this.getThawDiminishingFactor();
             }
         }
         if (x == 46 && sec > 0.0 && !cast(ignoreResist, Bool) && this.life > 0) {
@@ -9756,24 +9758,7 @@ class Mob extends Entity {
         super.setAffectS(x, sec, val, ignoreResist);
         if (x != 90 && x != 88 && x != 89 && x != 91) {
             if (x == 119) {
-                var var141: Bool;
-                if (!(this.getAffectResist(90) >= 1.0) && !(this.getAffectResist(89) >= 1.0)) {
-                    var141 = false;
-                } else {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var cdBaseFps2: Float;
-                    cdBaseFps2 = this.cd.baseFps;
-                    var var115: Bool;
-                    if (cd3.fastCheck.exists(16777216)) {
-                        var115 = true;
-                    } else {
-                        cd3._setF(16777216, cdBaseFps2, false);
-                        var115 = false;
-                    }
-                    var141 = !var115;
-                }
-                if (var141) {
+                if ((this.getAffectResist(90) >= 1.0 || this.getAffectResist(89) >= 1.0) && !this.cd._hasSetF(16777216, this.cd.baseFps, false)) {
                     super.popText(GetText.inlineL113(Lang.t, "Résiste", null), 2651298);
                 }
             }
@@ -12656,8 +12641,8 @@ class Mob extends Entity {
             return;
         }
         Boot.ME.slowMo(0.4, 0.2, null, null);
-        var var41: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        this.sprScaleX = this.sprScaleY = var41 + 0.25;
+        var var41: Float = ((this : en.Mob).sprScaleX + (this : en.Mob).sprScaleY) * 0.5;
+        (this : en.Mob).sprScaleX = (this : en.Mob).sprScaleY = var41 + 0.25;
         this._level.fx.eliteAnger((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         this.setAffectS(34, 99999.0);
         this.setAffectS(8, 1.0);

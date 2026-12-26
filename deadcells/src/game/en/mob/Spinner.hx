@@ -342,6 +342,7 @@ class Spinner extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
+        var self: en.mob.Spinner = this;
         if (this.cd.fastCheck.exists(-2088763392) && !this.cd.fastCheck.exists(-2086666240) && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
                 var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
@@ -371,11 +372,11 @@ class Spinner extends en.Mob {
                 }
                 if (var87 <= 2.0) {
                     var var107: Int;
-                    var107 = (this.dir * -1 >= 0 ? 1 : -1);
-                    if (this.onDirChange != null && this.dir != var107) {
-                        this.onDirChange(var107);
+                    var107 = (self.dir * -1 >= 0 ? 1 : -1);
+                    if (self.onDirChange != null && self.dir != var107) {
+                        self.onDirChange(var107);
                     }
-                    this.dir = var107;
+                    self.dir = var107;
                 }
                 var var117: Float;
                 var117 = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
@@ -664,11 +665,7 @@ class Spinner extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
         }
         if (this.cd.fastCheck.exists(-2088763392)) {
-            if (!super.isUnconscious()) {
-                if (this.affects[23].length > 0) {
-                    this.stopSpin();
-                }
-            } else {
+            if (super.isUnconscious() || this.affects[23].length > 0) {
                 this.stopSpin();
             }
         }

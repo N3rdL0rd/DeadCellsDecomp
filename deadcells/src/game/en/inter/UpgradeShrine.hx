@@ -787,9 +787,7 @@ class UpgradeShrine extends en.Interactive {
         }
         super.removeAllLights(false);
         this.item = null;
-        var spr2: HSprite = this.spr;
-        var brokenId2: String = this.brokenId;
-                spr2.set(null, brokenId2, 0);
+        this.spr.set(null, this.brokenId);
     }
 
     public override function dispose(): Void {

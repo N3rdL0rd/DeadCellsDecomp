@@ -171,32 +171,22 @@ class HeroDeath extends HeroDeathBase {
                 cy++;
                 var map2: LevelMap;
                 map2 = this.hom._level.map;
-                var homCy: Int;
-                homCy = this.hom.cy;
-                var wid2: Int;
-                wid2 = map2.wid;
                 var c: Int;
-                c = map2.collisions[cx + homCy * map2.wid];
+                c = map2.collisions[cx + this.hom.cy * map2.wid];
                 c = c & -3;
                 c = c & -2;
                 c = c | 4;
                 var map3: LevelMap;
                 map3 = this.hom._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = map3.collisions;
-                var homCy2: Int;
-                homCy2 = this.hom.cy;
-                var wid3: Int;
-                wid3 = map3.wid;
-                collisions2[cx + homCy2 * map3.wid] = c;
+                map3.collisions[cx + this.hom.cy * map3.wid] = c;
             }
         }
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.hom.yr; }, function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); }, null, 1.0, cast 2000);
-        super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
+        super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
-        super.repeat(function(_arg: Float) {
+        this.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
         var var19: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;

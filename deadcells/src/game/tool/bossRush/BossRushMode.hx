@@ -518,17 +518,11 @@ class BossRushMode {
         }
         var randomWeaponSpawners: Array<en.inter.RandomWeaponSpawner> = pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 63211);
         if (randomWeaponSpawners != null) {
-            var fic: haxe.ds.IntMap<Dynamic> = pr.Game.ME.user.itemMeta.forgeInvestedCells;
+            var fic: haxe.ds.IntMap<Int> = pr.Game.ME.user.itemMeta.forgeInvestedCells;
             var qualityProbabilities: Array<Float> = ([] : Array<Float>);
-            var get2: Int = cast(fic.get(1), Int);
-            var f_getMaxCells2: Float = pr.Game.ME.user.itemMeta.f_getMaxCells(1);
-            qualityProbabilities.push(get2 / f_getMaxCells2);
-            var get3: Int = cast(fic.get(2), Int);
-            var f_getMaxCells3: Float = pr.Game.ME.user.itemMeta.f_getMaxCells(2);
-            qualityProbabilities.push(get3 / f_getMaxCells3);
-            var get4: Int = cast(fic.get(3), Int);
-            var f_getMaxCells4: Float = pr.Game.ME.user.itemMeta.f_getMaxCells(3);
-            qualityProbabilities.push(get4 / f_getMaxCells4);
+            qualityProbabilities.push(fic.get(1) / pr.Game.ME.user.itemMeta.f_getMaxCells(1));
+            qualityProbabilities.push(fic.get(2) / pr.Game.ME.user.itemMeta.f_getMaxCells(2));
+            qualityProbabilities.push(fic.get(3) / pr.Game.ME.user.itemMeta.f_getMaxCells(3));
             for (rws in randomWeaponSpawners) {
                 rws.setTier(this.mainTier.toLowerCase());
                 rws.setQualityProbabilities(qualityProbabilities);

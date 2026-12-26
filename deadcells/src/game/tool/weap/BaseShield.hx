@@ -1647,149 +1647,141 @@ class BaseShield extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var owner2: en.Hero = this.owner;
-        if ((owner2.life > 0 && !owner2.destroyed && this.owner.lastParryShield == this && a.hitResult == HitResult.Block || this.owner.get_isRollParry() && this.owner.inventory != null && this.owner.inventory.getBackpackWeapon() == this.item) && !a.hasTag(7)) {
-            this.triggerParryFeedbacks();
-            this.applyStunAndBumpFromParry(a);
-            var itemKind: tool.InventItemKind = this.item.kind;
-            var var17: String;
-            switch (itemKind) {
-                case Weapon(enumParam197):
-                    var17 = enumParam197;
-                case Active(enumParam198):
-                    var17 = enumParam198;
-                case Talisman(enumParam199):
-                    var17 = enumParam199;
-                case BagItem(enumParam200):
-                    var17 = enumParam200;
+    var owner2: en.Hero = this.owner;
+    if ((owner2.life > 0 && !owner2.destroyed && this.owner.lastParryShield == this && a.hitResult == HitResult.Block || this.owner.get_isRollParry() && this.owner.inventory != null && this.owner.inventory.getBackpackWeapon() == this.item) && !a.hasTag(7)) {
+        this.triggerParryFeedbacks();
+        this.applyStunAndBumpFromParry(a);
+        var var17: String;
+        switch (this.item.kind) {
+            case Weapon(enumParam197):
+                var17 = enumParam197;
+            case Active(enumParam198):
+                var17 = enumParam198;
+            case Talisman(enumParam199):
+                var17 = enumParam199;
+            case BagItem(enumParam200):
+                var17 = enumParam200;
+            case __D_Passive:
+                var17 = null;
+            case Consumable(enumParam201):
+                var17 = enumParam201;
+            case PreciousLoot(enumParam202):
+                var17 = enumParam202;
+            case Meta(enumParam203):
+                var17 = enumParam203;
+            case Perk(enumParam204):
+                var17 = enumParam204;
+            case Skin(enumParam205):
+                var17 = enumParam205;
+            case Head(enumParam206):
+                var17 = enumParam206;
+            case Aspect(enumParam207):
+                var17 = enumParam207;
+            case BossRushStatueUnlock(enumParam208):
+                var17 = enumParam208;
+        }
+        var var18: String;
+        var var20: Bool;
+        if (var17 != "HoldShield") {
+            switch (this.item.kind) {
+                case Weapon(enumParam209):
+                    var18 = enumParam209;
+                case Active(enumParam210):
+                    var18 = enumParam210;
+                case Talisman(enumParam211):
+                    var18 = enumParam211;
+                case BagItem(enumParam212):
+                    var18 = enumParam212;
                 case __D_Passive:
-                    var17 = null;
-                case Consumable(enumParam201):
-                    var17 = enumParam201;
-                case PreciousLoot(enumParam202):
-                    var17 = enumParam202;
-                case Meta(enumParam203):
-                    var17 = enumParam203;
-                case Perk(enumParam204):
-                    var17 = enumParam204;
-                case Skin(enumParam205):
-                    var17 = enumParam205;
-                case Head(enumParam206):
-                    var17 = enumParam206;
-                case Aspect(enumParam207):
-                    var17 = enumParam207;
-                case BossRushStatueUnlock(enumParam208):
-                    var17 = enumParam208;
+                    var18 = null;
+                case Consumable(enumParam213):
+                    var18 = enumParam213;
+                case PreciousLoot(enumParam214):
+                    var18 = enumParam214;
+                case Meta(enumParam215):
+                    var18 = enumParam215;
+                case Perk(enumParam216):
+                    var18 = enumParam216;
+                case Skin(enumParam217):
+                    var18 = enumParam217;
+                case Head(enumParam218):
+                    var18 = enumParam218;
+                case Aspect(enumParam219):
+                    var18 = enumParam219;
+                case BossRushStatueUnlock(enumParam220):
+                    var18 = enumParam220;
             }
-            var var18: String = "HoldShield";
-            var var20: Bool;
-            if (var17 != "HoldShield") {
-                var itemKind2: tool.InventItemKind;
-                itemKind2 = this.item.kind;
-                switch (itemKind2) {
-                    case Weapon(enumParam209):
-                        var18 = enumParam209;
-                    case Active(enumParam210):
-                        var18 = enumParam210;
-                    case Talisman(enumParam211):
-                        var18 = enumParam211;
-                    case BagItem(enumParam212):
-                        var18 = enumParam212;
-                    case __D_Passive:
-                        var18 = null;
-                    case Consumable(enumParam213):
-                        var18 = enumParam213;
-                    case PreciousLoot(enumParam214):
-                        var18 = enumParam214;
-                    case Meta(enumParam215):
-                        var18 = enumParam215;
-                    case Perk(enumParam216):
-                        var18 = enumParam216;
-                    case Skin(enumParam217):
-                        var18 = enumParam217;
-                    case Head(enumParam218):
-                        var18 = enumParam218;
-                    case Aspect(enumParam219):
-                        var18 = enumParam219;
-                    case BossRushStatueUnlock(enumParam220):
-                        var18 = enumParam220;
-                }
-                var20 = var18 != "AlucardShield";
-            } else {
-                var20 = false;
-            }
-            if (var20) {
-                super.interrupt();
-                this.requireRelease = true;
-            }
-            this.owner.unlockControls();
-            this.owner.recoil(a.dirSourceToTarget() * 7);
-            this.onShieldBlock(a, true);
-            var var108: tool.Cooldown;
-            if (a.carrier != null) {
-                var var98: Entity = (a.carrier != null ? a.carrier : a.source);
-                var is2: Bool;
-                is2 = Std.is(var98, en.Bullet);
-                if (is2) {
-                    var var101: Entity = (a.carrier != null ? a.carrier : a.source);
-                    this.counterBullet(a, (cast var101 : en.Bullet), true);
-                } else {
-                    if (this.owner.cd.fastCheck.exists(0)) {
-                        var108 = this.owner.cd;
-                        var108._unsetK(0);
-                        this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.cooldown, Float));
-                    }
-                }
+            var20 = var18 != "AlucardShield";
+        } else {
+            var20 = false;
+        }
+        if (var20) {
+            super.interrupt();
+            this.requireRelease = true;
+        }
+        this.owner.unlockControls();
+        this.owner.recoil(a.dirSourceToTarget() * 7);
+        this.onShieldBlock(a, true);
+        if (a.carrier != null) {
+            if (Std.is((a.carrier != null ? a.carrier : a.source), en.Bullet)) {
+                this.counterBullet(a, (cast (a.carrier != null ? a.carrier : a.source) : en.Bullet), true);
             } else {
                 if (this.owner.cd.fastCheck.exists(0)) {
-                    var108 = this.owner.cd;
+                    var var108: tool.Cooldown = this.owner.cd;
                     var108._unsetK(0);
                     this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.cooldown, Float));
                 }
             }
-            var var133: Bool;
-            if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-                var133 = false;
-            } else {
-                var aSource: Entity;
-                aSource = a.source;
-                var133 = aSource.life > 0 && !aSource.destroyed;
-            }
-            if (var133) {
-                this.shieldCounterAttack(a, true);
+        } else {
+            if (this.owner.cd.fastCheck.exists(0)) {
+                var var108: tool.Cooldown = this.owner.cd;
+                var108._unsetK(0);
+                this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.cooldown, Float));
             }
         }
-        if (a.hitResult == HitResult.Partial && !a.hasTag(7) && super.get_curSkill() != null && super.get_curSkill().chargeF > 0.0) {
-            this.applyStunAndBumpFromParry(a);
-            this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null);
-            this.owner.recoil(a.dirSourceToTarget() * 7);
-            var owner4: en.Hero = this.owner;
-            var owner3: en.Hero = this.owner;
-            this.owner._level.fx.hitLines((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, 16777215, null);
-            super.playHitSfx(null, null);
-            this.onShieldBlock(a, false);
-            if (a.carrier != null) {
-                var var174: Entity = (a.carrier != null ? a.carrier : a.source);
-                var is3: Bool;
-                is3 = Std.is(var174, en.Bullet);
-                if (is3) {
-                    var var178: Entity = (a.carrier != null ? a.carrier : a.source);
-                    this.counterBullet(a, (cast var178 : en.Bullet), false);
-                }
-            }
-            var var194: Bool;
-            if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-                var194 = false;
-            } else {
-                var aSource2: Entity;
-                aSource2 = a.source;
-                var194 = aSource2.life > 0 && !aSource2.destroyed;
-            }
-            if (var194) {
-                this.shieldCounterAttack(a, false);
-            }
+        var var133: Bool;
+        if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
+            var133 = false;
+        } else {
+            var aSource: Entity;
+            aSource = a.source;
+            var133 = aSource.life > 0 && !aSource.destroyed;
+        }
+        if (var133) {
+            this.shieldCounterAttack(a, true);
         }
     }
+    if (a.hitResult == HitResult.Partial && !a.hasTag(7) && super.get_curSkill() != null && super.get_curSkill().chargeF > 0.0) {
+        this.applyStunAndBumpFromParry(a);
+        this.owner.spr.get_anim().playCustomSequence(this.parryAnimId, 0, 4, null);
+        this.owner.recoil(a.dirSourceToTarget() * 7);
+        var owner4: en.Hero = this.owner;
+        var owner3: en.Hero = this.owner;
+        this.owner._level.fx.hitLines((owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, 16777215, null);
+        super.playHitSfx(null, null);
+        this.onShieldBlock(a, false);
+        if (a.carrier != null) {
+            var var174: Entity = (a.carrier != null ? a.carrier : a.source);
+            var is3: Bool;
+            is3 = Std.is(var174, en.Bullet);
+            if (is3) {
+                var var178: Entity = (a.carrier != null ? a.carrier : a.source);
+                this.counterBullet(a, (cast var178 : en.Bullet), false);
+            }
+        }
+        var var194: Bool;
+        if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
+            var194 = false;
+        } else {
+            var aSource2: Entity;
+            aSource2 = a.source;
+            var194 = aSource2.life > 0 && !aSource2.destroyed;
+        }
+        if (var194) {
+            this.shieldCounterAttack(a, false);
+        }
+    }
+}
 
     public function triggerParryFeedbacks(): Void {
         this.owner.popText(GetText.inlineL113(Lang.t, "Parade !", null), 65535);

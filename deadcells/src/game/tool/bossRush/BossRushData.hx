@@ -1486,7 +1486,7 @@ class BossRushData implements hxbit.Serializable {
     public function getSerializeSchema(): hxbit.Schema {
         var schema: hxbit.Schema = new hxbit.Schema();
         schema.fieldsNames.push("unlockedGameMode");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("newGameMode");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
         schema.fieldsNames.push("unlockCustomMode");
@@ -1508,21 +1508,21 @@ class BossRushData implements hxbit.Serializable {
         schema.fieldsNames.push("material");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
         schema.fieldsNames.push("basementUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("capUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("pantUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("skirtUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("skullUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("topUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("weaponUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.fieldsNames.push("materialUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc((cast [{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }] : hl.NativeArray<{ var name: String; var opt: Bool; var type: hxbit.PropTypeDesc; }>))) : Dynamic)));
+        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray(hxbit.PropTypeDesc.PObj([{ name: "idx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "unlock", opt: false, type: hxbit.PropTypeDesc.PBool }])));
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.bossRush.BossRushData.__clid);
         return schema;
     }

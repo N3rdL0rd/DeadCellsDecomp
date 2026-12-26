@@ -28,10 +28,7 @@ class Ossuary extends BiomeDisp {
         super(p, map, null);
         var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
-        var var13: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var13[0] = cast { inner: 16744576, outer: 16711680, animationTextureMask: tex };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var13);
-        this.glowShader = new GlowKey(colorsData);
+        this.glowShader = new GlowKey([{ inner: 16744576, outer: 16711680, animationTextureMask: tex }]);
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainProps.addShader(this.glowShader);
         this.groupGameplayProps.addShader(this.glowShader);
@@ -60,7 +57,7 @@ class Ossuary extends BiomeDisp {
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            var frames: Array<Dynamic> = (groups.get(k1) : LibGroup).frames;
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k1) : LibGroup).frames;
             if (k1.indexOf("bodyGroundBack", null) == 0) {
                 var framesLength: Int = frames.length;
                 for (i in 0...framesLength) {

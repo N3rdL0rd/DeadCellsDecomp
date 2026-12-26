@@ -88,36 +88,13 @@ class OldShopCategory extends en.Interactive {
                 var var19: LevelMap = (this._level == null ? null : this._level.map);
                 var17 = var19.getRoomAt(this.cx, this.cy);
             }
-            var var24: Int = Type.enumIndex(var17.merchant.type);
-            switch (var24) {
+            switch (Type.enumIndex(var17.merchant.type)) {
                 case 0, 2, 4:
                     return GetText.inlineL113(Lang.t, "Aléatoire", null);
                 case 1:
                     return GetText.inlineL113(Lang.t, "Capacités aléatoires", null);
                 case 3:
                     return GetText.inlineL113(Lang.t, "Armes aléatoires", null);
-                default:
-                    var40 = this.oldCat;
-                    if (var40 == null) {
-                        return GetText.inlineL113(Lang.t, "???", null);
-                    }
-                    var46 = cast(var40, Int);
-                    switch (var46) {
-                        case 0:
-                            return GetText.inlineL113(Lang.t, "Pièges déployés", null);
-                        case 1:
-                            return GetText.inlineL113(Lang.t, "Grenades", null);
-                        case 3:
-                            return GetText.inlineL113(Lang.t, "Capacités diverses", null);
-                        case 4:
-                            return GetText.inlineL113(Lang.t, "Mêlée", null);
-                        case 5:
-                            return GetText.inlineL113(Lang.t, "Distance", null);
-                        case 6:
-                            return GetText.inlineL113(Lang.t, "Boucliers", null);
-                        default:
-                            return GetText.inlineL113(Lang.t, "???", null);
-                    }
             }
         }
         var40 = this.oldCat;

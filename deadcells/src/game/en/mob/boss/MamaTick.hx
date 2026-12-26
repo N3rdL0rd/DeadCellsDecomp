@@ -3589,12 +3589,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.lockAiS(t);
         this.hasEntityTouchChecks = true;
         super.set_targetable(true);
-        var var12: TType = (target == 410.0 ? TType.TElasticEnd : TType.TEaseOut);
         var _tween: Tween = this.tw.create_(function(): Dynamic {
             return this.sprOffsetY;
         }, function(_setV: Dynamic): Void {
             this.sprOffsetY = cast(_setV, Float);
-        }, null, target, var12, t * 1000.0);
+        }, null, target, (target == 410.0 ? TType.TElasticEnd : TType.TEaseOut), t * 1000.0);
         var var18: (Void -> Bool) = function(): Bool {
         this.removeAllAffects(5);
         this.cameraTrackingDisabled = false;

@@ -72,11 +72,11 @@ class RorMagmaWorm extends Entity {
                 var realWid2: Float = bodySprFrameData.realWid;
                 var realHei2: Float = bodySprFrameData.realHei;
                 var35 = new h2d.col.IPoint();
-                if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
+                if (bodySpr.pivot.isUsingCoord()) {
                     var35.x = -Std.int(bodySpr.pivot.coordX + realX2);
                     var35.y = -Std.int(bodySpr.pivot.coordY + realY2);
                 } else {
-                    if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
+                    if (bodySpr.pivot.isUsingFactor()) {
                         var35.x = -Std.int(realWid2 * bodySpr.pivot.centerFactorX + realX2);
                         var35.y = -Std.int(realHei2 * bodySpr.pivot.centerFactorY + realY2);
                     }
@@ -85,11 +85,11 @@ class RorMagmaWorm extends Entity {
                 var rawTileWidth: Float = bodySpr.rawTile.width;
                 var rawTileHeight: Float = bodySpr.rawTile.height;
                 var35 = new h2d.col.IPoint();
-                if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
+                if (bodySpr.pivot.isUsingCoord()) {
                     var35.x = -Std.int(bodySpr.pivot.coordX);
                     var35.y = -Std.int(bodySpr.pivot.coordY);
                 } else {
-                    if (!bodySpr.pivot.isUndefined && bodySpr.pivot.usingFactor) {
+                    if (bodySpr.pivot.isUsingFactor()) {
                         var35.x = -Std.int(rawTileWidth * bodySpr.pivot.centerFactorX);
                         var35.y = -Std.int(rawTileHeight * bodySpr.pivot.centerFactorY);
                     }
@@ -124,11 +124,11 @@ class RorMagmaWorm extends Entity {
             var realWid3: Float = tailSprFrameData.realWid;
             var realHei3: Float = tailSprFrameData.realHei;
             var167 = new h2d.col.IPoint();
-            if (!tailSpr.pivot.isUndefined && !tailSpr.pivot.usingFactor) {
+            if (tailSpr.pivot.isUsingCoord()) {
                 var167.x = -Std.int(tailSpr.pivot.coordX + realX3);
                 var167.y = -Std.int(tailSpr.pivot.coordY + realY3);
             } else {
-                if (!tailSpr.pivot.isUndefined && tailSpr.pivot.usingFactor) {
+                if (tailSpr.pivot.isUsingFactor()) {
                     var167.x = -Std.int(realWid3 * tailSpr.pivot.centerFactorX + realX3);
                     var167.y = -Std.int(realHei3 * tailSpr.pivot.centerFactorY + realY3);
                 }
@@ -137,11 +137,11 @@ class RorMagmaWorm extends Entity {
             var rawTileWidth2: Float = tailSpr.rawTile.width;
             var rawTileHeight2: Float = tailSpr.rawTile.height;
             var167 = new h2d.col.IPoint();
-            if (!tailSpr.pivot.isUndefined && !tailSpr.pivot.usingFactor) {
+            if (tailSpr.pivot.isUsingCoord()) {
                 var167.x = -Std.int(tailSpr.pivot.coordX);
                 var167.y = -Std.int(tailSpr.pivot.coordY);
             } else {
-                if (!tailSpr.pivot.isUndefined && tailSpr.pivot.usingFactor) {
+                if (tailSpr.pivot.isUsingFactor()) {
                     var167.x = -Std.int(rawTileWidth2 * tailSpr.pivot.centerFactorX);
                     var167.y = -Std.int(rawTileHeight2 * tailSpr.pivot.centerFactorY);
                 }

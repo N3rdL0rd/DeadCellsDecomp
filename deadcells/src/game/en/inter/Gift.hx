@@ -182,35 +182,31 @@ class Gift extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        this._level.game.hero.curse(Std.int(cast 5), null);
-        var e: en.inter.GiftSub = new en.inter.GiftSub(this._level, this.cx, this.cy);
-        e.init();
-        e.xr = this.xr;
-        e.yr = this.yr;
-        e.dy = -0.3;
-        var var38: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
-        var var45: Float = Math.random() * 0.2;
-        e.dx = var38 * (0.2 + var45);
-        var fx2: Fx = this._level.fx;
-        var var52: Float = this.cx + this.xr;
-        var var65: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var18: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        fx2.giftExplosion(var52 * 24.0, var65, 15523809, 13640757, var18);
-        var var20: Null<Float> = 0.15;
-        var var21: Null<Float> = 0.3;
-        if (var21 == null) {
-            var21 = 0.1;
-        }
-        if (var20 == null) {
-            var20 = 0.35;
-        }
-        this._level.fx.customMask(5154541, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
-        this._level.viewport.shakeS(0.1, 0.3, 0.4);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
-        super.onDie();
-    }
+		this._level.game.hero.curse(Std.int(cast 5), null);
+		var e: en.inter.GiftSub = new en.inter.GiftSub(this._level, this.cx, this.cy);
+		e.init();
+		e.xr = this.xr;
+		e.yr = this.yr;
+		e.dy = -0.3;
+		var var38: Int = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : Std.random(2) * 2 - 1);
+		e.dx = var38 * (0.2 + Math.random() * 0.2);
+		var fx2: Fx = this._level.fx;
+		fx2.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
+		var var20: Null<Float> = 0.15;
+		var var21: Null<Float> = 0.3;
+		if (var21 == null) {
+			var21 = 0.1;
+		}
+		if (var20 == null) {
+			var20 = 0.35;
+		}
+		this._level.fx.customMask(5154541, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
+		this._level.viewport.shakeS(0.1, 0.3, 0.4);
+		var audioRecv = this._level.lAudio;
+		var loader: hxd.res.Loader = hxd.Res.get_loader();
+		audioRecv.playEventAt((cast loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+		super.onDie();
+	}
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Gift.__eclids;

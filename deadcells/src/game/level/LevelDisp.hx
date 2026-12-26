@@ -548,8 +548,7 @@ class LevelDisp extends Process {
         if (inf.props.customDepth == null) {
             return Const.DP_BACKGROUND;
         }
-        var propsCustomDepth: Int = cast(inf.props.customDepth, Int);
-        switch (propsCustomDepth) {
+        switch (cast(inf.props.customDepth, Int)) {
             case 0:
                 return Const.DP_BACKGROUND;
             case 1:

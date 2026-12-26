@@ -102,21 +102,19 @@ class ItemSelector extends GridSelector {
     }
 
     public override function updateRightFlow(): Void {
-        var rightFlow2: h2d.Flow = this.rightFlow;
+        var flow: h2d.Flow = this.rightFlow;
         var var16: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var17: Float = this.get_pixelScale() * 20.0;
-        var var23: Int = Std.int(var16 * 0.5 + Std.int(var17));
-        rightFlow2.posChanged = true;
-        rightFlow2.x = var23;
-        var rightFlow3: h2d.Flow = this.rightFlow;
+        var var23: Float = Std.int(var16 * 0.5 + Std.int(var17));
+        flow.posChanged = true;
+        flow.x = var23;
+        var flow2: h2d.Flow = this.rightFlow;
         var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var30 - this.itemDesc.hei;
-        var var37: Int = Std.int(var34) >> 1;
-        rightFlow3.posChanged = true;
-        rightFlow3.y = var37;
-        var itemDesc2: NewItemDesc = this.itemDesc;
-        var var13: tool.InventItem = (super.getEntryAt(this.curX, this.curY).isLocked ? null : this.getInventItem());
-        itemDesc2.setItem(var13);
+        var var37: Float = Std.int(var34) >> 1;
+        flow2.posChanged = true;
+        flow2.y = var37;
+        this.itemDesc.setItem((super.getEntryAt(this.curX, this.curY).isLocked ? null : this.getInventItem()));
     }
 
     public function getInventItem(): tool.InventItem {

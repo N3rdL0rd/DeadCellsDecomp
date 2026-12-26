@@ -90,26 +90,14 @@ class AncientTemple extends level.LevelStruct {
             super.createTeleportAfter(super.getId(b), null);
         }
         super.createTeleportAfter(super.getId("start"), null);
-        var var26: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var29 in this.all) {
-            if (var29.rType == "ATInterRoom") {
-                var26.push(var29);
-            }
-        }
-        var r: RoomNode = null;
+        var var26:Array<RoomNode> = [for (var29 in this.all) if (var29.rType == "ATInterRoom") var29];
+        var r:RoomNode = null;
         for (r_it in var26) {
             r = r_it;
             super.createTeleportAfter(r, null);
         }
-        var var43: Array<RoomNode> = ([] : Array<RoomNode>);
-        for (var48 in this.all) {
-            if (!var48.isInZBranch() && var48.parent != null && var48.hasParentType("ATInterRoom")) {
-                var43.push(var48);
-            }
-        }
-        var targets: Array<RoomNode> = var43;
-        var var18: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        targets.sort(var18);
+        var targets:Array<RoomNode> = [for (var48 in this.all) if (!var48.isInZBranch() && var48.parent != null && var48.hasParentType("ATInterRoom")) var48];
+        targets.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         for (r in targets) {
             if (r.calcTypeDistance("Teleport", true) >= 3) {
                 super.createTeleportBefore(r, null);

@@ -91,16 +91,10 @@ class Fly extends en.Mob {
 
     public function onFlee(r: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
+        this.cd._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * cd2.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
-        var var42: Float;
-        if (aTarget2 == null) {
-            var42 = 0.0;
-        } else {
-            var42 = Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-        }
-        var a: Float = 3.14 + var42 + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+        var a: Float = 3.14 + (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
         var s: Float = 0.25 + Math.random() * 0.15000000000000002;
         super.bump(Math.cos(a) * s, Math.sin(a) * s, null);
     }
@@ -772,7 +766,7 @@ class Fly extends en.Mob {
         }
         if (var15 && !this.cd.fastCheck.exists(648019968)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
+            cd2._setF(648019968, (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
@@ -784,13 +778,7 @@ class Fly extends en.Mob {
                 if (this.cd.fastCheck.exists(559939584)) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var var105: Float;
-                    if (aTarget5 == null) {
-                        var105 = 0.0;
-                    } else {
-                        var105 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                    }
-                    a = 3.14 + var105 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    a = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                     d = (4.0 + Math.random() * 2.0) * 24.0;
                     var moveSpeedMul: Float;
                     moveSpeedMul = super.getMoveSpeedMul();
@@ -808,7 +796,7 @@ class Fly extends en.Mob {
                     if (!this.cd.fastCheck.exists(650117120)) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        cd3._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
+                        cd3._setF(650117120, (2.0 + Math.random()) * cd3.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -829,7 +817,7 @@ class Fly extends en.Mob {
             if (!this.cd.fastCheck.exists(645922816)) {
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                cd5._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
+                cd5._setF(645922816, (1.5 + Math.random() * 1.5) * cd5.baseFps, false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 var wander2: tool.FPoint;

@@ -256,10 +256,6 @@ class Teleportation extends GameCinematic {
 
     public function end(): Void {
         var var73: CdInst;
-        var var40: (Void -> Float);
-        var var42: ((Float) -> Void);
-        var var101: (Void -> Float);
-        var var103: ((Float) -> Void);
         var audioTmp2 = Audio.ME;
         var loaderTmp2 = hxd.Res.get_loader();
         audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -303,37 +299,8 @@ class Teleportation extends GameCinematic {
         }
         pr.Game.ME.curLevel.viewport.zoomFromTo(1.7, 1.0, 0.6, TType.TEaseOut);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-        if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
-            var40 = null;
-        } else {
-            var40 = function(): Float {
-
-        return cast((() -> pr.Game.ME.curLevel.scroller.chromaticAberration)(), Float);
-    
-        };
-        }
-        if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
-            var42 = null;
-        } else {
-            var42 = (_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float);
-        }
-        curLevelTw.terminate_(var40, var42, false);
-        var curLevelTw2: Tweenie = pr.Game.ME.curLevel.tw;
-        if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
-            var101 = null;
-        } else {
-            var101 = function(): Float {
-
-        return cast((() -> pr.Game.ME.curLevel.scroller.chromaticAberration)(), Float);
-    
-        };
-        }
-        if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
-            var103 = null;
-        } else {
-            var103 = (_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float);
-        }
-        var _tween: Tween = Tweenie.inlineL357(curLevelTw2, var101, var103, cast 4, 0.0, 600.0);
+        curLevelTw.terminate_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(var1: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(var1, Float); }, false);
+        var _tween: Tween = Tweenie.inlineL357(pr.Game.ME.curLevel.tw, function(): Dynamic { return pr.Game.ME.curLevel.scroller.chromaticAberration; }, function(var1: Dynamic): Void { pr.Game.ME.curLevel.scroller.chromaticAberration = cast(var1, Float); }, cast 4, 0.0, 600.0);
         HUD.ME.show(null);
     }
 

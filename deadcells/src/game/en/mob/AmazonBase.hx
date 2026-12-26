@@ -997,24 +997,23 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public function isFallInSecondFight(): Bool {
-        var var6: Bool;
-        if (this.inSecondBossFight) {
-            if (this.fatalFallsMarker == null) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
-                var var7: Room;
-                if (gameHero._level == null) {
-                    var7 = null;
-                } else {
-                    var var8: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                    var7 = var8.getRoomAt(gameHero.cx, gameHero.cy);
-                }
-                var6 = var7 != null;
-            } else {
-                var6 = false;
-            }
-        } else {
+        if (!this.inSecondBossFight) {
             return false;
+        }
+        var var6: Bool;
+        if (this.fatalFallsMarker == null) {
+            var gameHero: en.Hero;
+            gameHero = this._level.game.hero;
+            var var7: Room;
+            if (gameHero._level == null) {
+                var7 = null;
+            } else {
+                var var8: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+                var7 = var8.getRoomAt(gameHero.cx, gameHero.cy);
+            }
+            var6 = var7 != null;
+        } else {
+            var6 = false;
         }
         if (var6) {
             var gameHero2: en.Hero = this._level.game.hero;

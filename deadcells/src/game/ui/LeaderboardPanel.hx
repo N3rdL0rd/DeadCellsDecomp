@@ -142,8 +142,7 @@ class LeaderboardPanel extends Process {
             var rankSpacerAdded: Bool = false;
             var alt: Bool = false;
             this.entryLines = ([] : Array<h2d.Flow>);
-            var scoresLength: Int = this.data.scores.length;
-            for (i in 0...scoresLength) {
+            for (i in 0...this.data.scores.length) {
                 if (!rankSpacerAdded) {
                     if (this.data.scores[i].pos != lastRank + 1) {
                         var line: h2d.Flow;
@@ -153,31 +152,7 @@ class LeaderboardPanel extends Process {
                         alt = !alt;
                     }
                 }
-                var entryLines2: Array<h2d.Flow>;
-                entryLines2 = cast this.entryLines;
-                var pos2: Int;
-                pos2 = this.data.scores[i].pos;
-                var name2: String;
-                name2 = this.data.scores[i].name;
-                var score2: Int;
-                score2 = this.data.scores[i].score;
-                var stateIcon2: String;
-                stateIcon2 = this.stateIcon(this.data.scores[i].state);
-                var entryWid2: Int;
-                entryWid2 = this.entryWid;
-                var var128: Null<Int>;
-                if (this.data.scores[i].isMine) {
-                    var128 = -3488;
-                } else {
-                    if (this.data.scores[i].isFriend) {
-                        var128 = -6949121;
-                    } else {
-                        var128 = -1;
-                    }
-                }
-                var addEntry2: h2d.Flow;
-                addEntry2 = this.addEntry(pos2, name2, score2, stateIcon2, entryWid2, alt, var128);
-                entryLines2.push(addEntry2);
+                this.entryLines.push(this.addEntry(this.data.scores[i].pos, this.data.scores[i].name, this.data.scores[i].score, this.stateIcon(this.data.scores[i].state), this.entryWid, alt, this.data.scores[i].isMine ? -3488 : (this.data.scores[i].isFriend ? -6949121 : -1)));
                 lastRank = this.data.scores[i].pos;
                 alt = !alt;
             }
@@ -185,21 +160,14 @@ class LeaderboardPanel extends Process {
         this.entryFlow.reflow();
         if (this.entryFlow.get_outerHeight() < this.entryMask.height) {
             var t: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/trame.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var entryMaskWidth: Int = this.entryMask.width;
-            var pixelScale: Float = this.get_pixelScale();
-            var var155: Float = entryMaskWidth / pixelScale;
-            var var156: Int = Std.int(var155);
-            var entryMaskHeight: Int = this.entryMask.height;
-            var outerHeight: Int = this.entryFlow.get_outerHeight();
-            var pixelScale2: Float = this.get_pixelScale();
-            t.setSize(var156, Std.int((entryMaskHeight - outerHeight) / pixelScale2));
+            t.setSize(Std.int(this.entryMask.width / this.get_pixelScale()), Std.int((this.entryMask.height - this.entryFlow.get_outerHeight()) / this.get_pixelScale()));
             var filler: h2d.Bitmap = new h2d.Bitmap(t, this.entryFlow);
             filler.set_tileWrap(true);
-            var pixelScale3: Float = this.get_pixelScale();
+            var pixelScale: Float = this.get_pixelScale();
             filler.posChanged = true;
-            filler.scaleX = pixelScale3;
+            filler.scaleX = pixelScale;
             filler.posChanged = true;
-            filler.scaleY = pixelScale3;
+            filler.scaleY = pixelScale;
             filler.alpha = 0.075;
         }
         this.focusMine();

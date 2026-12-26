@@ -59,27 +59,22 @@ class GetText {
         if (str == null) {
             return null;
         }
-        var exists2: Bool = this.texts.exists(str);
-        if (exists2) {
-            var get2: Dynamic = this.texts.get(str);
-            str = get2;
+        if (this.texts.exists(str)) {
+            str = this.texts.get(str);
         } else {
             var str2: String = StringTools.rtrim(str.split("||")[0]);
             if (this.texts.exists(str2)) {
                 str = this.texts.get(str2);
             }
         }
-        var var34: String = str.split("||")[0];
-        str = StringTools.rtrim(var34);
+        str = StringTools.rtrim(str.split("||")[0]);
         var list: Array<String> = str.split("::");
         var n: Int = 0;
         if (params != null) {
             for (k in Reflect.fields(params)) {
                 var var44: String = (k.charAt(0) == "_" ? k.substr(1, null) : k);
-                var var47: String;
-                var47 = "::" + var44 + "::";
-                var field2: Dynamic;
-                field2 = Reflect.field(params, k);
+                var var47: String = "::" + var44 + "::";
+                var field2: Dynamic = Reflect.field(params, k);
                 var var49: String = (field2 == null ? null : Std.string(field2));
                 str = StringTools.replace(str, var47, var49);
             }

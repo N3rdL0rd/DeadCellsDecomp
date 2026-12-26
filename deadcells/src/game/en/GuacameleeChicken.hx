@@ -73,11 +73,12 @@ class GuacameleeChicken extends Entity {
         if (Std.random(3) == 0 && !this.hasItem) {
             this.jumpOffScreen();
         } else {
-            var var26: Int = (this.dir * -1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var26) {
-                this.onDirChange(var26);
+            var self = this;
+            var var26: Int = (self.dir * -1 >= 0 ? 1 : -1);
+            if (self.onDirChange != null && self.dir != var26) {
+                self.onDirChange(var26);
             }
-            this.dir = var26;
+            self.dir = var26;
             var var7: Float;
             if (this.hasItem) {
                 var7 = -0.5;

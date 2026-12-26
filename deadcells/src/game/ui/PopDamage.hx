@@ -104,43 +104,22 @@ class PopDamage extends Process {
         var var9: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
         var random2: Int = Std.random(5);
         var var34: Int = Std.random(2) * 2 - 1;
-        var var38: Float = this.get_pixelScale() * random2 * var34;
-        
-        
-        
-        
-        
-
+        var var38: Float = random2 * var34 * this.get_pixelScale();
         var var40: Int = Std.int(var38);
-        var var21: TType = TType.TEaseOut;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.flow.x; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;
         arg0Flow.x = cast(_setV, Float);
-    }, null, var9 + var40, var21, cast 120);
+    }, null, var9 + var40, TType.TEaseOut, cast 120);
         var tw4: Tweenie = this.tw;
-        var var47: Float = this.get_pixelScale() * 5.0;
-        
-        
-        
-        
-        
-
-        var var53: Int = Std.int(var47);
-        var var56: TType = TType.TEaseOut;
+        var var53: Int = Std.int(this.get_pixelScale() * 5.0);
         _tween = tw4.create_(function(): Dynamic { return this.flow.y; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;
         arg0Flow.y = cast(_setV, Float);
-    }, null, -var53, var56, cast 100);
+    }, null, -var53, TType.TEaseOut, cast 100);
         _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
         _tween = tw3.create_(function(): Dynamic { return this.flow.scaleY; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
         arg0Flow.posChanged = true;

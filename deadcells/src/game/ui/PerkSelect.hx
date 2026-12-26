@@ -3217,8 +3217,6 @@ class PerkSelect extends Process {
         var iiKind2: tool.InventItemKind;
         var var87: Bool;
         var pt: h2d.col.Point;
-        var title2: Text;
-        var var155: String;
         if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
@@ -3309,13 +3307,11 @@ class PerkSelect extends Process {
                 if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) == 0) {
                     this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
                 } else {
-                    title2 = this.title;
-                    if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1) {
-                        var155 = Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) });
+                    this.title.set_text(if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1) {
+                        Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) });
                     } else {
-                        var155 = Lang.t.get("CHOISISSEZ 1 MUTATION", null);
-                    }
-                    title2.set_text(var155);
+                        Lang.t.get("CHOISISSEZ 1 MUTATION", null);
+                    });
                 }
             }
         }

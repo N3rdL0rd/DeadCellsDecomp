@@ -145,7 +145,7 @@ class FlowBox extends h2d.Flow {
             var padTop2: Float = cast(this.padTop, Float);
             var6 = Std.int(this.get_pixelScale() * padTop2);
         } else {
-            var6 = Std.int(this.get_pixelScale() * this.padV);
+            var6 = Std.int(this.padV * this.get_pixelScale());
         }
         super.set_paddingTop(var6);
         var var7: Int;
@@ -153,7 +153,7 @@ class FlowBox extends h2d.Flow {
             var padBot2: Float = cast(this.padBot, Float);
             var7 = Std.int(this.get_pixelScale() * padBot2);
         } else {
-            var7 = Std.int(this.get_pixelScale() * this.padV);
+            var7 = Std.int(this.padV * this.get_pixelScale());
         }
         super.set_paddingBottom(var7);
         var var8: Int;
@@ -161,7 +161,7 @@ class FlowBox extends h2d.Flow {
             var padLeft2: Float = cast(this.padLeft, Float);
             var8 = Std.int(this.get_pixelScale() * padLeft2);
         } else {
-            var8 = Std.int(this.get_pixelScale() * this.padH);
+            var8 = Std.int(this.padH * this.get_pixelScale());
         }
         super.set_paddingLeft(var8);
         var var9: Int;
@@ -169,7 +169,7 @@ class FlowBox extends h2d.Flow {
             var padRight2: Float = cast(this.padRight, Float);
             var9 = Std.int(this.get_pixelScale() * padRight2);
         } else {
-            var9 = Std.int(this.get_pixelScale() * this.padH);
+            var9 = Std.int(this.padH * this.get_pixelScale());
         }
         super.set_paddingRight(var9);
         super.reflow();

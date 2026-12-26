@@ -203,7 +203,8 @@ class DookuInteraction {
                 var group2: String;
                 group2 = play2.stack[0].group;
                 var var25: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-                play2.stack[play2.stack.length - 1].speed = var25.anim.length * (1.0 / recoveryTime / 30.0);
+                var spd: Float = var25.anim.length * (1.0 / recoveryTime / 30.0);
+                play2.stack[play2.stack.length - 1].speed = spd;
             }
         }
         var recovery3: { var anim: String; var sfx: String; var time: Float; } = (cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).recovery;

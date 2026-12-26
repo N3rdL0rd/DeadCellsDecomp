@@ -1005,54 +1005,49 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         atk.setTag(2, Std.is(e, en.Mob) && !this.owner.isBehind(e) && (cast e : en.Mob).canBeBackStabbed());
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && Std.is(e, en.Mob)) {
-            if (super.get_cycle() != 7 && super.get_cycle() != 8) {
-                if (super.isLastCycle()) {
-                    var item2: tool.InventItem;
-                    item2 = this.item;
-                    if (item2._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item2.kind;
-                        var var24: String;
-                        switch (kind2) {
-                            case Weapon(enumParam85):
-                                var24 = enumParam85;
-                            case Active(enumParam86):
-                                var24 = enumParam86;
-                            case Talisman(enumParam87):
-                                var24 = enumParam87;
-                            case BagItem(enumParam88):
-                                var24 = enumParam88;
-                            case __D_Passive:
-                                var24 = null;
-                            case Consumable(enumParam89):
-                                var24 = enumParam89;
-                            case PreciousLoot(enumParam90):
-                                var24 = enumParam90;
-                            case Meta(enumParam91):
-                                var24 = enumParam91;
-                            case Perk(enumParam92):
-                                var24 = enumParam92;
-                            case Skin(enumParam93):
-                                var24 = enumParam93;
-                            case Head(enumParam94):
-                                var24 = enumParam94;
-                            case Aspect(enumParam95):
-                                var24 = enumParam95;
-                            case BossRushStatueUnlock(enumParam96):
-                                var24 = enumParam96;
-                        }
-                        item2._itemData = dataItem.byId.get(var24);
-                    }
-                    var var27: Float;
-                    var27 = Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
-                    var27 *= 1.0 + this.item.getDamageBonus();
-                    e.setAffectS(105, 0.66, var27, null);
-                    e.bump(cast(super.get_curSkillInf().props.bump2, Float) * this.owner.dir, -0.37, null);
-                }
-            } else {
+            if (super.get_cycle() == 7 || super.get_cycle() == 8) {
                 e.setAffectS(8, 0.1);
+            } else if (super.isLastCycle()) {
+                var item2: tool.InventItem;
+                item2 = this.item;
+                if (item2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
+                    dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
+                    kind2 = item2.kind;
+                    var var24: String;
+                    switch (kind2) {
+                        case Weapon(enumParam85):
+                            var24 = enumParam85;
+                        case Active(enumParam86):
+                            var24 = enumParam86;
+                        case Talisman(enumParam87):
+                            var24 = enumParam87;
+                        case BagItem(enumParam88):
+                            var24 = enumParam88;
+                        case __D_Passive:
+                            var24 = null;
+                        case Consumable(enumParam89):
+                            var24 = enumParam89;
+                        case PreciousLoot(enumParam90):
+                            var24 = enumParam90;
+                        case Meta(enumParam91):
+                            var24 = enumParam91;
+                        case Perk(enumParam92):
+                            var24 = enumParam92;
+                        case Skin(enumParam93):
+                            var24 = enumParam93;
+                        case Head(enumParam94):
+                            var24 = enumParam94;
+                        case Aspect(enumParam95):
+                            var24 = enumParam95;
+                        case BossRushStatueUnlock(enumParam96):
+                            var24 = enumParam96;
+                    }
+                    item2._itemData = dataItem.byId.get(var24);
+                }
+                e.setAffectS(105, 0.66, Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                e.bump(cast(super.get_curSkillInf().props.bump2, Float) * this.owner.dir, -0.37, null);
             }
         }
         this.oneCrit = this.oneCrit || atk.hasTag(2);

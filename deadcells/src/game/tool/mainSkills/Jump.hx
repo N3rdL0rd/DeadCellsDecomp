@@ -28,55 +28,33 @@ class Jump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function canUse(): Bool {
-        var var24: Bool;
+        var var24:Bool;
         if (super.canUse() && !this.hero.moveBlocked() && !this.hero.cd.fastCheck.exists(538968064) && (!this.hero.controlsLocked() || this.hero.weaponsManager.tryToCancelCharge(false))) {
-            var hero2: en.Hero = this.hero;
+            var hero2:en.Hero = this.hero;
             if (hero2._level != null) {
-                var var10: LevelMap = (hero2._level == null ? null : hero2._level.map);
+                var var10:LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var10 != null) {
-                    var var41: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var cx2: Int;
+                    var var41:LevelMap = (hero2._level == null ? null : hero2._level.map);
+                    var cx2:Int;
                     cx2 = hero2.cx;
-                    var var44: Int;
+                    var var44:Int;
                     var44 = hero2.cy + 1;
-                    var var68: LevelMap;
-                    var var70: Int;
-                    var var71: Int;
-                    if (var41.hasColl(cx2, var44)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var14: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var groundYr: Float;
-                        groundYr = var14.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var24 = true;
+                    var var68:LevelMap;
+                    var var70:Int;
+                    var var71:Int;
+                    if (var41.hasColl(cx2, var44) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var24 = true;
+                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
+                        if (hero2._level == null) {
+                            var68 = null;
                         } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var68 = null;
-                                } else {
-                                    var68 = hero2._level.map;
-                                }
-                                var70 = hero2.cx;
-                                var71 = hero2.cy;
-                                var24 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
-                            } else {
-                                var24 = false;
-                            }
+                            var68 = hero2._level.map;
                         }
+                        var70 = hero2.cx;
+                        var71 = hero2.cy;
+                        var24 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
                     } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var68 = null;
-                            } else {
-                                var68 = hero2._level.map;
-                            }
-                            var70 = hero2.cx;
-                            var71 = hero2.cy;
-                            var24 = var70 >= 0 && var70 < var68.wid && var71 >= 0 && var71 < var68.hei && var68.collisions[var70 + var71 * var68.wid] & 512 != 0;
-                        } else {
-                            var24 = false;
-                        }
+                        var24 = false;
                     }
                 } else {
                     var24 = false;
@@ -88,7 +66,7 @@ class Jump extends tool.Cooldown.HeroMainSkill {
             return false;
         }
         if (!var24 && !this.hero.cd.fastCheck.exists(734003200)) {
-            var hero3: en.Hero = this.hero;
+            var hero3:en.Hero = this.hero;
             return hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab;
         }
         return true;

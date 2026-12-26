@@ -825,18 +825,15 @@ class SewerTtcl extends en.Mob {
         var var68: Bool;
         var end: Int = this.cx;
         var tooFar: ((Int) -> Bool) = (this_) -> {
-        var map2: Bool;
-        if (dir == -1 && this.get_pf().left + 1 >= this_) {
-            return true;
-        }
-        if (dir == 1) {
-            var pf: Platform = this.get_pf();
-            map2 = this_ >= pf.left + pf.wid - 1 - 1;
-        } else {
+            if (dir == -1 && this.get_pf().left + 1 >= this_) {
+                return true;
+            }
+            if (dir == 1) {
+                var pf: Platform = this.get_pf();
+                return this_ >= pf.left + pf.wid - 1 - 1;
+            }
             return false;
-        }
-        return map2;
-    };
+        };
         while (true) {
             var var19: Bool = tooFar(end);
             if (!var19) {
@@ -845,7 +842,7 @@ class SewerTtcl extends en.Mob {
                 var var20: Int = this.cy + 1;
                 if (var6 >= 0 && var6 < map2.wid && var20 >= 0 && var20 < map2.hei) {
                     if (map2.collisions[var6 + var20 * map2.wid] & 8 != 0) {
-                        if (var6 < 0 || var6 >= map2.wid || var20 + 1 < 0 || var20 + 1 >= map2.hei || map2.collisions[var6 + (var20 + 1) * map2.wid] & 1 != 0) {
+                        if (map2.hasColl(var6, var20 + 1)) {
                             var16 = var6 >= 0 && var6 < map2.wid && var20 - 1 >= 0 && var20 - 1 < map2.hei && map2.collisions[var6 + (var20 - 1) * map2.wid] & 512 != 0;
                         } else {
                             var16 = true;

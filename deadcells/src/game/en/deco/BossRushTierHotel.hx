@@ -316,36 +316,11 @@ class BossRushTierHotel extends Entity {
                 spr = this.brutalitySprite;
                 glow = this.brutalityGlow;
         }
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 1000);
-        var ts: Tween = _tween;
-        _tween.onEnd = () -> spr.set_visible(false);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = tw3.create_(function(): Dynamic { return glow.loColor__.x; }, function(_setV: Dynamic): Void { glow.loColor__.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        var tw4: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = tw4.create_(function(): Dynamic { return glow.loColor__.y; }, function(_setV: Dynamic): Void { glow.loColor__.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = tw5.create_(function(): Dynamic { return glow.loColor__.z; }, function(_setV: Dynamic): Void { glow.loColor__.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        var tween: Tween = this.tw.create_(function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 1000);
+        tween.onEnd = function(): Void { spr.set_visible(false); };
+        this.tw.create_(function(): Dynamic { return glow.loColor__.x; }, function(_setV: Dynamic): Void { glow.loColor__.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        this.tw.create_(function(): Dynamic { return glow.loColor__.y; }, function(_setV: Dynamic): Void { glow.loColor__.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        this.tw.create_(function(): Dynamic { return glow.loColor__.z; }, function(_setV: Dynamic): Void { glow.loColor__.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
     }
 
     public override function getCLID(): Int {

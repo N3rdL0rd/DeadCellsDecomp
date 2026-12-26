@@ -175,8 +175,8 @@ class ShootGridPattern implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Null<Bool>>;
         var e0: Bool;
+        var var8;
         var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
@@ -186,13 +186,13 @@ class ShootGridPattern implements hxbit.Serializable {
             var8 = null;
         } else {
             var8 = [];
-            var var28: Int = var17 - 1;
-            for (var11 in 0...var28) {
+            var17--;
+            for (var11 in 0...var17) {
                 e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var8[var11] = e0;
             }
         }
-        this.grid = var8;
+        this.grid = cast var8;
         var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);

@@ -55,12 +55,7 @@ class BossRushStatueSelector extends GridSelector {
             for (i in 0...sectionsLength) {
                 section = this.sections[i];
                 if (index >= section.firstIndex) {
-                    if (i + 1 < this.sections.length) {
-                        if (index < this.sections[i + 1].firstIndex) {
-                            this.sectionsCallbacks[i](index - section.firstIndex);
-                            break;
-                        }
-                    } else {
+                    if (i + 1 >= this.sections.length || index < this.sections[i + 1].firstIndex) {
                         this.sectionsCallbacks[i](index - section.firstIndex);
                         break;
                     }

@@ -1056,7 +1056,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         sprPivot.centerFactorY = cast(yr, Float);
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
-        this.spr.onAnimManAlloc = (a) -> a.genSpeed = 0.5;
+        this.spr.onAnimManAlloc = function(a) { a.genSpeed = 0.5; };
         var spr3: HSprite = this.spr;
         var targetSprPosX: Float = this.get_targetSprPosX();
         var targetSprPosY: Float = this.get_targetSprPosY();
@@ -4397,24 +4397,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var22: Int = 12 - (this.icons.length - 1) * 2;
         var w: Int = (var22 < 2 ? 2 : var22);
         for (e in this.icons) {
-            var var34: Float;
-            var34 = this.get_headX() - (this.icons.length - 1) * w * 0.5 + i * w;
-            var var16: pr.Game;
-            var16 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var16.ftime;
-            var var38: Float;
-            var38 = Math.cos(var16.ftime * 0.03);
-            e.set_x(var34 + var38 * 2.0);
-            var var45: Float;
-            var45 = this.get_headY() - 25.0;
-            var var47: pr.Game;
-            var47 = pr.Game.ME;
-            var ftime3: Float;
-            ftime3 = var47.ftime;
-            var var51: Float;
-            var51 = Math.sin(var47.ftime * 0.1);
-            e.set_y(var45 + var51 * 2.0);
+            e.set_x(this.get_headX() - (this.icons.length - 1) * w * 0.5 + i * w + Math.cos(pr.Game.ME.ftime * 0.03) * 2.0);
+            e.set_y(this.get_headY() - 25.0 + Math.sin(pr.Game.ME.ftime * 0.1) * 2.0);
             e.alpha = this.sprAlpha * this.invisibilityAlpha;
             e.set_visible(this.visible);
             i++;

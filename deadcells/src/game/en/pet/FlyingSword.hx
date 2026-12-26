@@ -4705,11 +4705,7 @@ class FlyingSword extends en.Pet {
             var tile: h2d.Tile = (cast this.parent : en.Hero).spr.lib.getTile("AtkFlyingSwordC", 11, 0.5, 0.5, null).clone();
             var os: tool.OnionSkin = tool.OnionSkin.fromEntity((cast this.parent : en.Hero), tile, this.fxColor, cast 1, cast 1, false);
             var parent3: Entity = (cast this.parent : en.Hero);
-            var fx2: Fx = this._level.fx;
-            var parent4: en.Hero = (cast this.parent : en.Hero);
-            var fxColor2: Int = this.fxColor;
-            var var35: Int = (parent3 == null ? this.dir : ((parent3.cx + parent3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            fx2.shieldParryStart(parent4, fxColor2, -var35);
+            this._level.fx.shieldParryStart((cast this.parent : en.Hero), this.fxColor, -(parent3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent3.cx + parent3.xr) * 24.0 ? -1 : 1)));
             var parent5: en.Hero = (cast this.parent : en.Hero);
             var parent2: en.Hero = (cast this.parent : en.Hero);
             this._level.fx.tailLineFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (parent5.cx + parent5.xr) * 24.0, (parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5, this.fxColor, 0.5, 2.0, 1.0);

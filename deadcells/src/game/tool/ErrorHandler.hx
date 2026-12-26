@@ -47,9 +47,6 @@ class ErrorHandler {
             case Module(m):
                 return { module: m };
             case FilePos(s1, file, line, _):
-                if (s1 == null) {
-                    return { s: tool.ErrorHandler.stackItemToObj(s1), file: file, line: line };
-                }
                 switch (s1) {
                     case Method(cname, meth):
                         return { cname: cname, method: meth, file: file, line: line };

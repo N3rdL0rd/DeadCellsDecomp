@@ -427,19 +427,13 @@ class CustomGameData implements hxbit.Serializable {
     public function save(slot: Null<Int>): Void {
         var json: String = haxe.format.JsonPrinter.print(this, null, "\t");
         var bytes: haxe.io.Bytes = haxe.io.Bytes.ofString(json, null);
-        var var8: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
-        var var19: String;
-        if (slot == null) {
-            var var13: String = (var8 == null ? null : Std.string(var8));
-            var19 = "customGameData_" + var13 + ".json";
-        } else {
-            var var21: String = (var8 == null ? null : Std.string(var8));
-            var var24: String = "customGameData_" + var21 + "_customPreset_";
-            var var25: String = (slot == null ? null : Std.string(slot));
-            var var26: String = var24 + var25;
-            var19 = var26 + ".json";
-        }
-        tool.File.saveBytes(var19, bytes);
+        var curSlot: Null<Int> = (Main.ME.options == null ? 0 : Main.ME.options.curSlot);
+        tool.File.saveBytes(
+            slot == null
+                ? "customGameData_" + (curSlot == null ? null : Std.string(curSlot)) + ".json"
+                : "customGameData_" + (curSlot == null ? null : Std.string(curSlot)) + "_customPreset_" + (slot == null ? null : Std.string(slot)) + ".json",
+            bytes
+        );
     }
 
     public function checkIntegrity(user: User): Void {

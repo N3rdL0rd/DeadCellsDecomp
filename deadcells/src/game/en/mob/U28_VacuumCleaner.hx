@@ -1283,11 +1283,13 @@ class U28_VacuumCleaner extends en.Mob {
             if (var22 && this.fxGoldGorger != null) {
                 var fxGoldGorger2: SpriteLib;
                 fxGoldGorger2 = this.fxGoldGorger;
+                var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                var __dcNs: Null<Bool> = null;
                 if (0 < 0 || !fxGoldGorger2.groups.exists("goldGorgerOrgue") || (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "goldGorgerOrgue";
                 }
                 var var37: ((Int) -> Int);
-                var37 = (null == null ? Std.random : null);
+                var37 = (__dcNp == null ? Std.random : null);
                 var var24: Int;
                 var24 = (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length;
                 var24 = var37(var24);
@@ -1298,8 +1300,8 @@ class U28_VacuumCleaner extends en.Mob {
                 }
                 var e: HSprite;
                 e = new HSprite(fxGoldGorger2, "goldGorgerOrgue", var38);
-                if (null != null) {
-                    null.addChild(e);
+                if (__dcNp != null) {
+                    __dcNp.addChild(e);
                 }
                 var ePivot: SpritePivot;
                 ePivot = e.pivot;
@@ -1307,8 +1309,8 @@ class U28_VacuumCleaner extends en.Mob {
                 ePivot.centerFactorY = 0.0;
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (__dcNs != null) {
+                    e.smooth = __dcNs;
                 }
                 var ePivot2: SpritePivot;
                 ePivot2 = e.pivot;

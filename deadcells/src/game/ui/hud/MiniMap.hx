@@ -1058,42 +1058,16 @@ class MiniMap extends Process {
         }
         this.updateTitles();
         this.fControl.reflow();
-        var var83: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var83 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var83 = hxd.Window.getInstance().get_width();
-        }
-        var var86: Float = var83 * 0.85;
-        var var87: Int = Std.int(var86);
-        var var91: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var91 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var91 = hxd.Window.getInstance().get_height();
-        }
-        this.setSize(var87, Std.int(var91 * 0.8), 2.0);
+        this.setSize(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.85), Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.8), 2.0);
         this.worldMapSize = this.worldMapStruct.draw(this.worldMap, this.innerWid);
         var root2: h2d.Layers = this.root;
-        var var104: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-            var104 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var104 = hxd.Window.getInstance().get_width();
-        }
-        var var109: Float = (var104 - this.get_outerWid()) * 0.5;
+        var var28: Float = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.get_outerWid()) * 0.5;
         root2.posChanged = true;
-        root2.x = var109;
+        root2.x = var28;
         var root3: h2d.Layers = this.root;
-        var var116: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var116 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var116 = hxd.Window.getInstance().get_height();
-        }
-        var var123: Float = var116 * 0.95 - this.get_outerHei();
+        var var33: Float = ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.95 - this.get_outerHei()) * 0.5;
         root3.posChanged = true;
-        root3.y = var123 * 0.5;
+        root3.y = var33;
         this.root.alpha = 1.0;
         this.bgSb.set_visible(true);
         if (this.cells != null) {

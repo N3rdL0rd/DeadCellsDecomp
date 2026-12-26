@@ -1272,52 +1272,20 @@ class Options {
     }
 
     public function applyVolumes(): Void {
-        var var1: Float = (this.mute ? 0.0 : this.masterVolume);
-        hxd.snd.Manager.get().masterVolume = var1;
+        hxd.snd.Manager.get().masterVolume = (this.mute ? 0.0 : this.masterVolume);
         if (Audio.ME != null) {
-            var musicChanGroup2: hxd.snd.ChannelGroup = Audio.ME.musicChanGroup;
-            var var5: Float = (this.mute ? 0.0 : this.musicVolume);
-            musicChanGroup2.set_volume(var5);
-            var jingleChanGroup2: hxd.snd.ChannelGroup = Audio.ME.jingleChanGroup;
-            var var18: Float = (this.mute ? 0.0 : this.sfxVolume);
-            jingleChanGroup2.set_volume(var18);
-            var sfxChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxChanGroup;
-            var var24: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxChanGroup2.set_volume(var24);
-            var uiChanGroup2: hxd.snd.ChannelGroup = Audio.ME.uiChanGroup;
-            var var30: Float = (this.mute ? 0.0 : this.sfxVolume);
-            uiChanGroup2.set_volume(var30);
-            var ambientChanGroup2: hxd.snd.ChannelGroup = Audio.ME.ambientChanGroup;
-            var var36: Float = (this.mute ? 0.0 : this.ambientVolume);
-            ambientChanGroup2.set_volume(var36);
-            var sfxActiveChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxActiveChanGroup;
-            var sfxActVolume2: Float = this.sfxActVolume;
-            var var9: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxActiveChanGroup2.set_volume(sfxActVolume2 * var9);
-            var sfxEnmChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnmChanGroup;
-            var sfxEnmVolume2: Float = this.sfxEnmVolume;
-            var var50: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxEnmChanGroup2.set_volume(sfxEnmVolume2 * var50);
-            var sfxEnvChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnvChanGroup;
-            var sfxEnvVolume2: Float = this.sfxEnvVolume;
-            var var58: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxEnvChanGroup2.set_volume(sfxEnvVolume2 * var58);
-            var sfxHeroChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxHeroChanGroup;
-            var sfxHeroVolume2: Float = this.sfxHeroVolume;
-            var var66: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxHeroChanGroup2.set_volume(sfxHeroVolume2 * var66);
-            var sfxInterChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxInterChanGroup;
-            var sfxInterVolume2: Float = this.sfxInterVolume;
-            var var74: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxInterChanGroup2.set_volume(sfxInterVolume2 * var74);
-            var sfxNpcChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxNpcChanGroup;
-            var sfxNpcVolume2: Float = this.sfxNpcVolume;
-            var var82: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxNpcChanGroup2.set_volume(sfxNpcVolume2 * var82);
-            var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxWeaponChanGroup;
-            var sfxWeapVolume2: Float = this.sfxWeapVolume;
-            var var90: Float = (this.mute ? 0.0 : this.sfxVolume);
-            sfxWeaponChanGroup2.set_volume(sfxWeapVolume2 * var90);
+            Audio.ME.musicChanGroup.set_volume(this.mute ? 0.0 : this.musicVolume);
+            Audio.ME.jingleChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.sfxChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.uiChanGroup.set_volume(this.mute ? 0.0 : this.sfxVolume);
+            Audio.ME.ambientChanGroup.set_volume(this.mute ? 0.0 : this.ambientVolume);
+            Audio.ME.sfxActiveChanGroup.set_volume(this.sfxActVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxEnmChanGroup.set_volume(this.sfxEnmVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxEnvChanGroup.set_volume(this.sfxEnvVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxHeroChanGroup.set_volume(this.sfxHeroVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxInterChanGroup.set_volume(this.sfxInterVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxNpcChanGroup.set_volume(this.sfxNpcVolume * (this.mute ? 0.0 : this.sfxVolume));
+            Audio.ME.sfxWeaponChanGroup.set_volume(this.sfxWeapVolume * (this.mute ? 0.0 : this.sfxVolume));
         }
     }
 

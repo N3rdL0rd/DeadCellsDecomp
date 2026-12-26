@@ -492,18 +492,11 @@ class SaveChoice extends Process {
             var tw2: Tweenie = this.tw;
             tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var fbY: Float = this.fb.y;
-            var var69: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
+            tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic): Void {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
-    }, null, fbY - var69, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
             if (this.controller != null) {
                 this.controller.dispose();
             }
