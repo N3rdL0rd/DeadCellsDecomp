@@ -1813,12 +1813,7 @@ class AnathemaProjectile extends Entity {
         for (target in targets) {
             tool.atk.AttackUtils.hit(a, target);
             attacks.push({ a: a, target: target });
-            var var134: Int = (target == null ? this.dir : ((target.cx + target.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var147: Float;
-            var147 = var134;
-            var var149: Float;
-            var149 = (a.isSuccess() ? 0.3 : 0.1);
-            target.bump(var147 * var149, 0.0, null);
+            target.bump((target == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0 ? -1 : 1)) * (if (a.isSuccess()) 0.3 else 0.1), 0.0, null);
         }
         if (!this.appliedCurse && attacks.length > 0) {
             var oneDied: Bool = false;

@@ -2847,60 +2847,50 @@ class CustomGame extends Process {
         wrapper.isItem = true;
         this.widgets.push(wrapper);
         var ii: tool.InventItem = (this.cgData.forcedLeftWeapon != null ? tool.InventItem.fromItem(this.cgData.forcedLeftWeapon.id, null) : null);
-        var i: Int;
         if (ii != null) {
-            i = 0;
-            var forcedLeftWeaponForgeLevel: Int = this.cgData.forcedLeftWeapon.forgeLevel;
-            while (i < forcedLeftWeaponForgeLevel) {
+            var i: Int = 0;
+            var forgeLevel: Int = this.cgData.forcedLeftWeapon.forgeLevel;
+            while (i < forgeLevel) {
                 i++;
                 ii.addAffix("QualityUp");
             }
         }
         (new Skill(2, wrapper)).useItem(ii);
-        if (this.cgData.forcedRightWeapon != null) {
-            ii = tool.InventItem.fromItem(this.cgData.forcedRightWeapon.id, null);
-        } else {
-            ii = null;
-        }
-        if (ii != null) {
-            i = 0;
-            var forcedRightWeaponForgeLevel: Int = this.cgData.forcedRightWeapon.forgeLevel;
-            while (i < forcedRightWeaponForgeLevel) {
+        var ii2: tool.InventItem = (this.cgData.forcedRightWeapon != null ? tool.InventItem.fromItem(this.cgData.forcedRightWeapon.id, null) : null);
+        if (ii2 != null) {
+            var i: Int = 0;
+            var forgeLevel: Int = this.cgData.forcedRightWeapon.forgeLevel;
+            while (i < forgeLevel) {
                 i++;
-                ii.addAffix("QualityUp");
+                ii2.addAffix("QualityUp");
             }
         }
-        (new Skill(3, wrapper)).useItem(ii);
-        if (this.cgData.forcedLeftSkill != null) {
-            ii = tool.InventItem.fromItem(this.cgData.forcedLeftSkill.id, null);
-        } else {
-            ii = null;
-        }
-        if (ii != null) {
-            i = 0;
-            var forcedLeftSkillForgeLevel: Int = this.cgData.forcedLeftSkill.forgeLevel;
-            while (i < forcedLeftSkillForgeLevel) {
+        (new Skill(3, wrapper)).useItem(ii2);
+        var ii3: tool.InventItem = (this.cgData.forcedLeftSkill != null ? tool.InventItem.fromItem(this.cgData.forcedLeftSkill.id, null) : null);
+        if (ii3 != null) {
+            var i: Int = 0;
+            var forgeLevel: Int = this.cgData.forcedLeftSkill.forgeLevel;
+            while (i < forgeLevel) {
                 i++;
-                ii.addAffix("QualityUp");
+                ii3.addAffix("QualityUp");
             }
         }
-        (new Skill(5, wrapper)).useItem(ii);
-        if (this.cgData.forcedRightSkill != null) {
-            ii = tool.InventItem.fromItem(this.cgData.forcedRightSkill.id, null);
-        } else {
-            ii = null;
-        }
-        if (ii != null) {
-            i = 0;
-            var forcedRightSkillForgeLevel: Int = this.cgData.forcedRightSkill.forgeLevel;
-            while (i < forcedRightSkillForgeLevel) {
+        (new Skill(5, wrapper)).useItem(ii3);
+        var ii4: tool.InventItem = (this.cgData.forcedRightSkill != null ? tool.InventItem.fromItem(this.cgData.forcedRightSkill.id, null) : null);
+        if (ii4 != null) {
+            var i: Int = 0;
+            var forgeLevel: Int = this.cgData.forcedRightSkill.forgeLevel;
+            while (i < forgeLevel) {
                 i++;
-                ii.addAffix("QualityUp");
+                ii4.addAffix("QualityUp");
             }
         }
-        (new Skill(4, wrapper)).useItem(ii);
+        (new Skill(4, wrapper)).useItem(ii4);
         wrapper.reflow();
-        wrapper.onValidate = () -> new CustomItemChooser(this);
+        wrapper.onValidate = () -> {
+            new CustomItemChooser(this);
+            return;
+        };
         return wrapper;
     }
 
@@ -3029,6 +3019,7 @@ class CustomGame extends Process {
         var isLocked: Bool = !this.user.itemMeta.hasUnlockedItem(id);
         var bmp: h2d.Drawable;
         if (isLocked) {
+            var zzSmooth12: Null<Bool> = null;
             var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
             if (cgw != null) {
                 cgw.addChild(hSprite);
@@ -3038,7 +3029,6 @@ class CustomGame extends Process {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            var zzSmooth12: Null<Bool> = null;
             if (zzSmooth12 != null) {
                 hSprite.smooth = zzSmooth12;
             }
@@ -3051,7 +3041,14 @@ class CustomGame extends Process {
         bmp.scaleX = pixelScale;
         bmp.posChanged = true;
         bmp.scaleY = pixelScale;
-        cgw.onBeforeReflow = () -> __anon_36731(__ClosureCtx_23870.Ctx(id, isLocked, bmp, this));
+        cgw.onBeforeReflow = function(): Void {
+            var scale: Float = this.get_pixelScale();
+            bmp.posChanged = true;
+            bmp.scaleX = scale;
+            bmp.posChanged = true;
+            bmp.scaleY = scale;
+            bmp.alpha = (this.cgData.itemIsLocked(id) && !isLocked) ? 0.2 : 1.0;
+        };
         cgw.set_enableInteractive(false);
         cgw.reflow();
         return cgw;
@@ -3964,7 +3961,9 @@ class CustomGame extends Process {
         this.cgData.legendariesDisabled = true;
         this.cgData.unlimitedAmmo = true;
         var items = (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
-        for (i in items) {
+        var idx: Int = 0;
+        while (idx < items.length) {
+            var i = items[idx++];
             if (!i.droppable) {
                 continue;
             }

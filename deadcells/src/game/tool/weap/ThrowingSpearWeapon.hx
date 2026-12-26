@@ -244,7 +244,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
             item3._itemData = dataItem.byId.get(var12);
         }
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
+        var inf = item3._itemData;
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var c: Null<Int> = super.get_curSkillInf().glowColor;
         var b: en.bu.ThrowingSpearBullet = new en.bu.ThrowingSpearBullet(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
@@ -262,7 +262,18 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         b.removeAllLights(true);
         var var90: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(cast(c, Int), 1.2 * cast(var84, Float), 5.0 * var90, 0.35);
-        b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36285(__ClosureCtx_23214.Ctx(inf, b, this), __lam0, __lam1);
+        b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
+            if (a.isSuccess() && Std.is(e, en.Mob)) {
+                b.touchedEnnemy = true;
+                e.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
+                e.setAffectS(17, 3.0);
+                var propsDuration2: Float = cast(inf.props.duration2, Float);
+                var var13: Float = Const.scaleHeroValueToTier(inf.props.power2, this.owner.getRelevantTierFor(this.item));
+                var13 *= 1.0 + this.item.getDamageBonus();
+                e.setAffectS(104, propsDuration2, var13, null);
+                e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(53, 1, 3, null));
+            }
+        };
         if (this.cd.fastCheck.exists(1522532352)) {
             var bCd: tool.Cooldown = b.cd;
             bCd._setF(1512046592, 99999.0 * b.cd.baseFps, false);

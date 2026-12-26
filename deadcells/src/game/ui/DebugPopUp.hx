@@ -313,16 +313,13 @@ class DebugPopUp extends Window {
         if (this.elements.length - 1 < indexRightElement) {
             return this.getLastInteractive();
         }
-        var element = this.elements[indexRightElement];
-        if (!element.isInteractive) {
+        if (!this.elements[indexRightElement].isInteractive) {
             if (indexRightElement == this.elements.length - 1) {
-                element = this.getLastInteractive();
-                return element;
+                return this.getLastInteractive();
             }
             indexRightElement++;
         }
-        element = this.elements[indexRightElement];
-        return element;
+        return this.elements[indexRightElement];
     }
 
     public override function postUpdate(): Void {

@@ -935,20 +935,19 @@ class OptionsBase extends Process {
     }
 
     public function addSimpleWidget(mainStr: String, subStr: String, onVal: (Void -> Void), offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
-        var var9: h2d.Object<Dynamic> = (parentFlow == null ? this.mainFlow : parentFlow);
-        var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, var9);
-        optionWidget.isInScroller = parentFlow != null;
-        this.widgets.push(optionWidget);
-        optionWidget.onValidate = function() {
+        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+        ow.isInScroller = parentFlow != null;
+        this.widgets.push(ow);
+        ow.onValidate = function() {
         onVal();
         Main.ME.options.apply();
     };
-        var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
+        var subFlow: h2d.Flow = new h2d.Flow(ow);
         subFlow.set_isVertical(true);
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         if (offsetX != 0) {
             var var42: Int = Std.int(this.get_pixelScale() * offsetX);
-            optionWidget.getProperties(subFlow).paddingLeft = var42;
+            ow.getProperties(subFlow).paddingLeft = var42;
         }
         Assets.makeText(mainStr, null, true, subFlow);
         if (subStr != null) {
@@ -957,22 +956,23 @@ class OptionsBase extends Process {
             st.maxWidthWanted = Std.int(var50 * 0.75);
             st.onResize();
         }
-        optionWidget.interactive.onClick = (e) -> this.onValidate();
-        optionWidget.interactive.onMove = (this_) -> {
-        var indexOf2: Int;
+        ow.interactive.onClick = (e) -> this.onValidate();
+        ow.interactive.onMove = (this_) -> {
         if (!this.cd.fastCheck.exists(285212672)) {
-            var curWidgetId2: Int = this.curWidgetId;
-            if (curWidgetId2 != this.widgets.indexOf(optionWidget, null)) {
-                indexOf2 = this.widgets.indexOf(optionWidget, null);
-                this.select(indexOf2, false);
+            if (this.curWidgetId != this.widgets.indexOf(ow)) {
+                this.select(this.widgets.indexOf(ow), false);
             }
         }
         return;
     };
-        optionWidget.interactive.propagateEvents = true;
-        optionWidget.onAfterReflow = (__anon_36417).bind(optionWidget);
-        optionWidget.reflow();
-        return optionWidget;
+        ow.interactive.propagateEvents = true;
+        ow.onAfterReflow = function() {
+        if (ow.get_outerWidth() < (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1) {
+            ow.interactive.width = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1;
+        }
+    };
+        ow.reflow();
+        return ow;
     }
 
     public function addToggleWidget(mainStr: String, subStr: String, onVal: (Void -> Bool), defaultValue: Bool = true, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
@@ -1108,7 +1108,7 @@ class OptionsBase extends Process {
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
         optionWidget.isInScroller = scrollerFlow != null;
         this.widgets.push(optionWidget);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, (null : libs.heaps.slib.TileFlipMode)), optionWidget);
+        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), optionWidget);
         var pixelScale: Float = this.get_pixelScale();
         bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;
@@ -1132,17 +1132,18 @@ class OptionsBase extends Process {
         optionWidget.interactive.onClick = (e) -> this.onValidate();
         optionWidget.interactive.propagateEvents = true;
         optionWidget.interactive.onMove = (this_) -> {
-        var indexOf2: Int;
         if (!this.cd.fastCheck.exists(285212672)) {
-            var curWidgetId2: Int = this.curWidgetId;
-            if (curWidgetId2 != this.widgets.indexOf(optionWidget, null)) {
-                indexOf2 = this.widgets.indexOf(optionWidget, null);
-                this.select(indexOf2, false);
+            if (this.curWidgetId != this.widgets.indexOf(optionWidget, null)) {
+                this.select(this.widgets.indexOf(optionWidget, null), false);
             }
         }
         return;
     };
-        optionWidget.onAfterReflow = (__anon_36425).bind(optionWidget);
+        optionWidget.onAfterReflow = function() {
+        if (optionWidget.get_outerWidth() < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)) {
+            optionWidget.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1);
+        }
+    };
         return optionWidget;
     }
 

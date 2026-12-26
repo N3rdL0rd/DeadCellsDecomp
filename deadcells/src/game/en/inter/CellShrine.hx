@@ -1102,7 +1102,6 @@ class CellShrine extends en.Interactive {
         var e: en.loot.GenericCell;
         var var96: Array<en.Hero>;
         var h: en.Hero;
-        var var105: Dynamic;
         var e1: { var e: HSprite; var off: Float; };
         var e1E: HSprite;
         super.fixedUpdate();
@@ -1116,15 +1115,13 @@ class CellShrine extends en.Interactive {
             } else {
                 n = var61;
             }
-            var i: Int = 0;
-            while (i < n) {
-                i++;
+            for (i in 0...n) {
                 genericCell = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, false, 0.8 + Math.random() * 0.19999999999999996, null);
                 genericCell.init();
                 e = genericCell;
-                e.dx = (0.2 + Math.random() * 0.39999999999999997) * (Std.random(2) * 2 - 1);
-                e.dy = -(0.6 + Math.random() * 0.6);
-                e.lockFor(0.2 + Math.random() * 0.09999999999999998);
+                genericCell.dx = (0.2 + Math.random() * 0.39999999999999997) * (Std.random(2) * 2 - 1);
+                genericCell.dy = -(0.6 + Math.random() * 0.6);
+                genericCell.lockFor(0.2 + Math.random() * 0.09999999999999998);
                 var96 = pr.Level.inlineL41(this._level.entitiesByClass, 60929);
                 if (var96.length > 0) {
                     h = var96[0];
@@ -1132,18 +1129,8 @@ class CellShrine extends en.Interactive {
                 }
                 this.cells--;
             }
-            var pText2: Text = this.pText;
-            var langT: GetText = Lang.t;
-            if (this.cells > 0) {
-                var105 = this.cells;
-            } else {
-                var105 = "";
-            }
-            pText2.set_text(langT.untranslated(var105));
-            while (true) {
-                if (this.cells >= this.cellIcons.length) {
-                    break;
-                }
+            this.pText.set_text(Lang.t.untranslated(this.cells > 0 ? this.cells : ""));
+            while (this.cells < this.cellIcons.length) {
                 e1 = this.cellIcons.splice(0, 1)[0];
                 e1E = e1.e;
                 if (e1E != null && e1E.parent != null) {

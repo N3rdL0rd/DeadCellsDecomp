@@ -57,13 +57,11 @@ class RandomWeaponSpawner extends Entity {
             tool.log.LogUtils.logError('Trying to set ${probabilities.length} quality probabilities instead of ${en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT}', cast { fileName: "src/en/inter/RandomWeaponSpawner.hx", lineNumber: 49, className: "en.inter.RandomWeaponSpawner", methodName: "setQualityProbabilities" });
             return;
         }
-        var probabilitiesLength: Int = probabilities.length;
-        for (i in 0...probabilitiesLength) {
+        for (i in 0...probabilities.length) {
             this.qualityProbabilities[i] = probabilities[i];
         }
         if (probabilities.length < this.qualityProbabilities.length) {
-            var qualityProbabilitiesLength: Int = this.qualityProbabilities.length;
-            for (i in probabilities.length...qualityProbabilitiesLength) {
+            for (i in probabilities.length...this.qualityProbabilities.length) {
                 this.qualityProbabilities[i] = 0.0;
             }
         }

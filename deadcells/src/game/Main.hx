@@ -389,13 +389,34 @@ class Main extends Process {
             }
             this.showLoading(col, dispData);
             var delay: Float = 0.3;
-            var tw2: Tweenie = this.tw;
-            var _tween: Tween = tw2.create_(function(): Dynamic {
+            var _tween: Tween = this.tw.create_(function(): Dynamic {
                 return this.mask.alpha;
             }, function(_setV: Dynamic): Void {
                 this.mask.alpha = cast(_setV, Float);
             }, cast 0, 1.0, TType.TEaseIn, cast((fadeOutS != null ? fadeOutS : delay), Float) * 1000.0);
-            _tween.end(() -> __anon_8380(__ClosureCtx_5554.Ctx(next, this)));
+            _tween.end(function() {
+                this.curProcess.destroyed = true;
+                this.curProcess = null;
+                this.delayer.addF(null, function() {
+                    if (this.prepareAssets) {
+                        Assets.init();
+                        this.prepareAssets = false;
+                    }
+                    this.curProcess = next();
+                    if (this.curProcess != null) {
+                        this.hideLoading();
+                        var delay2: Float = cast 1;
+                        var _tween2: Tween = this.tw.create_(function(): Dynamic {
+                            return this.mask.alpha;
+                        }, function(_setV2: Dynamic): Void {
+                            this.mask.alpha = cast(_setV2, Float);
+                        }, null, 0.0, TType.TEaseOut, delay2 * 1000.0);
+                        _tween2.end(function() {
+                            this.mask.set_visible(false);
+                        });
+                    }
+                }, 1.0);
+            });
         } else {
             if (this.prepareAssets) {
                 Assets.init();

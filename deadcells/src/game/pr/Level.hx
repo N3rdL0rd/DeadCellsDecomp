@@ -1145,10 +1145,9 @@ import ui.hud.MiniMap;
         var marks: haxe.ds.IntMap<Bool> = new haxe.ds.IntMap<Bool>();
         var var10: Array<Room> = ([] : Array<Room>);
         for (var17 in this.map.rooms) {
-            if (var17.rType != "Combat" && var17.rType != "Corridor" && var17.rType != "Teleport" && var17.rType != "LadderGate" && var17.rType != "TeleportGate" && var17.rType != "Treasure" && var17.rType != "CursedTreasure" && var17.rType != "CellTreasure") {
-                continue;
+            if (var17.rType == "Combat" || var17.rType == "Corridor" || var17.rType == "Teleport" || var17.rType == "LadderGate" || var17.rType == "TeleportGate" || var17.rType == "Treasure" || var17.rType == "CursedTreasure" || var17.rType == "CellTreasure") {
+                var10.push(var17);
             }
-            var10.push(var17);
         }
         var rooms: Array<Room> = var10;
         for (r in rooms) {
@@ -1160,46 +1159,40 @@ import ui.hud.MiniMap;
                 if (pf.wid <= 2) {
                     continue;
                 }
-                var map2: LevelMap;
-                map2 = this.map;
-                var var93: Int;
-                var93 = pf.left + pf.walkY * map2.wid;
+                var map2: LevelMap = this.map;
+                var spotK6: Int = 26;
+                var var93: Int = pf.left + pf.walkY * map2.wid;
                 var var25: Bool;
                 if (var93 >= map2.fastSpots.length) {
                     var25 = false;
                 } else {
-                    var var26: SpotFlags;
-                    var26 = map2.fastSpots[var93];
-                    var spotK6: Int = 26;
-                    if (var26 != null && (spotK6 > 31 ? var26.high : var26.low) & 1 << spotK6 != 0) { var25 = true; } else { var25 = false; }
+                    var var26: SpotFlags = map2.fastSpots[var93];
+                    if (var26 != null && (spotK6 > 31 ? var26.high : var26.low) & 1 << spotK6 != 0) {
+                        var25 = true;
+                    } else {
+                        var25 = false;
+                    }
                 }
                 if (var25) {
                     continue;
                 }
-                var xs: Array<Int>;
-                xs = pf.listFreeXs(null, null, function(spotCX: Int, spotCY: Int): Bool {
-        var arg0Map: LevelMap = this.map;
-        var var15: Int = (spotCX >= 0 && spotCX < arg0Map.wid && spotCY >= 0 && spotCY < arg0Map.hei ? arg0Map.decoGrid[spotCX + spotCY * arg0Map.wid] : 0);
-        return var15 & 2 == 0;
-    });
-                var var107: Float;
-                var107 = (rseed.seed * 16807.0) % 2147483647.0;
+                var xs: Array<Int> = pf.listFreeXs(null, null, function(spotCX: Int, spotCY: Int): Bool {
+                    var arg0Map: LevelMap = this.map;
+                    return (spotCX >= 0 && spotCX < arg0Map.wid && spotCY >= 0 && spotCY < arg0Map.hei ? arg0Map.decoGrid[spotCX + spotCY * arg0Map.wid] : 0) & 2 == 0;
+                });
+                var var107: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var107;
                 if (((Std.int(var107) & 1073741823) : Int) % 100 >= 60 && xs.length > 0) {
-                    var var118: Int;
-                    var118 = pf.wid - pf.occupiedCount;
-                    var var122: Float;
-                    var122 = (rseed.seed * 16807.0) % 2147483647.0;
+                    var var118: Int = pf.wid - pf.occupiedCount;
+                    var var122: Float = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var122;
-                    var var129: Int;
-                    var129 = ((Std.int(var122) & 1073741823) : Int) % ((var118 < 0 ? 0 : var118) : Int) + 1;
-                    var n: Int;
-                    n = (var129 > 8 ? 8 : var129);
-                    var i: Int;
-                    i = 0;
+                    var var129: Int = ((Std.int(var122) & 1073741823) : Int) % ((var118 < 0 ? 0 : var118) : Int) + 1;
+                    var n: Int = (var129 > 8 ? 8 : var129);
+                    var i: Int = 0;
                     while (i < n) {
                         i++;
-                        (new en.inter.BreakableProp(this, cast(rseed.arrayPick((cast xs : Array<Dynamic>)), Int), pf.walkY, 0)).init();
+                        var bx: Null<Int> = rseed.arrayPick((cast xs : Array<Dynamic>));
+                        (new en.inter.BreakableProp(this, bx, pf.walkY, 0)).init();
                     }
                 }
             }

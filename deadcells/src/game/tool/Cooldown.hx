@@ -4069,15 +4069,9 @@ class TwitchVote implements hxbit.Serializable {
             return;
         }
         this.isClosing = true;
-        var tw2: Tweenie = pr.Game.ME.tw;
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.window.alpha; }, function(_setV):Void {
+        var _tween: Tween = pr.Game.ME.tw.create_(function(): Dynamic { return this.window.alpha; }, function(_setV: Dynamic): Void {
             this.window.alpha = cast(_setV, Float);
-        }, null, 0.0, 300.0);
+        }, null, 0.0, null, 300.0);
         _tween.onEnd = this.destroy;
     }
 
@@ -12488,9 +12482,8 @@ class ScarfSegment {
         var ownerCd: tool.Cooldown = this.owner.cd;
         ownerCd._setF(807403520, 0.4 * this.owner.cd.baseFps, false);
         var owner2: Entity = this.owner;
-        var dx2: Float = this.dx;
-        var var52: Float = (cast(null, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0);
-        this.dx = dx2 + var52 * pow_ * (0.3 + 0.7 * (1.0 - this.depth));
+        var cond: Null<Bool> = null;
+        this.dx = this.dx + (cast(cond, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0) * pow_ * (0.3 + 0.7 * (1.0 - this.depth));
     }
 
     public function gotoFrontLayer(): Void {
@@ -12932,21 +12925,8 @@ class ScarfSegment {
     }
 
     public function instantTurnScarfDirection(): Void {
-        var dx2: Float = this.dx;
-        this.dx = -dx2;
-        var endX2: Float = this.endX;
-        var var27: Float;
-        if (this.parent == null) {
-            if (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero)) {
-                var27 = (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX;
-            } else {
-                var27 = this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX;
-            }
-        } else {
-            var27 = this.parent.endX;
-        }
-        var var48: Float = 2.0 * (var27 - this.endX);
-        this.endX = endX2 + var48;
+        this.dx = -this.dx;
+        this.endX = this.endX + 2.0 * ((this.parent == null ? (this.scarf.customAttach != null && this.scarf.customAttach.length != 0 && Std.is(this.owner, en.Hero) ? (cast this.owner : en.Hero).getTrackerPositionX(this.scarf.customAttach) + this.owner.dir * this.infos.attachOffX : this.owner.get_headX() - this.owner.dir * 3 * (this.isFront ? 0 : 1) + this.owner.dir * this.infos.attachOffX) : this.parent.endX) - this.endX);
     }
 }
 

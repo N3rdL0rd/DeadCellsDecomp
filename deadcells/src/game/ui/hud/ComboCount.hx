@@ -252,44 +252,10 @@ class ComboCount extends h2d.Flow {
             if (this.sizePopLerp > 0.0) {
                 this.sizePopLerp -= ctx.elapsedTime * this.sizePopLerpSpeed * pr.Game.ME.tmod;
                 this.multSizePopLerp -= ctx.elapsedTime * this.sizePopLerpSpeed * pr.Game.ME.tmod;
-                var var38: Float;
-                var38 = this.baseSize + this.sizePopLerp;
-                var baseSize2: Float;
-                baseSize2 = this.baseSize;
-                var maxSizeMult3: Float;
-                maxSizeMult3 = this.maxSizeMult;
-                var text2: Text;
-                text2 = this.text;
-                var var10: Float;
-                if (var38 < baseSize2) {
-                    var10 = baseSize2;
-                } else {
-                    if (maxSizeMult3 < var38) {
-                        var10 = maxSizeMult3;
-                    } else {
-                        var10 = var38;
-                    }
-                }
-                text2.customScale = var10;
-                var var42: Float;
-                var42 = this.multTextBaseSize + this.multSizePopLerp;
-                var multTextBaseSize2: Float;
-                multTextBaseSize2 = this.multTextBaseSize;
-                var maxSizeMult2: Float;
-                maxSizeMult2 = this.maxSizeMult;
-                var multText2: Text;
-                multText2 = this.multText;
-                var var13: Float;
-                if (var42 < multTextBaseSize2) {
-                    var13 = multTextBaseSize2;
-                } else {
-                    if (maxSizeMult2 < var42) {
-                        var13 = maxSizeMult2;
-                    } else {
-                        var13 = var42;
-                    }
-                }
-                multText2.customScale = var13;
+                var s: Float = this.baseSize + this.sizePopLerp;
+                this.text.customScale = s < this.baseSize ? this.baseSize : (this.maxSizeMult < s ? this.maxSizeMult : s);
+                var m: Float = this.multTextBaseSize + this.multSizePopLerp;
+                this.multText.customScale = m < this.multTextBaseSize ? this.multTextBaseSize : (this.maxSizeMult < m ? this.maxSizeMult : m);
             } else {
                 this.sizePopLerp = 0.0;
                 this.multSizePopLerp = 0.0;
@@ -298,12 +264,10 @@ class ComboCount extends h2d.Flow {
             super.sync(ctx);
             return;
         }
-        var var51: Float = this.alpha + ctx.elapsedTime * this.alphaLerpSpeed;
-        this.alpha = (var51 < 0.0 ? 0.0 : (var51 > 1.0 ? 1.0 : var51));
-        var text3: Text = this.text;
-        text3.customScale -= ctx.elapsedTime * this.passiveFadeSpeed * pr.Game.ME.tmod;
-        var multText3: Text = this.multText;
-        multText3.customScale -= ctx.elapsedTime * this.passiveFadeSpeed / 2.0 * pr.Game.ME.tmod;
+        var a: Float = this.alpha + ctx.elapsedTime * this.alphaLerpSpeed;
+        this.alpha = a < 0.0 ? 0.0 : (a > 1.0 ? 1.0 : a);
+        this.text.customScale -= ctx.elapsedTime * this.passiveFadeSpeed * pr.Game.ME.tmod;
+        this.multText.customScale -= ctx.elapsedTime * this.passiveFadeSpeed / 2.0 * pr.Game.ME.tmod;
         this.text.onResize();
         this.multText.onResize();
         super.set_needReflow(true);

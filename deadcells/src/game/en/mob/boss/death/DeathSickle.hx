@@ -36,12 +36,15 @@ class DeathSickle extends Entity {
         this.dx = 0.0;
         this.dy = 0.0;
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(748683264, (0.8 + Math.random() * 0.8) * this.cd.baseFps, false);
+        var arg0Cd2: tool.Cooldown = this.cd;
+        arg0Cd._setF(748683264, (0.8 + Math.random() * 0.8) * arg0Cd2.baseFps, false);
     };
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(750780416, this.cd.baseFps, false);
+        var cd2b: tool.Cooldown = this.cd;
+        cd2._setF(750780416, cd2b.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * this.cd.baseFps, false);
+        var cd3b: tool.Cooldown = this.cd;
+        cd3._setF(748683264, (1.1 + Math.random() * 0.19999999999999996) * cd3b.baseFps, false);
         this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/purpleDLC_Death_scytheSmall_spawn.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
     }
 

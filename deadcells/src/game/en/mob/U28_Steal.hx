@@ -873,26 +873,19 @@ class U28_Steal extends en.Mob {
         if (hero._level.game.data.money == 0) {
             return;
         }
-        var loosedGoldFact: Float;
-        var var31: Float;
+        var loosedGoldFact: Float = 0.0;
         if (hero._level.game.data.money < count) {
-            var31 = count / hero._level.game.data.money;
-            loosedGoldFact = var31;
+            loosedGoldFact = count / hero._level.game.data.money;
             (cast hero : en.Hero).substractMoney(hero._level.game.data.money);
         } else {
-            var31 = 1.0;
             loosedGoldFact = 1.0;
             (cast hero : en.Hero).substractMoney(count);
         }
-        if (var31 > 0.0) {
+        if (loosedGoldFact > 0.0) {
             var aTarget2: Entity = this.aTarget;
             var aTarget3: Entity = this.aTarget;
             var aTarget4: Entity = this.aTarget;
-            var fx2: Fx = this._level.fx;
-            var var43: Float = aTarget2.cx + aTarget2.xr;
-            var var53: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
-            var var54: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            fx2.hitLooseGold(var43 * 24.0, var53, var54, Std.int(loosedGoldFact * 7.0), Std.int(loosedGoldFact * 20.0));
+            this._level.fx.hitLooseGold((aTarget2.cx + aTarget2.xr) * 24.0, (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5, (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)), Std.int(loosedGoldFact * 7.0), Std.int(loosedGoldFact * 20.0));
         }
     }
 

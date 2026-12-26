@@ -823,7 +823,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     public function applyHit(atk: tool.atk.AttackData): Void {
         if (atk.affixes != null) {
             for (a in atk.affixes) {
-                (this.parent : Dynamic).addReceivedAffix(a, null);
+                this.parent.addReceivedAffix(a);
             }
         }
         this.parent.applyAttackResult(atk);

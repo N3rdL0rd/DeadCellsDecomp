@@ -158,6 +158,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
+            var glow1 = {
+                inner: glowInnerColor2,
+                outer: this._infos.glowOuterColor,
+                key: (en.mob.AmazonBase.FLASK_GLOW_KEY : Null<Int>)
+            };
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -165,7 +170,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowInnerColor2, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FLASK_GLOW_KEY }, { inner: glowInnerColor3, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [glow1, { inner: glowInnerColor3, outer: this._infos.glowOuterColor, key: en.mob.AmazonBase.FFOOFF_GLOW_KEY }];
             super.setGlowDatas(colorsData, null);
         }
     }

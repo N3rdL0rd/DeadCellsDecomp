@@ -421,60 +421,56 @@ class ChainSegment {
     }
 
     public function updatePhysics(): Void {
-        this.dy += this.manager.gravity;
-        var useInverseKinematic: Bool = this.manager.mode == tool.ChainMode.InverseKinematic;
-        var x: Float = (useInverseKinematic ? this.endX : this.attachX);
-        var y: Float = (useInverseKinematic ? this.endY : this.attachY);
-        if (this.manager.canCollide) {
-            var cx: Int = Std.int(x * 0.041666666666666664);
-            var cy: Int = Std.int(y * 0.041666666666666664);
-            var yr: Float = y * 0.041666666666666664 - cy;
-            var collFound: Bool = false;
-            var step: Int;
-            if (this.dy > 0.0) {
-                if (this.manager.getEndY() < y || this.manager.getStartY() < y) {
-                    step = Std.int(Math.min(this.dy - (1.0 - yr), 0.0));
-                    var var17: Int;
-                    var17 = step + 1;
-                    for (i in 0...var17) {
-                        var managerLMap: LevelMap;
-                        managerLMap = this.manager.lMap;
-                        if (cx < 0 || cx >= managerLMap.wid || cy + i < 0 || cy + i >= managerLMap.hei || managerLMap.collisions[cx + (cy + i) * managerLMap.wid] & 1 != 0) {
-                            y = (cy + i) * 24;
-                            collFound = true;
-                        }
-                    }
-                }
-            } else {
-                if (this.dy < 0.0 && (y < this.manager.getEndY() || y < this.manager.getStartY())) {
-                    step = Std.int(-this.dy - yr);
-                    var var77: Int;
-                    var77 = step + 1;
-                    for (i in 0...var77) {
-                        var managerLMap2: LevelMap;
-                        managerLMap2 = this.manager.lMap;
-                        var var82: Int;
-                        var82 = cy - i - 1;
-                        if (cx < 0 || cx >= managerLMap2.wid || cy - i - 1 < 0 || cy - i - 1 >= managerLMap2.hei || managerLMap2.collisions[cx + var82 * managerLMap2.wid] & 1 != 0) {
-                            y = (cy - i) * 24;
-                            collFound = true;
-                        }
-                    }
-                }
-            }
-            if (!collFound) {
-                y += this.dy;
-            }
-        } else {
-            y += this.dy;
-        }
-        if (useInverseKinematic) {
-            this.endY = y;
-        } else {
-            this.attachY = y;
-        }
-        this.dy *= 0.9;
-    }
+this.dy += this.manager.gravity;
+var useInverseKinematic:Bool = this.manager.mode == tool.ChainMode.InverseKinematic;
+var x:Float = useInverseKinematic ? this.endX : this.attachX;
+var y:Float = useInverseKinematic ? this.endY : this.attachY;
+if (this.manager.canCollide) {
+var cx:Int = Std.int(x * 0.041666666666666664);
+var cy:Int = Std.int(y * 0.041666666666666664);
+var yr:Float = y * 0.041666666666666664 - cy;
+var collFound:Bool = false;
+if (this.dy > 0.0) {
+if (this.manager.getEndY() < y || this.manager.getStartY() < y) {
+var step:Int = Std.int(Math.min(this.dy - (1.0 - yr), 0.0));
+for (i in 0...(step + 1)) {
+var managerLMap:LevelMap = this.manager.lMap;
+var row:Int = cy + i;
+var hit:Bool = cx < 0 || cx >= managerLMap.wid || row < 0 || row >= managerLMap.hei || managerLMap.collisions[cx + row * managerLMap.wid] & 1 != 0;
+if (hit) {
+y = (cy + i) * 24;
+collFound = true;
+}
+}
+}
+} else {
+if (this.dy < 0.0 && (y < this.manager.getEndY() || y < this.manager.getStartY())) {
+var step:Int = Std.int(-this.dy - yr);
+for (i in 0...(step + 1)) {
+var managerLMap2:LevelMap = this.manager.lMap;
+var row2:Int = cy - i - 1;
+var hit2:Bool = cx < 0 || cx >= managerLMap2.wid || row2 < 0 || row2 >= managerLMap2.hei || managerLMap2.collisions[cx + row2 * managerLMap2.wid] & 1 != 0;
+if (hit2) {
+y = (cy - i) * 24;
+collFound = true;
+}
+}
+}
+}
+if (collFound) {
+} else {
+y += this.dy;
+}
+} else {
+y += this.dy;
+}
+if (useInverseKinematic) {
+this.endY = y;
+} else {
+this.attachY = y;
+}
+this.dy *= 0.9;
+}
 
     public function updateEndPosition(): Void {
         this.endX = this.attachX + Math.cos(this.angle) * this.length;

@@ -1671,25 +1671,6 @@ class LevelDisp extends Process {
     }
 
     public function addPixelRotatedTile(group: StaticGeometryGroup, t: h2d.Tile, pixelPosX: Float, pixelPosY: Float, setFlags: Null<Int>, abortFlags: Null<Int>, requiredFlags: Null<Int>, rotationAngle: Float, overBgFilter: Null<Bool> = false): h2d.Tile {
-        var firstPoint: { var x: Int; var y: Int; };
-        var secondPoint: { var x: Int; var y: Int; };
-        var secondPointY: Int;
-        var iterator2: { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; };
-        var lmap2: LevelMap;
-        var pX: Int;
-        var pY: Int;
-        var var183: Int;
-        var lmap3: LevelMap;
-        var pX2: Int;
-        var pY2: Int;
-        var var206: Int;
-        var lmap4: LevelMap;
-        var pX3: Int;
-        var pY3: Int;
-        var decoGrid2: Array<Int>;
-        var wid2: Int;
-        var var225: Int;
-        var wid3: Int;
         if (setFlags != null || abortFlags != null || requiredFlags != null) {
             var rotatedAx: Float = pixelPosX + t.dx * Math.cos(rotationAngle) - t.dy * Math.sin(rotationAngle);
             var rotatedAy: Float = pixelPosY + t.dx * Math.sin(rotationAngle) + t.dy * Math.cos(rotationAngle);
@@ -1710,24 +1691,24 @@ class LevelDisp extends Process {
             var overlappedCells: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
             var firstLine: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(cbx, cby, cdx, cdy, true);
             var secondLine: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(cax, cay, ccx, ccy, true);
-            var firstLineLength: Int = firstLine.length;
-            for (i in 0...firstLineLength) {
+            for (i in 0...firstLine.length) {
                 if (i >= secondLine.length) {
                     break;
                 }
-                firstPoint = firstLine[i];
-                secondPoint = secondLine[i];
-                secondPointY = secondPoint.y;
-                iterator2 = (cast Bresenham.getFatLine(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y, null) : { function iterator(): { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; }; }).iterator();
+                var firstPoint: { var x: Int; var y: Int; } = firstLine[i];
+                var secondPoint: { var x: Int; var y: Int; } = secondLine[i];
+                var iterator2: { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; } = (cast Bresenham.getFatLine(firstPoint.x, firstPoint.y, secondPoint.x, secondPoint.y, null) : { function iterator(): { function hasNext(): Bool; function next(): { var x: Int; var y: Int; }; }; }).iterator();
                 while (iterator2.hasNext()) {
-                    overlappedCells.push(cast iterator2.next());
+                    var cell: { var x: Int; var y: Int; } = iterator2.next();
+                    overlappedCells.push(cell);
                 }
             }
             if (abortFlags != null) {
                 for (p in overlappedCells) {
-                    lmap2 = this.lmap;
-                    pX = p.x;
-                    pY = p.y;
+                    var lmap2: LevelMap = this.lmap;
+                    var pX: Int = p.x;
+                    var pY: Int = p.y;
+                    var var183: Int;
                     if (pX >= 0 && pX < lmap2.wid && pY >= 0 && pY < lmap2.hei) {
                         var183 = lmap2.decoGrid[pX + pY * lmap2.wid];
                     } else {
@@ -1740,9 +1721,10 @@ class LevelDisp extends Process {
             }
             if (requiredFlags != null) {
                 for (p in overlappedCells) {
-                    lmap3 = this.lmap;
-                    pX2 = p.x;
-                    pY2 = p.y;
+                    var lmap3: LevelMap = this.lmap;
+                    var pX2: Int = p.x;
+                    var pY2: Int = p.y;
+                    var var206: Int;
                     if (pX2 >= 0 && pX2 < lmap3.wid && pY2 >= 0 && pY2 < lmap3.hei) {
                         var206 = lmap3.decoGrid[pX2 + pY2 * lmap3.wid];
                     } else {
@@ -1755,13 +1737,13 @@ class LevelDisp extends Process {
             }
             if (setFlags != null) {
                 for (p in overlappedCells) {
-                    lmap4 = this.lmap;
-                    pX3 = p.x;
-                    pY3 = p.y;
-                    decoGrid2 = lmap4.decoGrid;
-                    wid2 = lmap4.wid;
-                    var225 = pX3 + pY3 * lmap4.wid;
-                    wid3 = lmap4.wid;
+                    var lmap4: LevelMap = this.lmap;
+                    var pX3: Int = p.x;
+                    var pY3: Int = p.y;
+                    var decoGrid2: Array<Int> = lmap4.decoGrid;
+                    var wid2: Int = lmap4.wid;
+                    var var225: Int = pX3 + pY3 * lmap4.wid;
+                    var wid3: Int = lmap4.wid;
                     decoGrid2[var225] = lmap4.decoGrid[pX3 + pY3 * lmap4.wid] | cast(setFlags, Int);
                 }
             }
@@ -3929,27 +3911,22 @@ class LevelDisp extends Process {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> pr.Game.ME.decreasingSlowMo(0.08, 0.3), 0, null);
-        gc.cm.__add(__anon_31563, 200, null);
+        gc.cm.__add(function(): Void { }, 200, null);
         gc.cm.__add(() -> this.level.fx.petSpawn(pirate, 13382451), 0, null);
-        gc.cm.__add(__anon_31565, 700, null);
+        gc.cm.__add(function(): Void { }, 700, null);
         gc.cm.__add(() -> pirate.lookAt(this.level.game.hero), 0, null);
         gc.cm.__add(() -> pirate.say("Pirate ?!", null, null, null), 0, null);
-        gc.cm.__add(__anon_31568, 100, null);
-        gc.cm.__add(() -> pirate.sprScaleX *= -1.0, 0, null);
+        gc.cm.__add(function(): Void { }, 100, null);
+        gc.cm.__add(function(): Void { pirate.sprScaleX *= -1.0; }, 0, null);
         gc.cm.__add(() -> pirate.say("Pirate ??", null, null, null), 0, null);
-        gc.cm.__add(__anon_31571, 400, null);
-        gc.cm.__add(() -> pirate.sprScaleX *= -1.0, 0, null);
+        gc.cm.__add(function(): Void { }, 400, null);
+        gc.cm.__add(function(): Void { pirate.sprScaleX *= -1.0; }, 0, null);
         gc.cm.__add(() -> pirate.say("Pirate !!!", null, null, null), 0, null);
-        gc.cm.__add(__anon_31574, 500, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function(): Void { }, 500, null);
+        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         this.delayer.addS(null, () -> pirate.say("Pirate !!!!!", null, null, null), 8.0);
-        var delayer2: Delayer = this.delayer;
-        var var88: String = null;
-        var spawnPirates2: (Void -> Void) = this.spawnPirates;
-        var var90: Float = 8.0;
-        var var19: Float = 7.0;
-        var var20: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
-        delayer2.addS(var88, spawnPirates2, var90 + var19 * var20);
+        var rand:(Void -> Float) = null;
+        this.delayer.addS(null, this.spawnPirates, 8.0 + 7.0 * (rand == null ? Math.random() : rand()));
     }
 
     public function onApplyOptions(): Void {

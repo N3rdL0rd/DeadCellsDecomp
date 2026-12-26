@@ -682,7 +682,7 @@ class LightningWall extends en.LevelTrap {
         var w: Float = 0.0;
         var h: Float = 0.0;
         if (this.isVertical) {
-            var var34: Float = this.cx + this.xr;
+            var var34: Float = (this.cx + this.xr) * 24.0;
             var spr2: HSprite = this.spr;
             var var20: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
@@ -699,11 +699,13 @@ class LightningWall extends en.LevelTrap {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var20 = new h2d.col.IPoint();
-                if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                var pivotA: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivotA.isUndefined && !pivotA.usingFactor) {
                     var20.x = -Std.int(spr2.pivot.coordX + realX2);
                     var20.y = -Std.int(spr2.pivot.coordY + realY2);
                 } else {
-                    if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                    var pivotB: libs.heaps.slib.SpritePivot = spr2.pivot;
+                    if (!pivotB.isUndefined && pivotB.usingFactor) {
                         var20.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                         var20.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                     }
@@ -714,11 +716,13 @@ class LightningWall extends en.LevelTrap {
                 var rawTileHeight: Float;
                 rawTileHeight = spr2.rawTile.height;
                 var20 = new h2d.col.IPoint();
-                if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                var pivotC: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivotC.isUndefined && !pivotC.usingFactor) {
                     var20.x = -Std.int(spr2.pivot.coordX);
                     var20.y = -Std.int(spr2.pivot.coordY);
                 } else {
-                    if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                    var pivotD: libs.heaps.slib.SpritePivot = spr2.pivot;
+                    if (!pivotD.isUndefined && pivotD.usingFactor) {
                         var20.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                         var20.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                     }
@@ -726,7 +730,7 @@ class LightningWall extends en.LevelTrap {
             }
             spr2.rawTile.dx = var20.x;
             spr2.rawTile.dy = var20.y;
-            x = var34 * 24.0 - spr2.rawTile.width / 2.0;
+            x = var34 - spr2.rawTile.width / 2.0;
             var var121: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var endBallY2: Float = this.endBallY;
             var var123: Float = (var121 < endBallY2 ? var121 : endBallY2);
@@ -747,11 +751,13 @@ class LightningWall extends en.LevelTrap {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var143 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivotE: libs.heaps.slib.SpritePivot = spr3.pivot;
+                if (!pivotE.isUndefined && !pivotE.usingFactor) {
                     var143.x = -Std.int(spr3.pivot.coordX + realX3);
                     var143.y = -Std.int(spr3.pivot.coordY + realY3);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivotF: libs.heaps.slib.SpritePivot = spr3.pivot;
+                    if (!pivotF.isUndefined && pivotF.usingFactor) {
                         var143.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                         var143.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                     }
@@ -762,11 +768,13 @@ class LightningWall extends en.LevelTrap {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var143 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivotG: libs.heaps.slib.SpritePivot = spr3.pivot;
+                if (!pivotG.isUndefined && !pivotG.usingFactor) {
                     var143.x = -Std.int(spr3.pivot.coordX);
                     var143.y = -Std.int(spr3.pivot.coordY);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivotH: libs.heaps.slib.SpritePivot = spr3.pivot;
+                    if (!pivotH.isUndefined && pivotH.usingFactor) {
                         var143.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                         var143.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                     }
@@ -799,11 +807,13 @@ class LightningWall extends en.LevelTrap {
                 var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var262 = new h2d.col.IPoint();
-                if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+                var pivotI: libs.heaps.slib.SpritePivot = spr4.pivot;
+                if (!pivotI.isUndefined && !pivotI.usingFactor) {
                     var262.x = -Std.int(spr4.pivot.coordX + realX4);
                     var262.y = -Std.int(spr4.pivot.coordY + realY4);
                 } else {
-                    if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                    var pivotJ: libs.heaps.slib.SpritePivot = spr4.pivot;
+                    if (!pivotJ.isUndefined && pivotJ.usingFactor) {
                         var262.x = -Std.int(realWid4 * spr4.pivot.centerFactorX + realX4);
                         var262.y = -Std.int(realHei4 * spr4.pivot.centerFactorY + realY4);
                     }
@@ -814,11 +824,13 @@ class LightningWall extends en.LevelTrap {
                 var rawTileHeight3: Float;
                 rawTileHeight3 = spr4.rawTile.height;
                 var262 = new h2d.col.IPoint();
-                if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
+                var pivotK: libs.heaps.slib.SpritePivot = spr4.pivot;
+                if (!pivotK.isUndefined && !pivotK.usingFactor) {
                     var262.x = -Std.int(spr4.pivot.coordX);
                     var262.y = -Std.int(spr4.pivot.coordY);
                 } else {
-                    if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
+                    var pivotL: libs.heaps.slib.SpritePivot = spr4.pivot;
+                    if (!pivotL.isUndefined && pivotL.usingFactor) {
                         var262.x = -Std.int(rawTileWidth3 * spr4.pivot.centerFactorX);
                         var262.y = -Std.int(rawTileHeight3 * spr4.pivot.centerFactorY);
                     }
@@ -845,11 +857,13 @@ class LightningWall extends en.LevelTrap {
                 var realHei5: Float;
                 realHei5 = frameData5.realHei;
                 var365 = new h2d.col.IPoint();
-                if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+                var pivotM: libs.heaps.slib.SpritePivot = spr5.pivot;
+                if (!pivotM.isUndefined && !pivotM.usingFactor) {
                     var365.x = -Std.int(spr5.pivot.coordX + realX5);
                     var365.y = -Std.int(spr5.pivot.coordY + realY5);
                 } else {
-                    if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                    var pivotN: libs.heaps.slib.SpritePivot = spr5.pivot;
+                    if (!pivotN.isUndefined && pivotN.usingFactor) {
                         var365.x = -Std.int(realWid5 * spr5.pivot.centerFactorX + realX5);
                         var365.y = -Std.int(realHei5 * spr5.pivot.centerFactorY + realY5);
                     }
@@ -860,11 +874,13 @@ class LightningWall extends en.LevelTrap {
                 var rawTileHeight4: Float;
                 rawTileHeight4 = spr5.rawTile.height;
                 var365 = new h2d.col.IPoint();
-                if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
+                var pivotO: libs.heaps.slib.SpritePivot = spr5.pivot;
+                if (!pivotO.isUndefined && !pivotO.usingFactor) {
                     var365.x = -Std.int(spr5.pivot.coordX);
                     var365.y = -Std.int(spr5.pivot.coordY);
                 } else {
-                    if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
+                    var pivotP: libs.heaps.slib.SpritePivot = spr5.pivot;
+                    if (!pivotP.isUndefined && pivotP.usingFactor) {
                         var365.x = -Std.int(rawTileWidth4 * spr5.pivot.centerFactorX);
                         var365.y = -Std.int(rawTileHeight4 * spr5.pivot.centerFactorY);
                     }

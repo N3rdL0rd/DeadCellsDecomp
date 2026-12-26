@@ -44,11 +44,11 @@ class Ray {
                 if (this.y != s.a.y) {
                     return null;
                 }
-                var var18: Vertex = (this.dx > 0 ? s.a : s.b);
-                d = (var18.x - this.x) * this.dx;
+                var v18: Vertex = (this.dx > 0 ? s.a : s.b);
+                d = (v18.x - this.x) * this.dx;
                 if (d > 0) {
-                    inter.x = this.x + this.dx * d;
-                    inter.y = this.y + this.dy * d;
+                    inter.x = (this : Ray).x + (this : Ray).dx * d;
+                    inter.y = (this : Ray).y + (this : Ray).dy * d;
                     inter.seg = s;
                     inter.dist = d;
                     return inter;
@@ -59,8 +59,8 @@ class Ray {
                 }
                 d = (s.a.x - this.x) * this.dx;
                 if (d > 0) {
-                    inter.x = this.x + this.dx * d;
-                    inter.y = this.y + this.dy * d;
+                    inter.x = (this : Ray).x + (this : Ray).dx * d;
+                    inter.y = (this : Ray).y + (this : Ray).dy * d;
                     inter.seg = s;
                     inter.dist = d;
                     return inter;
@@ -71,11 +71,11 @@ class Ray {
                 if (this.x != s.a.x) {
                     return null;
                 }
-                var var62: Vertex = (this.dy > 0 ? s.a : s.b);
-                d = (var62.y - this.y) * this.dy;
+                var v62: Vertex = (this.dy > 0 ? s.a : s.b);
+                d = (v62.y - this.y) * this.dy;
                 if (d > 0) {
-                    inter.x = this.x + this.dx * d;
-                    inter.y = this.y + this.dy * d;
+                    inter.x = (this : Ray).x + (this : Ray).dx * d;
+                    inter.y = (this : Ray).y + (this : Ray).dy * d;
                     inter.seg = s;
                     inter.dist = d;
                     return inter;
@@ -86,8 +86,8 @@ class Ray {
                 }
                 d = (s.a.y - this.y) * this.dy;
                 if (d > 0) {
-                    inter.x = this.x + this.dx * d;
-                    inter.y = this.y + this.dy * d;
+                    inter.x = (this : Ray).x + (this : Ray).dx * d;
+                    inter.y = (this : Ray).y + (this : Ray).dy * d;
                     inter.seg = s;
                     inter.dist = d;
                     return inter;

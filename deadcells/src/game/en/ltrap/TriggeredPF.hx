@@ -100,30 +100,12 @@ class TriggeredPF extends en.LevelTrap {
     public function closeGfx(): Void {
         if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
             this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
-        var pivot2: SpritePivot;
-        var var49: LibGroup;
-        var var51: LibGroup;
-        var var54: FrameData;
-        var arg0Spr: HSprite = this.spr;
-        var arg0TIdle: String = this.tIdle;
-                arg0Spr.set(null, arg0TIdle, 0);
-    });
+                this.spr.set(null, this.tIdle);
+            });
         } else {
             this.sprOffsetY = (6 + Std.random(7)) * (Std.random(2) * 2 - 1);
-            var tw2: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 250.0);
-            var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 250.0);
+            Tweenie.inlineL357(this.tw, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             this.visible = true;
         }
     }

@@ -617,14 +617,6 @@ class BossRushChest extends en.Interactive {
         var var14: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
-        var maxVel: Int;
-        var var91: Float;
-        var spwnPos: Float;
-        var var145: Float;
-        var var33: Null<Float>;
-        var var154: Int;
-        var var162: Float;
-        var cd2: tool.Cooldown;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "dropBlueprint":
@@ -671,24 +663,16 @@ class BossRushChest extends en.Interactive {
                         e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.contentPopIdx == 0, false);
                         e1.init();
                         if (hasMultipleItem) {
-                            maxVel = 50;
-                            var91 = -maxVel;
-                            spwnPos = var91 + Math.random() * (maxVel - var91);
+                            var maxVel: Int = 50;
+                            var var91: Float = -maxVel;
+                            var spwnPos: Float = var91 + Math.random() * (maxVel - var91);
                             e1.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
                             e1.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                             e1.dy = -(0.3 + Math.random() * 0.3);
                         } else {
                             e1.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
                             e1.dy = -0.15;
-                            var145 = (this.contentPopIdx == 0 ? 1.0 : 0.1);
-                            if (this.contentPopIdx == 0) {
-                                var33 = cast 0;
-                            } else {
-                                var154 = ((this.contentPopIdx : Int) % 2 == 0 ? 1 : -1);
-                                var162 = this.contentPopIdx * (0.02 + Math.random() * 0.030000000000000002);
-                                var33 = var154 * (0.35 + var162);
-                            }
-                            e1.floatForS(var145, var33, -(0.07 + Math.random() * 0.04999999999999999));
+                            e1.floatForS((this.contentPopIdx == 0 ? 1.0 : 0.1), (this.contentPopIdx == 0 ? cast 0 : (((this.contentPopIdx : Int) % 2 == 0 ? 1 : -1) * (0.35 + this.contentPopIdx * (0.02 + Math.random() * 0.030000000000000002)))), -(0.07 + Math.random() * 0.04999999999999999));
                         }
                         e1.hitDistort = 1.0;
                         e1.onDropAsLoot();
@@ -696,8 +680,11 @@ class BossRushChest extends en.Interactive {
                     }
                 }
                 if (this.contents.length > 0) {
-                    cd2 = this.cd;
-                    cd2._setF(859832320, (0.04 + Math.random() * 0.04) * this.cd.baseFps, false);
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var var12: Float = 0.04 + Math.random() * 0.04;
+                    var12 *= cd3.baseFps;
+                    cd2._setF(859832320, var12, false);
                 }
         }
     }

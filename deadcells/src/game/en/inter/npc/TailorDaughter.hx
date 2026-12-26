@@ -81,68 +81,48 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        super.onGreet(h);
-        if (this.progress == 0) {
-            this.checkHeads();
-            new TailorDaughterCine(h, this);
+    super.onGreet(h);
+    if (this.progress == 0) {
+        this.checkHeads();
+        new TailorDaughterCine(h, this);
+    } else {
+        if (this.checkHeads()) {
+            var t: String = GetText.inlineL113(Lang.t, "U35_TAILORDAUGHTER_NEWHEADS", null);
+            if (this.life > 0 && !this.destroyed) {
+                super.say(t, null, null, null);
+                if (this.lastSay != null) {
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                    var var21: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    this.lastSay.hideBg();
+                    this.lastSay.tf.set_textColor(16777215);
+                }
+            }
         } else {
-            if (this.checkHeads()) {
-                var var29: String;
-                var29 = GetText.inlineL113(Lang.t, "U35_TAILORDAUGHTER_NEWHEADS", null);
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(var29, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
-                        get2 = this.cd.fastCheck.get(226492416);
-                        var var21: Float;
-                        if (get2 == null) {
-                            var21 = 0.0;
-                        } else {
-                            var21 = get2.frames;
-                        }
-                        cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
-                }
-            } else {
-                var random2: Int;
-                random2 = Std.random(4);
-                var var70: String;
-                var70 = switch (random2) {
-                    case 0: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_1", null);
-                    case 1: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_2", null);
-                    case 2: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_3", null);
-                    case 3: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_4", null);
-                    default: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_5", null);
-                }
-                if (this.life > 0 && !this.destroyed) {
-                    super.say(var70, null, null, null);
-                    if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
-                        var var101: Float;
-                        if (get4 == null) {
-                            var101 = 0.0;
-                        } else {
-                            var101 = get4.frames;
-                        }
-                        cd4._setF(226492416, var101 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                        this.lastSay.hideBg();
-                        this.lastSay.tf.set_textColor(16777215);
-                    }
+            var s: String = switch (Std.random(4)) {
+                case 0: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_1", null);
+                case 1: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_2", null);
+                case 2: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_3", null);
+                case 3: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_4", null);
+                default: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_5", null);
+            };
+            if (this.life > 0 && !this.destroyed) {
+                super.say(s, null, null, null);
+                if (this.lastSay != null) {
+                    var cd4: tool.Cooldown = this.cd;
+                    var cd5: tool.Cooldown = this.cd;
+                    var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                    var var101: Float = (get4 == null ? 0.0 : get4.frames);
+                    cd4._setF(226492416, var101 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    this.lastSay.hideBg();
+                    this.lastSay.tf.set_textColor(16777215);
                 }
             }
         }
     }
+}
 
     public function onEndCine(): Void {
         for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {

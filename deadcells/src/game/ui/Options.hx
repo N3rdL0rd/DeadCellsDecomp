@@ -1140,15 +1140,60 @@ class Options extends OptionsBase {
         var var58: Float = var57;
         var var60: Int = Std.int(var55 * var58);
         this.mainFlow.getProperties(t).paddingLeft = var60;
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Omnivore", null), GetText.inlineL113(Lang.t, "Randomize the appearance of food in your runs. You know what they say about a balanced diet.", null), __anon_37267, Main.ME.options.get_foodKindEnum() == FoodKind.Random, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Carnivore", null), null, __anon_37268, Main.ME.options.get_foodKindEnum() == FoodKind.Carnivorous, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Castlevaniesque", null), null, __anon_37269, Main.ME.options.get_foodKindEnum() == FoodKind.Castlevanious, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Végétarien", null), null, __anon_37270, Main.ME.options.get_foodKindEnum() == FoodKind.Vegetarian, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Frugivore", null), null, __anon_37271, Main.ME.options.get_foodKindEnum() == FoodKind.Frugivore, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Monstrueux", null), null, __anon_37272, Main.ME.options.get_foodKindEnum() == FoodKind.Monstrous, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Baguette", null), null, __anon_37273, Main.ME.options.get_foodKindEnum() == FoodKind.Baguette, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Half-Life", null), null, __anon_37274, Main.ME.options.get_foodKindEnum() == FoodKind.HalfLife, null);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Cheese", null), null, __anon_37275, Main.ME.options.get_foodKindEnum() == FoodKind.Cheese, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Omnivore", null), GetText.inlineL113(Lang.t, "Randomize the appearance of food in your runs. You know what they say about a balanced diet.", null), function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Random;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Random, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Carnivore", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Carnivorous;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Carnivorous, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Castlevaniesque", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Castlevanious;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Castlevanious, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Végétarien", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Vegetarian;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Vegetarian, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Frugivore", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Frugivore;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Frugivore, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Monstrueux", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Monstrous;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Monstrous, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Baguette", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Baguette;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Baguette, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Half-Life", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.HalfLife;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.HalfLife, null);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Cheese", null), null, function(): Void {
+            var options2: std.Options = Main.ME.options;
+            var var4: FoodKind = FoodKind.Cheese;
+            var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
+            options2.foodKind = (Reflect.field(meta, Std.string(var4)) : Dynamic).opt[0];
+        }, Main.ME.options.get_foodKindEnum() == FoodKind.Cheese, null);
     }
 
     public function showMods(): Void {

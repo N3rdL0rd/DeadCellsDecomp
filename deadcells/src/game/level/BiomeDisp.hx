@@ -1325,7 +1325,8 @@ class BiomeDisp extends LevelDisp {
                 var42 = room.y + marker.cy + marker.height;
                 var markerWidth: Int;
                 markerWidth = marker.width;
-                for (var18 in 0...1) {
+                var markerHeight:Int = 1;
+                for (var18 in 0...markerHeight) {
                     for (var21 in 0...markerWidth) {
                         var var45: Int;
                         var45 = var38 + var21 + (var42 + var18) * lmap2.wid;
@@ -1333,7 +1334,8 @@ class BiomeDisp extends LevelDisp {
                         decoGrid2 = lmap2.decoGrid;
                         var var48: Int;
                         var48 = 1 << Type.enumIndex(var14);
-                        decoGrid2[var45] = decoGrid2[var45] | var48;
+                        var oldFlags:Int = decoGrid2[var45];
+                        decoGrid2[var45] = oldFlags | var48;
                     }
                 }
             }
@@ -3683,9 +3685,9 @@ class BiomeDisp extends LevelDisp {
         light_._animManager.unsync();
         super.addDecoLight(px, py - t.height, "Brasero");
         var fx: Fx = this.level.fx;
-        var nx: Dynamic = null;
-        var ny: Dynamic = null;
-        var nt: Dynamic = null;
+        var nx: Null<Float> = null;
+        var ny: Null<Float> = null;
+        var nt: Null<Float> = null;
         var e: Emitter = new Emitter("brasero", 60);
         if (nx != null) {
             e.x = cast(nx, Float);
@@ -3699,30 +3701,26 @@ class BiomeDisp extends LevelDisp {
         e.padding = 100;
         fx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
+            var viewport2: Viewport = fx.viewport;
+            var x2: Float = e.x;
+            var y2: Float = e.y;
+            var padding2: Int = e.padding;
+            if (x2 > viewport2.x + (viewport2.wid >> 1) + padding2) {
                 return false;
             }
-        }
-        return false;
-    };
-        var w: Dynamic = null;
-        var h: Dynamic = null;
+            if (x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
+                return false;
+            }
+            if (y2 > viewport2.y + (viewport2.hei >> 1) + padding2) {
+                return false;
+            }
+            if (y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+                return false;
+            }
+            return true;
+        };
+        var w: Null<Float> = null;
+        var h: Null<Float> = null;
         e.x = px;
         e.y = py - 42.0;
         if (w != null) {
@@ -3736,10 +3734,10 @@ class BiomeDisp extends LevelDisp {
         }
         e.padding = 50;
         e.tickS = 0.3;
-        var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var torchFlame: ((Float, Float, Int) -> Void) = fx.torchFlame;
         var __cap1: Float = e.x;
         var __cap2: Float = e.y;
-        e.onUpdate = (function(): Void { __anon_31598(__cap0, __cap1, __cap2); });
+        e.onUpdate = () -> torchFlame(__cap1, __cap2, 16731392);
         this.lightPoints.push(new tool.CPoint(px, py));
     }
 
@@ -3782,9 +3780,9 @@ class BiomeDisp extends LevelDisp {
             light_._animManager.unsync();
             super.addDecoLight(px, light_.y - 5.0, "Cauldron");
             var fx: Fx = this.level.fx;
-            var nx: Dynamic = null;
-            var ny: Dynamic = null;
-            var nt: Dynamic = null;
+            var nx: Null<Float> = null;
+            var ny: Null<Float> = null;
+            var nt: Null<Float> = null;
             var e: Emitter = new Emitter("cauldron", 60);
             if (nx != null) {
                 e.x = cast(nx, Float);
@@ -3798,30 +3796,26 @@ class BiomeDisp extends LevelDisp {
             e.padding = 100;
             fx.emitters.push(e);
             e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
+                var viewport2: Viewport = fx.viewport;
+                var x2: Float = e.x;
+                var y2: Float = e.y;
+                var padding2: Int = e.padding;
+                if (x2 > viewport2.x + (viewport2.wid >> 1) + padding2) {
+                    return false;
                 }
-                return false;
-            }
-        }
-        return false;
-    };
-            var w: Dynamic = null;
-            var h: Dynamic = null;
+                if (x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
+                    return false;
+                }
+                if (y2 > viewport2.y + (viewport2.hei >> 1) + padding2) {
+                    return false;
+                }
+                if (y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+                    return false;
+                }
+                return true;
+            };
+            var w: Null<Float> = null;
+            var h: Null<Float> = null;
             e.x = px;
             e.y = py - 62.400000000000006;
             if (w != null) {
@@ -3835,10 +3829,10 @@ class BiomeDisp extends LevelDisp {
             }
             e.padding = 50;
             e.tickS = 0.3;
-            var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
+            var torchFlame: ((Float, Float, Int) -> Void) = fx.torchFlame;
             var __cap1: Float = e.x;
             var __cap2: Float = e.y;
-            e.onUpdate = (function(): Void { __anon_31600(__cap0, __cap1, __cap2); });
+            e.onUpdate = () -> torchFlame(__cap1, __cap2, 16731392);
             this.lightPoints.push(new tool.CPoint(px, py));
         }
     }

@@ -237,57 +237,38 @@ class Text extends h2d.HtmlText {
             return super.set_text("");
         }
         var sb: StringBuf = null;
-        while (t.length > 0) {
-            var match2: Bool = Text.REG_TAG.match(t);
-            if (!match2) {
-                break;
-            }
+        while (t.length > 0 && Text.REG_TAG.match(t)) {
             if (sb == null) {
                 sb = new StringBuf();
             }
-            var isImg: Bool;
-            isImg = Text.REG_TAG.matched(2) == "img";
-            var matchedLeft2: String = Text.REG_TAG.matchedLeft();
-            var var29: String = (Text.HTML.match(matchedLeft2) ? StringTools.htmlEscape(matchedLeft2, null) : matchedLeft2);
-            sb.add(var29);
+            var isImg: Bool = Text.REG_TAG.matched(2) == "img";
+            var matchedLeft: String = Text.REG_TAG.matchedLeft();
+            sb.add(Text.HTML.match(matchedLeft) ? StringTools.htmlEscape(matchedLeft, null) : matchedLeft);
             if (isImg) {
                 var img: String = Text.REG_TAG.matched(1);
                 if (Text.REG_IMG.match(img)) {
                     sb.add("<img src=\"" + img + "\"/>");
                 } else {
-                    var matched2: String;
-                    matched2 = Text.REG_TAG.matched(0);
-                    var var46: String = (Text.HTML.match(matched2) ? StringTools.htmlEscape(matched2, null) : matched2);
-                    sb.add(var46);
+                    var matched0: String = Text.REG_TAG.matched(0);
+                    sb.add(Text.HTML.match(matched0) ? StringTools.htmlEscape(matched0, null) : matched0);
                 }
             } else {
                 sb.add(this.getColorFrom(Text.REG_TAG.matched(2)));
-                var matched3: String = Text.REG_TAG.matched(1);
-                var var60: String = (Text.HTML.match(matched3) ? StringTools.htmlEscape(matched3, null) : matched3);
-                sb.add(var60);
+                var matched1: String = Text.REG_TAG.matched(1);
+                sb.add(Text.HTML.match(matched1) ? StringTools.htmlEscape(matched1, null) : matched1);
                 sb.add("</font>");
             }
             t = Text.REG_TAG.matchedRight();
         }
         if (t.length > 0 && sb != null) {
-            var var71: String = (Text.HTML.match(t) ? StringTools.htmlEscape(t, null) : t);
-            sb.add(var71);
+            sb.add(Text.HTML.match(t) ? StringTools.htmlEscape(t, null) : t);
         }
-        var html: String;
-        if (sb == null) {
-            if (Text.HTML.match(t)) {
-                html = StringTools.htmlEscape(t, null);
-            } else {
-                html = t;
-            }
-        } else {
-            html = sb.toString();
-        }
+        var html: String = (sb == null ? (Text.HTML.match(t) ? StringTools.htmlEscape(t, null) : t) : sb.toString());
         if (this.customFont != null && this.charset == null && t != "") {
             this.charset = Lang.detectStringCharset(t);
         }
-        var var83: String = (html != null && html.indexOf(Text.LF, null) >= 0 ? html.split(Text.LF).join("<br/>") : html);
-        return super.set_text(var83);
+        var text: String = (html != null && html.indexOf(Text.LF, null) >= 0 ? html.split(Text.LF).join("<br/>") : html);
+        return super.set_text(text);
     }
 
     public override function initGlyphs(text: String, rebuild: Bool = true, handleAlign: Bool = true, lines: Array<Int>): Void {

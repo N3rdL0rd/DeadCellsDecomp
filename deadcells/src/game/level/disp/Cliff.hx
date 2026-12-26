@@ -1476,11 +1476,10 @@ class Cliff extends DynamicBiomeDisp {
         }
         var spriteName: String = "cavity";
         var onGround: Bool = true;
-        var zXmax: Int = z.xmax;
-        for (x in z.xmin...zXmax) {
+        for (x in z.xmin...z.xmax) {
+            var var68: Int;
             var lmap2: LevelMap;
             lmap2 = this.lmap;
-            var var68: Int;
             if (x >= 0 && x < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                 var68 = lmap2.decoGrid[x + cy * lmap2.wid];
             } else {
@@ -1494,17 +1493,55 @@ class Cliff extends DynamicBiomeDisp {
         spriteName = spriteName + (onGround ? "Ground" : "Wall");
         if (z.xmax - z.xmin >= 17 && z.ymax - z.ymin >= 11) {
             spriteName = spriteName + "Big";
+        } else if (z.xmax - z.xmin >= 11 && z.ymax - z.ymin >= 8) {
+            spriteName = spriteName + "Medium";
+        } else if (z.xmax - z.xmin >= 9 && z.ymax - z.ymin >= 6) {
+            spriteName = spriteName + "Small";
         } else {
-            if (z.xmax - z.xmin >= 11 && z.ymax - z.ymin >= 8) {
-                spriteName = spriteName + "Medium";
-            } else {
-                if (z.xmax - z.xmin < 9 || z.ymax - z.ymin < 6) {
-                    return;
-                }
-                spriteName = spriteName + "Small";
-            }
+            return;
         }
-        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int, __lam4: Float, __lam5: Float, __lam6: Float, __lam7: Float) -> __anon_32810(__ClosureCtx_18452.Ctx(cx, cy, this), __lam0, __lam1, __lam2, __lam3, __lam4, __lam5, __lam6, __lam7), null, null, null);
+        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int, __lam4: Float, __lam5: Float, __lam6: Float, __lam7: Float): Void {
+            this.placedScroller.push({ cx: cx, cy: cy });
+            var lightPx: Float = (__lam0 + __lam1) / 2.0 * 24.0;
+            var lightPy: Float = (__lam2 + __lam3) / 2.0 * 24.0;
+            this.addDecoLight(lightPx, lightPy, "CliffScroller");
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller9")) {
+                var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile2, 1.0, null, true, null, null);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller8")) {
+                var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile3, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller7")) {
+                var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile4, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller6")) {
+                var toTile5: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer2_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile5, 0.99, null, true, null, null);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller5")) {
+                var toTile6: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile6, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller4")) {
+                var toTile7: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile7, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller3")) {
+                var toTile8: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile8, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller2")) {
+                var toTile9: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer1_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile9, 0.98, null, true, null, null);
+            }
+            if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller1")) {
+                var toTile10: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
+                this.addBgScroller(__lam0, __lam1, __lam2, __lam3, toTile10, 1.0, null, true, null, h2d.BlendMode.Add);
+            }
+        }, null, null, null);
     }
 
     public override function renderOneWay(cx: Int, cy: Int, leftCorner: Bool, rightCorner: Bool, isLadder: Bool): Void {

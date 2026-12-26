@@ -832,15 +832,8 @@ class HandBase extends en.Mob {
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
         if (Std.is(e, en.inter.door.EtheralDoor)) {
-            var var5: en.inter.door.EtheralDoor = (cast e : en.inter.door.EtheralDoor);
-            var var6: Int;
-            if (e == null) {
-                var6 = this.dir;
-            } else {
-                var6 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var5.lastHitDir = -var6;
-            var5.onDie();
+            (cast e : en.inter.door.EtheralDoor).lastHitDir = -((e == null) ? this.dir : (((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0) ? -1 : 1));
+            (cast e : en.inter.door.EtheralDoor).onDie();
         }
     }
 

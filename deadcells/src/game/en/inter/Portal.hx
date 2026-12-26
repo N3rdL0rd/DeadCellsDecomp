@@ -52,17 +52,14 @@ class Portal extends en.Interactive {
         super.initGfx();
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
         if (this.isExit) {
-            if (this._level.from != null) {
-                var74 = this._level.from;
-            } else {
-                var74 = this._level;
-            }
+            var74 = (this._level.from != null ? this._level.from : this._level);
             bgLib = var74.slib;
         } else {
             bgLib = Assets.common;
         }
         var var9: Null<Float> = 0.5;
         var var10: Null<Float> = 0.5;
+        var __dcNs: Null<Bool> = null;
         if (var10 == null) {
             var10 = 0.0;
         }
@@ -78,8 +75,8 @@ class Portal extends en.Interactive {
         pivot2.centerFactorY = cast(var10, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         this.bg = hSprite;
         var assetsFx: SpriteLib = Assets.fx;
@@ -99,6 +96,7 @@ class Portal extends en.Interactive {
         this.root.addChild(cont);
         var var104: Null<Float> = 0.5;
         var var37: Null<Float> = 0.5;
+        var __dcNs2: Null<Bool> = null;
         if (var37 == null) {
             var37 = 0.0;
         }
@@ -114,12 +112,13 @@ class Portal extends en.Interactive {
         pivot3.centerFactorY = cast(var37, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (__dcNs2 != null) {
+            hSprite3.smooth = __dcNs2;
         }
         this.ring = hSprite3;
         var var121: Null<Float> = 0.5;
         var var41: Null<Float> = 0.5;
+        var __dcNs3: Null<Bool> = null;
         if (var41 == null) {
             var41 = 0.0;
         }
@@ -135,13 +134,14 @@ class Portal extends en.Interactive {
         pivot4.centerFactorY = cast(var41, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs3 != null) {
+            hSprite2.smooth = __dcNs3;
         }
         this.add = hSprite2;
         this.add.blendMode = h2d.BlendMode.Add;
         var var138: Null<Float> = 0.5;
         var var46: Null<Float> = 0.5;
+        var __dcNs4: Null<Bool> = null;
         if (var46 == null) {
             var46 = 0.0;
         }
@@ -157,14 +157,15 @@ class Portal extends en.Interactive {
         pivot5.centerFactorY = cast(var46, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (__dcNs4 != null) {
+            hSprite4.smooth = __dcNs4;
         }
         this.displace1 = hSprite4;
         this.displace1.smooth = true;
         (cast this.displace1.addShader(new RedirectToDisplace()) : RedirectToDisplace);
         var var159: Null<Float> = 0.5;
         var var52: Null<Float> = 0.5;
+        var __dcNs5: Null<Bool> = null;
         if (var52 == null) {
             var52 = 0.0;
         }
@@ -180,8 +181,8 @@ class Portal extends en.Interactive {
         pivot6.centerFactorY = cast(var52, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (__dcNs5 != null) {
+            hSprite5.smooth = __dcNs5;
         }
         this.displace2 = hSprite5;
         this.displace2.smooth = true;
@@ -203,11 +204,7 @@ class Portal extends en.Interactive {
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx2.pages[0].height;
         var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        if (get2 == null) {
-            fdMap = null;
-        } else {
-            fdMap = get2.frames[0];
-        }
+        fdMap = (get2 == null ? null : get2.frames[0]);
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx3: SpriteLib = Assets.fx;
         if (assetsFx3.pages.length > 1) {

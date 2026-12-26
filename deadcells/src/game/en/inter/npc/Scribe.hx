@@ -61,9 +61,9 @@ class Scribe extends en.inter.Npc {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var var20: Float;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float;
                     if (get2 == null) {
                         var20 = 0.0;
                     } else {
@@ -75,8 +75,7 @@ class Scribe extends en.inter.Npc {
                 }
             }
         } else {
-            var random2: Int = Std.random(4);
-            var var67: String = switch (random2) {
+            var var67: String = switch (Std.random(4)) {
                 case 0: GetText.inlineL113(Lang.t, "Vous avez été lamentable.", null);
                 case 1: GetText.inlineL113(Lang.t, "J'ai noté vos \"exploits\". Enfin si on peut appeler ça comme ça.", null);
                 case 2: GetText.inlineL113(Lang.t, "Vous revoila. Evidemment.", null);

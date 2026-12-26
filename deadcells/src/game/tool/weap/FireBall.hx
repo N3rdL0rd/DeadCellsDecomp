@@ -94,23 +94,27 @@ class FireBall extends tool.Cooldown.Weapon {
         var var89: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor2, 1.2 * cast(var82, Float), 5.0 * var89, 0.35);
         var c: Int = super.get_cycle();
-        b.beforeHit = __anon_36184;
+        b.beforeHit = (e, a) -> {
+            if (e != null) {
+                if (e.affects[94].length > 0) {
+                    a.addTag(2);
+                }
+            }
+        };
         b.onBulletHit = (this_, e) -> {
         if (e.isSuccess()) {
-            if (c >= 3 && this_.life > 0 && !this_.destroyed) {
-                if (this.item.hasAffix("FireVacuum")) {
-                    this.owner._level.fx.fireballChargeNova(this_, 24.0);
-                    this.owner.delayer.addS(null, () -> this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, 10), 1.0);
-                } else {
-                    this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, null);
-                }
+            if (c >= 3 && this_.life > 0 && !this_.destroyed && this.item.hasAffix("FireVacuum")) {
+                this.owner._level.fx.fireballChargeNova(this_, 24.0);
+                this.owner.delayer.addS(null, () -> this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, 10), 1.0);
             } else {
                 this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, null);
             }
         }
         return;
     };
-        b.onBlock = (__lam0: Bool) -> __anon_36187(__ClosureCtx_22831.Ctx(b, c, this), __lam0);
+        b.onBlock = (__lam0: Bool) -> {
+            this.explode(c, (b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, null, null);
+        };
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
         b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 15297046);

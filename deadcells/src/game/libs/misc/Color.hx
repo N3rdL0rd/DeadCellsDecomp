@@ -141,6 +141,7 @@ class Color {
         var var9: Float = var8 - var34;
         var var10: Float = 0.0;
         var var11: Float = 0.0;
+        var var14: Float = 0.0;
         if (var9 != 0.0) {
             var11 = var9 / var8;
             var var40: Float = ((var8 - var27) / 6.0 + var9 / 2.0) / var9;
@@ -164,13 +165,12 @@ class Color {
                 var10 -= 1.0;
             }
         }
-        var var64: Float = var10 + f;
-        var var65: Float = var64;
-        if (var64 > 1.0) {
-            var65 = 1.0;
+        var10 += f;
+        if (var10 > 1.0) {
+            var10 = 1.0;
         }
-        if (var64 < 0.0) {
-            var65 = 0.0;
+        if (var10 < 0.0) {
+            var10 = 0.0;
         }
         var var4: { var b: Int; var g: Int; var r: Int; } = { r: 0, g: 0, b: 0 };
         var var93: Float = 0.0;
@@ -179,7 +179,7 @@ class Color {
         if (var11 == 0.0) {
             var4.r = var4.g = var4.b = Math.round(var8 * 255.0);
         } else {
-            var var80: Float = var65 * 6.0;
+            var var80: Float = var10 * 6.0;
             var var81: Int = Math.floor(var80);
             var var83: Float = var8 * (1.0 - var11);
             var var85: Float = var8 * (1.0 - var11 * (var80 - var81));

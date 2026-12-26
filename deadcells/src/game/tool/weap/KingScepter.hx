@@ -45,7 +45,7 @@ class KingScepter extends tool.Cooldown.Weapon {
         this.owner.bdy = 0.0;
         var play2: AnimManager = this.owner.spr.get_anim().play("AtkKingScepterLoad", null, null);
         play2.play("AtkKingScepterImpact", 1, true);
-        play2.onEnd(() -> this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null));
+        play2.onEnd(function() { this.owner.spr.get_anim().play("AtkKingScepterLoop", null, null).loop(null); });
         this.owner.bump(this.owner.dir * (cast(super.get_curSkillInf().props.bump, Float) * 0.6), 0.0, null);
         var ownerCd: tool.Cooldown = this.owner.cd;
         ownerCd._setF(69206016, 0.5 * this.owner.cd.baseFps, false);
@@ -122,12 +122,11 @@ class KingScepter extends tool.Cooldown.Weapon {
             var62 = false;
         }
         if (var62) {
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
             this.spinCount--;
             this.owner.dy = 0.0;
             this.owner.bdy = 0.0;
-            var owner2: en.Hero = this.owner;
-            owner2.dx *= 0.2;
+            this.owner.dx *= 0.2;
             tool.OnionSkin.fromEntity(this.owner, null, 16777011, 1.0, 1.0, false);
             this.owner.bump(0.0, cast(this.itemInf.props.bump, Float), null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);

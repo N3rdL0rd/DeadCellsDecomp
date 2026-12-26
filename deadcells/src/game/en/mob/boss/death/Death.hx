@@ -1049,40 +1049,43 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function scythePreshotFx_loop(duration: Float, preshotFxOffsetX: Int, preshotFxOffsetY: Int, mobAttack: tool.skill.OldMobSkill): Void {
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var57: Float = this.cx + this.xr;
-        var var62: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var secToFrames2: Float = this._level.fx.secToFrames(duration);
-        var preshotFx0: HParticle = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", var57 * 24.0, var62 * 24.0, dir2, true, Std.int(secToFrames2), 1.0, 0.8 + Math.random() * 0.3999999999999999);
-        preshotFx0.fadeOutSpeed = 99.0;
-        preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
-        preshotFx0.y = this.groundY + preshotFxOffsetY;
-        preshotFx0.onUpdate = (__lam0: HParticle) -> __anon_30150(__ClosureCtx_15290.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this), __lam0);
-        var fx3: Fx = this._level.fx;
-        var sbFx3: HSpriteBatch = this.sbFx;
-        var var86: Float = this.cx + this.xr;
-        var var92: Float = this.cy + this.yr;
-        var dir3: Int = this.dir;
-        var secToFrames3: Float = this._level.fx.secToFrames(duration);
-        var preshotFx1: HParticle = fx3.playDynamicAtlasAnim(sbFx3, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", var86 * 24.0, var92 * 24.0, dir3, true, Std.int(secToFrames3), 1.0, 0.8 + Math.random() * 0.3999999999999999);
-        preshotFx1.fadeOutSpeed = 99.0;
-        preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx1.y = this.groundY + preshotFxOffsetY;
-        preshotFx1.onUpdate = (__lam0: HParticle) -> __anon_30151(__ClosureCtx_15292.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, preshotFx0, this), __lam0);
-        var fx4: Fx = this._level.fx;
-        var sbFx4: HSpriteBatch = this.sbFx;
-        var var122: Float = this.cx + this.xr;
-        var var128: Float = this.cy + this.yr;
-        var dir4: Int = this.dir;
-        var secToFrames4: Float = this._level.fx.secToFrames(duration);
-        var preshotFx2: HParticle = fx4.playDynamicAtlasAnim(sbFx4, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", var122 * 24.0, var128 * 24.0, dir4, true, Std.int(secToFrames4), 1.0, 0.8 + Math.random() * 0.3999999999999999);
-        preshotFx2.fadeOutSpeed = 99.0;
-        preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx2.y = this.groundY + preshotFxOffsetY;
-        preshotFx2.onUpdate = (__lam0: HParticle) -> __anon_30152(__ClosureCtx_15294.Ctx(preshotFxOffsetX, preshotFxOffsetY, mobAttack, this, preshotFx1), __lam0);
-    }
+		var preshotFx0: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, Std.int(this._level.fx.secToFrames(duration)), 1.0, 0.8 + Math.random() * 0.3999999999999999);
+		preshotFx0.fadeOutSpeed = 99.0;
+		preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
+		preshotFx0.y = this.groundY + preshotFxOffsetY;
+		preshotFx0.onUpdate = function(fx0: HParticle) {
+			if (!(0.0 < mobAttack.chargeF)) {
+				fx0.kill();
+				return;
+			}
+			fx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
+			fx0.y = this.groundY + preshotFxOffsetY;
+		};
+		var preshotFx1: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, Std.int(this._level.fx.secToFrames(duration)), 1.0, 0.8 + Math.random() * 0.3999999999999999);
+		preshotFx1.fadeOutSpeed = 99.0;
+		preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
+		preshotFx1.y = this.groundY + preshotFxOffsetY;
+		preshotFx1.onUpdate = function(fx1: HParticle) {
+			if (!(0.0 < mobAttack.chargeF)) {
+				fx1.kill();
+				return;
+			}
+			fx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
+			fx1.y = this.groundY + preshotFxOffsetY;
+		};
+		var preshotFx2: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, Std.int(this._level.fx.secToFrames(duration)), 1.0, 0.8 + Math.random() * 0.3999999999999999);
+		preshotFx2.fadeOutSpeed = 99.0;
+		preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
+		preshotFx2.y = this.groundY + preshotFxOffsetY;
+		preshotFx2.onUpdate = function(fx2: HParticle) {
+			if (!(0.0 < mobAttack.chargeF)) {
+				fx2.kill();
+				return;
+			}
+			fx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
+			fx2.y = this.groundY + preshotFxOffsetY;
+		};
+	}
 
     public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
         var preshotFx0: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 1.0);

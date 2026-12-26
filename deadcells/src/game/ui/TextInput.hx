@@ -44,8 +44,9 @@ class TextInput extends Process {
         if (from != null) {
             from.blur();
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
         var zzParent0: h2d.Object<Dynamic> = null;
+        var zzSmooth0: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -54,7 +55,6 @@ class TextInput extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -93,7 +93,7 @@ class TextInput extends Process {
             this.textInput.set_text(inputText);
         }
         this.textInput.onChange = function() {
-        if (TextInput.MAX_LENGTH < this.textInput.text.length) {
+        if (this.textInput.text.length > TextInput.MAX_LENGTH) {
             this.textInput.set_text(this.textInput.text.substr(0, TextInput.MAX_LENGTH));
         }
         var arg0BgInput: UIBox = this.bgInput;
@@ -115,9 +115,7 @@ class TextInput extends Process {
         this.textInput.focus();
         this.fb.onAfterReflow = () -> this.textInput.onChange();
         this.fControl = new h2d.Flow(null);
-        var var66: Array<Int> = [14];
-        var var176: String = (validateStr == null ? GetText.inlineL113(Lang.t, "Valider", null) : validateStr);
-        this.clYes = new ControlLabel(var66, var176, null, null, null, null);
+        this.clYes = new ControlLabel([14], (validateStr == null ? GetText.inlineL113(Lang.t, "Valider", null) : validateStr), null, null, null, null);
         this.fControl.addChild(this.clYes);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
@@ -126,9 +124,7 @@ class TextInput extends Process {
             this.validate();
         }
     };
-        var var197: Array<Int> = [16];
-        var var202: String = (cancelStr == null ? GetText.inlineL113(Lang.t, "Annuler", null) : cancelStr);
-        this.clNo = new ControlLabel(var197, var202, null, null, null, null);
+        this.clNo = new ControlLabel([16], (cancelStr == null ? GetText.inlineL113(Lang.t, "Annuler", null) : cancelStr), null, null, null, null);
         this.fControl.addChild(this.clNo);
         this.clNo.set_enableInteractive(true);
         this.clNo.interactive.set_cursor(hxd.Cursor.Button);
@@ -147,10 +143,11 @@ class TextInput extends Process {
         var fbBox: UIBox = this.fb.box;
         var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
         var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
+        var varY: Float = var27 - hSprite;
         arg0FControl.posChanged = true;
         arg0FControl.x = var7;
         arg0FControl.posChanged = true;
-        arg0FControl.y = var27 - hSprite;
+        arg0FControl.y = varY;
     };
         this.fb.addChild(this.fControl);
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
@@ -161,18 +158,11 @@ class TextInput extends Process {
         fb2.posChanged = true;
         fb2.y = y2 + var235;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var245: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY - var245, 200.0);
+    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
     }
 
     public function validate(): Void {

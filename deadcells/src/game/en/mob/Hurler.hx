@@ -265,51 +265,60 @@ class Hurler extends en.Mob {
         var melee: tool.skill.mobSkill.Melee = super.addAttack_tool_skill_mobSkill_Melee(tool.skill.mobSkill.Melee, "melee");
         melee.fxAnim = "fxHurlerAtkA/fxHurlerAtkA";
         var meleeAtkAnim: (Void -> Void) = melee.dynOnAttackAnim;
-        var var8: (Void -> Bool) = () -> {
-        meleeAtkAnim();
-        return this.barrelSpr.set_visible(true);
-    };
-        var var10: (Void -> Void);
-        var10 = var8;
-        melee.dynOnAttackAnim = var10;
+        melee.dynOnAttackAnim = function() {
+            meleeAtkAnim();
+            return this.barrelSpr.set_visible(true);
+        };
         melee.dynOnExecute = function(_arg: Float) {
-        var var2: Bool = this.barrelSpr.set_visible(false);
-        var x: Int = this.cx + this.dir * 2;
-        var var8: LevelMap = (this._level == null ? null : this._level.map);
-        var arg0Cy: Int = this.cy;
-        var2 = var8.hasColl(x, arg0Cy);
-        if (var2) {
-            x -= this.dir;
-        }
-        var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy, false, false);
-        barrel.init();
-        barrel.activate();
-        barrel.setAffectS(5, 0.1);
-        this._level.fx.dirtExplosion(x * 24, (this.cy + this.yr) * 24.0, 24.0, 6507316, 6451334);
-        this._level.fx.wood(x * 24, (this.cy + this.yr) * 24.0, 6, null);
-        this._level.viewport.shakeS(0.0, 0.8, 0.5);
-        this.queueAttack(this.jumpBack, false, null);
-        var barrelCd: tool.Cooldown = barrel.cd;
-        var var88: Int = 1925185536 | (this.__uid & 2097151);
-        barrelCd._setF(var88, 99999.0 * barrel.cd.baseFps, false);
-    };
-        var var12: ((Float) -> Bool) = (_arg) -> this.barrelSpr.set_visible(false);
-        var var23: ((Float) -> Void);
-        var23 = var12;
-        melee.dynOnInterrupt = var23;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hurl");
+            this.barrelSpr.set_visible(false);
+            var x: Int = this.cx + this.dir * 2;
+            var map: LevelMap = (this._level == null ? null : this._level.map);
+            if (map.hasColl(x, this.cy)) {
+                x -= this.dir;
+            }
+            var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy, false, false);
+            barrel.init();
+            barrel.activate();
+            barrel.setAffectS(5, 0.1);
+            this._level.fx.dirtExplosion(x * 24, (this.cy + this.yr) * 24.0, 24.0, 6507316, 6451334);
+            this._level.fx.wood(x * 24, (this.cy + this.yr) * 24.0, 6, null);
+            this._level.viewport.shakeS(0.0, 0.8, 0.5);
+            this.queueAttack(this.jumpBack, false, null);
+            barrel.cd._setF(1925185536 | (this.__uid & 2097151), 99999.0 * barrel.cd.baseFps, false);
+        };
+        melee.dynOnInterrupt = function(_arg: Float) {
+            return this.barrelSpr.set_visible(false);
+        };
+        var inf = super.getOldSkillInfos("hurl");
         this.hurl = super.createOldMobSkill(inf);
         this.hurl.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.distance, null, null);
         this.hurl.canUse = () -> this.aTarget != null && this.aTarget.cy >= this.cy;
-        this.hurl.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
-        }
-        this.hurl.playChargeSfx(null, null);
-        return;
-    };
-        this.hurl.dynOnExecute = function(__lam0: Float): Void { __anon_28094(__ClosureCtx_13225.Ctx(this, inf), __lam0); };
+        this.hurl.dynOnChargeStart = function() {
+            var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            }
+            this.hurl.playChargeSfx(null, null);
+        };
+        this.hurl.dynOnExecute = function(_arg: Float): Void {
+            var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+            }
+            var x: Int = this.cx + this.dir * Math.round(cast(inf.props.x, Float));
+            var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this._level, x, this.cy - Math.round(cast(inf.props.y, Float)), false, false);
+            barrel.init();
+            barrel.activate();
+            var dir2: Int = this.dir >= 0 ? 1 : -1;
+            if (barrel.onDirChange != null && barrel.dir != dir2) {
+                barrel.onDirChange(dir2);
+            }
+            barrel.dir = dir2;
+            barrel.bounce(true);
+            barrel.setAffectS(5, 0.1);
+            this.hurl.playReleaseSfx(null, null);
+            barrel.cd._setF(1925185536 | (this.__uid & 2097151), 99999.0 * barrel.cd.baseFps, false);
+        };
     }
 
     public override function inDetectArea(e: Entity): Bool {

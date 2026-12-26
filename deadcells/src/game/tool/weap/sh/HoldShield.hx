@@ -280,8 +280,7 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public function addFrames(f: Float): Void {
-        var var41: Float = this.shieldFrames + f;
-        this.shieldFrames = var41;
+        var var41: Float = this.shieldFrames += f;
         var item2: tool.InventItem = this.item;
         var var13: String;
         if (item2._itemData == null) {
@@ -318,17 +317,7 @@ class HoldShield extends tool.weap.BaseShield {
             item2._itemData = dataItem.byId.get(var13);
         }
         var var56: Float = cast(item2._itemData.props.duration, Float) * 30.0;
-        var var57: Float;
-        if (var41 < 0.0) {
-            var57 = 0.0;
-        } else {
-            if (var56 < var41) {
-                var57 = var56;
-            } else {
-                var57 = var41;
-            }
-        }
-        this.shieldFrames = var57;
+        shieldFrames = var41 < 0.0 ? 0.0 : (var56 < var41 ? var56 : var41);
         var item3: tool.InventItem = this.item;
         var shieldFrames2: Float = this.shieldFrames;
         var item4: tool.InventItem = this.item;
@@ -380,9 +369,7 @@ class HoldShield extends tool.weap.BaseShield {
             }
         }
         var var33: Bool;
-        if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
-            var33 = false;
-        } else {
+        if (!(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo)) {
             var kind4: tool.InventItemKind = item3.kind;
             switch (kind4) {
                 case Weapon(enumParam173):
@@ -413,6 +400,8 @@ class HoldShield extends tool.weap.BaseShield {
                     var13 = enumParam184;
             }
             var33 = var13 != null;
+        } else {
+            var33 = false;
         }
         var var34: Bool;
         if (var33) {
@@ -458,17 +447,7 @@ class HoldShield extends tool.weap.BaseShield {
         var var146: Int;
         if (var34) {
             var maxAmmo: Int = item3.getMaxAmmo();
-            var var145: Int;
-            if (var25 < 0) {
-                var145 = 0;
-            } else {
-                if (maxAmmo < var25) {
-                    var145 = maxAmmo;
-                } else {
-                    var145 = var25;
-                }
-            }
-            var146 = var145;
+            var146 = var25 < 0 ? 0 : (maxAmmo < var25 ? maxAmmo : var25);
         } else {
             var146 = var25;
         }

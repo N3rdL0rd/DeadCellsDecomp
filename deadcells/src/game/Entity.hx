@@ -961,11 +961,15 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var realHei2: Float;
                     realHei2 = frameData2.realHei;
                     var27 = new h2d.col.IPoint();
-                    if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                    var pivot1: SpritePivot;
+                    pivot1 = spr2.pivot;
+                    if (!pivot1.isUndefined && !pivot1.usingFactor) {
                         var27.x = -Std.int(spr2.pivot.coordX + realX2);
                         var27.y = -Std.int(spr2.pivot.coordY + realY2);
                     } else {
-                        if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                        var pivot2: SpritePivot;
+                        pivot2 = spr2.pivot;
+                        if (!pivot2.isUndefined && pivot2.usingFactor) {
                             var27.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                             var27.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                         }
@@ -976,11 +980,15 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var rawTileHeight: Float;
                     rawTileHeight = spr2.rawTile.height;
                     var27 = new h2d.col.IPoint();
-                    if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                    var pivot3: SpritePivot;
+                    pivot3 = spr2.pivot;
+                    if (!pivot3.isUndefined && !pivot3.usingFactor) {
                         var27.x = -Std.int(spr2.pivot.coordX);
                         var27.y = -Std.int(spr2.pivot.coordY);
                     } else {
-                        if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                        var pivot4: SpritePivot;
+                        pivot4 = spr2.pivot;
+                        if (!pivot4.isUndefined && pivot4.usingFactor) {
                             var27.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                             var27.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                         }
@@ -4380,12 +4388,25 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (spr.get_colorMatrix() == null) {
             spr.set_colorMatrix(h3d.Matrix.I());
         }
-        var blinkPow: Array<Null<Float>> = [pow_];
+        var powers = new hl.NativeArray<Null<Float>>(1);
+        powers[0] = pow_;
+        var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
-        _tween.onUpdate = () -> __anon_6874(__ClosureCtx_5117.Ctx(c, spr, blinkPow, _tween, this));
-        _tween.onEnd = () -> __anon_6875(__ClosureCtx_5119.Ctx(spr, this));
+        _tween.onUpdate = function() {
+            if (this.destroyed) {
+                _tween.endWithoutCallbacks();
+                return;
+            }
+            this.colorBlend(spr.get_colorMatrix(), c, cast(blinkPow[0], Float));
+        };
+        _tween.onEnd = function() {
+            if (this.destroyed) {
+                return;
+            }
+            spr.set_colorMatrix(this.colorMatrix);
+        };
     }
 
     public function globalShieldFx(): Void {

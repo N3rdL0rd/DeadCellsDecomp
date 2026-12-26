@@ -58,21 +58,15 @@ class EndCollectorPreSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var hero2: en.Hero = this.hero;
-        var var17: EndCollectorPreSmash = this;
-        var hero3: en.Hero = this.hero;
-        var var21: Float = (collector.cx + collector.xr) * 24.0;
-        var var24: Float = hero2.cx + hero2.xr;
-        var var11: Float = collector.cx;
-        var11 += collector.xr;
-        var11 *= 24.0;
-        var17.walkUntil(hero3, var21 + 24 * (var11 < var24 * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
-        return;
+        this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * ((hero2.cx + hero2.xr) * 24.0 > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
 
     
         }, 1500, null);
-        this.cm.__add((cast reduceCollectorHei : Dynamic), 0, null);
+        this.cm.__add(function(): Void {
+        reduceCollectorHei();
+    }, 0, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Qu'avez vous fait, misérable...", null);
         collector.say(get2, null, null, null);

@@ -109,11 +109,11 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var41 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+                if (e.pivot.isUsingCoord()) {
                     var41.x = -Std.int(e.pivot.coordX + realX2);
                     var41.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                    if (e.pivot.isUsingFactor()) {
                         var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
                         var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
@@ -124,11 +124,11 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var41 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+                if (e.pivot.isUsingCoord()) {
                     var41.x = -Std.int(e.pivot.coordX);
                     var41.y = -Std.int(e.pivot.coordY);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                    if (e.pivot.isUsingFactor()) {
                         var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                         var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }

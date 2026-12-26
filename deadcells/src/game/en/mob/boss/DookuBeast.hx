@@ -9118,7 +9118,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var curSpawnOrder: Array<Int> = batVolleySpawnOrder.copy();
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, null);
         a.addTag(7);
-        for (sx in 0...(count)) {
+        for (sx in 0...Std.int(count)) {
             var delay: Float;
             delay = sx * delayQ;
             this.delayer.addS("shootBat", () -> {

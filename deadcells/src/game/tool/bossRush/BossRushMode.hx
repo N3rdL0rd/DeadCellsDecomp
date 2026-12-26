@@ -609,7 +609,8 @@ class BossRushMode {
     public function getItemLevel(): Int {
         var stage = this.currentStage + this.skippedStage;
         var lastStage = LAST_STAGE;
-        var cdbData = this.getCdbStageData(stage < 0 ? 0 : lastStage < stage ? lastStage : stage);
+        var index:Int = stage < 0 ? 0 : lastStage < stage ? lastStage : stage;
+        var cdbData = this.getCdbStageData(index);
         return cdbData.baseLootLevel + this.game.user.br_getExtraLootLevel();
     }
 

@@ -1254,11 +1254,13 @@ class ItemAltar extends en.Interactive {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var23 = new h2d.col.IPoint();
-                if (!link2.pivot.isUndefined && !link2.pivot.usingFactor) {
+                var pv: SpritePivot = link2.pivot;
+                if (!pv.isUndefined && !pv.usingFactor) {
                     var23.x = -Std.int(link2.pivot.coordX + realX2);
                     var23.y = -Std.int(link2.pivot.coordY + realY2);
                 } else {
-                    if (!link2.pivot.isUndefined && link2.pivot.usingFactor) {
+                    var pv2: SpritePivot = link2.pivot;
+                    if (!pv2.isUndefined && pv2.usingFactor) {
                         var23.x = -Std.int(realWid2 * link2.pivot.centerFactorX + realX2);
                         var23.y = -Std.int(realHei2 * link2.pivot.centerFactorY + realY2);
                     }
@@ -1269,11 +1271,13 @@ class ItemAltar extends en.Interactive {
                 var rawTileHeight: Float;
                 rawTileHeight = link2.rawTile.height;
                 var23 = new h2d.col.IPoint();
-                if (!link2.pivot.isUndefined && !link2.pivot.usingFactor) {
+                var pv3: SpritePivot = link2.pivot;
+                if (!pv3.isUndefined && !pv3.usingFactor) {
                     var23.x = -Std.int(link2.pivot.coordX);
                     var23.y = -Std.int(link2.pivot.coordY);
                 } else {
-                    if (!link2.pivot.isUndefined && link2.pivot.usingFactor) {
+                    var pv4: SpritePivot = link2.pivot;
+                    if (!pv4.isUndefined && pv4.usingFactor) {
                         var23.x = -Std.int(rawTileWidth * link2.pivot.centerFactorX);
                         var23.y = -Std.int(rawTileHeight * link2.pivot.centerFactorY);
                     }
@@ -1304,17 +1308,14 @@ class ItemAltar extends en.Interactive {
             var34 = 0.0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "steleWeaponOff", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var34, Float);
-        pivot2.centerFactorY = cast(var35, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
+        var offPivot0: SpritePivot = hSprite.pivot;
+        var offPivot1: SpritePivot = hSprite.pivot;
+        var offPivot2: SpritePivot = hSprite.pivot;
+        var offPivot3: SpritePivot = hSprite.pivot;
+        offPivot0.centerFactorX = cast(var34, Float);
+        offPivot1.centerFactorY = cast(var35, Float);
+        offPivot2.usingFactor = true;
+        offPivot3.isUndefined = false;
         this.off = hSprite;
         this._level.scroller.addChildAt(this.off, this.curLayer);
         var offNrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/gameElements_n.png", hxd.res.Image); }) : hxd.res.Image)));

@@ -319,8 +319,8 @@ class Critter {
                 this.xr += 1.0;
                 this.cx--;
             }
-            var var106: Float = this.dx * this.frict;
-            this.dx = var106;
+            this.dx *= this.frict;
+            var var106: Float = this.dx;
             if ((var106 < 0.0 ? -var106 : var106) <= 0.02) {
                 this.dx = 0.0;
             }
@@ -336,37 +336,30 @@ class Critter {
                 this.yr += 1.0;
                 this.cy--;
             }
-            var var132: Float = this.dy * this.frict;
-            this.dy = var132;
+            this.dy *= this.frict;
+            var var132: Float = this.dy;
             if ((var132 < 0.0 ? -var132 : var132) <= 0.02) {
                 this.dy = 0.0;
             }
         }
-        var levelMap4: LevelMap = this.level.map;
+        var map2: LevelMap = this.level.map;
         var cx4: Int = this.cx;
-        if (cx4 >= 0 && cx4 < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei) {
+        var cy4: Int = this.cy;
+        if (cx4 < 0 || cx4 >= map2.wid || cy4 < 0 || cy4 >= map2.hei) {
+            this.reset();
+        } else {
             var levelViewport: Viewport = this.level.viewport;
+            var pad: Int = 100;
             var var154: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-            var var21: Bool;
-            if (((levelViewport.wid >> 1) + 100 : Float) >= (var154 < 0.0 ? -var154 : var154)) {
-                var var169: Float;
-                var169 = (this.cy + this.yr) * 24.0 - levelViewport.y;
-                var21 = (var169 < 0.0 ? -var169 : var169) <= ((levelViewport.hei >> 1) + 100 : Float);
-            } else {
-                var21 = false;
-            }
+            var var169: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            var var21: Bool = ((var154 < 0.0 ? -var154 : var154) <= ((levelViewport.wid >> 1) + pad : Float)) && ((var169 < 0.0 ? -var169 : var169) <= ((levelViewport.hei >> 1) + pad : Float));
             if (var21) {
-                var cd2: Cooldown;
-                cd2 = this.cd;
-                var var183: Float;
-                cd2._setCd(356515840, this.onScreenPersistenceS * this.cd.baseFps, false, null);
+                this.cd._setCd(356515840, this.onScreenPersistenceS * this.cd.baseFps, false, null);
             } else {
                 if (!this.cd.fastCheck.exists(356515840)) {
                     this.onLeaveScreen();
                 }
             }
-        } else {
-            this.reset();
         }
     }
 }

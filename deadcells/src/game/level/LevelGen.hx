@@ -153,13 +153,23 @@ class LevelGen {
             all[i].id = i;
         }
         for (r in all) {
-            rChildren = cast r.children;
-            if (((a, b) -> (cast((Reflect.field(haxe.rtti.Meta.getFields(LinkConstraint), Type.enumConstructor(a.parentLinkConstraint)) : Dynamic).possibilities[0], Int) : Int) - (cast((Reflect.field(haxe.rtti.Meta.getFields(LinkConstraint), Type.enumConstructor(b.parentLinkConstraint)) : Dynamic).possibilities[0], Int) : Int)) == null) {
-                var38 = null;
-            } else {
-                var38 = (a, b) -> (cast((Reflect.field(haxe.rtti.Meta.getFields(LinkConstraint), Type.enumConstructor(a.parentLinkConstraint)) : Dynamic).possibilities[0], Int) : Int) - (cast((Reflect.field(haxe.rtti.Meta.getFields(LinkConstraint), Type.enumConstructor(b.parentLinkConstraint)) : Dynamic).possibilities[0], Int) : Int);
-            }
-            rChildren.sort(var38);
+            var children: Array<RoomNode> = (cast r.children : Array<RoomNode>);
+            var compare: ((RoomNode, RoomNode) -> Int) = function(a: RoomNode, b: RoomNode): Int {
+                var aParentLC: LinkConstraint = a.parentLinkConstraint;
+                var aFields: Dynamic = haxe.rtti.Meta.getFields(LinkConstraint);
+                var aEnumName: String = Type.enumConstructor(aParentLC);
+                var aField: Dynamic = Reflect.field(aFields, aEnumName);
+                var aPossibilities: Array<Dynamic> = (cast aField.possibilities : Array<Dynamic>);
+                var aIdx: Int = (cast aPossibilities[0] : Int);
+                var bParentLC: LinkConstraint = b.parentLinkConstraint;
+                var bFields: Dynamic = haxe.rtti.Meta.getFields(LinkConstraint);
+                var bEnumName: String = Type.enumConstructor(bParentLC);
+                var bField: Dynamic = Reflect.field(bFields, bEnumName);
+                var bPossibilities: Array<Dynamic> = (cast bField.possibilities : Array<Dynamic>);
+                var bIdx: Int = (cast bPossibilities[0] : Int);
+                return aIdx - bIdx;
+            };
+            children.sort(compare);
         }
         return root;
     }

@@ -1703,10 +1703,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function startAction(action: en.mob.boss.DookuAction): Bool {
         this.move.stop();
         var pattern: en.mob.boss.Dooku.Pattern;
-        var var125: Bool;
-        var var135: Bool;
-        var var145: Bool;
-        var var156: Bool;
         switch (action) {
             case Idle:
                 return false;
@@ -1755,6 +1751,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 return Std.downcast(oldSkill6, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             case ShadowStep, Teleport:
+                var var125: Bool;
+                var var135: Bool;
+                var var145: Bool;
+                var var156: Bool;
                 if (super.canTeleportNow()) {
                     var oldSkill7: OldSkill;
                     oldSkill7 = super.getOldSkill("teleport");
@@ -1796,43 +1796,23 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var156 = false;
                 }
                 if (var156 && this.aTarget != null && !super.moveBlocked() && !this._level.game.hasCinematic()) {
-                    var teleportDist: en.mob.boss.TeleportDistance;
-                    teleportDist = en.mob.boss.TeleportDistance.FarFromTarget;
-                    var avoidDirToBorder: Bool;
-                    avoidDirToBorder = true;
-                    var nextAnticipatedAttack2: en.mob.boss.DookuAction;
-                    nextAnticipatedAttack2 = this.nextAnticipatedAttack;
-                    var best: { var x: Int; var y: Int; };
+                    var teleportDist: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.FarFromTarget;
+                    var avoidDirToBorder: Bool = true;
+                    var nextAnticipatedAttack2: en.mob.boss.DookuAction = this.nextAnticipatedAttack;
                     if (nextAnticipatedAttack2 != null) {
                         switch (nextAnticipatedAttack2) {
-                            case Cc, Grab:
-                                teleportDist = en.mob.boss.TeleportDistance.CloseToTarget;
-                                avoidDirToBorder = false;
-                                best = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
-                                if (best != null) {
-                                    if (this.bossLevel < 2) {
-                                        return this.teleportTo(best.x, best.y);
-                                    }
-                                    return this.shadowStepTo(best.x, best.y);
-                                }
-                                return false;
                             case BatVolley:
                                 if (this.roomMiddle != null) {
                                     this.shadowStepTo(this.roomMiddle.cx, this.roomMiddle.cy);
                                 }
                                 return true;
+                            case Cc, Grab:
+                                teleportDist = en.mob.boss.TeleportDistance.CloseToTarget;
+                                avoidDirToBorder = false;
                             default:
-                                best = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
-                                if (best != null) {
-                                    if (this.bossLevel < 2) {
-                                        return this.teleportTo(best.x, best.y);
-                                    }
-                                    return this.shadowStepTo(best.x, best.y);
-                                }
-                                return false;
                         }
                     }
-                    best = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
+                    var best: { var x: Int; var y: Int; } = this.pickBestTeleportPoint(teleportDist, avoidDirToBorder, true);
                     if (best != null) {
                         if (this.bossLevel < 2) {
                             return this.teleportTo(best.x, best.y);

@@ -86,27 +86,14 @@ class SkulTomb extends en.Interactive {
         }
         this._level.fx.destroySkullTomb(this, 16777215);
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 19.200000000000003, 16777215, null, null);
-        var fx2: Fx = this._level.fx;
-        var var122: Float = this.cx + this.xr;
-        var var136: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var140: Null<Int>;
-        if (this.lastAtkData != null) {
-            var140 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var140 = 0;
-        }
-        fx2.jarExplosion(var122 * 24.0, var136, 15704666, 8859423, var140);
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "update26_CemeteryTombSkul_Broken");
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var random2: Int = Std.random(4);
-        var var55: hxd.res.Sound = switch (random2) {
+        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
+        this.spr.set(null, "update26_CemeteryTombSkul_Broken");
+        this._level.lAudio.playEventAt(switch (Std.random(4)) {
             case 0: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break1.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 1: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break2.wav", hxd.res.Sound); }) : hxd.res.Sound);
             case 2: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break3.wav", hxd.res.Sound); }) : hxd.res.Sound);
             default: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/item_break4.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        }
-        lAudio2.playEventAt(var55, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
+        }, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.8 + Math.random() * 0.19999999999999996, null, null);
         this.isBreak = true;
     }
 

@@ -16,7 +16,7 @@ class Lava extends en.LevelTrap {
             if (l.rect != ref && l.rect.cy < ref.cy) {
                 var lRect: tool.CRect;
                 lRect = l.rect;
-                var12 = ref.cx >= lRect.cx - (ref.wid - 1) && lRect.cx + lRect.wid - 1 >= ref.cx && ref.cy >= lRect.cy - (ref.hei - 1) && lRect.cy + lRect.hei - 1 >= ref.cy;
+                var12 = ref.cx >= lRect.cx - (ref.wid - 1) && ref.cx <= lRect.cx + lRect.wid - 1 && ref.cy >= lRect.cy - (ref.hei - 1) && ref.cy <= lRect.cy + lRect.hei - 1;
             } else {
                 var12 = false;
             }
@@ -29,13 +29,8 @@ class Lava extends en.LevelTrap {
                 var54 = room.y + room.hei - 4;
                 var refCy: Int;
                 refCy = ref.cy;
-                var lRect2: tool.CRect;
-                lRect2 = l.rect;
-                var var57: Int = (var54 < refCy ? var54 : refCy);
-                lRect2.cy = var57;
-                var lRect3: tool.CRect;
-                lRect3 = l.rect;
-                lRect3.hei -= l.rect.cy - old;
+                l.rect.cy = var54 < refCy ? var54 : refCy;
+                l.rect.hei = l.rect.hei - (l.rect.cy - old);
                 en.ltrap.Lava.moveNeighbourLavaDownTo(map, lavas, l.rect);
             }
         }
@@ -624,13 +619,13 @@ class Lava extends en.LevelTrap {
                     }
                     if (Std.is(e, en.Hero)) {
                         e1 = (cast e : en.Hero);
-                        a = tool.atk.AttackUtils.createFromMob(this, cast 30, null);
+                        a = tool.atk.AttackUtils.createFromMob(this, (30 : Float), null);
                         a.addTag(19);
                         a.addTag(8);
                         a.addTag(7);
                         a.addTag(9);
                         if (e1.cd.fastCheck.exists(354418688)) {
-                            pollo = (pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<Dynamic>)[0];
+                            pollo = (cast pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<pow.PolloPower>)[0];
                             if (pollo != null) {
                                 tool.atk.AttackUtils.hit(a, pollo);
                             }

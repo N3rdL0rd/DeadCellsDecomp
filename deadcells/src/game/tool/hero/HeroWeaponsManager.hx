@@ -1190,46 +1190,40 @@ class HeroWeaponsManager extends tool.HeroManager {
         var rapidFireOk: Bool;
         if (!ctrlOk && (w.item.hasTag("RapidFire") || Main.ME.options.holdToAttack) && !this.hero.cd.fastCheck.exists(1447034880) && !this.hero.cd.fastCheck.exists(1449132032)) {
             if (key != null) {
-                var heroController: tool.Controller.ControllerAccess;
-                heroController = this.hero.controller;
-                var var43: Int;
-                var43 = cast(key, Int);
+                var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+                var var43: Int = cast(key, Int);
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                    var parent2: tool.Controller;
-                    parent2 = heroController.parent;
+                    var parent2: tool.Controller = heroController.parent;
                     if (!parent2.padIsDown(parent2.get_bindings().padA[var43]) && !parent2.padIsDown(parent2.get_bindings().padB[var43]) && !parent2.padIsDown(parent2.get_bindings().padC[var43])) {
-                        var var74: Int;
-                        var74 = parent2.get_bindings().primary[var43];
+                        var var74: Int = parent2.get_bindings().primary[var43];
                         var var82: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var74 >= 0) {
-                            var82 = hxd.Key.isDown(var74);
-                        } else {
+                        if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var74 < 0) {
                             var82 = false;
+                        } else {
+                            var82 = hxd.Key.isDown(var74);
                         }
                         var var29: Bool;
-                        if (!var82) {
-                            var var86: Int;
-                            var86 = parent2.get_bindings().secondary[var43];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var86 >= 0) {
-                                var29 = hxd.Key.isDown(var86);
-                            } else {
-                                var29 = false;
-                            }
-                        } else {
+                        if (var82) {
                             var29 = true;
-                        }
-                        if (!var29) {
-                            var var98: Int;
-                            var98 = parent2.get_bindings().third[var43];
-                            var var31: Bool;
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var98 >= 0) {
-                                var31 = hxd.Key.isDown(var98);
+                        } else {
+                            var var86: Int = parent2.get_bindings().secondary[var43];
+                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var86 < 0) {
+                                var29 = false;
                             } else {
+                                var29 = hxd.Key.isDown(var86);
+                            }
+                        }
+                        if (var29) {
+                            rapidFireOk = true;
+                        } else {
+                            var var98: Int = parent2.get_bindings().third[var43];
+                            var var31: Bool;
+                            if (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var98 < 0) {
                                 var31 = false;
+                            } else {
+                                var31 = hxd.Key.isDown(var98);
                             }
                             rapidFireOk = var31;
-                        } else {
-                            rapidFireOk = true;
                         }
                     } else {
                         rapidFireOk = true;

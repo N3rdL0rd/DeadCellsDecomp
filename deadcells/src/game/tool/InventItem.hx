@@ -3511,27 +3511,11 @@ Main.ME.user.itemMeta.getRecycleCount();
         var castCD2: Float = this._itemData.castCD;
         var var86: Float;
         if (!this.isGroup(1)) {
-            var var18: en.Hero;
-            if (pr.Game.ME != null) {
-                var18 = pr.Game.ME.hero;
-            } else {
-                var18 = null;
-            }
+            var var18: en.Hero = pr.Game.ME != null ? pr.Game.ME.hero : null;
             if (var18 != null) {
-                var var75: en.Hero;
-                if (pr.Game.ME != null) {
-                    var75 = pr.Game.ME.hero;
-                } else {
-                    var75 = null;
-                }
+                var var75: en.Hero = pr.Game.ME != null ? pr.Game.ME.hero : null;
                 if (var75.inventory.hasItem("P_Cooldown")) {
-                    var var79: Float;
-                    if ((cast 20) < tacticTier) {
-                        var79 = 1.0;
-                    } else {
-                        var79 = Math.pow(tacticTier / (cast 20), 0.33);
-                    }
-                    var86 = 1.0 - 0.8 * var79;
+                    var86 = 1.0 - 0.8 * (20.0 < tacticTier ? 1.0 : Math.pow(tacticTier / (cast 20.0), 0.33));
                 } else {
                     var86 = 1.0;
                 }
@@ -3541,30 +3525,14 @@ Main.ME.user.itemMeta.getRecycleCount();
         } else {
             var86 = 1.0;
         }
-        var var87: Float = castCD2 * var86;
+        castCD2 = castCD2 * var86;
         var var115: Float;
         if (this.isGroup(1)) {
-            var var94: en.Hero;
-            if (pr.Game.ME != null) {
-                var94 = pr.Game.ME.hero;
-            } else {
-                var94 = null;
-            }
+            var var94: en.Hero = pr.Game.ME != null ? pr.Game.ME.hero : null;
             if (var94 != null) {
-                var var99: en.Hero;
-                if (pr.Game.ME != null) {
-                    var99 = pr.Game.ME.hero;
-                } else {
-                    var99 = null;
-                }
+                var var99: en.Hero = pr.Game.ME != null ? pr.Game.ME.hero : null;
                 if (var99.inventory.hasItem("P_CooldownGrenade")) {
-                    var var108: Float;
-                    if ((cast 20) < brutalityTier) {
-                        var108 = 1.0;
-                    } else {
-                        var108 = Math.pow(brutalityTier / (cast 20), 0.33);
-                    }
-                    var115 = 1.0 - 0.8 * var108;
+                    var115 = 1.0 - 0.8 * (20.0 < brutalityTier ? 1.0 : Math.pow(brutalityTier / (cast 20.0), 0.33));
                 } else {
                     var115 = 1.0;
                 }
@@ -3574,7 +3542,8 @@ Main.ME.user.itemMeta.getRecycleCount();
         } else {
             var115 = 1.0;
         }
-        return var87 * var115;
+        castCD2 = castCD2 * var115;
+        return castCD2;
     }
 
     public function getHeartsCost(): Int {

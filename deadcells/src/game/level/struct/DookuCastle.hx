@@ -261,10 +261,8 @@ class DookuCastle extends level.LevelStruct {
         var roomTrans: RoomNode = super.createNode("Corridor", null, 122, "bigRoom" + this.bigRoomCount + "-TransStart").addAfter(lastRoomCreated, null);
         lastRoomCreated = roomTrans;
         bigRoom.rooms.push(roomTrans);
-        var i: Int = 0;
         var room: RoomNode;
-        while (i < segmentCount) {
-            i++;
+        for (i in 0...segmentCount) {
             room = super.createNode("Combat", null, 122, null).addAfter(lastRoomCreated, null);
             lastRoomCreated = room;
             bigRoom.rooms.push(room);
@@ -292,12 +290,7 @@ class DookuCastle extends level.LevelStruct {
             } else {
                 room = roomsToExitFrom.pop();
             }
-            var var135: Null<Int> = 125;
-            var var143: String = "bigRoom" + this.bigRoomCount + "-ExitTop";
-            var var147: String = Std.string(exitCount);
-            var var148: String = var143 + var147;
-            var createNode2: RoomNode = super.createNode("Teleport", null, var135, var148);
-            exit = createNode2.set_parent(room);
+            exit = super.createNode("Teleport", null, 125, "bigRoom" + this.bigRoomCount + "-ExitTop" + exitCount).set_parent(room);
             bigRoom.exits.push(exit);
             exitCount++;
         }

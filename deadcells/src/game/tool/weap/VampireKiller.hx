@@ -18,7 +18,7 @@ class VampireKiller extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.6);
         if (super.get_cycle() == 2) {
             this.owner._level.viewport.shakeS(0.5, 1.1, 0.2);
@@ -27,7 +27,8 @@ class VampireKiller extends tool.Cooldown.Weapon {
             var var68: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0 + this.owner.dir * 4);
             var owner5: en.Hero = this.owner;
             var var78: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
-            if (var68 < 0 || var68 >= map2.wid || var78 < 0 || var78 >= map2.hei || map2.collisions[var68 + var78 * map2.wid] & 1 != 0) {
+            var outOfBounds: Bool = var68 < 0 || var68 >= map2.wid || var78 < 0 || var78 >= map2.hei || map2.collisions[var68 + var78 * map2.wid] & 1 != 0;
+            if (outOfBounds) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
                 var owner3: en.Hero;
@@ -36,9 +37,7 @@ class VampireKiller extends tool.Cooldown.Weapon {
             }
         }
         var owner6: en.Hero = this.owner;
-        var ownerDir: Int = this.owner.dir;
-        var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-        var var119: Float = ownerDir * propsBump;
+        var var119: Float = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
         if (owner6.life > 0 && !owner6.destroyed) {
             var var124: Int = (var119 > 0.0 ? 1 : -1);
             var var134: Float = 0.5 + (owner6.dx + owner6.bdx + (var119 < 0.0 ? -var119 : var119)) * 5.0;

@@ -3379,11 +3379,6 @@ class TierSelect extends Process {
 
     public function validate(): Void {
         var var14: String;
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
-        var var69: (Void -> Float);
-        var var71: ((Float) -> Void);
-        var var77: Int;
         this.select(this.curTierId);
         this.hero.applyItemPickEffect(this.sourceEnt, this.tiers[this.curTierId].ii);
         var iiKind: tool.InventItemKind = this.tiers[this.curTierId].ii.kind;
@@ -3421,28 +3416,9 @@ class TierSelect extends Process {
             pr.Game.ME.hud.hideBuffs();
             pr.Game.ME.resume();
         }
-        var tw2: Tweenie = this.tw;
-        
-        
-        var var26: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
-        var27 = var26;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, var27, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        var var70: ((Dynamic) -> Void) = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-        var71 = var70;
-        var fbY: Float = this.fb.y;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var77 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var77 = hxd.Window.getInstance().get_height();
-        }
-        tw3.create_(function(): Dynamic { return this.fb.y; }, var71, null, fbY - var77, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+        var tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
+        var tween2: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic): Void { var fb2: ui.FlowBox = this.fb; fb2.posChanged = true; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        tween2.onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
         }

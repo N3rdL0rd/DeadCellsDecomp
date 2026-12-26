@@ -104,26 +104,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
             setFrame2.stack[setFrame2.stack.length - 1].speed = animSpd2;
         }
         var cd2: tool.Cooldown = this.cd;
-        var var69: Float = Math.ffloor(cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1340080128);
-        if (get2 == null || !(var69 < get2.frames)) {
-            if (var69 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var69;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(1340080128, var69);
-                    cd2.fastCheck.set(1340080128, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(1340080128, cast(aoeSkillInf.props.duration, Float) * this.cd.baseFps, false);
         return false;
     }
 

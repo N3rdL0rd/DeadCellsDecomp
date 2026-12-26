@@ -3923,7 +3923,11 @@ class PerkSelect extends Process {
         }
         var isUniquePerk: Bool = false;
         var iTags: Array<{ var tag: String; }> = cast i.tags;
-        for (tag in iTags) {
+        var idx: Int = 0;
+        while (idx < iTags.length) {
+            var ii: Int = idx;
+            idx++;
+            var tag: { var tag: String; } = iTags[ii];
             if (tag.tag == "UniquePerk") {
                 isUniquePerk = true;
                 break;
@@ -3935,7 +3939,10 @@ class PerkSelect extends Process {
         if (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.isItemDisabled(k)) {
             return false;
         }
-        return this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 0;
+        if (this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) <= 0) {
+            return false;
+        }
+        return true;
     }
 
     public function getResetCost(): Int {

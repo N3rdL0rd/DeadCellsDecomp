@@ -176,52 +176,30 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.removeIf(function(e: Entity): Bool {
-        var dir2: Int;
-        var owner2: Int;
-        if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
-            var arg0Owner: en.Hero = this.owner;
-            dir2 = arg0Owner.dir;
-            if (e == null) {
-                owner2 = arg0Owner.dir;
-            } else {
-                owner2 = ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1);
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.inter.HiddenBlock)) {
+                return true;
             }
-        } else {
-            return true;
-        }
-        return dir2 != owner2;
-    });
+            var arg0Owner: en.Hero = this.owner;
+            var dir2: Int = arg0Owner.dir;
+            var owner2: Int = e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1);
+            return dir2 != owner2;
+        });
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
         th.filterBySight(null, null, null);
-        var var37: Null<Float> = 1.6;
-        if (var37 == null) {
-            var37 = 1.0;
-        }
-        th.closestTo(th.owner, rcase * 2.0, var37);
+        th.closestTo(th.owner, rcase * 2.0, 1.6);
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         var t: Entity = th.getBest();
-        var var47: Float;
         var ang: Float;
         if (t == null) {
-            if (this.owner.dir == 1) {
-                var47 = 0.0;
-            } else {
-                var47 = Math.PI;
-            }
-            ang = var47;
+            ang = this.owner.dir == 1 ? 0.0 : Math.PI;
         } else {
             var owner3: Entity = this.owner;
-            if (t == null) {
-                var47 = 0.0;
-            } else {
-                var47 = Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX());
-            }
-            ang = var47;
+            ang = t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX());
         }
-        var b: en.bu.Stuff = new en.bu.Stuff(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), var47, cast(super.get_curSkillInf().props.speed, Float), cast(c, Int), cast(super.get_curSkillInf().props.duration, Float));
+        var b: en.bu.Stuff = new en.bu.Stuff(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, cast(super.get_curSkillInf().props.speed, Float), cast(c, Int), cast(super.get_curSkillInf().props.duration, Float));
         b.init();
         b.shootFromWeapon(this);
         this.owner._level.fx.shoot(super.get_shootX(), super.get_shootY(), ang, b.getTailColor());

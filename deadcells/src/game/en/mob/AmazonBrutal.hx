@@ -1628,6 +1628,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function forceTeleport(): Bool {
+        var amazon: en.mob.AmazonBrutal = this;
         var pfCells: Array<Int> = ([] : Array<Int>);
         if (this.aTarget != null && this.aTarget.get_pf() != null) {
             var pf: Platform = this.aTarget.get_pf();
@@ -1642,13 +1643,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (!dh.all[var53].out) {
                     var var57: tool.DecisionHelper.DecisionElement;
                     var57 = dh.all[var53];
-                    var57.score += (cast(dh.all[var53].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
+                    var57.score += (cast(dh.all[var53].item, Int) == amazon.aTarget.cx ? -10.0 : 0.0);
                 }
             }
             for (var70 in 0...(dh.elementsCount)) {
                 if (!dh.all[var70].out) {
                     var var86: Int;
-                    var86 = (cast(dh.all[var70].item, Int) : Int) - this.aTarget.cx;
+                    var86 = (cast(dh.all[var70].item, Int) : Int) - amazon.aTarget.cx;
                     var var88: tool.DecisionHelper.DecisionElement;
                     var88 = dh.all[var70];
                     var88.score += ((var86 < 0 ? -var86 : var86) < 3 ? -5.0 : 0.0);
@@ -1660,13 +1661,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     item2 = cast(dh.all[var99].item, Int);
                     var var115: tool.DecisionHelper.DecisionElement;
                     var115 = dh.all[var99];
-                    var115.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
+                    var115.score += (amazon.aTarget.dir == -1 && amazon.aTarget.cx < item2 || amazon.aTarget.dir == 1 && item2 < amazon.aTarget.cx ? 3.0 : 0.0);
                 }
             }
             for (var133 in 0...(dh.elementsCount)) {
                 if (!dh.all[var133].out) {
                     var var149: Int;
-                    var149 = (cast(dh.all[var133].item, Int) : Int) - this.aTarget.cx;
+                    var149 = (cast(dh.all[var133].item, Int) : Int) - amazon.aTarget.cx;
                     var var152: tool.DecisionHelper.DecisionElement;
                     var152 = dh.all[var133];
                     var152.score += -(var149 < 0 ? -var149 : var149);
@@ -1674,9 +1675,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             }
             for (sis in this.manager.activeAmazon) {
                 if (sis != null && sis.amazon != this) {
-                    var dhElementsCount5: Int;
-                    dhElementsCount5 = dh.elementsCount;
-                    for (var169 in 0...dhElementsCount5) {
+                    for (var169 in 0...(dh.elementsCount)) {
                         if (!dh.all[var169].out) {
                             var item3: Int;
                             item3 = cast(dh.all[var169].item, Int);
@@ -1783,23 +1782,37 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._unsetK(-1717567488);
     }, 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(function() {
+        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+    }, 0, null);
         if (this.manager.activeAmazon.length == 1) {
-            gc.cm.__add(() -> __anon_27067(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
-            gc.cm.__add(__anon_27069, 0, "deathAnim");
-            gc.cm.__add(() -> __anon_27070(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
-            gc.cm.__add(() -> __anon_27072(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(function() {
+        this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+    }, 0, null);
+            gc.cm.__add(function() {}, 0, "deathAnim");
+            gc.cm.__add(() -> gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null), 0, null);
+            gc.cm.__add(() -> gc.cm.__addParallel(function() {
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+    }, 1600, null), 0, null);
         } else {
             gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
-            gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
-            gc.cm.__add(__anon_27076, 1300, null);
-            gc.cm.__add(() -> __anon_27077(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
-            gc.cm.__add(() -> __anon_27079(__ClosureCtx_12043.Ctx(gc, this)), 0, null);
+            gc.cm.__add(function() {
+        this.spr.get_anim().play("death", null, null).stopOnLastFrame();
+    }, 0, null);
+            gc.cm.__add(function() {}, 1300, null);
+            gc.cm.__add(() -> gc.cm.__addParallel(() -> this._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null), 0, null);
+            gc.cm.__add(() -> gc.cm.__addParallel(function() {
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+    }, 1600, null), 0, null);
         }
-        gc.cm.__add(__anon_27081, 350, null);
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(function() {}, 350, null);
+        gc.cm.__add(function() {
+        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+    }, 0, null);
         gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function() {
+        gc.destroyed = true;
+    }, 0, null);
         return true;
     }
 

@@ -161,7 +161,7 @@ class Shocker extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2116026368) && !this.cd._hasSetF(-2111832064, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+        if (this.cd.fastCheck.exists(-2116026368) && !this.cd._hasSetS(-2111832064, 0.1 + Math.random() * 0.1, false)) {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
         }
         if (!this.cd.fastCheck.exists(-2116026368) && !super.hasSkillCharging() && this.cd.fastCheck.exists(-2113929216)) {

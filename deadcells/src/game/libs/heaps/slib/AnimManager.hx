@@ -1081,14 +1081,7 @@ class SpriteLib {
         while (k.hasNext()) {
             var k1: String = k.next();
             var g: LibGroup = (k1 == null ? this.currentGroup : this.groups.get(k1));
-            var s: String = k1 + " (" + g.maxWid + "x" + g.maxHei + ")";
-            if (g.frames.length > 1) {
-                s += " " + g.frames.length + "f";
-            }
-            if (g.anim.length > 1) {
-                s += " animated(" + g.anim.length + "f)";
-            }
-            l.push(s);
+            l.push(k1 + " (" + g.maxWid + "x" + g.maxHei + ")" + (g.frames.length > 1 ? " " + g.frames.length + "f" : "") + (g.anim.length > 1 ? " animated(" + g.anim.length + "f)" : ""));
         }
         l.sort((a, b) -> Reflect.compare(a, b));
         return "| " + l.join("\n| ");

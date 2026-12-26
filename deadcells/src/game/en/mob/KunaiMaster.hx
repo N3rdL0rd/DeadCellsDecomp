@@ -1126,9 +1126,14 @@ class KunaiMaster extends en.Mob {
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(310637, 1.0, null);
         var bSpr: HSprite = b.spr;
-                bSpr.set(null, "kunai");
+        bSpr.set(null, "kunai");
         b.sprScaleX = b.sprScaleY = 2.0;
-        atk.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28169(__ClosureCtx_13317.Ctx(inf, atk, this), __lam0, __lam1);
+        atk.onHit = function(__lam0: Entity, __lam1: Entity): Void {
+            if (atk.isSuccess()) {
+                var f: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                __lam1.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(f)), null);
+            }
+        };
     }
 
     public override function behaviourAi(): Void {

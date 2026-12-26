@@ -257,18 +257,9 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
 
     public override function updateLightning(): Void {
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
-            var fx2: Fx = this._level.fx;
-            var var60: Float = this.cx + this.xr;
-            var var72: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var endX: Float = super.getEndX();
-            var endY: Float = super.getEndY();
-            var var79: Int = (this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor);
-            var var83: Int = (this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor);
-            fx2.lightningWall(var60 * 24.0, var72, endX, endY, 0.0, 0.0, var79, var83, true, true);
+            this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, super.getEndX(), super.getEndY(), 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, true);
             var var25: LevelMap = (this._level == null ? null : this._level.map);
-            var var91: Int = Std.int(super.getEndX() / 24.0);
-            var var95: Int = Std.int(super.getEndY() / 24.0);
-            if (var25.hasColl(var91, var95)) {
+            if (var25.hasColl(Std.int(super.getEndX() / 24.0), Std.int(super.getEndY() / 24.0))) {
                 this._level.fx.lightningWallEnd(super.getEndX(), super.getEndY(), super.getWallAng(), 7169732);
             }
         }

@@ -857,12 +857,9 @@ class Decoy extends en.Mob {
     public override function onTouch(e: Entity): Void {
         var var5: Float;
         var var28: Float;
-        var var34: Float;
-        var var47: Float;
         var var14: Bool;
         var var20: Bool;
         var var77: Bool;
-        var var79: Int;
         super.onTouch(e);
         if (Std.is(e, en.Mob) && super.isOpponent(e)) {
             if (e == null) {
@@ -871,9 +868,7 @@ class Decoy extends en.Mob {
                 if (e == null) {
                     var28 = 99999.0;
                 } else {
-                    var34 = this.cx + this.xr - (e.cx + e.xr);
-                    var47 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var28 = var34 * var34 + var47 * var47;
+                    var28 = (this.cx + this.xr - (e.cx + e.xr)) * (this.cx + this.xr - (e.cx + e.xr)) + (this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei)) * (this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei));
                 }
                 var5 = Math.sqrt(var28);
             }
@@ -896,12 +891,7 @@ class Decoy extends en.Mob {
             var77 = false;
         }
         if (var77) {
-            if (e == null) {
-                var79 = this.dir;
-            } else {
-                var79 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            e.bump(var79 * 0.1, 0.0, null);
+            e.bump((e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * 0.1, 0.0, null);
         }
     }
 

@@ -12306,31 +12306,20 @@ class LootGen {
         var var45: Int;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
             var var29: CustomGameData = (pr.Game.ME != null && pr.Game.ME.data.cgData != null ? pr.Game.ME.data.cgData : null);
-            if (!var29.chargedObjectDisabled) {
-                this._addToShop(shopItems, tool.InventItem.fromItem("FlaskRefill", null), null, null);
-                if (this.user != null && this.user.br_hasInfection()) {
-                    this._addToShop(shopItems, tool.InventItem.fromItem("InfectionRemedy", null), null, null);
-                }
-                this._addToShop(shopItems, this.pickHealing(0, 1, false), null, null);
-                i = 0;
-                var45 = Std.int(cast 3) - shopItems.length;
-                while (i < var45) {
-                    i++;
-                    this._addToShop(shopItems, this.pickHealing(1, 0, false), null, null);
-                }
+            if (var29.chargedObjectDisabled) {
+                return;
             }
-        } else {
-            this._addToShop(shopItems, tool.InventItem.fromItem("FlaskRefill", null), null, null);
-            if (this.user != null && this.user.br_hasInfection()) {
-                this._addToShop(shopItems, tool.InventItem.fromItem("InfectionRemedy", null), null, null);
-            }
-            this._addToShop(shopItems, this.pickHealing(0, 1, false), null, null);
-            i = 0;
-            var45 = Std.int(cast 3) - shopItems.length;
-            while (i < var45) {
-                i++;
-                this._addToShop(shopItems, this.pickHealing(1, 0, false), null, null);
-            }
+        }
+        this._addToShop(shopItems, tool.InventItem.fromItem("FlaskRefill", null), null, null);
+        if (this.user != null && this.user.br_hasInfection()) {
+            this._addToShop(shopItems, tool.InventItem.fromItem("InfectionRemedy", null), null, null);
+        }
+        this._addToShop(shopItems, this.pickHealing(0, 1, false), null, null);
+        i = 0;
+        var45 = Std.int(cast 3) - shopItems.length;
+        while (i < var45) {
+            i++;
+            this._addToShop(shopItems, this.pickHealing(1, 0, false), null, null);
         }
     }
 

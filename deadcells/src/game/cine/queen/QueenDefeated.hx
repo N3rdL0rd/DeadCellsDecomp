@@ -14,12 +14,18 @@ class QueenDefeated extends GameCinematic {
         super();
         this.hero = pr.Game.ME.hero;
         this.queen = queen;
-        var dialogEnd: String = (this.hero.hasSkin("king", null) ? GetText.inlineL113(Lang.t, "I wish things had turned out otherwise. Cursed be the Malaise! || Queen last words with king", null) : GetText.inlineL113(Lang.t, "I guess... the die is cast then... || Queen last words", null));
+        var hasKing: Bool = this.hero.hasSkin("king", null);
+        var dialogEnd: String;
+        if (hasKing) {
+            dialogEnd = GetText.inlineL113(Lang.t, "I wish things had turned out otherwise. Cursed be the Malaise! || Queen last words with king", null);
+        } else {
+            dialogEnd = GetText.inlineL113(Lang.t, "I guess... the die is cast then... || Queen last words", null);
+        }
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var var38: Int = queen.cx + 2 * queen.dir;
         var var41: Int = queen.cy + 1;
-        var validPos: Bool = !(curLevelMap.hasColl(var38, var41));
-        if (validPos) {
+        var validPos: Bool = curLevelMap.hasColl(var38, var41);
+        if (!validPos) {
             var var58: Int = (-queen.dir >= 0 ? 1 : -1);
             if (queen.onDirChange != null && queen.dir != var58) {
                 queen.onDirChange(var58);
@@ -36,8 +42,9 @@ class QueenDefeated extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null), 1600, null);
+        this.cm.__addParallel(function(): Void {
+            pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null);
+        }, 1600, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

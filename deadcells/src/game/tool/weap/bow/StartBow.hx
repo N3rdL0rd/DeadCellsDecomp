@@ -26,9 +26,7 @@ class StartBow extends tool.weap.BaseBow {
         b.shootFromWeapon(this);
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
-        var bSpr: HSprite = b.spr;
-        var var64: String = (super.isLastCycle() ? "markArrow" : "smallBolt");
-                bSpr.set(null, var64, 0);
+        b.spr.set(null, super.isLastCycle() ? "markArrow" : "smallBolt");
         var bSpr2: HSprite = b.spr;
         bSpr2.posChanged = true;
         bSpr2.scaleX *= 0.5;

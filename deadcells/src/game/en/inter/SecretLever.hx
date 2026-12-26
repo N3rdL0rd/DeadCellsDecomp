@@ -119,11 +119,13 @@ class SecretLever extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!outlineDummy2.pivot.isUndefined && !outlineDummy2.pivot.usingFactor) {
+            var pivot: SpritePivot = outlineDummy2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(outlineDummy2.pivot.coordX + realX2);
                 var15.y = -Std.int(outlineDummy2.pivot.coordY + realY2);
             } else {
-                if (!outlineDummy2.pivot.isUndefined && outlineDummy2.pivot.usingFactor) {
+                var pivot2: SpritePivot = outlineDummy2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * outlineDummy2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * outlineDummy2.pivot.centerFactorY + realY2);
                 }
@@ -132,11 +134,13 @@ class SecretLever extends en.Interactive {
             var rawTileWidth: Float = outlineDummy2.rawTile.width;
             var rawTileHeight: Float = outlineDummy2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!outlineDummy2.pivot.isUndefined && !outlineDummy2.pivot.usingFactor) {
+            var pivot3: SpritePivot = outlineDummy2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(outlineDummy2.pivot.coordX);
                 var15.y = -Std.int(outlineDummy2.pivot.coordY);
             } else {
-                if (!outlineDummy2.pivot.isUndefined && outlineDummy2.pivot.usingFactor) {
+                var pivot4: SpritePivot = outlineDummy2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * outlineDummy2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * outlineDummy2.pivot.centerFactorY);
                 }

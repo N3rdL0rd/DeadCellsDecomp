@@ -16,10 +16,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (!this.evolved && {
-            var gold: Float = this.owner._level.game.data.money;
-            cast(this.itemInf.props.bonus, Float) < gold;
-        }) {
+        if (!this.evolved && cast(this.itemInf.props.bonus, Float) < this.owner._level.game.data.money) {
             this.evolved = true;
             this.replaceItem();
             super.setCritFeedback(cast 99999);

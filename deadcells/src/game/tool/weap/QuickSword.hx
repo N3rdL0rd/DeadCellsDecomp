@@ -86,26 +86,7 @@ class QuickSword extends tool.Cooldown.Weapon {
         if (atk.isSuccess()) {
             this.chainHits++;
             var cd2: tool.Cooldown = this.cd;
-            var var55: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1270874112);
-            if (get2 == null || !(var55 < get2.frames)) {
-                if (var55 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var55;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1270874112, var55);
-                        cd2.fastCheck.set(1270874112, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1270874112, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
             if (this.chainHits > cast(this.itemInf.props.count, Int)) {
                 super.setCritFeedback(this.itemInf.props.duration);
             }

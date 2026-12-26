@@ -44,7 +44,7 @@ class FlyingSwordDoor extends Entity {
 
     public function openDoor(offset: Null<Float> = 148.8): Void {
         this.startingPosX = (this.cx + this.xr) * 24.0;
-        var var44: Float = this.cy + this.yr;
+        var var44: Float = (this.cy + this.yr) * 24.0;
         var spr2: HSprite = this.spr;
         var var16: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
@@ -56,11 +56,13 @@ class FlyingSwordDoor extends Entity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var16 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var16.x = -Std.int(spr2.pivot.coordX + realX2);
                 var16.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot2: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var16.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var16.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -69,11 +71,13 @@ class FlyingSwordDoor extends Entity {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var16 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var16.x = -Std.int(spr2.pivot.coordX);
                 var16.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var16.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var16.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -81,7 +85,7 @@ class FlyingSwordDoor extends Entity {
         }
         spr2.rawTile.dx = var16.x;
         spr2.rawTile.dy = var16.y;
-        this.startingPosY = var44 * 24.0 + spr2.rawTile.height * 0.5;
+        this.startingPosY = var44 + spr2.rawTile.height * 0.5;
         this.moveState = true;
         this.cachedPosition = (this.cx + this.xr) * 24.0;
         this.baseGround = (this.cy + this.yr) * 24.0;
@@ -90,22 +94,12 @@ class FlyingSwordDoor extends Entity {
             offset = -var136;
         }
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.cachedPosition; }, function(_setV: Dynamic): Void { this.cachedPosition = cast(_setV, Float); }, null, this.cachedPosition + cast(offset, Float), TType.TLinear, cast 3000);
         var tweenie: Tween = _tween;
         var targetAng: Float = (this.animDir == -1 ? -2.8 : 2.8);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
         var _tween1: Tween = tw3.create_(function(): Dynamic { return this.ang; }, function(_setV: Dynamic): Void { this.ang = cast(_setV, Float); }, null, targetAng, TType.TLinear, cast 3000);
-        _tween.onEnd = () -> this.moveState = false;
+        _tween.onEnd = () -> { this.moveState = false; return; };
     }
 
     public override function preUpdate(): Void {

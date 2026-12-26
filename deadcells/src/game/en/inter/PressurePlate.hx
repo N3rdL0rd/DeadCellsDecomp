@@ -297,14 +297,14 @@ class PressurePlate extends en.Interactive {
                 }
             }
             toggleAt = function(x: Int): Bool {
-        for (e in (cast all : Array<en.ltrap.TriggeredPF>)) {
-            if (e.cx == x) {
-                e.toggle();
-                return true;
-            }
-        }
-        return false;
-    };
+                for (e in all) {
+                    if (e.cx == x) {
+                        e.toggle();
+                        return true;
+                    }
+                }
+                return false;
+            };
             x = pe.cx + 1;
             while (toggleAt(x)) {
                 x++;
@@ -351,7 +351,15 @@ class PressurePlate extends en.Interactive {
                     all1.push(var34);
                 }
             }
-            toggleAt = (__lam0: Int) -> __anon_24341(all1, __lam0);
+            toggleAt = function(x: Int): Bool {
+                for (e in all1) {
+                    if (e.cx == x) {
+                        e.toggle(false);
+                        return true;
+                    }
+                }
+                return false;
+            };
             x = pe1.cx + 1;
             while (toggleAt(x)) {
                 x++;

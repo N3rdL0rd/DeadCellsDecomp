@@ -2129,8 +2129,97 @@ class Greenhouse extends DynamicBiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var rx: Float = 0.0;
         var ry: Float = 1.0;
-        var getRootName: ((String) -> String) = __anon_33037;
-        var loadFromFolder: ((String) -> RandDeck) = (function(__a0: String): RandDeck { return __anon_33038(groups, rx, ry, getRootName, this, __a0); });
+        var getRootName: ((String) -> String) = function(groupName: String): String {
+            if (groupName.indexOf("_alpha", null) == groupName.length - 6) {
+                return groupName.substring(0, groupName.length - 6);
+            }
+            if (groupName.indexOf("_BG", null) == groupName.length - 3) {
+                return groupName.substring(0, groupName.length - 3);
+            }
+            return groupName;
+        };
+        var loadFromFolder: ((String) -> RandDeck) = (function(path: String): RandDeck {
+            var ret: RandDeck = new RandDeck(this.rng.random);
+            var groupLoaded: Array<String> = ([] : Array<String>);
+            var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
+            while (k.hasNext()) {
+                var k1: String = k.next();
+                var indexOf2: Int;
+                indexOf2 = k1.indexOf(path, null);
+                var var21: Bool;
+                if (indexOf2 == 0) {
+                    var var16: String = getRootName(k1);
+                    k1 = var16;
+                    var21 = groupLoaded.indexOf(var16, null) == -1;
+                } else {
+                    var21 = false;
+                }
+                if (var21) {
+                    var maxFrames: Int = 0;
+                    if (groups.exists(k1)) {
+                        var framesLength4: Int;
+                        framesLength4 = (groups.get(k1) : LibGroup).frames.length;
+                        var var25: Int = (framesLength4 < maxFrames ? maxFrames : framesLength4);
+                        maxFrames = var25;
+                    }
+                    if (groups.exists(k1 + "_alpha")) {
+                        var framesLength5: Int;
+                        framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
+                        var var63: Int = (framesLength5 < maxFrames ? maxFrames : framesLength5);
+                        maxFrames = var63;
+                    }
+                    if (groups.exists(k1 + "_BG")) {
+                        var framesLength6: Int;
+                        framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
+                        var var75: Int = (framesLength6 < maxFrames ? maxFrames : framesLength6);
+                        maxFrames = var75;
+                    }
+                    for (i in 0...maxFrames) {
+                        var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; };
+                        d = { foreground: null, alpha: null, background: null };
+                        if (groups.exists(k1)) {
+                            var framesLength: Int;
+                            framesLength = (groups.get(k1) : LibGroup).frames.length;
+                            if (i < framesLength) {
+                                var var31: FrameData;
+                                var31 = (groups.get(k1) : LibGroup).frames[i];
+                                if (var31 != null) {
+                                    d.foreground = this.level.slib.getTile(k1, i, rx, ry, null);
+                                }
+                            }
+                        }
+                        if (groups.exists(k1 + "_alpha")) {
+                            var framesLength2: Int;
+                            framesLength2 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
+                            if (i < framesLength2) {
+                                var var111: FrameData;
+                                var111 = (groups.get(k1 + "_alpha") : LibGroup).frames[i];
+                                if (var111 != null) {
+                                    d.alpha = this.level.slib.getTile(k1 + "_alpha", i, rx, ry, null);
+                                }
+                            }
+                        }
+                        if (groups.exists(k1 + "_BG")) {
+                            var framesLength3: Int;
+                            framesLength3 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
+                            if (i < framesLength3) {
+                                var var140: FrameData;
+                                var140 = (groups.get(k1 + "_BG") : LibGroup).frames[i];
+                                if (var140 != null) {
+                                    d.background = this.level.slib.getTile(k1 + "_BG", i, rx, ry, null);
+                                }
+                            }
+                        }
+                        if (d.foreground == null && d.alpha == null && d.background == null) {
+                            continue;
+                        }
+                        ret.push(cast d);
+                    }
+                }
+            }
+            ret.shuffle();
+            return ret;
+        });
         var frequentRatio: Float = 0.5;
         var commonRatio: Float = 0.3;
         var rareRatio: Float = 0.2;
@@ -2145,15 +2234,13 @@ class Greenhouse extends DynamicBiomeDisp {
         var surfaceDeckItems: Array<RandDeck> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, surfaceFrequentDeck, surfaceCommonDeck];
         var surfaceDeckRatio: Array<Int> = [5, 3, 2, 5, 3];
         this.surfaceDeck = new RandList(null, cast null);
-        var surfaceDeckItemsLength: Int = surfaceDeckItems.length;
-        for (i in 0...surfaceDeckItemsLength) {
+        for (i in 0...surfaceDeckItems.length) {
             this.surfaceDeck.add(surfaceDeckItems[i], surfaceDeckRatio[i]);
         }
         var undergroundDeckItems: Array<RandDeck> = [globalFrequentDeck, globalCommonDeck, globalRareDeck, undergroundFrequentDeck, undergroundCommonDeck, undergroundRareDeck];
         var undergroundDeckRatio: Array<Int> = [5, 3, 2, 5, 3, 2];
         this.undergroundDeck = new RandList(null, cast null);
-        var undergroundDeckItemsLength: Int = undergroundDeckItems.length;
-        for (i in 0...undergroundDeckItemsLength) {
+        for (i in 0...undergroundDeckItems.length) {
             this.undergroundDeck.add(undergroundDeckItems[i], undergroundDeckRatio[i]);
         }
     }

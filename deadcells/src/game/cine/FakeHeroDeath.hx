@@ -806,40 +806,26 @@ class FakeHeroDeath extends GameCinematic {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
-        var var57: Int = this.hom.cx - 2;
-        var var60: Int = this.hom.cx + 3;
-        var cy: Int;
-        for (cx in var57...var60) {
-            cy = this.hom.cy - 1;
-            var var64: Int;
-            var64 = this.hom.cy + 1;
+        for (cx in this.hom.cx - 2...this.hom.cx + 3) {
+            var cy: Int = this.hom.cy - 1;
+            var var64: Int = this.hom.cy + 1;
             while (cy < var64) {
                 cy++;
-                var map2: LevelMap;
-                map2 = this.hom._level.map;
-                var homCy: Int;
-                homCy = this.hom.cy;
-                var wid2: Int;
-                wid2 = map2.wid;
-                var c: Int;
-                c = map2.collisions[cx + homCy * map2.wid];
-                c = c & -3;
-                c = c & -2;
-                c = c | 4;
-                var map3: LevelMap;
-                map3 = this.hom._level.map;
-                var collisions2: Array<Int>;
-                collisions2 = map3.collisions;
-                var homCy2: Int;
-                homCy2 = this.hom.cy;
-                var wid3: Int;
-                wid3 = map3.wid;
-                collisions2[cx + homCy2 * map3.wid] = c;
+                var map2: LevelMap = this.hom._level.map;
+                var homCy: Int = this.hom.cy;
+                var wid2: Int = map2.wid;
+                var c: Int = map2.collisions[cx + homCy * wid2];
+                c = c & -3 & -2 | 4;
+                var map3: LevelMap = this.hom._level.map;
+                var collisions2 = map3.collisions;
+                var homCy2: Int = this.hom.cy;
+                var wid3: Int = map3.wid;
+                collisions2[cx + homCy2 * wid3] = c;
             }
         }
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.hom.yr; }, function(_setV: Dynamic): Void { this.hom.yr = cast(_setV, Float); }, null, 1.0, cast 2000);
-        super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
+        super.repeat(function(r: Float) { this.hom.dx = this.hom.dir * 0.02; }, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         _tween = tw3.create_(function(): Dynamic { return this.hom.bodyScale; }, function(_setV: Dynamic): Void { this.hom.bodyScale = cast(_setV, Float); }, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {

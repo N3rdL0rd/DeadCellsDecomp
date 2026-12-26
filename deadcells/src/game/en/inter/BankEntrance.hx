@@ -374,11 +374,10 @@ class BankEntrance extends en.Interactive {
                 if (e == null) {
                     var39 = 99999.0;
                 } else {
-                    var var46: Float;
-                    var46 = this.cx + this.xr - (e.cx + e.xr);
-                    var var59: Float;
-                    var59 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var39 = var46 * var46 + var59 * var59;
+                    var k: Float = 0.020833333333333332;
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var dy: Float = this.cy + this.yr - k * this.hei - (e.cy + e.yr - k * e.hei);
+                    var39 = dx * dx + dy * dy;
                 }
                 var12 = Math.sqrt(var39);
             }
@@ -404,31 +403,19 @@ class BankEntrance extends en.Interactive {
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+            var cd1: tool.Cooldown = this.cd;
+            if (!cd1._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        var var239: Bool;
-        if (!this.cd.fastCheck.exists(855638016) && !this.isOpen) {
-            var239 = false;
-        } else {
-            var cd3: tool.Cooldown = this.cd;
-            var var210: Float = 0.06 * this.cd.baseFps;
-            var var214: Bool;
-            if (cd3.fastCheck.exists(910163968)) {
-                var214 = true;
-            } else {
-                cd3._setF(910163968, var210, false);
-                var214 = false;
-            }
-            var239 = !var214;
-        }
+        var var239: Bool = (this.cd.fastCheck.exists(855638016) || this.isOpen) && !this.cd._hasSetF(910163968, 0.06 * this.cd.baseFps, false);
         if (var239) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, 5014903);
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 16757319);
         }
         if (this.isOpen) {
-            this.godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
+            var g: libs.heaps.slib.HSpriteBE = this.godRays;
+            g.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (!this.isOpen && this.godRays.a > 0.0) {
                 var godRays2: HSpriteBE;

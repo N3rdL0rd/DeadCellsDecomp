@@ -105,13 +105,8 @@ class DeadCorpse extends en.deco.Pendulum {
             en.deco.DeadCorpse.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_flesh4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var var59: hxd.res.Sound = en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)];
-            var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var68: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            lAudio2.playEventAt(var59, var29, var68, null, null, null);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(832569344, 0.2 * this.cd.baseFps, false);
+            this._level.lAudio.playEventAt(en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+            this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
         }
     }
 

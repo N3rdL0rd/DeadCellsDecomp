@@ -282,7 +282,9 @@ class BgDoor extends en.inter.Exit {
             }
             var var24: String = tname + dest.id;
             tname = var24;
-            if (var24 == null || 0 < 0 || !this.slib.groups.exists(var24) || (this.slib.groups.get(var24) : LibGroup).frames.length <= 0) {
+            var slib2: SpriteLib = this.slib;
+            var zero: Int = 0;
+            if (!(var24 != null && zero >= 0 && slib2.groups.exists(var24) && (slib2.groups.get(var24) : LibGroup).frames.length > zero)) {
                 tname = "exitDoor";
             }
         } else {

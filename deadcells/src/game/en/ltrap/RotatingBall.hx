@@ -197,11 +197,11 @@ class RotatingBall extends en.LevelTrap {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var36 = new h2d.col.IPoint();
-            if (!ball2.pivot.isUndefined && !ball2.pivot.usingFactor) {
+            if (ball2.pivot.isUsingCoord()) {
                 var36.x = -Std.int(ball2.pivot.coordX + realX2);
                 var36.y = -Std.int(ball2.pivot.coordY + realY2);
             } else {
-                if (!ball2.pivot.isUndefined && ball2.pivot.usingFactor) {
+                if (ball2.pivot.isUsingFactor()) {
                     var36.x = -Std.int(realWid2 * ball2.pivot.centerFactorX + realX2);
                     var36.y = -Std.int(realHei2 * ball2.pivot.centerFactorY + realY2);
                 }
@@ -210,11 +210,11 @@ class RotatingBall extends en.LevelTrap {
             var rawTileWidth: Float = ball2.rawTile.width;
             var rawTileHeight: Float = ball2.rawTile.height;
             var36 = new h2d.col.IPoint();
-            if (!ball2.pivot.isUndefined && !ball2.pivot.usingFactor) {
+            if (ball2.pivot.isUsingCoord()) {
                 var36.x = -Std.int(ball2.pivot.coordX);
                 var36.y = -Std.int(ball2.pivot.coordY);
             } else {
-                if (!ball2.pivot.isUndefined && ball2.pivot.usingFactor) {
+                if (ball2.pivot.isUsingFactor()) {
                     var36.x = -Std.int(rawTileWidth * ball2.pivot.centerFactorX);
                     var36.y = -Std.int(rawTileHeight * ball2.pivot.centerFactorY);
                 }

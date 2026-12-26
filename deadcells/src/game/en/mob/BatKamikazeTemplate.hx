@@ -777,59 +777,53 @@ class BatKamikazeTemplate extends en.mob.Bat {
     }
 
     public override function wakeUp(): Void {
-        var var13: Float;
-        var var28: Float;
-        var var35: Float;
-        var var48: Float;
+    super.wakeUp();
+    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12619) : Array<en.mob.BatKamikazeTemplate>)) {
         var var21: Bool;
-        var eCd: tool.Cooldown;
-        var var65: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        super.wakeUp();
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12619) : Array<en.mob.BatKamikazeTemplate>)) {
-            if (e != this && !e.awake) {
-                if (e == null) {
-                    var13 = 99999.0;
-                } else {
-                    if (e == null) {
-                        var28 = 99999.0;
-                    } else {
-                        var35 = this.cx + this.xr - (e.cx + e.xr);
-                        var48 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        var28 = var35 * var35 + var48 * var48;
-                    }
-                    var13 = Math.sqrt(var28);
-                }
-                var21 = var13 <= 4.0;
+        if (e != this && !e.awake) {
+            var var13: Float;
+            if (e == null) {
+                var13 = 99999.0;
             } else {
-                var21 = false;
-            }
-            if (var21) {
-                eCd = e.cd;
-                var65 = Math.ffloor((0.7 + Math.random() * 0.20000000000000007) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(2126512128);
-                if (get2 != null && var65 < get2.frames && false) {
-                    continue;
-                }
-                if (var65 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
+                var var28: Float;
+                if (e == null) {
+                    var28 = 99999.0;
                 } else {
-                    if (get2 != null) {
-                        get2.frames = var65;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(2126512128, var65);
-                        eCd.fastCheck.set(2126512128, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
+                    var var35: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var var48: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var28 = var35 * var35 + var48 * var48;
+                }
+                var13 = Math.sqrt(var28);
+            }
+            var21 = var13 <= 4.0;
+        } else {
+            var21 = false;
+        }
+        if (var21) {
+            var eCd: tool.Cooldown = e.cd;
+            var var65: Float = Math.ffloor((0.7 + Math.random() * 0.20000000000000007) * eCd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(2126512128);
+            if (get2 != null && var65 < get2.frames && false) {
+                continue;
+            }
+            if (var65 <= 0.0 && get2 != null) {
+                if (get2 != null) {
+                    eCd.cdList.remove(get2);
+                    get2.frames = 0.0;
+                    eCd.fastCheck.remove(get2.k);
+                }
+            } else {
+                if (get2 != null) {
+                    get2.frames = var65;
+                } else {
+                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2126512128, var65);
+                    eCd.fastCheck.set(2126512128, cdInst);
+                    eCd.cdList.push(cdInst);
                 }
             }
         }
     }
+}
 
     public override function behaviourAi(): Void {
         this.offAng += 0.25 * this.offAngDir;

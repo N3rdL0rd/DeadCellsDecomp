@@ -718,47 +718,31 @@ class DeathMage extends en.Mob {
         }
         var bookLib: SpriteLib = this.book.lib;
         var sprGroupName: String = this.spr.groupName;
-        if (sprGroupName != null && this.spr.frame >= 0 && bookLib.groups.exists(sprGroupName) && this.spr.frame < (bookLib.groups.get(sprGroupName) : LibGroup).frames.length) {
-            var book2: HSprite = this.book;
-            var sprGroupName2: String = this.spr.groupName;
-            var sprFrame: Int = this.spr.frame;
-                        book2.set(null, sprGroupName2, sprFrame);
+        var sprFrame: Int = this.spr.frame;
+        if (sprGroupName != null && sprFrame >= 0 && bookLib.groups.exists(sprGroupName) && sprFrame < (bookLib.groups.get(sprGroupName) : LibGroup).frames.length) {
+            this.book.set(null, this.spr.groupName, this.spr.frame);
         } else {
             ui.Console.ME.logError('DeathMage book has no frame ${this.spr.groupName}#${this.spr.frame}');
         }
         var book3: HSprite = this.book;
         var x2: Float = book3.x;
-        var var279: Float;
-        if (this.cd.fastCheck.exists(-2136997888)) {
-            var279 = this.book.x;
-        } else {
-            var var282: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var279 = var282 + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
-        }
+        var targetX: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.x : (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
         book3.posChanged = true;
-        var var302: Float = (var279 - this.book.x) * 0.07;
-        book3.x = x2 + var302;
+        book3.x = x2 + (targetX - this.book.x) * 0.07;
         var book4: HSprite = this.book;
         var y2: Float = book4.y;
-        var var311: Float;
-        if (this.cd.fastCheck.exists(-2136997888)) {
-            var311 = this.book.y;
-        } else {
-            var var314: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var311 = var314 + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
-        }
+        var targetY: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.y : (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
         book4.posChanged = true;
-        var var336: Float = (var311 - this.book.y) * 0.07;
-        book4.y = y2 + var336;
+        book4.y = y2 + (targetY - this.book.y) * 0.07;
         if (this.cd.fastCheck.exists(-2141192192)) {
             var book5: HSprite = this.book;
-            var var353: Float = book5.x + Math.random() * (Std.random(2) * 2 - 1);
+            var nx: Float = book5.x + Math.random() * (Std.random(2) * 2 - 1);
             book5.posChanged = true;
-            book5.x = var353;
+            book5.x = nx;
             var book6: HSprite = this.book;
-            var var368: Float = book6.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
+            var ny: Float = book6.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             book6.posChanged = true;
-            book6.y = var368;
+            book6.y = ny;
         }
         var book7: HSprite = this.book;
         book7.posChanged = true;

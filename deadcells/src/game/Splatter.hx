@@ -50,15 +50,9 @@ class Splatter {
             var e: Splatter;
             e = Splatter.create(lvl, "bloodDirectional", x + Math.cos(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 5.0 * (Std.random(2) * 2 - 1), null);
             if (e != null) {
-                var eSpr: HSpriteBE;
-                eSpr = e.spr;
-                eSpr.scaleX *= (0.9 + Math.random() * 0.09999999999999998) * (0.9 + 0.1 * (1.0 - i / n));
-                var eSpr2: HSpriteBE;
-                eSpr2 = e.spr;
-                eSpr2.scaleY *= (0.6 + Math.random() * 0.30000000000000004) * (0.8 + 0.2 * (1.0 - i / n));
-                var eSpr3: HSpriteBE;
-                eSpr3 = e.spr;
-                eSpr3.a *= 0.7 + 0.3 * (1.0 - i / n);
+                e.spr.scaleX *= (0.9 + Math.random() * 0.09999999999999998) * (0.9 + 0.1 * (1.0 - i / n));
+                e.spr.scaleY *= (0.6 + Math.random() * 0.30000000000000004) * (0.8 + 0.2 * (1.0 - i / n));
+                e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
                 var var181: Float;
                 var181 = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
                 e.spr.rotation = a + var181;
@@ -69,42 +63,9 @@ class Splatter {
                     eCd = e.cd;
                     var var202: Float;
                     var202 = var199 * e.cd.baseFps;
-                    var var36: (Void -> Void);
-                    var36 = () -> e.spr.visible = true;
-                    var var207: Float;
-                    var207 = Math.ffloor(var202 * 1000.0) / 1000.0;
-                    var var37: CdInst;
-                    var37 = eCd._getCdObject(8388608);
-                    if (var37 != null && var207 < var37.frames && false) {
-                    } else {
-                        if (var207 <= 0.0) {
-                            if (var37 != null) {
-                                eCd.cdList.remove(var37);
-                                var37.frames = 0.0;
-                                var37.cb = null;
-                                eCd.fastCheck.remove(var37.k);
-                            }
-                        } else {
-                            eCd.fastCheck.set(8388608, true);
-                            if (var37 != null) {
-                                var37.frames = var207;
-                            } else {
-                                eCd.cdList.push(new CdInst(8388608, var207));
-                            }
-                        }
-                        if (var36 != null) {
-                            if (var207 <= 0.0) {
-                                e.spr.visible = true;
-                            } else {
-                                var var227: CdInst;
-                                var227 = eCd._getCdObject(8388608);
-                                if (var227 == null) {
-                                    throw 'cannot bind onComplete(${8388608}): cooldown ${8388608} isn\'t running';
-                                }
-                                var227.cb = var36;
-                            }
-                        }
-                    }
+                    eCd._setCd(8388608, var202, false, function(): Void {
+                        e.spr.visible = true;
+                    });
                     e.spr.visible = false;
                 }
             }
@@ -422,19 +383,15 @@ class Splatter {
         }
         var s: Splatter = Splatter.create(e._level, "bloodSplatter", x, y, null);
         if (s != null) {
-            var var67: Float = Math.random() * 6.28;
-            s.spr.rotation = var67;
+            s.spr.rotation = Math.random() * 6.28;
             var sSpr: HSpriteBE = s.spr;
-            var var72: Float = Math.random() * 0.19999999999999996;
-            sSpr.scaleX = sSpr.scaleY = 0.8 + var72;
+            sSpr.scaleX = sSpr.scaleY = 0.8 + Math.random() * 0.19999999999999996;
         }
         s = Splatter.create(e._level, "bloodDots", x, y, null);
         if (s != null) {
-            var var79: Float = Math.random() * 6.28;
-            s.spr.rotation = var79;
+            s.spr.rotation = Math.random() * 6.28;
             var sSpr2: HSpriteBE = s.spr;
-            var var85: Float = Math.random() * 0.3999999999999999;
-            sSpr2.scaleX = sSpr2.scaleY = 0.8 + var85;
+            sSpr2.scaleX = sSpr2.scaleY = 0.8 + Math.random() * 0.3999999999999999;
             var var91: Float = 0.2 + Math.random() * 0.09999999999999998;
             if (!(var91 < 0.0)) {
                 var sCd: Cooldown;
@@ -442,7 +399,9 @@ class Splatter {
                 var var94: Float;
                 var94 = var91 * s.cd.baseFps;
                 var var25: (Void -> Void);
-                var25 = () -> s.spr.visible = true;
+                var25 = function(): Void {
+                    s.spr.visible = true;
+                };
                 var var98: Float;
                 var98 = Math.ffloor(var94 * 1000.0) / 1000.0;
                 var var27: CdInst;

@@ -259,9 +259,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.requireRelease = true;
         this.owner.unlockControls();
         var owner2: Entity = this.owner;
-        var owner3: en.Hero = this.owner;
-        var var26: Int = (owner2 == null ? source.dir : ((owner2.cx + owner2.xr) * 24.0 < (source.cx + source.xr) * 24.0 ? -1 : 1));
-        owner3.recoil(var26 * 7);
+        this.owner.recoil(((owner2 == null ? source.dir : ((source.cx + source.xr) * 24.0 > (owner2.cx + owner2.xr) * 24.0 ? -1 : 1))) * 7);
         this.onShieldBlock(null, true);
     }
 

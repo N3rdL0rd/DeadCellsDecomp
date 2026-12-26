@@ -138,20 +138,13 @@ class TickPriest extends en.inter.Npc {
                     cd3 = this.cd;
                     var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
-                    var var20: Float;
-                    if (get2 == null) {
-                        var20 = 0.0;
-                    } else {
-                        var20 = get2.frames;
-                    }
-                    cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
             }
         } else {
-            var random2: Int = Std.random(4);
-            var var67: String = switch (random2) {
+            var var67: String = switch (Std.random(4)) {
                 case 0: GetText.inlineL113(Lang.t, "Repentez-vous...", null);
                 case 1: GetText.inlineL113(Lang.t, "Elle vous voit, et elle sourit !", null);
                 case 2: GetText.inlineL113(Lang.t, "Approchez, mon enfant.", null);
@@ -167,13 +160,7 @@ class TickPriest extends en.inter.Npc {
                     cd5 = this.cd;
                     var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
-                    var var98: Float;
-                    if (get4 == null) {
-                        var98 = 0.0;
-                    } else {
-                        var98 = get4.frames;
-                    }
-                    cd4._setF(226492416, var98 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }

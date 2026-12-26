@@ -87,13 +87,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
         var e: Entity = th.getBest();
         if (e != null) {
             var owner3: en.Hero = this.owner;
-            var var87: Float;
-            if (e == null) {
-                var87 = 0.0;
-            } else {
-                var87 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
-            }
-            ang = var87;
+            ang = e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0);
         } else {
             ang = super.getBowTargetAng(cast 11, 0.4, null);
         }
@@ -101,8 +95,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
             ang = this.recentAng + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
         if (e != null) {
-            var ownerCd: tool.Cooldown = this.owner.cd;
-            ownerCd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
+            this.owner.cd._setF(1444937728, 0.5 * this.owner.cd.baseFps, false);
         }
         this.recentAng = ang;
         var item4: tool.InventItem = this.item;
@@ -152,8 +145,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
         }
         b.removeAllLights(true);
         b.createLight(glowColor2, 1.2 * cast(var207, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-        var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
-        b.sprScaleX = b.sprScaleY = cast(propsScale, Float);
+        b.sprScaleX = b.sprScaleY = cast(super.get_curSkillInf().props.scale, Float);
         this.owner._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
         FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().glowColor, Int), 48.0, 0.8, null, null);

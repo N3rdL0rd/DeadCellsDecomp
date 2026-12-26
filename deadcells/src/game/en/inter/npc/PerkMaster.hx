@@ -492,14 +492,9 @@ class PerkMaster extends en.inter.Npc {
         if (var36 == 0) {
             var10 = null;
         } else {
-            var10 = new haxe.ds.StringMap<Dynamic>();
-            while (true) {
-                var43--;
-                if (var43 <= 0) {
-                    break;
-                }
-                var var49: Int;
-                var49 = __ctx.input.get(__ctx.inPos++);
+            var var44: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
+            while (--var43 > 0) {
+                var var49: Int = __ctx.input.get(__ctx.inPos++);
                 if (var49 == 128) {
                     var49 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -508,15 +503,15 @@ class PerkMaster extends en.inter.Npc {
                 if (var49 == 0) {
                     k0 = null;
                 } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var49 - 1, null);
-                    __ctx.inPos += var49 - 1;
+                    var49--;
+                    k0 = __ctx.input.getString(__ctx.inPos, var49, null);
+                    __ctx.inPos += var49;
                 }
-                var get2: Int;
-                get2 = __ctx.input.get(__ctx.inPos++);
-                var v0: Bool;
-                v0 = get2 != 0;
-                var10.set(k0, v0);
+                var var70: Int = __ctx.input.get(__ctx.inPos++);
+                var var10a: Bool = var70 != 0;
+                var44.set(k0, var10a);
             }
+            var10 = var44;
         }
         this.perkAllowBypass = var10;
         var var72: Int = __ctx.input.get(__ctx.inPos++);

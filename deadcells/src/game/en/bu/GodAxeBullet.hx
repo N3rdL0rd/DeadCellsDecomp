@@ -51,15 +51,13 @@ class GodAxeBullet extends en.Bullet {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.sprScaleX = this.sprScaleY = 1.0;
-        var spr2: HSprite = this.spr;
-                spr2.set(null, "godAxe");
+        this.spr.set(null, "godAxe");
         this.rot = this.spr.rotation;
         super.setGlowColor(this.glowColIn, this.glowColOut, null, null);
         var var123: Array<HSprite> = ([] : Array<HSprite>);
         var123[1] = cast null;
         this.retinas = var123;
-        var retinasLength: Int = this.retinas.length;
-        for (i in 0...retinasLength) {
+        for (i in 0...this.retinas.length) {
             var var129: Null<Int>;
             var129 = 0;
             var var131: Null<Float>;
@@ -75,10 +73,12 @@ class GodAxeBullet extends en.Bullet {
             if (var129 == null) {
                 var129 = 0;
             }
+            var parent: Dynamic = null;
+            var smooth: Null<Bool> = null;
             var e: HSprite;
             e = new HSprite(Assets.gameElements, "godAxeBlur", var129);
-            if (null != null) {
-                null.addChild(e);
+            if (parent != null) {
+                parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -86,8 +86,8 @@ class GodAxeBullet extends en.Bullet {
             ePivot.centerFactorY = cast(var133, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (smooth != null) {
+                e.smooth = smooth;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
             this.retinas[i] = e;

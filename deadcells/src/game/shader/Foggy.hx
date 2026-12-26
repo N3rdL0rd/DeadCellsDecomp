@@ -45,7 +45,7 @@ class Foggy extends hxsl.Shader {
         this.constBits = 0;
         var v: Int = this.mode__;
         if (v >>> 8 != 0) {
-            throw 'mode is out of range $v>${255}';
+            throw '${"mode"} is out of range $v>${255}';
         }
         this.constBits = this.constBits | v;
         super.updateConstantsFinal(globals);

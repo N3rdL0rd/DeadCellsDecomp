@@ -57,6 +57,7 @@ class Shooter extends en.LevelTrap {
         }
         this.sk.startCooldown(null);
         var var16: Array<Float> = [15.0];
+        var rand: libs.Rand = null;
         var var76: Float;
         if (var16.length == 1) {
             if (Cdb.NO_RANDOM) {
@@ -65,12 +66,12 @@ class Shooter extends en.LevelTrap {
                 var var79: Float;
                 var79 = var16[0];
                 var var85: Float;
-                if (null == null) {
+                if (rand == null) {
                     var85 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
                     var var90: Float;
-                    var90 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var90;
+                    var90 = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = var90;
                     var85 = 0.9 + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
                 var var102: Float;
@@ -79,16 +80,18 @@ class Shooter extends en.LevelTrap {
                 var76 = var116;
             }
         } else {
-            if (null == null) {
+            if (rand == null) {
                 var var119: Float;
                 var119 = var16[0];
-                var76 = var119 + Math.random() * (var16[1] - var119);
+                var var120: Float;
+                var120 = var16[1];
+                var76 = var119 + Math.random() * (var120 - var119);
             } else {
                 var var135: Float;
                 var135 = var16[0];
                 var var143: Float;
-                var143 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var143;
+                var143 = (rand.seed * 16807.0) % 2147483647.0;
+                rand.seed = var143;
                 var76 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var135);
             }
         }

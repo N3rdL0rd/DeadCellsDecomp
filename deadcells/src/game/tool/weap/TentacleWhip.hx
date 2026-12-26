@@ -359,7 +359,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         sprPivot.centerFactorY = cast(yr, Float);
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
-        this.spr.onAnimManAlloc = (a) -> a.genSpeed = 0.5;
+        this.spr.onAnimManAlloc = function(a) { a.genSpeed = 0.5; };
         var spr3: HSprite = this.spr;
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
@@ -368,7 +368,16 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         spr3.posChanged = true;
         spr3.y = (owner2.cy + owner2.yr) * 24.0;
         if (this.spr.lib.pages.length > 1 && nrmShader != null) {
-            this.spr.onFrameChange = () -> __anon_36278(__ClosureCtx_23181.Ctx(nrmShader, this));
+            this.spr.onFrameChange = () -> {
+                if (this.spr != null && nrmShader != null) {
+                    var spr2: HSprite = this.spr;
+                    if (spr2.frameData != null) {
+                        var curPage: Int = this.spr.frameData.page;
+                        var normalMapFromSprite: h3d.mat.Texture = this.spr.lib.getNormalMapFromSprite(this.spr);
+                        nrmShader.texture__ = normalMapFromSprite;
+                    }
+                }
+            };
             this.spr.onFrameChange();
         }
     }

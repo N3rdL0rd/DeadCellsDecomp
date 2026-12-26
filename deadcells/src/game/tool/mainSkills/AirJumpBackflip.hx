@@ -222,19 +222,15 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         super.onStart();
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = -this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1226833920, 0.6 * this.cd.baseFps, false);
+        this.cd._setF(1226833920, 0.6 * this.cd.baseFps, false);
         this.hero.tempFrict = 1.0;
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._setF(1231028224, 0.6 * this.hero.cd.baseFps, false);
-        var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._setF(1233125376, 0.6 * this.hero.cd.baseFps, false);
+        this.hero.cd._setF(1231028224, 0.6 * this.hero.cd.baseFps, false);
+        this.hero.cd._setF(1233125376, 0.6 * this.hero.cd.baseFps, false);
         this.hero.spr.get_anim().play("richterMode_backflip", null, null);
         this.hero.ignoreGround = null;
         var hero3: en.Hero = this.hero;
         this.hero.fallStartY = (hero3.cy + hero3.yr) * 24.0;
-        var heroBdy: Float = this.hero.bdy;
-        if (heroBdy < 0.0) {
+        if (this.hero.bdy < 0.0) {
             this.hero.bdy = 0.0;
         }
         if (this.hero.affects[4].length > 0) {
@@ -244,15 +240,16 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         var hero2: en.Hero = this.hero;
         var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", (hero4.cx + hero4.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 1, 0.5, cast 1, true);
         if (super.get_airJumps() >= 2) {
-            var var199: Float = 16777215 >>> 16;
-            var var205: Float = var199 + ((65535 >>> 16) - var199) * 1.0;
-            p.r = Std.int((var205 > 0.0 ? var205 + 0.5 : (var205 < 0.0 ? var205 - 0.5 : 0.0))) / 255.0;
-            var var219: Float = 16777215 >>> 8 & 255;
-            var var227: Float = var219 + ((65535 >>> 8 & 255) - var219) * 1.0;
-            p.g = Std.int((var227 > 0.0 ? var227 + 0.5 : (var227 < 0.0 ? var227 - 0.5 : 0.0))) / 255.0;
-            var var239: Float = 16777215 & 255;
-            var var245: Float = var239 + ((65535 & 255) - var239) * 1.0;
-            p.b = Std.int((var245 > 0.0 ? var245 + 0.5 : (var245 < 0.0 ? var245 - 0.5 : 0.0))) / 255.0;
+            var ratio: Float = 1.0;
+            var var6: Float = (16777215 >>> 16 : UInt);
+            var var8: Float = var6 + (((65535 >>> 16 : UInt) : Float) - var6) * ratio;
+            p.r = Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) / 255.0;
+            var var33: Float = (16777215 >>> 8 & 255 : UInt);
+            var var40: Float = var33 + (((65535 >>> 8 & 255 : UInt) : Float) - var33) * ratio;
+            p.g = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
+            var var52: Float = (16777215 & 255 : UInt);
+            var var57: Float = var52 + (((65535 & 255 : UInt) : Float) - var52) * ratio;
+            p.b = Std.int((var57 > 0.0 ? var57 + 0.5 : (var57 < 0.0 ? var57 - 0.5 : 0.0))) / 255.0;
         }
         p.a = 0.4;
         var pT: h2d.Tile = p.t;

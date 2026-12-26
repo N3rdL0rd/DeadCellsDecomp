@@ -554,47 +554,28 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function enableOutline(): Void {
         super.enableOutline();
-        var curPage: Int;
-        var curTex: h3d.mat.Texture;
         if (this.eyeSocketSpr != null) {
-            if (this.eyeSocketSpr.frameData != null) {
-                curPage = this.eyeSocketSpr.frameData.page;
-            } else {
-                curPage = 0;
-            }
-            curTex = this.eyeSocketSpr.lib.pages[curPage].innerTex;
+            var curPage: Int = (this.eyeSocketSpr.frameData != null ? this.eyeSocketSpr.frameData.page : 0);
+            var curTex: h3d.mat.Texture = this.eyeSocketSpr.lib.pages[curPage].innerTex;
             var outline: Outline = new Outline(curTex, this.outlineColor);
             (cast this.eyeSocketSpr.addShader(outline) : Outline);
         }
-        var outline1: Outline;
         if (this.blinkSocketSpr != null) {
-            if (this.blinkSocketSpr.frameData != null) {
-                curPage = this.blinkSocketSpr.frameData.page;
-            } else {
-                curPage = 0;
-            }
-            curTex = this.blinkSocketSpr.lib.pages[curPage].innerTex;
-            outline1 = new Outline(curTex, this.outlineColor);
+            var curPage: Int = (this.blinkSocketSpr.frameData != null ? this.blinkSocketSpr.frameData.page : 0);
+            var curTex: h3d.mat.Texture = this.blinkSocketSpr.lib.pages[curPage].innerTex;
+            var outline1: Outline = new Outline(curTex, this.outlineColor);
             (cast this.blinkSocketSpr.addShader(outline1) : Outline);
         }
         if (this.hitSocketSpr != null) {
-            if (this.hitSocketSpr.frameData != null) {
-                curPage = this.hitSocketSpr.frameData.page;
-            } else {
-                curPage = 0;
-            }
-            curTex = this.hitSocketSpr.lib.pages[curPage].innerTex;
-            outline1 = new Outline(curTex, this.outlineColor);
+            var curPage: Int = (this.hitSocketSpr.frameData != null ? this.hitSocketSpr.frameData.page : 0);
+            var curTex: h3d.mat.Texture = this.hitSocketSpr.lib.pages[curPage].innerTex;
+            var outline1: Outline = new Outline(curTex, this.outlineColor);
             (cast this.hitSocketSpr.addShader(outline1) : Outline);
         }
         if (this.backSpr != null) {
-            if (this.backSpr.frameData != null) {
-                curPage = this.backSpr.frameData.page;
-            } else {
-                curPage = 0;
-            }
-            curTex = this.backSpr.lib.pages[curPage].innerTex;
-            outline1 = new Outline(curTex, this.outlineColor);
+            var curPage: Int = (this.backSpr.frameData != null ? this.backSpr.frameData.page : 0);
+            var curTex: h3d.mat.Texture = this.backSpr.lib.pages[curPage].innerTex;
+            var outline1: Outline = new Outline(curTex, this.outlineColor);
             (cast this.backSpr.addShader(outline1) : Outline);
         }
     }
@@ -1312,68 +1293,33 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1803550720, 2.0 * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.load(this.changePosInf.sfxRelease).toSound(), null, null, null);
-        var delayer2: Delayer = this.delayer;
-        var var26: (Void -> Tween) = function(): Tween {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.sprOffsetY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 410.0, TType.TElasticEnd, 400.0);
-        return _tween;
-    };
-        var var27: (Void -> Void);
-        var27 = var26;
-        delayer2.addS(null, var27, 0.1);
-        this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.2);
-        var blinkT: Float = 0.7;
-        var delayer3: Delayer = this.delayer;
-        var var28: (Void -> Bool) = function(): Bool {
-        var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
-        arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = false;
-        this.eyeSocketSpr.set_visible(false);
-        return this.blinkSocketSpr.set_visible(true);
-    };
-        var var61: (Void -> Void);
-        var61 = var28;
-        delayer3.addS(null, var61, blinkT);
-        var delayer4: Delayer = this.delayer;
-        var var64: (Void -> Bool) = function(): Bool {
-        this.hitSocketSpr.set_visible(false);
-        this.blinkSocketSpr.set_visible(false);
-        var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
-        arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = true;
-        return this.eyeSocketSpr.set_visible(true);
-    };
-        var var65: (Void -> Void);
-        var65 = var64;
-        delayer4.addS(null, var65, blinkT + 0.1);
+        this.delayer.addS(null, function(): Tween {
+            return this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 410.0, TType.TElasticEnd, 400.0);
+        }, 0.1);
         this.delayer.addS(null, function() {
-        var var4: (Void -> Float);
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.sprOffsetY;
-        if (var3 == null) {
-            var4 = null;
-        } else {
-            var4 = () -> cast(var3(), Float);
-        }
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, null, 610.0, TType.TElasticStart, 500.0);
-        this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
-    }, 1.3);
-        var delayer5: Delayer = this.delayer;
-        var var29: (Void -> Event) = () -> this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
-        var var74: (Void -> Void);
-        var74 = var29;
-        delayer5.addS(null, var74, 1.5);
+            this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
+        }, 0.2);
+        var blinkT: Float = 0.7;
+        this.delayer.addS(null, function(): Bool {
+            var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
+            arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = false;
+            this.eyeSocketSpr.set_visible(false);
+            return this.blinkSocketSpr.set_visible(true);
+        }, blinkT);
+        this.delayer.addS(null, function(): Bool {
+            this.hitSocketSpr.set_visible(false);
+            this.blinkSocketSpr.set_visible(false);
+            var arg0SocketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
+            arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = true;
+            return this.eyeSocketSpr.set_visible(true);
+        }, blinkT + 0.1);
+        this.delayer.addS(null, function() {
+            this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 610.0, TType.TElasticStart, 500.0);
+            this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
+        }, 1.3);
+        this.delayer.addS(null, function(): Event {
+            return this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
+        }, 1.5);
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
@@ -5998,7 +5944,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var temp: Array<Float> = var3;
         var delays: Array<Float> = ([] : Array<Float>);
         while (temp.length > 0) {
-            delays.push(cast(this.rseed.arraySplice((cast temp : Array<Dynamic>)), Float));
+            delays.push(cast (this.rseed.arraySplice((cast temp : Array<Dynamic>)) : Null<Float>));
         }
         this.initFury(duration, delays);
     }

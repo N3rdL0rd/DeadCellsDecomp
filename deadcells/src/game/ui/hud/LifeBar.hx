@@ -1062,22 +1062,6 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
 
     public function postUpdate(): Void {
         var var11: Bool;
-        var tw2: Tweenie;
-        var var26: (Void -> Dynamic);
-        var var27: (Void -> Float);
-        var var28: ((Dynamic) -> Void);
-        var var29: ((Float) -> Void);
-        var _tween: Tween;
-        var tw3: Tweenie;
-        var var85: (Void -> Dynamic);
-        var var86: (Void -> Float);
-        var var87: ((Dynamic) -> Void);
-        var var88: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var100: (Void -> Dynamic);
-        var var101: (Void -> Float);
-        var var102: ((Dynamic) -> Void);
-        var var103: ((Float) -> Void);
         if (this.lowLife) {
             var cd2: Cooldown = HUD.ME.cd;
             var var41: Float = 0.5 * HUD.ME.cd.baseFps;
@@ -1088,36 +1072,9 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 var11 = false;
             }
             if (!var11) {
-                tw2 = HUD.ME.tw;
-                var26 = () -> this.beFull.a;
-                if (var26 == null) {
-                    var27 = null;
-                } else {
-                    var27 = () -> cast(var26(), Float);
-                }
-                var28 = (_setV) -> this.beFull.a = cast(_setV, Float);
-                var29 = var28;
-                _tween = Tweenie.inlineL357(tw2, var27, var29, cast 1, 0.0, 500.0);
-                tw3 = HUD.ME.tw;
-                var85 = () -> this.beLeft.a;
-                if (var85 == null) {
-                    var86 = null;
-                } else {
-                    var86 = () -> cast(var85(), Float);
-                }
-                var87 = (_setV) -> this.beLeft.a = cast(_setV, Float);
-                var88 = var87;
-                _tween = Tweenie.inlineL357(tw3, var86, var88, cast 1, 0.0, 500.0);
-                tw4 = HUD.ME.tw;
-                var100 = () -> this.beRight.a;
-                if (var100 == null) {
-                    var101 = null;
-                } else {
-                    var101 = () -> cast(var100(), Float);
-                }
-                var102 = (_setV) -> this.beRight.a = cast(_setV, Float);
-                var103 = var102;
-                _tween = Tweenie.inlineL357(tw4, var101, var103, cast 1, 0.0, 500.0);
+                var _tween: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beFull.a; }, function(_setV: Dynamic): Void { this.beFull.a = cast(_setV, Float); }, 1, 0.0, 500.0);
+                var _tween2: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beLeft.a; }, function(_setV: Dynamic): Void { this.beLeft.a = cast(_setV, Float); }, 1, 0.0, 500.0);
+                var _tween3: Tween = Tweenie.inlineL357(HUD.ME.tw, function(): Dynamic { return this.beRight.a; }, function(_setV: Dynamic): Void { this.beRight.a = cast(_setV, Float); }, 1, 0.0, 500.0);
             }
         } else {
             this.beLeft.a = this.beRight.a = this.beFull.a = 1.0;

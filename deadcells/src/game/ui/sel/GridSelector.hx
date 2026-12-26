@@ -242,13 +242,23 @@ class GridSelector extends Process {
         this.hei = cy + 1;
         var f = new h2d.Flow(this.wrapperItem);
         var isLocked = this.isEntryLocked(i);
-        var bmp = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
+        var bmp: h2d.Object<Dynamic> = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
         this.entries.push(entry);
-        f.onBeforeReflow = () -> __anon_37848(__ClosureCtx_24652.Ctx(bmp, this));
+        f.onBeforeReflow = function() {
+            var pixelScale: Float = this.get_pixelScale();
+            bmp.posChanged = true;
+            bmp.scaleX = pixelScale;
+            bmp.posChanged = true;
+            bmp.scaleY = pixelScale;
+        };
         var inter: h2d.Interactive = new h2d.Interactive(this.get_entryWid(), this.get_entryHei(), bmp, null);
-        inter.onMove = (__lam0: hxd.Event) -> __anon_37849(__ClosureCtx_24654.Ctx(entry, this), __lam0);
-        inter.onClick = (e) -> this.onValidate();
+        inter.onMove = function(__lam0: hxd.Event) {
+            this.selectEntry(entry, false);
+        };
+        inter.onClick = function(e: hxd.Event) {
+            this.onValidate();
+        };
         return entry;
     }
 

@@ -1060,18 +1060,15 @@ class HUD extends Process {
             if (k == null) {
                 var13 = null;
             } else {
-                var assetsUi: SpriteLib;
-                assetsUi = Assets.ui;
-                var assetsUi2: SpriteLib;
-                assetsUi2 = Assets.ui;
-                if (k == null || 0 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
+                var assetsUi: SpriteLib = Assets.ui;
+                var assetsUi2: SpriteLib = Assets.ui;
+                var zero: Int = 0;
+                if (k == null || zero < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + k;
                 }
                 var var39: LibGroup = (k == null ? assetsUi2.currentGroup : assetsUi2.groups.get(k));
-                var var44: Int;
-                var44 = var39.frames.length - 1;
-                var var18: Int = (cur < var44 ? cur : var44);
-                var13 = assetsUi.getTile(k, var18);
+                var var44: Int = var39.frames.length - 1;
+                var13 = assetsUi.getTile(k, cur < var44 ? cur : var44);
             }
             skillPotion2.setIcon(var13);
         }

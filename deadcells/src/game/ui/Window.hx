@@ -155,17 +155,8 @@ class Window extends Process {
             var9 = false;
         }
         if (!var9) {
-            var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var76: Float = var75;
-            var var81: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            new h2d.Interactive(var76, var81, this.win, null);
-            var tw2: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 300);
+            var i = new h2d.Interactive(cast(Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int), this.win, null);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 300);
             _tween.end(this.destroy);
         }
     }

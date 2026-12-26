@@ -239,14 +239,13 @@ class AdeleScytheGhost extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        if (this.sprData != null && this.sprData.lib != null) {
-            super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
-            if (this.chargeAnim != null) {
-                this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.fastCheck.exists(134217728));
-            }
-        } else {
+        if (this.sprData == null || this.sprData.lib == null) {
             super.destroy();
             return;
+        }
+        super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
+        if (this.chargeAnim != null) {
+            this.spr.get_anim().registerStateAnim(this.chargeAnim, 10, this.chargeAnimSpd, () -> this.cd.fastCheck.exists(134217728));
         }
         if (this.walkAnim != null && !this.isFlying) {
             var anim: AnimManager = this.spr.get_anim();
@@ -272,11 +271,13 @@ class AdeleScytheGhost extends en.Mob {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var29 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot1: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
                 var29.x = -Std.int(spr2.pivot.coordX + realX2);
                 var29.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot2: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var29.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var29.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -285,11 +286,13 @@ class AdeleScytheGhost extends en.Mob {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var29 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot3: libs.heaps.slib.SpritePivot = spr2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var29.x = -Std.int(spr2.pivot.coordX);
                 var29.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4: libs.heaps.slib.SpritePivot = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var29.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var29.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -316,11 +319,13 @@ class AdeleScytheGhost extends en.Mob {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var169 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivot5: libs.heaps.slib.SpritePivot = spr3.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
                     var169.x = -Std.int(spr3.pivot.coordX + realX3);
                     var169.y = -Std.int(spr3.pivot.coordY + realY3);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivot6: libs.heaps.slib.SpritePivot = spr3.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
                         var169.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                         var169.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                     }
@@ -331,11 +336,13 @@ class AdeleScytheGhost extends en.Mob {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var169 = new h2d.col.IPoint();
-                if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+                var pivot7: libs.heaps.slib.SpritePivot = spr3.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
                     var169.x = -Std.int(spr3.pivot.coordX);
                     var169.y = -Std.int(spr3.pivot.coordY);
                 } else {
-                    if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                    var pivot8: libs.heaps.slib.SpritePivot = spr3.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
                         var169.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                         var169.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                     }

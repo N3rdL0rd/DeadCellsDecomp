@@ -53,22 +53,7 @@ class SoldierMessage6 extends LoreManager {
         }
         if (!var10) {
             var fx: Fx = this.get_fx();
-            var var43: tool.CPoint;
-            if (this._pt == null) {
-                var43 = super.getMarkerPoint("body");
-                this._pt = var43;
-            } else {
-                var43 = this._pt;
-            }
-            var var49: Float = (var43.cx + 0.5) * 24.0;
-            var var52: tool.CPoint;
-            if (this._pt == null) {
-                var52 = super.getMarkerPoint("body");
-                this._pt = var52;
-            } else {
-                var52 = this._pt;
-            }
-            fx.flies(var49, (var52.cy + 1) * 24 - 24.0, cast 15, cast 20);
+            fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("body") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("body") : this._pt).cy + 1) * 24 - 24.0, cast 15, cast 20);
         }
     }
 

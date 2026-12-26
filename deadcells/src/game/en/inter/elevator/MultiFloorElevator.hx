@@ -930,12 +930,11 @@ class MultiFloorElevator extends en.inter.Elevator {
         var callSameLevel: Bool = trigger.cy == this.elevatorDoors[this.currentFloor].cy;
         if (callSameLevel && (this.cy + this.yr) * 24.0 == this.ty) {
             var currentDoor: en.inter.door.ElevatorDoor = this.elevatorDoors[this.currentFloor];
-            var var53: Int = (currentDoor == null ? this.dir : ((currentDoor.cx + currentDoor.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            currentDoor.open(var53, 400, 0.8);
+            currentDoor.open(currentDoor == null ? this.dir : ((currentDoor.cx + currentDoor.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);
         } else {
             this.elevatorDoors[this.currentFloor].close();
             this.ty = (trigger.cy + 1) * 24;
-            this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
+            this.moveDir = (this.ty > (this.cy + this.yr) * 24.0 ? 1 : -1);
             if ((this.cy + this.yr) * 24.0 != this.ty) {
                 this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                 var playEventOn2: Event;
@@ -1622,6 +1621,7 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public function initDoors(): Void {
+        var self = this;
         var var3: Array<en.inter.door.ElevatorDoor> = ([] : Array<en.inter.door.ElevatorDoor>);
         for (var13 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12534) : Array<en.inter.door.ElevatorDoor>)) {
             var var35: Int;
@@ -1637,14 +1637,14 @@ class MultiFloorElevator extends en.inter.Elevator {
                 var35 = var44;
             }
             var var49: Int;
-            if (this._level == null) {
+            if (self._level == null) {
                 var49 = -1;
             } else {
-                var var51: LevelMap = (this._level == null ? null : this._level.map);
+                var var51: LevelMap = (self._level == null ? null : self._level.map);
                 var cx3: Int;
-                cx3 = this.cx;
+                cx3 = self.cx;
                 var cy3: Int;
-                cy3 = this.cy;
+                cy3 = self.cy;
                 var var63: Int = (cx3 >= 0 && cx3 < var51.wid && cy3 >= 0 && cy3 < var51.hei ? var51.cellToRoom[cx3 + cy3 * var51.wid] : -1);
                 var49 = var63;
             }
@@ -1653,15 +1653,10 @@ class MultiFloorElevator extends en.inter.Elevator {
             }
         }
         this.elevatorDoors = var3;
-        var elevatorDoors2: Array<en.inter.door.ElevatorDoor> = cast this.elevatorDoors;
-        var var23: ((Dynamic, Dynamic) -> Int) = (((a, b) -> b.cy - a.cy) == null ? null : (a, b) -> b.cy - a.cy);
-        elevatorDoors2.sort(var23);
+        this.elevatorDoors.sort((a: en.inter.door.ElevatorDoor, b: en.inter.door.ElevatorDoor) -> b.cy - a.cy);
         if (this.elevatorDoors != null && this.elevatorDoors.length != 0) {
             for (d in this.elevatorDoors) {
-                var dLight: tool.EntityLight;
-                dLight = d.light;
-                var var79: Int = (d == null ? this.dir : ((d.cx + d.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                dLight.offX = var79 * 24;
+                d.light.offX = (d == null ? this.dir : ((this.cx + this.xr) * 24.0 > (d.cx + d.xr) * 24.0 ? -1 : 1)) * 24;
             }
             this.doorsInitDone = true;
         }

@@ -1985,8 +1985,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
                 e.openAndUnlock();
             }
-            var game = this._level == null ? null : this._level.game;
-            game.user.story.counters.set("giantKilled", 1);
+            var user = this._level == null ? null : this._level.game.user;
+            user.story.counters.set("giantKilled", 1);
             super.giveAchievements();
         }
         this._level.game.hero.noDamageDuringBossBattle = null;

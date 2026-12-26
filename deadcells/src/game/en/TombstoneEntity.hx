@@ -452,8 +452,7 @@ class TombstoneEntity extends Entity {
         if (parentWeapon != null) {
             var tombstone: tool.weap.Tombstone = (cast parentWeapon : tool.weap.Tombstone);
             if (parentItem.hasAffix("CascadingTomb")) {
-                var weaponSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                weaponSkillInf = this.get_weaponInf().strikeChain[this.get_weaponInf().strikeChain.length - 1];
+                var weaponSkillInf = this.get_weaponInf().strikeChain[this.get_weaponInf().strikeChain.length - 1];
                 var var21: tool.Team.TeamMobIterator;
                 if (pHero._team == null) {
                     var21 = null;
@@ -462,47 +461,36 @@ class TombstoneEntity extends Entity {
                     var50 = pHero._team;
                     var21 = var50.opponentMobsIterator.reset(var50);
                 }
-                while (var21.team.opposingTeams != null) {
-                    if (var21.teamIdx >= var21.team.opposingTeams.length) {
-                        break;
-                    }
-                    if (var21.team.opposingTeams[var21.teamIdx] != null) {
-                        if (var21.memberIdx >= var21.team.opposingTeams[var21.teamIdx].asMobs.length) {
-                            break;
-                        }
-                        var mob: en.Mob;
-                        mob = var21.next();
-                        var var35: Bool;
-                        if (mob != this.doomedMob) {
-                            var doomedMob2: en.Mob;
-                            doomedMob2 = this.doomedMob;
-                            var var27: Float;
-                            if (doomedMob2 == null) {
-                                var27 = 99999.0;
-                            } else {
-                                var var80: Float;
-                                var80 = (mob.cx + mob.xr) * 24.0;
-                                var var88: Float;
-                                var88 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                                var var94: Float;
-                                var94 = (doomedMob2.cx + doomedMob2.xr) * 24.0;
-                                var var102: Float;
-                                var102 = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5;
-                                var27 = Math.sqrt((var80 - var94) * (var80 - var94) + (var88 - var102) * (var88 - var102));
-                            }
-                            var35 = var27 <= cast(weaponSkillInf.props.range, Float) * 24.0;
+                while (var21.team.opposingTeams != null && var21.teamIdx < var21.team.opposingTeams.length && var21.team.opposingTeams[var21.teamIdx] != null && var21.memberIdx < var21.team.opposingTeams[var21.teamIdx].asMobs.length) {
+                    var mob: en.Mob;
+                    mob = var21.next();
+                    var var35: Bool;
+                    if (mob != this.doomedMob) {
+                        var doomedMob2: Entity = this.doomedMob;
+                        var var27: Float;
+                        if (doomedMob2 == null) {
+                            var27 = 99999.0;
                         } else {
-                            var35 = false;
+                            var var80: Float;
+                            var80 = (mob.cx + mob.xr) * 24.0;
+                            var var88: Float;
+                            var88 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+                            var var94: Float;
+                            var94 = (doomedMob2.cx + doomedMob2.xr) * 24.0;
+                            var var102: Float;
+                            var102 = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5;
+                            var27 = Math.sqrt((var80 - var94) * (var80 - var94) + (var88 - var102) * (var88 - var102));
                         }
-                        if (var35) {
-                            this.targetMobs.push(mob);
-                            mob.customStatuses.remove("affectTombstone");
-                            mob.refreshIcons();
-                            mob.customStatuses.push("affectTombstone");
-                            mob.refreshIcons();
-                        }
+                        var35 = var27 <= cast(weaponSkillInf.props.range, Float) * 24.0;
                     } else {
-                        break;
+                        var35 = false;
+                    }
+                    if (var35) {
+                        this.targetMobs.push(mob);
+                        mob.customStatuses.remove("affectTombstone");
+                        mob.refreshIcons();
+                        mob.customStatuses.push("affectTombstone");
+                        mob.refreshIcons();
                     }
                 }
             }

@@ -214,8 +214,9 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         var nodes: Array<RoomNode> = var184;
-        var var31: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        nodes.sort(var31);
+        nodes.sort((function(a: RoomNode, b: RoomNode): Int {
+            return Reflect.compare(a.spawnDistance, b.spawnDistance);
+        } : ((Dynamic, Dynamic) -> Int)));
         for (n in nodes) {
             if (n.spawnDistance > 1 && n.parent != null && n.calcTypeDistance("Teleport", true) > 2) {
                 if (n.flags & 8 != 0) {

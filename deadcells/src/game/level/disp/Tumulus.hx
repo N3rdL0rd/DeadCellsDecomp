@@ -295,9 +295,10 @@ class Tumulus extends BiomeDisp {
         pColor.z = cloudColor2.z;
         pColor.w = cloudColor2.w;
         (cast p.addShader(cloudShader) : Foggy);
-        var fog3: h2d.Tile = this.level.slib.getTile("bg/fog3", 0, 0.5, 0.75, null);
-        var fog5: h2d.Tile = this.level.slib.getTile("bg/fog5", 0, 0.5, 0.75, null);
-        var fog10: h2d.Tile = this.level.slib.getTile("bg/fog10", 0, 0.5, 0.75, null);
+        var frameNull: Null<Int> = null;
+        var fog3: h2d.Tile = this.level.slib.getTile("bg/fog3", frameNull, 0.5, 0.75, null);
+        var fog5: h2d.Tile = this.level.slib.getTile("bg/fog5", frameNull, 0.5, 0.75, null);
+        var fog10: h2d.Tile = this.level.slib.getTile("bg/fog10", frameNull, 0.5, 0.75, null);
         var ncolSelector: Selector = new Selector(512, 520, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
         for (rect in rects) {
@@ -2714,36 +2715,19 @@ class Tumulus extends BiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
-        var var31: Int;
-        var var49: Null<Int>;
         super.updateBiomeFx();
         var hero: en.Hero = this.level.game.hero;
         var shouldDisplayDust: Bool = false;
         var shouldDisplayWindAndLeaves: Bool = true;
         if (hero != null) {
             var levelMap: LevelMap = this.level.map;
-            var heroCx: Int = hero.cx;
-            var heroCy: Int = hero.cy;
-            if (heroCx >= 0 && heroCx < levelMap.wid && heroCy >= 0 && heroCy < levelMap.hei) {
-                var31 = levelMap.decoGrid[heroCx + heroCy * levelMap.wid];
-            } else {
-                var31 = 0;
-            }
-            shouldDisplayDust = var31 & 8 == 0;
+            shouldDisplayDust = (hero.cx >= 0 && hero.cx < levelMap.wid && hero.cy >= 0 && hero.cy < levelMap.hei ? levelMap.decoGrid[hero.cx + hero.cy * levelMap.wid] : 0) & 8 == 0;
             var room: Room = this.level.map.getRoomAt(hero.cx, hero.cy);
             if (room != null && room.isInZBranch()) {
                 shouldDisplayWindAndLeaves = false;
             }
         }
-        var levelFx: Fx = this.level.fx;
-        var rainLayerSb2: HSpriteBatch = this.rainLayerSb;
-        var windLayerSb2: HSpriteBatch = this.windLayerSb;
-        if (this.lmap.biome.waterLight == null) {
-            var49 = Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25);
-        } else {
-            var49 = this.lmap.biome.waterLight;
-        }
-        levelFx.biomeTumulus(rainLayerSb2, windLayerSb2, cast(var49, Int), this.lmap.hei * 24, shouldDisplayDust, shouldDisplayWindAndLeaves);
+        this.level.fx.biomeTumulus(this.rainLayerSb, this.windLayerSb, cast(this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight, Int), this.lmap.hei * 24, shouldDisplayDust, shouldDisplayWindAndLeaves);
     }
 
     public function addHangedDeadBody(cx: Int, cy: Int): Void {

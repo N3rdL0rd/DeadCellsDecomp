@@ -320,17 +320,16 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (h == null) {
                     var52 = 99999.0;
                 } else {
-                    var var59: Float;
-                    var59 = this.cx + this.xr - (h.cx + h.xr);
-                    var var72: Float;
-                    var72 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                    var yOff: Float = 0.020833333333333332;
+                    var var59: Float = this.cx + this.xr - (h.cx + h.xr);
+                    var var72: Float = this.cy + this.yr - yOff * this.hei - (h.cy + h.yr - yOff * h.hei);
                     var52 = var59 * var59 + var72 * var72;
                 }
                 var51 = Math.sqrt(var52);
             }
             if (var51 <= 8.0) {
                 h.setAffectS(8, 1.0);
-                var var81: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                var var81: Int = (h == null ? this.dir : ((this.cx + this.xr) * 24.0 > (h.cx + h.xr) * 24.0 ? -1 : 1));
                 h.bump(var81 * (0.6 + Math.random() * 0.20000000000000007), 0.0, null);
             }
         }
@@ -338,14 +337,40 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         while (i < 30) {
             i++;
             var rseed2: Rand = this.rseed;
-            var seed2: Float = rseed2.seed;
             var var108: Float = (rseed2.seed * 16807.0) % 2147483647.0;
             rseed2.seed = var108;
             this.delayer.addS(null, () -> this._level.fx.slimeBeholder(this, true), ((Std.int(var108) & 1073741823) : Int) % 10007 / 10007.0 * 1.5);
         }
         var n: Int = 30;
         for (i in 0...n) {
-            this.delayer.addMs(null, () -> __anon_28993(__ClosureCtx_14458.Ctx(this, n, i)), 50 * i);
+            this.delayer.addMs(null, function(): Void {
+                var eye2: HSprite = this.eye;
+                eye2.set(null, null, (i == n - 1 ? 0 : i % 3));
+                if (i % 3 == 0) {
+                    this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, null, null);
+                }
+                var rseed3: Rand = this.rseed;
+                var var135: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = var135;
+                var ang: Float = ((Std.int(var135) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
+                if (i == n - 1) {
+                    this.isScreaming = false;
+                    var eye3: HSprite = this.eye;
+                    eye3.posChanged = true;
+                    eye3.x = 0.0;
+                    eye3.posChanged = true;
+                    eye3.y = 0.0;
+                } else {
+                    var eye4: HSprite = this.eye;
+                    var var161: Float = Math.cos(ang) * 7.0;
+                    var var163: Float = Math.sin(ang) * 7.0;
+                    eye4.posChanged = true;
+                    eye4.x = var161;
+                    eye4.posChanged = true;
+                    eye4.y = var163;
+                }
+                return;
+            }, 50 * i);
         }
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -1494,8 +1519,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
         } else {
             var var167: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
+            var beholder = this;
             for (var67 in this.availableSquares) {
-                if (this.initialY / 24.0 - 5.0 >= var67.cy) {
+                if (var67.cy <= beholder.initialY / 24.0 - 5.0) {
                     var167.push(var67);
                 }
             }

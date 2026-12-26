@@ -388,10 +388,10 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public override function init(): Void {
         super.init();
         this.hero.inventory.nbActives = this.activeSkills.length;
-        var activeSkillsLength: Int = this.activeSkills.length;
-        for (id in 0...activeSkillsLength) {
+        var onActiveSkill: (Int, Float) -> Void = this.onActiveSkill;
+        for (id in 0...this.activeSkills.length) {
             var var10: ((Float) -> Void);
-            var10 = (r: Float) -> this.onActiveSkill(id, r);
+            var10 = (r: Float) -> onActiveSkill(id, r);
             var s: OldSkill;
             s = new OldSkill("active" + id, this.hero, var10);
             s.dynOnCharging = function(r): Void { this.hero._level.fx.chargeCaster(this.hero, r, 65535); };
@@ -400,8 +400,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             activeSkill = this.activeSkills[id];
             activeSkill.init(s);
         }
-        var passivePowersLength: Int = this.passivePowers.length;
-        for (i in 0...passivePowersLength) {
+        for (i in 0...this.passivePowers.length) {
             if (this.passivePowers[i] != null) {
                 this.passivePowers[i].init();
             }

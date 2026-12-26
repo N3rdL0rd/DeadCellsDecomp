@@ -739,40 +739,16 @@ class RedTeleporter extends en.Interactive {
             audioRecv.playEventAt((cast loader.loadCache("sfx/inter/rune_tp_rub.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             return;
         }
-        var var29: Room;
-        if (this._level == null) {
-            var29 = null;
-        } else {
-            var var30: LevelMap = (this._level == null ? null : this._level.map);
-            var29 = var30.getRoomAt(this.cx, this.cy);
-        }
-        for (m in var29.getMarkersOfType("RedTeleporter")) {
-            var var99: Room;
-            if (this._level == null) {
-                var99 = null;
-            } else {
-                var var101: LevelMap = (this._level == null ? null : this._level.map);
-                var99 = var101.getRoomAt(this.cx, this.cy);
-            }
-            var var107: Int;
-            var107 = var99.x + m.cx;
-            var var109: Room;
-            if (this._level == null) {
-                var109 = null;
-            } else {
-                var var111: LevelMap = (this._level == null ? null : this._level.map);
-                var109 = var111.getRoomAt(this.cx, this.cy);
-            }
-            var cPoint: tool.CPoint;
-            cPoint = new tool.CPoint(var107, var109.y + m.cy);
-            if (cPoint != null && cPoint.cx == this.cx && cPoint.cy == this.cy) {
+        for (m in (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarkersOfType("RedTeleporter")) {
+            var t: tool.CPoint = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy);
+            if (t != null && t.cx == this.cx && t.cy == this.cy) {
                 continue;
             }
             if (!this.hasBeenUsed) {
                 this.hasBeenUsed = true;
-                HUD.ME.minimap.linkBetween(this.cx, this.cy, cPoint.cx, cPoint.cy);
+                HUD.ME.minimap.linkBetween(this.cx, this.cy, t.cx, t.cy);
             }
-            new cine.RedTeleportation(by, this, cPoint);
+            new cine.RedTeleportation(by, this, t);
             break;
         }
     }

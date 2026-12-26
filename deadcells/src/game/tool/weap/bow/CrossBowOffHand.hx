@@ -13,9 +13,6 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         var var21: Bool;
-        var var40: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var crossBowWeapon: tool.Cooldown.Weapon = null;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
@@ -26,31 +23,7 @@ class CrossBowOffHand extends tool.Cooldown.Weapon {
         }
         if (crossBowWeapon != null) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var var35: Float = 99999.0 * this.owner.cd.baseFps;
-            if (ownerCd.fastCheck.exists(1530920960)) {
-                var21 = true;
-            } else {
-                var40 = Math.ffloor(var35 * 1000.0) / 1000.0;
-                get2 = ownerCd.fastCheck.get(1530920960);
-                if (get2 == null || !(var40 < get2.frames)) {
-                    if (var40 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            ownerCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            ownerCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var40;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1530920960, var40);
-                            ownerCd.fastCheck.set(1530920960, cdInst);
-                            ownerCd.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var21 = false;
-            }
+            var21 = ownerCd._hasSetF(1530920960, 99999.0 * this.owner.cd.baseFps, false);
             if (!var21) {
                 crossBowWeapon.setCritFeedback(null);
             }

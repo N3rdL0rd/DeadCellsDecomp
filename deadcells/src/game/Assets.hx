@@ -3783,8 +3783,8 @@ class AssetsLibManager {
     }
 
     public function reloadCache(exceptions: Array<String>): Void {
-        var usedGnlAssets: Array<Dynamic> = new Array();
-        var key: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        var usedGnlAssets = new hl.types.ArrayObj();
+        var key = this.cache.keys();
         var key1: String;
         while (key.hasNext()) {
             key1 = key.next();
@@ -3793,7 +3793,7 @@ class AssetsLibManager {
             }
             (cast this.cache.get(key1) : { var lib: SpriteLib; var used: Bool; }).used = false;
         }
-        var usedLevelAssets: Array<Dynamic> = new Array();
+        var usedLevelAssets = new hl.types.ArrayObj();
         key = this.levelCache.keys();
         while (key.hasNext()) {
             key1 = key.next();

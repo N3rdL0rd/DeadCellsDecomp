@@ -15,72 +15,10 @@ class PreciseBow extends tool.weap.BaseBow {
     public override function onBowCharging(r: Float): Void {
         super.onBowCharging(r);
         if (r >= 0.1 && !this.owner.cd._hasSetF(1533018112, 0.03 * this.owner.cd.baseFps, false)) {
-            var fx2: Fx = this.owner._level.fx;
-            var ownerDir: Int = this.owner.dir;
-            var var79: Float = super.get_shootX() + this.owner.dir * (this.owner.affects[0].length > 0 ? 5 : 7);
-            var shootY: Float = super.get_shootY();
-            var fullChargeRatio: Float = super.getFullChargeRatio();
-            var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange: Float = cast(super.get_curSkillInf().props.range, Float);
-            var var97: Bool;
-            if (fullChargeRatio >= propsScale - propsRange) {
-                var fullChargeRatio2: Float;
-                fullChargeRatio2 = super.getFullChargeRatio();
-                var97 = cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio2;
-            } else {
-                var97 = false;
-            }
-            var fullChargeRatio3: Float = super.getFullChargeRatio();
-            var propsScale2: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange2: Float = cast(super.get_curSkillInf().props.range, Float);
-            var var119: Int;
-            if (fullChargeRatio3 >= propsScale2 - propsRange2) {
-                var fullChargeRatio4: Float;
-                fullChargeRatio4 = super.getFullChargeRatio();
-                var propsScale3: Float;
-                propsScale3 = cast(super.get_curSkillInf().props.scale, Float);
-                var propsRange3: Float;
-                propsRange3 = cast(super.get_curSkillInf().props.range, Float);
-                if (propsScale3 + propsRange3 >= fullChargeRatio4) {
-                    var119 = cast(super.get_curSkillInf().fxProps.fxOuterColor, Int);
-                } else {
-                    var119 = cast(super.get_curSkillInf().fxProps.fxInnerColor, Int);
-                }
-            } else {
-                var119 = cast(super.get_curSkillInf().fxProps.fxInnerColor, Int);
-            }
-            fx2.chargeSweetSpot(ownerDir, var79, shootY, var97, var119);
+            this.owner._level.fx.chargeSweetSpot(this.owner.dir, super.get_shootX() + this.owner.dir * (this.owner.affects[0].length > 0 ? 5 : 7), super.get_shootY(), super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float), super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) ? cast(super.get_curSkillInf().fxProps.fxOuterColor, Int) : cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         }
-        var fullChargeRatio5: Float = super.getFullChargeRatio();
-        var propsScale4: Float = cast(super.get_curSkillInf().props.scale, Float);
-        var propsRange4: Float = cast(super.get_curSkillInf().props.range, Float);
-        var var178: Bool;
-        if (fullChargeRatio5 >= propsScale4 - propsRange4) {
-            var fullChargeRatio6: Float = super.getFullChargeRatio();
-            var propsScale5: Float = cast(super.get_curSkillInf().props.scale, Float);
-            var propsRange5: Float = cast(super.get_curSkillInf().props.range, Float);
-            if (propsScale5 + propsRange5 >= fullChargeRatio6) {
-                var ownerCd2: tool.Cooldown;
-                ownerCd2 = this.owner.cd;
-                var var149: Float;
-                var149 = 0.3 * this.owner.cd.baseFps;
-                var var153: Bool;
-                if (ownerCd2.fastCheck.exists(1535115264)) {
-                    var153 = true;
-                } else {
-                    ownerCd2._setF(1535115264, var149, false);
-                    var153 = false;
-                }
-                var178 = !var153;
-            } else {
-                var178 = false;
-            }
-        } else {
-            var178 = false;
-        }
-        if (var178) {
-            var consoleCmdId2: String = this.owner.getSkinInfo().consoleCmdId;
-            if (consoleCmdId2 == "sklaus") {
+        if (super.getFullChargeRatio() >= cast(super.get_curSkillInf().props.scale, Float) - cast(super.get_curSkillInf().props.range, Float) && super.getFullChargeRatio() <= cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) && !this.owner.cd._hasSetF(1535115264, 0.3 * this.owner.cd.baseFps, false)) {
+            if (this.owner.getSkinInfo().consoleCmdId == "sklaus") {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/xmas_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
             } else {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);

@@ -491,118 +491,17 @@ class CaptainChicken extends en.TwitchPet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.permanentLT != null && this._level.game != null) {
-            var var5: Room;
-            if (this._level == null) {
-                var5 = null;
-            } else {
-                var var6: LevelMap;
-                if (this._level == null) {
-                    var6 = null;
-                } else {
-                    var6 = this._level.map;
-                }
-                var5 = var6.getRoomAt(this.cx, this.cy);
-            }
-            if (var5 != null) {
-                var var42: Room;
-                var var44: LevelMap;
-                var var51: Room;
-                var var53: LevelMap;
-                if (this.permanentLT.visible) {
-                    if (!this._level.game.hasCinematic()) {
-                        var var20: Room;
-                        if (this._level == null) {
-                            var20 = null;
-                        } else {
-                            var var22: LevelMap;
-                            if (this._level == null) {
-                                var22 = null;
-                            } else {
-                                var22 = this._level.map;
-                            }
-                            var20 = var22.getRoomAt(this.cx, this.cy);
-                        }
-                        if (var20.rType != "Shop") {
-                            var var27: Room;
-                            if (this._level == null) {
-                                var27 = null;
-                            } else {
-                                var var29: LevelMap;
-                                if (this._level == null) {
-                                    var29 = null;
-                                } else {
-                                    var29 = this._level.map;
-                                }
-                                var27 = var29.getRoomAt(this.cx, this.cy);
-                            }
-                            if (var27.rType == "ShopMimic") {
-                                this.permanentLT.hide();
-                            } else {
-                                if (!this.permanentLT.visible && !this._level.game.hasCinematic()) {
-                                    if (this._level == null) {
-                                        var42 = null;
-                                    } else {
-                                        if (this._level == null) {
-                                            var44 = null;
-                                        } else {
-                                            var44 = this._level.map;
-                                        }
-                                        var42 = var44.getRoomAt(this.cx, this.cy);
-                                    }
-                                    if (var42.rType == "Shop") {
-                                        if (this._level == null) {
-                                            var51 = null;
-                                        } else {
-                                            if (this._level == null) {
-                                                var53 = null;
-                                            } else {
-                                                var53 = this._level.map;
-                                            }
-                                            var51 = var53.getRoomAt(this.cx, this.cy);
-                                        }
-                                        if (var51.rType == "ShopMimic") {
-                                            this.permanentLT.show();
-                                        }
-                                    } else {
-                                        this.permanentLT.show();
-                                    }
-                                }
-                            }
-                        } else {
-                            this.permanentLT.hide();
-                        }
-                    } else {
-                        this.permanentLT.hide();
-                    }
-                } else {
-                    if (!this.permanentLT.visible && !this._level.game.hasCinematic()) {
-                        if (this._level == null) {
-                            var42 = null;
-                        } else {
-                            if (this._level == null) {
-                                var44 = null;
-                            } else {
-                                var44 = this._level.map;
-                            }
-                            var42 = var44.getRoomAt(this.cx, this.cy);
-                        }
-                        if (var42.rType == "Shop") {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                if (this._level == null) {
-                                    var53 = null;
-                                } else {
-                                    var53 = this._level.map;
-                                }
-                                var51 = var53.getRoomAt(this.cx, this.cy);
-                            }
-                            if (var51.rType == "ShopMimic") {
-                                this.permanentLT.show();
-                            }
-                        } else {
+            var room: Room = this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy);
+            if (room != null) {
+                if (this.permanentLT.visible && (this._level.game.hasCinematic() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Shop" || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "ShopMimic")) {
+                    this.permanentLT.hide();
+                } else if (!this.permanentLT.visible && !this._level.game.hasCinematic()) {
+                    if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Shop") {
+                        if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "ShopMimic") {
                             this.permanentLT.show();
                         }
+                    } else {
+                        this.permanentLT.show();
                     }
                 }
             }

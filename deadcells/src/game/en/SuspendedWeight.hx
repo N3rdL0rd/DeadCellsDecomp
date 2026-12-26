@@ -28,27 +28,28 @@ class SuspendedWeight extends Entity {
         super.setTacticTier(mapMobDmgTier);
         this.weightName = "BoxWeight";
         var rand: Int = Std.random(3);
-        switch (rand) {
-            case 0:
-                this.weightName = "cage";
-                this.radius = 72.0;
-                this.hei = 132.0;
-            case 1:
-                this.weightName = "fishBag";
-                this.radius = 48.0;
-                this.hei = 127.19999999999999;
-            default:
-                this.weightName = "BoxWeight";
-                this.radius = 48.0;
-                this.hei = 97.19999999999999;
+        if (rand == 0) {
+            this.weightName = "cage";
+            this.radius = 72.0;
+            this.hei = 132.0;
+        } else if (rand == 1) {
+            this.weightName = "fishBag";
+            this.radius = 48.0;
+            this.hei = 127.19999999999999;
+        } else {
+            this.weightName = "BoxWeight";
+            this.radius = 48.0;
+            this.hei = 97.19999999999999;
         }
         this.gravity *= 1.5;
         this.baseWeight = 999.0;
         this.source = _source;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(400556032, Math.random() * 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(132120576, (10.0 + Math.random() * 5.0) * this.cd.baseFps, false);
+        cd2._setF(400556032, Math.random() * 0.3 * cd3.baseFps, false);
+        var cd4: tool.Cooldown = this.cd;
+        var cd5: tool.Cooldown = this.cd;
+        cd4._setF(132120576, (10.0 + Math.random() * 5.0) * cd5.baseFps, false);
         this.detectsWater = false;
     }
 

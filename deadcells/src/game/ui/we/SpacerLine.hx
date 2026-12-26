@@ -77,11 +77,13 @@ class SpacerLine extends WindowElement {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var22 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            var pivot1: SpritePivot = line3.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
                 var22.x = -Std.int(line3.pivot.coordX + realX2);
                 var22.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                var pivot2: SpritePivot = line3.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var22.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     var22.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -90,11 +92,13 @@ class SpacerLine extends WindowElement {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var22 = new h2d.col.IPoint();
-            if (!line3.pivot.isUndefined && !line3.pivot.usingFactor) {
+            var pivot3: SpritePivot = line3.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var22.x = -Std.int(line3.pivot.coordX);
                 var22.y = -Std.int(line3.pivot.coordY);
             } else {
-                if (!line3.pivot.isUndefined && line3.pivot.usingFactor) {
+                var pivot4: SpritePivot = line3.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var22.x = -Std.int(rawTileWidth * line3.pivot.centerFactorX);
                     var22.y = -Std.int(rawTileHeight * line3.pivot.centerFactorY);
                 }

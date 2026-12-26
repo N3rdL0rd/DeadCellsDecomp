@@ -50,10 +50,10 @@ class StiltVillage extends BiomeDisp {
                     if (var8 || var54 < bounds.yMin) {
                         bounds.yMin = var54;
                     }
-                    if (var8 || bounds.xMax < var52 + var18.width) {
+                    if (var8 || var52 + var18.width > bounds.xMax) {
                         bounds.xMax = var52 + var18.width;
                     }
-                    if (var8 || bounds.yMax < var54 + var18.height) {
+                    if (var8 || var54 + var18.height > bounds.yMax) {
                         bounds.yMax = var54 + var18.height;
                     }
                     var8 = false;
@@ -77,10 +77,10 @@ class StiltVillage extends BiomeDisp {
                     if (var73 || var95 < bounds2.yMin) {
                         bounds2.yMin = var95;
                     }
-                    if (var73 || bounds2.xMax < var92 + var85.width) {
+                    if (var73 || var92 + var85.width > bounds2.xMax) {
                         bounds2.xMax = var92 + var85.width;
                     }
-                    if (var73 || bounds2.yMax < var95 + var85.height) {
+                    if (var73 || var95 + var85.height > bounds2.yMax) {
                         bounds2.yMax = var95 + var85.height;
                     }
                     var73 = false;
@@ -104,7 +104,7 @@ class StiltVillage extends BiomeDisp {
         this.fxCauldron = "fxTorchYellow";
         this.fxBrasero = "fxTorchYellow";
         var var148: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var148[0] = cast { inner: 16751616, outer: 8868608 };
+        var148[0] = cast { inner: 16751616, outer: (8868608 : Null<Int>) };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var148);
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);

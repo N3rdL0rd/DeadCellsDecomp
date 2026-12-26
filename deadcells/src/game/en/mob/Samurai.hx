@@ -1130,7 +1130,7 @@ class Samurai extends en.Mob {
                     }
                     for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
                         var var18: Bool;
-                        if (b.dir == ((this.cx + this.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1)) {
+                        if (b.dir == ((b.cx + b.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1)) {
                             var var81: Float;
                             var81 = b.cx + b.xr - (this.cx + this.xr);
                             var18 = (var81 < 0.0 ? -var81 : var81) <= this.stanceInf.radius;
@@ -1146,45 +1146,17 @@ class Samurai extends en.Mob {
                             var20 = false;
                         }
                         if (var20) {
-                            var var103: Int;
-                            var var117: Int;
-                            if (chargingSkill != null) {
-                                var var101: Float = (chargingSkill.chargeF > 0.0 ? chargingSkill.framesToSec(chargingSkill.chargeF) : 0.0);
-                                if (var101 > 0.32) {
-                                    if (chargingSkill != null) {
-                                        chargingSkill.interrupt();
-                                    }
-                                    this.bulletProtec = b;
-                                    if (b == null) {
-                                        var103 = this.dir;
-                                    } else {
-                                        var103 = ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                                    }
-                                    var117 = (var103 >= 0 ? 1 : -1);
-                                    if (this.onDirChange != null && this.dir != var117) {
-                                        this.onDirChange(var117);
-                                    }
-                                    this.dir = var117;
-                                    this.spr.get_anim().stopWithStateAnims();
-                                    super.setAffectS(6, this.stanceInf.coolDown);
-                                    super.lockAiS(this.stanceInf.coolDown);
-                                    break;
-                                }
-                            } else {
+                            if (chargingSkill == null || (chargingSkill.chargeF > 0.0 ? chargingSkill.framesToSec(chargingSkill.chargeF) : 0.0) > 0.32) {
                                 if (chargingSkill != null) {
                                     chargingSkill.interrupt();
                                 }
                                 this.bulletProtec = b;
-                                if (b == null) {
-                                    var103 = this.dir;
-                                } else {
-                                    var103 = ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                                var dirToBullet: Int = (b == null ? this.dir : ((this.cx + this.xr) * 24.0 > (b.cx + b.xr) * 24.0 ? -1 : 1));
+                                var newDir: Int = (dirToBullet >= 0 ? 1 : -1);
+                                if (this.onDirChange != null && this.dir != newDir) {
+                                    this.onDirChange(newDir);
                                 }
-                                var117 = (var103 >= 0 ? 1 : -1);
-                                if (this.onDirChange != null && this.dir != var117) {
-                                    this.onDirChange(var117);
-                                }
-                                this.dir = var117;
+                                this.dir = newDir;
                                 this.spr.get_anim().stopWithStateAnims();
                                 super.setAffectS(6, this.stanceInf.coolDown);
                                 super.lockAiS(this.stanceInf.coolDown);
@@ -1199,13 +1171,12 @@ class Samurai extends en.Mob {
             if (this.affects[8].length <= 0) {
                 var bulletProtec2: en.Bullet;
                 bulletProtec2 = this.bulletProtec;
-                var var142: Int = (bulletProtec2 == null ? this.dir : ((bulletProtec2.cx + bulletProtec2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var var156: Int;
-                var156 = (var142 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var156) {
-                    this.onDirChange(var156);
+                var dirToBullet2: Int = (bulletProtec2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (bulletProtec2.cx + bulletProtec2.xr) * 24.0 ? -1 : 1));
+                var newDir2: Int = (dirToBullet2 >= 0 ? 1 : -1);
+                if (this.onDirChange != null && this.dir != newDir2) {
+                    this.onDirChange(newDir2);
                 }
-                this.dir = var156;
+                this.dir = newDir2;
             }
         }
         var var172: Bool;

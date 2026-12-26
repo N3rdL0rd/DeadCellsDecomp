@@ -62,7 +62,7 @@ class ModalPopUp extends Process {
         var var30: Float = box2.padV * box2.get_pixelScale();
         var var33: Float = arg0Fb.y - Std.int(var30);
         var fbBox: UIBox = this.fb.box;
-        var var50: Float = var33 + fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
+        var var50: Float = var33 + (fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2) - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
         arg0FlowControl.posChanged = true;
         arg0FlowControl.x = var26;
         arg0FlowControl.posChanged = true;

@@ -380,7 +380,7 @@ class DookuArena extends DynamicBiomeDisp {
             if (var86 == null) {
                 throw 'cannot bind onComplete(${658505728}): cooldown ${658505728} isn\'t running';
             }
-            var86.cb = (__anon_32937).bind(this.initFallingObject);
+            var86.cb = this.initFallingObject.bind(false);
             if (Main.ME.options.lightFlashes) {
                 var delayer2: Delayer;
                 delayer2 = this.delayer;
@@ -867,7 +867,7 @@ class DookuArena extends DynamicBiomeDisp {
         if (var76 == null) {
             throw 'cannot bind onComplete(${650117120}): cooldown ${650117120} isn\'t running';
         }
-        var76.cb = (__anon_32954).bind(this.initFallingObject);
+        var76.cb = this.initFallingObject.bind(true);
         var noiseTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
         noiseTex.set_filter(h3d.mat.Filter.Nearest);

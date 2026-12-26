@@ -48,40 +48,36 @@ class CryptDemon extends en.inter.Npc {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemon", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var spd: Float = 0.2;
-        var var16: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var16[0] = cast { inner: 2381531 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var16);
+        var colorsData: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+        colorsData[0] = { inner: 2381531 };
+        var colorsDataObj: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(colorsData);
         var glowShader: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
             glowShader = new GlowKey(null);
             (cast this.spr.addShader(glowShader) : GlowKey);
         }
-        glowShader.setGlowDatas(colorsData);
+        glowShader.setGlowDatas(colorsDataObj);
         this.spr.get_anim().registerStateAnim("cryptDemonFlip", 1, spd, () -> this.headFlip);
         this.spr.get_anim().registerStateAnim("cryptDemon", 0, spd, null);
         this.spr.get_anim().onEnterFrame = function(f: Int) {
-        var pivot2: SpritePivot;
-        var var50: LibGroup;
-        var var52: LibGroup;
-        var var55: FrameData;
-        var arg0RimLight: HSprite = this.rimLight;
-        var var5: String = (this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight");
-                arg0RimLight.set(null, var5, f);
-    };
-        var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonWillo", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+            this.rimLight.set(null, this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight", f);
+        };
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
+        var flame: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonWillo", 0, null);
+        if (__dcNp != null) {
+            __dcNp.addChild(flame);
         }
-        var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        var pivot2: SpritePivot = flame.pivot;
+        pivot2.centerFactorX = 0.0;
+        pivot2.centerFactorY = 0.0;
+        pivot2.usingFactor = true;
+        pivot2.isUndefined = false;
+        if (__dcNs != null) {
+            flame.smooth = __dcNs;
         }
-        hSprite.get_anim().play("cryptDemonWillo", 99999, null);
-        this.flame = hSprite;
+        flame.get_anim().play("cryptDemonWillo", 99999, null);
+        this.flame = flame;
         this._level.scroller.addChildAt(this.flame, Const.DP_ROOM_MAIN);
         this.flame.get_anim().genSpeed = spd * 2.0;
         var flamePivot: SpritePivot = this.flame.pivot;
@@ -90,19 +86,19 @@ class CryptDemon extends en.inter.Npc {
         flamePivot.usingFactor = true;
         flamePivot.isUndefined = false;
         this.flame.blendMode = h2d.BlendMode.Add;
-        var hSprite2: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonRimLight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite2);
+        var rimLight: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonRimLight", 0, null);
+        if (__dcNp != null) {
+            __dcNp.addChild(rimLight);
         }
-        var pivot4: SpritePivot = hSprite2.pivot;
+        var pivot4: SpritePivot = rimLight.pivot;
         pivot4.centerFactorX = 0.0;
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs != null) {
+            rimLight.smooth = __dcNs;
         }
-        this.rimLight = hSprite2;
+        this.rimLight = rimLight;
         this._level.scroller.addChildAt(this.rimLight, Const.DP_ROOM_MAIN);
         var rimLightPivot: SpritePivot = this.rimLight.pivot;
         rimLightPivot.centerFactorX = 0.5;

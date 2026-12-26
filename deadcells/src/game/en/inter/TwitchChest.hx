@@ -385,18 +385,7 @@ class TwitchChest extends en.Interactive {
         }
     }
 
-    public override function onDamage(a: tool.atk.AttackData): Void {
-        super.onDamage(a);
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null);
-        var gameHero: en.Hero = this._level.game.hero;
-        var fx2: Fx = this._level.fx;
-        var var41: Float = this.cx + this.xr;
-        var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var54: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-        fx2.stoneHit(var41 * 24.0, var53, -var54, 13339258);
-    }
+    public override function onDamage(a: tool.atk.AttackData): Void { super.onDamage(a); var audioRecv = this._level.lAudio; var loader: hxd.res.Loader = hxd.Res.get_loader(); audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null); var gameHero: en.Hero = this._level.game.hero; this._level.fx.stoneHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -(gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 13339258); }
 
     public override function onDie(): Void {
         this.open();

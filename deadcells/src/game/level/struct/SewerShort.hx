@@ -163,16 +163,17 @@ class SewerShort extends level.LevelStruct {
         for (r in var41) {
             super.createTeleportAfter(r, null);
         }
-        var var20: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
+        var var20 = (a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance);
         rooms.sort(var20);
         for (n in rooms) {
-            if (n.parent != null && n.spawnDistance > 1 && !n.hasParentType("TimedDoor")) {
-                if (n.calcTypeDistance("Teleport", true) > 2) {
-                    super.createNode("Teleport", null, null, null).addBefore(n, null);
-                }
-                if (n.rType == "Combat" && n.parent.rType != "Teleport") {
-                    super.createNode("Teleport", null, null, null).addBefore(n, null);
-                }
+            if (n.parent == null || n.spawnDistance <= 1 || n.hasParentType("TimedDoor")) {
+                continue;
+            }
+            if (n.calcTypeDistance("Teleport", true) > 2) {
+                super.createNode("Teleport", null, null, null).addBefore(n, null);
+            }
+            if (n.rType == "Combat" && n.parent.rType != "Teleport") {
+                super.createNode("Teleport", null, null, null).addBefore(n, null);
             }
         }
     }

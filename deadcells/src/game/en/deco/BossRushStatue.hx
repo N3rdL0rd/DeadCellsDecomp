@@ -61,49 +61,46 @@ class BossRushStatue extends Entity {
     }
 
     public function setSprites(): Void {
-        var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
-        var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
-        this.basement = new HSprite(lib, "statueBRBase");
-        this.basementFireLeft = new HSprite(fxLevelFire, "fxQueenArenaFlame");
-        this.basementFireRight = new HSprite(fxLevelFire, "fxQueenArenaFlame");
-        this.cap = new HSprite(lib, "statueBRCap0");
-        this.capTop = new HSprite(lib, "statueBRCapTop");
-        this.pant = new HSprite(lib, "statueBRPantStone");
-        this.skirt = new HSprite(lib, "statueBRSkirt0");
-        this.skull = new HSprite(lib, "statueBRSkull");
-        this.skullBack = new HSprite(lib, "statueBRSkullback");
-        this.skullFire = new HSprite(fxLevelFire, "fxLittleFire");
-        this.top = new HSprite(lib, "statueBRTopStone");
-        this.weapon = new HSprite(lib, "statueBRWeapon");
-        var loop2: AnimManager = this.basementFireLeft.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.67;
-        }
-        var loop3: AnimManager = this.basementFireRight.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
-        if (!loop3.destroyed && loop3.stack.length > 0) {
-            loop3.stack[loop3.stack.length - 1].speed = 0.67;
-        }
-        var fireColorGradientShader: GradientHiLo = new GradientHiLo(60047, 16777164, null);
-        (cast this.basementFireLeft.addShader(fireColorGradientShader) : GradientHiLo);
-        (cast this.basementFireRight.addShader(fireColorGradientShader) : GradientHiLo);
-        var loop4: AnimManager = this.skullFire.get_anim().play("fxLittleFire", null, null).loop(null);
-        if (!loop4.destroyed && loop4.stack.length > 0) {
-            loop4.stack[loop4.stack.length - 1].speed = 0.67;
-        }
-        var skullFire2: HSprite = this.skullFire;
-        skullFire2.posChanged = true;
-        skullFire2.scaleX = 0.7;
-        skullFire2.posChanged = true;
-        skullFire2.scaleY = 0.7;
-        this.skullFire.alpha = 0.9;
-        var var145: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var145[0] = cast { inner: -4325497, outer: -16746482 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var145);
-        var glowShader: GlowKey = new GlowKey(colorsData);
-        (cast this.pant.addShader(glowShader) : GlowKey);
-        (cast this.top.addShader(glowShader) : GlowKey);
-        this.updateSprites();
+    var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+    var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
+    this.basement = new HSprite(lib, "statueBRBase");
+    this.basementFireLeft = new HSprite(fxLevelFire, "fxQueenArenaFlame");
+    this.basementFireRight = new HSprite(fxLevelFire, "fxQueenArenaFlame");
+    this.cap = new HSprite(lib, "statueBRCap0");
+    this.capTop = new HSprite(lib, "statueBRCapTop");
+    this.pant = new HSprite(lib, "statueBRPantStone");
+    this.skirt = new HSprite(lib, "statueBRSkirt0");
+    this.skull = new HSprite(lib, "statueBRSkull");
+    this.skullBack = new HSprite(lib, "statueBRSkullback");
+    this.skullFire = new HSprite(fxLevelFire, "fxLittleFire");
+    this.top = new HSprite(lib, "statueBRTopStone");
+    this.weapon = new HSprite(lib, "statueBRWeapon");
+    var anim: AnimManager = this.basementFireLeft.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
+    if (!anim.destroyed && anim.stack.length > 0) {
+        anim.stack[anim.stack.length - 1].speed = 0.67;
     }
+    var anim2: AnimManager = this.basementFireRight.get_anim().play("fxQueenArenaFlame", null, null).loop(null);
+    if (!anim2.destroyed && anim2.stack.length > 0) {
+        anim2.stack[anim2.stack.length - 1].speed = 0.67;
+    }
+    var fireColorGradientShader: GradientHiLo = new GradientHiLo(60047, 16777164, null);
+    (cast this.basementFireLeft.addShader(fireColorGradientShader) : GradientHiLo);
+    (cast this.basementFireRight.addShader(fireColorGradientShader) : GradientHiLo);
+    var anim3: AnimManager = this.skullFire.get_anim().play("fxLittleFire", null, null).loop(null);
+    if (!anim3.destroyed && anim3.stack.length > 0) {
+        anim3.stack[anim3.stack.length - 1].speed = 0.67;
+    }
+    var skullFire: HSprite = this.skullFire;
+    skullFire.posChanged = true;
+    skullFire.scaleX = 0.7;
+    skullFire.posChanged = true;
+    skullFire.scaleY = 0.7;
+    this.skullFire.alpha = 0.9;
+    var glowShader: GlowKey = new GlowKey([{ inner: -4325497, outer: -16746482 }]);
+    (cast this.pant.addShader(glowShader) : GlowKey);
+    (cast this.top.addShader(glowShader) : GlowKey);
+    this.updateSprites();
+}
 
     public function setPositions(): Void {
         var basement2: HSprite = this.basement;
