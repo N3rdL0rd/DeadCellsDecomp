@@ -4420,7 +4420,9 @@ class ListEntry extends ListItem {
         CollectorPanel.ME.metaList.select(CollectorPanel.ME.metaList.entries.indexOf(this, null), false, true, null);
         this.isPush = true;
     };
-        this.inter.onRelease = this.inter.onOut = (e) -> this.isPush = false;
+        this.inter.onRelease = this.inter.onOut = function(e: hxd.Event) {
+            this.isPush = false;
+        };
     }
 
     public override function get_wid(): Int {

@@ -302,18 +302,9 @@ class BipartiteGraph {
             return true;
         }
         for (v in (cast this.adj[u] : Array<Int>)) {
-            var var21: Int;
-            var21 = this.pairV[v];
-            var var25: Int;
-            var25 = this._dist[var21];
-            if (var25 < 0) {
-                var25 = this._maxDist;
-            }
-            var var31: Int;
-            var31 = this._dist[u];
-            if (u < 0) {
-                var31 = this._maxDist;
-            }
+            var var21: Int = this.pairV[v];
+            var var25: Int = (var21 < 0 ? this._maxDist : this._dist[var21]);
+            var var31: Int = (u < 0 ? this._maxDist : this._dist[u]);
             if (var25 != var31 + 1) {
                 continue;
             }

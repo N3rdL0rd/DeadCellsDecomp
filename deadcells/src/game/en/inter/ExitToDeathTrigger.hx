@@ -402,7 +402,7 @@ class ExitToDeathTrigger extends en.Interactive {
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
         schema.fieldsNames.push("r");
         var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
+        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast [{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
         schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ExitToDeathTrigger.__clid);
         return schema;
     }

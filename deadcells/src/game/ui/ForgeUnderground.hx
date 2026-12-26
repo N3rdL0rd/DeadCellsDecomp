@@ -1017,60 +1017,13 @@ class ForgeUnderground extends Process {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
             if (!this.cd.fastCheck.exists(75497472)) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
-                var cd2: Cooldown;
-                cd2 = this.cd;
-                var var46: Float;
-                var46 = 0.4 * this.cd.baseFps;
-                var var25: (Void -> Float);
-                var25 = function(): Float {
+                this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
         var f2: FlowBox = this.choices[this.currentIdx].f;
         var arg0CBaseX: Float = this.cBaseX;
         f2.posChanged = true;
         f2.x = arg0CBaseX;
         return arg0CBaseX;
-    };
-                var var26: (Void -> Void);
-                var26 = var25;
-                var var50: Float;
-                var50 = Math.ffloor(var46 * 1000.0) / 1000.0;
-                var var51: Float;
-                var51 = var50;
-                var var28: CdInst;
-                var28 = cd2._getCdObject(75497472);
-                if (var28 == null || !(var50 < var28.frames) || !false) {
-                    if (var50 <= 0.0) {
-                        if (var28 != null) {
-                            cd2.cdList.remove(var28);
-                            var28.frames = 0.0;
-                            var28.cb = null;
-                            cd2.fastCheck.remove(var28.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(75497472, true);
-                        if (var28 != null) {
-                            var28.frames = var50;
-                        } else {
-                            cd2.cdList.push(new CdInst(75497472, var50));
-                        }
-                    }
-                    if (var26 != null) {
-                        if (var51 <= 0.0) {
-                            var f3: FlowBox;
-                            f3 = this.choices[this.currentIdx].f;
-                            var cBaseX2: Float;
-                            cBaseX2 = this.cBaseX;
-                            f3.posChanged = true;
-                            f3.x = cBaseX2;
-                        } else {
-                            var var80: CdInst;
-                            var80 = cd2._getCdObject(75497472);
-                            if (var80 == null) {
-                                throw 'cannot bind onComplete(${75497472}): cooldown ${75497472} isn\'t running';
-                            }
-                            var80.cb = var26;
-                        }
-                    }
-                }
+    });
             }
         } else {
             this.choices[this.currentIdx].cb();

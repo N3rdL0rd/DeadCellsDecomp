@@ -1893,9 +1893,7 @@ class Swamp extends BiomeDisp {
             }
         }
         this.waterZones = var1;
-        var waterZones2: Array<Pkg_level_disp_Swamp_Zone> = cast this.waterZones;
-        var var21: ((Dynamic, Dynamic) -> Int) = (((z1, z2) -> z1.left - z2.left) == null ? null : (z1, z2) -> z1.left - z2.left);
-        waterZones2.sort(var21);
+        this.waterZones.sort((z1, z2) -> z1.left - z2.left);
         var i: Int = 1;
         while (i < this.waterZones.length) {
             var cur: Pkg_level_disp_Swamp_Zone;
@@ -1910,9 +1908,7 @@ class Swamp extends BiomeDisp {
             }
         }
         for (zone in this.waterZones) {
-            var lowerWaterLevel2: Float;
-            lowerWaterLevel2 = this.lowerWaterLevel;
-            this.lowerWaterLevel = Math.max(lowerWaterLevel2, (zone.waterLevel : Int) * 24);
+            this.lowerWaterLevel = Math.max(this.lowerWaterLevel, zone.waterLevel * 24);
         }
         if (this.waterZones.length > 0) {
             this.level.scroller.reflectFarY = this.waterZones[i - 1].waterLevel * 24;

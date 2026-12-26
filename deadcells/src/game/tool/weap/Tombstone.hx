@@ -346,7 +346,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
-                var17 = Math.abs(cinfAnimSpd);
+                var17 = cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd;
             } else {
                 var17 = 1.0;
             }

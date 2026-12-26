@@ -229,7 +229,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var var71: Bool;
         if (this.cd.fastCheck.exists(#if deadcells_windows 849346560 #else 847249408 #end)) {
             var cd2: Cooldown = this.cd;
-            var var33: Float = (1.0 + Math.random() * 0.5) * this.cd.baseFps;
+            var var33: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
             var var10: Bool;
             if (cd2.fastCheck.exists(851443712)) {
                 var10 = true;

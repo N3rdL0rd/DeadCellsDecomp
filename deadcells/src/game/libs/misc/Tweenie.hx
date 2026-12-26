@@ -237,9 +237,7 @@ class Tween {
         }
         var dist: Float = this.to - this.from;
         if (this.type == TType.TRand) {
-            var ln2: Float = this.ln;
-            var var33: Float = (Std.random(100) < 33 ? this.speed * dt : 0.0);
-            this.ln = ln2 + var33;
+            this.ln += (Std.random(100) < 33 ? this.speed * dt : 0.0);
         } else {
             this.ln += this.speed * dt;
         }

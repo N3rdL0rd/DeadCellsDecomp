@@ -125,8 +125,7 @@ class MoneyDoor extends en.inter.Door {
         this.gradient.alpha = 0.93;
         if (!this.cd._hasSetF(864026624, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
-            var price: Int = cast(this.get_price(), Int);
-            pText2.set_textColor((this._level.game.data.money >= price ? 16777100 : 16730152));
+            pText2.set_textColor((cast(this.get_price(), Int) <= this._level.game.data.money ? 16777100 : 16730152));
         }
         if (this._closed && cast(this.get_price(), Int) > 0 && !this.permanentLT.visible) {
             this.permanentLT.show();

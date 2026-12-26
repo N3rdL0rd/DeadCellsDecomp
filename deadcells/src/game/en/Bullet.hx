@@ -1305,10 +1305,7 @@ if (var109 <= 0.0) {
                     if (e.life <= 0 || e.destroyed) {
                         this.onBulletKill(e, this.atk);
                     }
-                    var pierceCount2: Int;
-                    pierceCount2 = this.pierceCount;
-                    this.pierceCount = pierceCount2 - 1;
-                    if (pierceCount2 > 0) {
+                    if (this.pierceCount-- > 0) {
                         this.onPierce();
                     } else {
                         this.destroy();

@@ -173,14 +173,15 @@ class BoilerRoom extends en.Mob {
         }
         super.setAffectS(64, 99999.0);
         this.updateIsInCeilingState();
-        var snd1: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd3: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd4: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd5: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd6: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var snd7: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.moveSounds = [snd1, snd2, snd3, snd4, snd5, snd6, snd7];
+        this.moveSounds = [
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move1.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move2.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move3.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move4.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move5.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move6.wav", hxd.res.Sound); }) : hxd.res.Sound),
+            (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_staphy_move7.wav", hxd.res.Sound); }) : hxd.res.Sound)
+        ];
     }
 
     public function updateIsInCeilingState(): Void {
@@ -4821,16 +4822,18 @@ class BoilerRoom extends en.Mob {
         this.dx *= 0.4;
         this.dy *= 0.4;
         if (this.dx > 0.0) {
-            if (this.onDirChange != null && this.dir != 1) {
-                this.onDirChange(1);
+            var d1:Int = 1;
+            if (this.onDirChange != null && this.dir != d1) {
+                this.onDirChange(d1);
             }
-            this.dir = 1;
+            this.dir = d1;
         } else {
             if (this.dx < 0.0) {
-                if (this.onDirChange != null && this.dir != -1) {
-                    this.onDirChange(-1);
+                var d2:Int = -1;
+                if (this.onDirChange != null && this.dir != d2) {
+                    this.onDirChange(d2);
                 }
-                this.dir = -1;
+                this.dir = d2;
             }
         }
     }

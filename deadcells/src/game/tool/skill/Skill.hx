@@ -257,27 +257,26 @@ class Skill extends Process {
             this.lockOwnerHero(0.085);
         }
         if (this.owner.affects[9].length <= 0) {
-            if (this.owner.affects[23].length <= 0) {
-                var oldCharge: Float;
-                oldCharge = this.chargeF - this.tmod * this.getCastSpeed();
-                this.chargeF = oldCharge;
-                var chargeRatio: Float;
-                if (this.chargeF <= 0.01) {
-                    chargeRatio = 1.0;
-                } else {
-                    var var37: Float;
-                    var37 = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
-                    chargeRatio = (var37 < 0.0 ? 0.0 : (var37 > 1.0 ? 1.0 : var37));
-                }
-                this.onCharging(chargeRatio);
-                if (this.chargeF <= 0.0 && oldCharge == this.chargeF) {
-                    if (this.hasDynamicCharge) {
-                        this.chargeF = 0.01;
-                    } else {
-                        this.execute(null);
-                    }
-                }
+            if (this.owner.affects[23].length > 0) {
                 return;
+            }
+            var s: Skill = this;
+            var oldCharge: Float = s.chargeF - this.tmod * this.getCastSpeed();
+            s.chargeF = oldCharge;
+            var chargeRatio: Float;
+            if (this.chargeF <= 0.01) {
+                chargeRatio = 1.0;
+            } else {
+                var var37: Float = (1.0 - this.chargeF) / (this.chargeMaxF * this.chargeMul);
+                chargeRatio = (var37 < 0.0 ? 0.0 : (var37 > 1.0 ? 1.0 : var37));
+            }
+            this.onCharging(chargeRatio);
+            if (this.chargeF <= 0.0 && oldCharge == this.chargeF) {
+                if (this.hasDynamicCharge) {
+                    this.chargeF = 0.01;
+                } else {
+                    this.execute(null);
+                }
             }
         }
     }

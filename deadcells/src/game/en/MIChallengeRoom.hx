@@ -218,21 +218,21 @@ class MIChallengeRoom extends Entity {
                 var gc: GameCinematic;
                 gc = new GameCinematic();
                 gc.cm.__beginNewQueue();
-                gc.cm.__add(() -> {}, 800, null);
-                gc.cm.__add(() -> this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame(), 0, null);
-                gc.cm.__add(() -> {}, 1100, null);
+                gc.cm.__add(function() {}, 800, null);
+                gc.cm.__add(function() { this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
+                gc.cm.__add(function() {}, 1100, null);
                 gc.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        arg0Hero.dir = 1;
-    }, 0, null);
-                gc.cm.__add(() -> this.openDoor(), 0, null);
-                gc.cm.__add(() -> {}, 200, null);
-                gc.cm.__add(() -> this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame(), 0, null);
-                gc.cm.__add(() -> {}, 1000, null);
-                gc.cm.__add(() -> gc.destroyed = true, 0, null);
+                    var arg0Hero: en.Hero = this.hero;
+                    if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
+                        arg0Hero.onDirChange(1);
+                    }
+                    arg0Hero.dir = 1;
+                }, 0, null);
+                gc.cm.__add(function() { this.openDoor(); }, 0, null);
+                gc.cm.__add(function() {}, 200, null);
+                gc.cm.__add(function() { this.hero.spr.get_anim().play("determined", null, null).stopOnLastFrame(); }, 0, null);
+                gc.cm.__add(function() {}, 1000, null);
+                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             } else {
                 this.openDoor();
             }
@@ -246,17 +246,17 @@ class MIChallengeRoom extends Entity {
                 var gc1: GameCinematic;
                 gc1 = new GameCinematic();
                 gc1.cm.__beginNewQueue();
-                gc1.cm.__add(() -> {}, 1000, null);
+                gc1.cm.__add(function() {}, 1000, null);
                 gc1.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        arg0Hero.dir = 1;
-    }, 0, null);
-                gc1.cm.__add(() -> this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(), 0, null);
-                gc1.cm.__add(() -> {}, 1500, null);
-                gc1.cm.__add(() -> gc1.destroyed = true, 0, null);
+                    var arg0Hero: en.Hero = this.hero;
+                    if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
+                        arg0Hero.onDirChange(1);
+                    }
+                    arg0Hero.dir = 1;
+                }, 0, null);
+                gc1.cm.__add(function() { this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(); }, 0, null);
+                gc1.cm.__add(function() {}, 1500, null);
+                gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
             }
         }
         this.hero.setPauseInfection(false);

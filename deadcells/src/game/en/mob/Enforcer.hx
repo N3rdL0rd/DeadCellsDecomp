@@ -1295,20 +1295,7 @@ class Enforcer extends en.Mob {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
-            var var27: Bool;
-            if (this.shielded) {
-                if (this.affects[28].length <= 0) {
-                    var var95: Float;
-                    var95 = this.shieldHealth - a.finalMissedDmg;
-                    this.shieldHealth = var95;
-                    var27 = var95 <= 0.0;
-                } else {
-                    var27 = false;
-                }
-            } else {
-                var27 = false;
-            }
-            if (var27) {
+            if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
                 var audioTmp1 = this._level.lAudio;
                 var loaderTmp1 = hxd.Res.get_loader();
                 audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_enforcer_shield_break.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);

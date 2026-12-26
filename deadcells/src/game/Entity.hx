@@ -2582,9 +2582,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var pop: PopText = new PopText(this, str, col, this.textIdx, false);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(8388608, 2.0 * this.cd.baseFps, false);
-        var var37: Int = this.textIdx + 1;
-        this.textIdx = var37;
-        if (var37 > 2) {
+        var t: Int = ++this.textIdx;
+        if (t > 2) {
             this.textIdx = 0;
         }
         return pop;

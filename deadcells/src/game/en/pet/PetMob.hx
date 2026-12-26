@@ -1105,12 +1105,7 @@ class PetMob extends en.Mob {
                 aSource = a.source;
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var var50: Float;
-                var50 = this.cx + this.xr;
-                var var61: Float;
-                var61 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var62: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                fx2.hitLines(var50 * 24.0, var61, var62, 16777215, null);
+                fx2.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 16777215, null);
             }
             super.lockAiS(0.5);
         }

@@ -724,12 +724,12 @@ class StartCollectorFight extends GameCinematic {
         var var91: Bool;
         if (this.cd.fastCheck.exists(163577856)) {
             var cd2: Cooldown = this.cd;
-            var var53: Float = (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps;
+            var cd3: Cooldown = this.cd;
+            var var53: Float = (0.1 + Math.random() * 0.19999999999999998) * cd3.baseFps;
             var var16: Bool;
             if (cd2.fastCheck.exists(180355072)) {
                 var16 = true;
             } else {
-                var var60: Float;
                 cd2._setCd(180355072, var53, false, null);
                 var16 = false;
             }

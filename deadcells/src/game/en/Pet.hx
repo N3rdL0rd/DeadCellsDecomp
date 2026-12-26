@@ -115,7 +115,7 @@ class Pet extends Entity {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(236978176, 1.0, false);
         this.destroy();
-        for (i in (cast (cast this.parent : en.Hero).inventory.items : Array<tool.InventItem>)) {
+        for (i in (cast this.parent : en.Hero).inventory.items) {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
                 var oldCD: Float;
                 if ((cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i) != null) {

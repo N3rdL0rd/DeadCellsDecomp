@@ -1197,12 +1197,9 @@ class ItemAltar extends en.Interactive {
                 var stack: Int;
                 stack = Const.getIdealMobTier(Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))));
                 while (v > 0) {
-                    var var34: Int = (v < stack ? v : stack);
-                    _createMoney(var34);
-                    var var69: Int;
-                    var69 = v - stack;
-                    v = var69;
-                    if (var69 <= 0) {
+                    _createMoney(v < stack ? v : stack);
+                    v -= stack;
+                    if (v <= 0) {
                         break;
                     }
                 }

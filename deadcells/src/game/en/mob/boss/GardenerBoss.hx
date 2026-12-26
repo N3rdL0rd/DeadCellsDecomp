@@ -5378,7 +5378,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             this.set_isHittable(true);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2030043136, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * this.cd.baseFps, false);
+            this.cd._setF(2030043136, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * cd2.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelEndAppear_end);
             var audioTmp22 = this._level.lAudio;
             var loaderTmp22 = hxd.Res.get_loader();

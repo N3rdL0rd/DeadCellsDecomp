@@ -40,9 +40,8 @@ class TargetHelper {
         }
         this.currents = var5;
         (cast this.currents : hl.types.ArrayBase).blit(0, cast old, 0, old.length);
-        var currents2: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast this.currents;
         var var28: Int = this.currents.length - 1;
-        currents2[var28] = { e: e, out: false, score: cast 0 };
+        this.currents[var28] = { e: e, out: false, score: cast 0 };
     }
 
     public function remove(e: Entity): Void {

@@ -615,13 +615,7 @@ class CustomItemManager extends Process {
         }
         var isUnavailable: Bool = this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id);
         for (i in this.items) {
-            var userItemMeta: tool.ItemMetaManager;
-            userItemMeta = this.cg.user.itemMeta;
-            var itemAt: { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; };
-            itemAt = this.getItemAt(this.curX, this.curY);
-            var id2: String;
-            id2 = itemAt.id;
-            if (!userItemMeta.hasUnlockedItem(id2)) {
+            if (!this.cg.user.itemMeta.hasUnlockedItem(this.getItemAt(this.curX, this.curY).id)) {
                 continue;
             }
             if (isUnavailable) {

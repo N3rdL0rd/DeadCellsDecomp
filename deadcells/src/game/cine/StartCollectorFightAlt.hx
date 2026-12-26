@@ -1003,7 +1003,8 @@ class StartCollectorFightAlt extends GameCinematic {
         var var220: Bool;
         if (this.cd.fastCheck.exists(163577856)) {
             var cd3: Cooldown = this.cd;
-            var var170: Float = (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps;
+            var cd4: Cooldown = this.cd;
+            var var170: Float = (0.1 + Math.random() * 0.19999999999999998) * cd4.baseFps;
             var var174: Bool;
             if (cd3.fastCheck.exists(180355072)) {
                 var174 = true;

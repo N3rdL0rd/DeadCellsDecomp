@@ -30,7 +30,8 @@ class TimeKeeperSword extends Entity {
         this.radius = 6.0;
         this.heiC = 2;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1778384896, cast(be.getOldSkillInfos("swordRain").props.duration, Float) * this.cd.baseFps, false);
+        var cd3: tool.Cooldown = this.cd;
+        cd2._setF(1778384896, cast(be.getOldSkillInfos("swordRain").props.duration, Float) * cd3.baseFps, false);
         this.hei = this.heiC * 24;
     }
 
@@ -478,12 +479,7 @@ class TimeKeeperSword extends Entity {
             }
         }
         if (this.cd.fastCheck.exists(1778384896)) {
-            var fx2: Fx = this._level.fx;
-            var var120: Float = this.cd._getRatio(1778384896);
-            var var122: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var130: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var43: LevelMap = (this._level == null ? null : this._level.map);
-            fx2.warnTimeKeeperSword(var120, var122, var130, (var43.getGroundY(this.cx, this.cy) + 1) * 24, 5636087);
+            this._level.fx.warnTimeKeeperSword(this.cd._getRatio(1778384896), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
         }
     }
 

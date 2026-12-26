@@ -23,10 +23,9 @@ class SummaryBossRuneEffect extends h2d.Layers {
         this.parentProcess = p;
         this.previousPS = -1.0;
         this.onResize();
-        this.parentProcess.tw.create_(
-            (() -> this.alpha : Void -> Dynamic),
-            function(value: Dynamic): Void { this.alpha = cast(value, Float); },
-            cast 0, 1.0, null, 200.0);
+        this.parentProcess.tw.create_((cast (() -> cast this.alpha) : (Void -> Dynamic)),
+            (function(value: Dynamic): Void { this.alpha = cast(value, Float); }),
+            cast 0, 1.0, null, cast 200);
     }
 
     public function get_pixelScale(): Float {

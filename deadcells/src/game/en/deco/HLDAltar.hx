@@ -79,62 +79,14 @@ class HLDAltar extends en.Deco {
         super.onCooldownEnd(k, subIndex);
         var _tween: Tween;
         if (k == "startOffToOn") {
-            var tw2: Tweenie = this.tw;
-            _tween = tw2.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
-            this.cd._setS(1151336448, (this.transitionTime + this.onTime), false);
-        } else {
-            if (k == "startOnToOff") {
-                var tw3: Tweenie;
-                tw3 = this.tw;
-                
-
-                
-                
-                
-
-                
-
-                _tween = tw3.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var var75: Float;
-                var75 = Math.ffloor((this.transitionTime + this.offTime) * this.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(#if deadcells_windows 847249408 #else 845152256 #end);
-                if (get3 == null || !(var75 < get3.frames) || !false) {
-                    if (var75 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var75;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var75);
-                            cd3.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-            } else {
-                if (k == "fadePulse") {
-                    var tw4: Tweenie;
-                    tw4 = this.tw;
-                    
-
-                    
-                    
-                    
-
-                    
-
-                    _tween = tw4.create_(function(): Dynamic { return this.force; }, function(_setV: Dynamic): Void { this.force = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 15000);
-                    this.playSound = false;
-                }
-            }
+            _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
+            this.cd._setS(1151336448, this.transitionTime + this.onTime, false);
+        } else if (k == "startOnToOff") {
+            _tween = this.tw.create_(function(): Dynamic { return this.glow.alpha; }, function(_setV: Dynamic): Void { this.glow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
+            this.cd._setS(#if deadcells_windows 847249408 #else 845152256 #end, this.transitionTime + this.offTime, false);
+        } else if (k == "fadePulse") {
+            _tween = this.tw.create_(function(): Dynamic { return this.force; }, function(_setV: Dynamic): Void { this.force = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 15000);
+            this.playSound = false;
         }
     }
 

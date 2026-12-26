@@ -23,6 +23,7 @@ class Sickle extends en.Bullet {
         this.pierceCount = 99;
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius;
+        this.radius = cast((this.radius : Null<Float>), Float);
         this.ignoreWalls = true;
         this.ignoreTrashMobs = true;
         this.hasEntityTouchChecks = false;

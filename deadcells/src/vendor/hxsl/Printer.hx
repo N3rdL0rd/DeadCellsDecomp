@@ -60,9 +60,8 @@ class Printer {
                 return ">>>";
             case OpMod:
                 return "%";
-            case OpAssignOp(_):
-                op = (std.Type.enumParameters(op)[0] : haxe.macro.Expr.Binop);
-                return hxsl.Printer.opStr(op) + "=";
+            case OpAssignOp(op):
+                return opStr(op) + "=";
             case OpInterval:
                 return "...";
             case OpArrow:

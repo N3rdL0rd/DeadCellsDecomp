@@ -4170,7 +4170,7 @@ class TwitchVote implements hxbit.Serializable {
             if (v.aliasOf != null) {
                 continue;
             }
-            if (bests.length == 0 || bests[0].count < v.count) {
+            if (bests.length == 0 || v.count > bests[0].count) {
                 bests = [v];
             } else if (v.count == bests[0].count) {
                 bests.push(v);

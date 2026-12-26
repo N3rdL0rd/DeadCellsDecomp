@@ -1029,26 +1029,20 @@ class LegendaryAltar extends en.Interactive {
                 var loader1: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                var _createMoney: ((Int) -> Void);
-                _createMoney = (this_) -> {
+                var _createMoney: ((Int) -> Void) = (this_) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
         e.allocateTo(by);
         e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
         e.dy = -(0.2 + Math.random() * 0.39999999999999997);
         return;
     };
-                var v: Int;
-                v = this.item.getSellValue(null);
+                var v: Int = this.item.getSellValue(null);
                 super.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: v }), 16760576);
-                var stacks: Int;
-                stacks = (v < 6 ? v : 6);
-                var var70: Float;
-                var70 = v / stacks;
-                var stack: Int;
-                stack = Const.getIdealMobTier(Std.int((var70 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0))));
+                var stacks: Int = (v < 6 ? v : 6);
+                var var70: Float = v / stacks;
+                var stack: Int = Const.getIdealMobTier(Std.int((var70 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0))));
                 while (v > 0) {
-                    var var35: Int = (v < stack ? v : stack);
-                    _createMoney(var35);
+                    _createMoney(v < stack ? v : stack);
                     var var77: Int;
                     var77 = v - stack;
                     v = var77;

@@ -36,10 +36,8 @@ class ThrowingTorch extends tool.Cooldown.Weapon {
         }
         return;
     };
-        var sx: Float = super.get_shootX();
-        var sy: Float = this.get_shootY();
-        this.owner._level.fx.shoot(sx, sy, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
-        FlashLight.create(this.owner._level, sx, sy, cast(c, Int), 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor());
+        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
 }

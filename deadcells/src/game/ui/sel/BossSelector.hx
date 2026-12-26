@@ -107,7 +107,7 @@ class BossSelector extends GridSelector {
         this.sections = [];
         this.entries = [];
         this.sectionsCallbacks = [];
-        var tiers: Array<{ var bosses: Array<Data.BossRush_bosses>; }> = cast (cast Data.bossRush.all);
+        var tiers: Array<{ var baseLootLevel: Int; var bosses: Array<Data.BossRush_bosses>; var id: String; var longModeLength: Int; var name: String; }> = cast (cast Data.bossRush.all);
         var tierIndex = 0;
         while (tierIndex < tiers.length) {
             var brData = tiers[tierIndex++];

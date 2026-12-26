@@ -686,10 +686,7 @@ class ExplosiveBarrel extends en.Interactive {
         this.bdx = this.bdy = 0.0;
         super.bump(this.dir * this.forceX, -(isWall ? 0.5 : 1.0) * this.forceY, null);
         var fx2: Fx = this._level.fx;
-        var var28: Float = this.cx + this.xr;
-        var var40: Float = (isWall ? (this.cx + this.xr) * 24.0 - this.dir * this.radius : (this.cy + this.yr) * 24.0);
-        var var15: Null<Int> = (isWall ? this.dir : null);
-        fx2.wood(var28 * 24.0, var40, 3, var15);
+        fx2.wood((this.cx + this.xr) * 24.0, (isWall ? (this.cx + this.xr) * 24.0 - this.dir * this.radius : (this.cy + this.yr) * 24.0), 3, (isWall ? this.dir : null));
         if (isWall && triggerDelay) {
             this.addDelayIfNeeded(super.getDiminishingFactor(61, 1, 5, null) * this.minTimeAfterWallBounce);
         }

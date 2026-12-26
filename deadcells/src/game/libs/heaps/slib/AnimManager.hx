@@ -183,10 +183,11 @@ class AnimManager {
         if (!cast(queueAnim, Bool)) {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
+                var animName: String = transition.anim;
                 var sprLib2: SpriteLib;
                 sprLib2 = this.spr.lib;
                 var zero: Int = 0;
-                if (transition.anim != null && zero >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > zero) {
+                if (animName != null && zero >= 0 && sprLib2.groups.exists(animName) && (sprLib2.groups.get(animName) : LibGroup).frames.length > zero) {
                     var animInstance: AnimInstance;
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);

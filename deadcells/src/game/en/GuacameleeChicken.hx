@@ -64,7 +64,7 @@ class GuacameleeChicken extends Entity {
         this.delayer.addS(null, () -> this.setDepth(Const.DP_ROOM_MAIN), 0.2);
         if (this.hasItem) {
             super.colorize(16711680, 0.3);
-            this.delayer.addS(null, () -> this.shouldCollide = true, 0.4);
+            this.delayer.addS(null, function(): Void { this.shouldCollide = true; }, 0.4);
         }
     }
 

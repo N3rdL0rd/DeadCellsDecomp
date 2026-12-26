@@ -26,7 +26,7 @@ class BatDasher extends en.mob.Bat {
         this.remainingDist = 0.0;
         super(lvl, x, y, this.getKind(), dmgTier, lifeTier);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(136314880, (2.0 + Math.random()) * this.cd.baseFps, false);
+        cd2._setF(136314880, (2.0 + Math.random()) * cd2.baseFps, false);
     }
 
     public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];

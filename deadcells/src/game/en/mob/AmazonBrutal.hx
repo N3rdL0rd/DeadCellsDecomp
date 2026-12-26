@@ -804,17 +804,17 @@ class AmazonBrutal extends en.mob.AmazonBase {
             this.hasGravity = false;
             this.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
             if (this.wallSide == "right") {
-                if (this.onDirChange != null && this.dir != -1) {
-                    this.onDirChange(-1);
+                var dir2 = -1;
+                if (this.onDirChange != null && this.dir != dir2) {
+                    this.onDirChange(dir2);
                 }
-                this.dir = -1;
-            } else {
-                if (this.wallSide == "left") {
-                    if (this.onDirChange != null && this.dir != 1) {
-                        this.onDirChange(1);
-                    }
-                    this.dir = 1;
+                this.dir = dir2;
+            } else if (this.wallSide == "left") {
+                var dir3 = 1;
+                if (this.onDirChange != null && this.dir != dir3) {
+                    this.onDirChange(dir3);
                 }
+                this.dir = dir3;
             }
             this.onWall = true;
             if (this.nextIsTPBool) {

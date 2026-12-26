@@ -2011,8 +2011,7 @@ class Wings extends Power {
         }
         var owner2: Entity = this.owner;
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
-        var var41: Float = (get3 == null ? 0.0 : get3.frames);
-        owner2.setAffectS(61, var41 / this.cd.baseFps);
+        owner2.setAffectS(61, (get3 == null ? 0.0 : get3.frames) / this.cd.baseFps);
         this.shootGround();
     }
 

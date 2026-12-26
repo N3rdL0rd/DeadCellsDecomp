@@ -175,11 +175,12 @@ class Loot extends Entity {
         this.magnetedTo = null;
         super.set_easeSpritePos(true);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(371195904, (0.4 + Math.random() * 0.19999999999999996) * this.cd.baseFps, false);
+        var cd3: tool.Cooldown = this.cd;
+        cd2._setF(371195904, (0.4 + Math.random() * 0.19999999999999996) * cd3.baseFps, false);
         this.dy = -(0.3 + Math.random() * 0.5);
         this.frict = 0.92;
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(377487360, 0.3 * this.cd.baseFps, false);
+        var cd4: tool.Cooldown = this.cd;
+        cd4._setF(377487360, 0.3 * this.cd.baseFps, false);
         this.lockFor(0.4 + Math.random() * 0.19999999999999996);
         this.colLayer = 0;
     }

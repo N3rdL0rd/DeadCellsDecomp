@@ -38,7 +38,7 @@ class FireAreaEmitter extends en.Deco {
         this._level.fx.aoeFire(posX, posY, this.blue);
         var cd2: tool.Cooldown = this.cd;
         var var30: Int = 922746880 | (i & 2097151);
-        var var34: Float = (0.2 + Math.random() * 0.2) * this.cd.baseFps;
+        var var34: Float = (0.2 + Math.random() * 0.2) * cd2.baseFps;
         var var17: Bool;
         if (cd2.fastCheck.exists(var30)) {
             var17 = true;

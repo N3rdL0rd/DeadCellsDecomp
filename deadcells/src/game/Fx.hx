@@ -12629,17 +12629,19 @@ class Fx extends Process {
 
     public function playMobAttackAnim(e: en.Mob, id: String, c: Null<Int> = 16711680, scale: Null<Float> = 1.0, speed: Null<Float> = 1.0): HParticle {
         var p: HParticle = this.allocMobNormal(this.getEnemyTile(id), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0);
-        var var38: Int = cast(c, Int);
-        var var38Ratio1: Float = 1.0;
-        var var41: Float = (cast(16777215, UInt)) >>> 16;
-        var var46: Float = var41 + ((cast(var38, UInt) >>> 16) - var41) * var38Ratio1;
-        p.r = Std.int((var46 > 0.0 ? var46 + 0.5 : (var46 < 0.0 ? var46 - 0.5 : 0.0))) / 255.0;
-        var var60: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var67: Float = var60 + ((cast(var38, UInt) >>> 8 & 255) - var60) * var38Ratio1;
-        p.g = Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0))) / 255.0;
-        var var79: Float = (cast(16777215, UInt)) & 255;
-        var var84: Float = var79 + ((cast(var38, UInt) & 255) - var79) * var38Ratio1;
-        p.b = Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) / 255.0;
+        {
+            var var38: Int = cast(c, Int);
+            var var38Ratio1: Float = 1.0;
+            var var41: Float = (cast(16777215, UInt)) >>> 16;
+            var var46: Float = var41 + ((cast(var38, UInt) >>> 16) - var41) * var38Ratio1;
+            p.r = Std.int((var46 > 0.0 ? var46 + 0.5 : (var46 < 0.0 ? var46 - 0.5 : 0.0))) / 255.0;
+            var var60: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var67: Float = var60 + ((cast(var38, UInt) >>> 8 & 255) - var60) * var38Ratio1;
+            p.g = Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0))) / 255.0;
+            var var79: Float = (cast(16777215, UInt)) & 255;
+            var var84: Float = var79 + ((cast(var38, UInt) & 255) - var79) * var38Ratio1;
+            p.b = Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0))) / 255.0;
+        }
         p.scaleX = (e.sprScaleX + e.sprScaleY) * 0.5 * e.dir * cast(scale, Float);
         p.scaleY = (e.sprScaleX + e.sprScaleY) * 0.5 * cast(scale, Float);
         p.playAnimAndKill(Assets.fxEnemy, id, speed);
