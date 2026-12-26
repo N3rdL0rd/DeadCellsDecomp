@@ -25,6 +25,9 @@ struct Args {
     api_key: String,
     #[arg(long, default_value = "devin/swe-2-flash")]
     model: String,
+    /// Sent as `reasoning_effort`.
+    #[arg(long, default_value = "max")]
+    effort: String,
     /// Functions in flight. Most are waiting on a build, so set this far above --slots.
     #[arg(long, default_value_t = 160)]
     agents: usize,
@@ -144,7 +147,7 @@ async fn main() -> Result<()> {
     let mut builders = JoinSet::new();
     for id in 0..a.slots { builders.spawn(sched.clone().builder(id)); }
     builders.spawn(sched.clone().confirmer());
-    let llm = Arc::new(llm::Llm::new(&a.base_url, a.api_key.clone(), a.model.clone(), a.model_concurrency)?);
+    let llm = Arc::new(llm::Llm::new(&a.base_url, a.api_key.clone(), a.model.clone(), a.effort.clone(), a.model_concurrency)?);
     let limits = Arc::new(agent::Limits { turns: a.turns, submits: a.submits, variants: a.variants.max(1), stall: a.stall });
     let mut ledger = std::fs::OpenOptions::new().create(true).append(true).open(ledger_path)?;
 

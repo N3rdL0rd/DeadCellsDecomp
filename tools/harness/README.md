@@ -35,6 +35,7 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 | `--slots` | 16 | Concurrent stripped compiles, ~1 GB each. The full tree (~4.4 GB) is one more. |
 | `--agents` | 160 | Functions in flight. Batch size comes from agents waiting. |
 | `--model-concurrency` | 48 | Raise to whatever your server sustains. |
+| `--effort` | max | Sent as `reasoning_effort`. |
 | `--max-batch` / `--linger-secs` | 64 / 3 | A longer linger gives bigger batches and more latency. |
 | `--turns` / `--submits` / `--stall` | 30 / 10 / 4 | Per-function budgets; the last two count rounds. |
 | `--variants` | 4 | Bodies a model may send in one round. |
