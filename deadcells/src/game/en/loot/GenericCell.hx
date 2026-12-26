@@ -62,7 +62,7 @@ class GenericCell extends en.Loot {
             th.init(this);
             th.closestTo(th.owner, 100.0, 1.0);
             if (th.hasRemaining()) {
-                super.startMagnet((cast th.getBest() : en.Hero));
+                super.startMagnet(cast th.getBest());
             }
         }
     }

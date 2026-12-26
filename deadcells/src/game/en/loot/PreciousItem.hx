@@ -34,8 +34,8 @@ class PreciousItem extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         super.lockFor(0.6 + Math.random() * 0.20000000000000007);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
+        var cd: tool.Cooldown = this.cd;
+        cd._setF(455081984, (0.2 + Math.random() * 0.2) * cd.baseFps, false);
     }
 
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);

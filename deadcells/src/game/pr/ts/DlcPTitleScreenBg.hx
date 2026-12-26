@@ -1716,7 +1716,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             }
         }
         var cd3: Cooldown = this.cd;
-        var var91: Float = (0.05 + Math.random() * 0.05) * this.cd.baseFps;
+        var var91: Float = (0.05 + Math.random() * 0.05) * cd3.baseFps;
         var var25: Bool;
         if (cd3.fastCheck.exists(322961408)) {
             var25 = true;

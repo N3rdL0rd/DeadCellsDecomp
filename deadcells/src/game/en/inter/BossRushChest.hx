@@ -723,7 +723,8 @@ class BossRushChest extends en.Interactive {
         this.bpPopIdx++;
         if (this.blueprints.length > 0) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(857735168, (0.2 + Math.random() * 0.09999999999999998) * this.cd.baseFps, false);
+            var cd3: tool.Cooldown = this.cd;
+            cd2._setF(857735168, (0.2 + Math.random() * 0.09999999999999998) * cd3.baseFps, false);
         }
     }
 
