@@ -16,6 +16,9 @@ const LISTING_LINES: usize = 2000;
 /// Characters of conversation sent to the model, leaving its 262k-token window room to answer.
 const HISTORY: usize = 500_000;
 
+/// Opcode meanings (from crashlink's `opcode_docs`) and observed Haxe 4.0.5 code generation.
+const REFERENCE: &str = include_str!("reference.md");
+
 pub struct Limits { pub turns: usize, pub submits: usize, pub variants: usize, pub stall: usize }
 
 #[derive(Serialize, Debug)]
@@ -226,7 +229,7 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
         Outcome::CompileError(e) => format!("compile error:\n{e}"),
         Outcome::HarnessError(e) => bail!("{e}"),
     };
-    messages.push(json!({"role": "system", "content": SYSTEM}));
+    messages.push(json!({"role": "system", "content": format!("{SYSTEM}\n\n{REFERENCE}")}));
     messages.push(json!({"role": "user", "content": format!(
         "Target: {}\nFile: {} (body starts at line {line})\n\nThe file around it:\n{around}\n\
          Original bytecode:\n{}\nCurrent body:\n{body}\n\nCurrent result:\n{first_text}",
