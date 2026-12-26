@@ -50,6 +50,12 @@ Useful follow-up tools:
 - `uv run tools/build_site.py` refreshes the [progress page](progress/index.html) and appends a snapshot to `docs/progress/history.json`.
 - `uv run tools/diff_opcodes.py --function Class.method --explain` shows both the opcode diff and the canonical crashlink equivalence forms.
 
+`diff_report.py` and `build_site.py` publish what CI publishes, so they use the Rust `hlbc-equiv` engine instead of crashlink. Install its scorer once (needs a Rust toolchain), using the revision pinned as `HLBC_REV` in `.github/workflows/build.yml`:
+
+```bash
+cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev <HLBC_REV> hlbc-equiv --bin hlbc-score
+```
+
 ## Working on a function
 
 Find a target in the diff report or with `diff_opcodes.py --function`, edit its source under `deadcells/src/game`, rebuild, and rescore. A function counts as matched when its opcode sequence is identical or when crashlink's behavioural signatures prove both implementations equivalent. The equivalence check abstracts away register allocation, instruction ordering, constant materialisation, dead code, and jump layout, but still rejects differences in calls, stores, allocations, and throwing checks.

@@ -56,7 +56,7 @@ uv run tools/diff_report.py --game-only --output function-diffs.html
 uv run tools/build_site.py
 ```
 
-The original `hlboot.dat` needed for comparisons is not distributed with this repository. See the [matching pipeline](docs/matching_pipeline.md) for scoring details and the CI artifact configuration.
+`diff_report.py` and `build_site.py` also need `hlbc-score`; see [Getting Started](docs/gettingstarted.md#build-and-score). The original `hlboot.dat` needed for comparisons is not distributed with this repository. See the [matching pipeline](docs/matching_pipeline.md) for scoring details and the CI artifact configuration.
 
 ## Future Plans
 

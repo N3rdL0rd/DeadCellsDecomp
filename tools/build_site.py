@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-Static progress site: overall function match (via diff_opcodes) plus which
+Static progress site: overall function match (via hlbc-equiv) plus which
 .hx files are marked fully decompiled, history over time, and a filterable
 class table.
 
 Each run appends a snapshot (commit, timestamp, avg score, matched/total
 counts) to docs/progress/history.json and renders docs/progress/index.html.
 
+Needs the `hlbc-score` binary on PATH (see `rust_compare.py`).
+
 Usage:
-    uv run tools/build_site.py                     # writes docs/progress/index.html
-    uv run tools/build_site.py --out some/dir
+    python3 tools/build_site.py                     # writes docs/progress/index.html
+    python3 tools/build_site.py --out some/dir
 """
 
 import argparse
@@ -20,11 +22,8 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
-from crashlink.core import Bytecode
+from rust_compare import ORIGINAL_HL, RECOMPILED_HL, ROOT, compare
 
-from diff_opcodes import ORIGINAL_HL, RECOMPILED_HL, compare_project, game_top_level_names, is_game_function
-
-ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "deadcells" / "src" / "game"
 DONE_MARKER = "// This file has been completely decompiled."
 PROGRESS_DIR = ROOT / "docs" / "progress"
@@ -369,7 +368,7 @@ PAGE = """<!doctype html>
   </ul>
   <details class="method">
     <summary>How matching and file completion are measured</summary>
-    <p>The opcode score is the average per-function similarity from <code>tools/diff_opcodes.py</code>, adjusted when crashlink behavioural signatures prove two implementations are equivalent despite different opcodes. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
+    <p>The opcode score is the average per-function opcode similarity, adjusted when hlbc-equiv behavioural signatures prove two implementations are equivalent despite different opcodes. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
   </details>
 </section>
 
@@ -504,23 +503,10 @@ def build(
     original_path: str,
     recompiled_path: str,
     *,
-    strict: bool = True,
-    use_equivalence: bool = True,
-    jobs: int | None = None,
     variant: str = "linux",
 ) -> None:
     cfg = VARIANTS[variant]
-    original = Bytecode.from_path(original_path)
-    recompiled = Bytecode.from_path(recompiled_path)
-    game_names = game_top_level_names(include_windows=cfg["windows"])
-    results = compare_project(
-        original,
-        recompiled,
-        strict=strict,
-        use_equivalence=use_equivalence,
-        jobs=jobs,
-        name_filter=lambda name: is_game_function(name, game_names),
-    )
+    results = compare(original_path, recompiled_path, windows=cfg["windows"])
 
     total_funcs = len(results)
     exact_funcs = sum(1 for r in results.values() if r["status"] == "matched")
@@ -611,21 +597,10 @@ def main() -> None:
     parser.add_argument("--out", default=None, help="output directory (default depends on --variant)")
     parser.add_argument("--original", default=str(ORIGINAL_HL))
     parser.add_argument("--recompiled", default=str(RECOMPILED_HL))
-    parser.add_argument("--jobs", type=int, default=None)
-    parser.add_argument("--no-equivalence", action="store_true")
-    parser.add_argument("--relaxed", action="store_true")
     args = parser.parse_args()
 
     out = Path(args.out) if args.out else Path(VARIANTS[args.variant]["out"])
-    build(
-        out,
-        args.original,
-        args.recompiled,
-        strict=not args.relaxed,
-        use_equivalence=not args.no_equivalence,
-        jobs=args.jobs,
-        variant=args.variant,
-    )
+    build(out, args.original, args.recompiled, variant=args.variant)
 
 
 if __name__ == "__main__":

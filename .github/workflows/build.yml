@@ -19,6 +19,8 @@ jobs:
     env:
       HAXE_STD_PATH: ${{ github.workspace }}/.haxe-4.0.5/std
       HAXELIB_PATH: ${{ github.workspace }}/.haxe405-libs/haxelib
+      # Engine behind the diff report and progress sites. Bumping it can change published match counts.
+      HLBC_REV: 54633a5f68f9ce0b5dc33c67677a0f9fab24deea
     steps:
       - uses: actions/checkout@v4
 
@@ -26,12 +28,18 @@ jobs:
         with:
           python-version: '3.13'
 
-      - uses: astral-sh/setup-uv@v5
+      - name: Cache hlbc-score
+        id: hlbc-score
+        uses: actions/cache@v4
         with:
-          enable-cache: true
+          path: ~/.cargo/bin/hlbc-score
+          key: hlbc-score-${{ runner.os }}-${{ env.HLBC_REV }}
 
-      - name: Install Python dependencies
-        run: uv sync --frozen
+      - name: Install hlbc-score
+        if: steps.hlbc-score.outputs.cache-hit != 'true'
+        run: >-
+          cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV"
+          hlbc-equiv --bin hlbc-score
 
       - name: Install Neko runtime
         run: |
@@ -95,19 +103,19 @@ jobs:
 
       - name: Generate per-function diff report
         if: steps.fetch.outputs.have == 'true'
-        run: uv run tools/diff_report.py --game-only --output function-diffs.html
+        run: python3 tools/diff_report.py --game-only --output function-diffs.html
 
       # The Windows site is generated first so the Linux site can link to it.
       - name: Generate Windows progress site
         if: steps.fetch.outputs.have_windows == 'true'
         run: >-
-          uv run tools/build_site.py --variant windows
+          python3 tools/build_site.py --variant windows
           --original hlboot-windows.dat
           --recompiled deadcells/bin/windows/hlboot.dat
 
       - name: Generate progress site
         if: steps.fetch.outputs.have == 'true'
-        run: uv run tools/build_site.py
+        run: python3 tools/build_site.py
 
       - name: Configure GitHub Pages
         if: steps.fetch.outputs.have == 'true'

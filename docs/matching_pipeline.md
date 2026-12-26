@@ -83,6 +83,10 @@ uv run python tools/test_score_server.py
 
 Fall back to the full build plus `diff_opcodes.py` / `diff_report.py` when the question is whole-program rather than per-function: field and method ordering, `$Data`/`$Const` index shifts, generic signature changes at call sites, functions missing from the full build, and any final progress count. A stub-built `.hl` contains only its target classes, so functions outside the stub report as missing in the recompiled image by construction; that is a property of the stub, not a match result. Use the server to iterate, then confirm on a full `build.opengl.hxml` build.
 
+### CI reports
+
+`diff_report.py` and `build_site.py` take their verdicts from `hlbc-score` (the `hlbc-equiv` crate), through `tools/rust_compare.py`. `diff_opcodes.py` and the score server use crashlink, so their equivalence verdicts can differ from the published ones; byte-identical results agree. See [Getting Started](gettingstarted.md) to install `hlbc-score`.
+
 ### `tools/diff_report.py`
 
 Builds a standalone HTML report containing unified opcode diffs for every function that is not byte-identical. The report includes partial functions, functions proven equivalent despite differing opcodes, and functions missing from the recompiled build.
@@ -148,4 +152,4 @@ The decompiled game source currently uses files under `deadcells/src/vendor` for
 Secrets (both optional; each step is skipped when its secret is unset):
 
 - `HLBOOT_DAT_URL` - URL of the original Linux `hlboot.dat`. Enables `function-diffs.html` (`tools/diff_report.py --game-only`) and the Linux progress site at the Pages root.
-- `HLBOOT_WINDOWS_DAT_URL` - URL of the original Windows bytecode (the `HLB` image embedded in the Windows `deadcells_gl.exe`, extracted to a standalone file; crashlink also loads the `.exe` directly). Enables the Windows progress site at `/windows/`, which scores `deadcells/bin/windows/hlboot.dat` against it using `tools/build_site.py --variant windows` and uses its own sand/rust colour scheme. The Linux site links to it only when it was generated.
+- `HLBOOT_WINDOWS_DAT_URL` - URL of the original Windows bytecode (the `HLB` image embedded in the Windows `deadcells_gl.exe`, extracted to a standalone file). Enables the Windows progress site at `/windows/`, which scores `deadcells/bin/windows/hlboot.dat` against it using `tools/build_site.py --variant windows` and uses its own sand/rust colour scheme. The Linux site links to it only when it was generated.
