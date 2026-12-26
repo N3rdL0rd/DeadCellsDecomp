@@ -71,6 +71,21 @@ fn describe(s: &Score) -> String {
     format!("{head}\n{}", clip(s.diff.as_deref().unwrap_or(""), 300))
 }
 
+/// The progress line printed for one submission.
+fn attempt_line(o: &Outcome) -> String {
+    let scored = |s: &Score| match s.matched {
+        true => "MATCHED".to_string(),
+        false if s.score >= 1.0 => "identical opcodes, unproven".to_string(),
+        false => format!("{:.1}%", s.score * 100.0),
+    };
+    match o {
+        Outcome::Scored(s) => scored(s),
+        Outcome::Shared { report, target, .. } => format!("{report}; target {}", scored(target)),
+        Outcome::CompileError(e) => format!("compile error: {}", e.lines().next().unwrap_or_default().chars().take(160).collect::<String>()),
+        Outcome::HarnessError(e) => format!("harness error: {e}"),
+    }
+}
+
 async fn search(root: &Path, pattern: &str) -> Result<String> {
     let out = tokio::process::Command::new("grep").args(["-rnE", "--include=*.hx", "-e", pattern, "src"]).current_dir(root).output().await?;
     let text = String::from_utf8_lossy(&out.stdout);
@@ -138,7 +153,9 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
                         if report.submits >= limits.submits { bail!("submission budget exhausted"); }
                         report.submits += 1;
                         since_best += 1;
-                        match sched.submit(func.clone(), body).await {
+                        let outcome = sched.submit(func.clone(), body).await;
+                        eprintln!("  {} #{}: {}", func.name, report.submits, attempt_line(&outcome));
+                        match outcome {
                             Outcome::Scored(s) => {
                                 if s.matched { report.status = "matched"; }
                                 if s.score > report.best { report.best = s.score; since_best = 0; }
@@ -171,7 +188,9 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
                         if edits.is_empty() { bail!("no edits"); }
                         if report.submits >= limits.submits { bail!("submission budget exhausted"); }
                         report.submits += 1;
-                        match sched.shared(func, edits, None).await {
+                        let outcome = sched.shared(func, edits, None).await;
+                        eprintln!("  {} #{} (shared edit): {}", func.name, report.submits, attempt_line(&outcome));
+                        match outcome {
                             Outcome::Shared { accepted, report: r, target } => {
                                 if accepted && target.matched { report.status = "matched"; }
                                 if accepted && target.score > report.best { report.best = target.score; since_best = 0; }

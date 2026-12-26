@@ -7,8 +7,8 @@ mod source;
 
 use anyhow::{bail, Result};
 use clap::Parser;
-use std::{collections::{HashSet, VecDeque}, io::Write, path::PathBuf, sync::Arc, time::Duration};
-use tokio::task::JoinSet;
+use std::{collections::{HashSet, VecDeque}, io::Write, path::PathBuf, sync::{atomic::Ordering::Relaxed, Arc}, time::Duration};
+use tokio::{task::JoinSet, time::Instant};
 
 #[derive(Parser)]
 #[command(about = "Batched matching-decompilation agent harness")]
@@ -59,12 +59,30 @@ struct Args {
     submits: usize,
     #[arg(long, default_value_t = 4)]
     stall: usize,
+    /// Seconds between token and progress updates.
+    #[arg(long, default_value_t = 60, value_parser = clap::value_parser!(u64).range(1..))]
+    report_secs: u64,
     /// Compare two images function by function and exit (checks a warm build against a cold one).
     #[arg(long, num_args = 2, value_names = ["REFERENCE", "IMAGE"])]
     compare: Vec<PathBuf>,
     /// Print what the source index covers and exit.
     #[arg(long)]
     index_only: bool,
+}
+
+fn short(n: u64) -> String {
+    match n {
+        0..1_000 => n.to_string(),
+        1_000..1_000_000 => format!("{:.1}k", n as f64 / 1e3),
+        _ => format!("{:.2}M", n as f64 / 1e6),
+    }
+}
+
+fn token_line(u: &llm::Usage, since: Instant) -> String {
+    let total = u.total.load(Relaxed);
+    let per_min = (total as f64 / since.elapsed().as_secs_f64().max(1.0) * 60.0) as u64;
+    format!("{} tokens ({} prompt, {} completion), {}/min",
+        short(total), short(u.prompt.load(Relaxed)), short(u.completion.load(Relaxed)), short(per_min))
 }
 
 #[tokio::main]
@@ -127,6 +145,9 @@ async fn main() -> Result<()> {
 
     let mut agents = JoinSet::new();
     let (mut finished, mut matched, mut errors) = (0, 0, 0);
+    let started = Instant::now();
+    let period = Duration::from_secs(a.report_secs);
+    let mut ticker = tokio::time::interval_at(started + period, period);
     loop {
         while agents.len() < a.agents {
             let Some(f) = queue.pop_front() else { break };
@@ -146,8 +167,10 @@ async fn main() -> Result<()> {
                 if errors >= 20 { bail!("20 errors in a row: check the model endpoint and scorer"); }
             }
             Some(dead) = builders.join_next() => bail!("a builder stopped: {dead:?}"),
+            _ = ticker.tick() => eprintln!("[tokens] {} | {finished} finished, {matched} matched, {} in flight, {} queued",
+                token_line(&llm.usage, started), agents.len(), queue.len()),
         }
     }
-    eprintln!("done: {matched}/{finished} matched");
+    eprintln!("done: {matched}/{finished} matched, {}", token_line(&llm.usage, started));
     Ok(())
 }

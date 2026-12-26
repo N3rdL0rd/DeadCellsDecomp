@@ -25,6 +25,10 @@ taskset -c 0-19 systemd-run --user --scope -p MemoryMax=96G \
 
 Start with `--limit`, then read `git diff`, `ledger.jsonl` and `transcripts/` in the work directory.
 
+Progress goes to stderr: one line per submission (`  name #2: 91.4%`), one per finished function, one per
+build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the current run only;
+`ledger.jsonl` records them per finished function. Transcripts are written when a function finishes.
+
 | Flag | Default | Notes |
 |---|---|---|
 | `--slots` | 16 | Concurrent compiles, ~4.4 GB each. 1 gives a single build tree. |
