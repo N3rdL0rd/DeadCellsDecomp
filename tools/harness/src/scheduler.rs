@@ -1,6 +1,6 @@
 //! Combines candidates from many agents into shared builds; serializes everything that cannot be shared.
 
-use crate::{build::{CompileError, Slot}, matcher::{Matcher, Score}, source::{self, Func}};
+use crate::{build::{CompileError, Slot}, matcher::{Matcher, Score}, source::{self, Func}, ui::{self, log}};
 use anyhow::{anyhow, bail, Result};
 use std::{collections::{HashMap, HashSet, VecDeque}, path::{Path, PathBuf}, sync::{atomic::{AtomicUsize, Ordering}, Arc}, time::{Duration, Instant}};
 use tokio::sync::{oneshot, Mutex, Notify, OwnedRwLockReadGuard, RwLock, Semaphore};
@@ -28,6 +28,10 @@ struct Submission {
 struct Queue { items: std::sync::Mutex<VecDeque<Submission>>, wake: Notify }
 
 impl Queue {
+    fn len(&self) -> usize {
+        self.items.lock().unwrap().len()
+    }
+
     fn push(&self, s: Submission) {
         self.items.lock().unwrap().push_back(s);
         self.wake.notify_one();
@@ -67,8 +71,11 @@ pub struct Scheduler {
     fast: Queue,
     /// Bodies that passed it, waiting for a full build.
     confirm: Queue,
-    /// Body batches hold `read`; a shared edit holds `write`.
+    /// Confirmations, which commit, hold `read`; a shared edit holds `write`. Stripped builds write
+    /// nothing to the repository and need neither.
     structure: Arc<RwLock<()>>,
+    /// Lets one shared edit at a time ask for `structure`, so confirmations get in between them.
+    shared_turn: Mutex<()>,
     /// Append-only log of files changed in the repo, so slots know what to re-copy.
     committed: std::sync::Mutex<Vec<PathBuf>>,
     /// The one full tree: baseline, confirmations and shared edits.
@@ -84,7 +91,7 @@ impl Scheduler {
     pub fn new(cfg: Config, matcher: Arc<dyn Matcher>) -> Result<Arc<Self>> {
         let full = Slot::create(&cfg.repo, cfg.work.join("slots/full"), false)?;
         Ok(Arc::new(Self {
-            cfg, matcher, fast: Default::default(), confirm: Default::default(), structure: Default::default(),
+            cfg, matcher, fast: Default::default(), confirm: Default::default(), structure: Default::default(), shared_turn: Default::default(),
             committed: Default::default(), full_slot: Mutex::new(full), images: Default::default(), scoring: Arc::new(Semaphore::new(4)), baseline: Default::default(),
         }))
     }
@@ -107,9 +114,21 @@ impl Scheduler {
             Err(e) => bail!("the unmodified tree does not build: {}", join(&e)),
         };
         let scores = self.score(image, self.matcher.names(), false).await?;
-        eprintln!("baseline: {}/{} matched", scores.iter().filter(|s| s.matched).count(), scores.len());
+        log!("baseline: {}/{} matched", scores.iter().filter(|s| s.matched).count(), scores.len());
         *self.baseline.lock().unwrap() = scores.into_iter().map(|s| (s.name.clone(), s)).collect();
         Ok(())
+    }
+
+    /// (matched, scorable) among `funcs` at the committed state.
+    pub fn matched_among(&self, funcs: &HashMap<String, Func>) -> (usize, usize) {
+        let baseline = self.baseline.lock().unwrap();
+        funcs.keys().filter_map(|n| baseline.get(n)).filter(|s| s.present)
+            .fold((0, 0), |(matched, all), s| (matched + s.matched as usize, all + 1))
+    }
+
+    /// Bodies waiting for (a stripped build, a full build).
+    pub fn queued(&self) -> (usize, usize) {
+        (self.fast.len(), self.confirm.len())
     }
 
     /// Entry point for agents. Body must already have passed `source::check_body`.
@@ -129,10 +148,9 @@ impl Scheduler {
         loop {
             self.fast.wait().await;
             tokio::time::sleep(self.cfg.linger).await;
-            let guard = Arc::new(self.structure.clone().read_owned().await);
             let batch = self.fast.drain(self.cfg.max_batch);
             if batch.is_empty() { continue; }
-            self.run_batch(&label, &mut slot, batch, guard).await;
+            self.run_batch(&label, &mut slot, batch, None).await;
         }
     }
 
@@ -145,11 +163,11 @@ impl Scheduler {
             let batch = self.confirm.drain(self.cfg.max_batch);
             if batch.is_empty() { continue; }
             let mut slot = self.full_slot.lock().await;
-            self.run_batch("confirm", &mut slot, batch, guard).await;
+            self.run_batch("confirm", &mut slot, batch, Some(guard)).await;
         }
     }
 
-    async fn run_batch(self: &Arc<Self>, label: &str, slot: &mut Slot, batch: Vec<Submission>, guard: Arc<OwnedRwLockReadGuard<()>>) {
+    async fn run_batch(self: &Arc<Self>, label: &str, slot: &mut Slot, batch: Vec<Submission>, guard: Option<Arc<OwnedRwLockReadGuard<()>>>) {
         let mut groups = vec![batch];
         while let Some(group) = groups.pop() {
             let started = Instant::now();
@@ -157,14 +175,14 @@ impl Scheduler {
             match self.try_group(slot, group, guard.clone()).await {
                 Ok(split) => groups.extend(split),
                 // Replies were dropped with the group, so waiting agents see a HarnessError.
-                Err(e) => eprintln!("[{label}] {e:#}"),
+                Err(e) => log!("[{label}] {e:#}"),
             }
-            eprintln!("[{label}] built a batch of {size} in {:.0?}", started.elapsed());
+            log!("[{label}] built a batch of {size} in {:.0?}", started.elapsed());
         }
     }
 
     /// Builds one group. Returns groups that still need building.
-    async fn try_group(self: &Arc<Self>, slot: &mut Slot, group: Vec<Submission>, guard: Arc<OwnedRwLockReadGuard<()>>) -> Result<Vec<Vec<Submission>>> {
+    async fn try_group(self: &Arc<Self>, slot: &mut Slot, group: Vec<Submission>, guard: Option<Arc<OwnedRwLockReadGuard<()>>>) -> Result<Vec<Vec<Submission>>> {
         let mut by_file: HashMap<PathBuf, Vec<Submission>> = HashMap::new();
         for s in group { by_file.entry(s.func.file.clone()).or_default().push(s); }
 
@@ -188,11 +206,14 @@ impl Scheduler {
         let committed = self.committed.lock().unwrap().clone();
         let keep = live.iter().map(|(s, _)| s.func.name.as_str()).collect();
         slot.prepare(&self.cfg.repo, &committed, &patches, &keep)?;
-        match slot.build(&self.cfg.haxe, &self.cfg.hxml, self.cfg.build_timeout).await? {
+        let compiling = ui::Held::new(&ui::COUNT.compiling);
+        let built = slot.build(&self.cfg.haxe, &self.cfg.hxml, self.cfg.build_timeout).await?;
+        drop(compiling);
+        match built {
             Ok(built) => {
                 let stripped = slot.stripped;
                 // Move the image out of the slot and score it in the background, so the slot
-                // can start compiling the next batch. The guard keeps shared edits out until then.
+                // can start compiling the next batch. A guard keeps shared edits out until then.
                 let image = self.cfg.work.join(format!("slots/image-{}.hl", self.images.fetch_add(1, Ordering::Relaxed)));
                 std::fs::rename(built, &image)?;
                 let permit = self.scoring.clone().acquire_owned().await?;
@@ -200,7 +221,7 @@ impl Scheduler {
                 tokio::spawn(async move {
                     let _held = (guard, permit);
                     if let Err(e) = sched.deliver(&image, live.into_iter().map(|(s, _)| s).collect(), stripped).await {
-                        eprintln!("scoring: {e:#}");
+                        log!("scoring: {e:#}");
                     }
                     let _ = std::fs::remove_file(image);
                 });
@@ -246,7 +267,7 @@ impl Scheduler {
             } else if score.matched {
                 self.commit_body(&s.func, &s.body, &score)?;
             } else if s.provisional {
-                eprintln!("[confirm] {}: matched in the stripped build only, not committed", s.func.name);
+                log!("[confirm] {}: matched in the stripped build only, not committed", s.func.name);
             }
             let _ = s.reply.send(Outcome::Scored(score));
         }
@@ -284,7 +305,11 @@ impl Scheduler {
     }
 
     async fn try_shared(&self, target: &Func, edits: Vec<Edit>, body: Option<String>) -> Result<Outcome> {
+        let waiting = ui::Held::new(&ui::COUNT.shared_waiting);
+        let _turn = self.shared_turn.lock().await;
         let _guard = self.structure.write().await;
+        drop(waiting);
+        let _building = ui::Held::new(&ui::COUNT.shared_building);
         let root = self.cfg.repo.join("deadcells");
         let mut patches: HashMap<PathBuf, String> = HashMap::new();
         for e in &edits {

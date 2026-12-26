@@ -4,9 +4,11 @@ mod llm;
 mod matcher;
 mod scheduler;
 mod source;
+mod ui;
 
 use anyhow::{bail, Result};
 use clap::Parser;
+use ui::log;
 use std::{collections::{HashSet, VecDeque}, io::Write, path::PathBuf, sync::{atomic::Ordering::Relaxed, Arc}, time::Duration};
 use tokio::{task::JoinSet, time::Instant};
 
@@ -29,10 +31,10 @@ struct Args {
     #[arg(long, default_value = "max")]
     effort: String,
     /// Functions in flight. Most are waiting on a build, so set this far above --slots.
-    #[arg(long, default_value_t = 160)]
+    #[arg(long, default_value_t = 320)]
     agents: usize,
     /// Concurrent model requests.
-    #[arg(long, default_value_t = 48)]
+    #[arg(long, default_value_t = 192)]
     model_concurrency: usize,
     /// Concurrent Haxe processes (budget ~4.3 GB each).
     #[arg(long, default_value_t = 16)]
@@ -66,7 +68,7 @@ struct Args {
     variants: usize,
     #[arg(long, default_value_t = 4)]
     stall: usize,
-    /// Seconds between token and progress updates.
+    /// Seconds between the progress lines written to the log.
     #[arg(long, default_value_t = 60, value_parser = clap::value_parser!(u64).range(1..))]
     report_secs: u64,
     /// Compare two images function by function and exit (checks a warm build against a cold one).
@@ -77,19 +79,11 @@ struct Args {
     index_only: bool,
 }
 
-fn short(n: u64) -> String {
-    match n {
-        0..1_000 => n.to_string(),
-        1_000..1_000_000 => format!("{:.1}k", n as f64 / 1e3),
-        _ => format!("{:.2}M", n as f64 / 1e6),
-    }
-}
-
 fn token_line(u: &llm::Usage, since: Instant) -> String {
     let total = u.total.load(Relaxed);
     let per_min = (total as f64 / since.elapsed().as_secs_f64().max(1.0) * 60.0) as u64;
     format!("{} tokens ({} prompt, {} completion), {}/min",
-        short(total), short(u.prompt.load(Relaxed)), short(u.completion.load(Relaxed)), short(per_min))
+        ui::short(total), ui::short(u.prompt.load(Relaxed)), ui::short(u.completion.load(Relaxed)), ui::short(per_min))
 }
 
 #[tokio::main]
@@ -105,7 +99,7 @@ async fn main() -> Result<()> {
     a.repo = a.repo.canonicalize()?;
     let funcs = source::index(&a.repo.join("deadcells"))?;
     let exclusive = funcs.values().filter(|f| f.exclusive).count();
-    eprintln!("indexed {} functions ({exclusive} must build alone)", funcs.len());
+    log!("indexed {} functions ({exclusive} must build alone)", funcs.len());
     if a.index_only { let mut n: Vec<_> = funcs.keys().collect(); n.sort(); for x in n { println!("{x}"); } return Ok(()); }
 
     std::fs::create_dir_all(a.work.join("transcripts"))?;
@@ -113,9 +107,10 @@ async fn main() -> Result<()> {
     if a.work.starts_with(&a.repo) { bail!("--work must be outside the repository"); }
     let lock = std::fs::File::create(a.work.join("lock"))?;
     if lock.try_lock().is_err() { bail!("another harness is using this --work directory"); }
+    ui::open_log(&a.work.join("run.log"))?;
 
     let original = a.original.clone().unwrap_or_else(|| a.repo.join("hlboot.dat"));
-    eprintln!("loading {}...", original.display());
+    log!("loading {}...", original.display());
     // Swap in another engine here.
     let matcher: Arc<dyn matcher::Matcher> = Arc::new(matcher::HlbcMatcher::new(&original)?);
     let sched = scheduler::Scheduler::new(scheduler::Config {
@@ -123,7 +118,7 @@ async fn main() -> Result<()> {
         max_batch: a.max_batch, linger: Duration::from_secs(a.linger_secs), build_timeout: Duration::from_secs(900),
     }, matcher)?;
 
-    eprintln!("building and scoring the baseline...");
+    log!("building and scoring the baseline...");
     sched.init_baseline().await?;
 
     let ledger_path = a.work.join("ledger.jsonl");
@@ -142,7 +137,8 @@ async fn main() -> Result<()> {
         .collect();
     queue.sort_by(|x, y| x.partial_cmp(y).unwrap_or(std::cmp::Ordering::Equal));
     let mut queue: VecDeque<_> = queue.into_iter().take(a.limit.unwrap_or(usize::MAX)).map(|q| funcs[&q.3].clone()).collect();
-    eprintln!("{} functions queued", queue.len());
+    let total = queue.len();
+    log!("{total} functions queued");
 
     let mut builders = JoinSet::new();
     for id in 0..a.slots { builders.spawn(sched.clone().builder(id)); }
@@ -153,9 +149,13 @@ async fn main() -> Result<()> {
 
     let mut agents = JoinSet::new();
     let (mut finished, mut matched, mut errors) = (0, 0, 0);
+    // Outcomes other than matched, for the status block.
+    let (mut stalled, mut budget, mut gave_up, mut failed) = (0, 0, 0, 0);
     let started = Instant::now();
     let period = Duration::from_secs(a.report_secs);
     let mut ticker = tokio::time::interval_at(started + period, period);
+    let mut status = ui::Status::new(sched.matched_among(&funcs).0);
+    let mut redraw = tokio::time::interval(Duration::from_secs(1));
     loop {
         while agents.len() < a.agents {
             let Some(f) = queue.pop_front() else { break };
@@ -168,17 +168,36 @@ async fn main() -> Result<()> {
                 let Some(report) = next else { break };
                 let report = report?;
                 finished += 1;
-                matched += (report.status == "matched") as usize;
+                match report.status {
+                    "matched" => matched += 1,
+                    "stalled" => stalled += 1,
+                    "budget" => budget += 1,
+                    "gave_up" => gave_up += 1,
+                    _ => failed += 1,
+                }
                 errors = if report.status == "error" { errors + 1 } else { 0 };
                 writeln!(ledger, "{}", serde_json::to_string(&report)?)?;
-                eprintln!("[{finished}] {} {} best={:.1}% {}", report.status, report.name, report.best * 100.0, report.note);
+                log!("[{finished}] {} {} best={:.1}% {}", report.status, report.name, report.best * 100.0, report.note);
                 if errors >= 20 { bail!("20 errors in a row: check the model endpoint and scorer"); }
             }
             Some(dead) = builders.join_next() => bail!("a builder stopped: {dead:?}"),
-            _ = ticker.tick() => eprintln!("[tokens] {} | {finished} finished, {matched} matched, {} in flight, {} queued",
+            _ = ticker.tick() => log!("[tokens] {} | {finished} finished, {matched} matched, {} in flight, {} queued",
                 token_line(&llm.usage, started), agents.len(), queue.len()),
+            _ = redraw.tick() => {
+                let (game_matched, game_total) = sched.matched_among(&funcs);
+                let (build_queue, confirm_queue) = sched.queued();
+                status.draw(&ui::Snapshot {
+                    total, finished, matched, stalled, budget, gave_up, errors: failed,
+                    agents: agents.len(), model_limit: a.model_concurrency, slots: a.slots,
+                    build_queue, confirm_queue, game_matched, game_total,
+                    tokens_in: llm.usage.prompt.load(Relaxed),
+                    tokens_out: llm.usage.completion.load(Relaxed),
+                    tokens: llm.usage.total.load(Relaxed),
+                });
+            }
         }
     }
-    eprintln!("done: {matched}/{finished} matched, {}", token_line(&llm.usage, started));
+    ui::Status::finish();
+    log!("done: {matched}/{finished} matched, {}", token_line(&llm.usage, started));
     Ok(())
 }

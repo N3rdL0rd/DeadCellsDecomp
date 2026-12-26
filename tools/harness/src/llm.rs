@@ -1,6 +1,7 @@
 //! Minimal OpenAI-compatible chat client with bounded concurrency and backoff. Replies are
 //! streamed: servers and proxies cut off long requests that send nothing until the end.
 
+use crate::ui::{self, log};
 use anyhow::{anyhow, bail, Result};
 use serde_json::{json, Value};
 use std::{sync::atomic::{AtomicU64, Ordering::Relaxed}, time::{Duration, Instant}};
@@ -86,10 +87,14 @@ impl Llm {
         // Ten attempts with waits of up to a minute ride out about five minutes of server trouble.
         for attempt in 0..10 {
             if attempt > 0 {
-                eprintln!("[model] retry {attempt}: failed after {lasted:.0?}: {last:#}");
+                log!("[model] retry {attempt}: failed after {lasted:.0?}: {last:#}");
+                ui::COUNT.retries.fetch_add(1, Relaxed);
                 tokio::time::sleep(Duration::from_secs((1 << attempt).min(60))).await;
             }
+            let waiting = ui::Held::new(&ui::COUNT.model_waiting);
             let _permit = self.permits.acquire().await?;
+            drop(waiting);
+            let _request = ui::Request::start();
             let started = Instant::now();
             let sent = self.http.post(&self.url).bearer_auth(&self.key).json(&body).send().await;
             let resp = match sent { Ok(r) => r, Err(e) => { (last, lasted) = (e.into(), started.elapsed()); continue } };

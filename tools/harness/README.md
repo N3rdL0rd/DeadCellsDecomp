@@ -26,15 +26,18 @@ taskset -c 0-19 systemd-run --user --scope -p MemoryMax=96G \
 
 Start with `--limit`, then read `git diff`, `ledger.jsonl` and `transcripts/` in the work directory.
 
-Progress goes to stderr: one line per submission (`  name #2: 91.4%`), one per finished function, one per
-build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the current run only;
-`ledger.jsonl` records them per finished function. Transcripts are written when a function finishes.
+Log lines go to stderr and `run.log` in the work directory: one per submission (`  name #2: 91.4%`),
+finished function and build, and a `[tokens]` total every `--report-secs` (60). When stderr is a
+terminal, a live status block stays below them: progress and ETA, outcomes, matched game code, model
+requests, build queues and token use. Piping (`| tee`) turns the block off; use `run.log` instead.
+Token totals cover the current run only; `ledger.jsonl` records them per finished function.
+Transcripts are written when a function finishes.
 
 | Flag | Default | Notes |
 |---|---|---|
 | `--slots` | 16 | Concurrent stripped compiles, ~1 GB each. The full tree (~4.4 GB) is one more. |
-| `--agents` | 160 | Functions in flight. Batch size comes from agents waiting. |
-| `--model-concurrency` | 48 | Raise to whatever your server sustains. |
+| `--agents` | 320 | Functions in flight. Batch size comes from agents waiting. |
+| `--model-concurrency` | 192 | Raise to whatever your server sustains. |
 | `--effort` | max | Sent as `reasoning_effort`. |
 | `--max-batch` / `--linger-secs` | 64 / 3 | A longer linger gives bigger batches and more latency. |
 | `--turns` / `--submits` / `--stall` | 30 / 10 / 4 | Per-function budgets; the last two count rounds. |
@@ -89,5 +92,5 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
   the agent as unmatched.
 - `tools/diff_opcodes.py` counts identical opcode text as matched, so its totals can exceed the harness's.
 - About 1% of indexed methods do not resolve to a bytecode name and are never queued.
-- No 16-slot or 160-agent load test has been run.
-- A shared edit holds back all batches while it builds and scores.
+- Shared edits run one at a time, each a full build and a score of everything, and confirmations wait
+  their turn behind them. They are the part that does not scale with more agents.

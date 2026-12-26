@@ -9,6 +9,7 @@ clap = { version = "4", features = ["derive", "env"] }
 regex = "1"
 hlbc = { git = "https://github.com/N3rdL0rd/hlbc", branch = "ng" }
 hlbc-equiv = { git = "https://github.com/N3rdL0rd/hlbc", branch = "ng" }
+indicatif = "0.18"
 rayon = "1"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 serde = { version = "1", features = ["derive"] }

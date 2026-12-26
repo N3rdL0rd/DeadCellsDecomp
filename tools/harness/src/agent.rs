@@ -1,10 +1,10 @@
 //! One function, one short-lived conversation. The harness, never the model, decides what counts.
 
-use crate::{llm::Llm, matcher::Score, scheduler::{Edit, Outcome, Scheduler}, source::{self, Func}};
+use crate::{llm::Llm, matcher::Score, scheduler::{Edit, Outcome, Scheduler}, source::{self, Func}, ui::{self, log}};
 use anyhow::{anyhow, bail, Result};
 use serde::Serialize;
 use serde_json::{json, Value};
-use std::{collections::HashSet, path::{Component, Path, PathBuf}, sync::Arc};
+use std::{collections::HashSet, path::{Component, Path, PathBuf}, sync::{atomic::Ordering::Relaxed, Arc}};
 use tokio::task::JoinSet;
 
 /// Consecutive reads allowed before the model has to submit.
@@ -79,8 +79,10 @@ fn describe(s: &Score) -> String {
     format!("{}\n{}", describe_head(s), clip(s.diff.as_deref().unwrap_or(""), 300))
 }
 
-/// The progress line printed for one submission.
+/// The progress line printed for one submission, which this also counts.
 fn attempt_line(o: &Outcome) -> String {
+    ui::COUNT.attempts.fetch_add(1, Relaxed);
+    if matches!(o, Outcome::CompileError(_)) { ui::COUNT.compile_errors.fetch_add(1, Relaxed); }
     let scored = |s: &Score| match s.matched {
         true => "MATCHED".to_string(),
         false if s.score >= 1.0 => "identical opcodes, unproven".to_string(),
@@ -113,7 +115,7 @@ async fn round(sched: &Arc<Scheduler>, func: &Func, bodies: Vec<(usize, String)>
     let mut improved = false;
     while let Some(done) = pending.join_next().await {
         let (i, outcome) = done?;
-        eprintln!("  {} #{}.{i}: {}", func.name, report.submits, attempt_line(&outcome));
+        log!("  {} #{}.{i}: {}", func.name, report.submits, attempt_line(&outcome));
         let (score, shared) = match outcome {
             Outcome::Scored(s) => (s, None),
             Outcome::Shared { accepted, report, target } => (target, Some((accepted, report))),
@@ -137,14 +139,14 @@ async fn round(sched: &Arc<Scheduler>, func: &Func, bodies: Vec<(usize, String)>
     Ok(out)
 }
 
-pub async fn run(sched: Arc<Scheduler>, llm: Arc<Llm>, func: Func, limits: Arc<Limits>, log: PathBuf) -> Report {
+pub async fn run(sched: Arc<Scheduler>, llm: Arc<Llm>, func: Func, limits: Arc<Limits>, path: PathBuf) -> Report {
     let mut report = Report { name: func.name.clone(), status: "error", best: 0.0, submits: 0, tokens: 0, note: String::new() };
     let mut messages = Vec::new();
     if let Err(e) = drive(&sched, &llm, &func, &limits, &mut report, &mut messages).await {
         report.note = format!("{e:#}");
     }
     let transcript: String = messages.iter().map(|m: &Value| format!("{m}\n")).collect();
-    if let Err(e) = tokio::fs::write(log, transcript).await { eprintln!("transcript: {e}"); }
+    if let Err(e) = tokio::fs::write(path, transcript).await { log!("transcript: {e}"); }
     report
 }
 
@@ -228,7 +230,7 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
                         if report.submits >= limits.submits { bail!("submission budget exhausted"); }
                         report.submits += 1;
                         let outcome = sched.shared(func, edits, None).await;
-                        eprintln!("  {} #{} (shared edit): {}", func.name, report.submits, attempt_line(&outcome));
+                        log!("  {} #{} (shared edit): {}", func.name, report.submits, attempt_line(&outcome));
                         match outcome {
                             Outcome::Shared { accepted, report: r, target } => {
                                 if accepted && target.matched { report.status = "matched"; }
