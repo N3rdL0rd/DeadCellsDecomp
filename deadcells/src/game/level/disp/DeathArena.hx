@@ -262,9 +262,7 @@ class DeathArena extends BiomeDisp {
         for (cy in r.y...r.y + 2) {
             for (cx in r.x - 3...r.x + r.wid + 4) {
                 var map = this.lmap;
-                var varrmw0: Int;
-                varrmw0 = map.decoGrid[cx + cy * map.wid];
-                map.decoGrid[cx + cy * map.wid] = varrmw0 | setFlags;
+                this.lmap.decoGrid[cx + cy * map.wid] = map.decoGrid[cx + cy * map.wid] | setFlags;
             }
         }
     }

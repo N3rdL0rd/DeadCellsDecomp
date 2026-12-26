@@ -177,7 +177,8 @@ class EtheralDoor extends en.inter.Door {
                 }
             }
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1983905792, (1.0 + Math.random()) * this.cd.baseFps, false);
+            var cd3: tool.Cooldown = this.cd;
+            cd2._setF(-1983905792, (1.0 + Math.random()) * cd3.baseFps, false);
         }
     }
 
@@ -743,7 +744,7 @@ class EtheralDoor extends en.inter.Door {
         var chei: Int = Std.int(this.hei / 24.0);
         var entities2: Array<Entity> = cast this._level.entities;
         for (e in entities2) {
-            if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && this.cy - chei < e.cy && this.cy >= e.cy) {
+            if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && e.cy > this.cy - chei && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
                     var var47: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.lastHitDir = -var47;
@@ -766,17 +767,15 @@ class EtheralDoor extends en.inter.Door {
                     var88 = e.cx - tDir;
                     var eCy2: Int;
                     eCy2 = e.cy;
-                    var var108: Float;
                     if (!(var25.hasColl(var88, eCy2))) {
                         e.cx -= tDir;
-                        var108 = (tDir == 1 ? 0.9 : 0.1);
+                        e.xr = (tDir == 1 ? 0.9 : 0.1);
                     } else {
                         var var109: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                         this.lastHitDir = -var109;
                         this.onDie();
                         return;
                     }
-                    e.xr = var108;
                 }
             }
         }

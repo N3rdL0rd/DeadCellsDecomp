@@ -308,7 +308,8 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         if (var8.tutorial.complete("doubleJump") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
-        this.set_airJumps(this.get_airJumps() + 1);
+        var aj: tool.mainSkills.AirJump = this;
+        aj.set_airJumps(aj.get_airJumps() + 1);
         if (Main.ME.options.holdToJump && this.get_airJumps() != 0) {
             this.blackboard.isHoldJumpLock = true;
             var cd2: tool.Cooldown = this.cd;

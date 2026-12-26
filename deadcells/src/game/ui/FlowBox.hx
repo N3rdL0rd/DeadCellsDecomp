@@ -32,9 +32,10 @@ class FlowBox extends h2d.Flow {
         if (biome != null) {
             var16 = biome.uiProps.alphaBlue;
         } else {
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_defaultOpacityBlue") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var keyBlue: String = "co_defaultOpacityBlue";
+            var v02: Null<Float> = (cast Data.gui.byId.get(keyBlue) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_defaultOpacityBlue";
+                throw "Castle - GUI : there is no float value for " + keyBlue;
             }
             var16 = cast(v02, Float);
         }
@@ -43,9 +44,10 @@ class FlowBox extends h2d.Flow {
         if (biome != null) {
             var27 = biome.uiProps.alphaBlack;
         } else {
-            var v03: Null<Float> = (cast Data.gui.byId.get("co_defaultOpacityBlack") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var keyBlack: String = "co_defaultOpacityBlack";
+            var v03: Null<Float> = (cast Data.gui.byId.get(keyBlack) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_defaultOpacityBlack";
+                throw "Castle - GUI : there is no float value for " + keyBlack;
             }
             var27 = cast(v03, Float);
         }

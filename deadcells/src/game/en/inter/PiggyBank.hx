@@ -100,16 +100,7 @@ class PiggyBank extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var11: Null<Int>;
-        var fx2: Fx = this._level.fx;
-        var var29: Float = this.cx + this.xr;
-        var var40: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        if (this.lastAtkData != null) {
-            var11 = this.lastAtkData.dirSourceToTarget();
-        } else {
-            var11 = 0;
-        }
-        fx2.jarExplosion(var29 * 24.0, var40, 15704666, 8859423, var11);
+        this._level.fx.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         this.dropLoot(4 + this.goldGaveByHero, 4 + this.goldGaveByHero);
         if (this.kid == null) {
             this.kid = (pr.Level.inlineL41(this._level.entitiesByClass, 47065) : Array<en.inter.npc.PiggyBankKid>)[0];

@@ -30,18 +30,19 @@ class Skull extends en.Mob {
         super.disableAllPhysics(true);
         super.disableRepellingForS(99999.0, true);
         this.frict = 0.87;
+        var cd1: tool.Cooldown = this.cd;
+        cd1._setF(127926272, 1.3 * this.cd.baseFps, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(127926272, 1.3 * this.cd.baseFps, false);
+        cd2._setF(130023424, this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(130023424, this.cd.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        var cd5: tool.Cooldown = this.cd;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        cd4._setF(132120576, cast(this._infos.props.duration, Float) * cd5.baseFps, false);
+        cd3._setF(132120576, cast(this._infos.props.duration, Float) * cd4.baseFps, false);
+        var cd5: tool.Cooldown = this.cd;
         var cd6: tool.Cooldown = this.cd;
-        cd6._setF(134217728, cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * this.cd.baseFps, false);
+        cd5._setF(134217728, cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * cd6.baseFps, false);
     }
 
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Skull);

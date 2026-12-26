@@ -1895,7 +1895,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 distToDest = Math.sqrt((var142 - tx2) * (var142 - tx2) + (var152 - ty2) * (var152 - ty2));
                 var maxDist: Int;
                 maxDist = 240;
-                var var161: Float = (distToDest < maxDist ? distToDest : maxDist);
+                var var161: Float = (maxDist > distToDest ? distToDest : maxDist);
                 var normalizedDist: Float;
                 normalizedDist = var161 / maxDist;
                 var factor: Float;
@@ -2417,15 +2417,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var posX: Float = minX + Math.random() * (maxX - minX);
             var gameHero: en.Hero = this._level.game.hero;
             var diffX: Float = Math.abs((gameHero.cx + gameHero.xr) * 24.0 - posX);
-            if (diffX < 96.0 && (gameHero.cx + gameHero.xr) * 24.0 < posX) {
-                var var68: Float = 96.0 - diffX;
-                posX += var68 + Math.random() * (maxX - posX - var68);
+            if (diffX < 96.0) {
+                var gameHero2: en.Hero = this._level.game.hero;
+                if ((gameHero2.cx + gameHero2.xr) * 24.0 < posX) {
+                    var var68: Float = 96.0 - diffX;
+                    posX += var68 + Math.random() * (maxX - posX - var68);
+                }
             }
             var posY: Float = minY + Math.random() * (maxY - minY);
-            var var75: pr.Level = this._level;
-            var game2: pr.Game = this._level.game;
-            var hero2: en.Hero = game2.hero;
-            var sickle: en.mob.boss.death.DeathSickle = new en.mob.boss.death.DeathSickle(var75, posX, posY, this, game2.hero);
+            var sickle: en.mob.boss.death.DeathSickle = new en.mob.boss.death.DeathSickle(this._level, posX, posY, this, this._level.game.hero);
             sickle.init();
             sickle.speedMul = this.speedMul;
         }

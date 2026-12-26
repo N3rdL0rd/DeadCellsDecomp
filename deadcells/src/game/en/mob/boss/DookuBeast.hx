@@ -273,20 +273,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.laserTl == null) {
             this.laserTl = new RandDeck(this.rseed.random);
-            var laserTl2: RandDeck = this.laserTl;
-            var var219: hl.NativeArray<{ var pf: Int; var pos: Int; }> = new hl.NativeArray<{ var pf: Int; var pos: Int; }>(4);
-            var219[0] = cast { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 };
-            var219[1] = cast { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 };
-            var219[2] = cast { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 };
-            var219[3] = cast { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 };
-            laserTl2.push(cast hl.types.ArrayObj.alloc(var219));
-            var laserTl3: RandDeck = this.laserTl;
-            var var271: hl.NativeArray<{ var pf: Int; var pos: Int; }> = new hl.NativeArray<{ var pf: Int; var pos: Int; }>(4);
-            var271[0] = cast { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 };
-            var271[1] = cast { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 };
-            var271[2] = cast { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 };
-            var271[3] = cast { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 };
-            laserTl3.push(cast hl.types.ArrayObj.alloc(var271));
+            this.laserTl.push([{ pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 }, { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 }, { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 }, { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 }]);
+            this.laserTl.push([{ pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 }, { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 }, { pf: 2, pos: this.floatingPlatforms[2].get_rightX() + 1 }, { pf: 0, pos: this.floatingPlatforms[0].get_leftX() - 1 }]);
             this.laserTl.shuffle();
         }
         if (this._level.game.hero != null && this._level.game.hero.cd != null) {
@@ -10195,7 +10183,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.sprite.anim.get_colorMatrix() == null) {
             this.sprite.anim.set_colorMatrix(h3d.Matrix.I());
         }
-        var blinkPow: Array<Null<Float>> = [var6];
+        var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
+        powers[0] = var6;
+        var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic {
             return blinkPow[0];
         }, function(_setV: Dynamic): Void {
@@ -10294,16 +10284,14 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var x: Float;
-        var y: Float;
         if (this.cd.fastCheck.exists(1646264320) && this.targetGrabPf != null) {
             var var55: Float = (this.cx + this.xr) * 24.0;
             var newFootX: Int = Std.int(var55 + (this.targetGrabPf.get_pfCenterX() - var55) * (this.grabS * super.get_tmod()));
             var var65: Float = (this.cy + this.yr) * 24.0;
             var newFootY: Int = Std.int(var65 + (this.targetGrabPf.get_rFootY() - var65) * (this.grabS * super.get_tmod()));
             super.setPosPixel(newFootX, newFootY);
-            x = this.getLeftHandX();
-            y = this.getLeftHandY();
+            var x: Float = this.getLeftHandX();
+            var y: Float = this.getLeftHandY();
             this._level.game.hero.cx = Std.int(x / 24.0);
             this._level.game.hero.cy = Std.int(y / 24.0) + 2;
             this._level.game.hero.xr = (x - this._level.game.hero.cx * 24) / 24.0;
@@ -10319,28 +10307,26 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.postUpdate();
         this.sprite.update();
-        x = this.get_headX();
-        y = this.get_headY();
-        this.head.cx = Std.int(x / 24.0);
-        this.head.cy = Std.int(y / 24.0);
-        this.head.xr = (x - this.head.cx * 24) / 24.0;
-        this.head.yr = (y - this.head.cy * 24) / 24.0;
+        var x2: Float = this.get_headX();
+        var y2: Float = this.get_headY();
+        this.head.cx = Std.int(x2 / 24.0);
+        this.head.cy = Std.int(y2 / 24.0);
+        this.head.xr = (x2 - this.head.cx * 24) / 24.0;
+        this.head.yr = (y2 - this.head.cy * 24) / 24.0;
         this.head.dx = this.dx;
         this.head.dy = this.dy;
-        if (!this.cd.fastCheck.exists(192937984) && !this.cd.fastCheck.exists(197132288)) {
-            if (this.cd.fastCheck.exists(195035136)) {
-                var headlaserTargetX3: Float;
-                headlaserTargetX3 = this.headlaserTargetX;
-                this.headlaserTargetX = headlaserTargetX3 + (this.targetHLPf.get_leftX() * 24 - headlaserTargetX3) * (this.laserS * super.get_tmod());
-                this.applyLaser(this.getJawX(), this.getJawY(), this.headlaserTargetX, this.headlaserTargetY, (this.get_headX() < this.headlaserTargetX ? 1 : -1));
-            }
-        } else {
+        if (this.cd.fastCheck.exists(192937984) || this.cd.fastCheck.exists(197132288)) {
             if (this.cd.fastCheck.exists(192937984)) {
                 var headlaserTargetX2: Float;
                 headlaserTargetX2 = this.headlaserTargetX;
                 this.headlaserTargetX = headlaserTargetX2 + (this.actualTl[this.targetIndex].pos * 24 - headlaserTargetX2) * (this.laserS * super.get_tmod());
             }
-            this.applyLaser(this.getJawX(), this.getJawY(), this.headlaserTargetX, this.headlaserTargetY, (this.get_headX() < this.headlaserTargetX ? 1 : -1));
+            this.applyLaser(this.getJawX(), this.getJawY(), this.headlaserTargetX, this.headlaserTargetY, (this.headlaserTargetX > this.get_headX() ? 1 : -1));
+        } else if (this.cd.fastCheck.exists(195035136)) {
+            var headlaserTargetX3: Float;
+            headlaserTargetX3 = this.headlaserTargetX;
+            this.headlaserTargetX = headlaserTargetX3 + (this.targetHLPf.get_leftX() * 24 - headlaserTargetX3) * (this.laserS * super.get_tmod());
+            this.applyLaser(this.getJawX(), this.getJawY(), this.headlaserTargetX, this.headlaserTargetY, (this.headlaserTargetX > this.get_headX() ? 1 : -1));
         }
         if (super.isChargingSkill("headLaser") || super.isChargingSkill("targetHeadLaser")) {
             var chargingOldSkill: OldSkill = super.getChargingOldSkill();
@@ -10357,14 +10343,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         if (this.stompFxWarningTop != null && !this.stompFxWarningTop.killed) {
-            var stompFxWarningTop2: HParticle = this.stompFxWarningTop;
-            var viewportY: Float = this._level.viewport.y;
-            stompFxWarningTop2.y = viewportY - this._level.viewport.hei / 2.0 + 96.0;
+            this.stompFxWarningTop.y = this._level.viewport.y - this._level.viewport.hei / 2.0 + 96.0;
         }
         if (this.stompFxWarningMid != null && !this.stompFxWarningMid.killed) {
-            var stompFxWarningMid2: HParticle = this.stompFxWarningMid;
-            var viewportX: Float = this._level.viewport.x;
-            stompFxWarningMid2.x = viewportX - this._level.viewport.wid / 2.0 + 96.0;
+            this.stompFxWarningMid.x = this._level.viewport.x - this._level.viewport.wid / 2.0 + 96.0;
         }
         if (this.isOnBg && this.anchorPoint != null) {
             var anchorPointBounds: h2d.col.Bounds = this.anchorPoint.bounds;
@@ -10375,7 +10357,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.bossRushModifiers.enabled && this.sprite.isPlaying("atkGrabCaught")) {
             var animState: spine.AnimationState = this.sprite.anim.state;
-            var var48: spine.AnimationState.TrackEntry = (animState.tracks.length <= 0 ? null : animState.tracks[0]);
+            var var48: spine.AnimationState.TrackEntry = (animState.tracks.length > 0 ? animState.tracks[0] : null);
             var curAnimTime: Float = var48.animationLast;
             if (!this.bossRushModifiers.grabHeal && curAnimTime >= cast(this.grabInf.props.triggerDelay, Float)) {
                 this.sprite.anim.timeScale = cast(this.grabInf.props.move, Float);

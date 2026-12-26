@@ -711,8 +711,7 @@ class Swamp extends BiomeDisp {
                     var23 = var23 << 1;
                 }
                 tool.DLC.installMask = var71;
-                var70 = false;
-                tool.DLC.installMaskCacheDirty = false;
+                tool.DLC.installMaskCacheDirty = var70 = false;
             }
             var var82: tool.DLCId = tool.DLCId.BadSeed;
             switch (var82) {
@@ -765,8 +764,8 @@ class Swamp extends BiomeDisp {
             this.spawnPirates();
         }
     };
-                var var116: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
-                delayer2.addS(null, var113, 10.0 + 10.0 * var116);
+                var var116:(Void -> Float) = null;
+                delayer2.addS(null, var113, 10.0 + 10.0 * (var116 == null ? Math.random() : var116()));
             }
         }
         super.update();

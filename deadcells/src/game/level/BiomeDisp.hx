@@ -106,7 +106,7 @@ class BiomeDisp extends LevelDisp {
     public var torchConfLightId: String;
     public var junkDecoFlags: Null<Int>;
 
-    public function new(p: pr.Level, m: LevelMap, parallax_: Array<Dynamic>) {
+    public function new(p: pr.Level, m: LevelMap, parallax_: Dynamic) {
         this.junkDecoFlags = null;
         this.wallVerticalTrWidthPool = [3, 1];
         this.wallHorizontalTrHeightPool = [5, 3, 1];
@@ -2622,8 +2622,7 @@ class BiomeDisp extends LevelDisp {
         Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
         var cx: Int = t.xmin;
         var cy: Int = t.ymin;
-        var ty: Int;
-        ty = cy;
+        var ty: Int = cy;
         var tx: Int;
         if (left) {
             tname = tname + "Left";
@@ -2635,30 +2634,20 @@ class BiomeDisp extends LevelDisp {
         while (heights.length > 0) {
             var h: Null<Int> = heights.pop();
             var groupBackWalls2: StaticGeometryGroup = this.groupBackWalls;
-            var var109: String = "" + tname;
-            var var110: String = (h == null ? null : Std.string(h));
-            super.addTile(groupBackWalls2, var109 + var110, tx, ty, null, null, null, null, null, null, null, null, null, null);
+            super.addTile(groupBackWalls2, "" + tname + (h == null ? null : Std.string(h)), tx, ty, null, null, null, null, null, null, null, null, null, null);
             ty += cast(h, Int);
         }
         var var116: Int = cy + hei;
-        ty = cy;
-        while (ty < var116) {
-            var var38: Int;
-            var38 = cx + wid;
-            tx = cx;
-            while (tx < var38) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var wid2: Int;
-                wid2 = lmap2.wid;
-                var var40: Int;
-                var40 = tx + ty * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                decoGrid2[var40] = decoGrid2[var40] | 16;
-                tx++;
+        for (ty in cy...var116) {
+            var var38: Int = cx + wid;
+            for (tx in cx...var38) {
+                var lmap2: LevelMap = this.lmap;
+                var wid2: Int = lmap2.wid;
+                var var40: Int = tx + ty * wid2;
+                var decoGrid2: Array<Int> = lmap2.decoGrid;
+                var varrmw0: Int = decoGrid2[var40];
+                decoGrid2[var40] = varrmw0 | 16;
             }
-            ty++;
         }
     }
 

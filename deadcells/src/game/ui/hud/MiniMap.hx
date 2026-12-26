@@ -1152,7 +1152,8 @@ class MiniMap extends Process {
             } else {
                 controller2.parent.exclusiveId = null;
             }
-            controller2.parent.suspendTimer = Sys.time() + 0.07;
+            var parent2: tool.Controller.Controller = controller2.parent;
+            parent2.suspendTimer = Sys.time() + 0.07;
             this.cancelChooseTarget();
         }
         this.updateTitles();

@@ -72,6 +72,7 @@ class BloodShield extends tool.weap.BaseShield {
                     var70 = 99999.0;
                 } else {
                     var var71: Float;
+                    var heiScale: Float = 0.020833333333333332;
                     if (e11 == null) {
                         var71 = 99999.0;
                     } else {
@@ -80,7 +81,7 @@ class BloodShield extends tool.weap.BaseShield {
                         var14 += owner5.xr;
                         var14 -= e11.cx + e11.xr;
                         var var88: Float;
-                        var88 = owner5.cy + owner5.yr - 0.020833333333333332 * owner5.hei - (e11.cy + e11.yr - 0.020833333333333332 * e11.hei);
+                        var88 = owner5.cy + owner5.yr - heiScale * owner5.hei - (e11.cy + e11.yr - heiScale * e11.hei);
                         var71 = var14 * var14 + var88 * var88;
                     }
                     var70 = Math.sqrt(var71);

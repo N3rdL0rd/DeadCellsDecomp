@@ -301,15 +301,13 @@ class Orb extends en.Bullet {
                     item2._itemData = dataItem.byId.get(var35);
                 }
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item2._itemData.props.power, null, e1);
-                var dir2: Float = this.dir;
-                var var149: Float = (a.isSuccess() ? 0.3 : 0.1);
-                e1.bump(dir2 * var149, 0.0, null);
+                e1.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_grenade_flash.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-    }
+}
 
     public override function fixedUpdate(): Void {
         var var36: String;

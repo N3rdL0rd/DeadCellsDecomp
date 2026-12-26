@@ -454,8 +454,7 @@ class Duelist extends en.Mob {
         var dir2: Int = this.dir;
         var var80: Float;
         if (this.spr.get_anim() != null) {
-            var var30: AnimInstance = this.spr.get_anim().stack[0];
-            if (var30 != null) {
+            if (this.spr.get_anim().stack[0] != null) {
                 var80 = this.spr.get_anim().stack[0].curFrameCpt;
             } else {
                 var80 = 0.0;
@@ -467,20 +466,15 @@ class Duelist extends en.Mob {
         var var92: Float = (var90 < 1.0 ? var90 : 1.0);
         spr2.posChanged = true;
         var var35: Float = dir2;
-        var var36: Float;
-        if (this.spr.groupName == "atkA") {
-            var36 = -40.0;
+        var var36: Float = if (this.spr.groupName == "atkA") {
+            -40.0;
+        } else if (this.spr.groupName == "atkALoadAtkA") {
+            0.0;
+        } else if (this.spr.groupName == "atkB") {
+            -45.0;
         } else {
-            if (this.spr.groupName == "atkALoadAtkA") {
-                var36 = 0.0;
-            } else {
-                if (this.spr.groupName == "atkB") {
-                    var36 = -45.0;
-                } else {
-                    var36 = (this.spr.groupName == "loadIdleAtkA" ? -(1.0 - var92) * 45.0 : 0.0);
-                }
-            }
-        }
+            (this.spr.groupName == "loadIdleAtkA" ? -(1.0 - var92) * 45.0 : 0.0);
+        };
         spr2.x = x2 + var35 * var36;
     }
 

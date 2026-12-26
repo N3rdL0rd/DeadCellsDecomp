@@ -2401,7 +2401,11 @@ class AmazonTactic extends en.mob.AmazonBase {
             var40 = (e1.cx + e1.xr) * 24.0;
             var var49: Float;
             var49 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            if ((var40 - x) * (var40 - x) + (var49 - y) * (var49 - y) <= 2304.0 && !e1.cd._hasSetF(-1736441856, cast(super.getOldSkillInfos("topDownShoot").props.triggerDelay, Float) * e1.cd.baseFps, false)) {
+            var var20: tool.Cooldown = e1.cd;
+            var var21: tool.Cooldown = e1.cd;
+            var var50: Bool;
+            var50 = (var40 - x) * (var40 - x) + (var49 - y) * (var49 - y) <= 2304.0;
+            if (var50 && !var20._hasSetF(-1736441856, cast(super.getOldSkillInfos("topDownShoot").props.triggerDelay, Float) * var21.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("topDownShoot").power, null);
                 a.addTag(7);
                 a.addTag(14);

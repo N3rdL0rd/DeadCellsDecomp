@@ -1203,10 +1203,7 @@ class EventTimeline implements spine.Timeline {
                 frame--;
             }
         }
-        while (frame < frameCount) {
-            if (time < frames[frame]) {
-                break;
-            }
+        while (frame < frameCount && frames[frame] <= time) {
             firedEvents.push(this.events[frame]);
             frame++;
         }

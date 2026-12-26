@@ -193,7 +193,7 @@ class FaceFlask extends Power {
         }
         var var107: Float = Math.ffloor(cast(var22.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2017460224);
-        if (get2 == null || var107 >= get2.frames) {
+        if (get2 == null || !(var107 < get2.frames)) {
             if (var107 <= 0.0 && get2 != null) {
                 if (get2 != null) {
                     cd2.cdList.remove(get2);

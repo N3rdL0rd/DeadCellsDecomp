@@ -644,7 +644,8 @@ class MedusaHeadBullet extends en.Bullet {
             var sprLib: SpriteLib = anim2.spr.lib;
             var group2: String = anim2.stack[0].group;
             var var24: LibGroup = (group2 == null ? sprLib.currentGroup : sprLib.groups.get(group2));
-            anim2.stack[anim2.stack.length - 1].speed = var24.anim.length * (1.0 / var15 / 30.0);
+            var speed: Float = var24.anim.length * (1.0 / var15 / 30.0);
+            anim2.stack[anim2.stack.length - 1].speed = speed;
         }
         this.tryToResetWeapon();
     }

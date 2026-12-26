@@ -513,10 +513,7 @@ class SwampHeart extends BiomeDisp {
             
             }
             if (!var70) {
-                var delayer2: Delayer;
-                delayer2 = this.delayer;
-                var var113: (Void -> Void);
-                var113 = function() {
+                this.delayer.addS(null, function() {
         var var2: Bool = tool.DLC.installMaskCacheDirty;
         if (var2) {
             var var4: Int = 0;
@@ -548,9 +545,7 @@ class SwampHeart extends BiomeDisp {
         if (!var2) {
             this.spawnPirates();
         }
-    };
-                var var116: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
-                delayer2.addS(null, var113, 10.0 + 10.0 * var116);
+    }, 10.0 + 10.0 * (null == null ? Math.random() : (null : () -> Dynamic)()));
             }
         }
         super.update();

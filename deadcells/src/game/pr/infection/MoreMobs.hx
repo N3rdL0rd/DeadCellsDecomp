@@ -26,9 +26,9 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public override function onActivate(): Void {
-        var cd2: Cooldown = this.cd;
-        cd2._setCd(734003200, this.generateCDforMoreMobsRule() * this.cd.baseFps, false, null);
-    }
+        var cd: Cooldown = this.cd;
+        cd._setCd(734003200, this.generateCDforMoreMobsRule() * cd.baseFps, false, null);
+}
 
     public override function onDeactivate(): Void {
     }

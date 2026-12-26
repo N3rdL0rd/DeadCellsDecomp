@@ -36,52 +36,37 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
         while (i < var47) {
             i++;
             var k: String = all.shift();
-            var var15: String = k;
-            var createEnum2: Dynamic = Type.createEnum(GameplayMod, k, null);
-            var e: GameplayMod = createEnum2;
-            var var151: String;
-            var cmdId: String;
+            var name: String = k;
+            var e: GameplayMod = Type.createEnum(GameplayMod, k, null);
             switch (e) {
                 case ForcedDarkness:
-                    cmdId = "dark";
-                    var151 = cmdId;
+                    name = "dark";
                 case DeathBombs:
-                    cmdId = "bombs";
-                    var151 = cmdId;
+                    name = "bombs";
                 case ExplodingDoors:
-                    cmdId = "doors";
-                    var151 = cmdId;
+                    name = "doors";
                 case BloodThirst:
-                    cmdId = "blood";
-                    var151 = cmdId;
+                    name = "blood";
                 case FullPoison:
-                    cmdId = "poison";
-                    var151 = cmdId;
+                    name = "poison";
                 case ChickenLightning:
-                    cmdId = "chicken";
-                    var151 = cmdId;
+                    name = "chicken";
                 case ExtraFlyingBois:
-                    cmdId = "birds";
-                    var151 = cmdId;
+                    name = "birds";
                 case InvisibleMobs:
-                    cmdId = "smoke";
-                    var151 = cmdId;
+                    name = "smoke";
                 case BulletHell:
-                    cmdId = "shots";
-                    var151 = cmdId;
+                    name = "shots";
                 case SpikedMushrooms:
-                    cmdId = "spikes";
-                    var151 = cmdId;
+                    name = "spikes";
                 case SuperJumps:
-                    cmdId = "jump";
-                    var151 = cmdId;
+                    name = "jump";
                 case RandomEquipment:
                     throw "cannot happened";
                 default:
-                    var151 = var15;
             }
-            this.mods.set(var151, e);
-            super.addVoteOption(var151, Lang.getGPModeDesc(e), null);
+            this.mods.set(name, e);
+            super.addVoteOption(name, Lang.getGPModeDesc(e), null);
         }
         super.setForcedInitS(99999.0);
     }

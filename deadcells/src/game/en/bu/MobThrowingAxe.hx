@@ -169,13 +169,14 @@ class MobThrowingAxe extends en.Bullet {
         if (this.comingBack) {
             return;
         }
-        var var18: Int = (this.dir * -1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var18) {
-            this.onDirChange(var18);
+        var mob: en.bu.MobThrowingAxe = this;
+        var var18: Int = (mob.dir * -1 >= 0 ? 1 : -1);
+        if (mob.onDirChange != null && mob.dir != var18) {
+            mob.onDirChange(var18);
         }
-        this.dir = var18;
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-2078277632, 0.25 * this.cd.baseFps, false);
+        mob.dir = var18;
+        var cd2: tool.Cooldown = mob.cd;
+        cd2._setF(-2078277632, 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;
     }
 

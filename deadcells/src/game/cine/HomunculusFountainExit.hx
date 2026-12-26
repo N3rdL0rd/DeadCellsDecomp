@@ -307,13 +307,7 @@ class HomunculusFountainExit extends GameCinematic {
         var loaderTmp10 = hxd.Res.get_loader();
         var e: Event = audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.06, null, null);
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
-        var tw2: Tweenie = this.tw;
-        var var25: (Void -> Float);
-        var25 = () -> e.volume;
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, var25, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return e.volume; }, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {

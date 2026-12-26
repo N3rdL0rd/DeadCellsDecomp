@@ -83,7 +83,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
         var previousTotal: Int = this.totalRepaidAmount;
         var moneyLeftToPay: Int = this.takeMoneyBack();
         if (moneyLeftToPay > 0) {
-            if (previousTotal == this.totalRepaidAmount) {
+            var unchanged: Bool = previousTotal == this.totalRepaidAmount;
+            if (unchanged) {
                 super.popError(GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_REFUSAL", null), null);
                 this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null);
                 var audioRecv = this._level.lAudio;
@@ -110,7 +111,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
             }
             return;
         }
-        if ((0 : UInt) < (this.totalRepaidAmount : UInt)) {
+        if ((this.totalRepaidAmount : UInt) > (0 : UInt)) {
             this._level.lAudio.playEvent(this.fullyRepayedSound, null, null, null);
             super.popText(GetText.inlineL113(Lang.t, "U28_MONEY_CHECKDOOR_FINALPAY", null), cast(Text.COLORS.get("GO"), Int));
             var var125: Null<Float> = 0.2;
@@ -124,11 +125,11 @@ class BankMoneyCheckDoor extends en.inter.Door {
             this._level.fx.customMask(15979416, cast(var125, Float), 0.04, cast(var127, Float), cast(var127, Float) * 1.5, null);
         }
         this.locked = false;
-        super.open(((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1), 400, 0.8);
+        super.open(((by.cx + by.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);
         this.onResolve();
         this._level.game.hud.setDebtCountVisibility(false);
         super.disableBar();
-    }
+}
 
     public function takeMoneyBack(): Int {
         var debt: Int = this._level.game.data.debt;

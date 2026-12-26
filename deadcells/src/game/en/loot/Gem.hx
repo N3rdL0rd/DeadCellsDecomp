@@ -39,10 +39,10 @@ class Gem extends en.Loot {
         this.needSightToMagnet = false;
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
+        var cd1: tool.Cooldown = this.cd;
+        cd1._setF(371195904, Math.random() * 0.25 * cd1.baseFps, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(371195904, Math.random() * 0.25 * this.cd.baseFps, false);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(455081984, (1.0 + Math.random()) * this.cd.baseFps, false);
+        cd2._setF(455081984, (1.0 + Math.random()) * cd2.baseFps, false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.canBePickedByEntity = true;
@@ -98,7 +98,7 @@ class Gem extends en.Loot {
         super.postUpdate();
         if (!this.cd.fastCheck.exists(455081984) && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * this.cd.baseFps, false);
+            cd2._setF(455081984, (0.7 + Math.random() * 0.5) * cd2.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

@@ -5340,7 +5340,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(2011168768);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(2013265920, super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * this.cd.baseFps, false);
+        cd3._setF(2013265920, super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * cd3.baseFps, false);
         this.action = en.mob.boss.BossAction.ShovelAtk;
     }
 
@@ -5351,9 +5351,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("shovelDisappear", null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(2019557376, super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * this.cd.baseFps, false);
+            cd2._setF(2019557376, super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * cd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(2021654528, super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * this.cd.baseFps, false);
+            cd3._setF(2021654528, super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * cd3.baseFps, false);
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
             var audioTmp21 = this._level.lAudio;

@@ -105,10 +105,7 @@ class Flower extends en.Interactive {
         e.dx = (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
         e.dy = -0.6;
         var fx2: Fx = this._level.fx;
-        var var43: Float = this.cx + this.xr;
-        var var55: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var59: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        fx2.jarExplosion(var43 * 24.0, var55, 15704666, 8859423, var59);
+        fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
         var lAudio2: LevelAudio = this._level.lAudio;
         var random2: Int = Std.random(4);
         var var24: hxd.res.Sound = switch (random2) {

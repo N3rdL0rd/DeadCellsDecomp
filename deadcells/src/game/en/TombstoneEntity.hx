@@ -327,14 +327,8 @@ class TombstoneEntity extends Entity {
         var glowAnimationMask: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         var scale: Null<Float> = this.get_itemInf().props.size;
         var var20: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var var23: { @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast {};
-        var23.inner = inner;
-        var23.outer = outer;
-        var23.power = power;
-        var23.animationTextureMask = glowAnimationMask;
-        var23.animationSpeed = this.get_itemInf().props.speed;
-        var23.animationScale = new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height);
-        var20[0] = cast var23;
+        var var23: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { inner: inner, outer: outer, power: power, animationTextureMask: glowAnimationMask, animationSpeed: this.get_itemInf().props.speed, animationScale: new h3d.Vector(cast(scale, Float) / glowAnimationMask.width, cast(scale, Float) / glowAnimationMask.height) };
+        var20[0] = var23;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var20);
         if (glowShader == null) {
             glowShader = new GlowKey(colorsData);
@@ -418,17 +412,15 @@ class TombstoneEntity extends Entity {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
         if (k == "kill") {
             super.kill();
         } else {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
-                cd2 = this.cd;
-                cd2._setF(1430257664, cast(this.get_itemInf().props.duration2, Float) * this.cd.baseFps, false);
-                cd3 = this.cd;
-                cd3._setF(1035993088, this.cd.baseFps, false);
+                var cd2 = this.cd;
+                cd2._setF(1430257664, cast(this.get_itemInf().props.duration2, Float) * cd2.baseFps, false);
+                var cd3 = this.cd;
+                cd3._setF(1035993088, cd3.baseFps, false);
                 this.hasGravity = true;
                 this.collisionMode = CollisionMode.Normal;
                 this.ignoreGround = { cx: this.doomedMob.cx, untilY: this.doomedMob.cy };

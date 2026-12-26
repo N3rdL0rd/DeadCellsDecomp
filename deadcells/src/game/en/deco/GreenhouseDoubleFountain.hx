@@ -266,11 +266,13 @@ class GreenhouseDoubleFountain extends en.Deco {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var18 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot1 = spr2.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
                 var18.x = -Std.int(spr2.pivot.coordX + realX2);
                 var18.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot2 = spr2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var18.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var18.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -279,11 +281,13 @@ class GreenhouseDoubleFountain extends en.Deco {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var18 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot3 = spr2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var18.x = -Std.int(spr2.pivot.coordX);
                 var18.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4 = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var18.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var18.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -305,11 +309,13 @@ class GreenhouseDoubleFountain extends en.Deco {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var161 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot5 = spr3.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var161.x = -Std.int(spr3.pivot.coordX + realX3);
                 var161.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot6 = spr3.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var161.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                     var161.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
@@ -318,11 +324,13 @@ class GreenhouseDoubleFountain extends en.Deco {
             var rawTileWidth2: Float = spr3.rawTile.width;
             var rawTileHeight2: Float = spr3.rawTile.height;
             var161 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot7 = spr3.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                 var161.x = -Std.int(spr3.pivot.coordX);
                 var161.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot8 = spr3.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
                     var161.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                     var161.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }

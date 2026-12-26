@@ -632,8 +632,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
-                var var42: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                e.openAndUnlock(-var42);
+                e.openAndUnlock(-(e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)));
             }
         } else {
             var managerCd: tool.Cooldown = this.manager.cd;
@@ -834,7 +833,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function sayTaunt(str: String, minWaitTime: Int = 8, maxWaitTime: Int = 16): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1031798784, (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * this.cd.baseFps, false);
+        cd2._setF(1031798784, (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * cd2.baseFps, false);
         super.closeSay();
         super.say(str, 0, 0, 0);
     }

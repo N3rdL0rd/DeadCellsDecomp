@@ -369,11 +369,7 @@ class BouncingStoneBullet extends en.Bullet {
             return;
         }
         this.dx *= -1.0;
-        var fx2: Fx = this._level.fx;
-        var var57: Float = (this.cx + 1) * 24;
-        var var66: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var68: Float = (wDir == 1 ? Math.PI : 0.0);
-        fx2.bulletHit(var57, var66, var68, this.mainColor, this.hitLightIntensity * 0.5);
+        this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (wDir == 1 ? Math.PI : 0.0), this.mainColor, this.hitLightIntensity * 0.5);
         var var77: Int;
         if (wDir == -1) {
             var dy2: Float = this.dy;
@@ -383,8 +379,7 @@ class BouncingStoneBullet extends en.Bullet {
             var77 = -(dy3 > 0.0 ? 1 : (dy3 < 0.0 ? -1 : 0));
         }
         var part: HParticle = this.playCollisionAnim(this.cx + (wDir == -1 ? 1 : 0), this.cy, var77);
-        var var90: Float = (wDir == -1 ? Math.PI * 2.5 : -Math.PI / 2.0);
-        part.rotation = var90;
+        part.rotation = (wDir == -1 ? Math.PI * 2.5 : -Math.PI / 2.0);
         this.onCollision();
     }
 
@@ -431,20 +426,16 @@ class BouncingStoneBullet extends en.Bullet {
         this.ignoreCeilingUntil = 99999;
         this.ceilingHitCy = 99999;
         this.colCount++;
-        if (cast(this.itemInf.props.count, Int) < this.colCount) {
+        if (this.colCount > cast(this.itemInf.props.count, Int)) {
             super.destroy();
         }
         if (this.cd.fastCheck.exists(-1994391552)) {
             this._level.viewport.shakeS(0.12, 0.12, 0.15);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 150.0, 0.2, 0.5, null);
         }
-        var lAudio2: LevelAudio = this._level.lAudio;
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        var var56: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var var64: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        lAudio2.playEventAt(loadCache2, var56, var64, null, null, null);
+        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         this.accelerate();
-    }
+}
 
     public function accelerate(power: Int = 1): Void {
         var var15: Float = this.dx * (cast(this.itemInf.props.bonus, Float) * power);

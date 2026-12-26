@@ -595,16 +595,14 @@ class RoomTemplate {
             if (!tpl.dat.active) {
                 continue;
             }
-            var grp: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; };
-            grp = m.get(tpl.dat.group);
+            var grp: haxe.Constraints.IMap<Dynamic, Dynamic> = m.get(tpl.dat.group);
             if (grp == null) {
-                var datGroup: Int;
-                datGroup = tpl.dat.group;
+                var datGroup:Int = tpl.dat.group;
+                var datGroup2:Int = datGroup;
                 grp = new haxe.ds.StringMap<Dynamic>();
-                m.set(datGroup, grp);
+                m.set(datGroup2, grp);
             }
-            var tpls: Array<RoomTemplate>;
-            tpls = grp.get(tpl.dat.type);
+            var tpls: Array<RoomTemplate> = cast grp.get(tpl.dat.type);
             if (tpls == null) {
                 if (tpl.dat.type == null) {
                     throw "Null type on template " + tpl.dat.id;

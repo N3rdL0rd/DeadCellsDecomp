@@ -4057,7 +4057,9 @@ class SkinSelector extends GridSelector {
             }
             this.userSkin = curSkin.id;
             super.onValidate();
+            return;
         }
+        return;
     }
 
     public override function close(): Void {

@@ -986,12 +986,7 @@ class ThrowableMushroom extends en.Mob {
                 aSource = a.source;
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var var56: Float;
-                var56 = this.cx + this.xr;
-                var var67: Float;
-                var67 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var var68: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                fx2.hitLines(var56 * 24.0, var67, var68, 16777215, null);
+                fx2.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 16777215, null);
             }
             if (this.fromBoss) {
                 this.chargingSkill.interrupt();

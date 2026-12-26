@@ -88,16 +88,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         while (e.hasNext()) {
             var e1: Entity;
             e1 = e.next();
-            var var37: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner)) {
-                var var75: Float = e1.cx + e1.xr;
-                var var83: Float = e1.cy + e1.yr - 0.020833333333333332 * e1.hei;
-                var var86: Float = cx + 0.5;
-                var var88: Float = cy + 0.5;
-                var37 = Math.sqrt((var75 - var86) * (var75 - var86) + (var83 - var88) * (var83 - var88)) <= cast(super.get_curSkillInf().props.range, Float);
-            } else {
-                var37 = false;
-            }
+            var var37: Bool = e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner) && Math.sqrt(((e1.cx + e1.xr) - (cx + 0.5)) * ((e1.cx + e1.xr) - (cx + 0.5)) + ((e1.cy + e1.yr - 0.020833333333333332 * e1.hei) - (cy + 0.5)) * ((e1.cy + e1.yr - 0.020833333333333332 * e1.hei) - (cy + 0.5))) <= cast(super.get_curSkillInf().props.range, Float);
             if (var37 && e1.sightCheckCase(cx, cy, false, null) && !e1.cd.fastCheck.exists(1528823808)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 a.addTag(14);

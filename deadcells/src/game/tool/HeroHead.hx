@@ -389,6 +389,7 @@ class HeroHead implements hxbit.Serializable {
             var var31: Null<Int> = 0;
             var var33: Null<Float> = 0.5;
             var var34: Null<Float> = 0.5;
+            var smooth: Null<Bool> = null;
             var parent2: h2d.Object<Dynamic> = this.parent;
             if (var34 == null) {
                 var34 = 0.0;
@@ -408,8 +409,8 @@ class HeroHead implements hxbit.Serializable {
             pivot2.centerFactorY = cast(var34, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (smooth != null) {
+                hSprite.smooth = smooth;
             }
             this.eye = hSprite;
             var eye2: HSprite = this.eye;
@@ -899,10 +900,7 @@ class HeroHead implements hxbit.Serializable {
             lastModeDuration2 = lastMode.duration;
             hm.duration = hmDuration - lastModeDuration2;
         }
-        while (this.headModes.length > 0) {
-            if (!(0.0 >= this.headModes[this.headModes.length - 1].duration)) {
-                break;
-            }
+        while (this.headModes.length > 0 && this.headModes[this.headModes.length - 1].duration <= 0.0) {
             this.headModes.pop();
         }
         var var62: Bool;
@@ -913,7 +911,7 @@ class HeroHead implements hxbit.Serializable {
             var62 = false;
         }
         if (var62 && this.headModes.length > 0) {
-            this.hero.cd._setS(360710144, this.headModes[this.headModes.length - 1].duration, false);
+            this.hero.cd._setF(360710144, this.headModes[this.headModes.length - 1].duration * this.hero.cd.baseFps, false);
         }
     }
 
@@ -2584,11 +2582,8 @@ class HeroHead implements hxbit.Serializable {
         schema.fieldsNames.push("cd");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
         schema.fieldsNames.push("headModes");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        if (schemaFieldsTypes == null) {
-            return schema;
-        }
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "mode", opt: false, type: hxbit.PropTypeDesc.PEnum("tool.HeadMode") }]) : Dynamic)));
+        var fieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
+        fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "id", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "mode", opt: false, type: hxbit.PropTypeDesc.PEnum("tool.HeadMode") }]) : Dynamic)));
         schema.fieldsNames.push("cineHeadMode");
         schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("tool.HeadMode"));
         schema.isFinal = hxbit.Serializer.isClassFinal(tool.HeroHead.__clid);

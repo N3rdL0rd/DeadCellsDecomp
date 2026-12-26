@@ -338,15 +338,13 @@ class EnterLighthouse extends GameCinematic {
                 if (this.nbWidthCase < 20) {
                     this.nbWidthCase++;
                 }
-                var nbWidthCase2: Int;
-                nbWidthCase2 = this.nbWidthCase;
-                for (i in 0...nbWidthCase2) {
+                for (i in 0...this.nbWidthCase) {
                     var var29: pr.Game;
                     var29 = pr.Game.ME;
                     var curLevel2: pr.Level;
                     curLevel2 = var29.curLevel;
                     var curLevelFx: Fx;
-                    curLevelFx = var29.curLevel.fx;
+                    curLevelFx = curLevel2.fx;
                     var servanteSurvival2: en.mob.AmazonSurvival;
                     servanteSurvival2 = this.servanteSurvival;
                     var var81: Float;

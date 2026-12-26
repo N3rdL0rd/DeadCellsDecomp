@@ -176,7 +176,7 @@ class Game extends Process implements hxbit.Serializable {
             return;
         }
         var mapMod: haxe.ds.StringMap<tool.mod.ModManager.ModState> = new haxe.ds.StringMap<tool.mod.ModManager.ModState>();
-        var userActiveMods: Array<haxe.Int64> = cast this.user.activeMods;
+        var userActiveMods: Array<haxe.Int64> = this.user.activeMods;
         for (activeMod in userActiveMods) {
             var modState: tool.mod.ModManager.ModState;
             modState = tool.mod.ModManager.instance.findMod(activeMod);
@@ -192,7 +192,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
         }
-        var p: ModalPopUp = new ModalPopUp(true, null);
+        var p: ModalPopUp = new ModalPopUp();
         p.text("Some mod have not been entirely loaded because of DLC security breach. Please ask mod creators to keep the \"DLC\" column untempered.", 16711680, true);
         var text: String = "Security breached on:";
         for (name in linesIgnored) {
@@ -200,10 +200,12 @@ class Game extends Process implements hxbit.Serializable {
             var25 = text + "\n - \"" + name;
             text = var25;
             if (mapMod.exists(name)) {
-                text = text + "\", from mod: \"" + (mapMod.get(name) : tool.mod.ModManager.ModState).name + "\"";
+                text = text + "\", from mod: \"" + mapMod.get(name).name + "\"";
             }
         }
-        p.text(Std.string(text), 16724016);
+        var var24: String;
+        var24 = Std.string(text);
+        p.text(var24, 16724016);
         this.checkedMods = true;
         p.onClose = function() {
         if (cm != null) {

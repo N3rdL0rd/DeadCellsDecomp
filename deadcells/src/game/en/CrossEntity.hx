@@ -346,8 +346,6 @@ class CrossEntity extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var39: Int;
-        var i: Int;
         super.fixedUpdate();
         this.counter++;
         if (this.active) {
@@ -365,12 +363,9 @@ class CrossEntity extends Entity {
                 }
             }
             if (this.counter < en.CrossEntity.DELAY_COUNTER * en.CrossEntity.NB_ONION) {
-                i = 0;
-                while (i < en.CrossEntity.NB_ONION) {
-                    var39 = i;
-                    i++;
-                    if (this.counter == en.CrossEntity.DELAY_COUNTER * var39) {
-                        this.fakeCrosses[var39].activate(this.spr.rotation + Math.PI * 0.25 * (var39 + 1));
+                for (i in 0...en.CrossEntity.NB_ONION) {
+                    if (this.counter == en.CrossEntity.DELAY_COUNTER * i) {
+                        this.fakeCrosses[i].activate(this.spr.rotation + Math.PI * 0.25 * (i + 1));
                     }
                 }
             }
@@ -382,24 +377,20 @@ class CrossEntity extends Entity {
             }
         } else {
             var canBeDestroyed: Bool = true;
-            var i2: Int = 0;
-            while (i2 < this.fakeCrosses.length) {
-                if (this.fakeCrosses[i2].isActive()) {
+            for (i in 0...this.fakeCrosses.length) {
+                if (this.fakeCrosses[i].isActive()) {
                     canBeDestroyed = false;
                     break;
                 }
-                i2++;
             }
             if (canBeDestroyed) {
                 super.destroy();
             }
         }
-        var i3: Int = 0;
-        while (i3 < this.fakeCrosses.length) {
-            if (this.fakeCrosses[i3].isActive()) {
-                this.fakeCrosses[i3].fixedUpdate();
+        for (i in 0...this.fakeCrosses.length) {
+            if (this.fakeCrosses[i].isActive()) {
+                this.fakeCrosses[i].fixedUpdate();
             }
-            i3++;
         }
     }
 

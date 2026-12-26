@@ -14,12 +14,12 @@ class Tombstone extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.modelNumRandDeck = new RandDeck(null);
-        var propsCount: Null<Int> = this.itemInf.props.count;
-        for (i1 in 1...cast(propsCount, Int)) {
+        for (i1 in 1...this.itemInf.props.count) {
             this.modelNumRandDeck.push(i1);
         }
         this.modelNumRandDeck.shuffle();
-        this.modelNum = cast(this.modelNumRandDeck.pop(), Int);
+        var m: Null<Int> = this.modelNumRandDeck.pop();
+        this.modelNum = m;
         var doomSfxName: String = (this.wInfos.strikeChain[2] != null ? this.wInfos.strikeChain[2].sfxProps.sfxAlt : "sfx/weapon/absorb.wav");
         if (doomSfxName == null) {
             doomSfxName = "sfx/weapon/absorb.wav";

@@ -131,13 +131,8 @@ class Scarf {
             this.customAttach = this.infos.props.customAttach;
         }
         this.segs = ([] : Array<tool.Cooldown.ScarfSegment>);
-        var infosCount: Int = this.infos.count;
-        for (i in 0...infosCount) {
-            var manager2: tool.ScarfSegment.ScarfManager;
-            manager2 = this.manager;
-            var var19: tool.Cooldown.ScarfSegment = (i > 0 ? this.segs[this.segs.length - 1] : null);
-            var scarfSegment: tool.Cooldown.ScarfSegment;
-            scarfSegment = new tool.Cooldown.ScarfSegment(manager2, this, var19, i / (this.infos.count - 1), this.infos);
+        for (i in 0...this.infos.count) {
+            var scarfSegment: tool.Cooldown.ScarfSegment = new tool.Cooldown.ScarfSegment(this.manager, this, (i > 0 ? this.segs[this.segs.length - 1] : null), i / (this.infos.count - 1), this.infos);
             if (this.linkedScarf != null) {
                 scarfSegment.linkedSeg = this.linkedScarf.segs[i];
             }

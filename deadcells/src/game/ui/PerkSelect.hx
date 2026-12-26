@@ -2951,60 +2951,13 @@ class PerkSelect extends Process {
         } else {
             if (!this.cd.fastCheck.exists(75497472)) {
                 this.cpBaseX = this.perks[this.curPerkId].fb.x;
-                var cd2: Cooldown;
-                cd2 = this.cd;
-                var var51: Float;
-                var51 = 0.4 * this.cd.baseFps;
-                var var17: (Void -> Float);
-                var17 = function(): Float {
-        var fb2: FlowBox = this.perks[this.curPerkId].fb;
-        var arg0CpBaseX: Float = this.cpBaseX;
-        fb2.posChanged = true;
-        fb2.x = arg0CpBaseX;
-        return arg0CpBaseX;
-    };
-                var var18: (Void -> Void);
-                var18 = var17;
-                var var55: Float;
-                var55 = Math.ffloor(var51 * 1000.0) / 1000.0;
-                var var56: Float;
-                var56 = var55;
-                var var20: CdInst;
-                var20 = cd2._getCdObject(75497472);
-                if (var20 == null || !(var55 < var20.frames) || !false) {
-                    if (var55 <= 0.0) {
-                        if (var20 != null) {
-                            cd2.cdList.remove(var20);
-                            var20.frames = 0.0;
-                            var20.cb = null;
-                            cd2.fastCheck.remove(var20.k);
-                        }
-                    } else {
-                        cd2.fastCheck.set(75497472, true);
-                        if (var20 != null) {
-                            var20.frames = var55;
-                        } else {
-                            cd2.cdList.push(new CdInst(75497472, var55));
-                        }
-                    }
-                    if (var18 != null) {
-                        if (var56 <= 0.0) {
-                            var fb3: FlowBox;
-                            fb3 = this.perks[this.curPerkId].fb;
-                            var cpBaseX2: Float;
-                            cpBaseX2 = this.cpBaseX;
-                            fb3.posChanged = true;
-                            fb3.x = cpBaseX2;
-                        } else {
-                            var var85: CdInst;
-                            var85 = cd2._getCdObject(75497472);
-                            if (var85 == null) {
-                                throw 'cannot bind onComplete(${75497472}): cooldown ${75497472} isn\'t running';
-                            }
-                            var85.cb = var18;
-                        }
-                    }
-                }
+                this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
+        var fb: FlowBox = this.perks[this.curPerkId].fb;
+        var x: Float = this.cpBaseX;
+        fb.posChanged = true;
+        fb.x = x;
+        return x;
+    });
             }
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         }

@@ -101,17 +101,7 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
-                    
-
-                    
-                    
-                    
-
-                    
-
-                    tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
                     var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     var var94: Int;
@@ -149,8 +139,7 @@ class BeholderTtcl extends en.Mob {
                     }
                 }
                 this.iceClones = null;
-                var bLevel2: Int = this.bLevel;
-                var var38: String = switch (bLevel2) {
+                var var38: String = switch (this.bLevel) {
                     case 1: "A";
                     case 2: "B";
                     case 3: "C";
@@ -182,17 +171,7 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(5);
                     }
                     this.isStrokeAttk = false;
-                    var tw3: Tweenie;
-                    tw3 = this.tw;
-                    
-
-                    
-                    
-                    
-
-                    
-
-                    tw3.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
+                    this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
                     this.radius = 0.0;
                     this.hei = this.radius;
                     super.unlockAi();
@@ -201,10 +180,8 @@ class BeholderTtcl extends en.Mob {
                     strokeAtk2 = this.strokeAtk;
                     var var186: Float;
                     var186 = 1.0 + Math.random();
-                    var bLevel3: Int;
-                    bLevel3 = this.bLevel;
                     var var196: Float;
-                    switch (bLevel3) {
+                    switch (this.bLevel) {
                         case 1:
                             var196 = 1.0;
                         case 2:
@@ -220,31 +197,16 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
-        var var9: Float;
-        var get2: tool.Cooldown.CdInst;
-        var var22: Float;
-        var cd2: tool.Cooldown;
         super.onAffectChange(x, isActive);
         if (x == 133) {
-            var anim: AnimManager = this.fxSweep.get_anim();
-            if (isActive) {
-                var9 = super.get_slowFactor();
-            } else {
-                var9 = 0.5;
-            }
-            anim.genSpeed = var9;
+            var anim: libs.heaps.slib.AnimManager = this.fxSweep.get_anim();
+            anim.genSpeed = isActive ? super.get_slowFactor() : 0.5;
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                get2 = this.cd.fastCheck.get(-1675624448);
-                if (get2 == null) {
-                    var22 = 0.0;
-                } else {
-                    var22 = get2.frames;
-                }
-                this.timeLeftOffGround = var22 / this.cd.baseFps;
-                cd2 = this.cd;
-                cd2._unsetK(-1675624448);
+                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1675624448);
+                this.timeLeftOffGround = (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps;
+                this.cd._unsetK(-1675624448);
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {
                 this.fxSweep.get_anim().genSpeed = 0.5;

@@ -64,10 +64,11 @@ class ItemMetaManager implements hxbit.Serializable {
             for (k in user.metaItems) {
                 dataItem = Data.item;
                 byId2 = dataItem.byId;
-                it = dataItem.byId.get(k);
-                if (it != null && it.group == 9) {
-                    this.addPermanentItem(k);
+                it = byId2.get(k);
+                if (it == null || it.group != 9) {
+                    continue;
                 }
+                this.addPermanentItem(k);
             }
         }
         var total: Int = 80;
@@ -102,16 +103,13 @@ class ItemMetaManager implements hxbit.Serializable {
         this.forgeInvestedCells = new haxe.ds.IntMap<Int>();
         var forgeInvestedCells2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
         var var53: Float = n1 / total;
-        var f_getMaxCells2: Float = this.f_getMaxCells(1);
-        (cast forgeInvestedCells2 : haxe.ds.IntMap<Dynamic>).set(1, Std.int(f_getMaxCells2 * (var53 < 0.0 ? 0.0 : (var53 > 1.0 ? 1.0 : var53))));
+        (cast forgeInvestedCells2 : haxe.ds.IntMap<Dynamic>).set(1, Std.int(this.f_getMaxCells(1) * (var53 < 0.0 ? 0.0 : (var53 > 1.0 ? 1.0 : var53))));
         var forgeInvestedCells3: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
         var var66: Float = n2 / total;
-        var f_getMaxCells3: Float = this.f_getMaxCells(2);
-        (cast forgeInvestedCells3 : haxe.ds.IntMap<Dynamic>).set(2, Std.int(f_getMaxCells3 * (var66 < 0.0 ? 0.0 : (var66 > 1.0 ? 1.0 : var66))));
+        (cast forgeInvestedCells3 : haxe.ds.IntMap<Dynamic>).set(2, Std.int(this.f_getMaxCells(2) * (var66 < 0.0 ? 0.0 : (var66 > 1.0 ? 1.0 : var66))));
         var forgeInvestedCells4: haxe.Constraints.IMap<Dynamic, Dynamic> = this.forgeInvestedCells;
         var var81: Float = n3 / total;
-        var f_getMaxCells4: Float = this.f_getMaxCells(3);
-        (cast forgeInvestedCells4 : haxe.ds.IntMap<Dynamic>).set(3, Std.int(f_getMaxCells4 * (var81 < 0.0 ? 0.0 : (var81 > 1.0 ? 1.0 : var81))));
+        (cast forgeInvestedCells4 : haxe.ds.IntMap<Dynamic>).set(3, Std.int(this.f_getMaxCells(3) * (var81 < 0.0 ? 0.0 : (var81 > 1.0 ? 1.0 : var81))));
     }
 
     public function revealAllBaseItems(): Void {

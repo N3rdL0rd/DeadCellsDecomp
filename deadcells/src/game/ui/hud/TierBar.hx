@@ -130,19 +130,21 @@ class Tier extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.updateText();
         if (cast(animated, Bool)) {
             var scaleTo: Float = this.scaleFrom * 3.0;
-            var curScale: Array<Float> = [this.scaleFrom];
+            var bytes: hl.Bytes = new hl.Bytes(8);
+            bytes.setF64(0 << 3, this.scaleFrom);
+            var curScale: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
             var tw2: Tweenie = HUD.ME.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return curScale[0]; }, function(_setV: Dynamic): Void { curScale[0] = cast(_setV, Float); }, this.scaleFrom, scaleTo, TType.TLoop, cast 333);
             this.t = _tween;
             this.t.onUpdate = () -> {
-        var text2: Text = this.text;
-        text2.posChanged = true;
-        text2.scaleX = curScale[0];
-        text2.posChanged = true;
-        text2.scaleY = curScale[0];
-        this.updateText();
-        return;
-    };
+                var text2: Text = this.text;
+                text2.posChanged = true;
+                text2.scaleX = curScale[0];
+                text2.posChanged = true;
+                text2.scaleY = curScale[0];
+                this.updateText();
+                return;
+            };
         }
     }
 

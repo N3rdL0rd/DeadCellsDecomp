@@ -1,11 +1,11 @@
 // This file has been completely decompiled.
 package tool.atk.atkTargets;
 class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
-    public var extraTargetAffixes: haxe.ds.IntMap<Array<Dynamic>>;
+    public var extraTargetAffixes: haxe.ds.IntMap<Array<String>>;
 
     public function new(parent: en.Mob) {
         super(parent);
-        this.extraTargetAffixes = new haxe.ds.IntMap<Array<Dynamic>>();
+        this.extraTargetAffixes = new haxe.ds.IntMap<Array<String>>();
     }
 
     public override function updateAffixes(atk: tool.atk.AttackData): Void {
@@ -406,7 +406,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         }
     }
 
-    public function addTargetAffixes(affect: Int, aff: Array<Dynamic>): Void {
-        this.extraTargetAffixes.set(affect, cast aff);
+    public function addTargetAffixes(affect: Int, aff: Array<String>): Void {
+        this.extraTargetAffixes.set(affect, aff);
     }
 }

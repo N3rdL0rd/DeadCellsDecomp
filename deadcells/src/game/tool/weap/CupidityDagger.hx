@@ -63,15 +63,12 @@ class CupidityDagger extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit && this.owner.cd.fastCheck.exists(1306525696));
         tool.atk.AttackUtils.hit(atk, e);
-        var ownerDir: Float = this.owner.dir;
-        var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-        e.bump(ownerDir * propsBump, 0.0, null);
+        e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
         if (super.isLastCycle()) {
             if (Std.is(e, en.Mob) && e.life <= 0 && this.item.hasAffix("GoldRain")) {
                 this.dropAdditionalGold((cast e : en.Mob));
             }
-            var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
-            e.bump(0.0, 0.0 - propsBump2, null);
+            e.bump(0.0, -cast(super.get_curSkillInf().props.bump, Float), null);
             this.owner._level.viewport.shakeS(0.0, 0.8, 0.4);
         }
     }

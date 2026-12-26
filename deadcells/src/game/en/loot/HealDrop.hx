@@ -36,7 +36,7 @@ class HealDrop extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(371195904, 0.6 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(455081984, (1.0 + Math.random()) * this.cd.baseFps, false);
+        cd3._setF(455081984, (1.0 + Math.random()) * cd3.baseFps, false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.dy = -(0.9 + Math.random() * 0.09999999999999998);

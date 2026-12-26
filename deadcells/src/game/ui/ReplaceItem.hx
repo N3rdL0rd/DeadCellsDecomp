@@ -467,8 +467,7 @@ class ReplaceItem extends Process {
     }
 
     public function onValidate(): Void {
-        var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         this.select(this.curDesc, true);
         this.item.posID = this.curDesc.ii.posID;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
@@ -477,23 +476,13 @@ class ReplaceItem extends Process {
         pr.Game.ME.hero.onEquipedItemsChange(true);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
-        var cd3: Cooldown = this.cd;
-        cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
-        var tw2: Tweenie = this.tw;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var157: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
+        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
+        this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(cd2, Float);
-    }, null, fbY - var157, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }
@@ -804,27 +793,15 @@ class ReplaceItem extends Process {
         var tw2: Tweenie = this.tw;
         var var86: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
         var var89: Int = this.fb.get_innerHeight() >> 1;
-        var var93: Float = this.get_pixelScale() * m;
-        
-        
-        
-        
-
-        var var34: Null<Float> = (var86 : Float);
-        var var35: Int = Std.int(var93);
-        var var36: TType = TType.TLinear;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
-    }, var34, var89 + var35, var36, ReplaceItem.tArrow * 1000.0);
+    }, (var86 : Float), var89 + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
-        var var101: (Void -> Dynamic) = () -> this.arrowDown.alpha;
-        var var102: (Void -> Float) = (var101 == null ? null : () -> cast(var101(), Float));
-        var var103: ((Dynamic) -> Void) = (_setV) -> this.arrowDown.alpha = cast(_setV, Float);
-        var var104: ((Float) -> Void);
-        var104 = var103;
-        _tween = tw3.create_(var102, var104, cast 0, 1.0, TType.TLinear, ReplaceItem.tArrow * 1000.0);
+        _tween = tw3.create_(function(): Dynamic { return this.arrowDown.alpha; }, function(_setV: Dynamic) {
+        this.arrowDown.alpha = cast(_setV, Float);
+    }, cast 0, 1.0, TType.TLinear, ReplaceItem.tArrow * 1000.0);
     }
 
     public function noValidationFeedback(): Void {

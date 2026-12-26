@@ -2617,7 +2617,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         gc.cm.__add(() -> this.lookAt(this.nemesisTarget), 0, null);
                         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Finissons-en !", null), 9965584, null, null), 0, null);
                         if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
-                            gc.cm.__add(() -> tct.speedMult = -20.0, 0, null);
+                            gc.cm.__add(function() {
+        tct.speedMult = -20.0;
+    }, 0, null);
                             gc.cm.__add(() -> this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558), 0, null);
                             gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
@@ -2625,10 +2627,14 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         arg0Cd._setF(423624704, 5.0 * this.cd.baseFps, false);
     }, 0, null);
                         }
-                        gc.cm.__add(__anon_30031, 2000, null);
+                        gc.cm.__add(function() {
+        /* nop */
+    }, 2000, null);
                         gc.cm.__add(() -> this.closeSay(), 0, null);
                         gc.cm.__add(() -> this.doLevelUp(), 0, null);
-                        gc.cm.__add(__anon_30034, 2000, null);
+                        gc.cm.__add(function() {
+        /* nop */
+    }, 2000, null);
                         gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
                         gc.cm.__add(function() {
         var var2: Null<Float> = 0.75;
@@ -2641,13 +2647,17 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this._level.fx.customMask(16777215, cast(var2, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
     }, 0, null);
-                        gc.cm.__add(__anon_30037, 1250, null);
+                        gc.cm.__add(function() {
+        /* nop */
+    }, 1250, null);
                         gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(1763704832, this.cd.baseFps, false);
     }, 0, null);
-                        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+                        gc.cm.__add(function() {
+        gc.destroyed = true;
+    }, 0, null);
                     }
                     if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0) {
                         this.delayer.addS(null, function() {

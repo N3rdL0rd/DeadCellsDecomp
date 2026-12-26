@@ -13,9 +13,9 @@ class CliffMapGenerator extends MapGenerator {
         super(ldat, root, rnd, res, loadingTick);
     }
 
-    public override function setTemplatesScore(validTemplates: Array<Dynamic>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
+    public override function setTemplatesScore(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
         if (!cast(context.childRoom.genData.isCliffPath, Bool)) {
-            super.setTemplatesScore(cast validTemplates, context);
+            super.setTemplatesScore(validTemplates, context);
         } else {
             Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
             for (vtpl in validTemplates) {

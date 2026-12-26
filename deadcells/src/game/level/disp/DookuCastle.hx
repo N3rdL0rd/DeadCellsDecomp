@@ -1313,6 +1313,7 @@ class DookuCastle extends BiomeDisp {
                 var cx: Int = r.x + x;
                 var cy: Int = r.y + y;
                 var idx: Int = x + y * r.wid;
+                var len: Int = rGrid.length;
                 var v: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0;
                 rGrid[idx] = v & 32 == 0;
             }

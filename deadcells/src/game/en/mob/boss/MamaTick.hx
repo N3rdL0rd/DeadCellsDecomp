@@ -2652,21 +2652,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (spr.get_colorMatrix() == null) {
                 spr.set_colorMatrix(h3d.Matrix.I());
             }
-            var blinkPow: Array<Null<Float>>;
-            blinkPow = [pow_];
-            var tw2: Tweenie;
-            tw2 = this.tw;
-            
-
-            
-            
-
-            
-
-            var _tween: Tween;
-            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
-            var tween: Tween;
-            tween = _tween;
+            var powers: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
+            powers[0] = pow_;
+            var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
+            var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return blinkPow[0]; }, function(_setV: Dynamic): Void { blinkPow[0] = _setV; }, null, 0.0, cast(t, Float) * 1000.0);
+            var tween: Tween = _tween;
             _tween.onUpdate = () -> {
         if (this.destroyed) {
             _tween.endWithoutCallbacks();

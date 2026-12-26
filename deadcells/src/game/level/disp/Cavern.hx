@@ -705,40 +705,14 @@ class Cavern extends BiomeDisp {
         height -= t.height;
         py -= t.height;
         var currentSize: Int = 3;
-        while (true) {
-            var var29: Int = 0;
-            if (var29 >= height) {
-                break;
-            }
-            var29 = 0;
-            if (var29 >= currentSize) {
-                break;
-            }
-            while (true) {
-                var29 = 24;
-                var var42: Int = currentSize * var29;
-                if (height < var42) {
-                    break;
-                }
+        while (height > 0 && currentSize > 0) {
+            while (height >= currentSize * 24) {
                 var frame: Int = 0;
                 var levelSlib: SpriteLib = this.level.slib;
-                var29 = currentSize;
-                var var46: hl.Ref<Int> = new hl.Ref(var29);
-                var var30: hl.Bytes = Native.n6267_itos(var29, var46);
-                var var47: String = "columnTile" + (@:privateAccess String.__alloc__(var30, var29));
-                t = levelSlib.getTileRandom(var47, pivotX, 1.0, this.rng.random, null);
-                var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
-                var var34: Float = px;
-                var var35: Float = py;
-                var29 = 262144;
-                var var51: Null<Int> = var29;
-                var29 = 2;
-                var var52: Null<Int> = var29;
-                super.addPixelTile(groupBackWallProps2, t, var34, var35, var51, var52, null, null, null, null);
-                var29 = height - t.height;
-                height = var29;
-                var29 = py - t.height;
-                py = var29;
+                t = levelSlib.getTileRandom("columnTile" + currentSize, pivotX, 1.0, this.rng.random, null);
+                super.addPixelTile(this.groupBackWallProps, t, px, py, 262144, 2, null, null, null, null);
+                height -= t.height;
+                py -= t.height;
             }
             currentSize--;
         }

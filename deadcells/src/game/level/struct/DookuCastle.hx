@@ -312,17 +312,13 @@ class DookuCastle extends level.LevelStruct {
                 var1.push(var9);
             }
         }
-        var sorted: Array<RoomNode> = var1;
-        var var14: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        sorted.sort(var14);
-        for (n in sorted) {
+        var1.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
+        for (n in var1) {
             var group: Int;
             group = (n.flags & 8 != 0 ? 121 : 119);
             var tp: RoomNode;
             tp = null;
-            var nRType: String;
-            nRType = n.rType;
-            switch (nRType) {
+            switch (n.rType) {
                 case "CursedTreasure", "Shop", "ShopMimic", "Treasure":
                     tp = super.createTeleportAfter(n, group);
                 case "Exit":

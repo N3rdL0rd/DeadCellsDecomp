@@ -104,13 +104,9 @@ class PureNail extends tool.Cooldown.Weapon {
             if (this.currentNailAttackType != null) {
                 var var24: Int;
                 var24 = Type.enumIndex(this.currentNailAttackType);
-                var ownerDir: Int;
-                var propsBump: Float;
                 switch (var24) {
                     case 0:
-                        ownerDir = this.owner.dir;
-                        propsBump = cast(super.get_curSkillInf().props.bump, Float);
-                        e.bump(ownerDir * propsBump, 0.0, null);
+                        e.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
                     case 1:
                         e.bump(0.0, -cast(super.get_curSkillInf().props.bump, Float), null);
                     case 2:

@@ -28,12 +28,12 @@ class S_HeroChicken extends en.Mob {
         this.hei = 28.799999999999997;
         super.set_team(this._level.teamHero);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(138412032, Math.random() * 1.5 * this.cd.baseFps, false);
+        this.cd._setF(138412032, Math.random() * 1.5 * cd2.baseFps, false);
         this.ratSpeed = 0.8 + Math.random() * 0.3999999999999999;
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(132120576, 99999.0 * this.cd.baseFps, false);
+        this.cd._setF(132120576, 99999.0 * cd3.baseFps, false);
         var cd4: tool.Cooldown = this.cd;
-        cd4._setF(140509184, (1.0 + Math.random() * 7.0) * this.cd.baseFps, false);
+        this.cd._setF(140509184, (1.0 + Math.random() * 7.0) * cd4.baseFps, false);
         super.setAffectS(5, 1.0);
         this.dontStopBullets = true;
         this.colLayer = 32;

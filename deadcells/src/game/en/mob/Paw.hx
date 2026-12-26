@@ -59,66 +59,68 @@ class Paw extends tool.Chain {
             if (this.lastSegmentIndex > 0) {
                 segment = this.chainSegments[this.lastSegmentIndex];
                 if (segment.sprite.groupName != this.clawSpriteName) {
-                    var segmentSprite: HSpriteBE;
-                    segmentSprite = segment.sprite;
+                    var sprite: HSpriteBE;
+                    sprite = segment.sprite;
                     var lib2: SpriteLib;
                     lib2 = this.lib;
                     var clawSpriteName2: String;
                     clawSpriteName2 = this.clawSpriteName;
+                    var frameReset:Int;
+                    frameReset = 0;
                     var var37: Bool;
                     var37 = false;
-                    if (lib2 != null && segmentSprite.lib != lib2) {
+                    if (lib2 != null && sprite.lib != lib2) {
                         var37 = true;
                         if (clawSpriteName2 == null) {
-                            segmentSprite.groupName = null;
-                            segmentSprite.group = null;
-                            segmentSprite.frameData = null;
+                            sprite.groupName = null;
+                            sprite.group = null;
+                            sprite.frameData = null;
                         }
-                        if (segmentSprite.allocated && segmentSprite.lib != null) {
-                            segmentSprite.lib.removeChild(segmentSprite);
+                        if (sprite.allocated && sprite.lib != null) {
+                            sprite.lib.removeChild(sprite);
                         }
-                        segmentSprite.lib = lib2;
-                        if (segmentSprite.allocated) {
-                            segmentSprite.lib.addChild(segmentSprite);
+                        sprite.lib = lib2;
+                        if (sprite.allocated) {
+                            sprite.lib.addChild(sprite);
                         }
-                        if (segmentSprite.pivot.isUndefined) {
+                        if (sprite.pivot.isUndefined) {
                             var pivot2: SpritePivot;
-                            pivot2 = segmentSprite.pivot;
-                            pivot2.centerFactorX = segmentSprite.lib.defaultCenterX;
-                            pivot2.centerFactorY = segmentSprite.lib.defaultCenterY;
+                            pivot2 = sprite.pivot;
+                            pivot2.centerFactorX = sprite.lib.defaultCenterX;
+                            pivot2.centerFactorY = sprite.lib.defaultCenterY;
                             pivot2.usingFactor = true;
                             pivot2.isUndefined = false;
-                            segmentSprite.updateTile();
+                            sprite.updateTile();
                         }
                     }
-                    if (clawSpriteName2 != null && clawSpriteName2 != segmentSprite.groupName) {
+                    if (clawSpriteName2 != null && clawSpriteName2 != sprite.groupName) {
                         var37 = true;
-                        segmentSprite.groupName = clawSpriteName2;
+                        sprite.groupName = clawSpriteName2;
                     }
-                    if (segmentSprite.frame != 0) {
+                    if (sprite.frame != frameReset) {
                         var37 = true;
-                        segmentSprite.frame = 0;
+                        sprite.frame = frameReset;
                     }
-                    if (!segmentSprite.destroyed && segmentSprite.groupName != null && var37) {
+                    if (!sprite.destroyed && sprite.groupName != null && var37) {
                         var lib4: SpriteLib;
-                        lib4 = segmentSprite.lib;
+                        lib4 = sprite.lib;
                         var groupName2: String;
-                        groupName2 = segmentSprite.groupName;
+                        groupName2 = sprite.groupName;
                         var var58: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-                        segmentSprite.group = var58;
+                        sprite.group = var58;
                         var lib3: SpriteLib;
-                        lib3 = segmentSprite.lib;
+                        lib3 = sprite.lib;
                         var groupName3: String;
-                        groupName3 = segmentSprite.groupName;
+                        groupName3 = sprite.groupName;
                         var var61: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                        var var64: FrameData = (var61 == null ? null : var61.frames[0]);
-                        segmentSprite.frameData = var64;
-                        if (segmentSprite.frameData == null) {
-                            throw 'Unknown frame: ${segmentSprite.groupName}(${0})';
+                        var var64: FrameData = (var61 == null ? null : var61.frames[frameReset]);
+                        sprite.frameData = var64;
+                        if (sprite.frameData == null) {
+                            throw 'Unknown frame: ${sprite.groupName}(${frameReset})';
                         }
-                        segmentSprite.updateTile();
-                        if (segmentSprite.onFrameChange != null) {
-                            segmentSprite.onFrameChange();
+                        sprite.updateTile();
+                        if (sprite.onFrameChange != null) {
+                            sprite.onFrameChange();
                         }
                     }
                     segment.flipY = Std.random(2) > 0;
@@ -128,61 +130,61 @@ class Paw extends tool.Chain {
             for (i in 0...(this.lastSegmentIndex)) {
                 segment = this.chainSegments[i];
                 if (segment.sprite.groupName != "paw") {
-                    var segmentSprite2: HSpriteBE;
-                    segmentSprite2 = segment.sprite;
+                    var sprite2: HSpriteBE;
+                    sprite2 = segment.sprite;
                     var lib5: SpriteLib;
                     lib5 = this.lib;
                     var random2: Int;
                     random2 = Std.random(5);
                     var var94: Bool;
                     var94 = false;
-                    if (lib5 != null && segmentSprite2.lib != lib5) {
+                    if (lib5 != null && sprite2.lib != lib5) {
                         var94 = true;
-                        if (segmentSprite2.allocated && segmentSprite2.lib != null) {
-                            segmentSprite2.lib.removeChild(segmentSprite2);
+                        if (sprite2.allocated && sprite2.lib != null) {
+                            sprite2.lib.removeChild(sprite2);
                         }
-                        segmentSprite2.lib = lib5;
-                        if (segmentSprite2.allocated) {
-                            segmentSprite2.lib.addChild(segmentSprite2);
+                        sprite2.lib = lib5;
+                        if (sprite2.allocated) {
+                            sprite2.lib.addChild(sprite2);
                         }
-                        if (segmentSprite2.pivot.isUndefined) {
+                        if (sprite2.pivot.isUndefined) {
                             var pivot3: SpritePivot;
-                            pivot3 = segmentSprite2.pivot;
-                            pivot3.centerFactorX = segmentSprite2.lib.defaultCenterX;
-                            pivot3.centerFactorY = segmentSprite2.lib.defaultCenterY;
+                            pivot3 = sprite2.pivot;
+                            pivot3.centerFactorX = sprite2.lib.defaultCenterX;
+                            pivot3.centerFactorY = sprite2.lib.defaultCenterY;
                             pivot3.usingFactor = true;
                             pivot3.isUndefined = false;
-                            segmentSprite2.updateTile();
+                            sprite2.updateTile();
                         }
                     }
-                    if (segmentSprite2.groupName != "paw") {
+                    if (sprite2.groupName != "paw") {
                         var94 = true;
-                        segmentSprite2.groupName = "paw";
+                        sprite2.groupName = "paw";
                     }
-                    if (random2 != segmentSprite2.frame) {
+                    if (random2 != sprite2.frame) {
                         var94 = true;
-                        segmentSprite2.frame = random2;
+                        sprite2.frame = random2;
                     }
-                    if (!segmentSprite2.destroyed && segmentSprite2.groupName != null && var94) {
+                    if (!sprite2.destroyed && sprite2.groupName != null && var94) {
                         var lib6: SpriteLib;
-                        lib6 = segmentSprite2.lib;
+                        lib6 = sprite2.lib;
                         var groupName4: String;
-                        groupName4 = segmentSprite2.groupName;
+                        groupName4 = sprite2.groupName;
                         var var122: LibGroup = (groupName4 == null ? lib6.currentGroup : lib6.groups.get(groupName4));
-                        segmentSprite2.group = var122;
+                        sprite2.group = var122;
                         var lib7: SpriteLib;
-                        lib7 = segmentSprite2.lib;
+                        lib7 = sprite2.lib;
                         var groupName5: String;
-                        groupName5 = segmentSprite2.groupName;
+                        groupName5 = sprite2.groupName;
                         var var127: LibGroup = (groupName5 == null ? lib7.currentGroup : lib7.groups.get(groupName5));
                         var var130: FrameData = (var127 == null ? null : var127.frames[random2]);
-                        segmentSprite2.frameData = var130;
-                        if (segmentSprite2.frameData == null) {
-                            throw 'Unknown frame: ${segmentSprite2.groupName}($random2)';
+                        sprite2.frameData = var130;
+                        if (sprite2.frameData == null) {
+                            throw 'Unknown frame: ${sprite2.groupName}($random2)';
                         }
-                        segmentSprite2.updateTile();
-                        if (segmentSprite2.onFrameChange != null) {
-                            segmentSprite2.onFrameChange();
+                        sprite2.updateTile();
+                        if (sprite2.onFrameChange != null) {
+                            sprite2.onFrameChange();
                         }
                     }
                     segment.updateSprite();

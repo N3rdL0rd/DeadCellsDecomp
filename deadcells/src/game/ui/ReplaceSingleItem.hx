@@ -217,8 +217,7 @@ class ReplaceSingleItem extends Process {
     }
 
     public function onValidate(): Void {
-        var cd2: Cooldown = this.cd;
-        cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         if (this.oldItem != null) {
             this.item.posID = this.oldItem.posID;
         } else {
@@ -234,24 +233,14 @@ class ReplaceSingleItem extends Process {
         }
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();
-        var cd3: Cooldown = this.cd;
-        cd3._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
+        this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         SynergyUIHandler.resetIncludedAndExcluded();
-        var tw2: Tweenie = this.tw;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var164: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
+        this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
+        this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(cd2, Float);
-    }, null, fbY - var164, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+    }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
             pr.Game.ME.resume();
         }

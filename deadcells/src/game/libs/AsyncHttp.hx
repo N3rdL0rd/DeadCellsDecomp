@@ -1031,8 +1031,9 @@ class AsyncHttp {
                 } else {
                     var dat = this.output.getBytes();
                     AsyncHttp.WORKER.onProgress(this, true, dat.length, dat.length, true);
-                    if (this.cencoding != null) {
-                        switch (this.cencoding) {
+                    var cencoding = this.cencoding;
+                    if (cencoding != null) {
+                        switch (cencoding) {
                             case "deflate":
                                 dat = haxe.zip.Uncompress.run(dat, null);
                             case "gzip":
@@ -1054,10 +1055,7 @@ class AsyncHttp {
             AsyncHttp.WORKER.onError(this, HttpError.ProtocolError(Std.string(var2)));
         }
         if (this.responseHeaders != null && !this.closed && (@:privateAccess this.output.b.pos) > 0) {
-            var var80: AsyncHttpWorker = AsyncHttp.WORKER;
-            var bPos: Int = (@:privateAccess this.output.b.pos);
-            var var86: Int = (this.size == null ? 0 : (@:privateAccess this.output.b.pos) + cast(this.size, Int));
-            var80.onProgress(this, true, bPos, var86, null);
+            AsyncHttp.WORKER.onProgress(this, true, (@:privateAccess this.output.b.pos), (this.size == null ? 0 : (@:privateAccess this.output.b.pos) + cast(this.size, Int)), null);
         }
     }
 

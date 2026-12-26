@@ -31,55 +31,17 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
     public override function preAttack(atk: tool.atk.AttackData): Void {
         super.preAttack(atk);
         if (!atk.hasTag(29)) {
-            var var31: Entity;
-            var var38: Int;
-            var var41: Entity;
-            if (this.parent.affects[48].length > 0) {
-                if (this.parent.affects[123].length > 0) {
-                    this.invisibilityDmgBonus = this.parent.getHighestAffectValue(123);
-                } else {
-                    if (atk.carrier != null) {
-                        if (atk.carrier != null) {
-                            var31 = atk.carrier;
-                        } else {
-                            var31 = atk.source;
-                        }
-                        var38 = var31.affects[123].length;
-                        if (var38 > 0) {
-                            if (atk.carrier != null) {
-                                var41 = atk.carrier;
-                            } else {
-                                var41 = atk.source;
-                            }
-                            this.invisibilityDmgBonus = var41.getHighestAffectValue(123);
-                        } else {
-                            this.invisibilityDmgBonus = 0.0;
-                        }
-                    } else {
-                        this.invisibilityDmgBonus = 0.0;
-                    }
-                }
-            } else {
-                if (atk.carrier != null) {
-                    if (atk.carrier != null) {
-                        var31 = atk.carrier;
-                    } else {
-                        var31 = atk.source;
-                    }
-                    var38 = var31.affects[123].length;
-                    if (var38 > 0) {
-                        if (atk.carrier != null) {
-                            var41 = atk.carrier;
-                        } else {
-                            var41 = atk.source;
-                        }
-                        this.invisibilityDmgBonus = var41.getHighestAffectValue(123);
-                    } else {
-                        this.invisibilityDmgBonus = 0.0;
-                    }
+            if (this.parent.affects[48].length > 0 && this.parent.affects[123].length > 0) {
+                this.invisibilityDmgBonus = this.parent.getHighestAffectValue(123);
+            } else if (atk.carrier != null) {
+                var var31: Entity = (atk.carrier != null ? atk.carrier : atk.source);
+                if (var31.affects[123].length > 0) {
+                    this.invisibilityDmgBonus = (atk.carrier != null ? atk.carrier : atk.source).getHighestAffectValue(123);
                 } else {
                     this.invisibilityDmgBonus = 0.0;
                 }
+            } else {
+                this.invisibilityDmgBonus = 0.0;
             }
             this.parent.onInvisibilityBreakingAction();
         }

@@ -122,21 +122,17 @@ class PressurePlate extends en.Interactive {
         if (this.multiUse) {
             this._level.fx.pressurePlateTriggered(this);
             this.execute(by);
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1069547520, 0.2 * this.cd.baseFps, false);
+            this.cd._setF(1069547520, 0.2 * this.cd.baseFps, false);
         } else {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(1071644672, 0.17 * this.cd.baseFps, false);
-            var cd4: tool.Cooldown = this.cd;
-            cd4._setF(1073741824, 0.15 * this.cd.baseFps, false);
-            var cd5: tool.Cooldown = this.cd;
-            cd5._setF(1069547520, 0.3 * this.cd.baseFps, false);
+            this.cd._setF(1071644672, 0.17 * this.cd.baseFps, false);
+            this.cd._setF(1073741824, 0.15 * this.cd.baseFps, false);
+            this.cd._setF(1069547520, 0.3 * this.cd.baseFps, false);
         }
         super.colorBlink(16777215, cast 1, 0.3);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/mechanism1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-    }
+}
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);

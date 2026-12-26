@@ -128,18 +128,23 @@ class AnimManager {
             from = to;
             to = tmp;
         }
-        var var17: Int = to + 1;
-        for (f in from...var17) {
-            a.frames.push(f);
+        var end: Int = to + 1;
+        while (true) {
+            if (!(from < end)) {
+                break;
+            }
+            a.frames.push(from);
+            from++;
         }
         this.needUpdates = true;
         if (!cast(queueAnim, Bool)) {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
+                var animName: String = transition.anim;
                 var sprLib2: SpriteLib;
                 sprLib2 = this.spr.lib;
-
-                if (transition.anim != null && 0 >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > 0) {
+                var zero: Int = 0;
+                if (animName != null && zero >= 0 && sprLib2.groups.exists(animName) && (sprLib2.groups.get(animName) : LibGroup).frames.length > zero) {
                     var animInstance: AnimInstance;
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);
@@ -474,58 +479,33 @@ class AnimManager {
         }
         for (sa in this.stateAnims) {
             if (sa.cond()) {
-                var var54: AnimManager;
-                var var70: AnimManager;
                 if (!this.destroyed && this.stack.length > 0) {
-                    if (this.stack[0].group != sa.group) {
-                        if (!this.destroyed && this.stack.length > 0) {
-                            if (this.stack[0].paused) {
-                                this.resumeCurrentAnim();
-                            }
-                        }
-                        if (sa.loop) {
-                            var54 = this.play(sa.group, null, null).loop(null);
-                            if (!var54.destroyed && var54.stack.length > 0) {
-                                var54.stack[var54.stack.length - 1].speed = sa.spd;
-                            }
-                        } else {
-                            var70 = this.play(sa.group, null, null);
-                            if (!var70.destroyed && var70.stack.length > 0) {
-                                var70.stack[var70.stack.length - 1].speed = sa.spd;
-                            }
-                            var70.pauseOnLastFrame();
-                        }
-                        if (sa.onEnd != null) {
-                            this.onEnd(sa.onEnd);
-                        }
-                        if (!this.destroyed && this.stack.length > 0) {
-                            this.stack[this.stack.length - 1].isStateAnim = true;
-                        }
+                    if (this.stack[0].group == sa.group) {
+                        break;
+                    }
+                }
+                if (!this.destroyed && this.stack.length > 0) {
+                    if (this.stack[0].paused) {
+                        this.resumeCurrentAnim();
+                    }
+                }
+                if (sa.loop) {
+                    var var54: AnimManager = this.play(sa.group, null, null).loop(null);
+                    if (!var54.destroyed && var54.stack.length > 0) {
+                        var54.stack[var54.stack.length - 1].speed = sa.spd;
                     }
                 } else {
-                    if (!this.destroyed && this.stack.length > 0) {
-                        if (this.stack[0].paused) {
-                            this.resumeCurrentAnim();
-                        }
+                    var var70: AnimManager = this.play(sa.group, null, null);
+                    if (!var70.destroyed && var70.stack.length > 0) {
+                        var70.stack[var70.stack.length - 1].speed = sa.spd;
                     }
-                    if (sa.loop) {
-                        var54 = this.play(sa.group, null, null).loop(null);
-                        if (!var54.destroyed && var54.stack.length > 0) {
-                            var54.stack[var54.stack.length - 1].speed = sa.spd;
-                        }
-                    } else {
-                        var70 = this.play(sa.group, null, null);
-                        if (!var70.destroyed && var70.stack.length > 0) {
-                            var70.stack[var70.stack.length - 1].speed = sa.spd;
-                        }
-                        var70.pauseOnLastFrame();
-                    }
-                    if (sa.onEnd != null) {
-                        this.onEnd(sa.onEnd);
-                    }
-                    if (!this.destroyed && this.stack.length > 0) {
-                        this.stack[this.stack.length - 1].isStateAnim = true;
-                    }
+                    var70.pauseOnLastFrame();
+                }
+                if (sa.onEnd != null) {
+                    this.onEnd(sa.onEnd);
+                }
+                if (!this.destroyed && this.stack.length > 0) {
+                    this.stack[this.stack.length - 1].isStateAnim = true;
                 }
                 break;
             }

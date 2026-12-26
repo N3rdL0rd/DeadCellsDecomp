@@ -150,7 +150,7 @@ class ServerApi {
         for (b in u.userStats.biomes) {
             stringMap2.set(b.id, { reached: b.reached });
         }
-        var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; } = { monsters: stringMap, biomes: stringMap2 };
+        var stats: { var biomes: haxe.Constraints.IMap<Dynamic, Dynamic>; var monsters: haxe.Constraints.IMap<Dynamic, Dynamic>; } = { monsters: stringMap, biomes: stringMap2 };
         for (f in Reflect.fields(u.userStats)) {
             if (f != "" && f.charCodeAt(0) != 95 && !Reflect.hasField(stats, f)) {
                 Reflect.setField(stats, f, Reflect.field(u.userStats, f));
@@ -161,7 +161,7 @@ class ServerApi {
         for (e in u.itemMeta.itemProgress) {
             stringMap3.set(e.itemId, { unlocked: e.unlocked, lvl: 0 });
         }
-        var obj: { var meta: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var stats: { var biomes: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; var monsters: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; }; }; var userId: Int; var version: { var date: String; var git: String; }; } = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
+        var obj: { var meta: haxe.Constraints.IMap<Dynamic, Dynamic>; var stats: { var biomes: haxe.Constraints.IMap<Dynamic, Dynamic>; var monsters: haxe.Constraints.IMap<Dynamic, Dynamic>; }; var userId: Int; var version: { var date: String; var git: String; }; } = { userId: uUserId, version: { git: GitVersion.HASH, date: GitVersion.BUILD_DATE }, stats: stats, meta: stringMap3 };
         var json: String = haxe.format.JsonPrinter.print(obj, null, null);
         var params: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         params.set("data", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(json, null)));
@@ -169,7 +169,7 @@ class ServerApi {
             Sys.println(haxe.format.JsonPrinter.print(runStats, null, "\t"));
             params.set("runStats", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(haxe.format.JsonPrinter.print(runStats, null, null), null)));
         }
-        tool.ServerApi.request("/stats/collect", params, false, __anon_35075);
+        tool.ServerApi.request("/stats/collect", params, false, (r) -> {});
     }
 
     public static function __anon_35069(onResult: __ClosureCtx_21484, ticket: Bool): Void {

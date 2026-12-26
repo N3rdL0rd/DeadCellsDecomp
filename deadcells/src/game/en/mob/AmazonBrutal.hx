@@ -843,19 +843,16 @@ class AmazonBrutal extends en.mob.AmazonBase {
             case "nextIsDash":
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 });
-                return;
             case "nextIsDashFromHeroAir":
                 this.currentSkill = 0;
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                 var cd2: tool.Cooldown = this.cd;
                 cd2._unsetK(-1719664640);
-                return;
             case "nextSkill":
                 var cd4: tool.Cooldown = this.cd;
                 cd4._unsetK(618659840);
                 this.nextSkill();
-                return;
             case "tpAway":
                 if (this._level.game.hasCinematic()) {
                     return;
@@ -868,14 +865,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (this.manager.activeAmazon.length > 1) {
                     this.nextSkill();
                 }
-                return;
             case "tpInsideBossRoom":
                 if (!super.insideRoom() && !this.cd.fastCheck.exists(1048576000)) {
                     super.unlockAi();
                     this.tpAwayFromHeroBool = false;
                     super.getOldSkill("teleport").prepare(null);
                 }
-                return;
             case "wallLandCd":
                 if (this.manager.activeAmazon.length == 1) {
                     var cd5: tool.Cooldown;
@@ -895,16 +890,12 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                     cd6._setF(618659840, cast(this._infos.props.duration, Float) * cd7.baseFps, false);
                 }
-                return;
             case "wantCcAttack":
                 this.currentSkill = 0;
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                 var cd8: tool.Cooldown = this.cd;
                 cd8._unsetK(-1717567488);
-                return;
-            default:
-                return;
         }
     }
 

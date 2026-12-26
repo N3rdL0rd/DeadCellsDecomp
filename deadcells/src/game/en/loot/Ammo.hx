@@ -30,9 +30,10 @@ class Ammo extends en.Loot {
             if (var25 && (e == null || b.snappedEnt == e)) {
                 b.fallFromEntity(immediateGrab);
                 var27 = cast(n, Int);
-                var1 = --var27;
+                n = --var27;
+                var1 = n;
                 any = true;
-                if (cast(var1, Int) <= 0) {
+                if (var27 <= 0) {
                     break;
                 }
             }

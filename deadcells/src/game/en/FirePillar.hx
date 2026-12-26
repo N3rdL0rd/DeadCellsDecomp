@@ -75,7 +75,7 @@ class FirePillar extends Entity {
 
     public function playPillarFx(id: String): Void {
         this._level.fx.playDookuAnim(this.dooku.sbDookuFx, id, this.cx * 24, this.dooku.maxBattleZoneY - 432, 1);
-        this._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/enm/enm_purpleDLC_dookuBeast_kindleFire_release.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_purpleDLC_dookuBeast_kindleFire_release.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
     }
 
     public function createTouchAttack(): tool.atk.AttackData {

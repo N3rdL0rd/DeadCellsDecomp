@@ -37,7 +37,7 @@ class ShootGridPattern implements hxbit.Serializable {
         if (this.wid < x || x < 0 || this.hei < y || y < 0) {
             return false;
         }
-        return cast(this.grid[y * this.wid + x], Bool);
+        return (cast this.grid : Array<Bool>)[y * this.wid + x];
     }
 
     public function getCLID(): Int {

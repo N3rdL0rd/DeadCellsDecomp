@@ -397,16 +397,7 @@ class ExitToDookuTrigger extends en.Interactive {
         }
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("r");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast hl.types.ArrayObj.alloc(cast [{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }])));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ExitToDookuTrigger.__clid);
-        return schema;
-    }
+    public override function getSerializeSchema(): hxbit.Schema { var schema: hxbit.Schema = super.getSerializeSchema(); schema.fieldsNames.push("used"); schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool); schema.fieldsNames.push("r"); schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }])); schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ExitToDookuTrigger.__clid); return schema; }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
         super.unserialize(__ctx);

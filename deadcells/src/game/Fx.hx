@@ -12662,6 +12662,7 @@ class Fx extends Process {
         if (var12 == null) {
             var12 = 99999;
         }
+        var smoothVar: Null<Bool> = null;
         var p: HSprite = new HSprite(Assets.fxWeapon, var9, 0, null);
         if (obj != null) {
             obj.addChild(p);
@@ -12671,8 +12672,8 @@ class Fx extends Process {
         pPivot.centerFactorY = 0.0;
         pPivot.usingFactor = true;
         pPivot.isUndefined = false;
-        if (null != null) {
-            p.smooth = null;
+        if (smoothVar != null) {
+            p.smooth = smoothVar;
         }
         p.get_anim().play(var9, var12, null);
         if (cast(var14, Bool)) {
@@ -12690,9 +12691,9 @@ class Fx extends Process {
             var var61: Float = p.x + cast(cinf.fxProps.fxOffset[0], Float);
             p.posChanged = true;
             p.x = var61;
-            var var70: Float = p.y + cast(cinf.fxProps.fxOffset[1], Float);
+            var61 = p.y + cast(cinf.fxProps.fxOffset[1], Float);
             p.posChanged = true;
-            p.y = var70;
+            p.y = var61;
         }
         var anim: AnimManager = p.get_anim();
         var var74: Float;
@@ -12714,31 +12715,13 @@ class Fx extends Process {
             var dyn: Float = cast(cinf.fxProps.fxScale[0], Float);
             p.posChanged = true;
             p.scaleX = dyn;
-            var dyn2: Float = cast(cinf.fxProps.fxScale[1], Float);
+            dyn = cast(cinf.fxProps.fxScale[1], Float);
             p.posChanged = true;
-            p.scaleY = dyn2;
+            p.scaleY = dyn;
         }
         if (innerColorOverride != null || cinf.fxProps != null && cinf.fxProps.fxInnerColor != null) {
-            var innerColor: Null<Int>;
-            if (innerColorOverride != null) {
-                innerColor = innerColorOverride;
-            } else {
-                if (cinf.fxProps != null) {
-                    innerColor = cinf.fxProps.fxInnerColor;
-                } else {
-                    innerColor = null;
-                }
-            }
-            var outerColor: Null<Int>;
-            if (outerColorOverride != null) {
-                outerColor = outerColorOverride;
-            } else {
-                if (cinf.fxProps != null && cinf.fxProps.fxOuterColor != null) {
-                    outerColor = cinf.fxProps.fxOuterColor;
-                } else {
-                    outerColor = innerColor;
-                }
-            }
+            var innerColor: Null<Int> = (innerColorOverride != null ? innerColorOverride : (cinf.fxProps != null ? cinf.fxProps.fxInnerColor : null));
+            var outerColor: Null<Int> = (outerColorOverride != null ? outerColorOverride : (cinf.fxProps != null && cinf.fxProps.fxOuterColor != null ? cinf.fxProps.fxOuterColor : innerColor));
             (cast p.addShader(new GradientHiLo(cast(outerColor, Int), cast(innerColor, Int), null)) : GradientHiLo);
         }
         return p;
@@ -12754,6 +12737,7 @@ class Fx extends Process {
         if (var9 == null) {
             var9 = 99999;
         }
+        var smoothVar: Null<Bool> = null;
         var p: HSprite = new HSprite(Assets.fxWeapon, id, 0, null);
         if (eSpr != null) {
             eSpr.addChild(p);
@@ -12763,8 +12747,8 @@ class Fx extends Process {
         pPivot.centerFactorY = 0.0;
         pPivot.usingFactor = true;
         pPivot.isUndefined = false;
-        if (null != null) {
-            p.smooth = null;
+        if (smoothVar != null) {
+            p.smooth = smoothVar;
         }
         p.get_anim().play(id, var9, null);
         if (cast(var12, Bool)) {
@@ -12790,9 +12774,11 @@ class Fx extends Process {
         pPivot2.centerFactorY = 0.5;
         pPivot2.usingFactor = true;
         pPivot2.isUndefined = false;
-        if (innerColorOverride != null) {
-            var var87: Int = outerColorOverride != null ? cast(outerColorOverride, Int) : cast(innerColorOverride, Int);
-            (cast p.addShader(new GradientHiLo(var87, cast(innerColorOverride, Int), null)) : GradientHiLo);
+        var hasInner: Bool = innerColorOverride != null;
+        if (hasInner) {
+            var hasOuter: Bool = outerColorOverride != null;
+            var outerColor: Int = hasOuter ? cast(outerColorOverride, Int) : cast(innerColorOverride, Int);
+            (cast p.addShader(new GradientHiLo(outerColor, cast(innerColorOverride, Int), null)) : GradientHiLo);
         }
         return p;
     }
@@ -26349,7 +26335,7 @@ class Fx extends Process {
     public function forgeHoverPuff(x: Float, y: Float, radiusP: Float, col: Int, id: Int): Void {
         var cd2: Cooldown = this.cd;
         var var45: Int = 104857600 | (id & 4194303);
-        var var49: Float = (0.01 + Math.random() * 0.04) * this.cd.baseFps;
+        var var49: Float = (0.01 + Math.random() * 0.04) * cd2.baseFps;
         var var17: Bool;
         if (cd2.fastCheck.exists(var45)) {
             var17 = true;
@@ -26869,7 +26855,6 @@ class Fx extends Process {
         var y: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5 + b.dy * 5.0;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var p: HParticle = this.allocMid(assetsFxTile._shieldBubble[Std.random(assetsFxTile._shieldBubble.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
-        var a: Float;
         p.a = 0.25;
         p.set_lifeS(0.04);
         p.scaleX = Math.random() * 0.05 * (Std.random(2) * 2 - 1) + b.radius * 3.0 / p.t.width;
@@ -26879,20 +26864,11 @@ class Fx extends Process {
         var n: Int = 10 + Std.random(6);
         var base: Float = Math.random() * 6.28;
         for (i in 0...n) {
-            a = base + 6.28 * i / n;
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var176: Array<tool.FxTileCache.FxTile>;
-            var176 = cast assetsFxTile2._fxLineWhite;
+            var a: Float = base + 6.28 * i / n;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocMid(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + Math.cos(a) * b.radius * 1.5, y + Math.sin(a) * b.radius * 1.5);
-            var var197: Float;
-            var197 = Math.random() * 0.5;
-            p.scaleX = p.scaleY = 0.5 + var197;
-            var var200: Float;
-            var200 = a + 3.14;
-            var var203: Float;
-            var203 = Math.random() * 2.0;
-            p.moveAng(var200, var203);
+            p.scaleX = p.scaleY = 0.5 + Math.random() * 0.5;
+            p.moveAng(a + 3.14, Math.random() * 2.0);
             p.frictX = p.frictY = 0.92;
             p.set_lifeS(0.03 + Math.random() * 0.03);
             p.setFadeS(0.3 + Math.random() * 0.6000000000000001, 0.03, 0.1);
@@ -56141,8 +56117,8 @@ class Fx extends Process {
         var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var pow: ((Float, Float) -> Float) = Math.pow;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -56173,7 +56149,8 @@ class Fx extends Process {
         var y: Float = (target.cy + target.yr) * 24.0;
         var height: Int = 600;
         var width: Int = 130;
-        var p: HParticle = this.allocBg(fxTile._fxWhiteRayHD[Std.random(fxTile._fxWhiteRayHD.length)], x, y - height / 2.0 + 80.0);
+        var fx: Fx = this;
+        var p: HParticle = fx.allocBg(fxTile._fxWhiteRayHD[Std.random(fxTile._fxWhiteRayHD.length)], x, y - height / 2.0 + 80.0);
         p.scaleX = height / p.t.width;
         p.scaleY = width / p.t.height;
         p.rotation = -PI / 2.0;

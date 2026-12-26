@@ -9347,7 +9347,7 @@ class LootGen {
         i.setItemLevel(itemLevel);
         var tries: Int = 50;
         while (true) {
-            if (!this.itemGen.generateStats(i, this.user, cast null, true, cast null, cast null, cast null, null)) {
+            if (!this.itemGen.generateStats(i, this.user, 0, true, false, false, 0, null)) {
                 var var76: Dynamic = "Failed to generate affixes for legendary " + Std.string(i) + "!";
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + Std.string(var76), c: 16711680 });
                 var varSep: String = null;

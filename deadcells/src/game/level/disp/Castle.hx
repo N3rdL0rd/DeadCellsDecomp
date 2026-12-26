@@ -785,15 +785,13 @@ class Castle extends BiomeDisp {
             while (height >= currentSize) {
                 var frame: Int = 0;
                 if (currentSize == 3) {
-                    frame = (this.rng.rand() > 0.06 ? 0 : 1);
+                    var rng3: Rand = this.rng;
+                    var var52: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                    rng3.seed = var52;
+                    frame = ((((Std.int(var52) & 1073741823) : Int) % 10007) / 10007.0 > 0.06 ? 0 : 1);
                 }
-                var levelSlib: SpriteLib = this.level.slib;
-                var var91: String = "columnTile" + currentSize;
-                var tile: h2d.Tile = levelSlib.getTile(var91, frame, pivotX, 1.0, null);
-                t = tile;
-                var var97: Float = px;
-                var var98: Float = py;
-                super.addPixelTile(this.groupBackWallProps, t, var97, var98, 262144, 2, null, null, null, null);
+                t = this.level.slib.getTile("columnTile" + currentSize, frame, pivotX, 1.0, null);
+                super.addPixelTile(this.groupBackWallProps, t, px, py, 262144, 2, null, null, null, null);
                 height -= t.height;
                 py -= t.height;
             }

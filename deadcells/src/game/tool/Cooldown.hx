@@ -8970,11 +8970,7 @@ class Weapon {
 
     public function setWeaponGlow(): Void {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
-        var var5: Dynamic = {};
-        var5.key = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
-        var var11: Int = (this.get_curSkillInf().glowColor == null ? 16777215 : cast(this.get_curSkillInf().glowColor, Int));
-        var5.inner = var11;
-        colorsData.push(var5);
+        colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: this.get_curSkillInf().glowColor == null ? 16777215 : cast(this.get_curSkillInf().glowColor, Int) });
         this.owner.setGlowDatas(colorsData, null);
     }
 
@@ -9029,16 +9025,14 @@ class Weapon {
     public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
-            var cinfAnimSpd: Float;
-            var var13: Float;
+            var animSpd: Float;
             if (cinf.animSpd != null) {
-                cinfAnimSpd = cast(cinf.animSpd, Float);
-                var13 = Math.abs(cinfAnimSpd);
+                var v: Float = cast(cinf.animSpd, Float);
+                animSpd = v < 0.0 ? -v : v;
             } else {
-                cinfAnimSpd = 1.0;
-                var13 = cinfAnimSpd;
+                animSpd = 1.0;
             }
-            var var31: Float = var13 * this.get_curSkill().getCastSpeed();
+            var var31: Float = animSpd * this.get_curSkill().getCastSpeed();
             if (!a.destroyed && a.stack.length > 0) {
                 a.stack[a.stack.length - 1].speed = var31;
             }

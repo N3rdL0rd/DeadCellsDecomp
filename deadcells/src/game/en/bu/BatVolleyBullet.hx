@@ -111,31 +111,20 @@ class BatVolleyBullet extends en.Bullet {
     }
 
     public override function onStep(): Void {
-        var var1: LevelMap;
-        if (this._level == null) {
-            var1 = null;
-        } else {
-            var1 = this._level.map;
-        }
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        var var29: Int = Std.int((var4 + this.dir * 15) / 24.0);
-        var cy2: Int = this.cy;
-        var hasCollOnNextSpot: Bool = var1.hasColl(var29, cy2);
+        var self = this;
+        var map: LevelMap = this._level == null ? null : this._level.map;
+        var x: Float = this.spr == null ? (this.cx + this.xr) * 24.0 : this.spr.x;
+        var nextX: Int = Std.int((x + this.dir * 15) / 24.0);
+        var hasCollOnNextSpot: Bool = map.hasColl(nextX, this.cy);
         if (hasCollOnNextSpot && !this.destroyed) {
             if (this.bigBrains) {
-                var var47: Int;
-                var47 = (this.dir * -1 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var47) {
-                    this.onDirChange(var47);
+                var newDir: Int = self.dir * -1 >= 0 ? 1 : -1;
+                if (self.onDirChange != null && self.dir != newDir) {
+                    self.onDirChange(newDir);
                 }
-                this.dir = var47;
-                this.dx *= -1.0;
-                this.hitWallCount++;
+                self.dir = newDir;
+                self.dx *= -1.0;
+                self.hitWallCount++;
             } else {
                 this.blockOnCollision();
             }

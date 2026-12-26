@@ -2453,6 +2453,7 @@ class Skill extends h2d.Layers {
             this.heartsFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
             this.heartsTxt = Assets.makeText(null, null, true, this.heartsFlow);
             this.heartsIconFlow = new h2d.Flow(this.heartsFlow);
+            var zzSmooth4: Null<Bool> = null;
             var heartsIconFlow2: h2d.Object<Dynamic> = this.heartsIconFlow;
             var hSprite: HSprite = new HSprite(Assets.gameElements, "RichterHeart", 0, null);
             if (heartsIconFlow2 != null) {
@@ -2463,7 +2464,6 @@ class Skill extends h2d.Layers {
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            var zzSmooth4: Null<Bool> = null;
             if (zzSmooth4 != null) {
                 hSprite.smooth = zzSmooth4;
             }

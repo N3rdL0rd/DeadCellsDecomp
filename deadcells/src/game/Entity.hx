@@ -5023,20 +5023,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.tw.update(currentTmod);
         this.updateDiminishingReturns(currentTmod);
         if (!this.permanentAffects) {
-            var var10: Int = 0;
-            while (var10 < Entity.maxAffects) {
-                var i: Int;
-                i = var10;
-                var10++;
-                var x: Int;
-                x = 0;
+            for (i in 0...Entity.maxAffects) {
+                var x: Int = 0;
                 while (x < this.affects[i].length) {
-                    var var20: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                    var20 = this.affects[i][x];
-                    var20.t -= currentTmod;
-                    var t2: Float;
-                    t2 = this.affects[i][x].t;
-                    if (t2 <= 0.0) {
+                    this.affects[i][x].t -= currentTmod;
+                    if (this.affects[i][x].t <= 0.0) {
                         this.removeAffects(this.affects[i][x]);
                         this.refreshIcons();
                     } else {
@@ -6644,16 +6635,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var80: LevelMap = (this._level == null ? null : this._level.map);
         this.yr = var80.getGroundYr(newCx, this.cy, newXr);
         var var84: LevelMap = (this._level == null ? null : this._level.map);
-        if (dir == (var84.collisions[this.cx + this.cy * var84.wid] & 1024 != 0 ? -1 : 1)) {
-            var var102: Float = Math.abs(this.dx);
-            var var104: Float = Math.abs(this.dy);
-            if (var104 < var102 || this.dy > 0.0) {
-                this.dy = 0.0;
-            }
-        } else {
-            if (this.dy > 0.0) {
-                this.dy = 0.0;
-            }
+        if ((dir == (var84.collisions[this.cx + this.cy * var84.wid] & 1024 != 0 ? -1 : 1) && Math.abs(this.dx) > Math.abs(this.dy)) || this.dy > 0.0) {
+            this.dy = 0.0;
         }
     }
 

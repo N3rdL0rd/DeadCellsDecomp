@@ -36,25 +36,18 @@ class MapBuilder {
         var stack: Array<RoomNode> = [this.genMapData.root];
         while (stack.length > 0) {
             var r: RoomNode = stack.pop();
-            var var24: Int = id;
-            id++;
-            r.id = var24;
+            r.id = id++;
             for (c in r.children) {
                 stack.push(c);
             }
             this.roomNodes.push(r);
         }
-        var placed: Array<Dynamic> = this.genMapData.placed;
+        var placed = this.genMapData.placed;
         if (placed.length < this.roomNodes.length) {
             var var38: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var42 in this.roomNodes) {
-                var var17: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
-                var17 = placed;
-                var var18: ((RoomNode) -> Bool);
-                var18 = (var1) -> var1 == var42;
-                var var19: ((Dynamic) -> Bool);
-                var19 = var18;
-                if (Lambda.exists(var17, var19)) {
+                var f = (x:RoomNode) -> x == var42;
+                if (Lambda.exists(placed, f)) {
                     var38.push(var42);
                 }
             }

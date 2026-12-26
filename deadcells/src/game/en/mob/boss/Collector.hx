@@ -149,8 +149,7 @@ class Collector extends en.mob.Boss {
         }
         this.battleZone = var3.getMarker("CustomSpot", "battleZone" + this.phase);
         if (super.isReady()) {
-            var phase2: Int = this.phase;
-            switch (phase2) {
+            switch (this.phase) {
                 case 1:
                     this._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
                 case 2:
@@ -3447,16 +3446,16 @@ class Collector extends en.mob.Boss {
             cd2._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                this.cd._setS(528482304, 1.5, false);
+                this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
             } else {
                 if (this.phase == 1) {
-                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                    this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 2) {
-                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 3) {
-                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         }
                     }
                 }

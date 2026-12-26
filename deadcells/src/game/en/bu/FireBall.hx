@@ -560,9 +560,7 @@ class FireBall extends en.Bullet {
 
     public override function playBlockSound(): Void {
         var lAudio2: LevelAudio = this._level.lAudio;
-        var loader2 = hxd.Res.get_loader();
-        var loadCache2: hxd.res.Sound = (cast loader2.loadCache("sfx/env/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound);
-        lAudio2.playEventAt(loadCache2, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio2.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/hit_fire.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
     }
 
     public override function postUpdate(): Void {

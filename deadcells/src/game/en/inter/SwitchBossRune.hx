@@ -651,7 +651,7 @@ class SwitchBossRune extends en.Interactive {
         this.controller = Boot.ME.controller.createAccess("switchBossRune", true);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(891289600, 0.2 * this.cd.baseFps, false);
-        this.delayer.addS(null, () -> this.ttbr = new en.inter.SwitchBossRune.ToolTipBossRune(this), 0.2);
+        this.delayer.addS(null, function(): Void { this.ttbr = new en.inter.SwitchBossRune.ToolTipBossRune(this); }, 0.2);
     }
 
     public function close(): Void {

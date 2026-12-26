@@ -73,8 +73,7 @@ class GardenerSickleBullet extends en.Bullet {
     public override function playBlockSound(): Void {
         var lAudio2: LevelAudio = this._level.lAudio;
         var loader2 = hxd.Res.get_loader();
-        var loadCache2: hxd.res.Sound = (cast loader2.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound);
-        lAudio2.playEventAt(loadCache2, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
+        lAudio2.playEventAt(loader2.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
     }
 
     public override function init(): Void {
@@ -400,38 +399,31 @@ class GardenerSickleBullet extends en.Bullet {
             var35 = true;
         }
         if (!var35 && !this.cd.fastCheck.exists(-1998585856)) {
-            if (this.parent.affects[3].length <= 0) {
-                var parent6: Entity;
-                parent6 = this.parent;
-                var var54: Float;
-                var54 = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
-                var parent2: Entity;
-                parent2 = this.parent;
-                var var73: Float;
-                var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
-                if (Math.sqrt(var54 * var54 + var73 * var73) < this.parent.radius + this.pickupWidth) {
-                    var fx2: Fx;
-                    fx2 = this._level.fx;
-                    var parent7: Entity;
-                    parent7 = this.parent;
-                    var appropriateGlowColor: Int;
-                    appropriateGlowColor = this.getAppropriateGlowColor();
-                    var var20: Null<Int> = (this.dx > 0.0 ? -1 : 1);
-                    fx2.shieldParryStart(parent7, appropriateGlowColor, var20);
-                    var lAudio2: LevelAudio;
-                    lAudio2 = this._level.lAudio;
-                    var loadCache2: hxd.res.Sound;
-                    loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
-                    var parent8: Entity;
-                    parent8 = this.parent;
-                    var parent3: Entity;
-                    parent3 = this.parent;
-                    var parent4: Entity;
-                    parent4 = this.parent;
-                    lAudio2.playEventAt(loadCache2, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
-                    super.destroy();
-                }
+            if (this.parent.affects[3].length > 0) {
                 return;
+            }
+            var parent6: Entity;
+            parent6 = this.parent;
+            var var54: Float;
+            var54 = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
+            var parent2: Entity;
+            parent2 = this.parent;
+            var var73: Float;
+            var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+            if (Math.sqrt(var54 * var54 + var73 * var73) < this.parent.radius + this.pickupWidth) {
+                this._level.fx.shieldParryStart(this.parent, this.getAppropriateGlowColor(), (this.dx > 0.0 ? -1 : 1));
+                var lAudio2: LevelAudio;
+                lAudio2 = this._level.lAudio;
+                var loadCache2: hxd.res.Sound;
+                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                var parent8: Entity;
+                parent8 = this.parent;
+                var parent3: Entity;
+                parent3 = this.parent;
+                var parent4: Entity;
+                parent4 = this.parent;
+                lAudio2.playEventAt(loadCache2, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
+                super.destroy();
             }
         }
     }

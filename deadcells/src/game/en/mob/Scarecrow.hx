@@ -341,8 +341,8 @@ class Scarecrow extends en.Mob {
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
         spr2.scaleX *= -1.0;
-        var var21: Float = this.da + (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
-        this.da = var21;
+        this.da += (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
+        var var21: Float = this.da;
         if ((var21 < 0.0 ? -var21 : var21) >= 0.5) {
             var da2: Float = this.da;
             this.da = (da2 > 0.0 ? 1 : (da2 < 0.0 ? -1 : 0)) * 0.5;

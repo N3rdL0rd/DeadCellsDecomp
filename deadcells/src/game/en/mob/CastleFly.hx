@@ -27,12 +27,9 @@ class CastleFly extends en.mob.Fly {
 
     public override function behaviourAi(): Void {
         var var11: Bool;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.master != null) {
             var cd2: tool.Cooldown = this.cd;
-            var var21: Float = (1.5 + Math.random() * 0.5) * this.cd.baseFps;
+            var var21: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
             if (cd2.fastCheck.exists(643825664)) {
                 var11 = true;
             } else {

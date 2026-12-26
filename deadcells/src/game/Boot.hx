@@ -74,7 +74,7 @@ class Boot extends hxd.App {
     }
 
     public static function logClientInfos(): Void {
-        tool.log.LogUtils.logInformation('Game version : ${35}, date : 2023-10-01, git hash : ${GitVersion.HASH}', cast { fileName: "src/Boot.hx", lineNumber: 406, className: "Boot", methodName: "logClientInfos" });
+        tool.log.LogUtils.logInformation('Game version : ${35}, date : ${"2023-10-01"}, git hash : ${GitVersion.HASH}', cast { fileName: "src/Boot.hx", lineNumber: 406, className: "Boot", methodName: "logClientInfos" });
         tool.log.LogUtils.logInformation("System : " + Sys.systemName(), cast { fileName: "src/Boot.hx", lineNumber: 407, className: "Boot", methodName: "logClientInfos" });
         tool.log.LogUtils.logInformation('SDL version : ${Std.string(sdl.GL.getParameter(7938))}, vendor : ${Std.string(sdl.GL.getParameter(7936))}, renderer : ${Std.string(sdl.GL.getParameter(7937))}, shading language version : ${Std.string(sdl.GL.getParameter(35724))}', cast { fileName: "src/Boot.hx", lineNumber: 409, className: "Boot", methodName: "logClientInfos" });
     }

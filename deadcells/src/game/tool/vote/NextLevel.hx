@@ -14,7 +14,7 @@ class NextLevel extends tool.Cooldown.TwitchVote {
         this.locksTwitchDoor = false;
         super.setForcedInitS(99999.0);
         super.setDesc(GetText.inlineL113(Lang.t, "Ou voudriez-vous aller ensuite ?", null));
-        var exits: Array<String> = ([] : Array<String>);
+        var exits: Array<String> = [];
         for (r in pr.Game.ME.curLevel.map.rooms) {
             if (r.exitLevel != null) {
                 exits.push(r.exitLevel);
@@ -25,39 +25,16 @@ class NextLevel extends tool.Cooldown.TwitchVote {
             }
         }
         var i: Int = 1;
-        var var22: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a, b)) == null ? null : (__anon_6724).bind((a, b) -> Reflect.compare(a, b), _, _));
-        exits.sort(var22);
+        exits.sort(function(a: String, b: String) return Reflect.compare(a, b));
         for (eid in exits) {
-            var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-            dataLevel = Data.level;
-            var byId2: haxe.ds.StringMap<Dynamic>;
-            byId2 = dataLevel.byId;
-            var get2: Dynamic;
-            get2 = dataLevel.byId.get(eid);
+            var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
+            var byId2: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
+            var get2: Dynamic = byId2.get(eid);
             var inf: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             inf = get2;
-            var var30: String;
-            var30 = Std.string(i);
-            var var52: String;
-            var52 = "L" + var30;
-            var langT: GetText;
-            langT = Lang.t;
-            var infName: String;
-            infName = inf.name;
-            var get3: String;
-            get3 = langT.get(inf.name, null);
-            var infId: String;
-            infId = inf.id;
-            super.addVoteOption(var52, get3, inf.id);
-            var var62: String;
-            var62 = Std.string(i);
-            var var63: String;
-            var63 = "l" + var62;
-            var var68: String;
-            var68 = Std.string(i);
-            var var69: String;
-            var69 = "L" + var68;
-            super.addAlias(var63, var69);
+            var label = "L" + i;
+            super.addVoteOption(label, Lang.t.get(inf.name, null), inf.id);
+            super.addAlias("l" + i, "L" + i);
             i++;
         }
     }

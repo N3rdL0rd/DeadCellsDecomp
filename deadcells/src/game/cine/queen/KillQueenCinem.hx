@@ -27,12 +27,16 @@ class KillQueenCinem extends KeyframesCinematic {
         this.root.addChildAt(this.endMask, 999);
         Audio.ME.keyFrameCineMute = true;
         this.onResize();
-        var _tween: Tween = Tweenie.inlineL357(this.tw, () -> this.endMask.alpha, (_setV) -> this.endMask.alpha = _setV, cast 0, 1.0, 1000.0);
-        _tween.end(function() {
-        Tweenie.inlineL357(this.tw, () -> this.endMask.alpha, (_setV) -> this.endMask.alpha = _setV, cast 1, 0.0, 500.0);
-        this.music = Audio.ME.playUIEvent(tool.MusicManager.get("toplighthouse_cutscene", null), null);
-        this.next();
-    });
+        var tw2: Tweenie = this.tw;
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
+        _tween.end(function(): Void {
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 1, 0.0, 500.0);
+            var var16: Audio = Audio.ME;
+            var get2: hxd.res.Sound = tool.MusicManager.get("toplighthouse_cutscene", null);
+            this.music = var16.playUIEvent(get2, null);
+            this.next();
+        });
     }
 
     public override function postUpdate(): Void {

@@ -120,18 +120,13 @@ class Pointer extends Process {
     }
 
     public function getPlayerEntity(): Entity {
-        var length2: Int = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>).length;
-        if (length2 > 0) {
-            return (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>)[0];
+        if ((cast pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0) {
+            return (cast pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
         }
-        var length3: Int = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>).length;
-        var var38: en.Homunculus;
-        if (length3 > 0) {
-            var38 = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>)[0];
-        } else {
-            return this.e._level.game.hero;
+        if ((cast pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<en.Homunculus>).length > 0) {
+            return (cast pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<en.Homunculus>)[0];
         }
-        return var38;
+        return this.e._level.game.hero;
     }
 
     public override function update(): Void {

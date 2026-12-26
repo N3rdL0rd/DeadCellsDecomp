@@ -975,11 +975,7 @@ class CellFlask extends en.deco.Pendulum {
             en.deco.CellFlask.tingleSounds = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound); }) : hxd.res.Sound)];
         }
         if (fromHero) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var var52: hxd.res.Sound = en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)];
-            var var26: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var61: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            lAudio2.playEventAt(var52, var26, var61, null, null, null);
+            this._level.lAudio.playEventAt(en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         }
     }
 

@@ -997,7 +997,7 @@ class Hero extends Entity {
         var var17: Bool;
         if (notify && this.life > 0 && !this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
-            var var44: Float = cast((cast Data.truelle.byId.get("InfectionTierAnnounceCD") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) * this.cd.baseFps;
+            var var44: Float = cast((cast Data.truelle.byId.get("InfectionTierAnnounceCD") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) * cd2.baseFps;
             if (cd2.fastCheck.exists(249561088)) {
                 var17 = true;
             } else {
@@ -1402,7 +1402,7 @@ class Hero extends Entity {
             var6 = "PrisonerDefault";
         }
         try {
-            var get2: Dynamic = Data.item.byId.get(var6);
+            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(var6);
             if (get2 == null) {
                 var6 = "PrisonerDefault";
             }
@@ -5751,7 +5751,8 @@ this.applyHudLockFade();
 
     public function tryToPlayAtkSound(chance: Float = 0.3, baseVolume: Float = 1.0): Void {
         if (chance >= Math.random() && this.customAtkSound != null && this.customAtkSound.length > 0) {
-            this._level.lAudio.playEvent(this.customAtkSound[Std.random(this.customAtkSound.length - 1 + 1)], baseVolume, null, null);
+            var n = this.customAtkSound.length - 1 + 1;
+            this._level.lAudio.playEvent(this.customAtkSound[Std.random(n)], baseVolume, null, null);
         }
     }
 
@@ -5924,21 +5925,11 @@ this.applyHudLockFade();
     }
 
     public function endCurse(): Void {
-        var var61: String;
-        var var39: User;
-        var count: Int;
-        var max: Int;
-        var var144: Float;
+        var healAmount: Int;
         var pct: Float;
         var var147: Float;
-        var healAmount: Int;
-        var gameLog: LogManager = this._level.game.log;
-        if (this._level.game.isScoring()) {
-            var61 = GetText.inlineL113(Lang.t, "Malédiction levée (::pts:: points !)", { _pts: Std.int(cast 25) });
-        } else {
-            var61 = GetText.inlineL113(Lang.t, "Malédiction levée.", null);
-        }
-        gameLog.text(var61, null, null, null);
+        var var144: Float;
+        this._level.game.log.text(this._level.game.isScoring() ? GetText.inlineL113(Lang.t, "Malédiction levée (::pts:: points !)", { _pts: Std.int(cast 25) }) : GetText.inlineL113(Lang.t, "Malédiction levée.", null), null, null, null);
         if (this.cd.fastCheck.exists(681574400)) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_CurseEnd", SoundType.GpFeedback));
         } else {
@@ -5950,12 +5941,7 @@ this.applyHudLockFade();
         cd2._setF(681574400, 15.0 * this.cd.baseFps, false);
         super.removeAllAffects(32);
         Achievements.setAchievement(EAchievement.FEAT_SURVIVE_CURSE);
-        if (this._level == null) {
-            var39 = null;
-        } else {
-            var39 = this._level.game.user;
-        }
-        var userStats2: UserStats = var39.userStats;
+        var userStats2: UserStats = (this._level == null ? null : this._level.game.user).userStats;
         userStats2.set_curseSurvived(userStats2.curseSurvived + 1);
         if (this._level.game.isScoring()) {
             this._level.game.addScore(this, Std.int(cast 25) * this._level.game.scoring.curseMult);
@@ -5964,17 +5950,15 @@ this.applyHudLockFade();
         if (this.inventory.hasItem("P_Curse")) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_Curse");
             if (this.curCurseMaxReached >= cast(inf.props.min, Float)) {
-                count = this.curCurseMaxReached + 1 - (Std.int(cast(inf.props.min, Float)) : Int);
-                max = (Std.int(cast(inf.props.max, Float)) : Int) - (Std.int(cast(inf.props.min, Float)) : Int);
-                var144 = count / max;
-                pct = (var144 < 0.0 ? 0.0 : (var144 > 1.0 ? 1.0 : var144));
+                var144 = (this.curCurseMaxReached + 1 - (Std.int(cast(inf.props.min, Float)) : Int)) / ((Std.int(cast(inf.props.max, Float)) : Int) - (Std.int(cast(inf.props.min, Float)) : Int));
+                pct = var144 < 0.0 ? 0.0 : (var144 > 1.0 ? 1.0 : var144);
                 var147 = pct * this.maxLife;
-                healAmount = Std.int((var147 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0)));
+                healAmount = Std.int(var147 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0));
                 new pow.Heal(this, healAmount, inf.props.effectCharge, null);
             }
         }
         this.curCurseMaxReached = 0;
-    }
+}
 
     public function oneHitProtectionTrigger(): Void {
         var e: tool.Team.TeamIterator;
@@ -7814,13 +7798,13 @@ this.applyHudLockFade();
         }
         this.lastHitTimer = 36.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1832910848, this.get_infos().props.rallyLossTick * this.cd.baseFps, false);
+        var cd3: tool.Cooldown = this.cd;
+        cd2._setF(-1832910848, this.get_infos().props.rallyLossTick * cd3.baseFps, false);
         var prevLife: Int = this.life;
         super.applyAttackResult(a);
         var preventDeathThreshold: Float = this.maxLife * 0.25;
         if (this.life > 0 && !this.cd.fastCheck.exists(765460480) && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-1759510528, 0.6 * this.cd.baseFps, false);
+            this.cd._setF(-1759510528, 0.6 * this.cd.baseFps, false);
         }
         this.heroSignals.attackReceivedSignal.dispatch(a);
         if (a.hitResult == HitResult.Block) {
@@ -7839,9 +7823,7 @@ this.applyHudLockFade();
             if (this.inventory.hasItem("P_Health")) {
                 trueDamage = 0.0;
             } else {
-                var propsUnrallyableDamage: Float;
-                propsUnrallyableDamage = this.get_infos().props.unrallyableDamage;
-                trueDamage = damageTaken * propsUnrallyableDamage;
+                trueDamage = damageTaken * this.get_infos().props.unrallyableDamage;
             }
             this.curRally -= trueDamage;
         }
@@ -8556,20 +8538,19 @@ this.applyHudLockFade();
         this._level.fx.outOfScreenDeath(this, 16735067);
         super.removeAllAffects(22);
         if (this._level.map.infos.id != "T_Queen") {
-            var var12: Dynamic = cast 30;
+            var d: Float = cast 30;
             var var37: LevelMap = (this._level == null ? null : this._level.map);
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, var12, var37.mobDmgTier);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, d, var37.mobDmgTier);
             a.dmgType = DamageType.Fall;
             a.addTag(3);
             a.addTag(7);
             a.addTag(9);
             tool.atk.AttackUtils.hit(a, this);
         }
-        if (this.life > 0 && !this.cd.fastCheck.exists(767557632)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1753219072, 0.5 * this.cd.baseFps, false);
-        } else {
+        if (this.life <= 0 || this.cd.fastCheck.exists(767557632)) {
             this._level.fx.outOfScreenDeath(this, 16711680);
+        } else {
+            this.cd._setF(-1753219072, 0.5 * this.cd.baseFps, false);
         }
         this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.fall).toSound(), null, null, null);
     }

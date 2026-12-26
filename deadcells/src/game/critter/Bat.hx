@@ -131,24 +131,26 @@ class Bat extends Critter {
         this.fleeing = true;
         this.foe = e;
         var foe2: Entity = this.foe;
-        var var51: Int = ((this.cx + this.xr) * 24.0 < (foe2.cx + foe2.xr) * 24.0 ? 1 : -1);
+        var var51: Int = ((foe2.cx + foe2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
         var var54: Float = Math.random() * 0.4;
         this.ang = (var51 == -1 ? 2.64 : 0.5) + var54 * (Std.random(2) * 2 - 1);
         var foe3: Entity = this.foe;
-        var var75: Int = ((this.cx + this.xr) * 24.0 < (foe3.cx + foe3.xr) * 24.0 ? 1 : -1);
+        var var75: Int = ((foe3.cx + foe3.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1);
         var var78: Float = Math.random() * 0.7;
         this.tang = (var75 == -1 ? -2.35 : -0.7) + var78 * (Std.random(2) * 2 - 1);
         this.delayF = 60.0 * (Math.random() * 0.3);
         var cd2: Cooldown = this.cd;
-        cd2._setCd(905969664, (0.3 + Math.random() * 0.2) * this.cd.baseFps, false, null);
-        if (!this.level.cd.fastCheck.exists(910163968)) {
+        var cd3: Cooldown = this.cd;
+        cd2._setCd(905969664, (0.3 + Math.random() * 0.2) * cd3.baseFps, false, null);
+        var levelCd: Cooldown = this.level.cd;
+        if (!levelCd.fastCheck.exists(910163968)) {
             this.sndSpace = new hxd.snd.effect.Spatialization();
             this.sndSpace.referenceDistance = 16.0;
             this.sndSpace.rollOffFactor = 4.0;
             var c: hxd.snd.Channel = Bat.flySounds[Std.random(Bat.flySounds.length)].play(null, null, Audio.ME.ambientChanGroup, Audio.ME.ambientSoundGroup);
-            (cast c.addEffect(this.sndSpace) : hxd.snd.effect.Spatialization);
-            var levelCd: Cooldown = this.level.cd;
-            levelCd._setCd(910163968, 0.5 * this.level.cd.baseFps, false, null);
+            (cast c.addEffect(this.sndSpace) : hxd.snd.Effect);
+            var levelCd2: Cooldown = this.level.cd;
+            levelCd2._setCd(910163968, 0.5 * this.level.cd.baseFps, false, null);
         }
     }
 

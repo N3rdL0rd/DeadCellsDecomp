@@ -160,11 +160,11 @@ class RandomWeaponSpawner extends Entity {
     public function getTargetTier(tier: String): Dynamic {
         switch (tier) {
             case "brutality":
-                return Data.tier.byId.get("Brutality");
+                return (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; });
             case "survival":
-                return Data.tier.byId.get("Survival");
+                return (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; });
             case "tactic":
-                return Data.tier.byId.get("Tactic");
+                return (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; });
             default:
                 return null;
         }

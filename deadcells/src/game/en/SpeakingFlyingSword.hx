@@ -116,8 +116,10 @@ class SpeakingFlyingSword extends Entity {
         var colorless: Bool = true;
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var swordItem: tool.InventItem = tool.InventItem.fromItem("FlyingSword", this._level.map.lootLevel);
-        var var24: User = (this._level == null ? null : this._level.game.user);
-        ig.generateStats(swordItem, var24, up, legendary, colorless, false, 0, null);
+        var user: User = (this._level == null ? null : this._level.game.user);
+        var var28: Null<Bool> = null;
+        var var29: Null<Int> = null;
+        ig.generateStats(swordItem, user, up, legendary, colorless, var28, var29, null);
         swordItem.addAffix("Colorless");
         this._level.game.hero.inventory.add(swordItem);
         this._level.game.hero.onEquipedItemsChange(true);

@@ -291,11 +291,12 @@ class DebugPopUp extends Window {
     }
 
     public function getLeftInteractive(cur: WindowElement): WindowElement {
+        var element: WindowElement = null;
         var indexRightElement: Int = this.elements.indexOf(cur, null) - this.pageIncr;
         if (indexRightElement < 0) {
             return this.getFirstInteractive();
         }
-        var element = this.elements[indexRightElement];
+        element = this.elements[indexRightElement];
         if (!element.isInteractive) {
             if (indexRightElement == 0) {
                 element = this.getFirstInteractive();

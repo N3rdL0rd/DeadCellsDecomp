@@ -1770,37 +1770,21 @@ class LoreManager implements hxbit.Serializable {
 
     public function onDropLoot(e: en.inter.Examinable, by: Entity, examinableId: String): Void {
         for (l in this.r.loots) {
-            var i: tool.InventItem;
-            var e1: en.inter.ItemDrop;
-            var var28: Int;
-            var var46: Int;
             switch ((l : RoomLoot)) {
-                case LoreEventGlobalDrop(enumParam62):
-                    i = enumParam62;
+                case LoreEventGlobalDrop(i):
                     if (examinableId != null) {
                         continue;
                     }
-                    e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, enumParam62, true, false);
+                    var e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
                     e1.init();
-                    if (by == null) {
-                        var28 = e1.dir;
-                    } else {
-                        var28 = ((by.cx + by.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1);
-                    }
-                    e1.dx = 0.12 * var28;
-                case LoreEventExaminableDrop(enumParam63, eid):
-                    i = enumParam63;
+                    e1.dx = 0.12 * (by == null ? e1.dir : ((e1.cx + e1.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
+                case LoreEventExaminableDrop(i, eid):
                     if (examinableId == null || eid != examinableId) {
                         continue;
                     }
-                    e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, enumParam63, true, false);
+                    var e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
                     e1.init();
-                    if (by == null) {
-                        var46 = e1.dir;
-                    } else {
-                        var46 = ((by.cx + by.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1);
-                    }
-                    e1.dx = 0.12 * var46;
+                    e1.dx = 0.12 * (by == null ? e1.dir : ((e1.cx + e1.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
                 default:
             }
         }

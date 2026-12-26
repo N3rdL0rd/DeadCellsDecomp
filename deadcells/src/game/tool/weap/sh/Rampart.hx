@@ -105,9 +105,15 @@ class Rampart extends tool.weap.BaseShield {
         }
         if (a.isBlocked()) {
             if (this.owner.affects[28].length > 0 && this.owner.cd.fastCheck.exists(1497366528)) {
-                var var49: Bool;
-                var49 = a.hasTag(18) || (a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29) && a.source.life > 0 && !a.source.destroyed);
-                if (var49) {
+                var var194: Bool;
+                if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
+                    var194 = false;
+                } else {
+                    var aSource: Entity;
+                    aSource = a.source;
+                    var194 = aSource.life > 0 && !aSource.destroyed;
+                }
+                if (var194) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);
                     var owner3: en.Hero;
@@ -115,7 +121,7 @@ class Rampart extends tool.weap.BaseShield {
                     var owner2: en.Hero;
                     owner2 = this.owner;
                     this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
-                    super.playHitSfx(null, null, false, null, null);
+                    this.playHitSfx(null, null);
                     super.shieldCounterAttack(a, false);
                 }
             }

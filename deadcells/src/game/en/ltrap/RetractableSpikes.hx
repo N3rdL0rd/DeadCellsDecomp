@@ -31,38 +31,35 @@ class RetractableSpikes extends en.ltrap.Spikes {
 
     public function checkHeroPositionInCase(): Bool {
         if (this.ang == 0.0) {
-            var hero2: en.Hero = pr.Game.ME.hero;
+            var hero2:en.Hero = pr.Game.ME.hero;
             return hero2.cx == this.cx && hero2.cy == this.cy && pr.Game.ME.hero.yr >= 0.6;
         }
         if (this.ang == -Math.PI) {
             return Std.int(pr.Game.ME.hero.get_headX() * 0.041666666666666664) == this.cx && Std.int(pr.Game.ME.hero.get_headY() * 0.041666666666666664) == this.cy && pr.Game.ME.hero.yr <= 0.4;
         }
         if (this.ang == Math.PI * 0.5) {
-            var hero3: en.Hero = pr.Game.ME.hero;
-            var var80: Bool;
+            var hero3:en.Hero = pr.Game.ME.hero;
+            var var80:Bool;
             if (Std.int((hero3.cx + hero3.xr) * 24.0 * 0.041666666666666664) == this.cx) {
-                var hero4: en.Hero;
-                hero4 = pr.Game.ME.hero;
+                var hero4:en.Hero = pr.Game.ME.hero;
                 var80 = Std.int(((hero4.cy + hero4.yr) * 24.0 - hero4.hei * 0.5) * 0.041666666666666664) == this.cy;
             } else {
                 var80 = false;
             }
             return var80 && pr.Game.ME.hero.xr >= 0.4;
         }
-        var var124: Bool;
         if (this.ang == -Math.PI * 0.5) {
-            var hero5: en.Hero = pr.Game.ME.hero;
+            var hero5:en.Hero = pr.Game.ME.hero;
+            var var124:Bool;
             if (Std.int((hero5.cx + hero5.xr) * 24.0 * 0.041666666666666664) == this.cx) {
-                var hero6: en.Hero;
-                hero6 = pr.Game.ME.hero;
+                var hero6:en.Hero = pr.Game.ME.hero;
                 var124 = Std.int(((hero6.cy + hero6.yr) * 24.0 - hero6.hei * 0.5) * 0.041666666666666664) == this.cy;
             } else {
                 var124 = false;
             }
-        } else {
-            return false;
+            return var124 && pr.Game.ME.hero.xr <= 0.6;
         }
-        return var124 && pr.Game.ME.hero.xr <= 0.6;
+        return false;
     }
 
     public override function getCLID(): Int {

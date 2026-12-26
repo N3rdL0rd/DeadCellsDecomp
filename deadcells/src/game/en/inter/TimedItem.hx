@@ -431,9 +431,7 @@ class TimedItem extends en.Interactive {
         }
         if (var10 && this.item != null) {
             var e: Tooltip = super.createLargeTip(null);
-            var item2: tool.InventItem = this.item;
-            var var14: Null<Int> = (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring() ? this.item.getSellValue(null) : null);
-            e.newItem(item2, null, var14);
+            e.newItem(this.item, null, (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring() ? this.item.getSellValue(null) : null));
         } else {
             var e1: LightTip = super.createLightTip(null);
             e1.setDelayS(1.0);

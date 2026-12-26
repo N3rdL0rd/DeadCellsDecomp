@@ -87,15 +87,13 @@ class Scoring extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var1: Array<RoomNode> = ([] : Array<RoomNode>);
+        var sorted: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isZRoot) {
-                var1.push(var10);
+                sorted.push(var10);
             }
         }
-        var sorted: Array<RoomNode> = var1;
-        var var15: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        sorted.sort(var15);
+        sorted.sort(cast ((a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance)));
         for (n in sorted) {
             if (n.children.length > 1 && n.rType == "Corridor" && n.calcTypeDistance("Teleport", false) > 1) {
                 n.rType = "Teleport";

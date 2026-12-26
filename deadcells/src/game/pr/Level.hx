@@ -1061,27 +1061,14 @@ import ui.hud.MiniMap;
         var cy: Int = room.y + marker.cy;
         if (marker.customId != null) {
             var split: Array<String> = marker.customId.split("_");
-            var var27: String = split[0];
             var ang: Float;
-            var var56: Float;
-            var var64: Float;
-            switch (var27) {
+            switch (split[0]) {
                 case "down":
                     ang = Math.PI * 0.5;
                 case "left":
-                    if (room.flags.value & 4 != 0) {
-                        var56 = 0.0;
-                    } else {
-                        var56 = Math.PI;
-                    }
-                    ang = var56;
+                    ang = room.flags.value & 4 != 0 ? 0.0 : Math.PI;
                 case "right":
-                    if (room.flags.value & 4 != 0) {
-                        var64 = Math.PI;
-                    } else {
-                        var64 = 0.0;
-                    }
-                    ang = var64;
+                    ang = room.flags.value & 4 != 0 ? Math.PI : 0.0;
                 case "up":
                     ang = -Math.PI * 0.5;
                 default:

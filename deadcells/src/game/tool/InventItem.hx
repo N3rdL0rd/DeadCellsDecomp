@@ -2099,7 +2099,12 @@ class InventItem implements hxbit.Serializable {
         var var16: Bool;
         if (!var15 && !this.isSmallHealing() && !this.isLargeHealing()) {
             var kind5: tool.InventItemKind = this.kind;
-            var16 = Type.enumIndex(kind5) == 5 && (Type.enumParameters(kind5)[0] : String) == "FlaskRefill";
+            var16 = switch (kind5) {
+                case Consumable("FlaskRefill"):
+                    true;
+                default:
+                    false;
+            };
         } else {
             var16 = true;
         }

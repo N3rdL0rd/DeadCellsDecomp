@@ -31,7 +31,7 @@ class GoldOre extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
+        this.cd._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
         this.canBePickedByEntity = true;
     }
 
@@ -59,7 +59,7 @@ class GoldOre extends en.Loot {
         super.postUpdate();
         if (!this.cd.fastCheck.exists(455081984)) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * this.cd.baseFps, false);
+            cd2._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

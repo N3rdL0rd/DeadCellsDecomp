@@ -176,9 +176,7 @@ class MapGenerator {
         var resStack: Array<RoomNode> = ([] : Array<RoomNode>);
         while (stack.length > 0) {
             var r: RoomNode = stack.pop();
-            var rChildren: Array<RoomNode> = cast r.children;
-            var var13: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare(a.childPriority, b.childPriority)) == null ? null : (a, b) -> -Reflect.compare(a.childPriority, b.childPriority));
-            rChildren.sort(var13);
+            r.children.sort((a, b) -> -Reflect.compare(a.childPriority, b.childPriority));
             var c: RoomNode = null;
             for (c_it in r.children) {
                 c = c_it;
@@ -405,7 +403,7 @@ class MapGenerator {
         return cast validTemplates[var43 % var44];
     }
 
-    public function setTemplatesScore(validTemplates: Array<Dynamic>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
+    public function setTemplatesScore(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
         Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
         for (vtpl in validTemplates) {
             var var14: Null<Int>;

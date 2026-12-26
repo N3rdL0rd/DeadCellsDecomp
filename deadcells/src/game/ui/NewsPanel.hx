@@ -105,7 +105,7 @@ class NewsPanel extends Process {
         }
         if (this.bmp != null) {
             var bmp2: h2d.Bitmap = this.bmp;
-            bmp2.adjustColor(cast { gain: { color: 16755054, alpha: 0.1 }, saturation: -0.1 });
+            bmp2.adjustColor({ gain: { color: 16755054, alpha: 0.1 }, saturation: -0.1 });
         }
         this.onResize();
     }

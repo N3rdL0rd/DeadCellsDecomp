@@ -44,14 +44,11 @@ class Homunculus extends Entity {
         } else {
             var40 = false;
         }
-        var h: en.Homunculus;
-        if (var40 && (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length > 0) {
-            h = (homuncSkill.hero._level.entitiesByClass.get(17969) : Array<Dynamic>)[0];
-        } else {
-            return;
-        }
-        if (h != null && h.life > 0 && !h.destroyed && h.cx == cx && h.cy == cy && h.attachedToHero) {
-            h.comeBack();
+        if (var40 && (cast homuncSkill.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>).length > 0) {
+            var h: en.Homunculus = (cast homuncSkill.hero._level.entitiesByClass.get(17969) : Array<en.Homunculus>)[0];
+            if (h != null && h.life > 0 && !h.destroyed && h.cx == cx && h.cy == cy && h.attachedToHero) {
+                h.comeBack();
+            }
         }
     }
     public static var __clid: Int = hxbit.Serializer.registerClass(en.Homunculus);

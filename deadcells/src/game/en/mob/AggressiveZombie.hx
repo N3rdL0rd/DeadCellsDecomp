@@ -3109,18 +3109,14 @@ class AggressiveZombie extends en.Mob {
         if (!this.cd.fastCheck.exists(1226833920)) {
             return;
         }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(1226833920);
+        this.cd._unsetK(1226833920);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(65011712, (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * this.cd.baseFps, false);
+        cd3._setF(65011712, (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * cd3.baseFps, false);
         super.lockAiS(super.getOldSkillInfos("jump").lockAiAfter);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {
             super.getOldSkill("jump").playHitSfx(null, null);
-            var fx2: Fx = this._level.fx;
-            var var76: Float = this.cx + this.xr;
-            var var25: LevelMap = (this._level == null ? null : this._level.map);
-            fx2.landHeavy(var76 * 24.0, (var25.getGroundY(this.cx, this.cy) + 1) * 24, null, null);
+            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, null, null);
         }
     }
 

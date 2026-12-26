@@ -310,9 +310,7 @@ class LighthousePipeExit extends GameCinematic {
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
         var tw2: Tweenie = this.tw;
         var var25: (Void -> Float);
-        var25 = () -> e.volume;
-        
-        
+        var25 = function(): Dynamic { return e.volume; };
 
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, function(_setV: Dynamic): Void { e.volume = cast(_setV, Float); }, null, 0.0, fadeOutS * 1000.0);
     }

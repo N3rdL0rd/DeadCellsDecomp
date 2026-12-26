@@ -2610,6 +2610,7 @@ class Tumulus extends BiomeDisp {
         var rect: Rectangle;
         var flipMode: TileFlipMode;
         var var4: Int;
+        var candidate: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = null;
         for (candidate in rectCanditates) {
             type = candidate.cornerType;
             rect = candidate.rectangle;
@@ -2619,19 +2620,33 @@ class Tumulus extends BiomeDisp {
                 flipMode = TileFlipMode.None;
             }
             var4 = Type.enumIndex(candidate.type);
+            var rectX: Int;
+            var rectY: Int;
             switch (var4) {
                 case 0:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtHorizontal" + rect.wid, rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtHorizontal" + rect.wid, rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                 case 1:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtVertical" + rect.hei, rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtVertical" + rect.hei, rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                 case 2:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtIntCorner", rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtIntCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                 case 3:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtExtcorner", rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtExtcorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                 case 4:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtBase", rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtBase", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
                 case 5:
-                    super.addTile(this.groupOutsideBackWalls, "dirtExtTopCorner", rect.x, rect.y, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    rectX = rect.x;
+                    rectY = rect.y;
+                    super.addTile(this.groupOutsideBackWalls, "dirtExtTopCorner", rectX, rectY, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
             }
         }
     }

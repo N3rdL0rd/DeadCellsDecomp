@@ -425,10 +425,11 @@ class OldSkill extends Process {
             }
             if (this.owner.affects[9].length <= 0) {
                 if (this.owner.affects[23].length <= 0) {
+                    var s: OldSkill = this;
                     var oldCharge: Float;
-                    oldCharge = this.chargeF - this.tmod * this.getCastSpeed();
-                    this.chargeF = oldCharge;
-                    if (!this.attackAnimDone && this.hitFrame >= this.chargeF) {
+                    oldCharge = s.chargeF - this.tmod * this.getCastSpeed();
+                    s.chargeF = oldCharge;
+                    if (!this.attackAnimDone && this.chargeF <= this.hitFrame) {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
                         var var79: Float;
@@ -447,7 +448,7 @@ class OldSkill extends Process {
                         }
                         this.fxAnimStartF = var20;
                     }
-                    if (this.fxStartFrame != null && !this.fxDone && this.hitFrame - (cast(this.fxStartFrame, Int) : Int) >= this.chargeF) {
+                    if (this.fxStartFrame != null && !this.fxDone && this.chargeF <= this.hitFrame - (cast(this.fxStartFrame, Int) : Int)) {
                         this.fxDone = true;
                         this.dynOnFxFrame();
                     }

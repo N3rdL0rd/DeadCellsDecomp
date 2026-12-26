@@ -192,6 +192,7 @@ class ModManager {
                 if (!modState.activated) {
                     return true;
                 }
+                break;
             }
         }
         return false;

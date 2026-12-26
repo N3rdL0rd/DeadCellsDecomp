@@ -5795,28 +5795,25 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var props2: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; } = this._infos.props;
-        if (props2.immortalityLifeMul == null) {
+        var var56: Float;
+        if (this._infos.props.immortalityLifeMul == null) {
             this.initLife(this.maxLife, null);
         } else {
-            var var56: Float;
             if (this.revivals == 1) {
-                var maxLife2: Int;
-                maxLife2 = this.maxLife;
+                var maxLife2: Int = this.maxLife;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var var50: Float;
-                var50 = maxLife2 * cast(this._infos.props.immortalityLifeMul, Float);
+                var var50: Float = maxLife2 * cast(this._infos.props.immortalityLifeMul, Float);
                 if (var50 > 0.0) {
-                    var var53: Int;
-                    var53 = Std.int(var50 + 0.5);
-                    var56 = (var53 < var50 ? var53 + 1 : var53);
+                    var var53: Int = Std.int(var50 + 0.5);
+                    var var57: Int = (var53 < var50 ? var53 + 1 : var53);
+                    var56 = var57;
                 } else {
                     if (var50 < 0.0) {
-                        var var59: Int;
-                        var59 = Std.int(var50 - 0.5);
-                        var56 = (var59 < var50 ? var59 + 1 : var59);
+                        var var59: Int = Std.int(var50 - 0.5);
+                        var var61: Int = (var59 < var50 ? var59 + 1 : var59);
+                        var56 = var61;
                     } else {
                         var56 = 0.0;
                     }
@@ -11328,13 +11325,14 @@ class Mob extends Entity {
             cd2._unsetK(314572800);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(314572800, Math.random() * 0.3 * this.cd.baseFps, false);
+            cd3._setF(314572800, Math.random() * 0.3 * cd3.baseFps, false);
         }
     }
 
     public function canUpdateMove(): Bool {
         var cd2: tool.Cooldown = this.cd;
-        var var18: Float = (6.5 + Math.random() * 3.5) * this.cd.baseFps;
+        var cd3: tool.Cooldown = this.cd;
+        var var18: Float = (6.5 + Math.random() * 3.5) * cd3.baseFps;
         if (cd2.fastCheck.exists(314572800)) {
             return true;
         }
@@ -13377,10 +13375,8 @@ class Mob extends Entity {
             if (t.e.life > 0 && t.e._targetable && super.isOpponent(t.e) && t.e.canBeHitBy(this)) {
                 if (t.e.affects[48].length > 0) {
                     this.threatList.remove(t);
-                } else {
-                    if (!this.cd.fastCheck.exists(106954752 | (t.e.__uid & 2097151))) {
-                        this.reduceThreat(t.e, this.threatDecrease / 30.0);
-                    }
+                } else if (!this.cd.fastCheck.exists(106954752 | (t.e.__uid & 2097151))) {
+                    this.reduceThreat(t.e, this.threatDecrease / 30.0);
                 }
             } else {
                 this.threatList.remove(t);
@@ -13397,37 +13393,32 @@ class Mob extends Entity {
         while (o.hasNext()) {
             var o11: Entity;
             o11 = o.next();
-            if (this.isUnconscious()) {
-                if (this.affects[33].length <= 0) {
-                    continue;
-                }
-            }
-            if (this.inDetectArea(o11) && o11.canBeDetected()) {
-                if (o11.affects[76].length <= 0) {
-                    this.eliteWakeUp(o11);
-                    this.addThreat(o11, this.threatIncrementStep / 30.0, this.threatMaxScore);
+            if (!this.isUnconscious() || this.affects[33].length > 0) {
+                if (this.inDetectArea(o11) && o11.canBeDetected()) {
+                    if (o11.affects[76].length <= 0) {
+                        this.eliteWakeUp(o11);
+                        this.addThreat(o11, this.threatIncrementStep / 30.0, this.threatMaxScore);
+                    }
                 }
             }
         }
         if (this.threatList.length > 0) {
-            var threatList2: Array<en.Mob.MobThreat> = cast this.threatList;
-            var var22: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare(a.score, b.score)) == null ? null : (a, b) -> -Reflect.compare(a.score, b.score));
-            threatList2.sort(var22);
+            this.threatList.sort((a, b) -> -Reflect.compare(a.score, b.score));
         }
         var minScore: Float = 1.0;
         if (this.aTarget != null) {
-            if (!this.aTarget.destroyed && this.aTarget.life > 0 && (this.aTarget.canBeDetected() || this.aTarget == this.nemesisTarget)) {
+            if (this.aTarget.destroyed || this.aTarget.life <= 0 || !(this.aTarget.canBeDetected() || this.aTarget == this.nemesisTarget)) {
+                if (this.hasSkillCharging()) {
+                    this.interruptSkills();
+                }
+                this.setAttackTarget(null);
+            } else {
                 for (o1 in this.threatList) {
                     if (o1.e == this.aTarget) {
                         minScore = o1.score * this.threatChangeTargetThreshold;
                         break;
                     }
                 }
-            } else {
-                if (this.hasSkillCharging()) {
-                    this.interruptSkills();
-                }
-                this.setAttackTarget(null);
             }
         }
         if (!this.aiLocked()) {

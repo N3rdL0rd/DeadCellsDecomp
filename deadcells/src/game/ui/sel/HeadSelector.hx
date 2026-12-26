@@ -128,6 +128,7 @@ class HeadSelector extends GridSelector {
         var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var var12: Null<Float> = 0.5;
         var var13: Null<Float> = 0.5;
+        var zzSmooth1: Null<Bool> = null;
         var headContainer2: h2d.Object<Dynamic> = this.headContainer;
         if (var13 == null) {
             var13 = 0.0;
@@ -144,7 +145,6 @@ class HeadSelector extends GridSelector {
         pivot2.centerFactorY = cast(var13, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite.smooth = zzSmooth1;
         }

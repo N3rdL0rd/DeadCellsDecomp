@@ -64,11 +64,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
             var owner4: en.Hero = this.owner;
             var owner5: en.Hero = this.owner;
             var fx2: Fx = this.owner._level.fx;
-            var var85: Float = owner4.cx + owner4.xr;
-            var var97: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
-            var fxProps2: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; } = super.get_curSkillInf().fxProps;
-            var var104: Int = (fxProps2.fxOffset != null ? cast(super.get_curSkillInf().fxProps.fxOffset[1], Int) : 0);
-            fx2.longHitLine(var85 * 24.0, var97 + var104, this.owner.dir, super.get_curSkillInf().area.width * 24.0, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
+            fx2.longHitLine((owner4.cx + owner4.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + (super.get_curSkillInf().fxProps.fxOffset != null ? cast(super.get_curSkillInf().fxProps.fxOffset[1], Int) : 0), this.owner.dir, super.get_curSkillInf().area.width * 24.0, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         }
         return anyHit;
     }
