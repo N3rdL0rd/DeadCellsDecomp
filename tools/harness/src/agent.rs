@@ -4,11 +4,17 @@ use crate::{llm::Llm, matcher::Score, scheduler::{Edit, Outcome, Scheduler}, sou
 use anyhow::{anyhow, bail, Result};
 use serde::Serialize;
 use serde_json::{json, Value};
+use std::{fmt::Write, ops::Range};
 use std::{collections::HashSet, path::{Component, Path, PathBuf}, sync::{atomic::Ordering::Relaxed, Arc}};
 use tokio::task::JoinSet;
 
 /// Consecutive reads allowed before the model has to submit.
-const MAX_READS: usize = 6;
+const MAX_READS: usize = 20;
+/// Lines of one diff, and of the original listing, sent to the model.
+const DIFF_LINES: usize = 800;
+const LISTING_LINES: usize = 2000;
+/// Characters of conversation sent to the model, leaving its 262k-token window room to answer.
+const HISTORY: usize = 500_000;
 
 pub struct Limits { pub turns: usize, pub submits: usize, pub variants: usize, pub stall: usize }
 
@@ -31,6 +37,9 @@ Rules:
 used, send the alternatives together.
 - Imports cannot be added: use fully qualified names.
 - In diffs, '-' lines are original bytecode and '+' lines are yours. Work from the diff; do not guess.
+- After ';' on an original instruction: @N is the original source line (with a file name, the code was inlined \
+from there), then the member accessed, and [var x] the original local assigned there. Keep those local names, \
+and let the line numbers tell you where statements begin and end.
 - Source form matters: local variable order, early return vs if/else, loop form, casts, temporaries.
 - If the cause lies outside the body (field declaration order, a generic type parameter erased from a callee, \
 a wrong signature), use propose_shared_edit. It is slow, and accepted only if it makes a function match and \
@@ -76,7 +85,50 @@ fn describe_head(s: &Score) -> String {
 }
 
 fn describe(s: &Score) -> String {
-    format!("{}\n{}", describe_head(s), clip(s.diff.as_deref().unwrap_or(""), 300))
+    format!("{}\n{}", describe_head(s), clip(s.diff.as_deref().unwrap_or(""), DIFF_LINES))
+}
+
+/// The file around the target, numbered: all of it when small, else its head (imports, fields)
+/// and the target's neighbourhood.
+fn excerpt(text: &str, body: &Range<usize>) -> String {
+    let first = text[..body.start].matches('\n').count();
+    let last = first + text[body.clone()].matches('\n').count();
+    let small = text.lines().nth(1000).is_none();
+    let mut out = String::new();
+    let mut skipped = false;
+    for (i, line) in text.lines().enumerate() {
+        if small || i < 120 || (i + 150 >= first && i <= last + 150) {
+            if std::mem::take(&mut skipped) { out.push_str("...\n"); }
+            let _ = writeln!(out, "{}: {line}", i + 1);
+        } else {
+            skipped = true;
+        }
+    }
+    out
+}
+
+fn size(m: &Value) -> usize {
+    let len = |v: &Value| v.as_str().map_or(0, str::len);
+    len(&m["content"]) + len(&m["reasoning_content"])
+        + m["tool_calls"].as_array().into_iter().flatten().map(|c| len(&c["function"]["arguments"])).sum::<usize>()
+}
+
+/// Until the conversation fits, strips the oldest turns of reasoning and long tool output, keeping
+/// each verdict. The task (first two messages) and the latest exchange stay whole.
+fn fit(messages: &mut [Value], limit: usize) {
+    let mut total: usize = messages.iter().map(size).sum();
+    let end = messages.len().saturating_sub(4);
+    for m in messages.iter_mut().take(end).skip(2) {
+        if total <= limit { break; }
+        let before = size(m);
+        if let Some(o) = m.as_object_mut() { o.remove("reasoning_content"); }
+        if m["role"] == "tool" {
+            let kept: Vec<&str> = m["content"].as_str().unwrap_or_default().lines()
+                .filter(|l| l.starts_with("variant ") || l.starts_with('[')).collect();
+            m["content"] = format!("[older output dropped to save space]\n{}", kept.join("\n")).into();
+        }
+        total = total - before + size(m);
+    }
 }
 
 /// The progress line printed for one submission, which this also counts.
@@ -99,19 +151,32 @@ fn attempt_line(o: &Outcome) -> String {
 async fn search(root: &Path, pattern: &str) -> Result<String> {
     let out = tokio::process::Command::new("grep").args(["-rnE", "--include=*.hx", "-e", pattern, "src"]).current_dir(root).output().await?;
     let text = String::from_utf8_lossy(&out.stdout);
-    Ok(if text.is_empty() { "no matches".into() } else { text.lines().take(60).map(|l| l.chars().take(200).collect::<String>()).collect::<Vec<_>>().join("\n") })
+    Ok(if text.is_empty() { "no matches".into() } else { text.lines().take(200).map(|l| l.chars().take(200).collect::<String>()).collect::<Vec<_>>().join("\n") })
 }
 
-/// One submission round: every body is judged, and the reply carries a line per body plus the
-/// diff of the closest one. `since_best` counts rounds without progress.
+/// Each variant's verdict followed by its own diff; a diff already shown is referenced, not repeated.
+fn reply(results: &[(usize, String, Option<String>)]) -> String {
+    results.iter().enumerate().map(|(n, (i, verdict, diff))| {
+        let detail = match diff {
+            None => String::new(),
+            Some(d) => match results[..n].iter().find(|r| r.2.as_ref() == Some(d)) {
+                Some((same, ..)) => format!("\nDiff identical to variant {same}'s."),
+                None => format!("\n{}", clip(d, DIFF_LINES)),
+            },
+        };
+        format!("variant {i}: {verdict}{detail}")
+    }).collect::<Vec<_>>().join("\n\n")
+}
+
+/// One submission round: every body is judged and answered with its own diff.
+/// `since_best` counts rounds without progress.
 async fn round(sched: &Arc<Scheduler>, func: &Func, bodies: Vec<(usize, String)>, report: &mut Report, since_best: &mut usize) -> Result<String> {
     let mut pending = JoinSet::new();
     for (i, body) in bodies {
         let (sched, func) = (sched.clone(), func.clone());
         pending.spawn(async move { (i, sched.submit(func, body).await) });
     }
-    let mut lines = Vec::new();
-    let mut closest: Option<(usize, Score)> = None;
+    let mut results = Vec::new();
     let mut improved = false;
     while let Some(done) = pending.join_next().await {
         let (i, outcome) = done?;
@@ -119,7 +184,7 @@ async fn round(sched: &Arc<Scheduler>, func: &Func, bodies: Vec<(usize, String)>
         let (score, shared) = match outcome {
             Outcome::Scored(s) => (s, None),
             Outcome::Shared { accepted, report, target } => (target, Some((accepted, report))),
-            Outcome::CompileError(e) => { lines.push((i, format!("variant {i}: compile error:\n{e}"))); continue; }
+            Outcome::CompileError(e) => { results.push((i, format!("compile error:\n{e}"), None)); continue; }
             Outcome::HarnessError(e) => bail!("harness: {e}"),
         };
         // A rejected serial-lane build changed nothing, so its score is only feedback.
@@ -127,16 +192,12 @@ async fn round(sched: &Arc<Scheduler>, func: &Func, bodies: Vec<(usize, String)>
         if kept && score.matched { report.status = "matched"; }
         if score.score > report.best { report.best = score.score; improved = true; }
         let verdict = describe_head(&score);
-        lines.push((i, match shared { Some((_, r)) => format!("variant {i}: {r}; {verdict}"), None => format!("variant {i}: {verdict}") }));
-        if closest.as_ref().is_none_or(|(_, c)| (score.matched, score.score) > (c.matched, c.score)) { closest = Some((i, score)); }
+        let verdict = match shared { Some((_, r)) => format!("{r}; {verdict}"), None => verdict };
+        results.push((i, verdict, score.diff.filter(|_| !score.matched)));
     }
     *since_best = if improved { 0 } else { *since_best + 1 };
-    lines.sort();
-    let mut out = lines.into_iter().map(|(_, l)| l).collect::<Vec<_>>().join("\n");
-    if let Some((i, s)) = closest {
-        out.push_str(&format!("\n\nDiff of variant {i}, the closest:\n{}", clip(s.diff.as_deref().unwrap_or(""), 300)));
-    }
-    Ok(out)
+    results.sort_by_key(|(i, ..)| *i);
+    Ok(reply(&results))
 }
 
 pub async fn run(sched: Arc<Scheduler>, llm: Arc<Llm>, func: Func, limits: Arc<Limits>, path: PathBuf) -> Report {
@@ -155,6 +216,7 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
     let source_text = std::fs::read_to_string(root.join(&func.file))?;
     let span = source::body_span(&func.file, &source_text, &func.name).ok_or_else(|| anyhow!("not found in source"))?;
     let line = source_text[..span.start].matches('\n').count() + 1;
+    let around = excerpt(&source_text, &span);
     let body = source_text[span].to_string();
 
     // Score the current body through the same pipeline, so the first turn starts from a real diff.
@@ -166,8 +228,9 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
     };
     messages.push(json!({"role": "system", "content": SYSTEM}));
     messages.push(json!({"role": "user", "content": format!(
-        "Target: {}\nFile: {} (body starts at line {line})\n\nCurrent body:\n{body}\n\nCurrent result:\n{first_text}",
-        func.name, func.file.display())}));
+        "Target: {}\nFile: {} (body starts at line {line})\n\nThe file around it:\n{around}\n\
+         Original bytecode:\n{}\nCurrent body:\n{body}\n\nCurrent result:\n{first_text}",
+        func.name, func.file.display(), clip(&sched.matcher.original(&func.name), LISTING_LINES))}));
 
     let tools = tools(limits.variants);
     let mut seen: HashSet<String> = HashSet::from([body]);
@@ -175,6 +238,7 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
     // Left to itself a model can read source until its turns run out, so the harness caps it.
     let mut reads = 0;
     for turn in 0..limits.turns {
+        fit(messages, HISTORY);
         let (msg, tokens) = llm.chat(messages, &tools).await?;
         report.tokens += tokens;
         messages.push(msg.clone());
@@ -215,7 +279,7 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
                     "read_source" => {
                         let path = safe_path(&root, &text("path"))?;
                         let start = args["start_line"].as_u64().unwrap_or(1).max(1) as usize;
-                        let count = args["line_count"].as_u64().unwrap_or(120).min(400) as usize;
+                        let count = args["line_count"].as_u64().unwrap_or(200).min(1000) as usize;
                         std::fs::read_to_string(root.join(path))?.lines().enumerate().skip(start - 1).take(count)
                             .map(|(i, l)| format!("{}: {l}", i + 1)).collect::<Vec<_>>().join("\n")
                     }
@@ -255,4 +319,38 @@ async fn drive(sched: &Arc<Scheduler>, llm: &Llm, func: &Func, limits: &Limits, 
     }
     report.status = "budget";
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    #[test]
+    fn fit_drops_old_output_but_keeps_the_task_and_latest_turn() {
+        let big = "x".repeat(100);
+        let mut m = vec![
+            json!({"role": "system", "content": big}), json!({"role": "user", "content": big}),
+            json!({"role": "assistant", "content": "", "reasoning_content": big}),
+            json!({"role": "tool", "content": format!("variant 1: MATCHED\n{big}\n[3 turns left]")}),
+            json!({"role": "assistant", "content": ""}), json!({"role": "tool", "content": big}),
+            json!({"role": "assistant", "content": ""}), json!({"role": "tool", "content": big}),
+        ];
+        super::fit(&mut m, 10);
+        assert_eq!(m[1]["content"], json!(big));
+        assert!(m[2].get("reasoning_content").is_none());
+        assert_eq!(m[3]["content"], "[older output dropped to save space]\nvariant 1: MATCHED\n[3 turns left]");
+        assert_eq!(m[7]["content"], json!(big));
+    }
+
+    #[test]
+    fn every_variant_gets_its_diff() {
+        let diff = |d: &str| Some(d.to_string());
+        let out = super::reply(&[
+            (1, "a".into(), diff("-x\n+y")),
+            (2, "b".into(), diff("-x\n+z")),
+            (3, "c".into(), diff("-x\n+y")),
+            (4, "compile error".into(), None),
+        ]);
+        assert_eq!(out, "variant 1: a\n-x\n+y\n\nvariant 2: b\n-x\n+z\n\nvariant 3: c\nDiff identical to variant 1's.\n\nvariant 4: compile error");
+    }
 }
