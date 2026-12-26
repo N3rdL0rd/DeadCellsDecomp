@@ -16,7 +16,39 @@ pub enum Outcome {
 
 pub struct Edit { pub path: PathBuf, pub old: String, pub new: String }
 
-struct Submission { func: Func, body: String, reply: oneshot::Sender<Outcome> }
+struct Submission {
+    func: Func,
+    body: String,
+    /// The stripped build proved this body; the full build has the last word.
+    provisional: bool,
+    reply: oneshot::Sender<Outcome>,
+}
+
+#[derive(Default)]
+struct Queue { items: std::sync::Mutex<VecDeque<Submission>>, wake: Notify }
+
+impl Queue {
+    fn push(&self, s: Submission) {
+        self.items.lock().unwrap().push_back(s);
+        self.wake.notify_one();
+    }
+
+    async fn wait(&self) {
+        if self.items.lock().unwrap().is_empty() { self.wake.notified().await; }
+    }
+
+    /// Up to `max` submissions, at most one per function.
+    fn drain(&self, max: usize) -> Vec<Submission> {
+        let mut q = self.items.lock().unwrap();
+        let (mut batch, mut rest, mut names) = (Vec::new(), VecDeque::new(), HashSet::new());
+        while let Some(s) = q.pop_front() {
+            if batch.len() < max && names.insert(s.func.name.clone()) { batch.push(s) } else { rest.push_back(s) }
+        }
+        *q = rest;
+        if !q.is_empty() { self.wake.notify_one(); }
+        batch
+    }
+}
 
 pub struct Config {
     pub repo: PathBuf,
@@ -31,13 +63,16 @@ pub struct Config {
 pub struct Scheduler {
     pub cfg: Config,
     pub matcher: Arc<dyn Matcher>,
-    queue: std::sync::Mutex<VecDeque<Submission>>,
-    wake: Notify,
+    /// Bodies waiting for a stripped build.
+    fast: Queue,
+    /// Bodies that passed it, waiting for a full build.
+    confirm: Queue,
     /// Body batches hold `read`; a shared edit holds `write`.
     structure: Arc<RwLock<()>>,
     /// Append-only log of files changed in the repo, so slots know what to re-copy.
     committed: std::sync::Mutex<Vec<PathBuf>>,
-    serial_slot: Mutex<Slot>,
+    /// The one full tree: baseline, confirmations and shared edits.
+    full_slot: Mutex<Slot>,
     images: AtomicUsize,
     /// Bounds how many built images wait to be scored.
     scoring: Arc<Semaphore>,
@@ -47,10 +82,10 @@ pub struct Scheduler {
 
 impl Scheduler {
     pub fn new(cfg: Config, matcher: Arc<dyn Matcher>) -> Result<Arc<Self>> {
-        let serial = Slot::create(&cfg.repo, cfg.work.join("slots/serial"))?;
+        let full = Slot::create(&cfg.repo, cfg.work.join("slots/full"), false)?;
         Ok(Arc::new(Self {
-            cfg, matcher, queue: Default::default(), wake: Notify::new(), structure: Default::default(),
-            committed: Default::default(), serial_slot: Mutex::new(serial), images: Default::default(), scoring: Arc::new(Semaphore::new(4)), baseline: Default::default(),
+            cfg, matcher, fast: Default::default(), confirm: Default::default(), structure: Default::default(),
+            committed: Default::default(), full_slot: Mutex::new(full), images: Default::default(), scoring: Arc::new(Semaphore::new(4)), baseline: Default::default(),
         }))
     }
 
@@ -64,9 +99,9 @@ impl Scheduler {
 
     /// Builds the untouched tree and scores everything. Fails fast if the tree does not compile.
     pub async fn init_baseline(&self) -> Result<()> {
-        let mut slot = self.serial_slot.lock().await;
+        let mut slot = self.full_slot.lock().await;
         let committed = self.committed.lock().unwrap().clone();
-        slot.prepare(&self.cfg.repo, &committed, &HashMap::new())?;
+        slot.prepare(&self.cfg.repo, &committed, &HashMap::new(), &HashSet::new())?;
         let image = match slot.build(&self.cfg.haxe, &self.cfg.hxml, self.cfg.build_timeout).await? {
             Ok(i) => i,
             Err(e) => bail!("the unmodified tree does not build: {}", join(&e)),
@@ -83,37 +118,38 @@ impl Scheduler {
             return self.shared(&func, vec![], Some(body)).await;
         }
         let (tx, rx) = oneshot::channel();
-        self.queue.lock().unwrap().push_back(Submission { func, body, reply: tx });
-        self.wake.notify_one();
+        self.fast.push(Submission { func, body, provisional: false, reply: tx });
         rx.await.unwrap_or_else(|_| Outcome::HarnessError("builder dropped the submission".into()))
-    }
-
-    /// Up to `max_batch` submissions, at most one per function.
-    fn drain(&self) -> Vec<Submission> {
-        let mut q = self.queue.lock().unwrap();
-        let (mut batch, mut rest, mut names) = (Vec::new(), VecDeque::new(), HashSet::new());
-        while let Some(s) = q.pop_front() {
-            if batch.len() < self.cfg.max_batch && names.insert(s.func.name.clone()) { batch.push(s) } else { rest.push_back(s) }
-        }
-        *q = rest;
-        if !q.is_empty() { self.wake.notify_one(); }
-        batch
     }
 
     /// One per build slot. Pull-based: while all slots are busy the queue grows, so batches grow with load.
     pub async fn builder(self: Arc<Self>, id: usize) -> Result<()> {
-        let mut slot = Slot::create(&self.cfg.repo, self.cfg.work.join(format!("slots/{id}")))?;
+        let mut slot = Slot::create(&self.cfg.repo, self.cfg.work.join(format!("slots/{id}")), true)?;
+        let label = format!("slot {id}");
         loop {
-            if self.queue.lock().unwrap().is_empty() { self.wake.notified().await; }
+            self.fast.wait().await;
             tokio::time::sleep(self.cfg.linger).await;
             let guard = Arc::new(self.structure.clone().read_owned().await);
-            let batch = self.drain();
+            let batch = self.fast.drain(self.cfg.max_batch);
             if batch.is_empty() { continue; }
-            self.run_batch(id, &mut slot, batch, guard).await;
+            self.run_batch(&label, &mut slot, batch, guard).await;
         }
     }
 
-    async fn run_batch(self: &Arc<Self>, id: usize, slot: &mut Slot, batch: Vec<Submission>, guard: Arc<OwnedRwLockReadGuard<()>>) {
+    /// Rebuilds what passed a stripped build in the full tree. Only this, and the serial lane, commit.
+    pub async fn confirmer(self: Arc<Self>) -> Result<()> {
+        loop {
+            self.confirm.wait().await;
+            tokio::time::sleep(self.cfg.linger).await;
+            let guard = Arc::new(self.structure.clone().read_owned().await);
+            let batch = self.confirm.drain(self.cfg.max_batch);
+            if batch.is_empty() { continue; }
+            let mut slot = self.full_slot.lock().await;
+            self.run_batch("confirm", &mut slot, batch, guard).await;
+        }
+    }
+
+    async fn run_batch(self: &Arc<Self>, label: &str, slot: &mut Slot, batch: Vec<Submission>, guard: Arc<OwnedRwLockReadGuard<()>>) {
         let mut groups = vec![batch];
         while let Some(group) = groups.pop() {
             let started = Instant::now();
@@ -121,9 +157,9 @@ impl Scheduler {
             match self.try_group(slot, group, guard.clone()).await {
                 Ok(split) => groups.extend(split),
                 // Replies were dropped with the group, so waiting agents see a HarnessError.
-                Err(e) => eprintln!("[slot {id}] {e:#}"),
+                Err(e) => eprintln!("[{label}] {e:#}"),
             }
-            eprintln!("[slot {id}] built a batch of {size} in {:.0?}", started.elapsed());
+            eprintln!("[{label}] built a batch of {size} in {:.0?}", started.elapsed());
         }
     }
 
@@ -150,9 +186,11 @@ impl Scheduler {
         if live.is_empty() { return Ok(vec![]); }
 
         let committed = self.committed.lock().unwrap().clone();
-        slot.prepare(&self.cfg.repo, &committed, &patches)?;
+        let keep = live.iter().map(|(s, _)| s.func.name.as_str()).collect();
+        slot.prepare(&self.cfg.repo, &committed, &patches, &keep)?;
         match slot.build(&self.cfg.haxe, &self.cfg.hxml, self.cfg.build_timeout).await? {
             Ok(built) => {
+                let stripped = slot.stripped;
                 // Move the image out of the slot and score it in the background, so the slot
                 // can start compiling the next batch. The guard keeps shared edits out until then.
                 let image = self.cfg.work.join(format!("slots/image-{}.hl", self.images.fetch_add(1, Ordering::Relaxed)));
@@ -161,7 +199,7 @@ impl Scheduler {
                 let sched = self.clone();
                 tokio::spawn(async move {
                     let _held = (guard, permit);
-                    if let Err(e) = sched.deliver(&image, live.into_iter().map(|(s, _)| s).collect()).await {
+                    if let Err(e) = sched.deliver(&image, live.into_iter().map(|(s, _)| s).collect(), stripped).await {
                         eprintln!("scoring: {e:#}");
                     }
                     let _ = std::fs::remove_file(image);
@@ -192,12 +230,24 @@ impl Scheduler {
         }
     }
 
-    /// Scores only the functions in this batch and answers every waiting agent.
-    async fn deliver(&self, image: &Path, batch: Vec<Submission>) -> Result<()> {
+    /// Scores only the functions in this batch. A stripped image passes its candidates on to the
+    /// full build; everything else is answered, and a full image commits its matches.
+    async fn deliver(&self, image: &Path, batch: Vec<Submission>, stripped: bool) -> Result<()> {
         let names = batch.iter().map(|s| s.func.name.clone()).collect();
         let scores = self.score(image.to_path_buf(), names, true).await?;
-        for (s, score) in batch.into_iter().zip(scores) {
-            if score.matched { self.commit_body(&s.func, &s.body, &score)?; }
+        for (mut s, score) in batch.into_iter().zip(scores) {
+            if stripped {
+                // Identical opcodes too: a closure can compile differently here than in the full tree.
+                if score.matched || score.score >= 1.0 {
+                    s.provisional = score.matched;
+                    self.confirm.push(s);
+                    continue;
+                }
+            } else if score.matched {
+                self.commit_body(&s.func, &s.body, &score)?;
+            } else if s.provisional {
+                eprintln!("[confirm] {}: matched in the stripped build only, not committed", s.func.name);
+            }
             let _ = s.reply.send(Outcome::Scored(score));
         }
         Ok(())
@@ -215,6 +265,8 @@ impl Scheduler {
     fn commit_body(&self, func: &Func, body: &str, score: &Score) -> Result<()> {
         // The baseline lock doubles as the repo write lock: two commits to one file must not interleave.
         let mut baseline = self.baseline.lock().unwrap();
+        // Another variant of this function got there first.
+        if baseline.get(&func.name).is_some_and(|s| s.matched) { return Ok(()); }
         let mut text = std::fs::read_to_string(self.cfg.repo.join("deadcells").join(&func.file))?;
         let span = source::body_span(&func.file, &text, &func.name).ok_or_else(|| anyhow!("{} vanished", func.name))?;
         text.replace_range(span, body.trim());
@@ -249,9 +301,9 @@ impl Scheduler {
             text.replace_range(span, body.trim());
         }
 
-        let mut slot = self.serial_slot.lock().await;
+        let mut slot = self.full_slot.lock().await;
         let committed = self.committed.lock().unwrap().clone();
-        slot.prepare(&self.cfg.repo, &committed, &patches)?;
+        slot.prepare(&self.cfg.repo, &committed, &patches, &HashSet::new())?;
         let image = match slot.build(&self.cfg.haxe, &self.cfg.hxml, self.cfg.build_timeout).await? {
             Ok(i) => i,
             Err(e) => return Ok(Outcome::CompileError(join(&e))),
@@ -263,11 +315,12 @@ impl Scheduler {
             // A score of 1.0 also covers identical opcodes without a proof; those must not get worse either.
             .filter(|n| { let o = &old[&n.name]; (o.matched && !n.matched) || (o.score >= 1.0 && n.score < 1.0) || (o.present && !n.present) })
             .map(|n| n.name.as_str()).collect();
-        let improved = new.iter().filter(|n| { let o = &old[&n.name]; (!o.matched && n.matched) || n.score > o.score + 1e-9 }).count();
-        let accepted = regressed.is_empty() && improved > 0;
+        let gained = new.iter().filter(|n| !old[&n.name].matched && n.matched).count();
         let target_score = self.score(image, vec![target.name.clone()], true).await?.remove(0);
+        // Only proven code goes into the tree: something must newly match, and a submitted body must itself.
+        let accepted = regressed.is_empty() && gained > 0 && (body.is_none() || target_score.matched);
         let report = format!(
-            "{}: {improved} function(s) improved, {} regressed{}",
+            "{}: {gained} function(s) newly matched, {} regressed{}",
             if accepted { "ACCEPTED" } else { "REJECTED" },
             regressed.len(),
             if regressed.is_empty() { String::new() } else { format!(": {}", regressed.iter().take(15).cloned().collect::<Vec<_>>().join(", ")) },

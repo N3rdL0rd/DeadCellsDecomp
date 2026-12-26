@@ -55,8 +55,12 @@ struct Args {
     retry: bool,
     #[arg(long, default_value_t = 30)]
     turns: usize,
+    /// Submission rounds per function.
     #[arg(long, default_value_t = 10)]
     submits: usize,
+    /// Bodies a model may try in one round.
+    #[arg(long, default_value_t = 4)]
+    variants: usize,
     #[arg(long, default_value_t = 4)]
     stall: usize,
     /// Seconds between token and progress updates.
@@ -139,8 +143,9 @@ async fn main() -> Result<()> {
 
     let mut builders = JoinSet::new();
     for id in 0..a.slots { builders.spawn(sched.clone().builder(id)); }
+    builders.spawn(sched.clone().confirmer());
     let llm = Arc::new(llm::Llm::new(&a.base_url, a.api_key.clone(), a.model.clone(), a.model_concurrency)?);
-    let limits = Arc::new(agent::Limits { turns: a.turns, submits: a.submits, stall: a.stall });
+    let limits = Arc::new(agent::Limits { turns: a.turns, submits: a.submits, variants: a.variants.max(1), stall: a.stall });
     let mut ledger = std::fs::OpenOptions::new().create(true).append(true).open(ledger_path)?;
 
     let mut agents = JoinSet::new();

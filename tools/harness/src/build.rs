@@ -1,5 +1,6 @@
 //! Private build directories and the compiler invocation.
 
+use crate::source;
 use anyhow::{bail, Context, Result};
 use regex::Regex;
 use std::{collections::{HashMap, HashSet}, path::{Path, PathBuf}, process::Stdio, time::Duration};
@@ -9,28 +10,52 @@ use tokio::process::Command;
 pub struct CompileError { pub file: PathBuf, pub line: usize, pub text: String }
 
 /// A copy of `deadcells/` that only one build at a time ever writes to.
-pub struct Slot { pub dir: PathBuf, dirty: HashSet<PathBuf>, synced: usize }
+/// A `stripped` one holds only the bodies a batch needs (`source::strip`), and compiles much faster.
+pub struct Slot { pub dir: PathBuf, pub stripped: bool, dirty: HashSet<PathBuf>, synced: usize }
 
 impl Slot {
-    pub fn create(repo: &Path, dir: PathBuf) -> Result<Self> {
+    pub fn create(repo: &Path, dir: PathBuf, stripped: bool) -> Result<Self> {
         if dir.exists() { std::fs::remove_dir_all(&dir)?; }
         std::fs::create_dir_all(&dir)?;
         // CoW on btrfs, a plain copy elsewhere.
         let ok = std::process::Command::new("cp").args(["-a", "--reflink=auto"]).arg(repo.join("deadcells/.")).arg(&dir).status()?;
         if !ok.success() { bail!("cp failed"); }
-        Ok(Self { dir, dirty: HashSet::new(), synced: 0 })
+        let slot = Self { dir, stripped, dirty: HashSet::new(), synced: 0 };
+        if stripped {
+            let mut dirs = vec![slot.dir.join("src")];
+            while let Some(d) = dirs.pop() {
+                for entry in std::fs::read_dir(d)? {
+                    let path = entry?.path();
+                    if path.is_dir() {
+                        dirs.push(path);
+                    } else if path.extension().is_some_and(|e| e == "hx") {
+                        slot.write(path.strip_prefix(&slot.dir)?, &std::fs::read_to_string(&path)?, &HashSet::new())?;
+                    }
+                }
+            }
+        }
+        Ok(slot)
     }
 
-    /// Brings the slot to "the repo as committed" plus `patches`.
-    pub fn prepare(&mut self, repo: &Path, committed: &[PathBuf], patches: &HashMap<PathBuf, String>) -> Result<()> {
+    fn write(&self, file: &Path, content: &str, keep: &HashSet<&str>) -> Result<()> {
+        let path = self.dir.join(file);
+        if self.stripped {
+            std::fs::write(path, source::strip(file, content, keep))?;
+        } else {
+            std::fs::write(path, content)?;
+        }
+        Ok(())
+    }
+
+    /// Brings the slot to "the repo as committed" plus `patches`; a stripped slot keeps the bodies of `keep`.
+    pub fn prepare(&mut self, repo: &Path, committed: &[PathBuf], patches: &HashMap<PathBuf, String>, keep: &HashSet<&str>) -> Result<()> {
         let stale: HashSet<PathBuf> = self.dirty.drain().chain(committed[self.synced..].iter().cloned()).collect();
         self.synced = committed.len();
         for file in stale.iter().filter(|f| !patches.contains_key(*f)) {
-            std::fs::copy(repo.join("deadcells").join(file), self.dir.join(file))?;
-            // `copy` keeps the source mtime; nothing here may rely on mtimes.
+            self.write(file, &std::fs::read_to_string(repo.join("deadcells").join(file))?, &HashSet::new())?;
         }
         for (file, content) in patches {
-            std::fs::write(self.dir.join(file), content)?;
+            self.write(file, content, keep)?;
             self.dirty.insert(file.clone());
         }
         Ok(())

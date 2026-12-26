@@ -4,11 +4,12 @@ A batched agent harness for matching decompilation. Agents submit function bodie
 never touch files, so they cannot interfere with each other. Many bodies share one compile.
 
 ```
-agents (tokio tasks) --body--> queue --> builder slot: splice N bodies into a private copy
-                                          haxe (cold) -> image
-                                          scoring task: score only those N, commit matches, reply
-exclusive bodies / shared edits --------> serial lane: build alone, score everything,
-                                          accept only with zero regressions
+agents (tokio tasks) --bodies--> queue --> fast slot: splice N bodies into a stripped copy
+                                            haxe -> image, score only those N
+                                            no match: reply with the diff
+                                            candidate: confirm queue --> full tree build, commit, reply
+exclusive bodies / shared edits ----------> serial lane: build the full tree, score everything,
+                                            accept only new matches with zero regressions
 ```
 
 ## Run
@@ -31,11 +32,12 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 
 | Flag | Default | Notes |
 |---|---|---|
-| `--slots` | 16 | Concurrent compiles, ~4.4 GB each. 1 gives a single build tree. |
+| `--slots` | 16 | Concurrent stripped compiles, ~1 GB each. The full tree (~4.4 GB) is one more. |
 | `--agents` | 160 | Functions in flight. Batch size comes from agents waiting. |
 | `--model-concurrency` | 48 | Raise to whatever your server sustains. |
 | `--max-batch` / `--linger-secs` | 64 / 3 | A longer linger gives bigger batches and more latency. |
-| `--turns` / `--submits` / `--stall` | 30 / 10 / 4 | Per-function budgets. |
+| `--turns` / `--submits` / `--stall` | 30 / 10 / 4 | Per-function budgets; the last two count rounds. |
+| `--variants` | 4 | Bodies a model may send in one round. |
 | `--retry` | off | Retry ledger entries that did not match. |
 | `--compare A B` | | Score image B against image A and exit. |
 
@@ -44,10 +46,17 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 - **Game code only.** Only functions under `deadcells/src/game` are queued; `src/vendor` is not.
   Regression scoring still covers every function.
 - **Bodies only.** The source index finds each method's braces; signatures are out of reach.
+- **Stripped builds.** Fast slots replace every body with `throw null` except the batch's own and
+  those other bytecode depends on (`inline`, inferred return type, constructors, macros). Types,
+  signatures and inlining are therefore the real ones.
+- **Full confirmation.** A stripped build never commits. What it proves, or what has identical
+  opcodes, is rebuilt in the full tree and judged again.
+- **Variants.** The bodies of one round go to different batches, so they build in parallel.
 - **Eviction.** Haxe reports type errors from many functions in one pass, so all offenders leave at
   once and the rest rebuild. Syntax errors stop at the first but fail in seconds. Errors that cannot
   be attributed are bisected.
 - **Serial lane.** `inline` methods, methods with inferred return types, and any edit outside the body.
+  Accepted only if something newly matches (a submitted body must itself) and nothing regresses.
 - **No stale images.** The output is deleted before each build. A killed compiler is an
   infrastructure error, never a candidate's fault.
 - **The harness decides.** Only the matcher's verdict commits. Reads without a submission are capped.
@@ -58,6 +67,10 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 ## Measured (2 cores, 7 GB sandbox; original = an unmodified build of this repo)
 
 - Cold build ~80 s. Failed type check ~28 s.
+- On a 24-core, 125 GB host under load: full build 86 s and 4.2 GB; stripped build with 64 bodies
+  11 s and 0.8 GB, with 3000 bodies 18 s and 1.2 GB.
+- Stripped against full over 3000 random game functions: 2296 against 2298 proven, none proven only
+  by the stripped build. Both misses were closure bodies compiling differently.
 - `haxe --wait`: 78.7 s after a one-body edit (first server build 83.8 s); output correct.
   106.7 s after three edits, output not checked. Server memory 5.7-6.2 GB, so the box was likely
   swapping. No warm mode is implemented.
@@ -68,6 +81,11 @@ build, and a `[tokens]` total every `--report-secs` (60). Token totals cover the
 ## Known gaps
 
 - `EQUIVALENT` counts as matched, as in the repo's tooling, so source and opcodes may differ.
+- `hlbc-equiv` prints an enum constructor using the first enum with that index, and type order differs
+  between builds, so a diff can show constructor names that differ for no reason. Stripped builds do
+  this more often. Verdicts are not affected.
+- A body matched only in the full tree, with opcodes differing in the stripped one, is reported to
+  the agent as unmatched.
 - `tools/diff_opcodes.py` counts identical opcode text as matched, so its totals can exceed the harness's.
 - About 1% of indexed methods do not resolve to a bytecode name and are never queued.
 - No 16-slot or 160-agent load test has been run.

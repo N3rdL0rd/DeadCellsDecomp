@@ -3,7 +3,7 @@
 
 use anyhow::{bail, Result};
 use regex::Regex;
-use std::{collections::HashMap, ops::Range, path::{Path, PathBuf}, sync::LazyLock};
+use std::{collections::{HashMap, HashSet}, ops::Range, path::{Path, PathBuf}, sync::LazyLock};
 
 #[derive(Debug, Clone)]
 pub struct Func {
@@ -111,7 +111,7 @@ fn skip_type(m: &[u8], mut i: usize) -> Option<usize> {
     }
 }
 
-struct Found { func: Func, body: Range<usize> }
+struct Found { func: Func, body: Range<usize>, strippable: bool }
 
 static PACKAGE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^\s*package\s+([\w.]+)\s*;").unwrap());
 static CLASS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\bclass\s+(\w+)").unwrap());
@@ -167,6 +167,9 @@ fn parse(file: &Path, src: &str) -> Vec<Found> {
                     exclusive: mods.contains(&"inline") || (!typed && !ctor),
                 },
                 body: i..close + 1,
+                // Inlined and macro bodies are compiled into their users, inferred return types come
+                // from the body, and constructors must keep their `super` call.
+                strippable: !ctor && typed && !mods.contains(&"inline") && !mods.contains(&"macro"),
             });
         }
     }
@@ -178,6 +181,22 @@ pub fn body_span(file: &Path, src: &str, name: &str) -> Option<Range<usize>> {
     let mut hits = parse(file, src).into_iter().filter(|f| f.func.name == name);
     let first = hits.next()?;
     hits.next().is_none().then_some(first.body)
+}
+
+/// `src` with every body that no other function's bytecode depends on replaced by `throw null`,
+/// except those named in `keep`. Line numbers are preserved, so compile errors still point at
+/// the right place. Such a tree compiles the kept functions as the full one does, only faster.
+pub fn strip(file: &Path, src: &str, keep: &HashSet<&str>) -> String {
+    let (mut out, mut last) = (String::with_capacity(src.len()), 0);
+    for f in parse(file, src) {
+        if !f.strippable || keep.contains(f.func.name.as_str()) { continue; }
+        out.push_str(&src[last..f.body.start]);
+        out.push_str("{ throw null; }");
+        out.extend(src[f.body.clone()].matches('\n'));
+        last = f.body.end;
+    }
+    out.push_str(&src[last..]);
+    out
 }
 
 /// Rejects anything that is not exactly one brace-delimited block without compile-time code.
@@ -242,6 +261,12 @@ private class Priv { function q():Void {} }
         assert_eq!(got, want.map(|(n, x)| (n.to_string(), x)));
         let span = body_span(Path::new("src/game/en/Foo.hx"), SRC, "en.Foo.c").unwrap();
         assert!(SRC[span].ends_with("return {x:1}; }"));
+    }
+    #[test]
+    fn strip_keeps_what_callers_need_and_line_numbers() {
+        let src = "class Foo {\n    function gone():Int {\n        return 1;\n    }\n    function kept():Void {\n        gone();\n    }\n    inline function i():Int { return 2; }\n    function untyped() { return 3; }\n    public function new() { super(); }\n}\n";
+        let out = strip(Path::new("src/game/Foo.hx"), src, &HashSet::from(["Foo.kept"]));
+        assert_eq!(out, src.replace("{\n        return 1;\n    }", "{ throw null; }\n\n"));
     }
     #[test]
     fn body_validation() {
