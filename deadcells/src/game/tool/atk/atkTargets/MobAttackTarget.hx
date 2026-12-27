@@ -297,48 +297,32 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
     }
 
     public function applyNetworkingPerk(atk: tool.atk.AttackData): Void {
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var60: Array<en.Mob>;
-        var parent2: en.Mob;
-        var var29: Float;
-        var var80: Float;
-        var var87: Float;
-        var var100: Float;
-        var var37: Bool;
-        var connected: Array<en.Mob>;
-        var prct: Float;
-        var atk2: tool.atk.AttackData;
-        var eCd: tool.Cooldown;
-        var var138: Float;
-        var var142: Bool;
-        var var165: Bool;
-        var parent3: en.Mob;
-        var parent4: en.Mob;
+        var self = this;
         var hero: en.Hero = pr.Game.ME.hero;
         if (hero != null && atk.isSuccess()) {
             if (this.parent.affects[87].length > 0 && !atk.hasTag(20)) {
-                inf = Data.item.byId.get("P_ShareDamage");
-                var60 = ([] : Array<en.Mob>);
+                var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_ShareDamage");
+                var var60: Array<en.Mob> = ([] : Array<en.Mob>);
                 for (var67 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                    if (var67 != this.parent) {
-                        if (var67.affects[87].length > 0) {
-                            parent2 = this.parent;
-                            if (parent2 == null) {
-                                var29 = 99999.0;
-                            } else {
-                                if (parent2 == null) {
-                                    var80 = 99999.0;
-                                } else {
-                                    var87 = var67.cx + var67.xr - (parent2.cx + parent2.xr);
-                                    var100 = var67.cy + var67.yr - 0.020833333333333332 * var67.hei - (parent2.cy + parent2.yr - 0.020833333333333332 * parent2.hei);
-                                    var80 = var87 * var87 + var100 * var100;
-                                }
-                                var29 = Math.sqrt(var80);
-                            }
-                            var37 = var29 < cast(inf.props.range, Float);
+                    var var37: Bool;
+                    if (var67 != self.parent && var67.affects[87].length > 0) {
+                        var parent2: Entity = self.parent;
+                        var var29: Float;
+                        if (parent2 == null) {
+                            var29 = 99999.0;
                         } else {
-                            var37 = false;
+                            var var80: Float;
+                            if (parent2 == null) {
+                                var80 = 99999.0;
+                            } else {
+                                var heiScale: Float = 0.020833333333333332;
+                                var var87: Float = var67.cx + var67.xr - (parent2.cx + parent2.xr);
+                                var var100: Float = var67.cy + var67.yr - heiScale * var67.hei - (parent2.cy + parent2.yr - heiScale * parent2.hei);
+                                var80 = var87 * var87 + var100 * var100;
+                            }
+                            var29 = Math.sqrt(var80);
                         }
+                        var37 = var29 < cast(inf.props.range, Float);
                     } else {
                         var37 = false;
                     }
@@ -346,31 +330,26 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                         var60.push(var67);
                     }
                 }
-                connected = var60;
+                var connected: Array<en.Mob> = var60;
                 if (connected.length > 0) {
-                    prct = Math.min(cast(inf.commonProps.scaledValueCap, Float), Const.scaleValueToTier(inf.props.prct, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float)));
+                    var prct: Float = Math.min(cast(inf.commonProps.scaledValueCap, Float), Const.scaleValueToTier(inf.props.prct, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float)));
                     for (e in connected) {
-                        atk2 = tool.atk.AttackUtils.createFromHero(hero, atk.finalDmg * prct, 1);
+                        var atk2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero, atk.finalDmg * prct, 1);
                         atk2.addTag(20);
                         atk2.addTag(14);
                         atk2.addTag(7);
                         tool.atk.AttackUtils.hit(atk2, e);
+                        var var165: Bool;
                         if (e.life > 0 && e.cd != null) {
-                            eCd = e.cd;
-                            var138 = cast(inf.props.tick, Float) * e.cd.baseFps;
-                            if (eCd.fastCheck.exists(-1916796928)) {
-                                var142 = true;
-                            } else {
-                                eCd._setF(-1916796928, var138, false);
-                                var142 = false;
-                            }
+                            var eCd: tool.Cooldown = e.cd;
+                            var var142: Bool = eCd._hasSetF(-1916796928, cast(inf.props.tick, Float) * e.cd.baseFps, false);
                             var165 = !var142;
                         } else {
                             var165 = true;
                         }
                         if (var165) {
-                            parent3 = this.parent;
-                            parent4 = this.parent;
+                            var parent3: en.Mob = this.parent;
+                            var parent4: en.Mob = this.parent;
                             this.parent._level.fx.lightningBolt((parent3.cx + parent3.xr) * 24.0, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 0.2, 3276031, 56774, null, null, null);
                         }
                     }

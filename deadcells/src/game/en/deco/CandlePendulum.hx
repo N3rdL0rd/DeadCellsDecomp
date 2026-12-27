@@ -29,60 +29,65 @@ class CandlePendulum extends en.deco.Pendulum {
             hasCandles = false;
             tname = "astronomyObject";
         }
-        var dc: HSprite;
+        var dc: HSprite = null;
         var slib2: SpriteLib = this._level.slib;
-        if (tname == null || 0 < 0 || !slib2.groups.exists(tname) || (slib2.groups.get(tname) : LibGroup).frames.length <= 0) {
+        var randOverride: Null<(Int -> Int)> = null;
+        var frame: Int = 0;
+        if (tname == null || frame < 0 || !slib2.groups.exists(tname) || (slib2.groups.get(tname) : LibGroup).frames.length <= frame) {
             throw "Unknown group " + tname;
         }
-        var var75: LibGroup = (tname == null ? slib2.currentGroup : slib2.groups.get(tname));
-        var dcFrame: Int = (null == null ? Std.random : null)(var75.frames.length);
+        var group: LibGroup = (tname == null ? slib2.currentGroup : (slib2.groups.get(tname) : LibGroup));
+        var dcFrame: Int = (randOverride == null ? Std.random : randOverride)(group.frames.length);
         var var87: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var87 = false;
-        } else {
+        if (Main.ME == null || !(Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
             var var84: String = tname + "_noblood";
-            if (var84 != null && dcFrame >= 0 && slib3.groups.exists(var84)) {
-                var get2: LibGroup;
-                get2 = slib3.groups.get(var84);
-                var87 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
-            } else {
+            if (var84 == null || dcFrame < 0 || !slib3.groups.exists(var84)) {
                 var87 = false;
+            } else {
+                var get2: LibGroup = slib3.groups.get(var84);
+                var87 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             }
+        } else {
+            var87 = false;
         }
         if (var87) {
-            var var32: Null<Int> = dcFrame;
-            if (var32 == null) {
-                var32 = 0;
+            var f1: Null<Int> = dcFrame;
+            var smoothVal1: Null<Bool> = null;
+            var dcNp1: Null<h2d.Object<Dynamic>> = null;
+            if (f1 == null) {
+                f1 = 0;
             }
-            dc = new HSprite(this._level.slib, tname + "_noblood", var32);
-            if (null != null) {
-                null.addChild(dc);
+            dc = new HSprite(this._level.slib, tname + "_noblood", f1, null);
+            if (dcNp1 != null) {
+                dcNp1.addChild(dc);
             }
             var dcPivot: SpritePivot = dc.pivot;
             dcPivot.centerFactorX = 0.0;
             dcPivot.centerFactorY = 0.0;
             dcPivot.usingFactor = true;
             dcPivot.isUndefined = false;
-            if (null != null) {
-                dc.smooth = null;
+            if (smoothVal1 != null) {
+                dc.smooth = smoothVal1;
             }
         } else {
-            var var99: Null<Int> = dcFrame;
-            if (var99 == null) {
-                var99 = 0;
+            var f2: Null<Int> = dcFrame;
+            var smoothVal2: Null<Bool> = null;
+            var dcNp2: Null<h2d.Object<Dynamic>> = null;
+            if (f2 == null) {
+                f2 = 0;
             }
-            dc = new HSprite(this._level.slib, tname, var99);
-            if (null != null) {
-                null.addChild(dc);
+            dc = new HSprite(this._level.slib, tname, f2, null);
+            if (dcNp2 != null) {
+                dcNp2.addChild(dc);
             }
             var dcPivot2: SpritePivot = dc.pivot;
             dcPivot2.centerFactorX = 0.0;
             dcPivot2.centerFactorY = 0.0;
             dcPivot2.usingFactor = true;
             dcPivot2.isUndefined = false;
-            if (null != null) {
-                dc.smooth = null;
+            if (smoothVal2 != null) {
+                dc.smooth = smoothVal2;
             }
         }
         var dcPivot3: SpritePivot = dc.pivot;
@@ -98,7 +103,7 @@ class CandlePendulum extends en.deco.Pendulum {
         if (hasCandles) {
             var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
             var var120: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var120[0] = cast { inner: 16770048, outer: 16751616, animationTextureMask: glowAnimationMask, animationSpeed: 0.5, animationIntensity: 0.5, animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
+            var120[0] = cast { inner: 16770048, outer: (cast 16751616 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (cast 0.5 : Null<Float>), animationIntensity: (cast 0.5 : Null<Float>), animationScale: new h3d.Vector(2.0 / glowAnimationMask.width, 2.0 / glowAnimationMask.height) };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var120);
             var glow: GlowKey = new GlowKey(colorsData);
             (cast dc.addShader(glow) : GlowKey);

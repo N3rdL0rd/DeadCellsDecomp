@@ -59,15 +59,15 @@ class CellShrine extends en.Interactive {
             }
         }
         this.cellIcons = ([] : Array<{ var e: HSprite; var off: Float; }>);
-        var cells2: Int = this.cells;
-        var var47: Int = (cells2 > 9 ? 9 : cells2);
-        for (i in 0...var47) {
+        for (i in 0...(this.cells > 9 ? 9 : this.cells)) {
             var var14: Null<Int>;
             var14 = 0;
             var var16: Null<Float>;
             var16 = 0.5;
             var var17: Null<Float>;
             var17 = 0.5;
+            var parent: h2d.Object<Dynamic> = null;
+            var smooth: Null<Bool> = null;
             if (var17 == null) {
                 var17 = 0.0;
             }
@@ -79,8 +79,8 @@ class CellShrine extends en.Interactive {
             }
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "cell", var14);
-            if (null != null) {
-                null.addChild(e1);
+            if (parent != null) {
+                parent.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
@@ -88,8 +88,8 @@ class CellShrine extends en.Interactive {
             e1Pivot.centerFactorY = cast(var17, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (smooth != null) {
+                e1.smooth = smooth;
             }
             this._level.scroller.addChildAt(e1, Const.DP_ROOM_MAIN);
             e1.alpha = 0.7 + Math.random() * 0.20000000000000007;
@@ -100,10 +100,7 @@ class CellShrine extends en.Interactive {
         }
         this._level.scroller.over(this.spr);
         if (this.pText != null) {
-            var pText2: Text = this.pText;
-            var langT: GetText = Lang.t;
-            var var71: Dynamic = (this.cells > 0 ? this.cells : "");
-            pText2.set_text(langT.untranslated(var71));
+            this.pText.set_text(Lang.t.untranslated(this.cells > 0 ? this.cells : ""));
         }
     }
 

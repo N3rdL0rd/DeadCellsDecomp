@@ -265,40 +265,39 @@ class NewsPanel extends Process {
             return;
         }
         this.timeFocused += 1000.0 * this.tmod / super.getDefaultFrameRate();
-        var ratio: Float = Math.cos(this.timeFocused / 500.0);
+        var ratio:Float = Math.cos(this.timeFocused / 500.0);
         ratio = 0.5 + ratio * 0.5;
-        var title2: Text = this.title;
-        var var59: Float = (16777215 >>> 16 & 255) / (cast 255);
-        var var67: Float = (16777215 >>> 8 & 255) / (cast 255);
-        var var73: Float = (16777215 & 255) / (cast 255);
-        var var81: Float = (16776960 >>> 16 & 255) / (cast 255);
-        var var89: Float = (16776960 >>> 8 & 255) / (cast 255);
-        var var95: Float = (16776960 & 255) / (cast 255);
-        var min2: Float = Math.min(1.0, Math.max(0.0, ratio));
+        var title2:Text = this.title;
+        var var59:Float = (16777215 >>> 16 & 255) / 255;
+        var var67:Float = (16777215 >>> 8 & 255) / 255;
+        var var73:Float = (16777215 & 255) / 255;
+        var var81:Float = (16776960 >>> 16 & 255) / 255;
+        var var89:Float = (16776960 >>> 8 & 255) / 255;
+        var var95:Float = (16776960 & 255) / 255;
+        var min2:Float = Math.min(1.0, Math.max(0.0, ratio));
         title2.set_textColor(Std.int((var59 + (var81 - var59) * min2) * 255.0) << 16 | Std.int((var67 + (var89 - var67) * min2) * 255.0) << 8 | Std.int((var73 + (var95 - var73) * min2) * 255.0));
         if (this.text != null) {
-            var text2: Text = this.text;
-            var var126: Float = (15658734 >>> 16 & 255) / (cast 255);
-            var var134: Float = (15658734 >>> 8 & 255) / (cast 255);
-            var var140: Float = (15658734 & 255) / (cast 255);
-            var var148: Float = (14540253 >>> 16 & 255) / (cast 255);
-            var var156: Float = (14540253 >>> 8 & 255) / (cast 255);
-            var var162: Float = (14540253 & 255) / (cast 255);
-            var min3: Float = Math.min(1.0, Math.max(0.0, ratio));
+            var text2:Text = this.text;
+            var var126:Float = (15658734 >>> 16 & 255) / 255;
+            var var134:Float = (15658734 >>> 8 & 255) / 255;
+            var var140:Float = (15658734 & 255) / 255;
+            var var148:Float = (14540253 >>> 16 & 255) / 255;
+            var var156:Float = (14540253 >>> 8 & 255) / 255;
+            var var162:Float = (14540253 & 255) / 255;
+            var min3:Float = Math.min(1.0, Math.max(0.0, ratio));
             text2.set_textColor(Std.int((var126 + (var148 - var126) * min3) * 255.0) << 16 | Std.int((var134 + (var156 - var134) * min3) * 255.0) << 8 | Std.int((var140 + (var162 - var140) * min3) * 255.0));
         }
         if (this.bmp != null) {
-            var var194: Float = (16755054 >>> 16 & 255) / (cast 255);
-            var var203: Float = (16755054 >>> 8 & 255) / (cast 255);
-            var var210: Float = (16755054 & 255) / (cast 255);
-            var var219: Float = (16777215 >>> 16 & 255) / (cast 255);
-            var var228: Float = (16777215 >>> 8 & 255) / (cast 255);
-            var var235: Float = (16777215 & 255) / (cast 255);
-            var min4: Float = Math.min(1.0, Math.max(0.0, ratio));
-            var col: Int = Std.int((var194 + (var219 - var194) * min4) * 255.0) << 16 | Std.int((var203 + (var228 - var203) * min4) * 255.0) << 8 | Std.int((var210 + (var235 - var210) * min4) * 255.0);
-            var bmp2: h2d.Bitmap = this.bmp;
-            var var39: { var alpha: Float; var color: Int; } = { color: col, alpha: 0.1 + 0.1 * ratio };
-            bmp2.adjustColor(cast { gain: var39, saturation: -0.1 - 0.1 * ratio });
+            var var194:Float = (16755054 >>> 16 & 255) / 255;
+            var var203:Float = (16755054 >>> 8 & 255) / 255;
+            var var210:Float = (16755054 & 255) / 255;
+            var var219:Float = (16777215 >>> 16 & 255) / 255;
+            var var228:Float = (16777215 >>> 8 & 255) / 255;
+            var var235:Float = (16777215 & 255) / 255;
+            var min4:Float = Math.min(1.0, Math.max(0.0, ratio));
+            var col:Int = Std.int((var194 + (var219 - var194) * min4) * 255.0) << 16 | Std.int((var203 + (var228 - var203) * min4) * 255.0) << 8 | Std.int((var210 + (var235 - var210) * min4) * 255.0);
+            var bmp2:h2d.Bitmap = this.bmp;
+            bmp2.adjustColor({ gain: { color: col, alpha: 0.1 + 0.1 * ratio }, saturation: -0.1 - 0.1 * ratio });
         }
     }
 

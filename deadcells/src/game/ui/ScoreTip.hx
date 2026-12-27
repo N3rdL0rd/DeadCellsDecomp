@@ -25,50 +25,33 @@ class ScoreTip extends Process {
         this.e = e;
         this.level = e._level;
         this.fromX = (e.cx + e.xr) * 24.0;
-        var var64: Float = (cast(isTop, Bool) ? (e.cy + e.yr) * 24.0 - e.hei : (e.cy + e.yr) * 24.0);
-        this.fromY = var64;
+        this.fromY = cast(isTop, Bool) ? (e.cy + e.yr) * 24.0 - e.hei : (e.cy + e.yr) * 24.0;
         this.isTop = cast(isTop, Bool);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.f.set_verticalAlign(h2d.FlowAlign.Middle);
-        var f2: h2d.Flow = this.f;
-        var var5: Int = Std.int(3.0 * this.get_pixelScale());
-        var5 = f2.set_verticalSpacing(var5);
+        this.f.set_verticalSpacing(Std.int(3.0 * this.get_pixelScale()));
         this.distance = 8.0 + Math.random() * 4.0;
         this.offY = 40.0;
-        this.text = new Text(this.f, true, null);
-        var text2: Text = this.text;
-        var var91: String;
-        var t: String;
-        if (cast(isTop, Bool)) {
-            var langT: GetText = Lang.t;
-            var5 = Std.int(cast 5);
-            var91 = GetText.inlineL113(langT, "Bonus +::num:: points !", { _num: var5 });
-        } else {
-            if (cast(v, Int) <= 1) {
-                var91 = GetText.inlineL113(Lang.t, "::n:: pt", { _n: v });
-            } else {
-                var91 = GetText.inlineL113(Lang.t, "::n:: pts", { _n: v });
-            }
-        }
-        text2.set_text(var91);
-        this.text.set_textColor((cast(isTop, Bool) ? 11459583 : 8770815));
+        this.text = new Text(this.f, true);
+        this.text.set_text(cast(isTop, Bool) ? GetText.inlineL113(Lang.t, "Bonus +::num:: points !", { _num: Std.int(cast 5) }) : (cast(v, Int) <= 1 ? GetText.inlineL113(Lang.t, "::n:: pt", { _n: v }) : GetText.inlineL113(Lang.t, "::n:: pts", { _n: v })));
+        this.text.set_textColor(cast(isTop, Bool) ? 11459583 : 8770815);
         if (!cast(isTop, Bool) && cast(stepExtra, Int) > 0) {
+            var t: String;
             if (stepExtra == null) {
                 t = "dailyRunBonus20";
             } else {
-                var5 = cast(stepExtra, Int);
-                t = switch (var5) {
+                t = switch (cast(stepExtra, Int)) {
                     case 1: "dailyRunBonus5";
                     case 2: "dailyRunBonus10";
                     case 3: "dailyRunBonus15";
                     case 4: "dailyRunBonus20";
                     default: "dailyRunBonus20";
-                }
+                };
             }
-            var hSprite: HSprite = new HSprite(Assets.gameElements, t);
+            var hSprite: HSprite = new HSprite(Assets.gameElements, t, 0);
             var zzParent0: h2d.Object<Dynamic> = null;
             if (zzParent0 != null) {
                 zzParent0.addChild(hSprite);
@@ -91,8 +74,7 @@ class ScoreTip extends Process {
             hs2.scaleY = pixelScale;
             this.f.addChild(this.hs);
         }
-        var cd2: Cooldown = this.cd;
-        cd2._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, false, null);
+        this.cd._setCd(8388608, (cast(isTop, Bool) ? 2.0 : 1.0) * this.cd.baseFps, false, null);
     }
 
     public override function onDispose(): Void {

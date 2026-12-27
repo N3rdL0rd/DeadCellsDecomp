@@ -107,53 +107,23 @@ class Gift extends en.Interactive {
         super.onDamage(a);
         super.colorBlink(16708028, cast 1, 0.25);
         var var22: Bool;
-        if (this._level != null) {
-            var var9: LevelMap = (this._level == null ? null : this._level.map);
-            if (var9 != null) {
-                var var32: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var36: Int;
-                var36 = this.cy + 1;
-                var var60: LevelMap;
-                var var62: Int;
-                var var63: Int;
-                if (cx2 < 0 || cx2 >= var32.wid || var36 < 0 || var36 >= var32.hei || var32.collisions[cx2 + var36 * var32.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var13: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var22 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var60 = null;
-                            } else {
-                                var60 = this._level.map;
-                            }
-                            var62 = this.cx;
-                            var63 = this.cy;
-                            var22 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                        } else {
-                            var22 = false;
-                        }
-                    }
+        if (this._level != null && (this._level == null ? null : this._level.map) != null) {
+            if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var22 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var52: LevelMap = (this._level == null ? null : this._level.map);
+                    var var54: Int = this.cx;
+                    var var55: Int = this.cy;
+                    var22 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var60 = null;
-                        } else {
-                            var60 = this._level.map;
-                        }
-                        var62 = this.cx;
-                        var63 = this.cy;
-                        var22 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                    } else {
-                        var22 = false;
-                    }
+                    var22 = false;
                 }
+            } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                var var52b: LevelMap = (this._level == null ? null : this._level.map);
+                var var54b: Int = this.cx;
+                var var55b: Int = this.cy;
+                var22 = var54b >= 0 && var54b < var52b.wid && var55b >= 0 && var55b < var52b.hei && var52b.collisions[var54b + var55b * var52b.wid] & 512 != 0;
             } else {
                 var22 = false;
             }

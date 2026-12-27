@@ -223,7 +223,7 @@ class StiltVillage extends level.LevelStruct {
             }
             tool.DLC.installMask = var4;
             var2 = false;
-            tool.DLC.installMaskCacheDirty = false;
+            tool.DLC.installMaskCacheDirty = var2;
         }
         var var36: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
         switch (var36) {
@@ -251,7 +251,10 @@ class StiltVillage extends level.LevelStruct {
             var76 = false;
         }
         if (var76) {
-            for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; }>)) {
+            var all: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; }> = cast Data.loreRoom.all;
+            var i: Int = 0;
+            while (i < all.length) {
+                var r = all[i++];
                 if (r.room == "StilltStaphy") {
                     this.addLoreRoom(r, null);
                 }

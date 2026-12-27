@@ -117,106 +117,75 @@ class AdeleScythe extends tool.Cooldown.Weapon {
 }
 
     public override function onExecute(): Bool {
-        var var84: Float;
-        var var88: Float;
-        var var90: Int;
-        var pf: Platform;
-        var var95: Float;
-        var delayer2: Delayer;
-        var var106: String;
-        var var36: (Void -> Void);
-        var var107: Float;
-        var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var delayer3: Delayer;
-        var checkAreahit2: ((Entity, Int) -> Void);
-        var cycle2: Int;
-        var var131: String;
-        var var132: (Void -> Void);
-        var var133: Float;
-        var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        super.onExecute();
-        super.playReleaseSfx(null, null, false, null, null);
-        var cycle: Int = super.get_cycle();
-        switch (cycle) {
-            case 0:
-                this.owner._level.viewport.bumpDir(this.owner.dir, 1.3);
-            case 1:
-                this.owner._level.viewport.shakeS(0.3, 0.3, 0.2);
-            case 2:
-                this.owner._level.viewport.shakeS(0.65, 0.65, 0.2);
-            case 3:
-                this.owner._level.viewport.shakeS(0.4, 0.4, 0.2);
-        }
-        var owner2: en.Hero = this.owner;
-        var var70: Float = (super.isLastCycle() ? 0.25 : 0.15) * this.owner.dir;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            var var74: Int = (var70 > 0.0 ? 1 : -1);
-            var var82: Float = 0.5 + (owner2.dx + owner2.bdx + (var70 < 0.0 ? -var70 : var70)) * 5.0;
-            if (owner2.get_pf() == null) {
-                var84 = 0.0;
-            } else {
-                var88 = owner2.cx + owner2.xr;
-                if (var74 == -1) {
-                    var90 = owner2.get_pf().left;
-                } else {
-                    pf = owner2.get_pf();
-                    var90 = pf.left + pf.wid - 1 + 1;
-                }
-                var95 = var88 - var90;
-                var84 = (var95 < 0.0 ? -var95 : var95);
-            }
-            if (var82 < var84) {
-                (cast owner2 : Entity).bump(var70, 0.0, true);
-            }
-        }
-        this.owner.tryToPlayAtkSound();
-        var anyHit: Bool = false;
-        if (super.get_cycle() == 3) {
-            var var105: Int = cast(super.get_curSkillInf().props.count, Int) + 1;
-            for (i in 1...var105) {
-                delayer2 = this.delayer;
-                var106 = "scythe_atk_Shake" + i;
-                var36 = () -> this.owner._level.viewport.shakeS(0.4, 0.4, 0.2);
-                var107 = i;
-                curSkillInf = super.get_curSkillInf();
-                props2 = curSkillInf.props;
-                delayer2.addF(var106, var36, var107 * cast(curSkillInf.props.tick, Float));
-            }
-        }
-        var owner3: en.Hero = this.owner;
-        if (owner3._team == null) {
-            e = null;
-        } else {
-            var var114: tool.Team = owner3._team;
-            e = var114.opponentsIterator.reset(var114);
-        }
-        while (e.hasNext()) {
-            e1 = e.next();
-            if (super.get_cycle() == 3) {
-                var var125: Int = cast(super.get_curSkillInf().props.count, Int) + 1;
-                for (i in 1...var125) {
-                    delayer3 = this.delayer;
-                    checkAreahit2 = this.checkAreahit;
-                    cycle2 = super.get_cycle();
-                    var131 = "scythe_atk" + i;
-                    var132 = () -> checkAreahit2(e1, cycle2);
-                    var133 = i;
-                    curSkillInf2 = super.get_curSkillInf();
-                    props3 = curSkillInf2.props;
-                    delayer3.addF(var131, var132, var133 * cast(curSkillInf2.props.tick, Float));
-                }
-            }
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
-                anyHit = true;
-            }
-        }
-        return anyHit;
+    var chk: (Entity, Int) -> Void;
+    var anyHit: Bool = false;
+    super.onExecute();
+    super.playReleaseSfx(null, null, false, null, null);
+    switch (super.get_cycle()) {
+        case 0:
+            this.owner._level.viewport.bumpDir(this.owner.dir, 1.3);
+        case 1:
+            this.owner._level.viewport.shakeS(0.3, 0.3, 0.2);
+        case 2:
+            this.owner._level.viewport.shakeS(0.65, 0.65, 0.2);
+        case 3:
+            this.owner._level.viewport.shakeS(0.4, 0.4, 0.2);
     }
+    var owner2: en.Hero = this.owner;
+    var var70: Float = (super.isLastCycle() ? 0.25 : 0.15) * this.owner.dir;
+    if (owner2.life > 0 && !owner2.destroyed) {
+        var var74: Int = (var70 > 0.0 ? 1 : -1);
+        var var82: Float = 0.5 + (owner2.dx + owner2.bdx + (var70 < 0.0 ? -var70 : var70)) * 5.0;
+        var var84: Float;
+        if (owner2.get_pf() == null) {
+            var84 = 0.0;
+        } else {
+            var var88: Float = owner2.cx + owner2.xr;
+            var var90: Int;
+            if (var74 == -1) {
+                var90 = owner2.get_pf().left;
+            } else {
+                var pf: Platform = owner2.get_pf();
+                var90 = pf.left + pf.wid - 1 + 1;
+            }
+            var var95: Float = var88 - var90;
+            var84 = (var95 < 0.0 ? -var95 : var95);
+        }
+        if (var82 < var84) {
+            (cast owner2 : Entity).bump(var70, 0.0, true);
+        }
+    }
+    this.owner.tryToPlayAtkSound();
+    if (super.get_cycle() == 3) {
+        for (i in 1...cast(super.get_curSkillInf().props.count, Int) + 1) {
+            this.delayer.addF("scythe_atk_Shake" + i, () -> this.owner._level.viewport.shakeS(0.4, 0.4, 0.2), i * cast(super.get_curSkillInf().props.tick, Float));
+        }
+    }
+    var owner3: en.Hero = this.owner;
+    var e: tool.Team.TeamIterator;
+    if (owner3._team == null) {
+        e = null;
+    } else {
+        var t: tool.Team = owner3._team;
+        e = t.opponentsIterator.reset(t);
+    }
+    while (e.hasNext()) {
+        var e1: Entity = e.next();
+        if (super.get_cycle() == 3) {
+            for (i in 1...cast(super.get_curSkillInf().props.count, Int) + 1) {
+                var d: Delayer = this.delayer;
+                chk = this.checkAreahit;
+                var cyc: Int = super.get_cycle();
+                d.addF("scythe_atk" + i, () -> chk(e1, cyc), i * cast(super.get_curSkillInf().props.tick, Float));
+            }
+        }
+        if (super.canHit(e1, null)) {
+            this.hitFromWeapon(e1);
+            anyHit = true;
+        }
+    }
+    return anyHit;
+}
 
     public function onOwnerAttackDealt(atk: tool.atk.AttackData, target: Entity): Void {
         if ((atk.sourceWeapon == this || atk.sourceItem == this.item) && Std.is(target, en.Mob) && !Std.is(target, en.mob.Boss) && target.life <= 0 && !atk.hasTag(14)) {

@@ -326,11 +326,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var34 = new h2d.col.IPoint();
-            if (!eyeSocketSpr3.pivot.isUndefined && !eyeSocketSpr3.pivot.usingFactor) {
+            if (eyeSocketSpr3.pivot.isUsingCoord()) {
                 var34.x = -Std.int(eyeSocketSpr3.pivot.coordX + realX2);
                 var34.y = -Std.int(eyeSocketSpr3.pivot.coordY + realY2);
             } else {
-                if (!eyeSocketSpr3.pivot.isUndefined && eyeSocketSpr3.pivot.usingFactor) {
+                if (eyeSocketSpr3.pivot.isUsingFactor()) {
                     var34.x = -Std.int(realWid2 * eyeSocketSpr3.pivot.centerFactorX + realX2);
                     var34.y = -Std.int(realHei2 * eyeSocketSpr3.pivot.centerFactorY + realY2);
                 }
@@ -339,11 +339,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rawTileWidth: Float = eyeSocketSpr3.rawTile.width;
             var rawTileHeight: Float = eyeSocketSpr3.rawTile.height;
             var34 = new h2d.col.IPoint();
-            if (!eyeSocketSpr3.pivot.isUndefined && !eyeSocketSpr3.pivot.usingFactor) {
+            if (eyeSocketSpr3.pivot.isUsingCoord()) {
                 var34.x = -Std.int(eyeSocketSpr3.pivot.coordX);
                 var34.y = -Std.int(eyeSocketSpr3.pivot.coordY);
             } else {
-                if (!eyeSocketSpr3.pivot.isUndefined && eyeSocketSpr3.pivot.usingFactor) {
+                if (eyeSocketSpr3.pivot.isUsingFactor()) {
                     var34.x = -Std.int(rawTileWidth * eyeSocketSpr3.pivot.centerFactorX);
                     var34.y = -Std.int(rawTileHeight * eyeSocketSpr3.pivot.centerFactorY);
                 }
@@ -388,11 +388,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var200 = new h2d.col.IPoint();
-            if (!backSpr3.pivot.isUndefined && !backSpr3.pivot.usingFactor) {
+            if (backSpr3.pivot.isUsingCoord()) {
                 var200.x = -Std.int(backSpr3.pivot.coordX + realX3);
                 var200.y = -Std.int(backSpr3.pivot.coordY + realY3);
             } else {
-                if (!backSpr3.pivot.isUndefined && backSpr3.pivot.usingFactor) {
+                if (backSpr3.pivot.isUsingFactor()) {
                     var200.x = -Std.int(realWid3 * backSpr3.pivot.centerFactorX + realX3);
                     var200.y = -Std.int(realHei3 * backSpr3.pivot.centerFactorY + realY3);
                 }
@@ -401,11 +401,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rawTileWidth2: Float = backSpr3.rawTile.width;
             var rawTileHeight2: Float = backSpr3.rawTile.height;
             var200 = new h2d.col.IPoint();
-            if (!backSpr3.pivot.isUndefined && !backSpr3.pivot.usingFactor) {
+            if (backSpr3.pivot.isUsingCoord()) {
                 var200.x = -Std.int(backSpr3.pivot.coordX);
                 var200.y = -Std.int(backSpr3.pivot.coordY);
             } else {
-                if (!backSpr3.pivot.isUndefined && backSpr3.pivot.usingFactor) {
+                if (backSpr3.pivot.isUsingFactor()) {
                     var200.x = -Std.int(rawTileWidth2 * backSpr3.pivot.centerFactorX);
                     var200.y = -Std.int(rawTileHeight2 * backSpr3.pivot.centerFactorY);
                 }
@@ -453,11 +453,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var317 = new h2d.col.IPoint();
-            if (!frontSpr3.pivot.isUndefined && !frontSpr3.pivot.usingFactor) {
+            if (frontSpr3.pivot.isUsingCoord()) {
                 var317.x = -Std.int(frontSpr3.pivot.coordX + realX4);
                 var317.y = -Std.int(frontSpr3.pivot.coordY + realY4);
             } else {
-                if (!frontSpr3.pivot.isUndefined && frontSpr3.pivot.usingFactor) {
+                if (frontSpr3.pivot.isUsingFactor()) {
                     var317.x = -Std.int(realWid4 * frontSpr3.pivot.centerFactorX + realX4);
                     var317.y = -Std.int(realHei4 * frontSpr3.pivot.centerFactorY + realY4);
                 }
@@ -466,11 +466,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rawTileWidth3: Float = frontSpr3.rawTile.width;
             var rawTileHeight3: Float = frontSpr3.rawTile.height;
             var317 = new h2d.col.IPoint();
-            if (!frontSpr3.pivot.isUndefined && !frontSpr3.pivot.usingFactor) {
+            if (frontSpr3.pivot.isUsingCoord()) {
                 var317.x = -Std.int(frontSpr3.pivot.coordX);
                 var317.y = -Std.int(frontSpr3.pivot.coordY);
             } else {
-                if (!frontSpr3.pivot.isUndefined && frontSpr3.pivot.usingFactor) {
+                if (frontSpr3.pivot.isUsingFactor()) {
                     var317.x = -Std.int(rawTileWidth3 * frontSpr3.pivot.centerFactorX);
                     var317.y = -Std.int(rawTileHeight3 * frontSpr3.pivot.centerFactorY);
                 }
@@ -507,11 +507,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
             var421 = new h2d.col.IPoint();
-            if (!mouthSpr2.pivot.isUndefined && !mouthSpr2.pivot.usingFactor) {
+            if (mouthSpr2.pivot.isUsingCoord()) {
                 var421.x = -Std.int(mouthSpr2.pivot.coordX + realX5);
                 var421.y = -Std.int(mouthSpr2.pivot.coordY + realY5);
             } else {
-                if (!mouthSpr2.pivot.isUndefined && mouthSpr2.pivot.usingFactor) {
+                if (mouthSpr2.pivot.isUsingFactor()) {
                     var421.x = -Std.int(realWid5 * mouthSpr2.pivot.centerFactorX + realX5);
                     var421.y = -Std.int(realHei5 * mouthSpr2.pivot.centerFactorY + realY5);
                 }
@@ -520,11 +520,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var rawTileWidth4: Float = mouthSpr2.rawTile.width;
             var rawTileHeight4: Float = mouthSpr2.rawTile.height;
             var421 = new h2d.col.IPoint();
-            if (!mouthSpr2.pivot.isUndefined && !mouthSpr2.pivot.usingFactor) {
+            if (mouthSpr2.pivot.isUsingCoord()) {
                 var421.x = -Std.int(mouthSpr2.pivot.coordX);
                 var421.y = -Std.int(mouthSpr2.pivot.coordY);
             } else {
-                if (!mouthSpr2.pivot.isUndefined && mouthSpr2.pivot.usingFactor) {
+                if (mouthSpr2.pivot.isUsingFactor()) {
                     var421.x = -Std.int(rawTileWidth4 * mouthSpr2.pivot.centerFactorX);
                     var421.y = -Std.int(rawTileHeight4 * mouthSpr2.pivot.centerFactorY);
                 }
@@ -4249,76 +4249,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.ignoreInterrupt = true;
         atk.canUse = () -> !this.moveBlocked();
         atk.dynOnChargeStart = () -> {
-        var var51: Float;
-        var var68: en.mob.boss.MamaTick;
-        var var69: pr.Level;
-        var fx2: Fx;
-        var var73: Float;
-        var var74: en.mob.boss.MamaTick;
-        var lastWaterY2: Float;
-        var var77: en.mob.boss.MamaTick;
-        var var78: pr.Level;
-        var fx3: Fx;
-        var var83: Float;
-        var var84: en.mob.boss.MamaTick;
-        var lastWaterY3: Float;
-        var var87: en.mob.boss.MamaTick;
-        var var88: pr.Level;
-        var fx4: Fx;
-        var var93: Float;
-        var var94: en.mob.boss.MamaTick;
-        var lastWaterY4: Float;
-        var var97: en.mob.boss.MamaTick;
-        var var98: pr.Level;
-        var var29: Bool = this.hasOldSkill("change position") && this.getOldSkill("change position").coolDownF > 0.0;
-        var var30: en.mob.boss.MamaTick = this;
-        var var31: Float = (var29 ? this.changePosInf.charge : this.changeSideInf.charge);
-        var30.submerge(var31);
-        this._level.viewport.shakeS(0.0, 1.5, this.changeSideInf.charge);
-        if (this.hasOldSkill("change position")) {
-            var coolDownF2: Float = this.getOldSkill("change position").coolDownF;
-            if (coolDownF2 > 0.0) {
+            this.submerge(this.hasOldSkill("change position") && this.getOldSkill("change position").coolDownF > 0.0 ? this.changePosInf.charge : this.changeSideInf.charge);
+            this._level.viewport.shakeS(0.0, 1.5, this.changeSideInf.charge);
+            if (this.hasOldSkill("change position") && this.getOldSkill("change position").coolDownF > 0.0) {
                 return;
             }
-        }
-        var dir2: Int = this.dir;
-        if (dir2 == 1) {
-            var51 = this.cx - 3.5;
-        } else {
-            var51 = this.cx + 4.5;
-        }
-        var x: Float = var51 * 24.0;
-        this._level.fx.waterHeavyHit(x, this.lastWaterY, false);
-        this._level.fx.landDirt(x, this.lastWaterY);
-        for (i in 1...9) {
-            var68 = this;
-            var69 = var68._level;
-            fx2 = var68._level.fx;
-            var73 = x + i * 24;
-            var74 = this;
-            lastWaterY2 = var74.lastWaterY;
-            fx2.waterHeavyHit(var73, var74.lastWaterY, false);
-            var77 = this;
-            var78 = var77._level;
-            fx3 = var77._level.fx;
-            var83 = x - i * 24;
-            var84 = this;
-            lastWaterY3 = var84.lastWaterY;
-            fx3.waterHeavyHit(var83, var84.lastWaterY, false);
-            var87 = this;
-            var88 = var87._level;
-            fx4 = var87._level.fx;
-            var93 = x + i * 24;
-            var94 = this;
-            lastWaterY4 = var94.lastWaterY;
-            fx4.landDirt(var93, var94.lastWaterY);
-            var97 = this;
-            var98 = var97._level;
-            var97._level.fx.landDirt(x - i * 24, this.lastWaterY);
-        }
-        atk.playChargeSfx(null, null);
-        return;
-    };
+            var x: Float = (this.dir == 1 ? this.cx - 3.5 : this.cx + 4.5) * 24.0;
+            this._level.fx.waterHeavyHit(x, this.lastWaterY, false);
+            this._level.fx.landDirt(x, this.lastWaterY);
+            for (i in 1...9) {
+                this._level.fx.waterHeavyHit(x + i * 24, this.lastWaterY, false);
+                this._level.fx.waterHeavyHit(x - i * 24, this.lastWaterY, false);
+                this._level.fx.landDirt(x + i * 24, this.lastWaterY);
+                this._level.fx.landDirt(x - i * 24, this.lastWaterY);
+            }
+            atk.playChargeSfx(null, null);
+        };
         atk.dynOnChargeComplete = function(): Void { this.goToSide(); };
     }
 
@@ -5858,24 +5804,39 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return false;
     };
-        atk.dynOnChargeStart = function(): Void { __anon_29743(__ClosureCtx_15015.Ctx(delays, atk, this)); };
+        atk.dynOnChargeStart = function(): Void {
+        var furyArmsLength: Int = this.furyArms.length;
+        for (i in 0...furyArmsLength) {
+            this.delayer.addS("furyFx", () -> atk.playChargeSfx(null, null), delays[i]);
+        }
+    };
         atk.dynOnCharging = (this_) -> {
         if (!this.cd._hasSetF(1822425088, 0.2 * this.cd.baseFps, false)) {
-            var furyArmsLength: Int = this.furyArms.length;
-            for (i in 0...furyArmsLength) {
+            for (i in 0...this.furyArms.length) {
                 this.delayer.addS("furyFx", () -> this._level.fx.waterHeavyHit(this.furyArms[i].rx, this.lastWaterY), delays[i]);
             }
         }
         return;
     };
         atk.dynOnAnnounce = () -> {
-        var furyArmsLength: Int = this.furyArms.length;
-        for (i in 0...furyArmsLength) {
+        for (i in 0...this.furyArms.length) {
             this.delayer.addS("furyFx", () -> this._level.fx.attackAnnounceFree(this.furyArms[i].rx, this.lastWaterY, null), delays[i]);
         }
         return;
     };
-        atk.dynOnChargeComplete = function(): Void { __anon_29749(__ClosureCtx_15019.Ctx(duration, delays, this)); };
+        atk.dynOnChargeComplete = function(): Void {
+        this.furryDone = true;
+        this.delayer.addS(null, function() {
+        this.cd._unsetK(169869312);
+        this.cd._setF(1065353216, cast(this.impaleInf.props.effectCD, Float) * this.cd.baseFps, false);
+        if (this.bossRushModifiers.furiesOnEveryPhase && this.bossLevel % 2 == 1) {
+            this.furryDone = false;
+        }
+    }, duration);
+        for (i in 0...this.furyArms.length) {
+            this.delayer.addS(null, () -> this.impale(this.furyArms[i], this.furyArms[i].rx), delays[i]);
+        }
+    };
         atk.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("furyFx"); };
         return atk;
     }

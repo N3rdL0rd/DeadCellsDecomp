@@ -27,28 +27,10 @@ class SmashCinem extends KeyframesCinematic {
     public var funnySfx: Array<hxd.res.Sound>;
 
     public function new(hasKingSkin: Bool, endCb: (Void -> Void)) {
-        this.funnySfx = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        var var97: hl.NativeArray<String> = new hl.NativeArray<String>(9);
-        var97[0] = Lang.t.get("Incapable de régler un conflit pacifiquement...", null);
-        var97[1] = Lang.t.get("J’espère que tout le monde est dans les crédits ici.", null);
-        var97[2] = Lang.t.get("J’ai tellement crunché pour en arriver là !", null);
-        var97[3] = Lang.t.get("Je n’avais jamais remarqué à quel point le carrelage était froid.", null);
-        var97[4] = Lang.t.get("Oh mon dieu ! Ils ont tué le collecteur !", null);
-        var97[5] = Lang.t.get("La princesse est dans un autre château.", null);
-        var97[6] = Lang.t.get("Plus besoin de dentiste !", null);
-        var97[7] = Lang.t.get("Git gu...", null);
-        var97[8] = Lang.t.get("Si je n’étais pas là, vous seriez vous ?", null);
-        this.funnyTexts = cast hl.types.ArrayObj.alloc(var97);
-        var var152: hl.NativeArray<String> = new hl.NativeArray<String>(3);
-        var152[0] = Lang.t.get("Vous ne pouvez me vaincre !", null);
-        var152[1] = Lang.t.get("J’ai rien senti !", null);
-        var152[2] = Lang.t.get("Sans la potion vous ne valez rien !", null);
-        this.texts = cast hl.types.ArrayObj.alloc(var152);
-        var var174: hl.NativeArray<String> = new hl.NativeArray<String>(3);
-        var174[0] = Lang.t.get("Outch !", null);
-        var174[1] = Lang.t.get("Aïe !", null);
-        var174[2] = Lang.t.get("Urgh !", null);
-        this.painTexts = cast hl.types.ArrayObj.alloc(var174);
+        this.funnySfx = [(cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound) : hxd.res.Sound)];
+        this.funnyTexts = [Lang.t.get("Incapable de régler un conflit pacifiquement...", null), Lang.t.get("J’espère que tout le monde est dans les crédits ici.", null), Lang.t.get("J’ai tellement crunché pour en arriver là !", null), Lang.t.get("Je n’avais jamais remarqué à quel point le carrelage était froid.", null), Lang.t.get("Oh mon dieu ! Ils ont tué le collecteur !", null), Lang.t.get("La princesse est dans un autre château.", null), Lang.t.get("Plus besoin de dentiste !", null), Lang.t.get("Git gu...", null), Lang.t.get("Si je n’étais pas là, vous seriez vous ?", null)];
+        this.texts = [Lang.t.get("Vous ne pouvez me vaincre !", null), Lang.t.get("J’ai rien senti !", null), Lang.t.get("Sans la potion vous ne valez rien !", null)];
+        this.painTexts = [Lang.t.get("Outch !", null), Lang.t.get("Aïe !", null), Lang.t.get("Urgh !", null)];
         if (hasKingSkin) {
             super("cinematics/collecteur_end_king/", ["collectorEndKing"]);
         } else {
@@ -141,63 +123,23 @@ class SmashCinem extends KeyframesCinematic {
     }
 
     public override function onResize(): Void {
-        var var50: Int;
-        var var57: Int;
-        var var65: Int;
-        var var70: Int;
-        var var93: Int;
-        var var111: Int;
         super.onResize();
         if (this.startMask != null) {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
-            var startMask2: h2d.Graphics = this.startMask;
-            var var9: Int = Process.CUSTOM_STAGE_WIDTH;
-            if (var9 > 0) {
-                var9 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var9 = hxd.Window.getInstance().get_width();
-            }
-            var var13: Float = var9;
-            var9 = Process.CUSTOM_STAGE_HEIGHT;
-            if (var9 > 0) {
-                var9 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var9 = hxd.Window.getInstance().get_height();
-            }
-            startMask2.drawRect(0.0, 0.0, var13, var9);
+            this.startMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.startMask.endFill();
         }
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(16777215, 1.0);
-            var endMask2: h2d.Graphics = this.endMask;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var50 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var50 = hxd.Window.getInstance().get_width();
-            }
-            var var52: Float = var50;
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var57 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var57 = hxd.Window.getInstance().get_height();
-            }
-            endMask2.drawRect(0.0, 0.0, var52, var57);
+            this.endMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.endMask.endFill();
         }
         if (this.cs != null) {
             var csRoot: h2d.Layers = this.cs.root;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var65 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var65 = hxd.Window.getInstance().get_width();
-            }
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var70 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var70 = hxd.Window.getInstance().get_height();
-            }
+            var var65 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            var var70 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
             csRoot.posChanged = true;
             csRoot.x = var65 * 0.2;
@@ -207,24 +149,12 @@ class SmashCinem extends KeyframesCinematic {
         if (this.clb != null) {
             this.clb.reflow();
             var clb2: ControlLabel = this.clb;
-            if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                var93 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var93 = hxd.Window.getInstance().get_width();
-            }
-            var var106: Float = Std.int(var93 * 0.95) - this.clb.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
-            if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                var111 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var111 = hxd.Window.getInstance().get_height();
-            }
-            var var114: Float = var111 * 0.95;
-            var var118: Int = Std.int(var114) - this.clb.get_outerHeight();
-            var var28: Int = Std.int(this.get_pixelScale() * 5.0);
+            var var106: Float = Std.int(cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int) * 0.95) - this.clb.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
+            var var118: Float = Std.int(cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int) * 0.95) - this.clb.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
             clb2.posChanged = true;
             clb2.x = var106;
             clb2.posChanged = true;
-            clb2.y = var118 - var28;
+            clb2.y = var118;
         }
     }
 

@@ -15,126 +15,93 @@ class RedTeleportation extends GameCinematic {
         if (arrival == null) {
             throw "Target teleporter not found";
         }
-        var var47: Int;
         if (hero.cy != teleport.cy) {
-            var teleportCx: Int = teleport.cx;
-            if (hero == null) {
-                var47 = teleport.dir;
-            } else {
-                var47 = ((hero.cx + hero.xr) * 24.0 < (teleport.cx + teleport.xr) * 24.0 ? -1 : 1);
-            }
-            hero.setPosCase(teleportCx + var47, teleport.cy, null, null);
+            hero.setPosCase(teleport.cx + (hero == null ? teleport.dir : ((teleport.cx + teleport.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), teleport.cy, null, null);
         }
         var c: Int = 10079013;
         var tDir: Int = (teleport.cx < t.cx ? 1 : -1);
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-        this.heroWalkUntil(hero, (teleport.cx + teleport.xr) * 24.0 + 15 * -tDir, tDir, () -> this.cm.signal(null));
-    
+            this.heroWalkUntil(hero, (teleport.cx + teleport.xr) * 24.0 + 15 * -tDir, tDir, () -> this.cm.signal(null));
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
+            pr.Game.ME.curLevel.viewport.stopTracking();
+        }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp1 = pr.Game.ME.curLevel.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-    }, 0, null);
+            var audioTmp1 = pr.Game.ME.curLevel.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("secretPortal", null, null);
-    }, 0, null);
+            hero.spr.get_anim().play("secretPortal", null, null);
+        }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 750, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var teleportCd: tool.Cooldown = teleport.cd;
-        teleportCd._setF(641728512, teleport.cd.baseFps, false);
-    }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776);
-    }, 0, null);
+            teleport.cd._setF(641728512, teleport.cd.baseFps, false);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
-    }, 0, null);
+            pr.Game.ME.curLevel.fx.electricPillar((teleport.cx + teleport.xr) * 24.0, (teleport.cy + teleport.yr) * 24.0, 24.0, 60.0, 2071776);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(c, 0.35, 0.04, 0.1, 0.15000000000000002, null);
-    }, 0, null);
+            pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.spr.get_anim().suspend();
-    }, 0, null);
+            pr.Game.ME.curLevel.fx.customMask(c, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+        }, 0, null);
         this.cm.__add(function(): Void {
-
-    
+            hero.spr.get_anim().suspend();
+        }, 0, null);
+        this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(() -> {
-        var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-        var var20: Float = hero.cx + hero.xr;
-        var var33: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-        var var39: Float = (t.cx + 0.5) * 24.0;
-        var var44: Int = (t.cy + 1) * 24;
-        var var47: Float = hero.hei * 0.5;
-        curLevelFx.entityTeleport(var20 * 24.0, var33, var39, var44 - var47, c);
-        return;
-    }, 0, null);
+            pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.setPosCase(t.cx + tDir, t.cy, null, null);
-    }, 0, null);
+            hero.setPosCase(t.cx + tDir, t.cy, null, null);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.onTeleportation();
-    }, 0, null);
-        this.cm.__add(() -> {
-        var var6: Int = (tDir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != var6) {
-            hero.onDirChange(var6);
-        }
-        hero.dir = var6;
-        return;
-    }, 0, null);
+            hero.onTeleportation();
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
-    }, 0, null);
+            var nd: Int = (tDir >= 0 ? 1 : -1);
+            if (hero.onDirChange != null && hero.dir != nd) {
+                hero.onDirChange(nd);
+            }
+            hero.dir = nd;
+        }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var arrivalCd: tool.Cooldown = arrival.cd;
-        arrivalCd._setF(641728512, arrival.cd.baseFps, false);
-    }, 0, null);
+            hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+        }, 0, null);
         this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776);
-    }, 0, null);
+            pr.Game.ME.curLevel.viewport.track(hero, null);
+        }, 0, null);
         this.cm.__add(function(): Void {
-
-    
+            arrival.cd._setF(641728512, arrival.cd.baseFps, false);
+        }, 0, null);
+        this.cm.__add(function(): Void {
+            pr.Game.ME.curLevel.fx.electricPillar((arrival.cx + arrival.xr) * 24.0, (arrival.cy + arrival.yr) * 24.0, 24.0, 60.0, 2071776);
+        }, 0, null);
+        this.cm.__add(function(): Void {
         }, 450, null);
         this.cm.__add(function(): Void {
-        hero.spr.get_anim().unsuspend();
-    }, 0, null);
+            hero.spr.get_anim().unsuspend();
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
+            hero.spr.get_anim().stopWithStateAnims();
+        }, 0, null);
         this.cm.__add(function(): Void {
-        hero.disableRepellingForS(1.0, true);
-    }, 0, null);
+            hero.disableRepellingForS(1.0, true);
+        }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+            this.destroyed = true;
+        }, 0, null);
     }
 
 

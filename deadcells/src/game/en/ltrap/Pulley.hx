@@ -420,24 +420,20 @@ class Pulley extends en.LevelTrap {
         this.gearRight = hSprite2;
         var room: Room = this._level.map.getRoomAt(this.cx, this.cy);
         var markersOfType: Array<Marker> = this._level.map.getRoomAt(this.cx, this.cy).getMarkersOfType("BgWall");
-        var var39: Int = markersOfType.length;
         var markerBgWall: Marker = markersOfType[0];
         var var45: Bool;
         if (room != null && markerBgWall != null) {
             var cx2: Int = this.cx;
-            var39 = this.cy;
+            var var39: Int = this.cy;
             var45 = cx2 >= room.x + markerBgWall.cx && cx2 < room.x + markerBgWall.cx + markerBgWall.width && var39 >= room.y + markerBgWall.cy && var39 < room.y + markerBgWall.cy + markerBgWall.height;
         } else {
             var45 = false;
         }
         if (var45) {
             if (this.directionPlacement < 0) {
-                var var134: Null<Int>;
-                var134 = 0;
-                var var136: Null<Float>;
-                var136 = 0.5;
-                var var49: Null<Float>;
-                var49 = 0.5;
+                var var134: Null<Int> = 0;
+                var var136: Null<Float> = 0.5;
+                var var49: Null<Float> = 0.5;
                 if (var49 == null) {
                     var49 = 0.0;
                 }
@@ -447,13 +443,11 @@ class Pulley extends en.LevelTrap {
                 if (var134 == null) {
                     var134 = 0;
                 }
-                var hSprite3: HSprite;
-                hSprite3 = new HSprite(Assets.gameElements, "pulleyInteriorLeft", var134);
+                var hSprite3: HSprite = new HSprite(Assets.gameElements, "pulleyInteriorLeft", var134);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite3);
                 }
-                var pivot4: SpritePivot;
-                pivot4 = hSprite3.pivot;
+                var pivot4: SpritePivot = hSprite3.pivot;
                 pivot4.centerFactorX = cast(var136, Float);
                 pivot4.centerFactorY = cast(var49, Float);
                 pivot4.usingFactor = true;
@@ -463,12 +457,9 @@ class Pulley extends en.LevelTrap {
                 }
                 this.wood = hSprite3;
             } else {
-                var var151: Null<Int>;
-                var151 = 0;
-                var var153: Null<Float>;
-                var153 = 0.5;
-                var var155: Null<Float>;
-                var155 = 0.5;
+                var var151: Null<Int> = 0;
+                var var153: Null<Float> = 0.5;
+                var var155: Null<Float> = 0.5;
                 if (var155 == null) {
                     var155 = 0.0;
                 }
@@ -478,13 +469,11 @@ class Pulley extends en.LevelTrap {
                 if (var151 == null) {
                     var151 = 0;
                 }
-                var hSprite4: HSprite;
-                hSprite4 = new HSprite(Assets.gameElements, "pulleyInteriorRight", var151);
+                var hSprite4: HSprite = new HSprite(Assets.gameElements, "pulleyInteriorRight", var151);
                 if (__dcNp != null) {
                     __dcNp.addChild(hSprite4);
                 }
-                var pivot5: SpritePivot;
-                pivot5 = hSprite4.pivot;
+                var pivot5: SpritePivot = hSprite4.pivot;
                 pivot5.centerFactorX = cast(var153, Float);
                 pivot5.centerFactorY = cast(var155, Float);
                 pivot5.usingFactor = true;
@@ -511,8 +500,7 @@ class Pulley extends en.LevelTrap {
                 }
             }
             if (!foundWeight) {
-                var suspendedWeight2: en.SuspendedWeight;
-                suspendedWeight2 = new en.SuspendedWeight(this._level, this.cx, this.cy, null);
+                var suspendedWeight2: en.SuspendedWeight = new en.SuspendedWeight(this._level, this.cx, this.cy, null);
                 suspendedWeight2.init();
                 this.ball = suspendedWeight2;
                 this.ballId = this.ball.__uid;

@@ -2704,11 +2704,11 @@ class CarnivorousPlant extends en.LevelTrap {
                 var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var23 = new h2d.col.IPoint();
-                if (!frontSprite2.pivot.isUndefined && !frontSprite2.pivot.usingFactor) {
+                if (frontSprite2.pivot.isUsingCoord()) {
                     var23.x = -Std.int(frontSprite2.pivot.coordX + realX2);
                     var23.y = -Std.int(frontSprite2.pivot.coordY + realY2);
                 } else {
-                    if (!frontSprite2.pivot.isUndefined && frontSprite2.pivot.usingFactor) {
+                    if (frontSprite2.pivot.isUsingFactor()) {
                         var23.x = -Std.int(realWid2 * frontSprite2.pivot.centerFactorX + realX2);
                         var23.y = -Std.int(realHei2 * frontSprite2.pivot.centerFactorY + realY2);
                     }
@@ -2719,11 +2719,11 @@ class CarnivorousPlant extends en.LevelTrap {
                 var rawTileHeight: Float;
                 rawTileHeight = frontSprite2.rawTile.height;
                 var23 = new h2d.col.IPoint();
-                if (!frontSprite2.pivot.isUndefined && !frontSprite2.pivot.usingFactor) {
+                if (frontSprite2.pivot.isUsingCoord()) {
                     var23.x = -Std.int(frontSprite2.pivot.coordX);
                     var23.y = -Std.int(frontSprite2.pivot.coordY);
                 } else {
-                    if (!frontSprite2.pivot.isUndefined && frontSprite2.pivot.usingFactor) {
+                    if (frontSprite2.pivot.isUsingFactor()) {
                         var23.x = -Std.int(rawTileWidth * frontSprite2.pivot.centerFactorX);
                         var23.y = -Std.int(rawTileHeight * frontSprite2.pivot.centerFactorY);
                     }
@@ -2749,11 +2749,11 @@ class CarnivorousPlant extends en.LevelTrap {
                 var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var157 = new h2d.col.IPoint();
-                if (!backSprite2.pivot.isUndefined && !backSprite2.pivot.usingFactor) {
+                if (backSprite2.pivot.isUsingCoord()) {
                     var157.x = -Std.int(backSprite2.pivot.coordX + realX3);
                     var157.y = -Std.int(backSprite2.pivot.coordY + realY3);
                 } else {
-                    if (!backSprite2.pivot.isUndefined && backSprite2.pivot.usingFactor) {
+                    if (backSprite2.pivot.isUsingFactor()) {
                         var157.x = -Std.int(realWid3 * backSprite2.pivot.centerFactorX + realX3);
                         var157.y = -Std.int(realHei3 * backSprite2.pivot.centerFactorY + realY3);
                     }
@@ -2764,11 +2764,11 @@ class CarnivorousPlant extends en.LevelTrap {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = backSprite2.rawTile.height;
                 var157 = new h2d.col.IPoint();
-                if (!backSprite2.pivot.isUndefined && !backSprite2.pivot.usingFactor) {
+                if (backSprite2.pivot.isUsingCoord()) {
                     var157.x = -Std.int(backSprite2.pivot.coordX);
                     var157.y = -Std.int(backSprite2.pivot.coordY);
                 } else {
-                    if (!backSprite2.pivot.isUndefined && backSprite2.pivot.usingFactor) {
+                    if (backSprite2.pivot.isUsingFactor()) {
                         var157.x = -Std.int(rawTileWidth2 * backSprite2.pivot.centerFactorX);
                         var157.y = -Std.int(rawTileHeight2 * backSprite2.pivot.centerFactorY);
                     }
@@ -2816,11 +2816,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var realHei6: Float;
                     realHei6 = frameData6.realHei;
                     var501 = new h2d.col.IPoint();
-                    if (!frontSprite8.pivot.isUndefined && !frontSprite8.pivot.usingFactor) {
+                    if (frontSprite8.pivot.isUsingCoord()) {
                         var501.x = -Std.int(frontSprite8.pivot.coordX + realX6);
                         var501.y = -Std.int(frontSprite8.pivot.coordY + realY6);
                     } else {
-                        if (!frontSprite8.pivot.isUndefined && frontSprite8.pivot.usingFactor) {
+                        if (frontSprite8.pivot.isUsingFactor()) {
                             var501.x = -Std.int(realWid6 * frontSprite8.pivot.centerFactorX + realX6);
                             var501.y = -Std.int(realHei6 * frontSprite8.pivot.centerFactorY + realY6);
                         }
@@ -2831,11 +2831,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var rawTileHeight5: Float;
                     rawTileHeight5 = frontSprite8.rawTile.height;
                     var501 = new h2d.col.IPoint();
-                    if (!frontSprite8.pivot.isUndefined && !frontSprite8.pivot.usingFactor) {
+                    if (frontSprite8.pivot.isUsingCoord()) {
                         var501.x = -Std.int(frontSprite8.pivot.coordX);
                         var501.y = -Std.int(frontSprite8.pivot.coordY);
                     } else {
-                        if (!frontSprite8.pivot.isUndefined && frontSprite8.pivot.usingFactor) {
+                        if (frontSprite8.pivot.isUsingFactor()) {
                             var501.x = -Std.int(rawTileWidth5 * frontSprite8.pivot.centerFactorX);
                             var501.y = -Std.int(rawTileHeight5 * frontSprite8.pivot.centerFactorY);
                         }
@@ -2862,11 +2862,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var realHei7: Float;
                     realHei7 = frameData7.realHei;
                     var595 = new h2d.col.IPoint();
-                    if (!backSprite8.pivot.isUndefined && !backSprite8.pivot.usingFactor) {
+                    if (backSprite8.pivot.isUsingCoord()) {
                         var595.x = -Std.int(backSprite8.pivot.coordX + realX7);
                         var595.y = -Std.int(backSprite8.pivot.coordY + realY7);
                     } else {
-                        if (!backSprite8.pivot.isUndefined && backSprite8.pivot.usingFactor) {
+                        if (backSprite8.pivot.isUsingFactor()) {
                             var595.x = -Std.int(realWid7 * backSprite8.pivot.centerFactorX + realX7);
                             var595.y = -Std.int(realHei7 * backSprite8.pivot.centerFactorY + realY7);
                         }
@@ -2877,11 +2877,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var rawTileHeight6: Float;
                     rawTileHeight6 = backSprite8.rawTile.height;
                     var595 = new h2d.col.IPoint();
-                    if (!backSprite8.pivot.isUndefined && !backSprite8.pivot.usingFactor) {
+                    if (backSprite8.pivot.isUsingCoord()) {
                         var595.x = -Std.int(backSprite8.pivot.coordX);
                         var595.y = -Std.int(backSprite8.pivot.coordY);
                     } else {
-                        if (!backSprite8.pivot.isUndefined && backSprite8.pivot.usingFactor) {
+                        if (backSprite8.pivot.isUsingFactor()) {
                             var595.x = -Std.int(rawTileWidth6 * backSprite8.pivot.centerFactorX);
                             var595.y = -Std.int(rawTileHeight6 * backSprite8.pivot.centerFactorY);
                         }
@@ -2937,11 +2937,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var realHei4: Float;
                     realHei4 = frameData4.realHei;
                     var289 = new h2d.col.IPoint();
-                    if (!frontSprite5.pivot.isUndefined && !frontSprite5.pivot.usingFactor) {
+                    if (frontSprite5.pivot.isUsingCoord()) {
                         var289.x = -Std.int(frontSprite5.pivot.coordX + realX4);
                         var289.y = -Std.int(frontSprite5.pivot.coordY + realY4);
                     } else {
-                        if (!frontSprite5.pivot.isUndefined && frontSprite5.pivot.usingFactor) {
+                        if (frontSprite5.pivot.isUsingFactor()) {
                             var289.x = -Std.int(realWid4 * frontSprite5.pivot.centerFactorX + realX4);
                             var289.y = -Std.int(realHei4 * frontSprite5.pivot.centerFactorY + realY4);
                         }
@@ -2952,11 +2952,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var rawTileHeight3: Float;
                     rawTileHeight3 = frontSprite5.rawTile.height;
                     var289 = new h2d.col.IPoint();
-                    if (!frontSprite5.pivot.isUndefined && !frontSprite5.pivot.usingFactor) {
+                    if (frontSprite5.pivot.isUsingCoord()) {
                         var289.x = -Std.int(frontSprite5.pivot.coordX);
                         var289.y = -Std.int(frontSprite5.pivot.coordY);
                     } else {
-                        if (!frontSprite5.pivot.isUndefined && frontSprite5.pivot.usingFactor) {
+                        if (frontSprite5.pivot.isUsingFactor()) {
                             var289.x = -Std.int(rawTileWidth3 * frontSprite5.pivot.centerFactorX);
                             var289.y = -Std.int(rawTileHeight3 * frontSprite5.pivot.centerFactorY);
                         }
@@ -2983,11 +2983,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var realHei5: Float;
                     realHei5 = frameData5.realHei;
                     var383 = new h2d.col.IPoint();
-                    if (!backSprite5.pivot.isUndefined && !backSprite5.pivot.usingFactor) {
+                    if (backSprite5.pivot.isUsingCoord()) {
                         var383.x = -Std.int(backSprite5.pivot.coordX + realX5);
                         var383.y = -Std.int(backSprite5.pivot.coordY + realY5);
                     } else {
-                        if (!backSprite5.pivot.isUndefined && backSprite5.pivot.usingFactor) {
+                        if (backSprite5.pivot.isUsingFactor()) {
                             var383.x = -Std.int(realWid5 * backSprite5.pivot.centerFactorX + realX5);
                             var383.y = -Std.int(realHei5 * backSprite5.pivot.centerFactorY + realY5);
                         }
@@ -2998,11 +2998,11 @@ class CarnivorousPlant extends en.LevelTrap {
                     var rawTileHeight4: Float;
                     rawTileHeight4 = backSprite5.rawTile.height;
                     var383 = new h2d.col.IPoint();
-                    if (!backSprite5.pivot.isUndefined && !backSprite5.pivot.usingFactor) {
+                    if (backSprite5.pivot.isUsingCoord()) {
                         var383.x = -Std.int(backSprite5.pivot.coordX);
                         var383.y = -Std.int(backSprite5.pivot.coordY);
                     } else {
-                        if (!backSprite5.pivot.isUndefined && backSprite5.pivot.usingFactor) {
+                        if (backSprite5.pivot.isUsingFactor()) {
                             var383.x = -Std.int(rawTileWidth4 * backSprite5.pivot.centerFactorX);
                             var383.y = -Std.int(rawTileHeight4 * backSprite5.pivot.centerFactorY);
                         }

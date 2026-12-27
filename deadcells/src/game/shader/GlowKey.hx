@@ -182,7 +182,7 @@ class GlowKey extends hxsl.Shader {
                 var78 = z4;
             }
         }
-        var var197: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { key: var39, inner: var162, outer: -16777216 ^ (var186 | Std.int(var78 * 255.0 + 0.499)), power: this.power__[index].x };
+        var var197: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = { key: var39, inner: var162, outer: -16777216 ^ (var186 | Std.int(var78 * 255.0 + 0.499)), power: this.power__[index].x };
         if (this.animationParams__[index].w > 0.0) {
             var197.animationTextureMask = this.animationMap__;
             var197.animationSpeed = this.animationParams__[index].z;
@@ -435,24 +435,17 @@ class GlowKey extends hxsl.Shader {
         glowData.inner = -16777216 | glowDataInner;
         var glowDataOuter: Int = cast(glowData.outer, Int);
         glowData.outer = -16777216 | glowDataOuter;
-        var glowDataKey2: Int = cast(glowData.key, Int);
-        var colorKeys__2: Array<h3d.Vector> = cast this.colorKeys__;
-        var vector: h3d.Vector = new h3d.Vector((glowDataKey2 >> 16 & 255) * 0.00392156862745098, (glowDataKey2 >> 8 & 255) * 0.00392156862745098, (glowDataKey2 & 255) * 0.00392156862745098, (glowDataKey2 >>> 24) * 0.00392156862745098);
-        colorKeys__2[i] = vector;
-        var glowDataInner2: Int = glowData.inner;
-        var innerColors__2: Array<h3d.Vector> = cast this.innerColors__;
-        var vector2: h3d.Vector = new h3d.Vector((glowDataInner2 >> 16 & 255) * 0.00392156862745098, (glowDataInner2 >> 8 & 255) * 0.00392156862745098, (glowDataInner2 & 255) * 0.00392156862745098, (glowDataInner2 >>> 24) * 0.00392156862745098);
-        innerColors__2[i] = vector2;
-        var glowDataOuter2: Int = cast(glowData.outer, Int);
-        var outerColors__2: Array<h3d.Vector> = cast this.outerColors__;
-        var vector3: h3d.Vector = new h3d.Vector((glowDataOuter2 >> 16 & 255) * 0.00392156862745098, (glowDataOuter2 >> 8 & 255) * 0.00392156862745098, (glowDataOuter2 & 255) * 0.00392156862745098, (glowDataOuter2 >>> 24) * 0.00392156862745098);
-        outerColors__2[i] = vector3;
-        var power__2: Array<h3d.Vector> = cast this.power__;
-        var vector4: h3d.Vector = new h3d.Vector(glowData.power);
-        power__2[i] = vector4;
-        var animationParams__2: Array<h3d.Vector> = cast this.animationParams__;
-        var vector5: h3d.Vector = new h3d.Vector(cast 0, cast 0, cast 0, cast 0);
-        animationParams__2[i] = vector5;
+        var keyColor: Int = cast(glowData.key, Int);
+        var keyScale: Float = 0.00392156862745098;
+        this.colorKeys__[i] = new h3d.Vector((keyColor >> 16 & 255) * keyScale, (keyColor >> 8 & 255) * keyScale, (keyColor & 255) * keyScale, (keyColor >>> 24) * keyScale);
+        var innerColor: Int = glowData.inner;
+        var innerScale: Float = 0.00392156862745098;
+        this.innerColors__[i] = new h3d.Vector((innerColor >> 16 & 255) * innerScale, (innerColor >> 8 & 255) * innerScale, (innerColor & 255) * innerScale, (innerColor >>> 24) * innerScale);
+        var outerColor: Int = cast(glowData.outer, Int);
+        var outerScale: Float = 0.00392156862745098;
+        this.outerColors__[i] = new h3d.Vector((outerColor >> 16 & 255) * outerScale, (outerColor >> 8 & 255) * outerScale, (outerColor & 255) * outerScale, (outerColor >>> 24) * outerScale);
+        this.power__[i] = new h3d.Vector(glowData.power);
+        this.animationParams__[i] = new h3d.Vector(0, 0, 0, 0);
         if (glowData != null && glowData.animationTextureMask != null) {
             this.constModified = true;
             this.animated__ = true;

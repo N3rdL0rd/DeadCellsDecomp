@@ -21,39 +21,26 @@ class BufferedFileOutput implements tool.log.ILogOutput {
     }
 
     public function initLogFile(): Void {
-        var var33: String;
-        var var51: Int;
+        var self = this;
         this.logFile = '${this.logPrefix}-${DateTools.format(Date.now(), "%y-%m-%d")}.log';
         try {
-            var exists2: Bool = sys.FileSystem.exists(this.logDir);
-            if (!exists2) {
+            if (!sys.FileSystem.exists(this.logDir)) {
                 sys.FileSystem.createDirectory(this.logDir);
             }
-            var var8: Array<String> = ([] : Array<String>);
-            var var30: Int = 0;
-            var readDirectory2: Array<String> = sys.FileSystem.readDirectory(this.logDir);
-            while (true) {
-                if (var30 >= readDirectory2.length) {
-                    break;
+            var files: Array<String> = ([] : Array<String>);
+            for (fileName in sys.FileSystem.readDirectory(this.logDir)) {
+                if (!(self.logPrefix.length != 0 && fileName.substr(0, self.logPrefix.length) != self.logPrefix || fileName.substr(-4, null) != ".log")) {
+                    files.push(fileName);
                 }
-                var33 = readDirectory2[var30];
-                var30++;
-                if (this.logPrefix.length != 0 && var33.substr(0, this.logPrefix.length) != this.logPrefix || var33.substr(-4, null) != ".log") {
-                    continue;
-                }
-                var8.push(var33);
-                continue;
             }
-            var formerLogs: Array<String> = var8;
+            var formerLogs: Array<String> = files;
             if (formerLogs.length > 9) {
-                var51 = var8.length - 9;
-                for (i in 0...var51) {
+                for (i in 0...formerLogs.length - 9) {
                     sys.FileSystem.deleteFile(this.logDir + formerLogs[i]);
-                    continue;
                 }
             }
-        } catch (var6:Dynamic) {
-            tool.TraceUtils.traceWithException(var6, "Could not init log file" /* pos: tool/log/BufferedFileOutput.hx:48 */);
+        } catch (var6: Dynamic) {
+            tool.TraceUtils.traceWithException(var6, "Could not init log file");
         }
     }
 

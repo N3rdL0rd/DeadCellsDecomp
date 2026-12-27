@@ -345,16 +345,6 @@ class Bullet extends Entity {
     }
 
     public function shootFromWeapon(w: tool.Cooldown.Weapon, useAmmo: Bool = true, xOff: Float = 0.0, yOff: Float = 0.0): Void {
-        var var26: Bool;
-        var kind2: tool.InventItemKind;
-        var var24: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var32: Bool;
-        var wItem2: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
-        var var127: Bool;
         var ang: Float = Math.atan2(this.dy, this.dx);
         var var42: Float = w.get_shootX() + Math.cos(ang) * 15.0 + xOff;
         var var47: Float = w.get_shootY() + Math.sin(ang) * 15.0 + yOff;
@@ -365,12 +355,15 @@ class Bullet extends Entity {
         if (w.item.hasAffix("PoisonBullet")) {
             super.addReceivedAffix("PoisonBullet");
         }
+        var var127: Bool;
         if (useAmmo) {
             var wItem: tool.InventItem = w.item;
+            var var26: Bool;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var26 = false;
             } else {
-                kind2 = wItem.kind;
+                var kind2: tool.InventItemKind = wItem.kind;
+                var var24: String;
                 switch (kind2) {
                     case Weapon(enumParam132):
                         var24 = enumParam132;
@@ -401,10 +394,12 @@ class Bullet extends Entity {
                 }
                 var26 = var24 != null;
             }
+            var var32: Bool;
             if (var26) {
                 if (wItem._itemData == null) {
-                    dataItem = Data.item;
-                    kind3 = wItem.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var kind3: tool.InventItemKind = wItem.kind;
+                    var var24: String;
                     switch (kind3) {
                         case Weapon(enumParam144):
                             var24 = enumParam144;
@@ -441,10 +436,11 @@ class Bullet extends Entity {
             }
             if (!var32 && !w.item.hasTag("ForceAmmoDrop")) {
                 if (this._level.game.data.cgData != null && this._level.game.data.cgData.unlimitedAmmo) {
-                    wItem2 = w.item;
+                    var wItem2: tool.InventItem = w.item;
                     if (wItem2._itemData == null) {
-                        dataItem2 = Data.item;
-                        kind4 = wItem2.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var kind4: tool.InventItemKind = wItem2.kind;
+                        var var24: String;
                         switch (kind4) {
                             case Weapon(enumParam156):
                                 var24 = enumParam156;
@@ -842,6 +838,8 @@ class Bullet extends Entity {
         var var5: Null<Int> = this.spr.frame;
         var var7: Null<Float> = 0.5;
         var var8: Null<Float> = 0.5;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
         if (var8 == null) {
             var8 = 0.0;
         }
@@ -852,16 +850,16 @@ class Bullet extends Entity {
             var5 = 0;
         }
         var hSprite: HSprite = new HSprite(this.spr.lib, this.spr.groupName, var5);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp != null) {
+            __dcNp.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var7, Float);
         pivot2.centerFactorY = cast(var8, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs != null) {
+            hSprite.smooth = __dcNs;
         }
         var s: HSprite = hSprite;
         this._level.scroller.addChildAt(s, Const.DP_FOREGROUND);
@@ -874,59 +872,51 @@ class Bullet extends Entity {
         s.posChanged = true;
         s.scaleY = this.spr.scaleY;
         var var85: Float = 0.8 + Math.random() * 0.09999999999999998;
-        var sPivot: SpritePivot = s.pivot;
-        sPivot.centerFactorX = var85;
-        sPivot.centerFactorY = 0.5;
-        sPivot.usingFactor = true;
-        sPivot.isUndefined = false;
+        pivot2 = s.pivot;
+        pivot2.centerFactorX = var85;
+        pivot2.centerFactorY = 0.5;
+        pivot2.usingFactor = true;
+        pivot2.isUndefined = false;
         var sColor: h3d.Vector = s.color;
         var sprColor: h3d.Vector = this.spr.color;
         var w2: Float = sprColor.w;
         var var31: Float;
         if (w2 < 0.0) {
             var31 = 0.0;
+        } else if (w2 > 1.0) {
+            var31 = 1.0;
         } else {
-            if (w2 > 1.0) {
-                var31 = 1.0;
-            } else {
-                var31 = w2;
-            }
+            var31 = w2;
         }
         var var97: Int = Std.int(var31 * 255.0 + 0.499) << 24;
         var x2: Float = sprColor.x;
         var var36: Float;
         if (x2 < 0.0) {
             var36 = 0.0;
+        } else if (x2 > 1.0) {
+            var36 = 1.0;
         } else {
-            if (x2 > 1.0) {
-                var36 = 1.0;
-            } else {
-                var36 = x2;
-            }
+            var36 = x2;
         }
         var var103: Int = var97 | Std.int(var36 * 255.0 + 0.499) << 16;
         var y2: Float = sprColor.y;
         var var42: Float;
         if (y2 < 0.0) {
             var42 = 0.0;
+        } else if (y2 > 1.0) {
+            var42 = 1.0;
         } else {
-            if (y2 > 1.0) {
-                var42 = 1.0;
-            } else {
-                var42 = y2;
-            }
+            var42 = y2;
         }
         var var110: Int = var103 | Std.int(var42 * 255.0 + 0.499) << 8;
         var z2: Float = sprColor.z;
         var var47: Float;
         if (z2 < 0.0) {
             var47 = 0.0;
+        } else if (z2 > 1.0) {
+            var47 = 1.0;
         } else {
-            if (z2 > 1.0) {
-                var47 = 1.0;
-            } else {
-                var47 = z2;
-            }
+            var47 = z2;
         }
         var var116: Int = var110 | Std.int(var47 * 255.0 + 0.499);
         sColor.x = (var116 >> 16 & 255) / 255.0;
@@ -963,38 +953,34 @@ class Bullet extends Entity {
             return;
         }
         var oscOffset: Float = Math.random() * 6.28;
-        var oscPow: Array<Float> = [0.5 + Math.random() * 0.5];
-        var t: Array<Float> = [60.0 * (0.2 + Math.random() * 0.2)];
-        this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
-    __arg0.destroyed = true;
-}
-var var20: Float = Math.cos(t[0] * 0.3 + oscOffset);
-var var23: Float = baseAng;
-var var12: Float = oscPow[0];
-s.posChanged = true;
-s.rotation = var23 + var20 * 0.6 * var12;
-var var34: Array<Float> = t;
-var var40: Float = var34[0];
-var var13: en.Bullet = this;
-var34[0] = var40 - var13.get_tmod();
-var var43: Array<Float> = oscPow;
-var var49: Float = var43[0];
-var tmod: Float = this.get_tmod();
-var43[0] = var49 * Math.pow(0.92, tmod);
-var var58: Float = t[0];
-if (var58 <= 0.0) {
-    var var63: HSprite = s;
-    var63.alpha -= 0.03;
-    var alpha2: Float = s.alpha;
-    if (alpha2 <= 0.0) {
-        __arg0.destroyed = true;
-    }
-}
-}, function(_arg: Process) {
-        if (s != null && s.parent != null) {
-            s.parent.removeChild(s);
-        }
-    }, null);
+        var bytes1: hl.Bytes = new hl.Bytes(8);
+        var oscVal: Float = 0.5 + Math.random() * 0.5;
+        bytes1.setF64(0 << 3, oscVal);
+        var oscPow: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes1, 1);
+        var bytes2: hl.Bytes = new hl.Bytes(8);
+        var tVal: Float = 60.0 * (0.2 + Math.random() * 0.2);
+        bytes2.setF64(0 << 3, tVal);
+        var t: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes2, 1);
+        this._level.game.createChildProcess(function(__arg0: Process) {
+            if (s.destroyed) {
+                __arg0.destroyed = true;
+            }
+            var rot: Float = baseAng + Math.cos(t[0] * 0.3 + oscOffset) * 0.6 * oscPow[0];
+            s.posChanged = true;
+            s.rotation = rot;
+            t[0] -= this.get_tmod();
+            oscPow[0] *= Math.pow(0.92, this.get_tmod());
+            if (t[0] <= 0.0) {
+                s.alpha -= 0.03;
+                if (s.alpha <= 0.0) {
+                    __arg0.destroyed = true;
+                }
+            }
+        }, function(_arg: Process) {
+            if (s != null && s.parent != null) {
+                s.parent.removeChild(s);
+            }
+        }, null);
     }
 
     public function createFakeBulletSprite(): HSprite {
@@ -1162,37 +1148,9 @@ if (var109 <= 0.0) {
 
     public function playHitSound(): Void {
         if (this.hitSound != null) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var hitSound2: hxd.res.Sound = this.hitSound;
-            var var6: Float;
-            if (this.spr != null) {
-                var6 = this.spr.x;
-            } else {
-                var6 = (this.cx + this.xr) * 24.0;
-            }
-            var var24: Float;
-            if (this.spr != null) {
-                var24 = this.spr.y;
-            } else {
-                var24 = (this.cy + this.yr) * 24.0;
-            }
-            lAudio2.playEventAt(hitSound2, var6, var24, null, null, null);
+            this._level.lAudio.playEventAt(this.hitSound, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
         } else {
-            var lAudio3: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            var var35: Float;
-            if (this.spr != null) {
-                var35 = this.spr.x;
-            } else {
-                var35 = (this.cx + this.xr) * 24.0;
-            }
-            var var43: Float;
-            if (this.spr != null) {
-                var43 = this.spr.y;
-            } else {
-                var43 = (this.cy + this.yr) * 24.0;
-            }
-            lAudio3.playEventAt(loadCache2, var35, var43, null, null, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
         }
     }
 

@@ -118,59 +118,58 @@ class S_Cat extends en.pet.PetMob {
             super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader2.loadCache("atlas/Cat0_n.png", hxd.res.Image) : hxd.res.Image)));
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
-        var var7: Float;
-        if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
-            if (get2 == null) {
-                var7 = 0.0;
-            } else {
-                var7 = get2.frames;
+            if (this.cd.fastCheck.exists(73400320)) {
+                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+                return (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps >= 0.1;
             }
-        } else {
             return false;
-        }
-        return var7 / this.cd.baseFps >= 0.1;
-    });
+        });
         this.spr.get_anim().registerStateAnim("AtkSpecialLoop", 5, 1.5, () -> this.cd.fastCheck.exists(1203765248));
         this.spr.get_anim().registerStateAnim("FallLocked", 3, 1.5, function(): Bool {
-        var var4: LevelMap;
-        var var26: LevelMap;
-        var cx2: Int;
-        var var28: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var52: LevelMap;
-        var var54: Int;
-        var var55: Int;
-        var var70: Bool;
-        if (this.attached) {
-            var arg0Parent: Entity = this.parent;
-            if (arg0Parent._level != null) {
-                if (arg0Parent._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = arg0Parent._level.map;
-                }
-                if (var4 != null) {
+            var var4: LevelMap;
+            var var26: LevelMap;
+            var yr2: Float;
+            var var9: LevelMap;
+            var groundYr: Float;
+            var var19: Bool;
+            var var52: LevelMap;
+            var var70: Bool;
+            if (this.attached) {
+                var arg0Parent: Entity = this.parent;
+                if (arg0Parent._level != null) {
                     if (arg0Parent._level == null) {
-                        var26 = null;
+                        var4 = null;
                     } else {
-                        var26 = arg0Parent._level.map;
+                        var4 = arg0Parent._level.map;
                     }
-                    cx2 = arg0Parent.cx;
-                    var28 = arg0Parent.cy + 1;
-                    if (var26.hasColl(cx2, var28)) {
-                        yr2 = arg0Parent.yr;
+                    if (var4 != null) {
                         if (arg0Parent._level == null) {
-                            var9 = null;
+                            var26 = null;
                         } else {
-                            var9 = arg0Parent._level.map;
+                            var26 = arg0Parent._level.map;
                         }
-                        groundYr = var9.getGroundYr(arg0Parent.cx, arg0Parent.cy, arg0Parent.xr, arg0Parent.yr);
-                        if (yr2 >= groundYr && arg0Parent.dy == 0.0) {
-                            var19 = true;
+                        if (var26.hasColl(arg0Parent.cx, arg0Parent.cy + 1)) {
+                            yr2 = arg0Parent.yr;
+                            if (arg0Parent._level == null) {
+                                var9 = null;
+                            } else {
+                                var9 = arg0Parent._level.map;
+                            }
+                            groundYr = var9.getGroundYr(arg0Parent.cx, arg0Parent.cy, arg0Parent.xr, arg0Parent.yr);
+                            if (yr2 >= groundYr && arg0Parent.dy == 0.0) {
+                                var19 = true;
+                            } else {
+                                if (!arg0Parent.ignoreSlopes && Math.abs(arg0Parent.dy) < 0.1) {
+                                    if (arg0Parent._level == null) {
+                                        var52 = null;
+                                    } else {
+                                        var52 = arg0Parent._level.map;
+                                    }
+                                    var19 = arg0Parent.cx >= 0 && arg0Parent.cx < var52.wid && arg0Parent.cy >= 0 && arg0Parent.cy < var52.hei && var52.collisions[arg0Parent.cx + arg0Parent.cy * var52.wid] & 512 != 0;
+                                } else {
+                                    var19 = false;
+                                }
+                            }
                         } else {
                             if (!arg0Parent.ignoreSlopes && Math.abs(arg0Parent.dy) < 0.1) {
                                 if (arg0Parent._level == null) {
@@ -178,39 +177,23 @@ class S_Cat extends en.pet.PetMob {
                                 } else {
                                     var52 = arg0Parent._level.map;
                                 }
-                                var54 = arg0Parent.cx;
-                                var55 = arg0Parent.cy;
-                                var19 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
+                                var19 = arg0Parent.cx >= 0 && arg0Parent.cx < var52.wid && arg0Parent.cy >= 0 && arg0Parent.cy < var52.hei && var52.collisions[arg0Parent.cx + arg0Parent.cy * var52.wid] & 512 != 0;
                             } else {
                                 var19 = false;
                             }
                         }
                     } else {
-                        if (!arg0Parent.ignoreSlopes && Math.abs(arg0Parent.dy) < 0.1) {
-                            if (arg0Parent._level == null) {
-                                var52 = null;
-                            } else {
-                                var52 = arg0Parent._level.map;
-                            }
-                            var54 = arg0Parent.cx;
-                            var55 = arg0Parent.cy;
-                            var19 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
+                        var19 = false;
                     }
                 } else {
                     var19 = false;
                 }
+                var70 = !var19;
             } else {
-                var19 = false;
+                var70 = false;
             }
-            var70 = !var19;
-        } else {
-            var70 = false;
-        }
-        return var70 && this.parent.dy > 0.0;
-    });
+            return var70 && this.parent.dy > 0.0;
+        });
         this.spr.get_anim().registerStateAnim("run", 1, 1.1, () -> this.isWalking() && this.getMoveSpeedMul() > this.baseMoveSpeedMul);
         this.spr.get_anim().registerStateAnim("trot", 1, 1.1, () -> this.isWalking());
         this.spr.get_anim().registerStateAnim("Idle", 1, 1.1, () -> this.attached);

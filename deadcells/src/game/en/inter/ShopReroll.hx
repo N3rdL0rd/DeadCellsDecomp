@@ -651,11 +651,13 @@ class ShopReroll extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var icon2: h2d.Bitmap = this.icon;
-        icon2.posChanged = true;
-        icon2.x = (this.cx + this.xr) * 24.0;
-        icon2.posChanged = true;
-        icon2.y = (this.cy + this.yr) * 24.0 - 55.0;
+        {
+            var icon2: h2d.Bitmap = this.icon;
+            icon2.posChanged = true;
+            icon2.x = (this.cx + this.xr) * 24.0;
+            icon2.posChanged = true;
+            icon2.y = (this.cy + this.yr) * 24.0 - 55.0;
+        }
         this.icon.set_visible(this.visible);
         if (this.visible && Std.int(cast 0) > 0 && !this.permanentLT.visible) {
             this.permanentLT.show();
@@ -666,8 +668,7 @@ class ShopReroll extends en.Interactive {
         }
         if (!this.cd._hasSetF(624951296, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
-            var var84: Int = (this._level.game.data.money >= Std.int(cast 0) ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
-            pText2.set_textColor(var84);
+            pText2.set_textColor(Std.int(cast 0) <= this._level.game.data.money ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
         }
     }
 

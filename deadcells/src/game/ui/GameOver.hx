@@ -113,35 +113,31 @@ class GameOver extends Process {
     public override function onResize(): Void {
         super.onResize();
         this.f.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
-        var topLine2: HSprite = this.topLine;
-        var pixelScale: Float = this.get_pixelScale();
-        topLine2.posChanged = true;
-        topLine2.scaleX = pixelScale;
-        topLine2.posChanged = true;
-        topLine2.scaleY = pixelScale;
+        var s: HSprite = this.topLine;
+        var p: Float = this.get_pixelScale();
+        s.posChanged = true;
+        s.scaleX = p;
+        s.posChanged = true;
+        s.scaleY = p;
         this.mainText.onResize();
         var var29: Int = Std.int(this.get_pixelScale() * 10.0);
         this.f.getProperties(this.mainText).paddingTop = -var29;
         if (this.cellText != null) {
             this.cellText.onResize();
         }
-        var botLine2: HSprite = this.botLine;
-        var pixelScale2: Float = this.get_pixelScale();
-        botLine2.posChanged = true;
-        botLine2.scaleX = pixelScale2;
-        botLine2.posChanged = true;
-        botLine2.scaleY = pixelScale2;
-        var botLine3: HSprite = this.botLine;
-        botLine3.posChanged = true;
-        botLine3.scaleY *= -1.0;
-        var f3: h2d.Flow = this.f;
-        var f2: h2d.Flow = this.f;
-        var var45: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        f3.set_minWidth(f2.set_maxWidth(var45));
+        s = this.botLine;
+        p = this.get_pixelScale();
+        s.posChanged = true;
+        s.scaleX = p;
+        s.posChanged = true;
+        s.scaleY = p;
+        s = this.botLine;
+        s.posChanged = true;
+        s.scaleY *= -1.0;
+        this.f.set_minWidth(this.f.set_maxWidth((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width() : Int)));
         this.f.reflow();
         var f4: h2d.Flow = this.f;
-        var var54: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var var63: Float = var54 * 0.25 - this.f.get_outerHeight() * 0.5;
+        var var63: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
         f4.posChanged = true;
         f4.y = var63;
     }

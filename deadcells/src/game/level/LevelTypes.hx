@@ -649,76 +649,37 @@ class Mob implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var25: Int = input2.get(__ctx.inPos++);
-        if (var25 == 128) {
-            var25 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cx = var25;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var36: Int = input3.get(__ctx.inPos++);
-        if (var36 == 128) {
-            var36 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cy = var36;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var var47: Int = input4.get(__ctx.inPos++);
-        if (var47 == 128) {
-            var47 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        var var15: Int = __ctx.input.get(__ctx.inPos++);
+        if (var15 == 128) { var15 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.cx = var15;
+        var var26: Int = __ctx.input.get(__ctx.inPos++);
+        if (var26 == 128) { var26 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.cy = var26;
+        var var37: Int = __ctx.input.get(__ctx.inPos++);
+        if (var37 == 128) { var37 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c37: Int = var37 - 1;
         var v0: String;
-        if (var47 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var47 - 1, null);
-            __ctx.inPos += var47 - 1;
-        }
+        if (var37 == 0) { v0 = null; } else { v0 = __ctx.input.getString(__ctx.inPos, c37, null); __ctx.inPos += c37; }
         this.kind = v0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var get2: Int = input5.get(__ctx.inPos++);
+        var get2: Int = __ctx.input.get(__ctx.inPos++);
         if (get2 == 0) {
             this.dir = null;
         } else {
-            var input6: haxe.io.Bytes = __ctx.input;
-            var var70: Int = input6.get(__ctx.inPos++);
-            if (var70 == 128) {
-                var70 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
+            var var70: Int = __ctx.input.get(__ctx.inPos++);
+            if (var70 == 128) { var70 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
             this.dir = var70;
         }
-        var input7: haxe.io.Bytes = __ctx.input;
-        var var83: Int = input7.get(__ctx.inPos++);
-        if (var83 == 128) {
-            var83 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        var var83: Int = __ctx.input.get(__ctx.inPos++);
+        if (var83 == 128) { var83 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
         this.dmgTier = var83;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var var95: Int = input8.get(__ctx.inPos++);
-        if (var95 == 128) {
-            var95 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        var var95: Int = __ctx.input.get(__ctx.inPos++);
+        if (var95 == 128) { var95 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
         this.lifeTier = var95;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var inPos9: Int = __ctx.inPos++;
-        this.elite = input9.get(inPos9) != 0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var inPos10: Int = __ctx.inPos++;
-        this.disableEliteSkill = input10.get(inPos10) != 0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var inPos11: Int = __ctx.inPos++;
-        this.boss = input11.get(inPos11) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var var127: Int = input12.get(__ctx.inPos++);
-        if (var127 == 128) {
-            var127 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        this.elite = __ctx.input.get(__ctx.inPos++) != 0;
+        this.disableEliteSkill = __ctx.input.get(__ctx.inPos++) != 0;
+        this.boss = __ctx.input.get(__ctx.inPos++) != 0;
+        var var127: Int = __ctx.input.get(__ctx.inPos++);
+        if (var127 == 128) { var127 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
         var var16: Array<LootType>;
         var e0: LootType;
         if (var127 == 0) {
@@ -732,31 +693,15 @@ class Mob implements hxbit.Serializable {
             }
         }
         this.loots = var16;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var inPos13: Int = __ctx.inPos++;
-        this.inShrine = input13.get(inPos13) != 0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var inPos14: Int = __ctx.inPos++;
-        this.inEgg = input14.get(inPos14) != 0;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var inPos15: Int = __ctx.inPos++;
-        this.inStone = input15.get(inPos15) != 0;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var inPos16: Int = __ctx.inPos++;
-        this.outOfStoneInstantly = input16.get(inPos16) != 0;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var var172: Int = input17.get(__ctx.inPos++);
-        if (var172 == 128) {
-            var172 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        this.inShrine = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inEgg = __ctx.input.get(__ctx.inPos++) != 0;
+        this.inStone = __ctx.input.get(__ctx.inPos++) != 0;
+        this.outOfStoneInstantly = __ctx.input.get(__ctx.inPos++) != 0;
+        var var172: Int = __ctx.input.get(__ctx.inPos++);
+        if (var172 == 128) { var172 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
         this.carriedInfection = var172;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var var184: Int = input18.get(__ctx.inPos++);
-        if (var184 == 128) {
-            var184 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        var var184: Int = __ctx.input.get(__ctx.inPos++);
+        if (var184 == 128) { var184 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
         var var194: Array<LootType>;
         if (var184 == 0) {
             var194 = null;
@@ -1714,241 +1659,106 @@ class Marker implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var40: Int = input2.get(__ctx.inPos++);
-        if (var40 == 128) {
-            var40 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cx = var40;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var51: Int = input3.get(__ctx.inPos++);
-        if (var51 == 128) {
-            var51 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cy = var51;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var var62: Int = input4.get(__ctx.inPos++);
-        if (var62 == 128) {
-            var62 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
+        var l2: Int = __ctx.input.get(__ctx.inPos++);
+        if (l2 == 128) { l2 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.cx = l2;
+        var l3: Int = __ctx.input.get(__ctx.inPos++);
+        if (l3 == 128) { l3 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.cy = l3;
+        var l4: Int = __ctx.input.get(__ctx.inPos++);
+        if (l4 == 128) { l4 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c4: Int = l4 - 1;
         var v0: String;
-        if (var62 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var62 - 1, null);
-            __ctx.inPos += var62 - 1;
-        }
+        if (l4 == 0) { v0 = null; } else { v0 = __ctx.input.getString(__ctx.inPos, c4, null); __ctx.inPos += c4; }
         this.kind = v0;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var var79: Int = input5.get(__ctx.inPos++);
-        if (var79 == 128) {
-            var79 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.width = var79;
-        var input6: haxe.io.Bytes = __ctx.input;
-        var var91: Int = input6.get(__ctx.inPos++);
-        if (var91 == 128) {
-            var91 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.height = var91;
+        var l5: Int = __ctx.input.get(__ctx.inPos++);
+        if (l5 == 128) { l5 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.width = l5;
+        var l6: Int = __ctx.input.get(__ctx.inPos++);
+        if (l6 == 128) { l6 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.height = l6;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.xr = float;
         var float2: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
         this.yr = float2;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var var113: Int = input7.get(__ctx.inPos++);
-        if (var113 == 128) {
-            var113 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.dir = var113;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var var124: Int = input8.get(__ctx.inPos++);
-        if (var124 == 128) {
-            var124 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var10: String;
-        if (var124 == 0) {
-            var10 = null;
-        } else {
-            var10 = __ctx.input.getString(__ctx.inPos, var124 - 1, null);
-            __ctx.inPos += var124 - 1;
-        }
-        this.customId = var10;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var var142: Int = input9.get(__ctx.inPos++);
-        if (var142 == 128) {
-            var142 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var142 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var142 - 1, null);
-            __ctx.inPos += var142 - 1;
-        }
-        this.mobId = v0;
-        var input10: haxe.io.Bytes = __ctx.input;
-        var var160: Int = input10.get(__ctx.inPos++);
-        if (var160 == 128) {
-            var160 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var160 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var160 - 1, null);
-            __ctx.inPos += var160 - 1;
-        }
-        this.itemId = v0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        var var180: Int = input11.get(__ctx.inPos++);
-        if (var180 == 128) {
-            var180 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var180 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var180 - 1, null);
-            __ctx.inPos += var180 - 1;
-        }
-        this.lightId = v0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        var var200: Int = input12.get(__ctx.inPos++);
-        if (var200 == 128) {
-            var200 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var200 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var200 - 1, null);
-            __ctx.inPos += var200 - 1;
-        }
-        this.levelId = v0;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var var220: Int = input13.get(__ctx.inPos++);
-        if (var220 == 128) {
-            var220 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var220 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var220 - 1, null);
-            __ctx.inPos += var220 - 1;
-        }
-        this.layerId = v0;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var var240: Int = input14.get(__ctx.inPos++);
-        if (var240 == 128) {
-            var240 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var12: String;
-        if (var240 == 0) {
-            var12 = null;
-        } else {
-            var12 = __ctx.input.getString(__ctx.inPos, var240 - 1, null);
-            __ctx.inPos += var240 - 1;
-        }
-        this.offset = var12;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var var260: Int = input15.get(__ctx.inPos++);
-        if (var260 == 128) {
-            var260 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var20: String;
-        if (var260 == 0) {
-            var20 = null;
-        } else {
-            var20 = __ctx.input.getString(__ctx.inPos, var260 - 1, null);
-            __ctx.inPos += var260 - 1;
-        }
-        this.playMode = var20;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var var278: Int = input16.get(__ctx.inPos++);
-        if (var278 == 128) {
-            var278 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var23: String;
-        if (var278 == 0) {
-            var23 = null;
-        } else {
-            var23 = __ctx.input.getString(__ctx.inPos, var278 - 1, null);
-            __ctx.inPos += var278 - 1;
-        }
-        this.playSpeed = var23;
-        var input17: haxe.io.Bytes = __ctx.input;
-        var var296: Int = input17.get(__ctx.inPos++);
-        if (var296 == 128) {
-            var296 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var26: String;
-        if (var296 == 0) {
-            var26 = null;
-        } else {
-            var26 = __ctx.input.getString(__ctx.inPos, var296 - 1, null);
-            __ctx.inPos += var296 - 1;
-        }
-        this.blendMode = var26;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var var314: Int = input18.get(__ctx.inPos++);
-        if (var314 == 128) {
-            var314 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var29: String;
-        if (var314 == 0) {
-            var29 = null;
-        } else {
-            var29 = __ctx.input.getString(__ctx.inPos, var314 - 1, null);
-            __ctx.inPos += var314 - 1;
-        }
-        this.color = var29;
-        var input19: haxe.io.Bytes = __ctx.input;
-        var var332: Int = input19.get(__ctx.inPos++);
-        if (var332 == 128) {
-            var332 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var32: String;
-        if (var332 == 0) {
-            var32 = null;
-        } else {
-            var32 = __ctx.input.getString(__ctx.inPos, var332 - 1, null);
-            __ctx.inPos += var332 - 1;
-        }
-        this.color2 = var32;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var inPos20: Int = __ctx.inPos++;
-        this.ignoreTwitch = input20.get(inPos20) != 0;
-        var input21: haxe.io.Bytes = __ctx.input;
-        var var356: Int = input21.get(__ctx.inPos++);
-        if (var356 == 128) {
-            var356 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var35: String;
-        if (var356 == 0) {
-            var35 = null;
-        } else {
-            var35 = __ctx.input.getString(__ctx.inPos, var356 - 1, null);
-            __ctx.inPos += var356 - 1;
-        }
-        this.rotation = var35;
+        var l7: Int = __ctx.input.get(__ctx.inPos++);
+        if (l7 == 128) { l7 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        this.dir = l7;
+        var l8: Int = __ctx.input.get(__ctx.inPos++);
+        if (l8 == 128) { l8 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c8: Int = l8 - 1;
+        if (l8 == 0) { v0 = null; } else { v0 = __ctx.input.getString(__ctx.inPos, c8, null); __ctx.inPos += c8; }
+        this.customId = v0;
+        var l9: Int = __ctx.input.get(__ctx.inPos++);
+        if (l9 == 128) { l9 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c9: Int = l9 - 1;
+        var v1: String;
+        if (l9 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c9, null); __ctx.inPos += c9; }
+        this.mobId = v1;
+        var l10: Int = __ctx.input.get(__ctx.inPos++);
+        if (l10 == 128) { l10 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c10: Int = l10 - 1;
+        if (l10 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c10, null); __ctx.inPos += c10; }
+        this.itemId = v1;
+        var l11: Int = __ctx.input.get(__ctx.inPos++);
+        if (l11 == 128) { l11 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c11: Int = l11 - 1;
+        if (l11 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c11, null); __ctx.inPos += c11; }
+        this.lightId = v1;
+        var l12: Int = __ctx.input.get(__ctx.inPos++);
+        if (l12 == 128) { l12 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c12: Int = l12 - 1;
+        if (l12 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c12, null); __ctx.inPos += c12; }
+        this.levelId = v1;
+        var l13: Int = __ctx.input.get(__ctx.inPos++);
+        if (l13 == 128) { l13 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c13: Int = l13 - 1;
+        if (l13 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c13, null); __ctx.inPos += c13; }
+        this.layerId = v1;
+        var l14: Int = __ctx.input.get(__ctx.inPos++);
+        if (l14 == 128) { l14 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c14: Int = l14 - 1;
+        if (l14 == 0) { v1 = null; } else { v1 = __ctx.input.getString(__ctx.inPos, c14, null); __ctx.inPos += c14; }
+        this.offset = v1;
+        var l15: Int = __ctx.input.get(__ctx.inPos++);
+        if (l15 == 128) { l15 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c15: Int = l15 - 1;
+        var s15: String;
+        if (l15 == 0) { s15 = null; } else { s15 = __ctx.input.getString(__ctx.inPos, c15, null); __ctx.inPos += c15; }
+        this.playMode = s15;
+        var l16: Int = __ctx.input.get(__ctx.inPos++);
+        if (l16 == 128) { l16 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c16: Int = l16 - 1;
+        var s16: String;
+        if (l16 == 0) { s16 = null; } else { s16 = __ctx.input.getString(__ctx.inPos, c16, null); __ctx.inPos += c16; }
+        this.playSpeed = s16;
+        var l17: Int = __ctx.input.get(__ctx.inPos++);
+        if (l17 == 128) { l17 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c17: Int = l17 - 1;
+        var s17: String;
+        if (l17 == 0) { s17 = null; } else { s17 = __ctx.input.getString(__ctx.inPos, c17, null); __ctx.inPos += c17; }
+        this.blendMode = s17;
+        var l18: Int = __ctx.input.get(__ctx.inPos++);
+        if (l18 == 128) { l18 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c18: Int = l18 - 1;
+        var s18: String;
+        if (l18 == 0) { s18 = null; } else { s18 = __ctx.input.getString(__ctx.inPos, c18, null); __ctx.inPos += c18; }
+        this.color = s18;
+        var l19: Int = __ctx.input.get(__ctx.inPos++);
+        if (l19 == 128) { l19 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c19: Int = l19 - 1;
+        var s19: String;
+        if (l19 == 0) { s19 = null; } else { s19 = __ctx.input.getString(__ctx.inPos, c19, null); __ctx.inPos += c19; }
+        this.color2 = s19;
+        this.ignoreTwitch = __ctx.input.get(__ctx.inPos++) != 0;
+        var l20: Int = __ctx.input.get(__ctx.inPos++);
+        if (l20 == 128) { l20 = __ctx.input.getInt32(__ctx.inPos); __ctx.inPos += 4; }
+        var c20: Int = l20 - 1;
+        var s20: String;
+        if (l20 == 0) { s20 = null; } else { s20 = __ctx.input.getString(__ctx.inPos, c20, null); __ctx.inPos += c20; }
+        this.rotation = s20;
     }
 }
 
@@ -2267,54 +2077,44 @@ class MerchantData implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
         this.type = __e;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var32: Int = input2.get(__ctx.inPos++);
+        var var32:Int = __ctx.input.get(__ctx.inPos++);
         if (var32 == 128) {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var9: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
+        var var9:Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
         if (var32 == 0) {
             var9 = null;
         } else {
             var9 = ([] : Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>);
-            var var43: Int = var32 - 1;
+            var var43:Int = var32 - 1;
             for (var12 in 0...var43) {
-                var input3: haxe.io.Bytes;
-                input3 = __ctx.input;
-                var var46: Int;
-                var46 = input3.get(__ctx.inPos++);
+                var var46:Int = __ctx.input.get(__ctx.inPos++);
                 if (var46 == 128) {
                     var46 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                var e0: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
+                var e0:{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
                 if (var46 == 0) {
                     e0 = null;
                 } else {
-                    var var54: Int;
-                    var54 = var46 - 1;
-                    var var18: Null<Int>;
-                    var18 = null;
-                    var var19: tool.InventItem;
-                    var19 = null;
-                    var var20: String;
-                    var20 = null;
+                    var var54:Int = var46 - 1;
+                    var var18:Null<Int> = null;
+                    var var19:tool.InventItem = null;
+                    var var20:String = null;
                     if (var54 & 1 != 0) {
-                        var input4: haxe.io.Bytes;
-                        input4 = __ctx.input;
-                        var var62: Int;
-                        var62 = input4.get(__ctx.inPos++);
+                        var var62:Int = __ctx.input.get(__ctx.inPos++);
                         if (var62 == 128) {
                             var62 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
-                        var var23: String;
+                        var var23:String;
                         if (var62 == 0) {
                             var23 = null;
                         } else {
-                            var23 = __ctx.input.getString(__ctx.inPos, var62 - 1, null);
-                            __ctx.inPos += var62 - 1;
+                            var var63:Int = var62 - 1;
+                            var23 = __ctx.input.getString(__ctx.inPos, var63, null);
+                            __ctx.inPos += var63;
                         }
                         var20 = var23;
                     }
@@ -2322,17 +2122,11 @@ class MerchantData implements hxbit.Serializable {
                         var19 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                     }
                     if (var54 & 4 != 0) {
-                        var input5: haxe.io.Bytes;
-                        input5 = __ctx.input;
-                        var get2: Int;
-                        get2 = input5.get(__ctx.inPos++);
+                        var get2:Int = __ctx.input.get(__ctx.inPos++);
                         if (get2 == 0) {
                             var18 = null;
                         } else {
-                            var input6: haxe.io.Bytes;
-                            input6 = __ctx.input;
-                            var var92: Int;
-                            var92 = input6.get(__ctx.inPos++);
+                            var var92:Int = __ctx.input.get(__ctx.inPos++);
                             if (var92 == 128) {
                                 var92 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
@@ -2340,10 +2134,7 @@ class MerchantData implements hxbit.Serializable {
                             var18 = var92;
                         }
                     }
-                    var input7: haxe.io.Bytes;
-                    input7 = __ctx.input;
-                    var var105: Int;
-                    var105 = input7.get(__ctx.inPos++);
+                    var var105:Int = __ctx.input.get(__ctx.inPos++);
                     if (var105 == 128) {
                         var105 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
@@ -2354,9 +2145,7 @@ class MerchantData implements hxbit.Serializable {
             }
         }
         this.items = var9;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var inPos8: Int = __ctx.inPos++;
-        this.isMimic = input8.get(inPos8) != 0;
+        this.isMimic = __ctx.input.get(__ctx.inPos++) != 0;
     }
 }
 

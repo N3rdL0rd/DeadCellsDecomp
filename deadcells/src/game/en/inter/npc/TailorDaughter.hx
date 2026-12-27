@@ -27,16 +27,19 @@ class TailorDaughter extends en.inter.Npc {
         this.greetDistance = 10;
         this.hei = 48.0;
         super.autoPlace(r, "tailordaughter" + this.progress, null);
-        var var25: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var25) {
-            this.onDirChange(var25);
-        }
-        this.dir = var25;
-        if (this.progress == 0) {
-            if (this.onDirChange != null && this.dir != -1) {
-                this.onDirChange(-1);
+        {
+            var var25: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var25) {
+                this.onDirChange(var25);
             }
-            this.dir = -1;
+            this.dir = var25;
+        }
+        if (this.progress == 0) {
+            var var26: Int = -1;
+            if (this.onDirChange != null && this.dir != var26) {
+                this.onDirChange(var26);
+            }
+            this.dir = var26;
         }
     }
 

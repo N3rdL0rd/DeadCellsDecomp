@@ -216,7 +216,10 @@ class Scorpio extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
-        atk.dynOnAttackAnim = function(): Void { __anon_28625(__ClosureCtx_13935.Ctx(atk, this)); };
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+            atk.playReleaseSfx(null, null);
+        };
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
@@ -240,7 +243,12 @@ class Scorpio extends en.Mob {
         this.spr.get_anim().play("spit", null, null);
         atk1.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        a.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28630(__ClosureCtx_13941.Ctx(this, inf1, a), __lam0, __lam1);
+        a.onHit = (__lam0: Entity, __lam1: Entity) -> {
+            if (a.isSuccess()) {
+                var var23: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                __lam1.setAffectS(90, cast(inf1.props.duration, Float), Const.scaleMobValueToTier(inf1.props.dps, Std.int(var23)), null);
+            }
+        };
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         var b: en.bu.PoisonSpit = new en.bu.PoisonSpit(this, a, ang, 7503382, 3329342, 10662943, 9237234, 2583863, 6451747);
         b.init();

@@ -161,6 +161,7 @@ class Cemetery extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
+        var lv = this;
         super.buildSecondaryRooms();
         var entrance: RoomNode = super.getId("bigCrypt");
         var exit: RoomNode = super.getId("exit");
@@ -198,7 +199,7 @@ class Cemetery extends level.LevelStruct {
         super.createNode("Trap_2", null, 13, null).addBefore(this.rng.arrayPick((cast dungeon : Array<Dynamic>)), null);
         var outs: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var193 in this.all) {
-            if (var193.isParentOf(super.getId("end"), null) && var193.parent != null) {
+            if (var193.isParentOf(lv.getId("end"), null) && var193.parent != null) {
                 outs.push(var193);
             }
         }

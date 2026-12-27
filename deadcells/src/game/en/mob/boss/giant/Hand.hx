@@ -277,32 +277,15 @@ class Hand extends en.mob.boss.giant.HandBase {
                 keepGoing = true;
                 var dir: Int;
                 dir = (this.right ? 1 : -1);
-                var var193: Int;
-                var193 = this.giant.combatZoneCWid + 2;
-                for (d in 0...var193) {
+                for (d in 0...this.giant.combatZoneCWid + 2) {
                     cx = this.cx + -dir * 2 + d * dir;
-                    var var40: Bool;
-                    if (keepGoing) {
-                        var var38: LevelMap = (this._level == null ? null : this._level.map);
-                        var var203: Int;
-                        var203 = this.giant.combatZoneCYMax - 1 + 1;
-                        var40 = var38.hasColl(cx, var203);
-                    } else {
-                        var40 = false;
-                    }
-                    var var239: Bool;
-                    if (var40) {
-                        var var217: LevelMap = (this._level == null ? null : this._level.map);
-                        var var222: Int;
-                        var222 = this.giant.combatZoneCYMax - 1;
-                        var239 = !(var217.hasColl(cx, var222));
-                    } else {
-                        var239 = false;
-                    }
-                    if (var239) {
-                        var var47: (Void -> Void);
-                        var47 = () -> __anon_30279(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cx + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
-                        this.delayer.addS(null, var47, d * 0.05);
+                    if (keepGoing && (this._level == null ? null : this._level.map).hasColl(cx, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cx, this.giant.combatZoneCYMax - 1)) {
+                        var cb = this.shockWaveHit;
+                        var x = (cx + 0.5) * 24.0;
+                        var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                        var p = inf.props.power2;
+                        var f: Void->Void = () -> cb(x, y, p);
+                        this.delayer.addS(null, f, d * 0.05);
                     } else {
                         keepGoing = true;
                     }
@@ -335,72 +318,35 @@ class Hand extends en.mob.boss.giant.HandBase {
             if (this.cd.fastCheck.exists(144703488)) {
                 this.dy += cast(inf.props.speed, Float);
                 if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
-                    var keepLeft: Bool;
-                    keepLeft = true;
-                    var keepRight: Bool;
-                    keepRight = true;
-                    var giantCombatZoneCWid: Int;
-                    giantCombatZoneCWid = this.giant.combatZoneCWid;
-                    for (d in 0...giantCombatZoneCWid) {
-                        var cxL: Int;
-                        cxL = this.cx + d * -1;
-                        var cxR: Int;
-                        cxR = this.cx + d;
-                        var var23: Bool;
-                        if (keepLeft) {
-                            var var20: LevelMap = (this._level == null ? null : this._level.map);
-                            var var84: Int;
-                            var84 = this.giant.combatZoneCYMax - 1 + 1;
-                            var23 = var20.hasColl(cxL, var84);
-                        } else {
-                            var23 = false;
-                        }
-                        var var120: Bool;
-                        if (var23) {
-                            var var98: LevelMap = (this._level == null ? null : this._level.map);
-                            var var103: Int;
-                            var103 = this.giant.combatZoneCYMax - 1;
-                            var120 = !(var98.hasColl(cxL, var103));
-                        } else {
-                            var120 = false;
-                        }
-                        if (var120) {
-                            var var31: (Void -> Void);
-                            var31 = () -> __anon_30280(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
-                            this.delayer.addS(null, var31, d * 0.05);
+                    var keepLeft = true;
+                    var keepRight = true;
+                    for (d in 0...this.giant.combatZoneCWid) {
+                        var cxL = this.cx + d * -1;
+                        var cxR = this.cx + d;
+                        if (keepLeft && (this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
+                            var cb = this.shockWaveHit;
+                            var x = (cxL + 0.5) * 24.0;
+                            var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                            var p = inf.props.power2;
+                            var f: Void->Void = () -> cb(x, y, p);
+                            this.delayer.addS(null, f, d * 0.05);
                         } else {
                             keepLeft = false;
                         }
-                        var var36: Bool;
-                        if (keepRight) {
-                            var var140: LevelMap = (this._level == null ? null : this._level.map);
-                            var var147: Int;
-                            var147 = this.giant.combatZoneCYMax - 1 + 1;
-                            var36 = var140.hasColl(cxR, var147);
-                        } else {
-                            var36 = false;
-                        }
-                        var var187: Bool;
-                        if (var36) {
-                            var var165: LevelMap = (this._level == null ? null : this._level.map);
-                            var var170: Int;
-                            var170 = this.giant.combatZoneCYMax - 1;
-                            var187 = !(var165.hasColl(cxR, var170));
-                        } else {
-                            var187 = false;
-                        }
-                        if (var187) {
-                            var var206: (Void -> Void);
-                            var206 = () -> __anon_30281(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
-                            this.delayer.addS(null, var206, d * 0.05);
+                        if (keepRight && (this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
+                            var cb2 = this.shockWaveHit;
+                            var x2 = (cxR + 0.5) * 24.0;
+                            var y2: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                            var p2 = inf.props.power2;
+                            var f2: Void->Void = () -> cb2(x2, y2, p2);
+                            this.delayer.addS(null, f2, d * 0.05);
                         } else {
                             keepRight = true;
                         }
                     }
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
                     this._level.viewport.bumpAng(1.57, 2.0);
-                    var oldSkill: OldSkill;
-                    oldSkill = super.getOldSkill("stomp");
+                    var oldSkill: OldSkill = super.getOldSkill("stomp");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "stomp";
                     }

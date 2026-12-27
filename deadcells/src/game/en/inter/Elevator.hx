@@ -647,139 +647,112 @@ class Elevator extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var111: Float;
-        var e: h2d.SpriteBatch.BatchElement;
-        var eNext: h2d.SpriteBatch.BatchElement;
-        var mainShakeAmp2: Float;
-        var var20: pr.Game;
-        var ftime2: Float;
-        var var179: Float;
-        var var181: Float;
-        var eNext2: h2d.SpriteBatch.BatchElement;
-        var var196: Float;
-        var mainShakeAmp3: Float;
-        var var200: pr.Game;
-        var ftime3: Float;
-        var var209: Float;
-        var var211: Float;
-        var eNext3: h2d.SpriteBatch.BatchElement;
-        var var232: Float;
-        var var235: Float;
-        var var237: pr.Game;
-        var ftime4: Float;
-        var var247: Float;
-        var var249: Float;
-        var oldY: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        super.postUpdate();
-        var viewport2: Viewport = this._level.viewport;
-        var chainsCullingBound2: h2d.col.Bounds = this.chainsCullingBound;
-        if (chainsCullingBound2 == null) {
-            var9 = false;
-        } else {
-            var xMin2: Float = chainsCullingBound2.xMin;
-            var yMin2: Float = chainsCullingBound2.yMin;
-            if (!(viewport2.x + (viewport2.wid >> 1) + 10.0 < xMin2) && !(xMin2 + (chainsCullingBound2.xMax - chainsCullingBound2.xMin) < viewport2.x - (viewport2.wid >> 1) - 10.0)) {
-                var9 = !(viewport2.y + (viewport2.hei >> 1) + 10.0 < yMin2) && !(yMin2 + (chainsCullingBound2.yMax - chainsCullingBound2.yMin) < viewport2.y - (viewport2.hei >> 1) - 10.0);
-            } else {
-                var9 = false;
-            }
-        }
-        this.set_chainsIsVisible(var9);
-        if ((this.cy + this.yr) * 24.0 != this.ty) {
-            var var86: Float = (this.dy + this.bdy) / 0.3;
-            var fastFactor: Float = (var86 < 0.0 ? -var86 : var86);
-            var spr2: HSprite = this.spr;
-            var var102: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1) * fastFactor * this.elevatorShakeFactor;
-            spr2.posChanged = true;
-            spr2.rotation = var102;
-        } else {
-            var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
-            spr3.rotation = 0.0;
-        }
-        if (this.chainsIsVisible) {
-            var chainOffset2: Float = this.chainOffset;
-            if (this.spr != null) {
-                var111 = this.spr.y;
-            } else {
-                var111 = (this.cy + this.yr) * 24.0;
-            }
-            this.chainOffset = chainOffset2 + (var111 - oldY);
-            while (this.chainOffset > 24.0) {
-                this.chainOffset -= 24.0;
-            }
-            while (this.chainOffset < 0.0) {
-                this.chainOffset += 24.0;
-            }
-            var mainChainsLeft2: HSpriteBatch = this.mainChainsLeft;
-            mainChainsLeft2.posChanged = true;
-            mainChainsLeft2.y = this.chainOffset + (this.offSetLeft - 1) * 24;
-            var mainChainsRight2: HSpriteBatch = this.mainChainsRight;
-            mainChainsRight2.posChanged = true;
-            mainChainsRight2.y = this.chainOffset + (this.offSetRight - 1) * 24;
-            var bgChains2: HSpriteBatch = this.bgChains;
-            bgChains2.posChanged = true;
-            bgChains2.y = -this.chainOffset;
-            if ((this.cy + this.yr) * 24.0 != this.ty) {
-                if ((this.cy + this.yr) * 24.0 < this.ty) {
-                    this.mainShakeAmp = 0.9;
-                } else {
-                    this.mainShakeAmp = 0.5;
-                }
-                this.bgShakeAmp = 1.0;
-            }
-            var i: Int = 0;
-            var var17: h2d.SpriteBatch.BatchElement = this.mainChainsLeft.first;
-            while (var17 != null) {
-                e = var17;
-                eNext = e.next;
-                var17 = e.next;
-                mainShakeAmp2 = this.mainShakeAmp;
-                var20 = pr.Game.ME;
-                ftime2 = var20.ftime;
-                var179 = Math.cos(var20.ftime * 0.3 + i * 1.4);
-                var181 = 14.0 + mainShakeAmp2 * var179;
-                e.x = Std.int((14.0 + mainShakeAmp2 * var179 > 0.0 ? var181 + 0.5 : (var181 < 0.0 ? var181 - 0.5 : 0.0)));
-                i++;
-            }
-            var var190: h2d.SpriteBatch.BatchElement = this.mainChainsRight.first;
-            while (var190 != null) {
-                e = var190;
-                eNext2 = e.next;
-                var190 = e.next;
-                var196 = this.cWid * 24 - 14;
-                mainShakeAmp3 = this.mainShakeAmp;
-                var200 = pr.Game.ME;
-                ftime3 = var200.ftime;
-                var209 = Math.cos(0.3 + var200.ftime * 0.3 + i * 1.3);
-                var211 = var196 + mainShakeAmp3 * var209;
-                e.x = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0)));
-                i++;
-            }
-            var i1: Int = 0;
-            var shakeSpd: Int = ((this.cy + this.yr) * 24.0 != this.ty ? 3 : 1);
-            var var227: h2d.SpriteBatch.BatchElement = this.bgChains.first;
-            while (var227 != null) {
-                e = var227;
-                eNext3 = e.next;
-                var227 = e.next;
-                var232 = this.cWid * 24 * 0.5;
-                var235 = this.bgShakeAmp * 3.0;
-                var237 = pr.Game.ME;
-                ftime4 = var237.ftime;
-                var247 = Math.cos(var237.ftime * 0.2 * shakeSpd + i1 * 0.8);
-                var249 = var232 + var235 * var247;
-                e.x = Std.int((var249 > 0.0 ? var249 + 0.5 : (var249 < 0.0 ? var249 - 0.5 : 0.0)));
-                i1++;
-            }
-            this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
-            this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
-        }
-        if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.elevator(this);
-        }
-    }
+	var oldY:Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+	super.postUpdate();
+	var viewport:Viewport = this._level.viewport;
+	var bounds:h2d.col.Bounds = this.chainsCullingBound;
+	var visible:Bool;
+	if (bounds == null) {
+		visible = false;
+	} else {
+		var xMin:Float = bounds.xMin;
+		var yMin:Float = bounds.yMin;
+		if (!(viewport.x + (viewport.wid >> 1) + 10.0 < xMin) && !(xMin + (bounds.xMax - xMin) < viewport.x - (viewport.wid >> 1) - 10.0)) {
+			if (!(viewport.y + (viewport.hei >> 1) + 10.0 < yMin) && !(yMin + (bounds.yMax - yMin) < viewport.y - (viewport.hei >> 1) - 10.0)) {
+				visible = true;
+			} else {
+				visible = false;
+			}
+		} else {
+			visible = false;
+		}
+	}
+	this.set_chainsIsVisible(visible);
+	if ((this.cy + this.yr) * 24.0 != this.ty) {
+		var var86:Float = (this.dy + this.bdy) / 0.3;
+		var fastFactor:Float = (var86 < 0.0 ? -var86 : var86);
+		var spr:HSprite = this.spr;
+		var var102:Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1) * fastFactor * this.elevatorShakeFactor;
+		spr.posChanged = true;
+		spr.rotation = var102;
+	} else {
+		var spr:HSprite = this.spr;
+		spr.posChanged = true;
+		spr.rotation = 0.0;
+	}
+	if (this.chainsIsVisible) {
+		chainOffset = chainOffset + ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - oldY);
+		while (chainOffset > 24.0) {
+			chainOffset -= 24.0;
+		}
+		while (chainOffset < 0.0) {
+			chainOffset += 24.0;
+		}
+		var mainChainsLeft:HSpriteBatch = this.mainChainsLeft;
+		mainChainsLeft.posChanged = true;
+		mainChainsLeft.y = chainOffset + (this.offSetLeft - 1) * 24;
+		var mainChainsRight:HSpriteBatch = this.mainChainsRight;
+		mainChainsRight.posChanged = true;
+		mainChainsRight.y = chainOffset + (this.offSetRight - 1) * 24;
+		var bgChains:HSpriteBatch = this.bgChains;
+		bgChains.posChanged = true;
+		bgChains.y = -chainOffset;
+		if ((this.cy + this.yr) * 24.0 != this.ty) {
+			if ((this.cy + this.yr) * 24.0 < this.ty) {
+				this.mainShakeAmp = 0.9;
+			} else {
+				this.mainShakeAmp = 0.5;
+			}
+			this.bgShakeAmp = 1.0;
+		}
+		var i:Int = 0;
+		var e:h2d.SpriteBatch.BatchElement = this.mainChainsLeft.first;
+		while (e != null) {
+			var eNext:h2d.SpriteBatch.BatchElement = e.next;
+			var mainShakeAmp2:Float = this.mainShakeAmp;
+			var var20:pr.Game = pr.Game.ME;
+			var ftime2:Float = var20.ftime;
+			var var179:Float = Math.cos(var20.ftime * 0.3 + i * 1.4);
+			var var181:Float = 14.0 + mainShakeAmp2 * var179;
+			e.x = Std.int((14.0 + mainShakeAmp2 * var179 > 0.0 ? var181 + 0.5 : (var181 < 0.0 ? var181 - 0.5 : 0.0)));
+			i++;
+			e = eNext;
+		}
+		e = this.mainChainsRight.first;
+		while (e != null) {
+			var eNext2:h2d.SpriteBatch.BatchElement = e.next;
+			var var196:Float = this.cWid * 24 - 14;
+			var mainShakeAmp3:Float = this.mainShakeAmp;
+			var var200:pr.Game = pr.Game.ME;
+			var ftime3:Float = var200.ftime;
+			var var209:Float = Math.cos(0.3 + var200.ftime * 0.3 + i * 1.3);
+			var var211:Float = var196 + mainShakeAmp3 * var209;
+			e.x = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0)));
+			i++;
+			e = eNext2;
+		}
+		var i1:Int = 0;
+		var shakeSpd:Int = ((this.cy + this.yr) * 24.0 != this.ty ? 3 : 1);
+		e = this.bgChains.first;
+		while (e != null) {
+			var eNext3:h2d.SpriteBatch.BatchElement = e.next;
+			var var232:Float = this.cWid * 24 * 0.5;
+			var var235:Float = this.bgShakeAmp * 3.0;
+			var var237:pr.Game = pr.Game.ME;
+			var ftime4:Float = var237.ftime;
+			var var247:Float = Math.cos(var237.ftime * 0.2 * shakeSpd + i1 * 0.8);
+			var var249:Float = var232 + var235 * var247;
+			e.x = Std.int((var249 > 0.0 ? var249 + 0.5 : (var249 < 0.0 ? var249 - 0.5 : 0.0)));
+			i1++;
+			e = eNext3;
+		}
+		this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
+		this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
+	}
+	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd._hasSetF(423624704, 0.03 * this.cd.baseFps, false)) {
+		this._level.fx.elevator(this);
+	}
+}
 
     public function isSnapping(e: Entity): Bool {
         for (se in this.snappeds) {

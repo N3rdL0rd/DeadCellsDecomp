@@ -138,15 +138,11 @@ class RollingBomb extends en.Grenade {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var61: LibGroup;
-        var var63: LibGroup;
-        var var66: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var var5: String = (this.isFromHero ? "cannonballAlly" : "cannonball");
-                spr2.set(assetsGameElements, var5);
+        var var5: String = this.isFromHero ? "cannonballAlly" : "cannonball";
+        spr2.set(assetsGameElements, var5);
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 0.5;
@@ -160,17 +156,19 @@ class RollingBomb extends en.Grenade {
         if (var33 == null) {
             var33 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.gameElements, (this.isFromHero ? "cannonballAllyLight" : "cannonballLight"));
-        if (null != null) {
-            null.addChild(hSprite);
+        var var35: Null<Bool> = null;
+        var var36: h2d.Object<Dynamic> = null;
+        var hSprite: HSprite = new HSprite(Assets.gameElements, this.isFromHero ? "cannonballAllyLight" : "cannonballLight", 0, var36);
+        if (var36 != null) {
+            var36.addChild(hSprite);
         }
         var pivot3: SpritePivot = hSprite.pivot;
-        pivot3.centerFactorX = cast(var33, Float);
-        pivot3.centerFactorY = cast(var34, Float);
+        pivot3.centerFactorX = var33;
+        pivot3.centerFactorY = var34;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (var35 != null) {
+            hSprite.smooth = var35;
         }
         this.reflectLight = hSprite;
         this._level.scroller.addChildAt(this.reflectLight, Const.DP_FOREGROUND);

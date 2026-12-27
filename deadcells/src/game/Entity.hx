@@ -185,8 +185,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var __uid: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var var115: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var115 | (++hxbit.Serializer.UID);
+        this.__uid = (hxbit.Serializer.SEQ << 24) | (++hxbit.Serializer.UID);
         this.lastSprY = 0.0;
         this.lastSprX = 0.0;
         this.onDieDone = false;
@@ -209,6 +208,83 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.outlineColor = -16777216;
         this.setPosCase(x, y, null, null);
         this.set_level(lvl);
+        var d0:Int = 0;
+        var d1:Int = 1;
+        var d2:Int = 2;
+        var d3:Int = 3;
+        var d4:Int = 4;
+        var d5:Int = 5;
+        var d6:Int = 6;
+        var d7:Int = 7;
+        var d8:Int = 8;
+        var d9:Int = 9;
+        var d10:Int = 10;
+        var d11:Int = 11;
+        var d12:Int = 12;
+        var d13:Int = 13;
+        var d14:Int = 14;
+        var d15:Int = 15;
+        var d16:Int = 16;
+        var d17:Int = 17;
+        var d18:Int = 18;
+        var d19:Int = 19;
+        var d20:Int = 20;
+        var d21:Int = 21;
+        var d22:Int = 22;
+        var d23:Int = 23;
+        var d24:Int = 24;
+        var d25:Int = 25;
+        var d26:Int = 26;
+        var d27:Int = 27;
+        var d28:Int = 28;
+        var d29:Int = 29;
+        var d30:Int = 30;
+        var d31:Int = 31;
+        var d32:Int = 32;
+        var d33:Int = 33;
+        var d34:Int = 34;
+        var d35:Int = 35;
+        var d36:Int = 36;
+        var d37:Int = 37;
+        var d38:Int = 38;
+        var d39:Int = 39;
+        var d40:Int = 40;
+        var d41:Int = 41;
+        var d42:Int = 42;
+        var d43:Int = 43;
+        var d44:Int = 44;
+        var d45:Int = 45;
+        var d46:Int = 46;
+        var d47:Int = 47;
+        var d48:Int = 48;
+        var d49:Int = 49;
+        var d50:Int = 50;
+        var d51:Int = 51;
+        var d52:Int = 52;
+        var d53:Int = 53;
+        var d54:Int = 54;
+        var d55:Int = 55;
+        var d56:Int = 56;
+        var d57:Int = 57;
+        var d58:Int = 58;
+        var d59:Int = 59;
+        var d60:Int = 60;
+        var d61:Int = 61;
+        var d62:Int = 62;
+        var d63:Int = 63;
+        var d64:Int = 64;
+        var d65:Int = 65;
+        var d66:Int = 66;
+        var d67:Int = 67;
+        var d68:Int = 68;
+        var d69:Int = 69;
+        var d70:Int = 70;
+        var d71:Int = 71;
+        var d72:Int = 72;
+        var d73:Int = 73;
+        var d74:Int = 74;
+        var d75:Int = 75;
+        var d76:Int = 76;
         var diminishingFactorsCount: Int = 77;
         var var90: Array<Int> = ([] : Array<Int>);
         if (diminishingFactorsCount > 0) {
@@ -226,14 +302,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var99[entityMaxAffects - 1] = cast null;
         }
         this.affects = var99;
-        var var168: Int = 0;
-        var i: Int;
-        while (var168 < Entity.maxAffects) {
-            i = var168;
-            var168++;
-            var affects2: Array<Array<Affect>> = this.affects;
-            var var173: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = ([] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>);
-            affects2[i] = var173;
+        for (i in 0...Entity.maxAffects) {
+            this.affects[i] = ([] : Array<Affect>);
         }
         var entityMaxAffects2: Int = Entity.maxAffects;
         var var97: Array<Float> = ([] : Array<Float>);
@@ -241,10 +311,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var97[entityMaxAffects2 - 1] = cast(null, Float);
         }
         this.affectResists = var97;
-        var var190: Int = 0;
-        while (var190 < Entity.maxAffects) {
-            i = var190;
-            var190++;
+        for (i in 0...Entity.maxAffects) {
             this.affectResists[i] = 0.0;
         }
         this.customStatuses = ([] : Array<String>);
@@ -406,76 +473,42 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function getRelevantTierFor(i: tool.InventItem): Int {
         var var8: String;
-        var brutalityTier2: Int;
-        var tacticTier2: Int;
-        var var15: Int;
-        var survivalTier2: Int;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind4: tool.InventItemKind;
-        var tierValueFromTierId: Int;
-        var tierValueFromTierId2: Int;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
             switch (iKind) {
-                case Weapon(enumParam124):
-                    var8 = enumParam124;
-                case Active(enumParam125):
-                    var8 = enumParam125;
-                case Talisman(enumParam126):
-                    var8 = enumParam126;
-                case BagItem(enumParam127):
-                    var8 = enumParam127;
-                case __D_Passive:
-                    var8 = null;
-                case Consumable(enumParam128):
-                    var8 = enumParam128;
-                case PreciousLoot(enumParam129):
-                    var8 = enumParam129;
-                case Meta(enumParam130):
-                    var8 = enumParam130;
-                case Perk(enumParam131):
-                    var8 = enumParam131;
-                case Skin(enumParam132):
-                    var8 = enumParam132;
-                case Head(enumParam133):
-                    var8 = enumParam133;
-                case Aspect(enumParam134):
-                    var8 = enumParam134;
-                case BossRushStatueUnlock(enumParam135):
-                    var8 = enumParam135;
+                case Weapon(enumParam124): var8 = enumParam124;
+                case Active(enumParam125): var8 = enumParam125;
+                case Talisman(enumParam126): var8 = enumParam126;
+                case BagItem(enumParam127): var8 = enumParam127;
+                case __D_Passive: var8 = null;
+                case Consumable(enumParam128): var8 = enumParam128;
+                case PreciousLoot(enumParam129): var8 = enumParam129;
+                case Meta(enumParam130): var8 = enumParam130;
+                case Perk(enumParam131): var8 = enumParam131;
+                case Skin(enumParam132): var8 = enumParam132;
+                case Head(enumParam133): var8 = enumParam133;
+                case Aspect(enumParam134): var8 = enumParam134;
+                case BossRushStatueUnlock(enumParam135): var8 = enumParam135;
             }
             i._itemData = dataItem.byId.get(var8);
         }
         if (i._itemData.group == 12) {
             var iKind2: tool.InventItemKind = i.kind;
             switch (iKind2) {
-                case Weapon(enumParam136):
-                    var8 = enumParam136;
-                case Active(enumParam137):
-                    var8 = enumParam137;
-                case Talisman(enumParam138):
-                    var8 = enumParam138;
-                case BagItem(enumParam139):
-                    var8 = enumParam139;
-                case __D_Passive:
-                    var8 = null;
-                case Consumable(enumParam140):
-                    var8 = enumParam140;
-                case PreciousLoot(enumParam141):
-                    var8 = enumParam141;
-                case Meta(enumParam142):
-                    var8 = enumParam142;
-                case Perk(enumParam143):
-                    var8 = enumParam143;
-                case Skin(enumParam144):
-                    var8 = enumParam144;
-                case Head(enumParam145):
-                    var8 = enumParam145;
-                case Aspect(enumParam146):
-                    var8 = enumParam146;
-                case BossRushStatueUnlock(enumParam147):
-                    var8 = enumParam147;
+                case Weapon(enumParam136): var8 = enumParam136;
+                case Active(enumParam137): var8 = enumParam137;
+                case Talisman(enumParam138): var8 = enumParam138;
+                case BagItem(enumParam139): var8 = enumParam139;
+                case __D_Passive: var8 = null;
+                case Consumable(enumParam140): var8 = enumParam140;
+                case PreciousLoot(enumParam141): var8 = enumParam141;
+                case Meta(enumParam142): var8 = enumParam142;
+                case Perk(enumParam143): var8 = enumParam143;
+                case Skin(enumParam144): var8 = enumParam144;
+                case Head(enumParam145): var8 = enumParam145;
+                case Aspect(enumParam146): var8 = enumParam146;
+                case BossRushStatueUnlock(enumParam147): var8 = enumParam147;
             }
             return this.getRelevantPerkTier(var8);
         }
@@ -483,96 +516,65 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind3: tool.InventItemKind = i.kind;
             switch (iKind3) {
-                case Weapon(enumParam148):
-                    var8 = enumParam148;
-                case Active(enumParam149):
-                    var8 = enumParam149;
-                case Talisman(enumParam150):
-                    var8 = enumParam150;
-                case BagItem(enumParam151):
-                    var8 = enumParam151;
-                case __D_Passive:
-                    var8 = null;
-                case Consumable(enumParam152):
-                    var8 = enumParam152;
-                case PreciousLoot(enumParam153):
-                    var8 = enumParam153;
-                case Meta(enumParam154):
-                    var8 = enumParam154;
-                case Perk(enumParam155):
-                    var8 = enumParam155;
-                case Skin(enumParam156):
-                    var8 = enumParam156;
-                case Head(enumParam157):
-                    var8 = enumParam157;
-                case Aspect(enumParam158):
-                    var8 = enumParam158;
-                case BossRushStatueUnlock(enumParam159):
-                    var8 = enumParam159;
+                case Weapon(enumParam148): var8 = enumParam148;
+                case Active(enumParam149): var8 = enumParam149;
+                case Talisman(enumParam150): var8 = enumParam150;
+                case BagItem(enumParam151): var8 = enumParam151;
+                case __D_Passive: var8 = null;
+                case Consumable(enumParam152): var8 = enumParam152;
+                case PreciousLoot(enumParam153): var8 = enumParam153;
+                case Meta(enumParam154): var8 = enumParam154;
+                case Perk(enumParam155): var8 = enumParam155;
+                case Skin(enumParam156): var8 = enumParam156;
+                case Head(enumParam157): var8 = enumParam157;
+                case Aspect(enumParam158): var8 = enumParam158;
+                case BossRushStatueUnlock(enumParam159): var8 = enumParam159;
             }
             i._itemData = dataItem2.byId.get(var8);
         }
         if (i._itemData.group == 7) {
             return Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         }
-        if (!i.isSmallHealing() && !i.isLargeHealing()) {
-            if (i.hasAffix("Colorless")) {
-                brutalityTier2 = this.brutalityTier;
-                tacticTier2 = this.tacticTier;
-                if (tacticTier2 < brutalityTier2) {
-                    var15 = brutalityTier2;
-                } else {
-                    var15 = tacticTier2;
-                }
-                survivalTier2 = this.survivalTier;
-                return (survivalTier2 < var15 ? var15 : survivalTier2);
-            }
-            if (i._itemData == null) {
-                dataItem3 = Data.item;
-                iKind4 = i.kind;
-                switch (iKind4) {
-                    case Weapon(enumParam160):
-                        var8 = enumParam160;
-                    case Active(enumParam161):
-                        var8 = enumParam161;
-                    case Talisman(enumParam162):
-                        var8 = enumParam162;
-                    case BagItem(enumParam163):
-                        var8 = enumParam163;
-                    case __D_Passive:
-                        var8 = null;
-                    case Consumable(enumParam164):
-                        var8 = enumParam164;
-                    case PreciousLoot(enumParam165):
-                        var8 = enumParam165;
-                    case Meta(enumParam166):
-                        var8 = enumParam166;
-                    case Perk(enumParam167):
-                        var8 = enumParam167;
-                    case Skin(enumParam168):
-                        var8 = enumParam168;
-                    case Head(enumParam169):
-                        var8 = enumParam169;
-                    case Aspect(enumParam170):
-                        var8 = enumParam170;
-                    case BossRushStatueUnlock(enumParam171):
-                        var8 = enumParam171;
-                }
-                i._itemData = dataItem3.byId.get(var8);
-            }
-            var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast i._itemData);
-            if (inf.tier1 == null) {
-                return 1;
-            }
-            if (inf.tier2 == null) {
-                return this.getTierValueFromTierId(inf.tier1);
-            }
-            tierValueFromTierId = this.getTierValueFromTierId(inf.tier1);
-            tierValueFromTierId2 = this.getTierValueFromTierId(inf.tier2);
-            return (tierValueFromTierId2 < tierValueFromTierId ? tierValueFromTierId : tierValueFromTierId2);
-        } else {
+        if (i.isSmallHealing() || i.isLargeHealing()) {
             return Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         }
+        if (i.hasAffix("Colorless")) {
+            var brutalityTier2: Int = this.brutalityTier;
+            var tacticTier2: Int = this.tacticTier;
+            var var15: Int = (tacticTier2 < brutalityTier2 ? brutalityTier2 : tacticTier2);
+            var survivalTier2: Int = this.survivalTier;
+            return (survivalTier2 < var15 ? var15 : survivalTier2);
+        }
+        if (i._itemData == null) {
+            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+            var iKind4: tool.InventItemKind = i.kind;
+            switch (iKind4) {
+                case Weapon(enumParam160): var8 = enumParam160;
+                case Active(enumParam161): var8 = enumParam161;
+                case Talisman(enumParam162): var8 = enumParam162;
+                case BagItem(enumParam163): var8 = enumParam163;
+                case __D_Passive: var8 = null;
+                case Consumable(enumParam164): var8 = enumParam164;
+                case PreciousLoot(enumParam165): var8 = enumParam165;
+                case Meta(enumParam166): var8 = enumParam166;
+                case Perk(enumParam167): var8 = enumParam167;
+                case Skin(enumParam168): var8 = enumParam168;
+                case Head(enumParam169): var8 = enumParam169;
+                case Aspect(enumParam170): var8 = enumParam170;
+                case BossRushStatueUnlock(enumParam171): var8 = enumParam171;
+            }
+            i._itemData = dataItem3.byId.get(var8);
+        }
+        var inf = i._itemData;
+        if (inf.tier1 == null) {
+            return 1;
+        }
+        if (inf.tier2 == null) {
+            return this.getTierValueFromTierId(inf.tier1);
+        }
+        var tierValueFromTierId: Int = this.getTierValueFromTierId(inf.tier1);
+        var tierValueFromTierId2: Int = this.getTierValueFromTierId(inf.tier2);
+        return (tierValueFromTierId2 < tierValueFromTierId ? tierValueFromTierId : tierValueFromTierId2);
     }
 
     public function getRelevantPerkTier(k: String): Int {
@@ -4721,70 +4723,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var4++;
                 if (!c.notActualClone) {
                     c.e.pivot.copyFrom(this.spr.pivot);
-                    var cE: HSprite;
-                    cE = c.e;
-                    var sprGroupName: String;
-                    sprGroupName = this.spr.groupName;
-                    var sprFrame: Int;
-                    sprFrame = this.spr.frame;
-                    if (null != null) {
-                        if (null.pages == null || null.pages.length == 0) {
-                            throw "sprite sheet has no backing texture, please generate one";
-                        }
-                        if (sprGroupName == null) {
-                            cE.groupName = null;
-                            cE.group = null;
-                            cE.frameData = null;
-                        }
-                        if (cE.allocated && cE.lib != null) {
-                            cE.lib.removeChild(cE);
-                        }
-                        cE.lib = null;
-                        if (cE.allocated) {
-                            cE.lib.addChild(cE);
-                        }
-                        if (cE.pivot.isUndefined) {
-                            var pivot2: SpritePivot;
-                            pivot2 = cE.pivot;
-                            pivot2.centerFactorX = cE.lib.defaultCenterX;
-                            pivot2.centerFactorY = cE.lib.defaultCenterY;
-                            pivot2.usingFactor = true;
-                            pivot2.isUndefined = false;
-                        }
-                    }
-                    if (sprGroupName != null && sprGroupName != cE.groupName) {
-                        cE.groupName = sprGroupName;
-                    }
-                    if (!cE.destroyed && cE.lib != null && cE.groupName != null) {
-                        var lib3: SpriteLib;
-                        lib3 = cE.lib;
-                        var groupName2: String;
-                        groupName2 = cE.groupName;
-                        var var72: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                        cE.group = var72;
-                        var lib2: SpriteLib;
-                        lib2 = cE.lib;
-                        var groupName3: String;
-                        groupName3 = cE.groupName;
-                        var var75: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                        var var78: FrameData = (var75 == null ? null : var75.frames[sprFrame]);
-                        cE.frameData = var78;
-                        if (cE.frameData == null) {
-                            throw 'Unknown frame: ${cE.groupName}($sprFrame)';
-                        }
-                        if (cE.rawTile == null) {
-                            cE.rawTile = cE.lib.pages[cE.frameData.page].clone();
-                        } else {
-                            cE.rawTile.setTexture(cE.lib.pages[cE.frameData.page].innerTex);
-                        }
-                        if (cE.lastPage != cE.frameData.page && cE.onPageChange != null) {
-                            cE.onPageChange();
-                        }
-                        cE.lastPage = cE.frameData.page;
-                        cE.setFrame(sprFrame);
-                    } else {
-                        cE.setEmptyTexture();
-                    }
+                    c.e.set(null, this.spr.groupName, this.spr.frame);
                 }
                 var cE2: HSprite;
                 cE2 = c.e;
@@ -4828,11 +4767,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var realHei2: Float;
                         realHei2 = frameData2.realHei;
                         var41 = new h2d.col.IPoint();
-                        if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                        if (spr2.pivot.isUsingCoord()) {
                             var41.x = -Std.int(spr2.pivot.coordX + realX2);
                             var41.y = -Std.int(spr2.pivot.coordY + realY2);
                         } else {
-                            if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                            if (spr2.pivot.isUsingFactor()) {
                                 var41.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                                 var41.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                             }
@@ -4843,11 +4782,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var rawTileHeight: Float;
                         rawTileHeight = spr2.rawTile.height;
                         var41 = new h2d.col.IPoint();
-                        if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+                        if (spr2.pivot.isUsingCoord()) {
                             var41.x = -Std.int(spr2.pivot.coordX);
                             var41.y = -Std.int(spr2.pivot.coordY);
                         } else {
-                            if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                            if (spr2.pivot.isUsingFactor()) {
                                 var41.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                                 var41.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                             }

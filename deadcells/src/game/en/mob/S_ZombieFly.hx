@@ -161,34 +161,18 @@ class S_ZombieFly extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.parent != null && this.parent.life > 0) {
-            var move3: tool.AutoMove = this.move;
-            var parent2: Entity = this.parent;
-            var var324: Float = (parent2.cx + parent2.xr) * 24.0 + this.distance * Math.cos(this.angle);
-            var parent3: Entity = this.parent;
-            move3.gotoPixel(var324, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 + this.distance * Math.sin(this.angle));
-            var var346: Int = (this.parent.dir >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var346) {
-                this.onDirChange(var346);
-            }
-            this.dir = var346;
-            if (!this.cd.fastCheck.exists(-2069889024)) {
-                this.angle -= 3.14 * this.angSpeedFctr;
-            }
-        } else {
+        if (this.parent == null || this.parent.life <= 0) {
             if (super.hasSkillCharging()) {
                 this.dx *= 0.3;
                 this.dy *= 0.3;
                 return;
             }
-            var a: Float;
-            var d: Float;
             if (this.aTarget != null) {
                 if (!this.cd.fastCheck.exists(559939584) && super.lookAtDelayed(this.aTarget)) {
                     if (!this.cd.fastCheck.exists(650117120)) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
-                        cd2._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
+                        cd2._setF(650117120, (2.0 + Math.random()) * cd2.baseFps, false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -201,12 +185,9 @@ class S_ZombieFly extends en.Mob {
                 if (this.cd.fastCheck.exists(559939584)) {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var var104: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-                    a = 3.14 + var104 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                    d = (4.0 + Math.random() * 3.0) * 24.0;
-                    var moveSpeedMul: Float;
-                    moveSpeedMul = super.getMoveSpeedMul();
-                    super.get_mvFly().speed = 0.7 * moveSpeedMul;
+                    var a: Float = 3.14 + (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    var d: Float = (4.0 + Math.random() * 3.0) * 24.0;
+                    super.get_mvFly().speed = 0.7 * super.getMoveSpeedMul();
                     var move2: tool.AutoMove;
                     move2 = this.move;
                     var aTarget6: Entity;
@@ -227,9 +208,9 @@ class S_ZombieFly extends en.Mob {
                 if (!this.cd.fastCheck.exists(645922816)) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
-                    a = Math.random() * 6.28;
-                    d = 2.0 + Math.random() * 18.0;
+                    cd4._setF(645922816, (1.5 + Math.random() * 1.5) * cd4.baseFps, false);
+                    var a: Float = Math.random() * 6.28;
+                    var d: Float = 2.0 + Math.random() * 18.0;
                     var wander2: tool.FPoint;
                     wander2 = this.wander;
                     var var259: Float;
@@ -238,14 +219,30 @@ class S_ZombieFly extends en.Mob {
                     var264 = this.attach.y + Math.sin(a) * d;
                     wander2.x = var259;
                     wander2.y = var264;
-                    super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
+                    super.setDirDelayed(this.wander.x > (this.cx + this.xr) * 24.0 ? 1 : -1);
                 }
-                var moveSpeedMul2: Float;
-                moveSpeedMul2 = super.getMoveSpeedMul();
-                super.get_mvFly().speed = 0.3 * moveSpeedMul2;
+                super.get_mvFly().speed = 0.3 * super.getMoveSpeedMul();
                 this.move.gotoPixel(this.wander.x, this.wander.y);
                 this.dx += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 this.dy += Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+            }
+        } else {
+            var move3: tool.AutoMove;
+            move3 = this.move;
+            var parent2: Entity;
+            parent2 = this.parent;
+            var var324: Float;
+            var324 = (parent2.cx + parent2.xr) * 24.0 + this.distance * Math.cos(this.angle);
+            var parent3: Entity;
+            parent3 = this.parent;
+            move3.gotoPixel(var324, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 + this.distance * Math.sin(this.angle));
+            var var346: Int = (this.parent.dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var346) {
+                this.onDirChange(var346);
+            }
+            this.dir = var346;
+            if (!this.cd.fastCheck.exists(-2069889024)) {
+                this.angle -= 3.14 * this.angSpeedFctr;
             }
         }
     }

@@ -65,11 +65,8 @@ class Bank extends BiomeDisp {
         var scale: Float = 0.8;
         var threshold: Float = 0.5;
         var flags: Int = 16777216;
-        var var56: Int = this.lmap.hei >> 1;
-        for (y in 0...var56) {
-            var var58: Int;
-            var58 = this.lmap.wid >> 1;
-            for (x in 0...var58) {
+        for (y in 0...(this.lmap.hei >> 1)) {
+            for (x in 0...(this.lmap.wid >> 1)) {
                 var cx: Int;
                 cx = x << 1;
                 var cy: Int;
@@ -79,10 +76,9 @@ class Bank extends BiomeDisp {
                 if (v <= 0.1) {
                     continue;
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
+                var lmap: LevelMap = this.lmap;
                 var var100: Bool;
-                if (cx < 0 || cx >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1) {
+                if (lmap.hasCollEq(cx, cy, 225, 1)) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     var100 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
@@ -93,7 +89,9 @@ class Bank extends BiomeDisp {
                 if (var100) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var27 = cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1;
+                    var x1: Int;
+                    x1 = cx + 1;
+                    var27 = lmap4.hasCollEq(x1, cy, 225, 1);
                 } else {
                     var27 = false;
                 }
@@ -101,7 +99,9 @@ class Bank extends BiomeDisp {
                 if (var27) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
-                    var138 = !(cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + 1 + cy * lmap5.wid] & 64 != 0);
+                    var x1b: Int;
+                    x1b = cx + 1;
+                    var138 = !(x1b >= 0 && x1b < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[x1b + cy * lmap5.wid] & 64 != 0);
                 } else {
                     var138 = false;
                 }
@@ -109,7 +109,9 @@ class Bank extends BiomeDisp {
                 if (var138) {
                     var lmap6: LevelMap;
                     lmap6 = this.lmap;
-                    var30 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
+                    var y1: Int;
+                    y1 = cy + 1;
+                    var30 = lmap6.hasCollEq(cx, y1, 225, 1);
                 } else {
                     var30 = false;
                 }
@@ -117,7 +119,9 @@ class Bank extends BiomeDisp {
                 if (var30) {
                     var lmap7: LevelMap;
                     lmap7 = this.lmap;
-                    var177 = !(cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0);
+                    var y1b: Int;
+                    y1b = cy + 1;
+                    var177 = !(cx >= 0 && cx < lmap7.wid && y1b >= 0 && y1b < lmap7.hei && lmap7.collisions[cx + y1b * lmap7.wid] & 64 != 0);
                 } else {
                     var177 = false;
                 }
@@ -125,9 +129,11 @@ class Bank extends BiomeDisp {
                 if (var177) {
                     var lmap8: LevelMap;
                     lmap8 = this.lmap;
-                    var var180: Int;
-                    var180 = cx + 1;
-                    var32 = var180 < 0 || var180 >= lmap8.wid || cy + 1 < 0 || cy + 1 >= lmap8.hei || lmap8.collisions[var180 + (cy + 1) * lmap8.wid] & 225 == 1;
+                    var x1c: Int;
+                    x1c = cx + 1;
+                    var y1c: Int;
+                    y1c = cy + 1;
+                    var32 = lmap8.hasCollEq(x1c, y1c, 225, 1);
                 } else {
                     var32 = false;
                 }
@@ -135,26 +141,32 @@ class Bank extends BiomeDisp {
                 if (var32) {
                     var lmap9: LevelMap;
                     lmap9 = this.lmap;
-                    var var200: Int;
-                    var200 = cx + 1;
-                    var219 = !(var200 >= 0 && var200 < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[var200 + (cy + 1) * lmap9.wid] & 64 != 0);
+                    var x1d: Int;
+                    x1d = cx + 1;
+                    var y1d: Int;
+                    y1d = cy + 1;
+                    var219 = !(x1d >= 0 && x1d < lmap9.wid && y1d >= 0 && y1d < lmap9.hei && lmap9.collisions[x1d + y1d * lmap9.wid] & 64 != 0);
                 } else {
                     var219 = false;
                 }
-                if (var219 && threshold < (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5) {
-                    var t: h2d.Tile;
-                    t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var235: Float;
-                    var235 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var235;
-                    if (((Std.int(var235) & 1073741823) : Int) % 2 == 0) {
-                        t.flipX();
-                        t.dx = -Std.int(0.0 * t.width);
-                        t.dy = -Std.int(0.0 * t.height);
+                if (var219) {
+                    var p: Float;
+                    p = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < p) {
+                        var t: h2d.Tile;
+                        t = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
+                        var rng2: Rand;
+                        rng2 = this.rng;
+                        var var235: Float;
+                        var235 = (rng2.seed * 16807.0) % 2147483647.0;
+                        rng2.seed = var235;
+                        if (((Std.int(var235) & 1073741823) : Int) % 2 == 0) {
+                            t.flipX();
+                            t.dx = -Std.int(0.0 * t.width);
+                            t.dy = -Std.int(0.0 * t.height);
+                        }
+                        super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                     }
-                    super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                 }
             }
         }

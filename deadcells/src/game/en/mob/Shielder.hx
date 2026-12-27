@@ -103,37 +103,34 @@ class Shielder extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var sprScaleX: Float = this.spr.scaleX;
+        var spr2:HSprite = this.spr;
+        var sprScaleX:Float = this.spr.scaleX;
         spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        var var22: Float = this.da + (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
-        this.da = var22;
+        this.da += (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
+        var var22:Float = this.da;
         if ((var22 < 0.0 ? -var22 : var22) >= 0.5) {
-            var da2: Float = this.da;
+            var da2:Float = this.da;
             this.da = (da2 > 0.0 ? 1 : (da2 < 0.0 ? -1 : 0)) * 0.5;
         }
-        var spr3: HSprite = this.spr;
-        var var37: Float = this.spr.rotation + this.da * super.get_tmod();
+        var spr3:HSprite = this.spr;
+        var var37:Float = this.spr.rotation + this.da * super.get_tmod();
         spr3.posChanged = true;
         spr3.rotation = (var37 < -1.57 ? -1.57 : (var37 > 1.57 ? 1.57 : var37));
         this.da *= Math.pow(0.9, super.get_tmod());
-        var addHS2: HSprite = this.addHS;
+        var addHS2:HSprite = this.addHS;
         addHS2.posChanged = true;
-        var var50: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        addHS2.x = var50;
+        addHS2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         addHS2.posChanged = true;
-        var var59: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        addHS2.y = var59;
-        var addHS3: HSprite = this.addHS;
+        addHS2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        var addHS3:HSprite = this.addHS;
         addHS3.posChanged = true;
         addHS3.rotation = this.spr.rotation;
-        var var72: Float = Math.cos(pr.Game.ME.ftime / 10.0);
-        this.addHS.alpha = var72 * 0.2 + 0.35;
-        var addHS4: HSprite = this.addHS;
+        this.addHS.alpha = Math.cos(pr.Game.ME.ftime / 10.0) * 0.2 + 0.35;
+        var addHS4:HSprite = this.addHS;
         addHS4.posChanged = true;
         addHS4.scaleX = this.spr.scaleX;
-        var addHS5: HSprite = this.addHS;
+        var addHS5:HSprite = this.addHS;
         addHS5.posChanged = true;
         addHS5.scaleY = this.spr.scaleY;
     }

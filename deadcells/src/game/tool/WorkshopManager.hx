@@ -58,7 +58,27 @@ class WorkshopManager {
         Sys.print("Loading items...");
         var q: Query = Query.userList(this.user, 0, 0, 1, this.appId, this.appId, 1);
         q.set_returnKeyValueTags(true);
-        q.send((__lam0: Bool) -> __anon_35923(__ClosureCtx_21820.Ctx(q, this), __lam0));
+        q.send((success: Bool) -> {
+            if (!success) {
+                Sys.println("Error!");
+                Sys.exit(1);
+            }
+            Sys.print("\r");
+            var resultsReturned: Int = q.resultsReturned;
+            if (resultsReturned > 0) {
+                Sys.println("Your workshop items:");
+                var resultsReturned2: Int = q.resultsReturned;
+                for (i in 0...resultsReturned2) {
+                    var r: steam.ugc.Query.Result = q.getResult(i);
+                    this.listAdd(r.title, () -> this.itemMenu(r), null);
+                }
+                this.listSeparator();
+            }
+            q.close();
+            this.listAdd("Create a new Workshop item", this.newItem, "n");
+            this.listAdd("Exit", () -> Sys.exit(0), "q");
+            this.listRun(null);
+        });
     }
 
     public function getItemMenu(item: Item): Void {

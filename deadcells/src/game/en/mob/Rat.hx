@@ -186,24 +186,20 @@ class Rat extends en.Mob {
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "nibble";
         }
-        return !(0.0 < Std.downcast(oldSkill, tool.skill.OldMobSkill).coolDownF) && this.get_pf() != null && e.get_pf() == this.get_pf();
+        return !(Std.downcast(oldSkill, tool.skill.OldMobSkill).coolDownF > 0.0) && this.get_pf() != null && e.get_pf() == this.get_pf();
     };
         atk.dynOnBeforePrepare = () -> {
-        var var15: Float;
-        var var40: Float;
-        var var56: Float;
-        var var22: Bool;
-        var var71: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var t: Float;
         var count: Int = 0;
         for (e in this._team.asMobs) {
+            var var22: Bool;
             if (e != this && e.type == this.type && e.life > 0) {
+                var var15: Float;
                 if (e == null) {
                     var15 = 99999.0;
                 } else {
-                    var40 = this.cx + this.xr - (e.cx + e.xr);
-                    var56 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    var k: Float = 0.020833333333333332;
+                    var var40: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var var56: Float = this.cy + this.yr - k * this.hei - (e.cy + e.yr - k * e.hei);
                     var15 = var40 * var40 + var56 * var56;
                 }
                 var22 = var15 <= 25.0;
@@ -212,12 +208,10 @@ class Rat extends en.Mob {
             }
             if (var22) {
                 for (a in (cast e.oldSkills : Array<OldSkill>)) {
-                    if (a.id == inf.id && !(0.0 < a.chargeF) && !(0.0 < a.coolDownF)) {
+                    if (a.id == inf.id && !(a.chargeF > 0.0) && !(a.coolDownF > 0.0)) {
                         count++;
-                        var71 = inf;
-                        props2 = var71.props;
-                        if (cast(var71.props.count, Int) < count) {
-                            t = (a.chargeMaxF + a.coolDownMaxF) * 0.6;
+                        if (cast(inf.props.count, Int) < count) {
+                            var t: Float = (a.chargeMaxF + a.coolDownMaxF) * 0.6;
                             a.coolDownF = t;
                         }
                     }
@@ -235,7 +229,19 @@ class Rat extends en.Mob {
         this.setGlowColor(16735022, null, null, null);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28458(__ClosureCtx_13706.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+        var p: HParticle = this._level.fx.playEnmAnim("ratAtk/fxRatAtk", (this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy + this.yr) * 24.0 + cast(inf.props.y, Float), this.dir, 1.0, atk.getCastSpeed(), null);
+        p.rotation = Math.PI / 4.0 * -(this.dir);
+        var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+        if (!play2.destroyed && play2.stack.length > 0) {
+            play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+        }
+        if (!this.moveBlocked()) {
+            this.get_mvWalk().hJump(this.dir * inf.radius, 0.75, 1.0, false);
+        }
+        this.cd._setF(1226833920, this.cd.baseFps, false);
+        atk.playReleaseSfx(null, null);
+    };
         atk.dynOnInterrupt = function(r: Float) {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);

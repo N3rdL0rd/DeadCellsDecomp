@@ -104,15 +104,9 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
 
     public function reset(): Void {
         this.spr.get_anim().play(en.deco.paintings.MedusaPainting.fadeSpriteName, null, null).onEnd(function() {
-        var pivot2: SpritePivot;
-        var var50: LibGroup;
-        var var52: LibGroup;
-        var var55: FrameData;
-        var arg0Spr: HSprite = this.spr;
-        var medusaPaintingBaseSpriteName: String = en.deco.paintings.MedusaPainting.baseSpriteName;
-                arg0Spr.set(null, medusaPaintingBaseSpriteName, 0);
-        this.playedAnim = false;
-    });
+            this.spr.set(null, en.deco.paintings.MedusaPainting.baseSpriteName);
+            this.playedAnim = false;
+        });
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = this.speed;

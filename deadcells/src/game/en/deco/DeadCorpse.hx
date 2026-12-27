@@ -24,63 +24,64 @@ class DeadCorpse extends en.deco.Pendulum {
         var dcName: String = "chainBot";
         var dc: HSprite = null;
         var slib2: SpriteLib = this._level.slib;
-        if (dcName == null || 0 < 0 || !slib2.groups.exists(dcName) || (slib2.groups.get(dcName) : LibGroup).frames.length <= 0) {
+        var randOverride: Null<(Int -> Int)> = null;
+        var frame: Int = 0;
+        if (dcName == null || frame < 0 || !slib2.groups.exists(dcName) || (slib2.groups.get(dcName) : LibGroup).frames.length <= frame) {
             throw "Unknown group " + dcName;
         }
-        var var48: LibGroup;
-        if (dcName == null) {
-            var48 = slib2.currentGroup;
-        } else {
-            var48 = slib2.groups.get(dcName);
-        }
-        var dcFrame: Int = (null == null ? Std.random : null)(var48.frames.length);
-        var var60: Bool;
+        var group: LibGroup = (dcName == null ? slib2.currentGroup : slib2.groups.get(dcName));
+        var rand: (Int -> Int) = (randOverride == null ? Std.random : randOverride);
+        var dcFrame: Int = rand(group.frames.length);
+        var useNoblood: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var60 = false;
+            useNoblood = false;
         } else {
             var slib3: SpriteLib = this._level.slib;
-            var var57: String = dcName + "_noblood";
-            if (var57 != null && dcFrame >= 0 && slib3.groups.exists(var57)) {
-                var get2: LibGroup;
-                get2 = slib3.groups.get(var57);
-                var60 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+            var nobloodName: String = dcName + "_noblood";
+            if (nobloodName != null && dcFrame >= 0 && slib3.groups.exists(nobloodName)) {
+                var get2: LibGroup = slib3.groups.get(nobloodName);
+                useNoblood = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             } else {
-                var60 = false;
+                useNoblood = false;
             }
         }
-        if (var60) {
-            var var28: Null<Int> = dcFrame;
-            if (var28 == null) {
-                var28 = 0;
+        if (useNoblood) {
+            var dcNp1: Null<h2d.Object<Dynamic>> = null;
+            var smoothVal1: Null<Bool> = null;
+            var f1: Null<Int> = dcFrame;
+            if (f1 == null) {
+                f1 = 0;
             }
-            dc = new HSprite(this._level.slib, dcName + "_noblood", var28);
-            if (null != null) {
-                null.addChild(dc);
+            dc = new HSprite(this._level.slib, dcName + "_noblood", f1, dcNp1);
+            if (dcNp1 != null) {
+                dcNp1.addChild(dc);
             }
             var dcPivot: SpritePivot = dc.pivot;
             dcPivot.centerFactorX = 0.0;
             dcPivot.centerFactorY = 0.0;
             dcPivot.usingFactor = true;
             dcPivot.isUndefined = false;
-            if (null != null) {
-                dc.smooth = null;
+            if (smoothVal1 != null) {
+                dc.smooth = smoothVal1;
             }
         } else {
-            var var73: Null<Int> = dcFrame;
-            if (var73 == null) {
-                var73 = 0;
+            var dcNp2: Null<h2d.Object<Dynamic>> = null;
+            var smoothVal2: Null<Bool> = null;
+            var f2: Null<Int> = dcFrame;
+            if (f2 == null) {
+                f2 = 0;
             }
-            dc = new HSprite(this._level.slib, dcName, var73);
-            if (null != null) {
-                null.addChild(dc);
+            dc = new HSprite(this._level.slib, dcName, f2, dcNp2);
+            if (dcNp2 != null) {
+                dcNp2.addChild(dc);
             }
             var dcPivot2: SpritePivot = dc.pivot;
             dcPivot2.centerFactorX = 0.0;
             dcPivot2.centerFactorY = 0.0;
             dcPivot2.usingFactor = true;
             dcPivot2.isUndefined = false;
-            if (null != null) {
-                dc.smooth = null;
+            if (smoothVal2 != null) {
+                dc.smooth = smoothVal2;
             }
         }
         var dcPivot3: SpritePivot = dc.pivot;

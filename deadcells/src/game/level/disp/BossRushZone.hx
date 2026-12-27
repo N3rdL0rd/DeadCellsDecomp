@@ -74,8 +74,7 @@ class BossRushZone extends BiomeDisp {
             return;
         }
         var canGear: Bool = true;
-        var zXmax: Int = z.xmax;
-        for (x in z.xmin...zXmax) {
+        for (x in z.xmin...z.xmax) {
             var var12: Bool;
             if (z.hasCeiling) {
                 var lmap2: LevelMap;
@@ -91,6 +90,7 @@ class BossRushZone extends BiomeDisp {
             if (!var12) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
+                var spotK: Int = 17;
                 var var74: Int;
                 var74 = x + z.ymin * lmap4.wid;
                 if (var74 >= lmap4.fastSpots.length) {
@@ -98,12 +98,7 @@ class BossRushZone extends BiomeDisp {
                 } else {
                     var var20: SpotFlags;
                     var20 = lmap4.fastSpots[var74];
-                    if (var20 != null) {
-                        var var79: Int = (31 < 17 ? var20.high : var20.low);
-                        var19 = var79 & 1 << 17 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var19 = var20 != null && (spotK > 31 ? var20.high : var20.low) & 1 << spotK != 0;
                 }
             } else {
                 var19 = true;
@@ -124,8 +119,7 @@ class BossRushZone extends BiomeDisp {
         }
         if (var99) {
             var can3: Bool = true;
-            var zXmax2: Int = z.xmax;
-            for (x in z.xmin...zXmax2) {
+            for (x in z.xmin...z.xmax) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
                 var var105: Int;
@@ -416,37 +410,24 @@ class BossRushZone extends BiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
-        var g: { var delay: Float; var hbe: HSpriteBE; };
-        var cd2: Cooldown;
-        var var47: Int;
-        var var48: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var var18: Bool;
-        var gHbe: HSpriteBE;
-        var var85: AnimManager;
-        var var90: Bool;
-        var tw2: Tweenie;
-        var var37: (Void -> Dynamic);
-        var var38: (Void -> Float);
-        var var39: ((Dynamic) -> Void);
-        var var40: ((Float) -> Void);
-        var _tween: Tween;
         super.updateBiomeFx();
         var gearsLength: Int = this.gears.length;
         for (i in 0...gearsLength) {
-            g = this.gears[i];
-            cd2 = this.cd;
-            var47 = 411041792 | (i & 4194303);
-            var48 = g.delay * this.cd.baseFps;
-            fastCheck2 = cd2.fastCheck;
+            var g: { var delay: Float; var hbe: HSpriteBE; } = this.gears[i];
+            var cd2: Cooldown = this.cd;
+            var var47: Int = 411041792 | (i & 4194303);
+            var var48: Float = g.delay * this.cd.baseFps;
+            var fastCheck2: haxe.ds.IntMap<Dynamic> = cd2.fastCheck;
+            var var18: Bool;
             if (cd2.fastCheck.exists(var47)) {
                 var18 = true;
             } else {
                 cd2._setCd(var47, var48, false, null);
                 var18 = false;
             }
+            var var90: Bool;
             if (!var18) {
-                gHbe = g.hbe;
+                var gHbe: HSpriteBE = g.hbe;
                 if (gHbe._animManager == null) {
                     gHbe._animManager = new AnimManager(gHbe);
                     if (gHbe.batch != null) {
@@ -456,22 +437,14 @@ class BossRushZone extends BiomeDisp {
                         gHbe.onAnimManAlloc(gHbe._animManager);
                     }
                 }
-                var85 = gHbe._animManager;
+                var var85: AnimManager = gHbe._animManager;
                 var90 = !(!var85.destroyed && var85.stack.length > 0);
             } else {
                 var90 = false;
             }
             if (var90) {
-                tw2 = this.tw;
-                var37 = () -> g.hbe.rotation;
-                if (var37 == null) {
-                    var38 = null;
-                } else {
-                    var38 = () -> cast(var37(), Float);
-                }
-                var39 = (_setV) -> g.hbe.rotation = cast(_setV, Float);
-                var40 = var39;
-                _tween = tw2.create_(var38, var40, null, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
+                var tw2: Tweenie = this.tw;
+                var _tween: Tween = tw2.create_(function(): Dynamic { return g.hbe.rotation; }, function(_setV: Dynamic): Void { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667, TType.TElasticEnd, 200.0);
             }
         }
     }

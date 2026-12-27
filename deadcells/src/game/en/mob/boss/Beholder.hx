@@ -1477,17 +1477,17 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.get_mvFly().onTargetReached = function() {
         var var20: Float = this.dy * 5.0;
         var arg0DxChainLR: Float = this.dxChainLR;
-        if ((arg0DxChainLR < 0.0 ? -arg0DxChainLR : arg0DxChainLR) < (var20 < 0.0 ? -var20 : var20)) {
+        if ((var20 < 0.0 ? -var20 : var20) > (arg0DxChainLR < 0.0 ? -arg0DxChainLR : arg0DxChainLR)) {
             this.dxChainLR = this.dy * 5.0;
         }
         var var28: Float = this.dx * 5.0;
         var arg0DxChainTop: Float = this.dxChainTop;
-        if ((arg0DxChainTop < 0.0 ? -arg0DxChainTop : arg0DxChainTop) < (var28 < 0.0 ? -var28 : var28)) {
+        if ((var28 < 0.0 ? -var28 : var28) > (arg0DxChainTop < 0.0 ? -arg0DxChainTop : arg0DxChainTop)) {
             this.dxChainTop = this.dx * 5.0;
         }
         this.move.stop();
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(-1663041536, (this.bossLevel == 1 ? 2.0 : (this.bossLevel != 2 && this.bossLevel != 3 ? (this.bossLevel != 4 && this.bossLevel != 5 ? (this.bossLevel != 6 && this.bossLevel != 7 ? 2.0 : 1.25) : 1.5) : 1.75)) * this.cd.baseFps, false);
+        arg0Cd._setF(-1663041536, (this.bossLevel == 1 ? 2.0 : (this.bossLevel == 2 || this.bossLevel == 3 ? 1.75 : (this.bossLevel == 4 || this.bossLevel == 5 ? 1.5 : (this.bossLevel == 6 || this.bossLevel == 7 ? 1.25 : 2.0)))) * this.cd.baseFps, false);
     };
     }
 
@@ -1539,142 +1539,83 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             super.get_mvFly().goto(destMove.cx, destMove.cy);
             var var172: Float;
             if (this.bossLevel == 1) {
-                var rseed2: Rand;
-                rseed2 = this.rseed;
-                var var159: Float;
-                var159 = (rseed2.seed * 16807.0) % 2147483647.0;
+                var rseed2: Rand = this.rseed;
+                var var159: Float = (rseed2.seed * 16807.0) % 2147483647.0;
                 rseed2.seed = var159;
                 var172 = 3.0 + ((Std.int(var159) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+            } else if (this.bossLevel == 2 || this.bossLevel == 3) {
+                var rseed3: Rand = this.rseed;
+                var var182: Float = (rseed3.seed * 16807.0) % 2147483647.0;
+                rseed3.seed = var182;
+                var172 = 4.0 + ((Std.int(var182) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+            } else if (this.bossLevel == 4 || this.bossLevel == 5) {
+                var rseed4: Rand = this.rseed;
+                var var204: Float = (rseed4.seed * 16807.0) % 2147483647.0;
+                rseed4.seed = var204;
+                var172 = 5.0 + ((Std.int(var204) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
+            } else if (this.bossLevel == 6 || this.bossLevel == 7) {
+                var rseed5: Rand = this.rseed;
+                var var226: Float = (rseed5.seed * 16807.0) % 2147483647.0;
+                rseed5.seed = var226;
+                var172 = 6.0 + ((Std.int(var226) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
             } else {
-                if (this.bossLevel != 2 && this.bossLevel != 3) {
-                    if (this.bossLevel != 4 && this.bossLevel != 5) {
-                        if (this.bossLevel != 6 && this.bossLevel != 7) {
-                            var172 = 3.0;
-                        } else {
-                            var rseed5: Rand;
-                            rseed5 = this.rseed;
-                            var var226: Float;
-                            var226 = (rseed5.seed * 16807.0) % 2147483647.0;
-                            rseed5.seed = var226;
-                            var172 = 6.0 + ((Std.int(var226) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
-                        }
-                    } else {
-                        var rseed4: Rand;
-                        rseed4 = this.rseed;
-                        var var204: Float;
-                        var204 = (rseed4.seed * 16807.0) % 2147483647.0;
-                        rseed4.seed = var204;
-                        var172 = 5.0 + ((Std.int(var204) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
-                    }
-                } else {
-                    var rseed3: Rand;
-                    rseed3 = this.rseed;
-                    var var182: Float;
-                    var182 = (rseed3.seed * 16807.0) % 2147483647.0;
-                    rseed3.seed = var182;
-                    var172 = 4.0 + ((Std.int(var182) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
-                }
+                var172 = 3.0;
             }
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = var172 * moveSpeedMul;
         }
-        var var32: Bool;
-        if (this.bossRushModifiers.moreTentacles > 0) {
-            var var249: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
-            if (!var249 && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles) {
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var var267: Float;
-                var267 = this.bossRushModifiers.ttclCooldown * this.cd.baseFps;
-                if (cd2.fastCheck.exists(-1648361472)) {
-                    var32 = true;
-                } else {
-                    cd2._setF(-1648361472, var267, false);
-                    var32 = false;
-                }
-            } else {
-                var32 = false;
-            }
-        } else {
-            var32 = false;
-        }
-        if (var32) {
+        if (this.bossRushModifiers.moreTentacles > 0 && !(this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6) && (pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles && this.cd._hasSetF(-1648361472, this.bossRushModifiers.ttclCooldown * this.cd.baseFps, false)) {
             this.tentaclesAtk.prepare(null);
         }
         if (!this.cd.fastCheck.exists(-1665138688)) {
-            if (this.affects[23].length <= 0) {
-                if (this.affects[8].length <= 0) {
-                    if (this.shockAtk != null && this.shockAtk.isReady() && this.spikesAreaTouched().length > 0 && this.lastSkillUsed != this.shockAtk && this.bossLevel >= 3) {
-                        this.shockAtk.prepare(null);
-                    } else {
-                        if (this.megaShootSpikesAtk != null && this.megaShootSpikesAtk.isReady() && this.lastSkillUsed != this.megaShootSpikesAtk && (this.bossLevel >= 5 || this.nextIsMegaShoot)) {
-                            this.prepareMegaShoot();
-                        } else {
-                            if (this.shootSpikesAtk != null && this.shootSpikesAtk.isReady() && this.lastSkillUsed != this.shootSpikesAtk) {
-                                var var342: Array<tool.CPoint>;
-                                var342 = ([] : Array<tool.CPoint>);
-                                for (var347 in this.availableSquares) {
-                                    var gameHero: en.Hero;
-                                    gameHero = this._level.game.hero;
-                                    var cx2: Int;
-                                    cx2 = gameHero.cx;
-                                    var cx3: Float;
-                                    cx3 = gameHero.cx;
-                                    var xr2: Float;
-                                    xr2 = gameHero.xr;
-                                    var var354: Float;
-                                    var354 = cx3 + gameHero.xr;
-                                    var cy2: Int;
-                                    cy2 = gameHero.cy;
-                                    var cy3: Float;
-                                    cy3 = gameHero.cy;
-                                    var yr2: Float;
-                                    yr2 = gameHero.yr;
-                                    var var358: Float;
-                                    var358 = cy3 + gameHero.yr;
-                                    var hei2: Float;
-                                    hei2 = gameHero.hei;
-                                    var var362: Float;
-                                    var362 = var358 - 0.020833333333333332 * gameHero.hei;
-                                    var var366: Float;
-                                    var366 = var347.cx + 0.5;
-                                    var var370: Float;
-                                    var370 = var347.cy + 0.5;
-                                    if (Math.sqrt((var354 - var366) * (var354 - var366) + (var362 - var370) * (var362 - var370)) > 10.0) {
-                                        var342.push(var347);
-                                    }
-                                }
-                                var spotDest: tool.CPoint;
-                                spotDest = this.rseed.arrayPick((cast var342 : Array<Dynamic>));
-                                var destX: Float;
-                                destX = (spotDest.cx + 0.5) * 24.0;
-                                var destY: Float;
-                                destY = (spotDest.cy + 0.5) * 24.0;
-                                var ang: Float;
-                                ang = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
-                                var eye2: HSprite;
-                                eye2 = this.eye;
-                                var var414: Float;
-                                var414 = Math.cos(ang) * this.radius;
-                                var var419: Float;
-                                var419 = Math.sin(ang) * this.radius;
-                                eye2.posChanged = true;
-                                eye2.x = var414 * 0.2;
-                                eye2.posChanged = true;
-                                eye2.y = var419 * 0.2;
-                                var eye3: HSprite;
-                                eye3 = this.eye;
-                                                                eye3.set(null, null, 2);
-                                this.dashTo(destX, destY, 0.5, () -> this.shootSpikesAtk.prepare(null));
-                            } else {
-                                if (this.dashAtk != null && this.dashAtk.isReady() && this.lastSkillUsed != this.dashAtk) {
-                                    this.dashAtk.prepare(null);
-                                }
-                            }
-                        }
+            if (this.affects[23].length > 0 || this.affects[8].length > 0) {
+                return;
+            }
+            if (this.shockAtk != null && this.shockAtk.isReady() && this.spikesAreaTouched().length > 0 && this.lastSkillUsed != this.shockAtk && this.bossLevel >= 3) {
+                this.shockAtk.prepare(null);
+            } else if (this.megaShootSpikesAtk != null && this.megaShootSpikesAtk.isReady() && this.lastSkillUsed != this.megaShootSpikesAtk && (this.bossLevel >= 5 || this.nextIsMegaShoot)) {
+                this.prepareMegaShoot();
+            } else if (this.shootSpikesAtk != null && this.shootSpikesAtk.isReady() && this.lastSkillUsed != this.shootSpikesAtk) {
+                var var342: Array<tool.CPoint>;
+                var342 = ([] : Array<tool.CPoint>);
+                for (var347 in this.availableSquares) {
+                    var gameHero: en.Hero = this._level.game.hero;
+                    var var354: Float;
+                    var354 = gameHero.cx + gameHero.xr;
+                    var var358: Float;
+                    var358 = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                    var var366: Float;
+                    var366 = var347.cx + 0.5;
+                    var var370: Float;
+                    var370 = var347.cy + 0.5;
+                    if (Math.sqrt((var354 - var366) * (var354 - var366) + (var358 - var370) * (var358 - var370)) > 10.0) {
+                        var342.push(var347);
                     }
-                    return;
                 }
+                var spotDest: tool.CPoint;
+                spotDest = this.rseed.arrayPick((cast var342 : Array<Dynamic>));
+                var destX: Float;
+                destX = (spotDest.cx + 0.5) * 24.0;
+                var destY: Float;
+                destY = (spotDest.cy + 0.5) * 24.0;
+                var ang: Float;
+                ang = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
+                var eye2: HSprite;
+                eye2 = this.eye;
+                var var414: Float;
+                var414 = Math.cos(ang) * this.radius * 0.2;
+                var var419: Float;
+                var419 = Math.sin(ang) * this.radius * 0.2;
+                eye2.posChanged = true;
+                eye2.x = var414;
+                eye2.posChanged = true;
+                eye2.y = var419;
+                this.eye.set(null, null, 2);
+                this.dashTo(destX, destY, 0.5, function(): Void {
+                    this.shootSpikesAtk.prepare(null);
+                });
+            } else if (this.dashAtk != null && this.dashAtk.isReady() && this.lastSkillUsed != this.dashAtk) {
+                this.dashAtk.prepare(null);
             }
         }
     }
@@ -1682,9 +1623,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function prepareMegaShoot(): Void {
         this.setPlatformsState(true);
         this.nextIsMegaShoot = false;
+        var beh: en.mob.boss.Beholder = this;
         var var5: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         for (var12 in this.availableSquares) {
-            if (this.initialY / 24.0 - 5.0 >= var12.cy) {
+            if (var12.cy <= beh.initialY / 24.0 - 5.0) {
                 var5.push(var12);
             }
         }
@@ -1696,7 +1638,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eye2.x = 0.0;
         eye2.posChanged = true;
         eye2.y = 0.0;
-        this.dashTo(destX * 24, destY * 24, 0.5, () -> this.megaShootSpikesAtk.prepare(null));
+        this.dashTo(destX * 24, destY * 24, 0.5, function(): Void {
+            this.megaShootSpikesAtk.prepare(null);
+        });
     }
 
     public override function canBeDetected(): Bool {

@@ -381,7 +381,31 @@ class SubTeleporter extends en.Interactive {
         var cBy: en.Hero = by;
         var cThis: en.inter.SubTeleporter = this;
         var cTo: { var isTeleporter: Bool; var pt: tool.CPoint; } = to;
-        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, () -> __anon_23250(__ClosureCtx_9503.Ctx(cBy, cThis, cTo)), null);
+        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {
+            if (!cTo.isTeleporter) {
+                for (e in (cast pr.Level.inlineL41(cThis._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    var var14: Float;
+                    if (e == null) {
+                        var14 = 99999.0;
+                    } else {
+                        var var27: Float;
+                        if (e == null) {
+                            var27 = 99999.0;
+                        } else {
+                            var var35: Float = cBy.cx + cBy.xr - (e.cx + e.xr);
+                            var var16: Float = 0.020833333333333332;
+                            var var51: Float = cBy.cy + cBy.yr - var16 * cBy.hei - (e.cy + e.yr - var16 * e.hei);
+                            var27 = var35 * var35 + var51 * var51;
+                        }
+                        var14 = Math.sqrt(var27);
+                    }
+                    if (var14 <= 8.0) {
+                        e.setAffectS(9, 2.0);
+                    }
+                }
+                cBy.setAffectS(28, 3.0);
+            }
+        }, null);
     }
 
     public override function postUpdate(): Void {

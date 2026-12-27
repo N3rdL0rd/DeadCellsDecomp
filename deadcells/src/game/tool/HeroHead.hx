@@ -108,53 +108,13 @@ class HeroHead implements hxbit.Serializable {
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         this.cd.init(this.onCooldownEnd);
         var scrollerFogColor: h3d.Vector = level_.lDisp.level.scroller.fogColor;
-        var w2: Float = scrollerFogColor.w;
-        var var22: Float;
-        if (w2 < 0.0) {
-            var22 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var22 = 1.0;
-            } else {
-                var22 = w2;
-            }
-        }
+        var var22: Float = scrollerFogColor.w < 0.0 ? 0.0 : (scrollerFogColor.w > 1.0 ? 1.0 : scrollerFogColor.w);
         var var86: Int = Std.int(var22 * 255.0 + 0.499) << 24;
-        var x2: Float = scrollerFogColor.x;
-        var var27: Float;
-        if (x2 < 0.0) {
-            var27 = 0.0;
-        } else {
-            if (x2 > 1.0) {
-                var27 = 1.0;
-            } else {
-                var27 = x2;
-            }
-        }
+        var var27: Float = scrollerFogColor.x < 0.0 ? 0.0 : (scrollerFogColor.x > 1.0 ? 1.0 : scrollerFogColor.x);
         var var92: Int = var86 | Std.int(var27 * 255.0 + 0.499) << 16;
-        var y2: Float = scrollerFogColor.y;
-        var var33: Float;
-        if (y2 < 0.0) {
-            var33 = 0.0;
-        } else {
-            if (y2 > 1.0) {
-                var33 = 1.0;
-            } else {
-                var33 = y2;
-            }
-        }
+        var var33: Float = scrollerFogColor.y < 0.0 ? 0.0 : (scrollerFogColor.y > 1.0 ? 1.0 : scrollerFogColor.y);
         var var99: Int = var92 | Std.int(var33 * 255.0 + 0.499) << 8;
-        var z2: Float = scrollerFogColor.z;
-        var var38: Float;
-        if (z2 < 0.0) {
-            var38 = 0.0;
-        } else {
-            if (z2 > 1.0) {
-                var38 = 1.0;
-            } else {
-                var38 = z2;
-            }
-        }
+        var var38: Float = scrollerFogColor.z < 0.0 ? 0.0 : (scrollerFogColor.z > 1.0 ? 1.0 : scrollerFogColor.z);
         var var107: Int = var99 | Std.int(var38 * 255.0 + 0.499) & 16777215;
         var var116: Float = (var107 >> 16 & 255) / 255.0;
         var var118: Float = (var107 >> 8 & 255) / 255.0;
@@ -215,7 +175,7 @@ class HeroHead implements hxbit.Serializable {
             var162 = var58;
         } else {
             var var164: Float = var48 * 6.0;
-            var var165: Int = Math.floor(var48 * 6.0);
+            var var165: Int = Math.floor(var164);
             var var167: Float = 0.1 * (1.0 - var49);
             var var169: Float = 0.1 * (1.0 - var49 * (var164 - var165));
             var var175: Float = 0.1 * (1.0 - var49 * (1.0 - (var164 - var165)));
@@ -223,27 +183,26 @@ class HeroHead implements hxbit.Serializable {
             var var178: Float;
             var var179: Float;
             if (var165 != 0 && var165 != 6) {
-                switch (var165) {
-                    case 1:
-                        var177 = var169;
-                        var178 = 0.1;
-                        var179 = var167;
-                    case 2:
-                        var177 = var167;
-                        var178 = 0.1;
-                        var179 = var175;
-                    case 3:
-                        var177 = var167;
-                        var178 = var169;
-                        var179 = 0.1;
-                    case 4:
-                        var177 = var175;
-                        var178 = var167;
-                        var179 = 0.1;
-                    default:
-                        var177 = 0.1;
-                        var178 = var167;
-                        var179 = var169;
+                if (var165 == 1) {
+                    var177 = var169;
+                    var178 = 0.1;
+                    var179 = var167;
+                } else if (var165 == 2) {
+                    var177 = var167;
+                    var178 = 0.1;
+                    var179 = var175;
+                } else if (var165 == 3) {
+                    var177 = var167;
+                    var178 = var169;
+                    var179 = 0.1;
+                } else if (var165 == 4) {
+                    var177 = var175;
+                    var178 = var167;
+                    var179 = 0.1;
+                } else {
+                    var177 = 0.1;
+                    var178 = var167;
+                    var179 = var169;
                 }
             } else {
                 var177 = 0.1;

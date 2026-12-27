@@ -137,95 +137,88 @@ class Viewport extends Process implements hxbit.Serializable {
             var bmpFocus3: HSprite = this.bmpFocus;
             var var29: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var bmpFocus2: HSprite = this.bmpFocus;
-            var var18: h2d.col.IPoint;
+            var offset: h2d.col.IPoint;
             if (!bmpFocus2.destroyed && bmpFocus2.lib != null && bmpFocus2.groupName != null && bmpFocus2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = bmpFocus2.frameData;
+                var frameData2: FrameData = bmpFocus2.frameData;
                 bmpFocus2.rawTile.setPosition(frameData2.x, frameData2.y);
                 bmpFocus2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var18 = new h2d.col.IPoint();
-                if (!bmpFocus2.pivot.isUndefined && !bmpFocus2.pivot.usingFactor) {
-                    var18.x = -Std.int(bmpFocus2.pivot.coordX + realX2);
-                    var18.y = -Std.int(bmpFocus2.pivot.coordY + realY2);
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
+                offset = new h2d.col.IPoint();
+                var pivot1: libs.heaps.slib.SpritePivot = bmpFocus2.pivot;
+                if (!pivot1.isUndefined && !pivot1.usingFactor) {
+                    offset.x = -Std.int(bmpFocus2.pivot.coordX + realX2);
+                    offset.y = -Std.int(bmpFocus2.pivot.coordY + realY2);
                 } else {
-                    if (!bmpFocus2.pivot.isUndefined && bmpFocus2.pivot.usingFactor) {
-                        var18.x = -Std.int(realWid2 * bmpFocus2.pivot.centerFactorX + realX2);
-                        var18.y = -Std.int(realHei2 * bmpFocus2.pivot.centerFactorY + realY2);
+                    var pivot2: libs.heaps.slib.SpritePivot = bmpFocus2.pivot;
+                    if (!pivot2.isUndefined && pivot2.usingFactor) {
+                        offset.x = -Std.int(realWid2 * bmpFocus2.pivot.centerFactorX + realX2);
+                        offset.y = -Std.int(realHei2 * bmpFocus2.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = bmpFocus2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = bmpFocus2.rawTile.height;
-                var18 = new h2d.col.IPoint();
-                if (!bmpFocus2.pivot.isUndefined && !bmpFocus2.pivot.usingFactor) {
-                    var18.x = -Std.int(bmpFocus2.pivot.coordX);
-                    var18.y = -Std.int(bmpFocus2.pivot.coordY);
+                var rawTileWidth: Float = bmpFocus2.rawTile.width;
+                var rawTileHeight: Float = bmpFocus2.rawTile.height;
+                offset = new h2d.col.IPoint();
+                var pivot3: libs.heaps.slib.SpritePivot = bmpFocus2.pivot;
+                if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                    offset.x = -Std.int(bmpFocus2.pivot.coordX);
+                    offset.y = -Std.int(bmpFocus2.pivot.coordY);
                 } else {
-                    if (!bmpFocus2.pivot.isUndefined && bmpFocus2.pivot.usingFactor) {
-                        var18.x = -Std.int(rawTileWidth * bmpFocus2.pivot.centerFactorX);
-                        var18.y = -Std.int(rawTileHeight * bmpFocus2.pivot.centerFactorY);
+                    var pivot4: libs.heaps.slib.SpritePivot = bmpFocus2.pivot;
+                    if (!pivot4.isUndefined && pivot4.usingFactor) {
+                        offset.x = -Std.int(rawTileWidth * bmpFocus2.pivot.centerFactorX);
+                        offset.y = -Std.int(rawTileHeight * bmpFocus2.pivot.centerFactorY);
                     }
                 }
             }
-            bmpFocus2.rawTile.dx = var18.x;
-            bmpFocus2.rawTile.dy = var18.y;
+            bmpFocus2.rawTile.dx = offset.x;
+            bmpFocus2.rawTile.dy = offset.y;
             bmpFocus3.posChanged = true;
             bmpFocus3.scaleX = var29 / bmpFocus2.rawTile.width;
             var bmpFocus4: HSprite = this.bmpFocus;
             var var108: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bmpFocus5: HSprite = this.bmpFocus;
-            var var130: h2d.col.IPoint;
             if (!bmpFocus5.destroyed && bmpFocus5.lib != null && bmpFocus5.groupName != null && bmpFocus5.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = bmpFocus5.frameData;
+                var frameData3: FrameData = bmpFocus5.frameData;
                 bmpFocus5.rawTile.setPosition(frameData3.x, frameData3.y);
                 bmpFocus5.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
-                var130 = new h2d.col.IPoint();
-                if (!bmpFocus5.pivot.isUndefined && !bmpFocus5.pivot.usingFactor) {
-                    var130.x = -Std.int(bmpFocus5.pivot.coordX + realX3);
-                    var130.y = -Std.int(bmpFocus5.pivot.coordY + realY3);
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
+                offset = new h2d.col.IPoint();
+                var pivot5: libs.heaps.slib.SpritePivot = bmpFocus5.pivot;
+                if (!pivot5.isUndefined && !pivot5.usingFactor) {
+                    offset.x = -Std.int(bmpFocus5.pivot.coordX + realX3);
+                    offset.y = -Std.int(bmpFocus5.pivot.coordY + realY3);
                 } else {
-                    if (!bmpFocus5.pivot.isUndefined && bmpFocus5.pivot.usingFactor) {
-                        var130.x = -Std.int(realWid3 * bmpFocus5.pivot.centerFactorX + realX3);
-                        var130.y = -Std.int(realHei3 * bmpFocus5.pivot.centerFactorY + realY3);
+                    var pivot6: libs.heaps.slib.SpritePivot = bmpFocus5.pivot;
+                    if (!pivot6.isUndefined && pivot6.usingFactor) {
+                        offset.x = -Std.int(realWid3 * bmpFocus5.pivot.centerFactorX + realX3);
+                        offset.y = -Std.int(realHei3 * bmpFocus5.pivot.centerFactorY + realY3);
                     }
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = bmpFocus5.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = bmpFocus5.rawTile.height;
-                var130 = new h2d.col.IPoint();
-                if (!bmpFocus5.pivot.isUndefined && !bmpFocus5.pivot.usingFactor) {
-                    var130.x = -Std.int(bmpFocus5.pivot.coordX);
-                    var130.y = -Std.int(bmpFocus5.pivot.coordY);
+                var rawTileWidth2: Float = bmpFocus5.rawTile.width;
+                var rawTileHeight2: Float = bmpFocus5.rawTile.height;
+                offset = new h2d.col.IPoint();
+                var pivot7: libs.heaps.slib.SpritePivot = bmpFocus5.pivot;
+                if (!pivot7.isUndefined && !pivot7.usingFactor) {
+                    offset.x = -Std.int(bmpFocus5.pivot.coordX);
+                    offset.y = -Std.int(bmpFocus5.pivot.coordY);
                 } else {
-                    if (!bmpFocus5.pivot.isUndefined && bmpFocus5.pivot.usingFactor) {
-                        var130.x = -Std.int(rawTileWidth2 * bmpFocus5.pivot.centerFactorX);
-                        var130.y = -Std.int(rawTileHeight2 * bmpFocus5.pivot.centerFactorY);
+                    var pivot8: libs.heaps.slib.SpritePivot = bmpFocus5.pivot;
+                    if (!pivot8.isUndefined && pivot8.usingFactor) {
+                        offset.x = -Std.int(rawTileWidth2 * bmpFocus5.pivot.centerFactorX);
+                        offset.y = -Std.int(rawTileHeight2 * bmpFocus5.pivot.centerFactorY);
                     }
                 }
             }
-            bmpFocus5.rawTile.dx = var130.x;
-            bmpFocus5.rawTile.dy = var130.y;
+            bmpFocus5.rawTile.dx = offset.x;
+            bmpFocus5.rawTile.dy = offset.y;
             bmpFocus4.posChanged = true;
             bmpFocus4.scaleY = var108 / bmpFocus5.rawTile.height;
         }

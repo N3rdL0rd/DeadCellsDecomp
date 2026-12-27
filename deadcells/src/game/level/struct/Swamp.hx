@@ -171,103 +171,71 @@ class Swamp extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var ids: Array<Int> = ([] : Array<Int>);
-        var i1: Int = 0;
-        var i: Int;
-        var var11: Int;
-        while (i1 < 4) {
-            i1++;
-            var treeTop: RoomNode;
-            if (ids.length == 0) {
-                var var7: Array<Int> = ([] : Array<Int>);
-                var treesLength: Int = this.trees.length;
-                for (i in 0...treesLength) {
-                    var nodes2: haxe.ds.StringMap<RoomNode>;
-                    nodes2 = this.nodes;
-                    var11 = i;
-                    var var15: hl.Ref<Int>;
-                    var15 = new hl.Ref(var11);
-                    var var47: hl.Bytes;
-                    var47 = Native.n6267_itos(var11, var15);
-                    var var48: String;
-                    var48 = "treeTop" + (@:privateAccess String.__alloc__(var47, var11));
-                    if (nodes2.exists(var48)) {
-                        var11 = var7.push(i);
-                    }
-                }
-                ids = var7;
-            }
-            var id: Null<Int> = this.rng.arraySplice((cast ids : Array<Dynamic>));
-            var var50: String = (id == null ? null : Std.string(id));
-            treeTop = super.getId("treeTop" + var50);
-            var rng3: Rand = this.rng;
-            var var54: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var27 in this.all) {
-                if (var27.children.length == 0 && treeTop.isParentOf(var27, null)) {
-                    var54.push(var27);
+    var ids: Array<Int> = ([] : Array<Int>);
+    for (i in 0...4) {
+        var treeTop: RoomNode;
+        if (ids.length == 0) {
+            var newIds: Array<Int> = ([] : Array<Int>);
+            for (i in 0...this.trees.length) {
+                if (this.nodes.exists("treeTop" + i)) {
+                    newIds.push(i);
                 }
             }
-            var arrayPick2: Dynamic = rng3.arrayPick((cast var54 : Array<Dynamic>));
-            var branch: RoomNode = arrayPick2;
-            var createNode2: RoomNode = super.createNode("Combat", null, 1, null);
-            var branchUid: String = branch.uid;
-            var room: RoomNode;
-            room = createNode2.addBetween(treeTop.uid, branch.uid, null);
-            if (room.parent == treeTop) {
-                var var33: LinkConstraint = ((cast(id, Int) : Int) % 2 != 1 && id != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
-                room.setConstraint(var33);
+            ids = newIds;
+        }
+        var id: Null<Int> = this.rng.arraySplice((cast ids : Array<Dynamic>));
+        treeTop = super.getId("treeTop" + id);
+        var rng3: Rand = this.rng;
+        var ends: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (node in this.all) {
+            if (node.children.length == 0 && treeTop.isParentOf(node, null)) {
+                ends.push(node);
             }
         }
-        var count: Int;
-        if (this.treeIds.length > 0) {
-            count = 2;
-        } else {
-            var rng4: Rand = this.rng;
-            var var83: Float = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var83;
-            count = 1 + ((Std.int(var83) & 1073741823) : Int) % 2;
-        }
-        i = 0;
-        while (i < count) {
-            i++;
-            this.createBranch(super.createNode("Combat", null, null, null));
-        }
-        var rng5: Rand = this.rng;
-        var var101: Float = (rng5.seed * 16807.0) % 2147483647.0;
-        rng5.seed = var101;
-        if (((Std.int(var101) & 1073741823) : Int) % 10007 / 10007.0 < 0.4) {
-            var rng2: Rand = this.rng;
-            var var113: Array<RoomNode> = ([] : Array<RoomNode>);
-            for (var118 in this.all) {
-                if (var118.rType == "Combat" && var118.group == 1 && var118.children.length > 0) {
-                    var113.push(var118);
-                }
-            }
-            (rng2.arrayPick((cast var113 : Array<Dynamic>)) : RoomNode).group = 11;
-        }
-        var treesLength2: Int = this.trees.length;
-        for (i in 0...treesLength2) {
-            var11 = 2;
-            var var136: Int;
-            var136 = i % var11;
-            var11 = 1;
-            if (var136 == var11) {
-                super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
-                super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
-                super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
-            }
-        }
-        var treesLength3: Int = this.trees.length;
-        for (i in 0...treesLength3) {
-            var11 = 2;
-            var var182: Int;
-            var182 = i % var11;
-            var11 = 0;
-            if (var182 == var11) {
-                super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addAfter(this.trees[i], null);
-            }
+        var branch: RoomNode = rng3.arrayPick((cast ends : Array<Dynamic>));
+        var room: RoomNode = super.createNode("Combat", null, 1, null).addBetween(treeTop.uid, branch.uid, null);
+        if (room.parent == treeTop) {
+            room.setConstraint((cast(id, Int) : Int) % 2 != 1 && id != 0 ? LinkConstraint.RightOnly : LinkConstraint.LeftOnly);
         }
     }
+    var count: Int;
+    if (this.treeIds.length > 0) {
+        count = 2;
+    } else {
+        var rng4: Rand = this.rng;
+        var var83: Float = (rng4.seed * 16807.0) % 2147483647.0;
+        rng4.seed = var83;
+        count = 1 + ((Std.int(var83) & 1073741823) : Int) % 2;
+    }
+    for (i in 0...count) {
+        this.createBranch(super.createNode("Combat", null, null, null));
+    }
+    var rng5: Rand = this.rng;
+    var var101: Float = (rng5.seed * 16807.0) % 2147483647.0;
+    rng5.seed = var101;
+    if (((Std.int(var101) & 1073741823) : Int) % 10007 / 10007.0 < 0.4) {
+        var rng2: Rand = this.rng;
+        var candidates: Array<RoomNode> = ([] : Array<RoomNode>);
+        for (node in this.all) {
+            if (node.rType == "Combat" && node.group == 1 && node.children.length > 0) {
+                candidates.push(node);
+            }
+        }
+        (rng2.arrayPick((cast candidates : Array<Dynamic>)) : RoomNode).group = 11;
+    }
+    for (i in 0...this.trees.length) {
+        if (i % 2 == 1) {
+            super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
+            super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
+            super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addBefore(this.trees[i], null);
+        }
+    }
+    for (i in 0...this.trees.length) {
+        if (i % 2 == 0) {
+            super.createNode("Combat", null, 73, null).setConstraint(LinkConstraint.VerticalOnly).addAfter(this.trees[i], null);
+        }
+    }
+}
 
     public override function addTeleports(): Void {
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);

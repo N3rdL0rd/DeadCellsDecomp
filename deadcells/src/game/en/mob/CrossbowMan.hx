@@ -50,66 +50,31 @@ class CrossbowMan extends en.Mob {
         this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/CrossbowMan_tracks.json", hxd.res.Resource); }));
         this.spr.get_anim().registerStateAnim("land", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
+        var var18: Bool;
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
-        var arg0Yr: Float;
         var var8: LevelMap;
-        var groundYr: Float;
-        var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var71: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
+            get2 = this._level == null ? null : this._level.map;
             if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
+                    var8 = this._level == null ? null : this._level.map;
+                    if (this.yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -120,73 +85,37 @@ class CrossbowMan extends en.Mob {
         } else {
             var18 = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-        } else {
+        if (var18) {
             return false;
         }
-        return !var71;
+        return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
+        var var18: Bool;
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
-        var arg0Yr: Float;
         var var8: LevelMap;
-        var groundYr: Float;
-        var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
+            get2 = this._level == null ? null : this._level.map;
             if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
+                    var8 = this._level == null ? null : this._level.map;
+                    if (this.yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -203,66 +132,32 @@ class CrossbowMan extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, 1.75, function(): Bool {
+        var var18: Bool;
+        var var21: Bool;
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
-        var arg0Yr: Float;
         var var8: LevelMap;
-        var groundYr: Float;
-        var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
-        var var21: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
+            get2 = this._level == null ? null : this._level.map;
             if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
+                    var8 = this._level == null ? null : this._level.map;
+                    if (this.yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -274,8 +169,7 @@ class CrossbowMan extends en.Mob {
             var18 = false;
         }
         if (var18) {
-            var arg0Dx: Float = this.dx;
-            var21 = (arg0Dx < 0.0 ? -arg0Dx : arg0Dx) >= 0.03;
+            var21 = (this.dx < 0.0 ? -this.dx : this.dx) >= 0.03;
         } else {
             var21 = false;
         }
@@ -486,45 +380,8 @@ class CrossbowMan extends en.Mob {
     public function throwArrows(nbArrows: Int, a: tool.atk.AttackData, isCritical: Bool = false): Void {
         var var12: Null<Float>;
         var b: en.Bullet;
-        var var69: Float;
-        var var75: Float;
         var diffHeight: Float;
-        var bCx: Int;
-        var bCx2: Float;
-        var bXr: Float;
-        var var79: Float;
-        var bCy: Int;
-        var bCy2: Float;
-        var bYr: Float;
-        var var85: Float;
-        var bHei: Float;
-        var fx3: Fx;
-        var bCx3: Int;
-        var bCx4: Float;
-        var bXr2: Float;
-        var var97: Float;
-        var bCy3: Int;
-        var bCy4: Float;
-        var bYr2: Float;
-        var var103: Float;
-        var bHei2: Float;
-        var bSpr: HSprite;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var40: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var145: LibGroup;
-        var var45: FrameData;
         var var185: Null<Float>;
-        var var193: Float;
-        var fx4: Fx;
-        var shootX: Float;
-        var shootY: Float;
-        var bBdy: Float;
-        var var210: Float;
-        var bBdx: Float;
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         for (i in 0...nbArrows) {
             if (isCritical) {
@@ -537,78 +394,36 @@ class CrossbowMan extends en.Mob {
             }
             b = new en.Bullet(this, a, ang, var12, "smallArrow");
             b.init();
-            var69 = i * 22;
-            if (nbArrows == 2) {
-                var75 = 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0);
-            } else {
-                var75 = 0.0;
-            }
-            diffHeight = var69 - var75;
-            bCx = b.cx;
-            bCx2 = b.cx;
-            bXr = b.xr;
-            var79 = bCx2 + b.xr;
-            bCy = b.cy;
-            bCy2 = b.cy;
-            bYr = b.yr;
-            var85 = bCy2 + b.yr;
-            bHei = b.hei;
-            b.setPosPixel(var79 * 24.0, var85 * 24.0 - b.hei * 0.5 + diffHeight);
+            diffHeight = i * 22 - (nbArrows == 2 ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
+            b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
             b.noCounterBullet = true;
-            fx3 = this._level.fx;
-            bCx3 = b.cx;
-            bCx4 = b.cx;
-            bXr2 = b.xr;
-            var97 = bCx4 + b.xr;
-            bCy3 = b.cy;
-            bCy4 = b.cy;
-            bYr2 = b.yr;
-            var103 = bCy4 + b.yr;
-            bHei2 = b.hei;
-            fx3.playAnimOld("shot", var97 * 24.0, var103 * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.enableHeroFalling(null);
             b.maxDist = (cast 11) * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
-            bSpr = b.spr;
-                        bSpr.set(null, "explosiveArrow");
+            b.spr.set(null, "explosiveArrow");
             b.ammoSkin = "brokenExplosiveArrow";
             var185 = cast 2;
-            if (var185 == null) {
-                var185 = 1.0;
-            }
             b.removeAllLights(true);
-            var193 = 0.9 + Math.random() * 0.20000000000000007;
-            b.createLight(16711680, 1.2 * cast(var185, Float), 5.0 * var193, 0.35);
-            b.onFixedUpdate = () -> {
-        var var22: Float;
-        var fx2: Fx = this._level.fx;
-        var var5: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
-        if (b.spr != null) {
-            var22 = b.spr.y;
-        } else {
-            var22 = (b.cy + b.yr) * 24.0;
-        }
-        fx2.candleFire(var5, var22);
-        return;
-    };
-            b.beforeHit = function(e: Entity, a: tool.atk.AttackData) {
-        var arg0Cd: tool.Cooldown;
-        if (e.life > 0 && !e.destroyed && Std.is(e, en.Hero)) {
-            if (e.affects[124].length > 0 && this.life > 0 && !this.destroyed && this.cd != null) {
-                arg0Cd = this.cd;
-                arg0Cd._setF(-2046820352, 0.3 * this.cd.baseFps, false);
-            }
-        }
-    };
-            b.onBulletHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_27737(__ClosureCtx_12757.Ctx(isCritical, b, this), __lam0, __lam1);
-            b.onBlock = (__lam0: Bool) -> __anon_27738(__ClosureCtx_12759.Ctx(a, b, this), __lam0);
-            fx4 = this._level.fx;
-            shootX = super.get_shootX();
-            shootY = this.get_shootY();
-            bBdy = b.bdy;
-            var210 = b.dy + b.bdy;
-            bBdx = b.bdx;
-            fx4.shoot(shootX, shootY, Math.atan2(var210, b.dx + b.bdx), 16711680);
+            b.createLight(16711680, 1.2 * cast(var185, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+            b.onFixedUpdate = () -> this._level.fx.candleFire(b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0, b.spr != null ? b.spr.y : (b.cy + b.yr) * 24.0);
+            b.beforeHit = function(e: Entity, ad: tool.atk.AttackData) {
+                if (e.life > 0 && !e.destroyed && Std.is(e, en.Hero) && e.affects[124].length > 0 && this.life > 0 && !this.destroyed && this.cd != null) {
+                    this.cd._setF(-2046820352, 0.3 * this.cd.baseFps, false);
+                }
+            };
+            b.onBulletHit = (e: Entity, ad: tool.atk.AttackData) -> {
+                if (!e.dontStopBullets) {
+                    this.explode(b, ad, e, isCritical);
+                }
+            };
+            b.onBlock = (blocked: Bool) -> {
+                this.explode(b, a, null, null);
+                if (this.life > 0 && !this.destroyed && this.cd != null) {
+                    this.cd._setF(-2046820352, 0.3 * this.cd.baseFps, false);
+                }
+            };
+            this._level.fx.shoot(super.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         }
     }
 

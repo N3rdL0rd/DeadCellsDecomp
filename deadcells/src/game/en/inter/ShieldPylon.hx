@@ -76,38 +76,30 @@ class ShieldPylon extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
+        var spr: HSprite = this.spr;
+        spr.posChanged = true;
+        spr.y -= this.hei * 0.75;
         var spr2: HSprite = this.spr;
+        var x1: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.031) * 2.0;
         spr2.posChanged = true;
-        spr2.y -= this.hei * 0.75;
+        spr2.x = x1;
         var spr3: HSprite = this.spr;
-        var var32: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.031) * 2.0;
+        var y1: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.041) * 4.0;
         spr3.posChanged = true;
-        spr3.x = var32;
-        var spr4: HSprite = this.spr;
-        var var44: Float = spr4.y + Math.sin(pr.Game.ME.ftime * 0.041) * 4.0;
-        spr4.posChanged = true;
-        spr4.y = var44;
+        spr3.y = y1;
         if (this.cd.fastCheck.exists(-2055208960)) {
+            var spr4: HSprite = this.spr;
+            var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
+            spr4.posChanged = true;
+            spr4.x = x2;
             var spr5: HSprite = this.spr;
-            var var63: Float = tool.Cooldown.inlineL243(spr5.x, (2.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, -2055208960);
+            var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
             spr5.posChanged = true;
-            spr5.x = var63;
-            var spr6: HSprite = this.spr;
-            var var82: Float = tool.Cooldown.inlineL243(spr6.y, (2.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, -2055208960);
-            spr6.posChanged = true;
-            spr6.y = var82;
+            spr5.y = y2;
         }
         if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
-            var fx2: Fx = this._level.fx;
-            var var113: Float = this.cx + this.xr;
-            var var119: Float = this.cy + this.yr;
-            var var126: Int = (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color);
-            fx2.groundLightBeam(var113 * 24.0, var119 * 24.0, var126);
-            var fx3: Fx = this._level.fx;
-            var var131: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var139: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var var149: Int = (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color);
-            fx3.subTeleporter(var131, var139, var149);
+            this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
+            this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
         }
     }
 

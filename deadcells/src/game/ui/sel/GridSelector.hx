@@ -420,42 +420,29 @@ class GridSelector extends Process {
         selectionSG2.posChanged = true;
         selectionSG2.scaleY = pixelScale;
         var maxY: Int = 0;
-        var i: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = null;
-        var beforeSectionSize: Int;
-        var posY: Int;
-        for (i_it in this.entries) {
-            i = i_it;
+        for (i in this.entries) {
             i.f.reflow();
-            if (this.sections.length > 0) {
-                beforeSectionSize = (i.sectionIdx : Int) * this.sections[this.sectionIdx - 1].f.get_outerHeight();
+            var beforeSectionSize = if (this.sections.length > 0) {
+                i.sectionIdx * this.sections[this.sectionIdx - 1].f.get_outerHeight();
             } else {
-                beforeSectionSize = 0;
-            }
-            var entryLineCount: Int;
-            entryLineCount = (i.cy : Int) - (i.sectionIdx : Int);
-            posY = entryLineCount * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + beforeSectionSize;
+                0;
+            };
+            var entryLineCount: Int = i.cy - i.sectionIdx;
+            var posY: Int = entryLineCount * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + beforeSectionSize;
             if (maxY < posY) {
                 maxY = posY;
             }
         }
-        var sectionsLength: Int = this.sections.length;
-        for (i1 in 0...sectionsLength) {
-            var allActualSectionSize: Int;
-            allActualSectionSize = i1 * this.sections[0].f.get_outerHeight();
-            var var101: Int;
-            var101 = this.sections[i1].cy - i1;
-            var var105: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
-            var105 = this.sections[i1];
-            var firstIndex2: Int;
-            firstIndex2 = var105.firstIndex;
-            posY = var101 * (this.entries[var105.firstIndex].f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + allActualSectionSize;
-            var f2: h2d.Flow;
-            f2 = this.sections[i1].f;
+        for (i in 0...this.sections.length) {
+            var allActualSectionSize: Int = i * this.sections[0].f.get_outerHeight();
+            var entriesLineCount: Int = this.sections[i].cy - i;
+            var posY: Int = entriesLineCount * (this.entries[this.sections[i].firstIndex].f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + allActualSectionSize;
+            var f2: h2d.Flow = this.sections[i].f;
             f2.posChanged = true;
             f2.x = 0.0;
             f2.posChanged = true;
             f2.y = posY;
-            this.sections[i1].f.reflow();
+            this.sections[i].f.reflow();
         }
         this.mask.width = 0;
         this.mask.height = 0;
@@ -473,20 +460,15 @@ class GridSelector extends Process {
         this.fbItems.reflow();
         for (i in this.entries) {
             i.f.reflow();
-            var var1210: Int;
-            if (this.sections.length > 0) {
-                var iSectionIdx: Int;
-                iSectionIdx = i.sectionIdx;
-                var1210 = (i.sectionIdx : Int) * this.sections[this.sectionIdx - 1].f.get_outerHeight();
+            var beforeSectionSize = if (this.sections.length > 0) {
+                i.sectionIdx * this.sections[this.sectionIdx - 1].f.get_outerHeight();
             } else {
-                beforeSectionSize = 0;
-                var1210 = beforeSectionSize;
-            }
-            posY = ((i.cy : Int) - (i.sectionIdx : Int)) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + var1210;
-            var iF: h2d.Flow;
-            iF = i.f;
-            var var211: Float;
-            var211 = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
+                0;
+            };
+            var entryLineCount: Int = i.cy - i.sectionIdx;
+            var posY: Int = entryLineCount * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + beforeSectionSize;
+            var iF: h2d.Flow = i.f;
+            var var211: Float = i.cx * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
             iF.posChanged = true;
             iF.x = var211;
             iF.posChanged = true;
@@ -500,15 +482,15 @@ class GridSelector extends Process {
         var var239: Int = Std.int(this.get_pixelScale() * 10.0);
         this.mask.height = var234 - var239;
         var mask2: h2d.Mask = this.mask;
-        var var246: Int = Std.int(this.get_pixelScale() * 5.0);
+        var var246: Float = Std.int(this.get_pixelScale() * 5.0);
         mask2.posChanged = true;
         mask2.y = var246;
         var wrapperItem2: h2d.Object<Dynamic> = this.wrapperItem;
-        var var252: Int = Std.int(this.get_pixelScale() * 5.0);
+        var var252: Float = Std.int(this.get_pixelScale() * 5.0);
         wrapperItem2.posChanged = true;
         wrapperItem2.y = var252;
         var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
-        var var259: Int = Std.int(this.get_pixelScale() * 25.0);
+        var var259: Float = Std.int(this.get_pixelScale() * 25.0);
         wrapperItem3.posChanged = true;
         wrapperItem3.x = var259;
         var inter2: h2d.Interactive = this.inter;
@@ -525,7 +507,7 @@ class GridSelector extends Process {
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;
         var var289: Float = Std.int(this.get_pixelScale() * 5.0);
-        var var295: Int = Std.int(this.mask.height - scrollerHeight) >> 1;
+        var var295: Float = Std.int(this.mask.height - scrollerHeight) >> 1;
         boxScroller2.posChanged = true;
         boxScroller2.x = var289;
         boxScroller2.posChanged = true;

@@ -15,7 +15,7 @@ class MeetBlacksmith extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(bs, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.heroWalkUntil(pr.Game.ME.hero, (bs.cx + bs.xr) * 24.0 + bs.dir * 24 * 2.4, -bs.dir, 2.0, null);
+        this.heroWalkUntil(pr.Game.ME.hero, (bs.cx + bs.xr) * 24.0 + bs.dir * 24 * 2.4, -bs.dir, 2.0, (null : Void -> Void));
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -78,7 +78,9 @@ class MeetBlacksmith extends GameCinematic {
     
         }, 300, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.hero.spr.get_anim().play("remain", null, null).loop(null), 300, null);
+        this.cm.__addParallel(function(): Void {
+        pr.Game.ME.hero.spr.get_anim().play("remain", null, null).loop(null);
+    }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         bs.say(Lang.t.get("Je bosse avec le Collecteur, à côté.", null), null, null, null);

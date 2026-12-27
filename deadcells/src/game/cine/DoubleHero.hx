@@ -656,171 +656,36 @@ class DoubleHero extends GameCinematic {
         this.onResize();
     }
 
-    public function showLogo(): Void {
-        super.disableBars();
-        this.hero.applySkin(this.previousSkin);
-        var tw2: Tweenie = Main.ME.tw;
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
-        this.blackMask.alpha = 1.0;
-        var get2: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
-        var var23: Null<Int> = 0;
-        var var46: Null<Float> = 0.5;
-        var var48: Null<Float> = 0.5;
-        if (var48 == null) {
-            var48 = 0.0;
-        }
-        if (var46 == null) {
-            var46 = 0.0;
-        }
-        if (var23 == null) {
-            var23 = 0;
-        }
-        var hSprite: HSprite = new HSprite(get2, "logo", var23);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var46, Float);
-        pivot2.centerFactorY = cast(var48, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
-        this.logo = hSprite;
-        this.logo.smooth = true;
-        this.root.addChildAt(this.logo, 1);
-        this.onResize();
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
-        var tw4: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = tw4.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic) {
-        var arg0Logo: HSprite = this.logo;
-        arg0Logo.posChanged = true;
-        arg0Logo.scaleX = cast(_setV, Float);
-    }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
-        var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = tw5.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic) {
-        var arg0Logo: HSprite = this.logo;
-        arg0Logo.posChanged = true;
-        arg0Logo.scaleY = cast(_setV, Float);
-    }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
-        this.delayer.addS(null, function() {
-        
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic) {
-        var arg0Logo: HSprite = this.logo;
-        arg0Logo.posChanged = true;
-        arg0Logo.scaleX = cast(_setV, Float);
-        }, null, Main.ME.pixelScale * 0.5, 50.0);
-        var arg0Tw2: Tweenie = this.tw;
-        var var20: (Void -> Dynamic) = () -> this.logo.scaleY;
-        if (var20 == null) {
-            var21 = null;
-        } else {
-            var21 = () -> cast(var20(), Float);
-        }
-        var var22: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Logo: HSprite = this.logo;
-        arg0Logo.posChanged = true;
-        arg0Logo.scaleY = cast(_setV, Float);
-        };
-        var23 = var22;
-        _tween = Tweenie.inlineL357(arg0Tw2, var21, var23, null, Main.ME.pixelScale * 0.5, 50.0);
-    }, 0.21);
-        this.delayer.addS(null, function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, 1300.0);
-        _tween.onEnd = function() {
-        var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);
-        cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
-
-        pr.Game.ME.user.endMainGame();
-        Main.ME.writeSave();
-        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
-    
-        });
-        };
-    }, 3.0);
-    }
+    public function showLogo(): Void {        super.disableBars();        this.hero.applySkin(this.previousSkin);        var _tween: Tween = Main.ME.tw.create_(function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, null, 0.0, null, 200.0);        this.blackMask.alpha = 1.0;        var logoLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");        var logoSpr: HSprite = new HSprite(logoLib, "logo", 0, null);        var logoPivot: SpritePivot = logoSpr.pivot;        logoPivot.centerFactorX = 0.5;        logoPivot.centerFactorY = 0.5;        logoPivot.usingFactor = true;        logoPivot.isUndefined = false;        this.logo = logoSpr;        this.logo.smooth = true;        this.root.addChildAt(this.logo, 1);        this.onResize();        _tween = this.tw.create_(function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, 0, 1.0, null, 200.0);        _tween = this.tw.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleX = cast(_setV, Float); }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);        _tween = this.tw.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleY = cast(_setV, Float); }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);        this.delayer.addS(null, function(): Void {        var _tween2: Tween = this.tw.create_(function(): Dynamic { return this.logo.scaleX; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleX = cast(_setV, Float); }, null, Main.ME.pixelScale * 0.5, null, 50.0);        _tween2 = this.tw.create_(function(): Dynamic { return this.logo.scaleY; }, function(_setV: Dynamic): Void { var arg0Logo: HSprite = this.logo; arg0Logo.posChanged = true; arg0Logo.scaleY = cast(_setV, Float); }, null, Main.ME.pixelScale * 0.5, null, 50.0);    }, 0.21);        this.delayer.addS(null, function(): Void {        var _tween3: Tween = this.tw.create_(function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, null, 1300.0);        _tween3.onEnd = function() {        var cr: Credits = new Credits(EndRunKind.CollectorKilledByKing);        cr.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {        pr.Game.ME.user.endMainGame();        Main.ME.writeSave();        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);    });        };    }, 3.0);    }
 
     public override function onResize(): Void {
         super.onResize();
         if (this.whiteFlash != null) {
             this.whiteFlash.clear();
             this.whiteFlash.beginFill(16777215);
-            var whiteFlash2: h2d.Graphics = this.whiteFlash;
-            var var8: Int = Process.CUSTOM_STAGE_WIDTH;
-            if (var8 > 0) {
-                var8 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var8 = hxd.Window.getInstance().get_width();
-            }
-            var var12: Float = var8;
-            var8 = Process.CUSTOM_STAGE_HEIGHT;
-            if (var8 > 0) {
-                var8 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var8 = hxd.Window.getInstance().get_height();
-            }
-            whiteFlash2.drawRect(0.0, 0.0, var12, var8);
+            this.whiteFlash.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.whiteFlash.endFill();
         }
         if (this.blackMask != null) {
             this.blackMask.clear();
             this.blackMask.beginFill(0);
-            var blackMask2: h2d.Graphics = this.blackMask;
-            var var41: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var43: Float = var41;
-            var var48: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            blackMask2.drawRect(0.0, 0.0, var43, var48);
+            this.blackMask.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.blackMask.endFill();
         }
         if (this.logo != null) {
-            var logo2: HSprite = this.logo;
+            var logo: HSprite = this.logo;
             var var55: Float = Main.ME.pixelScale * 0.5;
-            logo2.posChanged = true;
-            logo2.scaleX = var55;
-            logo2.posChanged = true;
-            logo2.scaleY = var55;
-            var logo3: HSprite = this.logo;
+            logo.posChanged = true;
+            logo.scaleX = var55;
+            logo.posChanged = true;
+            logo.scaleY = var55;
+            logo = this.logo;
             var var62: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var67: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            logo3.posChanged = true;
-            logo3.x = var62 >> 1;
-            logo3.posChanged = true;
-            logo3.y = var67 >> 1;
+            logo.posChanged = true;
+            logo.x = var62 >> 1;
+            logo.posChanged = true;
+            logo.y = var67 >> 1;
         }
     }
 

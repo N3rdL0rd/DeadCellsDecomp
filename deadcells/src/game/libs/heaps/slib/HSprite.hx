@@ -350,192 +350,143 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     public override function getBoundsRec(relativeTo: h2d.Object<Dynamic>, out: h2d.col.Bounds, forSize: Bool): Void {
         super.getBoundsRec(relativeTo, out, forSize);
         if (this.frameData != null) {
-            var frameDataRealWid: Float = this.frameData.realWid;
-            var frameDataRealHei: Float = this.frameData.realHei;
-            var var31: Int = 0;
-            var var10: Int = 0;
-            if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                var31 = -Std.int(this.pivot.coordX);
-                var10 = -Std.int(this.pivot.coordY);
-            } else {
-                if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                    var31 = -Std.int(frameDataRealWid * this.pivot.centerFactorX);
-                    var10 = -Std.int(frameDataRealHei * this.pivot.centerFactorY);
-                }
+            var realWid: Float = this.frameData.realWid;
+            var realHei: Float = this.frameData.realHei;
+            var dx: Int = 0;
+            var dy: Int = 0;
+            if (this.pivot.isUsingCoord()) {
+                dx = -Std.int(this.pivot.coordX);
+                dy = -Std.int(this.pivot.coordY);
+            } else if (this.pivot.isUsingFactor()) {
+                dx = -Std.int(realWid * this.pivot.centerFactorX);
+                dy = -Std.int(realHei * this.pivot.centerFactorY);
             }
-            super.addBounds(relativeTo, out, var31, var10, this.frameData.realWid, this.frameData.realHei);
+            super.addBounds(relativeTo, out, dx, dy, this.frameData.realWid, this.frameData.realHei);
         } else {
-            var var22: h2d.col.IPoint;
+            var offset: h2d.col.IPoint;
             if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = this.frameData;
+                var frameData2: FrameData = this.frameData;
                 this.rawTile.setPosition(frameData2.x, frameData2.y);
                 this.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var22 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var22.x = -Std.int(this.pivot.coordX + realX2);
-                    var22.y = -Std.int(this.pivot.coordY + realY2);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var22.x = -Std.int(realWid2 * this.pivot.centerFactorX + realX2);
-                        var22.y = -Std.int(realHei2 * this.pivot.centerFactorY + realY2);
-                    }
+                var realX2: Float = frameData2.realX;
+                var realY2: Float = frameData2.realY;
+                var realWid2: Float = frameData2.realWid;
+                var realHei2: Float = frameData2.realHei;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX + realX2);
+                    offset.y = -Std.int(this.pivot.coordY + realY2);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid2 * this.pivot.centerFactorX + realX2);
+                    offset.y = -Std.int(realHei2 * this.pivot.centerFactorY + realY2);
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = this.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = this.rawTile.height;
-                var22 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var22.x = -Std.int(this.pivot.coordX);
-                    var22.y = -Std.int(this.pivot.coordY);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var22.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
-                        var22.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
-                    }
+                var rawTileWidth: Float = this.rawTile.width;
+                var rawTileHeight: Float = this.rawTile.height;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX);
+                    offset.y = -Std.int(this.pivot.coordY);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
                 }
             }
-            this.rawTile.dx = var22.x;
-            this.rawTile.dy = var22.y;
+            this.rawTile.dx = offset.x;
+            this.rawTile.dy = offset.y;
             var rawTileDx: Int = this.rawTile.dx;
-            var var155: h2d.col.IPoint;
             if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData3: FrameData;
-                frameData3 = this.frameData;
+                var frameData3: FrameData = this.frameData;
                 this.rawTile.setPosition(frameData3.x, frameData3.y);
                 this.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float;
-                realX3 = frameData3.realX;
-                var realY3: Float;
-                realY3 = frameData3.realY;
-                var realWid3: Float;
-                realWid3 = frameData3.realWid;
-                var realHei3: Float;
-                realHei3 = frameData3.realHei;
-                var155 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var155.x = -Std.int(this.pivot.coordX + realX3);
-                    var155.y = -Std.int(this.pivot.coordY + realY3);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var155.x = -Std.int(realWid3 * this.pivot.centerFactorX + realX3);
-                        var155.y = -Std.int(realHei3 * this.pivot.centerFactorY + realY3);
-                    }
+                var realX3: Float = frameData3.realX;
+                var realY3: Float = frameData3.realY;
+                var realWid3: Float = frameData3.realWid;
+                var realHei3: Float = frameData3.realHei;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX + realX3);
+                    offset.y = -Std.int(this.pivot.coordY + realY3);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid3 * this.pivot.centerFactorX + realX3);
+                    offset.y = -Std.int(realHei3 * this.pivot.centerFactorY + realY3);
                 }
             } else {
-                var rawTileWidth2: Float;
-                rawTileWidth2 = this.rawTile.width;
-                var rawTileHeight2: Float;
-                rawTileHeight2 = this.rawTile.height;
-                var155 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var155.x = -Std.int(this.pivot.coordX);
-                    var155.y = -Std.int(this.pivot.coordY);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var155.x = -Std.int(rawTileWidth2 * this.pivot.centerFactorX);
-                        var155.y = -Std.int(rawTileHeight2 * this.pivot.centerFactorY);
-                    }
+                var rawTileWidth2: Float = this.rawTile.width;
+                var rawTileHeight2: Float = this.rawTile.height;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX);
+                    offset.y = -Std.int(this.pivot.coordY);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth2 * this.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight2 * this.pivot.centerFactorY);
                 }
             }
-            this.rawTile.dx = var155.x;
-            this.rawTile.dy = var155.y;
+            this.rawTile.dx = offset.x;
+            this.rawTile.dy = offset.y;
             var rawTileDy: Int = this.rawTile.dy;
-            var var242: h2d.col.IPoint;
             if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = this.frameData;
+                var frameData4: FrameData = this.frameData;
                 this.rawTile.setPosition(frameData4.x, frameData4.y);
                 this.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
-                var242 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var242.x = -Std.int(this.pivot.coordX + realX4);
-                    var242.y = -Std.int(this.pivot.coordY + realY4);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var242.x = -Std.int(realWid4 * this.pivot.centerFactorX + realX4);
-                        var242.y = -Std.int(realHei4 * this.pivot.centerFactorY + realY4);
-                    }
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX + realX4);
+                    offset.y = -Std.int(this.pivot.coordY + realY4);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid4 * this.pivot.centerFactorX + realX4);
+                    offset.y = -Std.int(realHei4 * this.pivot.centerFactorY + realY4);
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = this.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = this.rawTile.height;
-                var242 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var242.x = -Std.int(this.pivot.coordX);
-                    var242.y = -Std.int(this.pivot.coordY);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var242.x = -Std.int(rawTileWidth3 * this.pivot.centerFactorX);
-                        var242.y = -Std.int(rawTileHeight3 * this.pivot.centerFactorY);
-                    }
+                var rawTileWidth3: Float = this.rawTile.width;
+                var rawTileHeight3: Float = this.rawTile.height;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX);
+                    offset.y = -Std.int(this.pivot.coordY);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth3 * this.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight3 * this.pivot.centerFactorY);
                 }
             }
-            this.rawTile.dx = var242.x;
-            this.rawTile.dy = var242.y;
+            this.rawTile.dx = offset.x;
+            this.rawTile.dy = offset.y;
             var rawTileWidth4: Int = this.rawTile.width;
-            var var329: h2d.col.IPoint;
             if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData5: FrameData;
-                frameData5 = this.frameData;
+                var frameData5: FrameData = this.frameData;
                 this.rawTile.setPosition(frameData5.x, frameData5.y);
                 this.rawTile.setSize(frameData5.wid, frameData5.hei);
-                var realX5: Float;
-                realX5 = frameData5.realX;
-                var realY5: Float;
-                realY5 = frameData5.realY;
-                var realWid5: Float;
-                realWid5 = frameData5.realWid;
-                var realHei5: Float;
-                realHei5 = frameData5.realHei;
-                var329 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var329.x = -Std.int(this.pivot.coordX + realX5);
-                    var329.y = -Std.int(this.pivot.coordY + realY5);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var329.x = -Std.int(realWid5 * this.pivot.centerFactorX + realX5);
-                        var329.y = -Std.int(realHei5 * this.pivot.centerFactorY + realY5);
-                    }
+                var realX5: Float = frameData5.realX;
+                var realY5: Float = frameData5.realY;
+                var realWid5: Float = frameData5.realWid;
+                var realHei5: Float = frameData5.realHei;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX + realX5);
+                    offset.y = -Std.int(this.pivot.coordY + realY5);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid5 * this.pivot.centerFactorX + realX5);
+                    offset.y = -Std.int(realHei5 * this.pivot.centerFactorY + realY5);
                 }
             } else {
-                var rawTileWidth5: Float;
-                rawTileWidth5 = this.rawTile.width;
-                var rawTileHeight4: Float;
-                rawTileHeight4 = this.rawTile.height;
-                var329 = new h2d.col.IPoint();
-                if (!this.pivot.isUndefined && !this.pivot.usingFactor) {
-                    var329.x = -Std.int(this.pivot.coordX);
-                    var329.y = -Std.int(this.pivot.coordY);
-                } else {
-                    if (!this.pivot.isUndefined && this.pivot.usingFactor) {
-                        var329.x = -Std.int(rawTileWidth5 * this.pivot.centerFactorX);
-                        var329.y = -Std.int(rawTileHeight4 * this.pivot.centerFactorY);
-                    }
+                var rawTileWidth5: Float = this.rawTile.width;
+                var rawTileHeight4: Float = this.rawTile.height;
+                offset = new h2d.col.IPoint();
+                if (this.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(this.pivot.coordX);
+                    offset.y = -Std.int(this.pivot.coordY);
+                } else if (this.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth5 * this.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight4 * this.pivot.centerFactorY);
                 }
             }
-            this.rawTile.dx = var329.x;
-            this.rawTile.dy = var329.y;
+            this.rawTile.dx = offset.x;
+            this.rawTile.dy = offset.y;
             super.addBounds(relativeTo, out, rawTileDx, rawTileDy, rawTileWidth4, this.rawTile.height);
         }
     }

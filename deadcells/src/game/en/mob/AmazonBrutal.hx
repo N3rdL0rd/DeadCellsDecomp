@@ -100,65 +100,31 @@ class AmazonBrutal extends en.mob.AmazonBase {
         super.initSprite(get2, null, 0.5, 0.5, var54, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/ServanteC0_n.png", hxd.res.Image) : hxd.res.Image)));
         super.setColorMap("ServanteC", "default", null);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var var2: LevelMap;
-        var var24: LevelMap;
-        var arg0Cx: Int;
-        var var26: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
+        var get2m: LevelMap;
+        var var24: LevelMap;
+        var var8: LevelMap;
         var var49: LevelMap;
-        var var51: Int;
-        var var52: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var24 = null;
-                } else {
-                    var24 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var26 = this.cy + 1;
-                if (var24.hasColl(arg0Cx, var26)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
+            get2m = this._level == null ? null : this._level.map;
+            if (get2m != null) {
+                var24 = this._level == null ? null : this._level.map;
+                if (var24.hasColl(this.cx, this.cy + 1)) {
+                    var8 = this._level == null ? null : this._level.map;
+                    if (this.yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var49 = null;
-                            } else {
-                                var49 = this._level.map;
-                            }
-                            var51 = this.cx;
-                            var52 = this.cy;
-                            var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
+                            var49 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var49.wid && this.cy >= 0 && this.cy < var49.hei && var49.collisions[this.cx + this.cy * var49.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = this._level.map;
-                        }
-                        var51 = this.cx;
-                        var52 = this.cy;
-                        var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
+                        var49 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var49.wid && this.cy >= 0 && this.cy < var49.hei && var49.collisions[this.cx + this.cy * var49.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -177,65 +143,31 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("stun", 9, null, () -> this.cd.fastCheck.exists(555745280));
         this.spr.get_anim().registerStateAnim("rise", 8, null, function(): Bool {
-        var var2: LevelMap;
-        var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
+        var get2m: LevelMap;
+        var var26: LevelMap;
+        var var8: LevelMap;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
+            get2m = this._level == null ? null : this._level.map;
+            if (get2m != null) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
+                    var8 = this._level == null ? null : this._level.map;
+                    if (this.yr >= var8.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -258,16 +190,16 @@ class AmazonBrutal extends en.mob.AmazonBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> !this.dashPhase);
-        var spr2: libs.heaps.slib.HSprite = this.spr;
+        var spr2: libs.heaps.slib.AnimManager = this.spr.get_anim();
         var var118_src = ["land"];
         var var39: Array<String> = ["idle"];
         for (var118 in var118_src) {
             for (var122 in var39) {
-                spr2.get_anim().registerTransition(var118, var122, "rise", 1.0, false, null);
+                spr2.registerTransition(var118, var122, "rise", 1.0, false, null);
             }
         }
-        spr2.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
-        spr2.get_anim().play("sit", null, null).loop(null);
+        this.spr.get_anim().registerTransition("stun", "idle", "rise", null, null, null);
+        this.spr.get_anim().play("sit", null, null).loop(null);
     }
 
     public override function initSkills(): Void {

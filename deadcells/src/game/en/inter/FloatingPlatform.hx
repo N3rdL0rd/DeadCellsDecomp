@@ -282,113 +282,35 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public function clearCol(): Void {
-        var var21: Int = this.chei + 2;
-        for (dy in 0...var21) {
-            var var6: LevelMap;
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
-            }
-            var6.removeSpot(15, this.get_leftX() - 1, this.lastCy + dy);
-            var var27: LevelMap;
-            if (this._level == null) {
-                var27 = null;
-            } else {
-                var27 = this._level.map;
-            }
-            var27.removeSpot(14, this.get_rightX(), this.lastCy + dy);
-            var var34: LevelMap;
-            if (this._level == null) {
-                var34 = null;
-            } else {
-                var34 = this._level.map;
-            }
-            var34.removeSpot(20, this.get_leftX() - 1, this.lastCy + dy);
-            var var43: LevelMap;
-            if (this._level == null) {
-                var43 = null;
-            } else {
-                var43 = this._level.map;
-            }
-            var43.removeSpot(19, this.get_rightX(), this.lastCy + dy);
-            var cwid2: Int;
-            cwid2 = this.cwid;
-            for (dx in 0...cwid2) {
-                var cxCol: Int;
-                cxCol = this.get_leftX() + dx;
-                var var52: LevelMap;
-                if (this._level == null) {
-                    var52 = null;
-                } else {
-                    var52 = this._level.map;
-                }
-                var c: Int;
-                c = var52.collisions[cxCol + (this.lastCy + dy + 1) * var52.wid];
+        for (dy in 0...(this.chei + 2)) {
+            (this._level == null ? null : this._level.map).removeSpot(15, this.get_leftX() - 1, this.lastCy + dy);
+            (this._level == null ? null : this._level.map).removeSpot(14, this.get_rightX(), this.lastCy + dy);
+            (this._level == null ? null : this._level.map).removeSpot(20, this.get_leftX() - 1, this.lastCy + dy);
+            (this._level == null ? null : this._level.map).removeSpot(19, this.get_rightX(), this.lastCy + dy);
+            for (dx in 0...this.cwid) {
+                var cxCol: Int = this.get_leftX() + dx;
+                var var52: LevelMap = (this._level == null ? null : this._level.map);
+                var c: Int = var52.collisions[cxCol + (this.lastCy + dy + 1) * var52.wid];
                 if (c & 1 != 0) {
                     c = c & -3;
-                    c = (false ? c | 1 : c & -2);
-                    c = (false ? c | 256 : c & -257);
-                    c = (false ? c | 32 : c & -33);
+                    var flag: Bool = false;
+                    c = (flag ? c | 1 : c & -2);
+                    c = (flag ? c | 256 : c & -257);
+                    c = (flag ? c | 32 : c & -33);
                 }
-                var var13: LevelMap;
-                if (this._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = this._level.map;
-                }
+                var var13: LevelMap = (this._level == null ? null : this._level.map);
                 var13.collisions[cxCol + (this.lastCy + dy) * var13.wid] = c;
                 if (dy == 0) {
-                    var var84: LevelMap;
-                    if (this._level == null) {
-                        var84 = null;
-                    } else {
-                        var84 = this._level.map;
-                    }
-                    var groundYr2: Array<Float>;
-                    groundYr2 = var84.groundYr;
-                    var var88: Int;
-                    var88 = this.lastCy - 1;
-                    var var90: LevelMap;
-                    if (this._level == null) {
-                        var90 = null;
-                    } else {
-                        var90 = this._level.map;
-                    }
-                    var var94: Int;
-                    var94 = cxCol + var88 * var90.wid;
-                    groundYr2[var94] = 1.0;
+                    var groundYr2: Array<Float> = (this._level == null ? null : this._level.map).groundYr;
+                    var var88: Int = this.lastCy - 1;
+                    groundYr2[cxCol + var88 * (this._level == null ? null : this._level.map).wid] = 1.0;
                 }
             }
         }
-        var var100: LevelMap;
-        if (this._level == null) {
-            var100 = null;
-        } else {
-            var100 = this._level.map;
-        }
-        var100.removeSpot(15, this.get_leftX() - 1, this.lastCy - 1);
-        var var110: LevelMap;
-        if (this._level == null) {
-            var110 = null;
-        } else {
-            var110 = this._level.map;
-        }
-        var110.removeSpot(14, this.get_rightX(), this.lastCy - 1);
-        var var118: LevelMap;
-        if (this._level == null) {
-            var118 = null;
-        } else {
-            var118 = this._level.map;
-        }
-        var118.removeSpot(20, this.get_leftX() - 1, this.lastCy - 1);
-        var var128: LevelMap;
-        if (this._level == null) {
-            var128 = null;
-        } else {
-            var128 = this._level.map;
-        }
-        var128.removeSpot(19, this.get_rightX(), this.lastCy - 1);
+        (this._level == null ? null : this._level.map).removeSpot(15, this.get_leftX() - 1, this.lastCy - 1);
+        (this._level == null ? null : this._level.map).removeSpot(14, this.get_rightX(), this.lastCy - 1);
+        (this._level == null ? null : this._level.map).removeSpot(20, this.get_leftX() - 1, this.lastCy - 1);
+        (this._level == null ? null : this._level.map).removeSpot(19, this.get_rightX(), this.lastCy - 1);
     }
 
     public function resetLastCy(): Void {
@@ -475,9 +397,7 @@ class FloatingPlatform extends en.Interactive {
             return;
         }
         var i: Int = 0;
-        var e: Entity = null;
-        for (e_it in this._level.entities) {
-            e = e_it;
+        for (e in this._level.entities) {
             if (e.canUpdate() && (!Std.is(e, en.Hero) && !Std.is(e, en.Active) && !Std.is(e, en.Mob) && !Std.is(e, en.Interactive) || Std.is(e, en.inter.FloatingPlatform))) {
                 continue;
             }
@@ -494,8 +414,7 @@ class FloatingPlatform extends en.Interactive {
                 i++;
             }
         }
-        var snappedsLength: Int = this.snappeds.length;
-        for (j in i...snappedsLength) {
+        for (j in i...this.snappeds.length) {
             this.snappeds[j] = null;
         }
         super.fixedUpdate();
@@ -503,7 +422,7 @@ class FloatingPlatform extends en.Interactive {
             this.clearCol();
             this.resetLastCy();
             for (h in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                if (h.dy + h.bdy != 0.0 && this.dy < 0.0 && h.cx >= this.get_leftX() && this.get_rightX() >= h.cx && h.cy == this.lastCy + 1 && (h.ignoreGround == null || h.cy >= h.ignoreGround.untilY)) {
+                if (h.dy + h.bdy != 0.0 && this.dy < 0.0 && h.cx >= this.get_leftX() && h.cx <= this.get_rightX() && h.cy == this.lastCy + 1 && (h.ignoreGround == null || h.cy >= h.ignoreGround.untilY)) {
                     h.yr = this.yr;
                     h.cy = this.get_floorY() - 1;
                 }
@@ -529,7 +448,7 @@ class FloatingPlatform extends en.Interactive {
                 var135 = this.dy + realAccelStep;
                 this.dy = (var135 < -3.0 ? -3.0 : (var135 > 3.0 ? 3.0 : var135));
             } else {
-                if (this.attractPoint.cy < this.cy) {
+                if (this.cy > this.attractPoint.cy) {
                     var var143: Float;
                     var143 = this.dy - realAccelStep;
                     this.dy = (var143 < -3.0 ? -3.0 : (var143 > 3.0 ? 3.0 : var143));

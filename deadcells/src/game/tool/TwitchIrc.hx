@@ -67,43 +67,37 @@ class TwitchIrc {
     public function connect(): Void {
         this.close();
         tool.ServerApi.getStreamToken(function(r: tool.Result) {
-        var obj: { var joined: Bool; var queue: Array<String>; };
-        var newObj: { var joined: Bool; var queue: Array<String>; };
-        var var36: Int;
-        var objQueue: Array<Dynamic>;
-        var m: String;
         if (this.destroyed) {
             return;
         }
         switch (r) {
             case Error(e):
                 this._error(e);
-            case Data(enumParam45):
-                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = enumParam45;
-                if (d.token != null && d.nick != null) {
-                    this.playerUser = d.nick;
-                    this.playerDisplayName = d.displayName;
-                    this.pass = "oauth:" + d.token;
-                    this.mainChannel = "#" + this.playerUser;
-                    this.join(this.mainChannel);
-                    if (this.channels.exists("__main")) {
-                        obj = this.channels.get("__main");
-                        newObj = this.channels.get(this.mainChannel);
-                        var36 = 0;
-                        objQueue = obj.queue;
-                        while (true) {
-                            if (var36 >= objQueue.length) {
-                                break;
-                            }
-                            m = objQueue[var36];
-                            var36++;
-                            newObj.queue.push(m);
-                        }
-                        this.channels.remove("__main");
-                    }
-                } else {
+            case Data(enumParam):
+                var d: { var displayName: String; var nick: String; var service: String; var serviceName: String; var token: String; } = enumParam;
+                if (d.token == null || d.nick == null) {
                     this._error("Missing data");
                     return;
+                }
+                this.playerUser = d.nick;
+                this.playerDisplayName = d.displayName;
+                this.pass = "oauth:" + d.token;
+                this.mainChannel = "#" + this.playerUser;
+                this.join(this.mainChannel);
+                if (this.channels.exists("__main")) {
+                    var obj: { var joined: Bool; var queue: Array<String>; } = this.channels.get("__main");
+                    var newObj: { var joined: Bool; var queue: Array<String>; } = this.channels.get(this.mainChannel);
+                    var i = 0;
+                    var objQueue = obj.queue;
+                    while (true) {
+                        if (i >= objQueue.length) {
+                            break;
+                        }
+                        var m = objQueue[i];
+                        i++;
+                        newObj.queue.push(m);
+                    }
+                    this.channels.remove("__main");
                 }
                 this.__ircConnect();
         }
@@ -148,40 +142,19 @@ class TwitchIrc {
     }
 
     public function sync(): Void {
-        var var22: Float;
-        var var9: Array<sys.net.Socket>;
-        var var10: Array<sys.net.Socket>;
-        var check: Bool = false;
-        var var17: haxe.io.Error = cast null;
-        var var18: haxe.io.Error = cast null;
-        var check2: Bool = false;
-        var var47: haxe.io.Error = cast null;
-        var var20: haxe.io.Error = cast null;
         if (this.destroyed) {
             return;
         }
         if (this.sock == null) {
-            var var21: Bool = Math.isNaN(this.reconnect);
-            if (!var21) {
-                var22 = Sys.time();
-                if (this.reconnect < var22) {
+            if (!Math.isNaN(this.reconnect)) {
+                if (Sys.time() > this.reconnect) {
                     this.reconnect = Math.NaN;
                     this.connect();
                 }
             }
             return;
         }
-        if (this.waitWrite) {
-            var9 = null;
-        } else {
-            var9 = cast this.sarr;
-        }
-        if (this.waitWrite) {
-            var10 = cast this.sarr;
-        } else {
-            var10 = null;
-        }
-        var res: { var others: Array<DynElem>; var read: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; var write: Array<{ var curLevel: Array<DynElem>; var custom: Dynamic; var gameTimeS: Float; var isTwitch: Bool; var money: Int; var seed: Int; }>; } = (cast sys.net.Socket.select(var9, var10, null, cast 0));
+        var res = sys.net.Socket.select(this.waitWrite ? null : cast this.sarr, this.waitWrite ? cast this.sarr : null, null, cast 0);
         if (res.read != null && res.read.length > 0) {
             try {
                 if (this.handshaking) {
@@ -192,17 +165,12 @@ class TwitchIrc {
                 }
                 while (this.readData()) {
                 }
-            } catch (var3:Dynamic) {
-                check = Std.is(var3, haxe.io.Error);
-                if (check) {
-                    var17 = var3;
-                    var18 = haxe.io.Error.Blocked;
-                    if (var17 != var18) {
-                        this._error(var17);
-                    }
-                } else {
-                    this._error(var3);
+            } catch (e:haxe.io.Error) {
+                if (e != haxe.io.Error.Blocked) {
+                    this._error(e);
                 }
+            } catch (e:Dynamic) {
+                this._error(e);
             }
         }
         if (res.write != null && res.write.length > 0) {
@@ -211,15 +179,9 @@ class TwitchIrc {
             if (this.handshaking) {
                 try {
                     (cast this.sock : sys.ssl.Socket).handshake();
-                } catch (var19:Dynamic) {
-                    check2 = Std.is(var19, haxe.io.Error);
-                    if (!check2) {
-                        throw var19;
-                    }
-                    var47 = var19;
-                    var20 = haxe.io.Error.Blocked;
-                    if (var47 != var20) {
-                        this._error(var47);
+                } catch (e:haxe.io.Error) {
+                    if (e != haxe.io.Error.Blocked) {
+                        this._error(e);
                     }
                 }
                 return;

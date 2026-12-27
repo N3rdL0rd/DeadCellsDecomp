@@ -88,7 +88,8 @@ class GameData implements hxbit.Serializable {
         this.trapHitCount = 0;
         this.isCustom = isCustom;
         if (isCustom) {
-            this.cgData = CustomGameData.load(false, null);
+            var nb:Null<Bool> = null;
+            this.cgData = CustomGameData.load(nb, null);
             this.cgData.checkIntegrity(user);
             if (this.cgData.fixedSeed > -1) {
                 this.gameSeed = this.cgData.fixedSeed;

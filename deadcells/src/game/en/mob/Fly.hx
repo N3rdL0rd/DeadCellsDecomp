@@ -63,20 +63,25 @@ class Fly extends en.Mob {
         atk.canUse = () -> !this.cd.fastCheck.exists(559939584);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-        var loop2: AnimManager = this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.2;
-        }
-        this.move.stop();
-        var var34: en.mob.Fly = this;
-        var34.dx *= 0.1;
-        var var37: en.mob.Fly = this;
-        var37.dy *= 0.1;
-        atk.playChargeSfx(null, null);
-        return;
-    };
-        atk.dynOnChargeComplete = function(): Void { __anon_27654(__ClosureCtx_12648.Ctx(atk, this)); };
-        atk.dynOnTouchEntity = function(this_): Void {
+            var loop: AnimManager = this.spr.get_anim().play("atkLoad", null, null).loop(null);
+            if (!loop.destroyed && loop.stack.length > 0) {
+                loop.stack[loop.stack.length - 1].speed = 0.2;
+            }
+            this.move.stop();
+            this.dx *= 0.1;
+            this.dy *= 0.1;
+            atk.playChargeSfx(null, null);
+        };
+        atk.dynOnChargeComplete = () -> {
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, atk.getCastSpeed(), null);
+            var anim: AnimManager = this.spr.get_anim();
+            anim.play("atk", null, null).loop(null);
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].playDuration = 9.0;
+            }
+            atk.playReleaseSfx(null, null);
+        };
+        atk.dynOnTouchEntity = function(this_) {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("flee");

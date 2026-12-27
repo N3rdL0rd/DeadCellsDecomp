@@ -345,40 +345,29 @@ class CustomItemManager extends Process {
 
     public function updateSelection(): Void {
         this.updateScrollingBox();
-        var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
-        var outerWidth: Int = this.getItemAt(this.curX, this.curY).f.get_outerWidth();
-        var var10: Int = Std.int(this.get_pixelScale() * 10.0);
-        var pixelScale: Float = this.get_pixelScale();
-        selectionSG2.set_width(Std.int((outerWidth + var10) / pixelScale));
-        var selectionSG3: h2d.TileGroup.ScaleGrid = this.selectionSG;
-        var outerHeight: Int = this.getItemAt(this.curX, this.curY).f.get_outerHeight();
-        var var14: Int = Std.int(this.get_pixelScale() * 10.0);
-        var pixelScale2: Float = this.get_pixelScale();
-        selectionSG3.set_height(Std.int((outerHeight + var14) / pixelScale2));
+        this.selectionSG.set_width(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
+        this.selectionSG.set_height(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
         var pos: h2d.col.Point = Main.ME.localToGlobal(this.getItemAt(this.curX, this.curY).f, cast 0, cast 0);
-        var selectionSG4: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG3: h2d.TileGroup.ScaleGrid = this.selectionSG;
         var var66: Float = pos.x - Std.int(this.get_pixelScale() * 5.0);
-        selectionSG4.posChanged = true;
-        selectionSG4.x = var66;
+        selectionSG3.posChanged = true;
+        selectionSG3.x = var66;
         var selectionSG5: h2d.TileGroup.ScaleGrid = this.selectionSG;
         var var75: Float = pos.y - Std.int(this.get_pixelScale() * 5.0);
         selectionSG5.posChanged = true;
         selectionSG5.y = var75;
-        var itemDesc2: NewItemDesc = this.itemDesc;
-        var var29: tool.InventItem = (this.getItemAt(this.curX, this.curY).isLocked ? null : tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null));
-        itemDesc2.setItem(var29);
-        var itemDesc3: NewItemDesc = this.itemDesc;
+        this.itemDesc.setItem(this.getItemAt(this.curX, this.curY).isLocked ? null : tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null));
+        var desc: NewItemDesc = this.itemDesc;
         var var88: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var92: Float = this.get_pixelScale() * 20.0;
-        var var99: Int = Std.int(var88 * 0.5 + Std.int(var92));
-        itemDesc3.posChanged = true;
-        itemDesc3.x = var99;
-        var itemDesc4: NewItemDesc = this.itemDesc;
+        var var99: Float = Std.int(var88 * 0.5 + Std.int(this.get_pixelScale() * 20.0));
+        desc.posChanged = true;
+        desc.x = var99;
+        var desc2: NewItemDesc = this.itemDesc;
         var var107: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var111: Float = var107 - this.itemDesc.hei;
-        var var114: Int = Std.int(var111) >> 1;
-        itemDesc4.posChanged = true;
-        itemDesc4.y = var114;
+        var var114: Float = Std.int(var111) >> 1;
+        desc2.posChanged = true;
+        desc2.y = var114;
     }
 
     public function updateScrollingBox(): Void {

@@ -59,18 +59,18 @@ class Distillery extends BiomeDisp {
         super(p, m, null);
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var var61: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var61[0] = cast { inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask };
+        var61[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask };
         var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var61);
         this.glowShader = new GlowKey(colorsData1);
         var var67: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var67[0] = cast { inner: 15554833, outer: 16756224, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
+        var67[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var67);
         this.bgGlowShader = new GlowKey(colorsData);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
         var var83: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var83[0] = cast { inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
+        var83[0] = cast { inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         colorsData = cast hl.types.ArrayObj.alloc(var83);
         var ladderGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(ladderGlowShader);
@@ -840,27 +840,27 @@ class Distillery extends BiomeDisp {
         e.padding = 100;
         fx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = fx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) {
+            return false;
         }
-        return false;
+        var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
+        var wid2: Float = e.wid;
+        if (x2 + wid2 < var25) {
+            return false;
+        }
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) {
+            return false;
+        }
+        var var44: Float = viewport2.y - (viewport2.hei >> 1) - padding2;
+        var hei2: Float = e.hei;
+        if (y2 + hei2 < var44) {
+            return false;
+        }
+        return true;
     };
         e.x = px;
         e.y = py;
@@ -875,13 +875,13 @@ class Distillery extends BiomeDisp {
         }
         e.padding = 20;
         e.tickS = 0.5;
-        var __cap0: ((Float, Float, Int) -> Void) = fx.torchFlame;
-        var __cap1: Float = e.x;
-        var __cap2: Float = e.y;
-        e.onUpdate = (function(): Void { __anon_32912(__cap0, __cap1, __cap2); });
+        var torchFlame: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var ex: Float = e.x;
+        var ey: Float = e.y;
+        e.onUpdate = () -> torchFlame(ex, ey, 255);
         this.lightPoints.push(new tool.CPoint(Std.int(px), Std.int(py)));
         if (!flamesOnly) {
-            var tile: h2d.Tile = this.level.slib.getTile("lamp1", 0, 0.5, 0.77, null);
+            var tile: h2d.Tile = this.level.slib.getTile("lamp1", (null : Null<Int>), 0.5, 0.77, null);
             super.addPixelTile(this.groupBackWallProps, tile, px, py, 262144, null, null, null, null, null);
         }
     }
@@ -1005,28 +1005,24 @@ class Distillery extends BiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
+        var self = this;
         super.updateBiomeFx();
         var onScreen: Array<{ var r: Float; var x: Float; var y: Float; }> = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
-        for (var11 in this.pshhtMachines) {
-            var levelViewport: Viewport;
-            levelViewport = this.level.viewport;
-            var x2: Float;
-            x2 = levelViewport.x;
-            var var56: Float;
-            var56 = var11.x - levelViewport.x;
-            var var57: Float;
-            var57 = (var56 < 0.0 ? -var56 : var56);
-            var wid2: Int;
-            wid2 = levelViewport.wid;
-            var var20: Bool;
-            if ((levelViewport.wid >> 1) + 100 >= var57) {
-                var var64: Float;
-                var64 = var11.y - levelViewport.y;
-                var20 = (var64 < 0.0 ? -var64 : var64) <= ((levelViewport.hei >> 1) + 100 : Float);
+        var machines = this.pshhtMachines;
+        for (var11 in machines) {
+            var levelViewport: Viewport = self.level.viewport;
+            var margin: Int = 100;
+            var dx: Float = var11.x - levelViewport.x;
+            var adx: Float = (dx < 0.0 ? -dx : dx);
+            var visible: Bool;
+            if (adx <= ((levelViewport.wid >> 1) + margin : Float)) {
+                var dy: Float = var11.y - levelViewport.y;
+                var ady: Float = (dy < 0.0 ? -dy : dy);
+                visible = ady <= ((levelViewport.hei >> 1) + margin : Float);
             } else {
-                var20 = false;
+                visible = false;
             }
-            if (var20) {
+            if (visible) {
                 onScreen.push(var11);
             }
         }

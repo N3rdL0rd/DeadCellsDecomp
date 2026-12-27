@@ -842,20 +842,10 @@ class Door extends en.Interactive {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var var31: Entity;
         var var3: Int;
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
-        var var96: Entity;
-        var var98: Entity;
-        var var101: Entity;
-        var var29: en.Bullet;
         var trueSource: Entity;
         super.onDamage(a);
         if (a.carrier != null) {
-            if (a.carrier != null) {
-                var31 = a.carrier;
-            } else {
-                var31 = a.source;
-            }
+            var31 = (a.carrier != null ? a.carrier : a.source);
             var3 = var31.dir;
         } else {
             var3 = a.dirSourceToTarget();
@@ -867,41 +857,21 @@ class Door extends en.Interactive {
         }
         this.dir = var32;
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
-            var aSource: Entity = a.source;
-            aSource.bdx *= 0.5;
+            a.source.bdx *= 0.5;
             a.source.bump(-a.dirSourceToTarget() * 0.04, 0.0, null);
         }
         this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
         this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 25, this.lastHitDir);
         var tw2: Tweenie = this.tw;
-        
-        
-        var var22: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-        var23 = var22;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, var23, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+        var var96: Entity;
         if (a.carrier != null) {
             var96 = a.carrier;
         } else {
             var96 = a.source;
         }
-        if (var96 != null) {
-            if (a.carrier != null) {
-                var98 = a.carrier;
-            } else {
-                var98 = a.source;
-            }
-            var is2: Bool = Std.is(var98, en.Bullet);
-            if (is2) {
-                if (a.carrier != null) {
-                    var101 = a.carrier;
-                } else {
-                    var101 = a.source;
-                }
-                var29 = (cast var101 : en.Bullet);
-                trueSource = var29.parent;
-            } else {
-                trueSource = a.source;
-            }
+        if (var96 != null && Std.is(a.carrier != null ? a.carrier : a.source, en.Bullet)) {
+            trueSource = (cast (a.carrier != null ? a.carrier : a.source) : en.Bullet).parent;
         } else {
             trueSource = a.source;
         }
@@ -911,19 +881,14 @@ class Door extends en.Interactive {
         super.applyAttackResult(a);
         var dirSourceToTarget2: Int = a.dirSourceToTarget();
         this.lastHitDir = dirSourceToTarget2;
-        var var37: Int = (dirSourceToTarget2 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var37) {
-            this.onDirChange(var37);
+        dirSourceToTarget2 = (dirSourceToTarget2 >= 0 ? 1 : -1);
+        if (this.onDirChange != null && this.dir != dirSourceToTarget2) {
+            this.onDirChange(dirSourceToTarget2);
         }
-        this.dir = var37;
+        this.dir = dirSourceToTarget2;
         if (this.life > 0) {
             var tw2: Tweenie = this.tw;
-            var var8: (Void -> Dynamic) = () -> this.fxOpenFactor;
-            var var9: (Void -> Float) = (var8 == null ? null : () -> cast(var8(), Float));
-            var var10: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
-            var var11: ((Float) -> Void);
-            var11 = var10;
-            var _tween: Tween = tw2.create_(var9, var11, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
         }
         if (!this._breakable && (!this.locked || (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) && this.tryToUnlock((cast a.source : en.Hero)))) {
             this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.lastHitDir, 8933662, null);
@@ -932,7 +897,8 @@ class Door extends en.Interactive {
         }
         if (this._closed && !this._breakable) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(413138944, (0.06 + Math.random() * 0.06) * this.cd.baseFps, false);
+            var cd3: tool.Cooldown = this.cd;
+            cd2._setF(413138944, (0.06 + Math.random() * 0.06) * cd3.baseFps, false);
             this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                 a.source.bump(this.lastHitDir * 0.03, 0.0, null);

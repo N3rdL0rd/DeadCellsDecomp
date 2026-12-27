@@ -52,29 +52,19 @@ class Crypt extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var dp: DecoPlatform = null;
-        var pwid: Int;
-        var phei: Int;
-        var px: Int;
-        var py: Int;
-        var phwid: Int;
-        var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
-        for (dp_it in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
-            dp = dp_it;
-            pwid = dp.wid * 24;
-            phei = 75;
-            var dpCx: Int;
-            dpCx = dp.cx;
-            px = dp.cx * 24;
-            py = (dp.cy + 1) * 24;
+        for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
+            var pwid: Int = dp.wid * 24;
+            var phei: Int = 75;
+            var px: Int = dp.cx * 24;
+            var py: Int = (dp.cy + 1) * 24;
+            var phwid: Int;
+            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
             if (dp.wid >= 2) {
                 phwid = Std.int(dp.wid * 0.5 * 24.0);
                 if (this.skullWallDecksL.length > 0) {
                     t = (this.skullWallDecksL : SizedTileDecks).getBestFit(phwid, phei);
                     if (t != null) {
-                        var var68: Float;
-                        var68 = px;
-                        super.addPixelTile(this.groupBackWallProps, t.tile, var68, py, null, null, null, null, null, null);
+                        super.addPixelTile(this.groupBackWallProps, t.tile, px, py, null, null, null, null, null, null);
                         pwid -= t.wid;
                         px += t.wid;
                     }
@@ -92,58 +82,44 @@ class Crypt extends BiomeDisp {
                 if (t == null) {
                     break;
                 }
-                var var98: Float;
-                var98 = px;
-                super.addPixelTile(this.groupBackWallProps, t.tile, var98, py, null, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, t.tile, px, py, null, null, null, null, null, null);
                 pwid -= t.wid;
                 px += t.wid;
             }
         }
         for (dp in this.lmap.listDecoPlatforms(4, 4194304, 2265090)) {
-            pwid = dp.wid * 24;
-            phei = 75;
-            var var125: Int;
-            var125 = dp.cx;
-            var125 = dp.cx * 24;
-            py = dp.cy * 24;
-            var var1912: Int;
+            var pwid: Int = dp.wid * 24;
+            var phei: Int = 75;
+            var px: Int = dp.cx * 24;
+            var py: Int = dp.cy * 24;
+            var phwid: Int;
+            var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
             if (dp.wid >= 2) {
                 phwid = Std.int(dp.wid * 0.5 * 24.0);
-                var var1911: Int;
                 if (this.skullCeilingDecksL.length > 0) {
                     t = (this.skullCeilingDecksL : SizedTileDecks).getBestFit(phwid, phei);
-                    var var1910: Int;
                     if (t != null) {
-                        super.addPixelTile(this.groupBackWallProps, t.tile, var125, py, null, null, null, null, null, null);
+                        super.addPixelTile(this.groupBackWallProps, t.tile, px, py, null, null, null, null, null, null);
                         pwid -= t.wid;
-                        px = var125 + t.wid;
-                        var1910 = px;
-                    } else {
-                        var1910 = var125;
+                        px += t.wid;
                     }
-                    var1911 = var1910;
-                } else {
-                    var1911 = var125;
                 }
                 if (this.skullCeilingDecksR.length > 0) {
                     t = (this.skullCeilingDecksR : SizedTileDecks).getBestFit(phwid, phei);
                     if (t != null) {
-                        super.addPixelTile(this.groupBackWallProps, t.tile, var1911 + pwid - t.wid, py, null, null, null, null, null, null);
+                        super.addPixelTile(this.groupBackWallProps, t.tile, px + pwid - t.wid, py, null, null, null, null, null, null);
                         pwid -= t.wid;
                     }
                 }
-                var1912 = var1911;
-            } else {
-                var1912 = var125;
             }
             while (pwid > 0) {
                 t = (this.skullCeilingDecks : SizedTileDecks).getBestFit(pwid, phei);
                 if (t == null) {
                     break;
                 }
-                super.addPixelTile(this.groupBackWallProps, t.tile, var1912, py, null, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, t.tile, px, py, null, null, null, null, null, null);
                 pwid -= t.wid;
-                px = var1912 + t.wid;
+                px += t.wid;
             }
         }
         var ncolSelector: Selector = new Selector(0, 320, Compare.Equal, 64, null);
@@ -154,9 +130,7 @@ class Crypt extends BiomeDisp {
                 validLeft = true;
                 var validRight: Bool;
                 validRight = true;
-                var var208: Int;
-                var208 = r.y + r.hei;
-                for (cy in r.y...var208) {
+                for (cy in r.y...r.y + r.hei) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
                     var var212: Int;
@@ -392,7 +366,8 @@ class Crypt extends BiomeDisp {
     public function addBone(z: DecoZone): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("skeletonBone") || (levelSlib.groups.get("skeletonBone") : LibGroup).frames.length <= 0) {
+        var i: Int = 0;
+        if (i < 0 || !levelSlib.groups.exists("skeletonBone") || (levelSlib.groups.get("skeletonBone") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "skeletonBone";
         }
         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("skeletonBone") : LibGroup).frames.length);

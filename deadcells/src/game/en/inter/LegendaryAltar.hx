@@ -291,10 +291,10 @@ class LegendaryAltar extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var12: String = "";
-        var var10: h2d.Tile = cast null;
         super.minimapTracking();
         if (this.item != null) {
+            var var12: String;
+            var var10: h2d.Tile;
             var minimap2: MiniMap = HUD.ME.minimap;
             var itemKind: tool.InventItemKind = this.item.kind;
             switch (itemKind) {

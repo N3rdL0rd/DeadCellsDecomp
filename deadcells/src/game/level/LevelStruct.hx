@@ -847,31 +847,19 @@ class LevelStruct {
     }
 
     public function addLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; }, overrideStructMode: Null<Int>): Void {
-        var var11: RoomNode;
         var target: RoomNode;
-        var structMode: Null<Int>;
-        var cross: RoomNode;
-        var entrance: RoomNode;
-        var exit: RoomNode;
-        var group2: Int = (lore : Data.LoreRoom).room.group;
-        switch (group2) {
+        switch ((lore : Data.LoreRoom).room.group) {
             case 52:
-                var11 = this.getInsideLoreRoomSpot();
-                target = var11;
+                target = this.getInsideLoreRoomSpot();
             case 53:
-                var11 = this.getOutsideLoreRoomSpot();
-                target = var11;
+                target = this.getOutsideLoreRoomSpot();
             default:
                 throw 'Unsupported loreRoom group ${(lore : Data.LoreRoom).room.group} for ${lore.room}';
         }
-        if (var11 == null) {
+        if (target == null) {
             throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
         }
-        if (overrideStructMode == null) {
-            structMode = lore.structMode;
-        } else {
-            structMode = overrideStructMode;
-        }
+        var structMode: Null<Int> = overrideStructMode == null ? lore.structMode : overrideStructMode;
         var isOut: Bool = (lore : Data.LoreRoom).room.group == 53;
         var lr: RoomNode = this.createNode(null, lore.room, null, null);
         if (structMode == 3) {
@@ -885,7 +873,7 @@ class LevelStruct {
                     if (isOut) {
                         lr.addBefore(target, null).addFlag(RoomFlag.Outside);
                     } else {
-                        cross = this.createCross(null).addBefore(target, null);
+                        var cross: RoomNode = this.createCross(null).addBefore(target, null);
                         lr.set_parent(cross);
                         if (isOut) {
                             lr.addFlag(RoomFlag.Outside);
@@ -898,13 +886,13 @@ class LevelStruct {
                     }
                 case 2:
                     if (isOut) {
-                        entrance = this.createNode("GenericZDoor", null, 53, null).addFlag(RoomFlag.Outside).addBefore(target, null);
-                        exit = this.createNode("GenericZDoor", null, null, null);
+                        var entrance: RoomNode = this.createNode("GenericZDoor", null, 53, null).addFlag(RoomFlag.Outside).addBefore(target, null);
+                        var exit: RoomNode = this.createNode("GenericZDoor", null, null, null);
                         lr.set_parent(exit);
                         entrance.addZChild(exit, null);
                     } else {
-                        entrance = this.createNode("GenericZDoor", null, null, null).addBefore(target, null);
-                        exit = this.createNode("GenericZDoor", null, null, null);
+                        var entrance: RoomNode = this.createNode("GenericZDoor", null, null, null).addBefore(target, null);
+                        var exit: RoomNode = this.createNode("GenericZDoor", null, null, null);
                         lr.set_parent(exit);
                         entrance.addZChild(exit, null);
                     }

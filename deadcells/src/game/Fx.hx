@@ -2678,76 +2678,59 @@ class Fx extends Process {
     }
 
     public function spearShine(x: Float, y: Float, ang: Float, dist: Float, c: Int, blink: Bool): Void {
-        var n: Int = 2;
-        var assetsFxTile2: tool.FxTileCache;
-        var var146: Array<tool.FxTileCache.FxTile>;
-        var var171: Float;
-        var var176: Float;
-        var var177: Float;
-        var var192: Float;
-        var var200: Float;
-        var var213: Float;
-        var var218: Float;
-        var var219: Float;
-        var var232: Float;
-        var d: Float = 1.0;
-        var i: Int = 0;
-        var p: HParticle;
-        while (i < 5) {
-            i++;
-            d = Math.random();
-            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var19: tool.FxTileCache.FxTile = assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)];
-            var var38: Float = Math.cos(ang) * dist * d;
-            var var48: Float = x + var38 + Math.random() * (Std.random(2) * 2 - 1);
-            var var51: Float = Math.sin(ang) * dist * d;
-            p = this.allocTop(var19, var48, y + var51 + Math.random() * (Std.random(2) * 2 - 1));
-            p.a = 0.9 + Math.random() * 0.09999999999999998;
-            var rcRatio26: Float = 1.0;
-            var var71: Float = (cast(16777215, UInt)) >>> 16;
-            var var76: Float = ((cast(c, UInt) >>> 16) - var71) * rcRatio26;
-            var var77: Float = var71 + var76;
-            p.r = Std.int((var71 + var76 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) / 255.0;
-            var var91: Float = (cast(16777215, UInt)) >>> 8 & 255;
-            var var98: Float = var91 + ((cast(c, UInt) >>> 8 & 255) - var91) * rcRatio26;
-            p.g = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) / 255.0;
-            var var110: Float = (cast(16777215, UInt)) & 255;
-            var var114: Float = ((cast(c, UInt) & 255) - var110) * rcRatio26;
-            var var115: Float = var110 + var114;
-            p.b = Std.int((var110 + var114 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
-            p.gy = -(0.02 + Math.random() * 0.12000000000000001);
-            var var133: Float = Math.random() * 0.030000000000000027;
-            p.frictX = p.frictY = 0.9 + var133;
-            p.alphaFlicker = 0.4;
-            p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
-        }
-        if (blink) {
-            for (i in 0...n) {
-                assetsFxTile2 = Assets.fxTile;
-                var146 = cast assetsFxTile2._fxStar;
-                p = this.allocTop(assetsFxTile2._fxStar[Std.random(assetsFxTile2._fxStar.length)], x + Math.cos(ang) * dist * 0.35, y + Math.sin(ang) * dist * 0.35);
-                p.setFadeS(1.0, 0.0, 0.2);
-                var rcRatio27: Float = 1.0;
-                var171 = (cast(16777215, UInt)) >>> 16;
-                var176 = ((cast(c, UInt) >>> 16) - var171) * rcRatio27;
-                var177 = var171 + var176;
-                p.r = Std.int((var171 + var176 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) / 255.0;
-                var192 = (cast(16777215, UInt)) >>> 8 & 255;
-                var200 = var192 + ((cast(c, UInt) >>> 8 & 255) - var192) * rcRatio27;
-                p.g = Std.int((var200 > 0.0 ? var200 + 0.5 : (var200 < 0.0 ? var200 - 0.5 : 0.0))) / 255.0;
-                var213 = (cast(16777215, UInt)) & 255;
-                var218 = ((cast(c, UInt) & 255) - var213) * rcRatio27;
-                var219 = var213 + var218;
-                p.b = Std.int((var213 + var218 > 0.0 ? var219 + 0.5 : (var219 < 0.0 ? var219 - 0.5 : 0.0))) / 255.0;
-                var232 = Math.random() * 0.30000000000000004;
-                p.scaleX = p.scaleY = 1.7 + var232;
-                p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
-                p.dr = 0.2 + Math.random() * 0.09999999999999998;
-                p.rotation = 3.14 * i / 2 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                p.set_lifeS(0.2);
-            }
-        }
-    }
+	var d: Float = 1.0;
+	var i: Int = 0;
+	var p: HParticle;
+	while (i < 5) {
+		i++;
+		d = Math.random();
+		var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+		p = this.allocTop(assetsFxTile._fxDotLarge[Std.random(assetsFxTile._fxDotLarge.length)], x + Math.cos(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1), y + Math.sin(ang) * dist * d + Math.random() * (Std.random(2) * 2 - 1));
+		p.a = 0.9 + Math.random() * 0.09999999999999998;
+		var rcRatio26: Float = 1.0;
+		var var71: Float = (cast(16777215, UInt)) >>> 16;
+		var var76: Float = ((cast(c, UInt) >>> 16) - var71) * rcRatio26;
+		var var77: Float = var71 + var76;
+		p.r = Std.int((var71 + var76 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) / 255.0;
+		var var91: Float = (cast(16777215, UInt)) >>> 8 & 255;
+		var var98: Float = var91 + ((cast(c, UInt) >>> 8 & 255) - var91) * rcRatio26;
+		p.g = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) / 255.0;
+		var var110: Float = (cast(16777215, UInt)) & 255;
+		var var114: Float = ((cast(c, UInt) & 255) - var110) * rcRatio26;
+		var var115: Float = var110 + var114;
+		p.b = Std.int((var110 + var114 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
+		p.gy = -(0.02 + Math.random() * 0.12000000000000001);
+		p.frictX = p.frictY = 0.9 + Math.random() * 0.030000000000000027;
+		p.alphaFlicker = 0.4;
+		p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
+	}
+	if (blink) {
+		var n: Int = 2;
+		for (i in 0...n) {
+			var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+			p = this.allocTop(assetsFxTile2._fxStar[Std.random(assetsFxTile2._fxStar.length)], x + Math.cos(ang) * dist * 0.35, y + Math.sin(ang) * dist * 0.35);
+			p.setFadeS(1.0, 0.0, 0.2);
+			var rcRatio27: Float = 1.0;
+			var var171: Float = (cast(16777215, UInt)) >>> 16;
+			var var176: Float = ((cast(c, UInt) >>> 16) - var171) * rcRatio27;
+			var var177: Float = var171 + var176;
+			p.r = Std.int((var171 + var176 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0))) / 255.0;
+			var var192: Float = (cast(16777215, UInt)) >>> 8 & 255;
+			var var200: Float = var192 + ((cast(c, UInt) >>> 8 & 255) - var192) * rcRatio27;
+			p.g = Std.int((var200 > 0.0 ? var200 + 0.5 : (var200 < 0.0 ? var200 - 0.5 : 0.0))) / 255.0;
+			var var213: Float = (cast(16777215, UInt)) & 255;
+			var var218: Float = ((cast(c, UInt) & 255) - var213) * rcRatio27;
+			var var219: Float = var213 + var218;
+			p.b = Std.int((var213 + var218 > 0.0 ? var219 + 0.5 : (var219 < 0.0 ? var219 - 0.5 : 0.0))) / 255.0;
+			var var232: Float = Math.random() * 0.30000000000000004;
+			p.scaleX = p.scaleY = 1.7 + var232;
+			p.scaleMul = 0.92 + Math.random() * 0.019999999999999907;
+			p.dr = 0.2 + Math.random() * 0.09999999999999998;
+			p.rotation = 3.14 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+			p.set_lifeS(0.2);
+		}
+	}
+}
 
     public function axeShine(e: en.loot.Ammo, c: Int, blink: Bool): Void {
         var n: Int = 2;
@@ -3327,171 +3310,102 @@ class Fx extends Process {
 
     public function groundRoot(x: Float, y: Float, c: Int, sec: Float): Void {
         var n: Int = 6;
-        var gx: Float;
-        var gy: Float;
-        var dg: Float;
-        var p: HParticle;
         for (i in 0...n) {
-            var x1: Float;
-            x1 = x - 8.0 + 16 * i / (n - 1);
-            var y1: Float;
-            y1 = y + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
-            gx = x1 - 30.0 + 60 * i / (n - 1) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
-            gy = y1 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-            dg = 0.0;
+            var x1: Float = x - 8.0 + 16 * i / (n - 1);
+            var y1: Float = y + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+            var gx: Float = x1 - 30.0 + 60 * i / (n - 1) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
+            var gy: Float = y1 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+            var dg: Float = 0.0;
             while (true) {
                 var var110: Bool;
                 if (dg < 100.0) {
-                    var levelMap: LevelMap;
-                    levelMap = this.level.map;
-                    var var94: Int;
-                    var94 = Std.int(gx / 24.0);
-                    var var98: Int;
-                    var98 = Std.int((gy + dg) / 24.0);
+                    var levelMap: LevelMap = this.level.map;
+                    var var94: Int = Std.int(gx / 24.0);
+                    var var98: Int = Std.int((gy + dg) / 24.0);
                     var110 = !(levelMap.hasColl(var94, var98));
                 } else {
                     var110 = false;
                 }
-                if (!var110) {
-                    break;
-                }
+                if (!var110) break;
                 dg += 10.0 + Math.random() * 5.0;
             }
-            if (dg > 100.0) {
-                continue;
-            }
+            if (dg > 100.0) continue;
             gy += dg;
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var34: Array<Dynamic>;
-            var34 = assetsFxTile._fxChain;
-            p = this.allocMid(assetsFxTile._fxChain[Std.random(assetsFxTile._fxChain.length)], x1, y1);
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+            var p: HParticle = this.allocMid(assetsFxTile._fxChain[Std.random(assetsFxTile._fxChain.length)], x1, y1);
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.1 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.1;
             p.animYr = 0.5;
             var rcRatio35: Float = 1.0;
-            var var138: Float;
-            var138 = (cast(16777215, UInt)) >>> 16;
-            var var143: Float;
-            var143 = ((cast(c, UInt) >>> 16) - var138) * rcRatio35;
-            var var144: Float;
-            var144 = var138 + var143;
-            p.r = Std.int((var138 + var143 > 0.0 ? var144 + 0.5 : (var144 < 0.0 ? var144 - 0.5 : 0.0))) / 255.0;
-            var var158: Float;
-            var158 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var165: Float;
-            var165 = var158 + ((cast(c, UInt) >>> 8 & 255) - var158) * rcRatio35;
+            var var138: Float = (cast(16777215, UInt)) >>> 16;
+            var var143: Float = ((cast(c, UInt) >>> 16) - var138) * rcRatio35;
+            var var144: Float = var138 + var143;
+            p.r = Std.int((var144 > 0.0 ? var144 + 0.5 : (var144 < 0.0 ? var144 - 0.5 : 0.0))) / 255.0;
+            var var158: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var var165: Float = var158 + ((cast(c, UInt) >>> 8 & 255) - var158) * rcRatio35;
             p.g = Std.int((var165 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0))) / 255.0;
-            var var177: Float;
-            var177 = (cast(16777215, UInt)) & 255;
-            var var181: Float;
-            var181 = ((cast(c, UInt) & 255) - var177) * rcRatio35;
-            var var182: Float;
-            var182 = var177 + var181;
-            p.b = Std.int((var177 + var181 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) / 255.0;
+            var var177: Float = (cast(16777215, UInt) & 255);
+            var var182: Float = var177 + ((cast(c, UInt) & 255) - var177) * rcRatio35;
+            p.b = Std.int((var182 > 0.0 ? var182 + 0.5 : (var182 < 0.0 ? var182 - 0.5 : 0.0))) / 255.0;
             p.rotation = Math.atan2(gy - y1, gx - x1);
-            var var203: Float;
-            var203 = Math.sqrt((x1 - gx) * (x1 - gx) + (y1 - gy) * (y1 - gy)) + 15.0;
-            var pT2: h2d.Tile;
-            pT2 = p.t;
+            var var203: Float = Math.sqrt((x1 - gx) * (x1 - gx) + (y1 - gy) * (y1 - gy)) + 15.0;
             p.scaleX = var203 / p.t.width;
-            var pScaleX: Float;
-            pScaleX = p.scaleX;
+            var pScaleX: Float = p.scaleX;
             p.scaleY = 0.8 + 0.2 * (pScaleX < 0.0 ? -pScaleX : pScaleX);
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.1, 0.06 + Math.random() * 0.04000000000000001);
             p.set_lifeS(sec * (0.8 + Math.random() * 0.19999999999999996));
         }
         n = 15;
         for (i in 0...n) {
-            x = x - 8.0 + 16 * i / (n - 1);
-            y += Math.random() * 20.0 * (Std.random(2) * 2 - 1);
-            gx = x - 30.0 + 60 * i / (n - 1) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
-            gy = y + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-            dg = 0.0;
+            var x1: Float = x - 8.0 + 16 * i / (n - 1);
+            var y1: Float = y + Math.random() * 20.0 * (Std.random(2) * 2 - 1);
+            var gx: Float = x1 - 30.0 + 60 * i / (n - 1) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
+            var gy: Float = y1 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+            var dg: Float = 0.0;
             while (true) {
                 var var313: Bool;
                 if (dg < 100.0) {
-                    var levelMap2: LevelMap;
-                    levelMap2 = this.level.map;
-                    var var292: Int;
-                    var292 = Std.int(gx / 24.0);
-                    var var296: Int;
-                    var296 = Std.int((gy + dg) / 24.0);
+                    var levelMap2: LevelMap = this.level.map;
+                    var var292: Int = Std.int(gx / 24.0);
+                    var var296: Int = Std.int((gy + dg) / 24.0);
                     var313 = !(levelMap2.hasColl(var292, var296));
                 } else {
                     var313 = false;
                 }
-                if (!var313) {
-                    break;
-                }
+                if (!var313) break;
                 dg += 10.0 + Math.random() * 5.0;
             }
-            if (dg > 100.0) {
-                continue;
-            }
+            if (dg > 100.0) continue;
             gy += dg;
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var325: Array<tool.FxTileCache.FxTile>;
-            var325 = cast assetsFxTile2._fxLightningBall;
-            p = this.allocBg(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x, y);
-            var pT3: h2d.Tile;
-            pT3 = p.t;
-            var width3: Int;
-            width3 = pT3.width;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            var p: HParticle = this.allocBg(assetsFxTile2._fxLightningBall[Std.random(assetsFxTile2._fxLightningBall.length)], x1, y1);
+            var pT3: h2d.Tile = p.t;
             pT3.dx = -Std.int(0.1 * pT3.width);
-            var height3: Int;
-            height3 = pT3.height;
             pT3.dy = -Std.int(0.5 * pT3.height);
             p.animXr = 0.1;
             p.animYr = 0.5;
             var rcRatio36: Float = 1.0;
-            var var354: Float;
-            var354 = (cast(16777215, UInt)) >>> 16;
-            var var359: Float;
-            var359 = ((cast(c, UInt) >>> 16) - var354) * rcRatio36;
-            var var360: Float;
-            var360 = var354 + var359;
-            p.r = Std.int((var354 + var359 > 0.0 ? var360 + 0.5 : (var360 < 0.0 ? var360 - 0.5 : 0.0))) / 255.0;
-            var var375: Float;
-            var375 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var383: Float;
-            var383 = var375 + ((cast(c, UInt) >>> 8 & 255) - var375) * rcRatio36;
+            var var354: Float = (cast(16777215, UInt)) >>> 16;
+            var var359: Float = ((cast(c, UInt) >>> 16) - var354) * rcRatio36;
+            var var360: Float = var354 + var359;
+            p.r = Std.int((var360 > 0.0 ? var360 + 0.5 : (var360 < 0.0 ? var360 - 0.5 : 0.0))) / 255.0;
+            var var375: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var var383: Float = var375 + ((cast(c, UInt) >>> 8 & 255) - var375) * rcRatio36;
             p.g = Std.int((var383 > 0.0 ? var383 + 0.5 : (var383 < 0.0 ? var383 - 0.5 : 0.0))) / 255.0;
-            var var396: Float;
-            var396 = (cast(16777215, UInt)) & 255;
-            var var401: Float;
-            var401 = ((cast(c, UInt) & 255) - var396) * rcRatio36;
-            var var402: Float;
-            var402 = var396 + var401;
-            p.b = Std.int((var396 + var401 > 0.0 ? var402 + 0.5 : (var402 < 0.0 ? var402 - 0.5 : 0.0))) / 255.0;
-            p.rotation = Math.atan2(gy - y, gx - x);
-            var var424: Float;
-            var424 = Math.sqrt((x - gx) * (x - gx) + (y - gy) * (y - gy)) + 15.0;
-            var pT4: h2d.Tile;
-            pT4 = p.t;
+            var var396: Float = (cast(16777215, UInt) & 255);
+            var var402: Float = var396 + ((cast(c, UInt) & 255) - var396) * rcRatio36;
+            p.b = Std.int((var402 > 0.0 ? var402 + 0.5 : (var402 < 0.0 ? var402 - 0.5 : 0.0))) / 255.0;
+            p.rotation = Math.atan2(gy - y1, gx - x1);
+            var var424: Float = Math.sqrt((x1 - gx) * (x1 - gx) + (y1 - gy) * (y1 - gy)) + 15.0;
             p.scaleX = var424 / p.t.width;
-            var pScaleX2: Float;
-            pScaleX2 = p.scaleX;
+            var pScaleX2: Float = p.scaleX;
             p.scaleY = 0.5 + 0.2 * (pScaleX2 < 0.0 ? -pScaleX2 : pScaleX2);
             p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.1, 0.1 + Math.random() * 0.19999999999999998);
-            var var450: Float;
-            var450 = Math.random() * 0.8 * sec;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var453: Float;
-            var453 = var450 * pFps2;
-            var var455: Float;
-            var455 = (var450 * pFps2 < 0.0 ? 0.0 : var453);
+            var var450: Float = Math.random() * 0.8 * sec;
+            var var453: Float = var450 * p.fps;
+            var var455: Float = (var453 < 0.0 ? 0.0 : var453);
             p.visible = !p.killed && var455 <= 0.0;
             p.delayF = var455;
             p.set_lifeS(0.1 + Math.random() * 0.1);
@@ -6050,12 +5964,11 @@ class Fx extends Process {
     }
 
     public function multiFlashBangS(c: Int, alpha: Float, tickS: Float, durationS: Float): Void {
-        var v: Float = 0.0;
-        var t: Array<Float> = [Sys.time()];
-        var _onTick: (Void -> Void) = () -> {
-        var var34: Float = Sys.time();
-        var var15: Array<Float> = t;
-        var15[0] = var34;
+    var v: Float = 0.0;
+    var tb = new hl.Bytes(8);
+    tb.setF64(0 << 3, Sys.time());
+    var t: Array<Float> = cast hl.types.ArrayBase.allocF64(tb, 1);
+    var _onTick: (Void -> Void) = function() {
         var var19: Float = 0.75 + Math.random() * 0.5;
         var var5: Null<Float> = alpha * var19;
         var var25: Float = 0.8 + Math.random() * 0.3999999999999999;
@@ -6067,23 +5980,18 @@ class Fx extends Process {
             var5 = 0.35;
         }
         this.customMask(c, cast(var5, Float), 0.04, cast(var7, Float), cast(var7, Float) * 1.5, null);
+        t[0] = Sys.time();
         return;
     };
-        _onTick();
-        var var18: (Void -> Float);
-        var18 = () -> v;
-        var var20: ((Float) -> Void);
-        var20 = (_setV) -> v = cast(_setV, Float);
-        var _tween: Tween = Tweenie.inlineL357(this.tw, var18, var20, null, 1.0, durationS * 1000.0);
-        _tween.onUpdate = () -> {
-        var var2: Float = Sys.time();
-        var var6: Float = t[0];
-        if (var2 - var6 >= tickS) {
+    _onTick();
+    var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return v; }, function(_setV: Dynamic): Void { v = cast(_setV, Float); }, null, 1.0, durationS * 1000.0);
+    _tween.onUpdate = function() {
+        if (Sys.time() - t[0] >= tickS) {
             _onTick();
         }
         return;
     };
-    }
+}
 
     public function canon(x: Float, y: Float, a: Float): Void {
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -6097,115 +6005,72 @@ class Fx extends Process {
         p.set_lifeS(0.0);
         var n: Int = 40;
         for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var59: Array<tool.FxTileCache.FxTile>;
-            var59 = cast assetsFxTile2._fxDotLarge;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxDotLarge[Std.random(assetsFxTile2._fxDotLarge.length)], x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y + Math.random() * 8.0 * (Std.random(2) * 2 - 1));
-            var random2: Float;
-            random2 = Math.random();
-            var var93: Float;
-            var93 = (cast(15882063, UInt)) >>> 16;
-            var var100: Float;
-            var100 = var93 + ((cast(9052107, UInt) >>> 16) - var93) * random2;
-            var var106: Float;
-            var106 = (cast(15882063, UInt)) >>> 8 & 255;
-            var var28: Float;
-            var28 = var106 + ((cast(9052107, UInt) >>> 8 & 255) - var106) * random2;
-            var var117: Float;
-            var117 = (cast(15882063, UInt)) & 255;
-            var var30: Float;
-            var30 = var117 + ((cast(9052107, UInt) & 255) - var117) * random2;
-            var var144: Int;
-            var144 = Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 16 | Std.int((var28 > 0.0 ? var28 + 0.5 : (var28 < 0.0 ? var28 - 0.5 : 0.0))) << 8 | Std.int((var30 > 0.0 ? var30 + 0.5 : (var30 < 0.0 ? var30 - 0.5 : 0.0)));
+            var random2: Float = Math.random();
+            var var93: Float = (cast(15882063, UInt)) >>> 16;
+            var var100: Float = var93 + ((cast(9052107, UInt) >>> 16) - var93) * random2;
+            var var106: Float = (cast(15882063, UInt)) >>> 8 & 255;
+            var var28: Float = var106 + ((cast(9052107, UInt) >>> 8 & 255) - var106) * random2;
+            var var117: Float = (cast(15882063, UInt)) & 255;
+            var var30: Float = var117 + ((cast(9052107, UInt) & 255) - var117) * random2;
+            var var144: Int = Std.int(var100 > 0.0 ? var100 + 0.5 : var100 < 0.0 ? var100 - 0.5 : 0.0) << 16 | Std.int(var28 > 0.0 ? var28 + 0.5 : var28 < 0.0 ? var28 - 0.5 : 0.0) << 8 | Std.int(var30 > 0.0 ? var30 + 0.5 : var30 < 0.0 ? var30 - 0.5 : 0.0);
             var rvar144Ratio9004: Float = 1.0;
-            var var149: Float;
-            var149 = (cast(16777215, UInt)) >>> 16;
-            var var35: Float;
-            var35 = (cast(var144, UInt)) >>> 16;
-            var var34: Float;
-            var34 = var149 + (var35 - var149) * rvar144Ratio9004;
-            p.r = Std.int((var149 + (var35 - var149) * rvar144Ratio9004 > 0.0 ? var34 + 0.5 : (var34 < 0.0 ? var34 - 0.5 : 0.0))) / 255.0;
-            var var167: Float;
-            var167 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var37: Float;
-            var37 = (cast(var144, UInt)) >>> 8 & 255;
-            var var174: Float;
-            var174 = var167 + (var37 - var167) * rvar144Ratio9004;
-            p.g = Std.int((var167 + (var37 - var167) * rvar144Ratio9004 > 0.0 ? var174 + 0.5 : (var174 < 0.0 ? var174 - 0.5 : 0.0))) / 255.0;
-            var var186: Float;
-            var186 = (cast(16777215, UInt)) & 255;
-            var var39: Float;
-            var39 = (cast(var144, UInt)) & 255;
-            var var191: Float;
-            var191 = var186 + (var39 - var186) * rvar144Ratio9004;
-            p.b = Std.int((var186 + (var39 - var186) * rvar144Ratio9004 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
-            var random3: Float;
-            random3 = Math.random();
+            var var149: Float = (cast(16777215, UInt)) >>> 16;
+            var var35: Float = (cast(var144, UInt)) >>> 16;
+            var var34: Float = var149 + (var35 - var149) * rvar144Ratio9004;
+            p.r = Std.int(var149 + (var35 - var149) * rvar144Ratio9004 > 0.0 ? var34 + 0.5 : var34 < 0.0 ? var34 - 0.5 : 0.0) / 255.0;
+            var var167: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var37: Float = (cast(var144, UInt)) >>> 8 & 255;
+            var var174: Float = var167 + (var37 - var167) * rvar144Ratio9004;
+            p.g = Std.int(var167 + (var37 - var167) * rvar144Ratio9004 > 0.0 ? var174 + 0.5 : var174 < 0.0 ? var174 - 0.5 : 0.0) / 255.0;
+            var var186: Float = (cast(16777215, UInt)) & 255;
+            var var39: Float = (cast(var144, UInt)) & 255;
+            var var191: Float = var186 + (var39 - var186) * rvar144Ratio9004;
+            p.b = Std.int(var186 + (var39 - var186) * rvar144Ratio9004 > 0.0 ? var191 + 0.5 : var191 < 0.0 ? var191 - 0.5 : 0.0) / 255.0;
+            var random3: Float = Math.random();
             p.scaleX = p.scaleY = 1.0 + random3;
             p.alphaFlicker = 0.5;
-            var var215: Float;
-            var215 = a + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-            var var220: Float;
-            var220 = 1.0 + Math.random() * 2.0;
-            p.moveAng(var215, var220);
-            var var228: Float;
-            var228 = Math.random() * 0.019999999999999907;
+            var var215: Float = a + Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+            var var220: Float = 1.0 + Math.random() * 2.0;
+            p.dx = Math.cos(var215) * var220;
+            p.dy = Math.sin(var215) * var220;
+            var var228: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.8 + var228;
             p.set_lifeS(0.1 + Math.random() * 0.30000000000000004);
-            var var242: Float;
-            var242 = 0.1 * i / (n - 1);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var245: Float;
-            var245 = var242 * pFps2;
-            var var247: Float;
-            var247 = (var242 * pFps2 < 0.0 ? 0.0 : var245);
+            var var242: Float = 0.1 * i / (n - 1);
+            var pFps2: Float = p.fps;
+            var var245: Float = var242 * pFps2;
+            var var247: Float = var242 * pFps2 < 0.0 ? 0.0 : var245;
             p.visible = !p.killed && var247 <= 0.0;
             p.delayF = var247;
         }
         n = 20;
         for (i in 0...n) {
-            var assetsFxTile3: tool.FxTileCache;
-            assetsFxTile3 = Assets.fxTile;
-            var var254: Array<tool.FxTileCache.FxTile>;
-            var254 = cast assetsFxTile3._fxBlurrySmoke;
+            var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile3._fxBlurrySmoke[Std.random(assetsFxTile3._fxBlurrySmoke.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
             var r0Ratio54: Float = 1.0;
-            var var292: Float;
-            var292 = (cast(16777215, UInt)) >>> 16;
-            var var298: Float;
-            var298 = ((cast(0, UInt) >>> 16) - var292) * r0Ratio54;
-            var var299: Float;
-            var299 = var292 + var298;
-            p.r = Std.int((var292 + var298 > 0.0 ? var299 + 0.5 : (var299 < 0.0 ? var299 - 0.5 : 0.0))) / 255.0;
-            var var314: Float;
-            var314 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var323: Float;
-            var323 = var314 + ((cast(0, UInt) >>> 8 & 255) - var314) * r0Ratio54;
-            p.g = Std.int((var323 > 0.0 ? var323 + 0.5 : (var323 < 0.0 ? var323 - 0.5 : 0.0))) / 255.0;
-            var var336: Float;
-            var336 = (cast(16777215, UInt)) & 255;
-            var var342: Float;
-            var342 = ((cast(0, UInt) & 255) - var336) * r0Ratio54;
-            var var343: Float;
-            var343 = var336 + var342;
-            p.b = Std.int((var336 + var342 > 0.0 ? var343 + 0.5 : (var343 < 0.0 ? var343 - 0.5 : 0.0))) / 255.0;
+            var var292: Float = (cast(16777215, UInt)) >>> 16;
+            var var298: Float = ((cast(0, UInt) >>> 16) - var292) * r0Ratio54;
+            var var299: Float = var292 + var298;
+            p.r = Std.int(var292 + var298 > 0.0 ? var299 + 0.5 : var299 < 0.0 ? var299 - 0.5 : 0.0) / 255.0;
+            var var314: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var323: Float = var314 + ((cast(0, UInt) >>> 8 & 255) - var314) * r0Ratio54;
+            p.g = Std.int(var323 > 0.0 ? var323 + 0.5 : var323 < 0.0 ? var323 - 0.5 : 0.0) / 255.0;
+            var var336: Float = (cast(16777215, UInt)) & 255;
+            var var342: Float = ((cast(0, UInt) & 255) - var336) * r0Ratio54;
+            var var343: Float = var336 + var342;
+            p.b = Std.int(var336 + var342 > 0.0 ? var343 + 0.5 : var343 < 0.0 ? var343 - 0.5 : 0.0) / 255.0;
             p.setFadeS(0.1 + Math.random() * 0.1, 0.0, 0.8 + Math.random() * 0.7);
-            var var373: Float;
-            var373 = Math.random() * 5.0 * i / (n - 1);
+            var var373: Float = Math.random() * 5.0 * i / (n - 1);
             p.dx = Math.cos(a) * (1.0 + var373);
             p.dy = Math.sin(a) * (1.0 + var373);
             p.gy = -(0.02 + Math.random() * 0.05);
-            var var388: Float;
-            var388 = Math.random() * 0.20000000000000007;
+            var var388: Float = Math.random() * 0.20000000000000007;
             p.scaleX = p.scaleY = 0.6 + var388;
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-            var var407: Float;
-            var407 = Math.random() * 0.04999999999999993;
+            var var407: Float = Math.random() * 0.04999999999999993;
             p.frictX = p.frictY = 0.92 + var407;
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.3 + Math.random() * 0.3);
@@ -6229,20 +6094,20 @@ class Fx extends Process {
             var var480: Float = var471 + ((cast(15162136, UInt) >>> 8 & 255) - var471) * random5;
             var var484: Float = (cast(15912973, UInt)) & 255;
             var var491: Float = var484 + ((cast(15162136, UInt) & 255) - var484) * random5;
-            var var514: Int = Std.int((var465 > 0.0 ? var465 + 0.5 : (var465 < 0.0 ? var465 - 0.5 : 0.0))) << 16 | Std.int((var480 > 0.0 ? var480 + 0.5 : (var480 < 0.0 ? var480 - 0.5 : 0.0))) << 8 | Std.int((var491 > 0.0 ? var491 + 0.5 : (var491 < 0.0 ? var491 - 0.5 : 0.0)));
+            var var514: Int = Std.int(var465 > 0.0 ? var465 + 0.5 : var465 < 0.0 ? var465 - 0.5 : 0.0) << 16 | Std.int(var480 > 0.0 ? var480 + 0.5 : var480 < 0.0 ? var480 - 0.5 : 0.0) << 8 | Std.int(var491 > 0.0 ? var491 + 0.5 : var491 < 0.0 ? var491 - 0.5 : 0.0);
             var rvar514Ratio9005: Float = 1.0;
             var var519: Float = (cast(16777215, UInt)) >>> 16;
             var var522: Float = (cast(var514, UInt)) >>> 16;
             var var525: Float = var519 + (var522 - var519) * rvar514Ratio9005;
-            p.r = Std.int((var519 + (var522 - var519) * rvar514Ratio9005 > 0.0 ? var525 + 0.5 : (var525 < 0.0 ? var525 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int(var519 + (var522 - var519) * rvar514Ratio9005 > 0.0 ? var525 + 0.5 : var525 < 0.0 ? var525 - 0.5 : 0.0) / 255.0;
             var var540: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var545: Float = (cast(var514, UInt)) >>> 8 & 255;
             var var548: Float = var540 + (var545 - var540) * rvar514Ratio9005;
-            p.g = Std.int((var540 + (var545 - var540) * rvar514Ratio9005 > 0.0 ? var548 + 0.5 : (var548 < 0.0 ? var548 - 0.5 : 0.0))) / 255.0;
+            p.g = Std.int(var540 + (var545 - var540) * rvar514Ratio9005 > 0.0 ? var548 + 0.5 : var548 < 0.0 ? var548 - 0.5 : 0.0) / 255.0;
             var var561: Float = (cast(16777215, UInt)) & 255;
             var var44: Float = (cast(var514, UInt)) & 255;
             var var566: Float = var561 + (var44 - var561) * rvar514Ratio9005;
-            p.b = Std.int((var561 + (var44 - var561) * rvar514Ratio9005 > 0.0 ? var566 + 0.5 : (var566 < 0.0 ? var566 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int(var561 + (var44 - var561) * rvar514Ratio9005 > 0.0 ? var566 + 0.5 : var566 < 0.0 ? var566 - 0.5 : 0.0) / 255.0;
             p.a = 0.5 + Math.random() * 0.5;
             p.scaleX = 1.2 + Math.random() * 1.5999999999999999;
             p.scaleY = 1.0 + Math.random() * 0.5;
@@ -6259,41 +6124,29 @@ class Fx extends Process {
         }
         n = 20;
         for (i in 0...n) {
-            a = a - 0.8 + 1.6 * i / (n - 1);
+            var a2: Float = a - 0.8 + 1.6 * i / (n - 1);
             d = 3.0 + Math.random() * 3.0;
-            var assetsFxTile5: tool.FxTileCache;
-            assetsFxTile5 = Assets.fxTile;
-            var var633: Array<tool.FxTileCache.FxTile>;
-            var633 = cast assetsFxTile5._fxLineWhite;
-            p = this.allocTop(assetsFxTile5._fxLineWhite[Std.random(assetsFxTile5._fxLineWhite.length)], x + Math.cos(a) * d, y + Math.sin(a) * d);
+            var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
+            p = this.allocTop(assetsFxTile5._fxLineWhite[Std.random(assetsFxTile5._fxLineWhite.length)], x + Math.cos(a2) * d, y + Math.sin(a2) * d);
             var r7883689Ratio55: Float = 1.0;
-            var var653: Float;
-            var653 = (cast(16777215, UInt)) >>> 16;
-            var var659: Float;
-            var659 = ((cast(7883689, UInt) >>> 16) - var653) * r7883689Ratio55;
-            var var660: Float;
-            var660 = var653 + var659;
-            p.r = Std.int((var653 + var659 > 0.0 ? var660 + 0.5 : (var660 < 0.0 ? var660 - 0.5 : 0.0))) / 255.0;
-            var var675: Float;
-            var675 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var684: Float;
-            var684 = var675 + ((cast(7883689, UInt) >>> 8 & 255) - var675) * r7883689Ratio55;
-            p.g = Std.int((var684 > 0.0 ? var684 + 0.5 : (var684 < 0.0 ? var684 - 0.5 : 0.0))) / 255.0;
-            var var697: Float;
-            var697 = (cast(16777215, UInt)) & 255;
-            var var703: Float;
-            var703 = ((cast(7883689, UInt) & 255) - var697) * r7883689Ratio55;
-            var var704: Float;
-            var704 = var697 + var703;
-            p.b = Std.int((var697 + var703 > 0.0 ? var704 + 0.5 : (var704 < 0.0 ? var704 - 0.5 : 0.0))) / 255.0;
+            var var653: Float = (cast(16777215, UInt)) >>> 16;
+            var var659: Float = ((cast(7883689, UInt) >>> 16) - var653) * r7883689Ratio55;
+            var var660: Float = var653 + var659;
+            p.r = Std.int(var653 + var659 > 0.0 ? var660 + 0.5 : var660 < 0.0 ? var660 - 0.5 : 0.0) / 255.0;
+            var var675: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var684: Float = var675 + ((cast(7883689, UInt) >>> 8 & 255) - var675) * r7883689Ratio55;
+            p.g = Std.int(var684 > 0.0 ? var684 + 0.5 : var684 < 0.0 ? var684 - 0.5 : 0.0) / 255.0;
+            var var697: Float = (cast(16777215, UInt)) & 255;
+            var var703: Float = ((cast(7883689, UInt) & 255) - var697) * r7883689Ratio55;
+            var var704: Float = var697 + var703;
+            p.b = Std.int(var697 + var703 > 0.0 ? var704 + 0.5 : var704 < 0.0 ? var704 - 0.5 : 0.0) / 255.0;
             p.a = 0.5 + Math.random() * 0.19999999999999996;
             p.scaleX = 0.5 + Math.random();
-            p.rotation = a;
-            var var726: Float;
-            var726 = 1.0 + Math.random() * 6.0;
-            p.moveAng(a, var726);
-            var var734: Float;
-            var734 = Math.random() * 0.019999999999999907;
+            p.rotation = a2;
+            var var726: Float = 1.0 + Math.random() * 6.0;
+            p.dx = Math.cos(a2) * var726;
+            p.dy = Math.sin(a2) * var726;
+            var var734: Float = Math.random() * 0.019999999999999907;
             p.frictX = p.frictY = 0.8 + var734;
             p.scaleXMul = 0.94 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.1 + Math.random() * 0.1);
@@ -6349,11 +6202,17 @@ class Fx extends Process {
         if (fadeInS > 0.0) {
             var _tween: Tween = this.tw.create_(function():Dynamic {
                 return mask.spr.alpha;
-            }, (_setV:Dynamic) -> mask.spr.alpha = cast(_setV, Float), cast 0, alpha, TType.TEaseOut, fadeInS * 1000.0);
+            }, (_setV:Dynamic) -> {
+                mask.spr.alpha = cast(_setV, Float);
+                return;
+            }, cast 0, alpha, TType.TEaseOut, fadeInS * 1000.0);
             _tween.end(function() {
                 var fadeTween: Tween = this.tw.create_(function():Dynamic {
                     return mask.spr.alpha;
-                }, (_setV:Dynamic) -> mask.spr.alpha = cast(_setV, Float), null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
+                }, (_setV:Dynamic) -> {
+                    mask.spr.alpha = cast(_setV, Float);
+                    return;
+                }, null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
                 fadeTween.delayMs(durationS * 1000.0);
                 fadeTween.end(function() {
         mask.proc.destroyed = true;
@@ -6368,7 +6227,10 @@ class Fx extends Process {
             mask.spr.alpha = alpha;
             var _tween: Tween = this.tw.create_(function():Dynamic {
                 return mask.spr.alpha;
-            }, (_setV:Dynamic) -> mask.spr.alpha = cast(_setV, Float), null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
+            }, (_setV:Dynamic) -> {
+                mask.spr.alpha = cast(_setV, Float);
+                return;
+            }, null, 0.0, TType.TEaseIn, fadeOutS * 1000.0);
             _tween.delayMs(durationS * 1000.0);
             _tween.end(function() {
         mask.proc.destroyed = true;
@@ -6406,7 +6268,7 @@ class Fx extends Process {
         eColor.x = (var40 >> 16 & 255) / 255.0;
         eColor.y = (var40 >> 8 & 255) / 255.0;
         eColor.z = (var40 & 255) / 255.0;
-        eColor.w = (var40 >>> 24 : UInt) / 255.0;
+        eColor.w = (var40 >>> 24) / 255.0;
         if (cast(add, Bool)) {
             e.blendMode = h2d.BlendMode.Add;
         }
@@ -6425,11 +6287,11 @@ class Fx extends Process {
             var realWid2: Float = eFrameData.realWid;
             var realHei2: Float = eFrameData.realHei;
             eColor = new h2d.col.IPoint();
-            if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+            if (e.pivot.isUsingCoord()) {
                 eColor.x = -Std.int(e.pivot.coordX + realX2);
                 eColor.y = -Std.int(e.pivot.coordY + realY2);
             } else {
-                if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                if (e.pivot.isUsingFactor()) {
                     eColor.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
                     eColor.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                 }
@@ -6438,11 +6300,11 @@ class Fx extends Process {
             var rawTileWidth: Float = e.rawTile.width;
             var rawTileHeight: Float = e.rawTile.height;
             eColor = new h2d.col.IPoint();
-            if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+            if (e.pivot.isUsingCoord()) {
                 eColor.x = -Std.int(e.pivot.coordX);
                 eColor.y = -Std.int(e.pivot.coordY);
             } else {
-                if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                if (e.pivot.isUsingFactor()) {
                     eColor.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                     eColor.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                 }
@@ -6467,11 +6329,11 @@ class Fx extends Process {
             var realWid3: Float = eFrameData2.realWid;
             var realHei3: Float = eFrameData2.realHei;
             var126 = new h2d.col.IPoint();
-            if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+            if (e.pivot.isUsingCoord()) {
                 var126.x = -Std.int(e.pivot.coordX + realX3);
                 var126.y = -Std.int(e.pivot.coordY + realY3);
             } else {
-                if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                if (e.pivot.isUsingFactor()) {
                     var126.x = -Std.int(realWid3 * e.pivot.centerFactorX + realX3);
                     var126.y = -Std.int(realHei3 * e.pivot.centerFactorY + realY3);
                 }
@@ -6480,11 +6342,11 @@ class Fx extends Process {
             var rawTileWidth2: Float = e.rawTile.width;
             var rawTileHeight2: Float = e.rawTile.height;
             var126 = new h2d.col.IPoint();
-            if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+            if (e.pivot.isUsingCoord()) {
                 var126.x = -Std.int(e.pivot.coordX);
                 var126.y = -Std.int(e.pivot.coordY);
             } else {
-                if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                if (e.pivot.isUsingFactor()) {
                     var126.x = -Std.int(rawTileWidth2 * e.pivot.centerFactorX);
                     var126.y = -Std.int(rawTileHeight2 * e.pivot.centerFactorY);
                 }
@@ -7670,11 +7532,9 @@ class Fx extends Process {
 
     public function scream(x: Float, y: Float, c: Int, baseDelayS: Float, nbCircles: Null<Int> = 14): Void {
         var n: Null<Int> = nbCircles;
-        for (i in 0...cast(nbCircles, Int)) {
+        for (i in 0...nbCircles) {
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
-            var var16: Array<tool.FxTileCache.FxTile>;
-            var16 = cast assetsFxTile._fxHalo;
             var p: HParticle;
             p = this.allocTop(assetsFxTile._fxHalo[Std.random(assetsFxTile._fxHalo.length)], x, y);
             var rcRatio65: Float = 1.0;
@@ -7707,14 +7567,10 @@ class Fx extends Process {
             p.set_lifeS(0.1);
             var var121: Float;
             var121 = baseDelayS + 0.1 * i;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
             var var124: Float;
-            var124 = var121 * pFps2;
+            var124 = var121 * p.fps;
             var var126: Float;
-            var126 = (var121 * pFps2 < 0.0 ? 0.0 : var124);
+            var126 = (var124 < 0.0 ? 0.0 : var124);
             p.visible = !p.killed && var126 <= 0.0;
             p.delayF = var126;
         }
@@ -8814,88 +8670,48 @@ class Fx extends Process {
     }
 
     public function etheralDoorExplosion(x: Float, y: Float, dir: Int, c: Int, radius: Float, alpha: Null<Float>): Void {
-        var p: HParticle;
-        var assetsFxTile2: tool.FxTileCache;
-        var var103: Array<Dynamic>;
-        var var137: Float;
-        var var141: Float;
-        var var146: Float;
-        var var147: Float;
-        var var161: Float;
-        var var168: Float;
-        var var180: Float;
-        var var184: Float;
-        var var185: Float;
-        var random3: Float;
-        var var229: Float;
-        var pDx2: Float;
-        var var263: Float;
-        var var277: Float;
         if (alpha == null) {
-            1.0;
+            alpha = 1.0;
         }
         FlashLight.create(this.level, x, y, c, 96.0, null, null, null);
+        var p: HParticle;
         var i: Int = 0;
         while (i < 30) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocMid(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + (10.0 + Math.random() * 10.0) * dir, y + Math.random() * 10.0 * (Std.random(2) * 2 - 1));
             var var63: Float = 10.0 + Math.random() * 15.0;
-            var pY: Float = p.y;
-            var var65: Float = y - p.y;
-            var pX: Float = p.x;
-            var var68: Float = Math.atan2(var65, x - p.x);
-            var var69: Float = Math.cos(var68);
-            p.dx = -var69 * var63;
-            var var72: Float = Math.sin(var68);
-            p.dy = -var72 * var63;
-            var pDx: Float = p.dx;
-            var var77: Float = Math.atan2(p.dy, p.dx);
-            p.rotation = var77;
-            var var81: Float = Math.random() * 2.0;
-            p.scaleX = p.scaleY = 1.0 + var81;
+            var var68: Float = Math.atan2(y - p.y, x - p.x);
+            p.dx = -Math.cos(var68) * var63;
+            p.dy = -Math.sin(var68) * var63;
+            p.rotation = Math.atan2(p.dy, p.dx);
+            p.scaleX = p.scaleY = 1.0 + Math.random() * 2.0;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
             p.set_lifeS(0.5 + Math.random() * 0.5);
-            var var97: Float = Math.random() * 0.20000000000000007;
-            p.frictX = p.frictY = 0.7 + var97;
+            p.frictX = p.frictY = 0.7 + Math.random() * 0.20000000000000007;
         }
         var n: Int = 50;
         for (i in 0...n) {
-            assetsFxTile2 = Assets.fxTile;
-            var103 = assetsFxTile2._fxGibWood;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocBg(assetsFxTile2._fxGibWood[Std.random(assetsFxTile2._fxGibWood.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
-            var137 = Math.random() * 0.4;
-            var141 = (cast(16777215, UInt)) >>> 16;
-            var146 = ((cast(c, UInt) >>> 16) - var141) * var137;
-            var147 = var141 + var146;
-            p.r = Std.int((var141 + var146 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0))) / 255.0;
-            var161 = (cast(16777215, UInt)) >>> 8 & 255;
-            var168 = var161 + ((cast(c, UInt) >>> 8 & 255) - var161) * var137;
-            p.g = Std.int((var168 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0))) / 255.0;
-            var180 = (cast(16777215, UInt)) & 255;
-            var184 = ((cast(c, UInt) & 255) - var180) * var137;
-            var185 = var180 + var184;
-            p.b = Std.int((var180 + var184 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
-            random3 = Math.random();
-            p.scaleX = p.scaleY = 0.5 + random3;
+            var ratio: Float = Math.random() * 0.4;
+            var rBase: Float = cast(16777215, UInt) >>> 16;
+            var rV: Float = rBase + ((cast(c, UInt) >>> 16) - rBase) * ratio;
+            p.r = Std.int(rV > 0.0 ? rV + 0.5 : rV < 0.0 ? rV - 0.5 : 0.0) / 255.0;
+            var gBase: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var gV: Float = gBase + ((cast(c, UInt) >>> 8 & 255) - gBase) * ratio;
+            p.g = Std.int(gV > 0.0 ? gV + 0.5 : gV < 0.0 ? gV - 0.5 : 0.0) / 255.0;
+            var bBase: Float = (cast(16777215, UInt) & 255);
+            var bV: Float = bBase + ((cast(c, UInt) & 255) - bBase) * ratio;
+            p.b = Std.int(bV > 0.0 ? bV + 0.5 : bV < 0.0 ? bV - 0.5 : 0.0) / 255.0;
+            p.scaleX = p.scaleY = 0.5 + Math.random();
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-            if (n * 0.3 >= i) {
-                var229 = (4.0 + Math.random() * 16.0) * (Std.random(2) * 2 - 1);
-            } else {
-                var229 = (3.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1);
-            }
-            p.dx = var229;
-            pDx2 = p.dx;
+            p.dx = (i <= n * 0.3 ? (4.0 + Math.random() * 16.0) * (Std.random(2) * 2 - 1) : (3.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1));
+            var pDx2: Float = p.dx;
             p.dx = (pDx2 < 0.0 ? -pDx2 : pDx2) * dir;
-            if (n * 0.3 >= i) {
-                var263 = (3.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-            } else {
-                var263 = Math.random() * 3.0 * (Std.random(2) * 2 - 1);
-            }
-            p.dy = var263;
-            var277 = Math.random() * 0.09999999999999998;
-            p.frictX = p.frictY = 0.88 + var277;
+            p.dy = (i <= n * 0.3 ? (3.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1) : Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+            p.frictX = p.frictY = 0.88 + Math.random() * 0.09999999999999998;
             p.setFadeS(0.75, 0.0, 0.5);
             p.set_lifeS(0.25 + Math.random() * 0.25);
         }
@@ -9384,14 +9200,14 @@ class Fx extends Process {
             var var60: Float = (cast(16777215, UInt)) >>> 16;
             var var65: Float = ((cast(c, UInt) >>> 16) - var60) * rcRatio84;
             var var66: Float = var60 + var65;
-            p.r = Std.int((var60 + var65 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) / 255.0;
-            var var81: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            p.r = Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) / 255.0;
+            var var81: Float = (cast(16777215, UInt) >>> 8 & 255);
             var var88: Float = var81 + ((cast(c, UInt) >>> 8 & 255) - var81) * rcRatio84;
             p.g = Std.int((var88 > 0.0 ? var88 + 0.5 : (var88 < 0.0 ? var88 - 0.5 : 0.0))) / 255.0;
             var var100: Float = (cast(16777215, UInt)) & 255;
             var var104: Float = ((cast(c, UInt) & 255) - var100) * rcRatio84;
             var var105: Float = var100 + var104;
-            p.b = Std.int((var100 + var104 > 0.0 ? var105 + 0.5 : (var105 < 0.0 ? var105 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var105 > 0.0 ? var105 + 0.5 : (var105 < 0.0 ? var105 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.1 + Math.random() * 0.1, 0.0, 3.0 + Math.random() * 3.0);
             var var128: Float = Math.random() * 0.6000000000000001;
             p.scaleX = p.scaleY = 0.5 + var128;
@@ -9417,27 +9233,21 @@ class Fx extends Process {
             var var228: Float = (cast(16777215, UInt)) >>> 16;
             var var233: Float = ((cast(c, UInt) >>> 16) - var228) * rcRatio85;
             var var234: Float = var228 + var233;
-            p.r = Std.int((var228 + var233 > 0.0 ? var234 + 0.5 : (var234 < 0.0 ? var234 - 0.5 : 0.0))) / 255.0;
-            var var249: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            p.r = Std.int((var234 > 0.0 ? var234 + 0.5 : (var234 < 0.0 ? var234 - 0.5 : 0.0))) / 255.0;
+            var var249: Float = (cast(16777215, UInt) >>> 8 & 255);
             var var257: Float = var249 + ((cast(c, UInt) >>> 8 & 255) - var249) * rcRatio85;
             p.g = Std.int((var257 > 0.0 ? var257 + 0.5 : (var257 < 0.0 ? var257 - 0.5 : 0.0))) / 255.0;
             var var270: Float = (cast(16777215, UInt)) & 255;
             var var275: Float = ((cast(c, UInt) & 255) - var270) * rcRatio85;
             var var276: Float = var270 + var275;
-            p.b = Std.int((var270 + var275 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var276 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0))) / 255.0;
             var var290: Float = 10.0 + Math.random() * 15.0;
-            var pY: Float = p.y;
-            var var292: Float = y - p.y;
-            var var296: Float = x - dir * 20;
-            var pX: Float = p.x;
-            var var299: Float = Math.atan2(var292, var296 - p.x);
+            var var299: Float = Math.atan2(y - p.y, x - dir * 20 - p.x);
             var var300: Float = Math.cos(var299);
             p.dx = -var300 * var290;
             var var303: Float = Math.sin(var299);
             p.dy = -var303 * var290;
-            var pDx: Float = p.dx;
-            var var308: Float = Math.atan2(p.dy, p.dx);
-            p.rotation = var308;
+            p.rotation = Math.atan2(p.dy, p.dx);
             var var312: Float = Math.random() * 2.0;
             p.scaleX = p.scaleY = 1.0 + var312;
             p.scaleMul = 0.8 + Math.random() * 0.1499999999999999;
@@ -9447,48 +9257,32 @@ class Fx extends Process {
         }
         var n: Int = 30;
         for (i in 0...n) {
-            var assetsFxTile3: tool.FxTileCache;
-            assetsFxTile3 = Assets.fxTile;
-            var var334: Array<Dynamic>;
-            var334 = assetsFxTile3._fxGibWood;
+            var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocBgNormal(assetsFxTile3._fxGibWood[Std.random(assetsFxTile3._fxGibWood.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + (-10.0 + Math.random() * 35.0));
-            var var362: Float;
-            var362 = Math.random() * 0.4;
-            var var366: Float;
-            var366 = (cast(16777215, UInt)) >>> 16;
-            var var372: Float;
-            var372 = ((cast(0, UInt) >>> 16) - var366) * var362;
-            var var373: Float;
-            var373 = var366 + var372;
-            p.r = Std.int((var366 + var372 > 0.0 ? var373 + 0.5 : (var373 < 0.0 ? var373 - 0.5 : 0.0))) / 255.0;
-            var var388: Float;
-            var388 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var397: Float;
-            var397 = var388 + ((cast(0, UInt) >>> 8 & 255) - var388) * var362;
+            var var362: Float = Math.random() * 0.4;
+            var var366: Float = (cast(16777215, UInt)) >>> 16;
+            var var372: Float = ((cast(0, UInt) >>> 16) - var366) * var362;
+            var var373: Float = var366 + var372;
+            p.r = Std.int((var373 > 0.0 ? var373 + 0.5 : (var373 < 0.0 ? var373 - 0.5 : 0.0))) / 255.0;
+            var var388: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var var397: Float = var388 + ((cast(0, UInt) >>> 8 & 255) - var388) * var362;
             p.g = Std.int((var397 > 0.0 ? var397 + 0.5 : (var397 < 0.0 ? var397 - 0.5 : 0.0))) / 255.0;
-            var var410: Float;
-            var410 = (cast(16777215, UInt)) & 255;
-            var var416: Float;
-            var416 = ((cast(0, UInt) & 255) - var410) * var362;
-            var var417: Float;
-            var417 = var410 + var416;
-            p.b = Std.int((var410 + var416 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
-            var random4: Float;
-            random4 = Math.random();
-            p.scaleX = p.scaleY = 0.5 + random4;
+            var var410: Float = (cast(16777215, UInt)) & 255;
+            var var416: Float = ((cast(0, UInt) & 255) - var410) * var362;
+            var var417: Float = var410 + var416;
+            p.b = Std.int((var417 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
+            p.scaleX = p.scaleY = 0.5 + Math.random();
             p.rotation = Math.random() * 6.28;
             p.dr = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
             var var462: Float = (n * 0.3 >= i ? (4.0 + Math.random() * 16.0) * (Std.random(2) * 2 - 1) : (3.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1));
             p.dx = var462;
             if (Std.random(100) < 60) {
-                var pDx2: Float;
-                pDx2 = p.dx;
+                var pDx2: Float = p.dx;
                 p.dx = (pDx2 < 0.0 ? -pDx2 : pDx2) * dir;
             }
             var var492: Float = (n * 0.3 >= i ? -(5.0 + Math.random() * 5.0) : -(2.0 + Math.random() * 4.0));
             p.dy = var492;
-            var var501: Float;
-            var501 = Math.random() * 0.09999999999999998;
+            var var501: Float = Math.random() * 0.09999999999999998;
             p.frictX = p.frictY = 0.88 + var501;
             p.gy = 0.7 + Math.random() * 0.15000000000000002;
             p.set_lifeS(1.0 + Math.random());
@@ -10909,7 +10703,6 @@ class Fx extends Process {
     public function majorItemPick(x: Float, y: Float, c: Int): Void {
         var r: Float = 16.799999999999997;
         var p: HParticle = this.allocDisk(x, y, r, c, null);
-        var a: Float;
         p.a = 0.5;
         p.set_lifeS(0.15);
         p = this.allocRadius(x, y, r - 10.0, c, null);
@@ -10919,6 +10712,7 @@ class Fx extends Process {
         p.set_lifeS(0.1);
         var n: Int = 150;
         for (i in 0...n) {
+            var a: Float;
             a = 6.28 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             var r1: Float;
             r1 = r + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
@@ -10926,7 +10720,7 @@ class Fx extends Process {
             assetsFxTile = Assets.fxTile;
             var var23: Array<tool.FxTileCache.FxTile>;
             var23 = cast assetsFxTile._fxDotWhite;
-            p = this.allocTop(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+            p = this.allocTop(var23[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.cos(a) * r1, y + Math.sin(a) * r1);
             var rcRatio106: Float = 1.0;
             var var89: Float;
             var89 = (cast(16777215, UInt)) >>> 16;
@@ -10934,7 +10728,7 @@ class Fx extends Process {
             var93 = ((cast(c, UInt) >>> 16) - var89) * rcRatio106;
             var var94: Float;
             var94 = var89 + var93;
-            p.r = Std.int((var89 + var93 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0))) / 255.0;
             var var108: Float;
             var108 = (cast(16777215, UInt)) >>> 8 & 255;
             var var115: Float;
@@ -10946,35 +10740,31 @@ class Fx extends Process {
             var131 = ((cast(c, UInt) & 255) - var127) * rcRatio106;
             var var132: Float;
             var132 = var127 + var131;
-            p.b = Std.int((var127 + var131 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var132 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
             p.alphaFlicker = 0.5;
             var var146: Float;
             var146 = 0.3 + Math.random() * 2.7;
-            var pY: Float;
-            pY = p.y;
             var var148: Float;
             var148 = y - p.y;
-            var pX: Float;
-            pX = p.x;
             var var151: Float;
             var151 = Math.atan2(var148, x - p.x);
             p.dx = -Math.cos(var151) * var146;
             p.dy = -Math.sin(var151) * var146;
-            var var161: Float;
-            var161 = Math.random() * 0.030000000000000027;
-            p.frictX = p.frictY = 0.96 + var161;
+            p.frictX = p.frictY = 0.96 + Math.random() * 0.030000000000000027;
             p.set_lifeS(0.5 + Math.random() * 0.5);
         }
         n = 15;
         var nr: Int = 5;
         for (rIdx in 0...nr) {
-            var var172: Float;
-            var172 = Math.random() * 6.28;
+            var base: Float;
+            base = Math.random() * 6.28;
             var rFactor: Float;
             rFactor = Math.sin(1.57 * rIdx / (nr - 1));
             for (i in 0...n) {
-                a = var172 + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-                r = r - 20.0 + rFactor * 20.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
+                var a: Float;
+                a = base + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
+                var r2: Float;
+                r2 = r - 20.0 + rFactor * 20.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
                 var var42: tool.FxTileCache.FxTile;
                 if (Std.random(4) == 0) {
                     var assetsFxTile2: tool.FxTileCache;
@@ -10985,7 +10775,7 @@ class Fx extends Process {
                     assetsFxTile3 = Assets.fxTile;
                     var42 = assetsFxTile3._fxFace[Std.random(assetsFxTile3._fxFace.length)];
                 }
-                p = this.allocTop(var42, x + Math.cos(a) * r, y + Math.sin(a) * r);
+                p = this.allocTop(var42, x + Math.cos(a) * r2, y + Math.sin(a) * r2);
                 var rcRatio107: Float = 1.0;
                 var var245: Float;
                 var245 = (cast(16777215, UInt)) >>> 16;
@@ -10993,7 +10783,7 @@ class Fx extends Process {
                 var250 = ((cast(c, UInt) >>> 16) - var245) * rcRatio107;
                 var var251: Float;
                 var251 = var245 + var250;
-                p.r = Std.int((var245 + var250 > 0.0 ? var251 + 0.5 : (var251 < 0.0 ? var251 - 0.5 : 0.0))) / 255.0;
+                p.r = Std.int((var251 > 0.0 ? var251 + 0.5 : (var251 < 0.0 ? var251 - 0.5 : 0.0))) / 255.0;
                 var var266: Float;
                 var266 = (cast(16777215, UInt)) >>> 8 & 255;
                 var var274: Float;
@@ -11005,7 +10795,7 @@ class Fx extends Process {
                 var291 = ((cast(c, UInt) & 255) - var287) * rcRatio107;
                 var var292: Float;
                 var292 = var287 + var291;
-                p.b = Std.int((var287 + var291 > 0.0 ? var292 + 0.5 : (var292 < 0.0 ? var292 - 0.5 : 0.0))) / 255.0;
+                p.b = Std.int((var292 > 0.0 ? var292 + 0.5 : (var292 < 0.0 ? var292 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS((0.4 + Math.random() * 0.6) * (0.8 - 0.6 * rFactor), Math.random() * 0.3, 0.1 + Math.random() * 0.1);
                 p.scaleX = (0.7 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
                 p.scaleY = (0.7 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
@@ -12118,12 +11908,11 @@ class Fx extends Process {
     }
 
     public function invisibility(e: Entity): Void {
-        var p: HParticle = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + Math.random() * (e.hei - 5.0)));
+        var p: HParticle = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + (e.hei - 5.0) * Math.random()));
         p.setFadeS(0.15 + Math.random() * 0.1, 0.2, 0.2 + Math.random() * 0.2);
         p.rotation = Math.random() * 6.28;
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
-        var var73: Float = Math.random() * 0.2;
-        p.scaleX = p.scaleY = 0.25 + var73;
+        p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
         p.set_lifeS(0.3 + Math.random() * 0.3);
         var var87: Float = Math.random() * 0.1 * p.fps;
@@ -12132,12 +11921,11 @@ class Fx extends Process {
         p.delayF = var89;
         p.userData = e;
         p.onUpdate = this._trackEntity;
-        p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + Math.random() * (e.hei - 5.0)));
+        p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + (e.hei - 5.0) * Math.random()));
         p.setFadeS(0.15 + Math.random() * 0.1, 0.2, 0.2 + Math.random() * 0.2);
         p.rotation = Math.random() * 6.28;
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
-        var var159: Float = Math.random() * 0.2;
-        p.scaleX = p.scaleY = 0.25 + var159;
+        p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
         p.set_lifeS(0.3 + Math.random() * 0.3);
         var var173: Float = Math.random() * 0.1 * p.fps;
@@ -12146,12 +11934,11 @@ class Fx extends Process {
         p.delayF = var175;
         p.userData = e;
         p.onUpdate = this._trackEntity;
-        p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + Math.random() * (e.hei - 5.0)));
+        p = this.allocDisplaceBg(this.getDisplaceTile("dispFire"), (e.cx + e.xr) * 24.0 + Math.random() * 8.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - (5.0 + (e.hei - 5.0) * Math.random()));
         p.setFadeS(0.15 + Math.random() * 0.1, 0.2, 0.2 + Math.random() * 0.2);
         p.rotation = Math.random() * 6.28;
         p.dr = (0.05 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
-        var var247: Float = Math.random() * 0.2;
-        p.scaleX = p.scaleY = 0.25 + var247;
+        p.scaleX = p.scaleY = 0.25 + Math.random() * 0.2;
         p.scaleMul = 0.97;
         p.set_lifeS(0.3 + Math.random() * 0.3);
         var var261: Float = Math.random() * 0.1 * p.fps;
@@ -13650,63 +13437,40 @@ class Fx extends Process {
         var p: HParticle;
         for (i in 0...n) {
             a = 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var22: Array<tool.FxTileCache.FxTile>;
-            var22 = cast assetsFxTile._fxLightning;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * r, y + Math.sin(a) * r);
             var rcolRatio133: Float = 1.0;
-            var var64: Float;
-            var64 = (cast(16777215, UInt)) >>> 16;
-            var var68: Float;
-            var68 = ((cast(col, UInt) >>> 16) - var64) * rcolRatio133;
-            var var69: Float;
-            var69 = var64 + var68;
+            var var64: Float = (cast(16777215, UInt)) >>> 16;
+            var var68: Float = ((cast(col, UInt) >>> 16) - var64) * rcolRatio133;
+            var var69: Float = var64 + var68;
             p.r = Std.int((var64 + var68 > 0.0 ? var69 + 0.5 : (var69 < 0.0 ? var69 - 0.5 : 0.0))) / 255.0;
-            var var83: Float;
-            var83 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var90: Float;
-            var90 = var83 + ((cast(col, UInt) >>> 8 & 255) - var83) * rcolRatio133;
+            var var83: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var90: Float = var83 + ((cast(col, UInt) >>> 8 & 255) - var83) * rcolRatio133;
             p.g = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
-            var var102: Float;
-            var102 = (cast(16777215, UInt)) & 255;
-            var var106: Float;
-            var106 = ((cast(col, UInt) & 255) - var102) * rcolRatio133;
-            var var107: Float;
-            var107 = var102 + var106;
+            var var102: Float = (cast(16777215, UInt)) & 255;
+            var var106: Float = ((cast(col, UInt) & 255) - var102) * rcolRatio133;
+            var var107: Float = var102 + var106;
             p.b = Std.int((var102 + var106 > 0.0 ? var107 + 0.5 : (var107 < 0.0 ? var107 - 0.5 : 0.0))) / 255.0;
             p.scaleX = 0.25 + Math.random() * 0.5;
             p.scaleY = 0.5 + Math.random() * 0.5;
             p.scaleMul = 0.99;
             p.rotation = a + 1.57 + Math.random() * 0.5 + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-            var var148: Float;
-            var148 = e.cx + e.xr;
-            var var160: Float;
-            var160 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var var165: Float;
-            var165 = 0.5 + Math.random() * 0.5;
-            var pY: Float;
-            pY = p.y;
-            var var167: Float;
-            var167 = var160 - p.y;
-            var pX: Float;
-            pX = p.x;
-            var var170: Float;
-            var170 = Math.atan2(var167, var148 * 24.0 - p.x);
+            var var148: Float = e.cx + e.xr;
+            var var160: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var var165: Float = 0.5 + Math.random() * 0.5;
+            var pY: Float = p.y;
+            var var167: Float = var160 - p.y;
+            var pX: Float = p.x;
+            var var170: Float = Math.atan2(var167, var148 * 24.0 - p.x);
             p.dx = -Math.cos(var170) * var165;
             p.dy = -Math.sin(var170) * var165;
             p.frictX = p.frictY = 0.96;
             p.set_lifeS(2.0);
-            var var186: Float;
-            var186 = 0.35 + 0.7 * (i / n);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var189: Float;
-            var189 = var186 * pFps2;
-            var var191: Float;
-            var191 = (var186 * pFps2 < 0.0 ? 0.0 : var189);
+            var var186: Float = 0.35 + 0.7 * (i / n);
+            var pFps: Int = p.fps;
+            var pFps2: Float = p.fps;
+            var var189: Float = var186 * pFps2;
+            var var191: Float = (var186 * pFps2 < 0.0 ? 0.0 : var189);
             p.visible = !p.killed && var191 <= 0.0;
             p.delayF = var191;
             p.alphaFlicker = 0.2;
@@ -13714,67 +13478,43 @@ class Fx extends Process {
         n = 30;
         r = 57.599999999999994;
         for (i in 0...n) {
-            r += Math.random() * 3.0 * (Std.random(2) * 2 - 1);
+            var r2: Float = r + Math.random() * 3.0 * (Std.random(2) * 2 - 1);
             a = 6.28 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var225: Array<tool.FxTileCache.FxTile>;
-            var225 = cast assetsFxTile2._fxLightning;
-            p = this.allocBg(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], x + Math.cos(a) * r, y + Math.sin(a) * r);
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            p = this.allocBg(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], x + Math.cos(a) * r2, y + Math.sin(a) * r2);
             var routColRatio134: Float = 1.0;
-            var var245: Float;
-            var245 = (cast(16777215, UInt)) >>> 16;
-            var var250: Float;
-            var250 = ((cast(outCol, UInt) >>> 16) - var245) * routColRatio134;
-            var var251: Float;
-            var251 = var245 + var250;
+            var var245: Float = (cast(16777215, UInt)) >>> 16;
+            var var250: Float = ((cast(outCol, UInt) >>> 16) - var245) * routColRatio134;
+            var var251: Float = var245 + var250;
             p.r = Std.int((var245 + var250 > 0.0 ? var251 + 0.5 : (var251 < 0.0 ? var251 - 0.5 : 0.0))) / 255.0;
-            var var266: Float;
-            var266 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var274: Float;
-            var274 = var266 + ((cast(outCol, UInt) >>> 8 & 255) - var266) * routColRatio134;
+            var var266: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var274: Float = var266 + ((cast(outCol, UInt) >>> 8 & 255) - var266) * routColRatio134;
             p.g = Std.int((var274 > 0.0 ? var274 + 0.5 : (var274 < 0.0 ? var274 - 0.5 : 0.0))) / 255.0;
-            var var287: Float;
-            var287 = (cast(16777215, UInt)) & 255;
-            var var291: Float;
-            var291 = ((cast(outCol, UInt) & 255) - var287) * routColRatio134;
-            var var292: Float;
-            var292 = var287 + var291;
+            var var287: Float = (cast(16777215, UInt)) & 255;
+            var var291: Float = ((cast(outCol, UInt) & 255) - var287) * routColRatio134;
+            var var292: Float = var287 + var291;
             p.b = Std.int((var287 + var291 > 0.0 ? var292 + 0.5 : (var292 < 0.0 ? var292 - 0.5 : 0.0))) / 255.0;
             p.scaleX = 0.3 + Math.random() * 0.3;
             p.scaleY = 0.3 + Math.random() * 0.3;
             p.rotation = a + 1.57 + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var var328: Float;
-            var328 = e.cx + e.xr;
-            var var340: Float;
-            var340 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var var343: Float;
-            var343 = 2.0 + Math.random();
-            var pY2: Float;
-            pY2 = p.y;
-            var var345: Float;
-            var345 = var340 - p.y;
-            var pX2: Float;
-            pX2 = p.x;
-            var var348: Float;
-            var348 = Math.atan2(var345, var328 * 24.0 - p.x);
+            var var328: Float = e.cx + e.xr;
+            var var340: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var var343: Float = 2.0 + Math.random();
+            var pY2: Float = p.y;
+            var var345: Float = var340 - p.y;
+            var pX2: Float = p.x;
+            var var348: Float = Math.atan2(var345, var328 * 24.0 - p.x);
             p.moveAng(var348, var343);
-            var var356: Float;
-            var356 = Math.random() * 0.030000000000000027;
+            var var356: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.77 + var356;
             p.scaleMul = 0.94 + Math.random() * 0.040000000000000036;
             p.set_lifeS(1.5 * (i / n) + Math.random() * 0.3);
             p.alphaFlicker = 0.5;
-            var var378: Float;
-            var378 = 0.5 + Math.random() * 0.30000000000000004;
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
-            var var381: Float;
-            var381 = var378 * pFps4;
-            var var383: Float;
-            var383 = (var378 * pFps4 < 0.0 ? 0.0 : var381);
+            var var378: Float = 0.5 + Math.random() * 0.30000000000000004;
+            var pFps3: Int = p.fps;
+            var pFps4: Float = p.fps;
+            var var381: Float = var378 * pFps4;
+            var var383: Float = (var378 * pFps4 < 0.0 ? 0.0 : var381);
             p.visible = !p.killed && var383 <= 0.0;
             p.delayF = var383;
         }
@@ -13860,97 +13600,85 @@ class Fx extends Process {
     }
 
     public function electricBall(x: Float, y: Float, r: Float, core: Int, out: Int): Void {
-        var assetsFxTile: tool.FxTileCache;
-        var var22: Array<tool.FxTileCache.FxTile>;
-        var p: HParticle;
-        var pT: h2d.Tile;
-        var tWidth: Float;
-        var pScaleY: Float;
-        var var70: Float;
-        var var82: Float;
         var a: Float = Math.random() * 6.28;
         var n: Int = 7;
+        var p: HParticle;
+        var assetsFxTile: tool.FxTileCache;
         for (i in 0...n) {
-            a += 6.28 * i / n;
-            r *= 0.25 + Math.random() * 0.75;
+            var a2: Float = a + 6.28 * i / n;
+            var r2: Float = r * (0.25 + Math.random() * 0.75);
             assetsFxTile = Assets.fxTile;
-            var22 = cast assetsFxTile._fxLightning;
-            p = this.allocBgNormal(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a) * r, y + Math.sin(a) * r);
+            p = this.allocBgNormal(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], x + Math.cos(a2) * r2, y + Math.sin(a2) * r2);
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
             p.colorAnimS(core, out, 0.1 + Math.random() * 0.1);
-            pT = p.t;
-            tWidth = p.t.width;
-            p.scaleX = p.scaleY = 1.5 * r / tWidth;
-            pScaleY = p.scaleY;
+            p.scaleX = p.scaleY = 1.5 * r2 / p.t.width;
             p.scaleY *= 1.1;
-            var70 = a + 1.57;
-            var82 = (0.3 + Math.random() * 0.3) * (Std.random(2) * 2 - 1);
-            p.moveAng(var70, var82);
-            p.rotation = a + 1.57;
+            p.moveAng(a2 + 1.57, (0.3 + Math.random() * 0.3) * (Std.random(2) * 2 - 1));
+            p.rotation = a2 + 1.57;
             p.frictX = p.frictY = 0.95;
             p.scaleMul = 0.97;
             p.alphaFlicker = 0.4;
             p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
             p.onUpdate = this._lightningFlicker;
         }
-        var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+        assetsFxTile = Assets.fxTile;
+        p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
-        var coreRatio1: Float = 1.0;
-        var var146: Float = (cast(16777215, UInt)) >>> 16;
-        var var152: Float = var146 + ((cast(core, UInt) >>> 16) - var146) * coreRatio1;
-        p.r = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) / 255.0;
-        var var167: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var175: Float = var167 + ((cast(core, UInt) >>> 8 & 255) - var167) * coreRatio1;
-        p.g = Std.int((var175 > 0.0 ? var175 + 0.5 : (var175 < 0.0 ? var175 - 0.5 : 0.0))) / 255.0;
-        var var187: Float = (cast(16777215, UInt)) & 255;
-        var var192: Float = var187 + ((cast(core, UInt) & 255) - var187) * coreRatio1;
-        p.b = Std.int((var192 > 0.0 ? var192 + 0.5 : (var192 < 0.0 ? var192 - 0.5 : 0.0))) / 255.0;
+        var coreRatio: Float = 1.0;
+        var cR: Float = (16777215 >>> 16 : UInt);
+        var cR2: Float = cR + ((core >>> 16 : UInt) - cR) * coreRatio;
+        p.r = Std.int((cR2 > 0.0 ? cR2 + 0.5 : (cR2 < 0.0 ? cR2 - 0.5 : 0.0))) / 255.0;
+        var cG: Float = (16777215 >>> 8 & 255 : UInt);
+        var cG2: Float = cG + ((core >>> 8 & 255 : UInt) - cG) * coreRatio;
+        p.g = Std.int((cG2 > 0.0 ? cG2 + 0.5 : (cG2 < 0.0 ? cG2 - 0.5 : 0.0))) / 255.0;
+        var cB: Float = (16777215 & 255 : UInt);
+        var cB2: Float = cB + ((core & 255 : UInt) - cB) * coreRatio;
+        p.b = Std.int((cB2 > 0.0 ? cB2 + 0.5 : (cB2 < 0.0 ? cB2 - 0.5 : 0.0))) / 255.0;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
-        var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBg(assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+        assetsFxTile = Assets.fxTile;
+        p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
-        var coreRatio2: Float = 1.0;
-        var var256: Float = (cast(16777215, UInt)) >>> 16;
-        var var262: Float = var256 + ((cast(core, UInt) >>> 16) - var256) * coreRatio2;
-        p.r = Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) / 255.0;
-        var var277: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var285: Float = var277 + ((cast(core, UInt) >>> 8 & 255) - var277) * coreRatio2;
-        p.g = Std.int((var285 > 0.0 ? var285 + 0.5 : (var285 < 0.0 ? var285 - 0.5 : 0.0))) / 255.0;
-        var var298: Float = (cast(16777215, UInt)) & 255;
-        var var304: Float = var298 + ((cast(core, UInt) & 255) - var298) * coreRatio2;
-        p.b = Std.int((var304 > 0.0 ? var304 + 0.5 : (var304 < 0.0 ? var304 - 0.5 : 0.0))) / 255.0;
+        coreRatio = 1.0;
+        cR = (16777215 >>> 16 : UInt);
+        cR2 = cR + ((core >>> 16 : UInt) - cR) * coreRatio;
+        p.r = Std.int((cR2 > 0.0 ? cR2 + 0.5 : (cR2 < 0.0 ? cR2 - 0.5 : 0.0))) / 255.0;
+        cG = (16777215 >>> 8 & 255 : UInt);
+        cG2 = cG + ((core >>> 8 & 255 : UInt) - cG) * coreRatio;
+        p.g = Std.int((cG2 > 0.0 ? cG2 + 0.5 : (cG2 < 0.0 ? cG2 - 0.5 : 0.0))) / 255.0;
+        cB = (16777215 & 255 : UInt);
+        cB2 = cB + ((core & 255 : UInt) - cB) * coreRatio;
+        p.b = Std.int((cB2 > 0.0 ? cB2 + 0.5 : (cB2 < 0.0 ? cB2 - 0.5 : 0.0))) / 255.0;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
-        var assetsFxTile4: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBg(assetsFxTile4._fxDotWhite[Std.random(assetsFxTile4._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+        assetsFxTile = Assets.fxTile;
+        p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
-        var coreRatio3: Float = 1.0;
-        var var369: Float = (cast(16777215, UInt)) >>> 16;
-        var var375: Float = var369 + ((cast(core, UInt) >>> 16) - var369) * coreRatio3;
-        p.r = Std.int((var375 > 0.0 ? var375 + 0.5 : (var375 < 0.0 ? var375 - 0.5 : 0.0))) / 255.0;
-        var var390: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var398: Float = var390 + ((cast(core, UInt) >>> 8 & 255) - var390) * coreRatio3;
-        p.g = Std.int((var398 > 0.0 ? var398 + 0.5 : (var398 < 0.0 ? var398 - 0.5 : 0.0))) / 255.0;
-        var var411: Float = (cast(16777215, UInt)) & 255;
-        var var417: Float = var411 + ((cast(core, UInt) & 255) - var411) * coreRatio3;
-        p.b = Std.int((var417 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
+        coreRatio = 1.0;
+        cR = (16777215 >>> 16 : UInt);
+        cR2 = cR + ((core >>> 16 : UInt) - cR) * coreRatio;
+        p.r = Std.int((cR2 > 0.0 ? cR2 + 0.5 : (cR2 < 0.0 ? cR2 - 0.5 : 0.0))) / 255.0;
+        cG = (16777215 >>> 8 & 255 : UInt);
+        cG2 = cG + ((core >>> 8 & 255 : UInt) - cG) * coreRatio;
+        p.g = Std.int((cG2 > 0.0 ? cG2 + 0.5 : (cG2 < 0.0 ? cG2 - 0.5 : 0.0))) / 255.0;
+        cB = (16777215 & 255 : UInt);
+        cB2 = cB + ((core & 255 : UInt) - cB) * coreRatio;
+        p.b = Std.int((cB2 > 0.0 ? cB2 + 0.5 : (cB2 < 0.0 ? cB2 - 0.5 : 0.0))) / 255.0;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
-        var assetsFxTile5: tool.FxTileCache = Assets.fxTile;
-        p = this.allocBg(assetsFxTile5._fxDotWhite[Std.random(assetsFxTile5._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+        assetsFxTile = Assets.fxTile;
+        p = this.allocBg(assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.15);
-        var coreRatio4: Float = 1.0;
-        var var482: Float = (cast(16777215, UInt)) >>> 16;
-        var var488: Float = var482 + ((cast(core, UInt) >>> 16) - var482) * coreRatio4;
-        p.r = Std.int((var488 > 0.0 ? var488 + 0.5 : (var488 < 0.0 ? var488 - 0.5 : 0.0))) / 255.0;
-        var var503: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var511: Float = var503 + ((cast(core, UInt) >>> 8 & 255) - var503) * coreRatio4;
-        p.g = Std.int((var511 > 0.0 ? var511 + 0.5 : (var511 < 0.0 ? var511 - 0.5 : 0.0))) / 255.0;
-        var var524: Float = (cast(16777215, UInt)) & 255;
-        var var530: Float = var524 + ((cast(core, UInt) & 255) - var524) * coreRatio4;
-        p.b = Std.int((var530 > 0.0 ? var530 + 0.5 : (var530 < 0.0 ? var530 - 0.5 : 0.0))) / 255.0;
+        coreRatio = 1.0;
+        cR = (16777215 >>> 16 : UInt);
+        cR2 = cR + ((core >>> 16 : UInt) - cR) * coreRatio;
+        p.r = Std.int((cR2 > 0.0 ? cR2 + 0.5 : (cR2 < 0.0 ? cR2 - 0.5 : 0.0))) / 255.0;
+        cG = (16777215 >>> 8 & 255 : UInt);
+        cG2 = cG + ((core >>> 8 & 255 : UInt) - cG) * coreRatio;
+        p.g = Std.int((cG2 > 0.0 ? cG2 + 0.5 : (cG2 < 0.0 ? cG2 - 0.5 : 0.0))) / 255.0;
+        cB = (16777215 & 255 : UInt);
+        cB2 = cB + ((core & 255 : UInt) - cB) * coreRatio;
+        p.b = Std.int((cB2 > 0.0 ? cB2 + 0.5 : (cB2 < 0.0 ? cB2 - 0.5 : 0.0))) / 255.0;
         p.alphaFlicker = 0.5;
         p.set_lifeS(0.25 + Math.random() * 0.09999999999999998);
     }
@@ -16193,8 +15921,7 @@ class Fx extends Process {
         e.x = px;
         e.posChanged = true;
         e.y = 0.0;
-        var var47: Int = Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height();
-        var var54: Float = var47 * e.tile.height / this.level.scroller.scaleX;
+        var var54: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * e.tile.height / this.level.scroller.scaleX;
         e.posChanged = true;
         e.scaleY = var54;
         var scaleX: Float = wid / e.tile.width;
@@ -16202,9 +15929,7 @@ class Fx extends Process {
         e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var var28: hl.NativeArray<h2d.Bitmap> = new hl.NativeArray<h2d.Bitmap>(1);
-        var fxSq: Array<tool.FxTileCache.FxTile> = assetsFxTile._fxSquareWhite;
-        var var65: tool.FxTileCache.FxTile = fxSq[Std.random(fxSq.length)];
-        var28[0] = new h2d.Bitmap(var65.tile, null);
+        var28[0] = new h2d.Bitmap(assetsFxTile._fxSquareWhite[Std.random(assetsFxTile._fxSquareWhite.length)].tile, null);
         var e2: Array<h2d.Bitmap> = cast hl.types.ArrayObj.alloc(var28);
         e2[0].blendMode = h2d.BlendMode.Add;
         this.level.scroller.addChildAt(e2[0], Const.DP_FOREGROUND);
@@ -16212,7 +15937,47 @@ class Fx extends Process {
         var s: Float = Sys.time();
         var mid: Float = s + dur * 0.66;
         var end: Float = mid + dur * 0.34;
-        super.createChildProcess((__lam0: Process) -> __anon_7597(__ClosureCtx_5281.Ctx(e, scaleX, e2, s, mid, end, this), __lam0), (__lam0: Process) -> __anon_7598(__ClosureCtx_5283.Ctx(e, e2), __lam0), null);
+        super.createChildProcess((p: Process) -> {
+            var t: Float = Sys.time();
+            if (t > end) {
+                p.destroyed = true;
+                return;
+            }
+            if (e2[0] != null) {
+                var scrollerScale: Float = this.level.scroller.scaleX;
+                var padding: Int = 30;
+                var nx: Float = -this.level.scroller.x / scrollerScale - padding;
+                var ny: Float = -this.level.scroller.y / scrollerScale - padding;
+                e2[0].posChanged = true;
+                e2[0].x = nx;
+                e2[0].posChanged = true;
+                e2[0].y = ny;
+                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / scrollerScale + padding * 2) / e2[0].tile.width;
+                e2[0].posChanged = true;
+                e2[0].scaleX = nsx;
+                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / scrollerScale + padding * 2) / e2[0].tile.height;
+                e2[0].posChanged = true;
+                e2[0].scaleY = nsy;
+                e2[0].alpha -= 0.1;
+                if (e2[0].alpha <= 0) {
+                    if (e2[0] != null && e2[0].parent != null) e2[0].parent.removeChild(e2[0]);
+                    e2[0] = null;
+                }
+            }
+            if (t < mid) {
+                e.posChanged = true;
+                e.scaleX = scaleX * (1 - (t - s) / (mid - s));
+            } else {
+                e.posChanged = true;
+                e.scaleX = 2 * scaleX * (t - mid) / (end - mid);
+            }
+            return;
+        }, (p: Process) -> {
+            if (e != null && e.parent != null) e.parent.removeChild(e);
+            if (e2[0] != null) {
+                if (e2[0] != null && e2[0].parent != null) e2[0].parent.removeChild(e2[0]);
+            }
+        }, null);
     }
 
     public function entityTeleport(fromX: Float, fromY: Float, toX: Float, toY: Float, color: Int, botLayer: Bool = false, circleFx: Bool = true, opaque: Bool = false): Void {
@@ -16923,52 +16688,33 @@ class Fx extends Process {
         var fxTile: tool.FxTileCache = assetsFxTile;
         var fromX1: Float = fromX;
         var fromY1: Float = fromY;
+        var c1: Int = c;
+        var fadeColor1: Int = fadeColor;
         var thickness: Float = 0.8;
         var a: Float = atan2(ty - fromY, tx - fromX);
         var d: Float = distBetween(fromX, fromY + 30.0, tx, ty);
         for (l in 0...2) {
-            var var86: Float = (l == 0 ? 0.0 : rnd(0.01, 0.02, true));
-            a += var86;
-            var lx: Float;
-            lx = fromX1;
-            var ly: Float;
-            ly = fromY1;
-            var n: Int;
-            n = ceil(d / 16.799999999999997);
+            var a: Float = a + (l == 0 ? 0.0 : rnd(0.01, 0.02, true));
+            var lx: Float = fromX1;
+            var ly: Float = fromY1;
+            var n: Int = ceil(d / 16.799999999999997);
             for (i in 0...n) {
-                var x: Float;
-                x = fromX1 + cos(a) * d * ((1 + i) / n);
-                var y: Float;
-                y = fromY1 + 30.0 + sin(a) * d * ((1 + i) / n);
-                var ang: Float;
-                ang = atan2(ly - y, lx - x);
-                var p: HParticle;
-                p = fx.allocTop(fxTile._fxFireRiseBlue[Std.random(fxTile._fxFireRiseBlue.length)], x, y);
-                p.colorAnimS(c, fadeColor, 0.2);
+                var x: Float = fromX1 + cos(a) * d * ((1 + i) / n);
+                var y: Float = fromY1 + 30.0 + sin(a) * d * ((1 + i) / n);
+                var ang: Float = atan2(ly - y, lx - x);
+                var p: HParticle = fx.allocTop(fxTile._fxFireRiseBlue[Std.random(fxTile._fxFireRiseBlue.length)], x, y);
+                p.colorAnimS(c1, fadeColor1, 0.2);
                 p.setFadeS(0.6 + 0.4 * clamp(thickness, 0.0, 1.0), 0.0, 0.3);
-                var pT: h2d.Tile;
-                pT = p.t;
-                var width2: Int;
-                width2 = pT.width;
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.08 * pT.width);
-                var height2: Int;
-                height2 = pT.height;
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
-                var var129: Float;
-                var129 = distBetween(x, y, lx, ly);
-                var var134: Float;
-                var134 = var129 + rnd(3.0, 5.0);
-                var pT2: h2d.Tile;
-                pT2 = p.t;
-                p.scaleX = var134 / p.t.width;
+                p.scaleX = (distBetween(x, y, lx, ly) + rnd(3.0, 5.0)) / p.t.width;
                 p.scaleY = thickness;
                 p.rotation = ang;
                 p.moveAng(ang, -1.0);
                 p.set_lifeS(0.1);
-                var pA: Float;
-                pA = p.a;
                 p.data2 = p.a;
                 p.onUpdate = fx._lightningFlicker;
                 lx = x;
@@ -17715,249 +17461,7 @@ class Fx extends Process {
         return p;
     }
 
-    public function dookuLaser(fromX: Float, fromY: Float, toX: Float, toY: Float, dir: Int, widthMul: Float): Void {
-        var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-        var sqrt: ((Float) -> Float) = Math.sqrt;
-        var sin: ((Float) -> Float) = Math.sin;
-        var signMod: ((Float, Float) -> Float) = MLib.hMod;
-        var sign: ((Float) -> Int) = MLib.sign;
-        var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
-        var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-        var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-        var rad: ((Float) -> Float) = MLib.toRad;
-        var pow: ((Float, Float) -> Float) = Math.pow;
-        var mod: ((Float, Float) -> Float) = MLib.sMod;
-        var min: ((Float, Float) -> Float) = MLib.fmin;
-        var max: ((Float, Float) -> Float) = MLib.fmax;
-        var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-        var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-        var isNaN: ((Float) -> Bool) = Math.isNaN;
-        var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
-        var int: ((Int) -> Int) = (v) -> v;
-        var imin: ((Int, Int) -> Int) = MLib.min;
-        var floor: ((Float) -> Int) = MLib.floor;
-        var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-        var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-        var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-        var deg: ((Float) -> Float) = MLib.toDeg;
-        var cos: ((Float) -> Float) = Math.cos;
-        var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-        var ceil: ((Float) -> Int) = MLib.ceil;
-        var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-        var atan2: ((Float, Float) -> Float) = Math.atan2;
-        var abs: ((Float) -> Float) = MLib.fabs;
-        var PIHALF: Float = 1.5707963267948966;
-        var PI2: Float = 6.283185307179586;
-        var PI: Float = 3.141592653589793;
-        var GRID: Int = 24;
-        var fx: Fx = this;
-        var fxTile: tool.FxTileCache = assetsFxTile;
-        var fromX1: Float = fromX;
-        var fromY1: Float = fromY;
-        var toX1: Float = toX;
-        var toY1: Float = toY;
-        var color: Int = 16561583;
-        var fadeColor: Int = 106954752;
-        var dist1: Float = distGx(fromX, fromY, toX, toY);
-        var angle: Float = atan2(toY - fromY, toX - fromX);
-        var i: Int = 0;
-        var a: Float;
-        var p: HParticle;
-        while (i < 30) {
-            i++;
-            var d: Float = rnd(0.0, dist1);
-            var offsetX: Float;
-            var offsetY: Float;
-            a = angle + PI * 0.5;
-            var d1: Float = rnd(6.0, 8.0, true);
-            var var94: Float = cos(a);
-            offsetX = var94 * d1 * 1.5;
-            var var97: Float = sin(a);
-            offsetY = var97 * d1;
-            var var73: tool.FxTileCache.FxTile = fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)];
-            var var64: Float = fromX1 + cos(angle) * d;
-            var var106: Float = fromY1 + sin(angle) * d;
-            p = fx.allocTop(var73, var64 + offsetX, var106 + offsetY);
-            var speed: Float = rnd(4.0, 9.0);
-            p.dx = cos(angle) * speed;
-            p.dy = sin(angle) * speed;
-            p.colorAnimS(color, fadeColor, rnd(0.03, 0.1));
-            p.scaleX = p.scaleY = rnd(0.3, 1.0);
-            p.set_lifeS(rnd(0.05, 0.1));
-            p.groundY = toY1;
-            var pKill: (Void -> Void) = p.kill;
-            p.onBounce = p.kill;
-            p.fadeOutSpeed = 0.3;
-            p.rotation = angle;
-        }
-        p = fx.allocTop(fxTile._laserBeam[Std.random(fxTile._laserBeam.length)], fromX1, fromY1);
-        var pT: h2d.Tile = p.t;
-        pT.dx = -Std.int(0.5 * pT.width);
-        pT.dy = -Std.int(0.0 * pT.height);
-        p.animXr = 0.5;
-        p.animYr = 0.0;
-        p.scaleX = rnd(0.3, 0.4) * widthMul;
-        p.scaleY = dist1 / p.t.height;
-        p.rotation = angle - PI * 0.5;
-        var colorRatio2: Float = 1.0;
-        var var167: Float = (cast(16777215, UInt)) >>> 16;
-        var var173: Float = var167 + ((cast(color, UInt) >>> 16) - var167) * colorRatio2;
-        p.r = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
-        var var188: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var196: Float = var188 + ((cast(color, UInt) >>> 8 & 255) - var188) * colorRatio2;
-        p.g = Std.int((var196 > 0.0 ? var196 + 0.5 : (var196 < 0.0 ? var196 - 0.5 : 0.0))) / 255.0;
-        var var209: Float = (cast(16777215, UInt)) & 255;
-        var var214: Float = var209 + ((cast(color, UInt) & 255) - var209) * colorRatio2;
-        p.b = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0))) / 255.0;
-        p.colorAnimS(color, fadeColor, rnd(0.03, 0.1));
-        p.set_lifeS(0.02);
-        p.fadeOutSpeed = 0.5;
-        var n: Int = irnd(10, 20);
-        for (i in 0...n) {
-            p = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], toX1, toY1);
-            p.setFadeS(rnd(0.4, 0.7), 0.0, rnd(0.1, 0.3));
-            var var256: Int;
-            var256 = (i % 2 == 0 ? 6770343 : 106954752);
-            var rvar256Ratio169: Float = 1.0;
-            var var260: Float;
-            var260 = (cast(16777215, UInt)) >>> 16;
-            var var265: Float;
-            var265 = ((cast(var256, UInt) >>> 16) - var260) * rvar256Ratio169;
-            var var266: Float;
-            var266 = var260 + var265;
-            p.r = Std.int((var260 + var265 > 0.0 ? var266 + 0.5 : (var266 < 0.0 ? var266 - 0.5 : 0.0))) / 255.0;
-            var var281: Float;
-            var281 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var289: Float;
-            var289 = var281 + ((cast(var256, UInt) >>> 8 & 255) - var281) * rvar256Ratio169;
-            p.g = Std.int((var289 > 0.0 ? var289 + 0.5 : (var289 < 0.0 ? var289 - 0.5 : 0.0))) / 255.0;
-            var var302: Float;
-            var302 = (cast(16777215, UInt)) & 255;
-            var var307: Float;
-            var307 = ((cast(var256, UInt) & 255) - var302) * rvar256Ratio169;
-            var var308: Float;
-            var308 = var302 + var307;
-            p.b = Std.int((var302 + var307 > 0.0 ? var308 + 0.5 : (var308 < 0.0 ? var308 - 0.5 : 0.0))) / 255.0;
-            var pT2: h2d.Tile;
-            pT2 = p.t;
-            var width2: Int;
-            width2 = pT2.width;
-            pT2.dx = -Std.int(0.1 * pT2.width);
-            var height2: Int;
-            height2 = pT2.height;
-            pT2.dy = -Std.int(0.5 * pT2.height);
-            p.animXr = 0.1;
-            p.animYr = 0.5;
-            p.dx = rnd(3.0, 11.0) * rnd(-1.0, 1.0);
-            p.dy = -rnd(2.0, 4.0);
-            p.gy = rnd(0.2, 0.6);
-            var pDx: Float;
-            pDx = p.dx;
-            p.rotation = Math.atan2(p.dy, p.dx);
-            p.scaleX = rnd(0.6, 2.0);
-            p.scaleXMul = rnd(0.92, 0.95) * widthMul / 1.1;
-            p.set_lifeS(rnd(0.1, 0.15));
-            p.onUpdate = fx._spark;
-        }
-        var n1: Int = irnd(10, 20);
-        for (i in 0...n1) {
-            p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], toX1, toY1);
-            p.setFadeS(rnd(0.6, 0.9), 0.0, rnd(0.01, 0.02));
-            var var398: Int;
-            var398 = (i % 2 == 0 ? 6770343 : 106954752);
-            var rvar398Ratio170: Float = 1.0;
-            var var402: Float;
-            var402 = (cast(16777215, UInt)) >>> 16;
-            var var407: Float;
-            var407 = ((cast(var398, UInt) >>> 16) - var402) * rvar398Ratio170;
-            var var408: Float;
-            var408 = var402 + var407;
-            p.r = Std.int((var402 + var407 > 0.0 ? var408 + 0.5 : (var408 < 0.0 ? var408 - 0.5 : 0.0))) / 255.0;
-            var var423: Float;
-            var423 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var431: Float;
-            var431 = var423 + ((cast(var398, UInt) >>> 8 & 255) - var423) * rvar398Ratio170;
-            p.g = Std.int((var431 > 0.0 ? var431 + 0.5 : (var431 < 0.0 ? var431 - 0.5 : 0.0))) / 255.0;
-            var var444: Float;
-            var444 = (cast(16777215, UInt)) & 255;
-            var var449: Float;
-            var449 = ((cast(var398, UInt) & 255) - var444) * rvar398Ratio170;
-            var var450: Float;
-            var450 = var444 + var449;
-            p.b = Std.int((var444 + var449 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) / 255.0;
-            var pT3: h2d.Tile;
-            pT3 = p.t;
-            var width3: Int;
-            width3 = pT3.width;
-            pT3.dx = -Std.int(0.5 * pT3.width);
-            var height3: Int;
-            height3 = pT3.height;
-            pT3.dy = -Std.int(0.5 * pT3.height);
-            p.animXr = 0.5;
-            p.animYr = 0.5;
-            a = rnd(-PI * 0.9, 0.1);
-            var s: Float;
-            s = rnd(4.0, 6.0);
-            p.dx = cos(a) * s;
-            p.dy = sin(a) * s;
-            var var490: Float;
-            var490 = rnd(1.0, 2.0);
-            p.scaleX = p.scaleY = var490 * widthMul;
-            p.set_lifeS(rnd(0.1, 0.2));
-        }
-        p = fx.allocTop(fxTile._fxSpikedCircle[Std.random(fxTile._fxSpikedCircle.length)], toX1, toY1);
-        p.set_lifeS(0.01);
-        var var513: Float = rnd(1.5, 1.8);
-        p.scaleX = p.scaleY = var513 * widthMul;
-        var colorRatio3: Float = 1.0;
-        var var519: Float = (cast(16777215, UInt)) >>> 16;
-        var var525: Float = var519 + ((cast(color, UInt) >>> 16) - var519) * colorRatio3;
-        p.r = Std.int((var525 > 0.0 ? var525 + 0.5 : (var525 < 0.0 ? var525 - 0.5 : 0.0))) / 255.0;
-        var var540: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var548: Float = var540 + ((cast(color, UInt) >>> 8 & 255) - var540) * colorRatio3;
-        p.g = Std.int((var548 > 0.0 ? var548 + 0.5 : (var548 < 0.0 ? var548 - 0.5 : 0.0))) / 255.0;
-        var var561: Float = (cast(16777215, UInt)) & 255;
-        var var567: Float = var561 + ((cast(color, UInt) & 255) - var561) * colorRatio3;
-        p.b = Std.int((var567 > 0.0 ? var567 + 0.5 : (var567 < 0.0 ? var567 - 0.5 : 0.0))) / 255.0;
-        p.colorAnimS(color, fadeColor, rnd(0.03, 0.1));
-        p.rotation = rnd(0.0, 2.0) * PI;
-        p.fadeOutSpeed = 0.8;
-        p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], toX1, toY1);
-        p.set_lifeS(0.01);
-        var var603: Float = rnd(1.5, 2.0);
-        p.scaleX = p.scaleY = var603 * widthMul;
-        var colorRatio4: Float = 1.0;
-        var var609: Float = (cast(16777215, UInt)) >>> 16;
-        var var615: Float = var609 + ((cast(color, UInt) >>> 16) - var609) * colorRatio4;
-        p.r = Std.int((var615 > 0.0 ? var615 + 0.5 : (var615 < 0.0 ? var615 - 0.5 : 0.0))) / 255.0;
-        var var630: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var638: Float = var630 + ((cast(color, UInt) >>> 8 & 255) - var630) * colorRatio4;
-        p.g = Std.int((var638 > 0.0 ? var638 + 0.5 : (var638 < 0.0 ? var638 - 0.5 : 0.0))) / 255.0;
-        var var651: Float = (cast(16777215, UInt)) & 255;
-        var var657: Float = var651 + ((cast(color, UInt) & 255) - var651) * colorRatio4;
-        p.b = Std.int((var657 > 0.0 ? var657 + 0.5 : (var657 < 0.0 ? var657 - 0.5 : 0.0))) / 255.0;
-        p.colorAnimS(color, fadeColor, rnd(0.03, 0.1));
-        p.fadeOutSpeed = 0.8;
-        p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], fromX1, fromY1);
-        p.set_lifeS(0.01);
-        var var688: Float = rnd(1.2, 1.5);
-        p.scaleX = p.scaleY = var688 * widthMul;
-        var colorRatio5: Float = 1.0;
-        var var694: Float = (cast(16777215, UInt)) >>> 16;
-        var var700: Float = var694 + ((cast(color, UInt) >>> 16) - var694) * colorRatio5;
-        p.r = Std.int((var700 > 0.0 ? var700 + 0.5 : (var700 < 0.0 ? var700 - 0.5 : 0.0))) / 255.0;
-        var var715: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var723: Float = var715 + ((cast(color, UInt) >>> 8 & 255) - var715) * colorRatio5;
-        p.g = Std.int((var723 > 0.0 ? var723 + 0.5 : (var723 < 0.0 ? var723 - 0.5 : 0.0))) / 255.0;
-        var var736: Float = (cast(16777215, UInt)) & 255;
-        var var742: Float = var736 + ((cast(color, UInt) & 255) - var736) * colorRatio5;
-        p.b = Std.int((var742 > 0.0 ? var742 + 0.5 : (var742 < 0.0 ? var742 - 0.5 : 0.0))) / 255.0;
-        p.colorAnimS(color, fadeColor, rnd(0.03, 0.1));
-        p.fadeOutSpeed = 0.8;
-    }
+    public function dookuLaser(fromX: Float, fromY: Float, toX: Float, toY: Float, dir: Int, widthMul: Float): Void { var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap; var sqrt: ((Float) -> Float) = Math.sqrt; var sin: ((Float) -> Float) = Math.sin; var signMod: ((Float, Float) -> Float) = MLib.hMod; var sign: ((Float) -> Int) = MLib.sign; var round: ((Float) -> Int) = MLib.round; var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd; var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange; var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand; var rad: ((Float) -> Float) = MLib.toRad; var pow: ((Float, Float) -> Float) = Math.pow; var mod: ((Float, Float) -> Float) = MLib.sMod; var min: ((Float, Float) -> Float) = MLib.fmin; var max: ((Float, Float) -> Float) = MLib.fmax; var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt; var lerp: ((Float, Float, Float) -> Float) = MLib.lerp; var isNaN: ((Float) -> Bool) = Math.isNaN; var isEven: ((Int) -> Bool) = MLib.isEven; var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd; var int: ((Int) -> Int) = (v) -> v; var imin: ((Int, Int) -> Int) = MLib.min; var floor: ((Float) -> Int) = MLib.floor; var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist; var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance; var dist: ((Float, Float) -> Float) = MLib.dist2Sq; var deg: ((Float) -> Float) = MLib.toDeg; var cos: ((Float) -> Float) = Math.cos; var assetsFxTile: tool.FxTileCache = Assets.fxTile; var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp; var ceil: ((Float) -> Int) = MLib.ceil; var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt; var atan2: ((Float, Float) -> Float) = Math.atan2; var abs: ((Float) -> Float) = MLib.fabs; var PIHALF: Float = 1.5707963267948966; var PI2: Float = 6.283185307179586; var PI: Float = 3.141592653589793; var GRID: Int = 24; var fx: Fx = this; var fxTile: tool.FxTileCache = assetsFxTile; var fromX1: Float = fromX; var fromY1: Float = fromY; var toX1: Float = toX; var toY1: Float = toY; var widthMul1: Float = widthMul; var color: Int = 16561583; var fadeColor: Int = 106954752; var dist1: Float = distGx(fromX, fromY, toX, toY); var angle: Float = atan2(toY - fromY, toX - fromX); var i: Int = 0; var p: HParticle; while (i < 30) { i++; var d: Float = rnd(0.0, dist1); var offsetX: Float; var offsetY: Float; var a: Float = angle + PI * 0.5; var d1: Float = rnd(6.0, 8.0, true); offsetX = cos(a) * d1 * 1.5; offsetY = sin(a) * d1; p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], fromX1 + cos(angle) * d + offsetX, fromY1 + sin(angle) * d + offsetY); var speed: Float = rnd(4.0, 9.0); p.dx = cos(angle) * speed; p.dy = sin(angle) * speed; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.scaleX = p.scaleY = rnd(0.3, 1.0); p.set_lifeS(rnd(0.05, 0.1)); p.groundY = toY1; p.onBounce = p.kill; p.fadeOutSpeed = 0.3; p.rotation = angle; } p = fx.allocTop(fxTile._laserBeam[Std.random(fxTile._laserBeam.length)], fromX1, fromY1); var pT: h2d.Tile = p.t; pT.dx = -Std.int(0.5 * pT.width); pT.dy = -Std.int(0.0 * pT.height); p.animXr = 0.5; p.animYr = 0.0; p.scaleX = rnd(0.3, 0.4) * widthMul1; p.scaleY = dist1 / p.t.height; p.rotation = angle - PI * 0.5; var colorRatio2: Float = 1.0; var var167: Float = (cast(16777215, UInt)) >>> 16; var var173: Float = var167 + ((cast(color, UInt) >>> 16) - var167) * colorRatio2; p.r = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0; var var188: Float = (cast(16777215, UInt)) >>> 8 & 255; var var196: Float = var188 + ((cast(color, UInt) >>> 8 & 255) - var188) * colorRatio2; p.g = Std.int((var196 > 0.0 ? var196 + 0.5 : (var196 < 0.0 ? var196 - 0.5 : 0.0))) / 255.0; var var209: Float = (cast(16777215, UInt)) & 255; var var214: Float = var209 + ((cast(color, UInt) & 255) - var209) * colorRatio2; p.b = Std.int((var214 > 0.0 ? var214 + 0.5 : (var214 < 0.0 ? var214 - 0.5 : 0.0))) / 255.0; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.set_lifeS(0.02); p.fadeOutSpeed = 0.5; var n: Int = irnd(10, 20); for (i in 0...n) { p = fx.allocTop(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], toX1, toY1); p.setFadeS(rnd(0.4, 0.7), 0.0, rnd(0.1, 0.3)); var var256: Int = (i % 2 == 0 ? 6770343 : 106954752); var rvar256Ratio169: Float = 1.0; var var260: Float = (cast(16777215, UInt)) >>> 16; var var265: Float = ((cast(var256, UInt) >>> 16) - var260) * rvar256Ratio169; var var266: Float = var260 + var265; p.r = Std.int((var266 > 0.0 ? var266 + 0.5 : (var266 < 0.0 ? var266 - 0.5 : 0.0))) / 255.0; var var281: Float = (cast(16777215, UInt)) >>> 8 & 255; var var289: Float = var281 + ((cast(var256, UInt) >>> 8 & 255) - var281) * rvar256Ratio169; p.g = Std.int((var289 > 0.0 ? var289 + 0.5 : (var289 < 0.0 ? var289 - 0.5 : 0.0))) / 255.0; var var302: Float = (cast(16777215, UInt)) & 255; var var307: Float = ((cast(var256, UInt) & 255) - var302) * rvar256Ratio169; var var308: Float = var302 + var307; p.b = Std.int((var308 > 0.0 ? var308 + 0.5 : (var308 < 0.0 ? var308 - 0.5 : 0.0))) / 255.0; var pT2: h2d.Tile = p.t; pT2.dx = -Std.int(0.1 * pT2.width); pT2.dy = -Std.int(0.5 * pT2.height); p.animXr = 0.1; p.animYr = 0.5; p.dx = rnd(3.0, 11.0) * rnd(-1.0, 1.0); p.dy = -rnd(2.0, 4.0); p.gy = rnd(0.2, 0.6); p.rotation = Math.atan2(p.dy, p.dx); p.scaleX = rnd(0.6, 2.0); p.scaleXMul = rnd(0.92, 0.95) * widthMul1 / 1.1; p.set_lifeS(rnd(0.1, 0.15)); p.onUpdate = fx._spark; } var n1: Int = irnd(10, 20); for (i in 0...n1) { p = fx.allocTop(fxTile._fxDotWhite[Std.random(fxTile._fxDotWhite.length)], toX1, toY1); p.setFadeS(rnd(0.6, 0.9), 0.0, rnd(0.01, 0.02)); var var398: Int = (i % 2 == 0 ? 6770343 : 106954752); var rvar398Ratio170: Float = 1.0; var var402: Float = (cast(16777215, UInt)) >>> 16; var var407: Float = ((cast(var398, UInt) >>> 16) - var402) * rvar398Ratio170; var var408: Float = var402 + var407; p.r = Std.int((var408 > 0.0 ? var408 + 0.5 : (var408 < 0.0 ? var408 - 0.5 : 0.0))) / 255.0; var var423: Float = (cast(16777215, UInt)) >>> 8 & 255; var var431: Float = var423 + ((cast(var398, UInt) >>> 8 & 255) - var423) * rvar398Ratio170; p.g = Std.int((var431 > 0.0 ? var431 + 0.5 : (var431 < 0.0 ? var431 - 0.5 : 0.0))) / 255.0; var var444: Float = (cast(16777215, UInt)) & 255; var var449: Float = ((cast(var398, UInt) & 255) - var444) * rvar398Ratio170; var var450: Float = var444 + var449; p.b = Std.int((var450 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) / 255.0; var pT3: h2d.Tile = p.t; pT3.dx = -Std.int(0.5 * pT3.width); pT3.dy = -Std.int(0.5 * pT3.height); p.animXr = 0.5; p.animYr = 0.5; var a2: Float = rnd(-PI * 0.9, 0.1); var s: Float = rnd(4.0, 6.0); p.dx = cos(a2) * s; p.dy = sin(a2) * s; p.scaleX = p.scaleY = rnd(1.0, 2.0) * widthMul1; p.set_lifeS(rnd(0.1, 0.2)); } p = fx.allocTop(fxTile._fxSpikedCircle[Std.random(fxTile._fxSpikedCircle.length)], toX1, toY1); p.set_lifeS(0.01); var var513: Float = rnd(1.5, 1.8); p.scaleX = p.scaleY = var513 * widthMul1; var colorRatio3: Float = 1.0; var var519: Float = (cast(16777215, UInt)) >>> 16; var var525: Float = var519 + ((cast(color, UInt) >>> 16) - var519) * colorRatio3; p.r = Std.int((var525 > 0.0 ? var525 + 0.5 : (var525 < 0.0 ? var525 - 0.5 : 0.0))) / 255.0; var var540: Float = (cast(16777215, UInt)) >>> 8 & 255; var var548: Float = var540 + ((cast(color, UInt) >>> 8 & 255) - var540) * colorRatio3; p.g = Std.int((var548 > 0.0 ? var548 + 0.5 : (var548 < 0.0 ? var548 - 0.5 : 0.0))) / 255.0; var var561: Float = (cast(16777215, UInt)) & 255; var var567: Float = var561 + ((cast(color, UInt) & 255) - var561) * colorRatio3; p.b = Std.int((var567 > 0.0 ? var567 + 0.5 : (var567 < 0.0 ? var567 - 0.5 : 0.0))) / 255.0; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.rotation = rnd(0.0, 2.0) * PI; p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], toX1, toY1); p.set_lifeS(0.01); var var603: Float = rnd(1.5, 2.0); p.scaleX = p.scaleY = var603 * widthMul1; var colorRatio4: Float = 1.0; var var609: Float = (cast(16777215, UInt)) >>> 16; var var615: Float = var609 + ((cast(color, UInt) >>> 16) - var609) * colorRatio4; p.r = Std.int((var615 > 0.0 ? var615 + 0.5 : (var615 < 0.0 ? var615 - 0.5 : 0.0))) / 255.0; var var630: Float = (cast(16777215, UInt)) >>> 8 & 255; var var638: Float = var630 + ((cast(color, UInt) >>> 8 & 255) - var630) * colorRatio4; p.g = Std.int((var638 > 0.0 ? var638 + 0.5 : (var638 < 0.0 ? var638 - 0.5 : 0.0))) / 255.0; var var651: Float = (cast(16777215, UInt)) & 255; var var657: Float = var651 + ((cast(color, UInt) & 255) - var651) * colorRatio4; p.b = Std.int((var657 > 0.0 ? var657 + 0.5 : (var657 < 0.0 ? var657 - 0.5 : 0.0))) / 255.0; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; p = fx.allocTop(fxTile._fxCircleWhite[Std.random(fxTile._fxCircleWhite.length)], fromX1, fromY1); p.set_lifeS(0.01); var var688: Float = rnd(1.2, 1.5); p.scaleX = p.scaleY = var688 * widthMul1; var colorRatio5: Float = 1.0; var var694: Float = (cast(16777215, UInt)) >>> 16; var var700: Float = var694 + ((cast(color, UInt) >>> 16) - var694) * colorRatio5; p.r = Std.int((var700 > 0.0 ? var700 + 0.5 : (var700 < 0.0 ? var700 - 0.5 : 0.0))) / 255.0; var var715: Float = (cast(16777215, UInt)) >>> 8 & 255; var var723: Float = var715 + ((cast(color, UInt) >>> 8 & 255) - var715) * colorRatio5; p.g = Std.int((var723 > 0.0 ? var723 + 0.5 : (var723 < 0.0 ? var723 - 0.5 : 0.0))) / 255.0; var var736: Float = (cast(16777215, UInt)) & 255; var var742: Float = var736 + ((cast(color, UInt) & 255) - var736) * colorRatio5; p.b = Std.int((var742 > 0.0 ? var742 + 0.5 : (var742 < 0.0 ? var742 - 0.5 : 0.0))) / 255.0; p.colorAnimS(color, fadeColor, rnd(0.03, 0.1)); p.fadeOutSpeed = 0.8; }
 
     public function dookuLaserCharge(ratio: Float, x: Float, y: Float, c: Int): Void {
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -18141,15 +17645,17 @@ class Fx extends Process {
         var fxTile: tool.FxTileCache = assetsFxTile;
         var grabX1: Float = grabX;
         var grabY1: Float = grabY;
-        var p: HParticle = this.allocRadius(grabX, grabY, 3.0, 7966387, null);
+        var dirX: Int = dir;
+        var p: HParticle = (this:Fx).allocRadius(grabX, grabY, 3.0, 7966387, null);
         p.ds = 0.1;
         p.dsFrict = 0.6;
         p.set_lifeS(0.0);
         p.setFadeS(0.4, 0.0, 0.12);
+        var mulI: Int = 4;
         var c: Int = 2831690;
-        var n: Int = ceil(6 * 4);
+        var n: Int = ceil(6 * mulI);
         for (i in 0...n) {
-            p = fx.allocBgNormal(fxTile._fxDirt[Std.random(fxTile._fxDirt.length)], grabX1 + rnd(0.0, 5.0, true) + 12 * dir, grabY1 + rnd(0.0, 24.0, true));
+            var p: HParticle = fx.allocBgNormal(fxTile._fxDirt[Std.random(fxTile._fxDirt.length)], grabX1 + rnd(0.0, 5.0, true) + 12 * dirX, grabY1 + rnd(0.0, 24.0, true));
             var var107: Int;
             var107 = brightnessInt(c, rnd(-0.2, 0.6));
             var rvar107Ratio9033: Float = 1.0;
@@ -18159,57 +17665,48 @@ class Fx extends Process {
             var114 = (cast(var107, UInt)) >>> 16;
             var var117: Float;
             var117 = var111 + (var114 - var111) * rvar107Ratio9033;
-            p.r = Std.int((var111 + (var114 - var111) * rvar107Ratio9033 > 0.0 ? var117 + 0.5 : (var117 < 0.0 ? var117 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var117 > 0.0 ? var117 + 0.5 : (var117 < 0.0 ? var117 - 0.5 : 0.0))) / 255.0;
             var var131: Float;
             var131 = (cast(16777215, UInt)) >>> 8 & 255;
             var var75: Float;
             var75 = (cast(var107, UInt)) >>> 8 & 255;
             var var138: Float;
             var138 = var131 + (var75 - var131) * rvar107Ratio9033;
-            p.g = Std.int((var131 + (var75 - var131) * rvar107Ratio9033 > 0.0 ? var138 + 0.5 : (var138 < 0.0 ? var138 - 0.5 : 0.0))) / 255.0;
+            p.g = Std.int((var138 > 0.0 ? var138 + 0.5 : (var138 < 0.0 ? var138 - 0.5 : 0.0))) / 255.0;
             var var150: Float;
             var150 = (cast(16777215, UInt)) & 255;
             var var77: Float;
             var77 = (cast(var107, UInt)) & 255;
             var var155: Float;
             var155 = var150 + (var77 - var150) * rvar107Ratio9033;
-            p.b = Std.int((var150 + (var77 - var150) * rvar107Ratio9033 > 0.0 ? var155 + 0.5 : (var155 < 0.0 ? var155 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var155 > 0.0 ? var155 + 0.5 : (var155 < 0.0 ? var155 - 0.5 : 0.0))) / 255.0;
             p.scaleX = p.scaleY = rnd(0.8, 1.3);
             p.rotation = rnd(0.0, 6.28);
-            p.dx = rnd(2.0, 3.0) * -dir * (cast 4);
-            p.dy = rnd(-3.0, 2.0) * (cast 4);
+            p.dx = rnd(2.0, 3.0) * -dirX * mulI;
+            p.dy = rnd(-3.0, 2.0) * mulI;
             p.gy = rnd(0.55, 0.95);
             p.frictX = p.frictY = rnd(0.98, 1.0);
             p.set_lifeS(rnd(0.8, 2.0));
             var var207: Float;
             var207 = rnd(0.0, 0.5) * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
             var var210: Float;
-            var210 = var207 * pFps2;
+            var210 = var207 * p.fps;
             var var212: Float;
-            var212 = (var207 * pFps2 < 0.0 ? 0.0 : var210);
-            var pKilled: Bool;
-            pKilled = p.killed;
+            var212 = (var210 < 0.0 ? 0.0 : var210);
             p.visible = !p.killed && var212 <= 0.0;
             p.delayF = var212;
             p.onUpdate = fx._physics;
         }
-        n = ceil(6 * 3);
-        var i1: Int = 0;
-        while (i1 < n) {
-            i1++;
-            p = fx.allocMid(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], grabX1 + rnd(0.0, 4.0, true) * dir, grabY1 + rnd(0.0, 30.0, true));
+        mulI = 3;
+        n = ceil(6 * mulI);
+        for (i in 0...n) {
+            var p: HParticle = fx.allocMid(fxTile._fxLineWhite[Std.random(fxTile._fxLineWhite.length)], grabX1 + rnd(0.0, 4.0, true) * dirX, grabY1 + rnd(0.0, 30.0, true));
             p.colorAnimS(16763693, 8614125, rnd(0.1, 0.3));
-            p.scaleX = rnd(0.9, 1.7) * (cast 3);
+            p.scaleX = rnd(0.9, 1.7) * mulI;
             p.scaleMul = rnd(0.94, 0.97);
-            p.dx = -dir * rnd(2.0, 4.5) * (cast 3);
+            p.dx = -dirX * rnd(2.0, 4.5) * mulI;
             p.dy = rnd(-10.0, 4.0);
-            var pDx: Float = p.dx;
-            var var272: Float = Math.atan2(p.dy, p.dx);
-            p.rotation = var272;
+            p.rotation = Math.atan2(p.dy, p.dx);
             p.gy = rnd(-0.2, 4.0);
             p.frictX = p.frictY = rnd(0.93, 0.97);
             p.set_lifeS(rnd(0.05, 0.2));
@@ -18980,18 +18477,15 @@ class Fx extends Process {
         var GRID: Int = 24;
         var fx: Fx = this;
         var fxTile: tool.FxTileCache = assetsFxTile;
-        c = 16777215;
+        var e1: Entity = e;
+        var c1: Int = 16777215;
         var n: Int = 75;
         var p: HParticle;
         for (i in 0...n) {
-            p = this.allocMid(fxTile._roofGodLight[Std.random(fxTile._roofGodLight.length)], (e.cx + e.xr) * 24.0 - 20.0 + 40 * i / (n - 1) + rnd(0.0, 25.0, true), (e.cy + e.yr) * 24.0);
+            p = fx.allocMid(fxTile._roofGodLight[Std.random(fxTile._roofGodLight.length)], (e1.cx + e1.xr) * 24.0 - 20.0 + 40 * i / (n - 1) + rnd(0.0, 25.0, true), (e1.cy + e1.yr) * 24.0);
             var pT: h2d.Tile;
             pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.0 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
@@ -18999,19 +18493,19 @@ class Fx extends Process {
             var var122: Float;
             var122 = (cast(16777215, UInt)) >>> 16;
             var var126: Float;
-            var126 = ((cast(c, UInt) >>> 16) - var122) * rcRatio177;
+            var126 = ((cast(c1, UInt) >>> 16) - var122) * rcRatio177;
             var var127: Float;
             var127 = var122 + var126;
             p.r = Std.int((var122 + var126 > 0.0 ? var127 + 0.5 : (var127 < 0.0 ? var127 - 0.5 : 0.0))) / 255.0;
             var var141: Float;
             var141 = (cast(16777215, UInt)) >>> 8 & 255;
             var var148: Float;
-            var148 = var141 + ((cast(c, UInt) >>> 8 & 255) - var141) * rcRatio177;
+            var148 = var141 + ((cast(c1, UInt) >>> 8 & 255) - var141) * rcRatio177;
             p.g = Std.int((var148 > 0.0 ? var148 + 0.5 : (var148 < 0.0 ? var148 - 0.5 : 0.0))) / 255.0;
             var var160: Float;
             var160 = (cast(16777215, UInt)) & 255;
             var var164: Float;
-            var164 = ((cast(c, UInt) & 255) - var160) * rcRatio177;
+            var164 = ((cast(c1, UInt) & 255) - var160) * rcRatio177;
             var var165: Float;
             var165 = var160 + var164;
             p.b = Std.int((var160 + var164 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0))) / 255.0;
@@ -19025,15 +18519,11 @@ class Fx extends Process {
         var gap: Int = 4;
         var dispersion: Float = -n * gap / 2.0;
         for (i in 0...n) {
-            p = fx.allocMid(fxTile._roofGodLight[Std.random(fxTile._roofGodLight.length)], (e.cx + e.xr) * 24.0 - 15.0 + 30 * i / (n - 1) + dispersion, (e.cy + e.yr) * 24.0 + rnd(0.0, 3.0, true));
+            p = fx.allocMid(fxTile._roofGodLight[Std.random(fxTile._roofGodLight.length)], (e1.cx + e1.xr) * 24.0 - 15.0 + 30 * i / (n - 1) + dispersion, (e1.cy + e1.yr) * 24.0 + rnd(0.0, 3.0, true));
             dispersion += gap;
             var pT2: h2d.Tile;
             pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
             pT2.dx = -Std.int(0.5 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.0 * pT2.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
@@ -19041,19 +18531,19 @@ class Fx extends Process {
             var var270: Float;
             var270 = (cast(16777215, UInt)) >>> 16;
             var var275: Float;
-            var275 = ((cast(c, UInt) >>> 16) - var270) * rcRatio178;
+            var275 = ((cast(c1, UInt) >>> 16) - var270) * rcRatio178;
             var var276: Float;
             var276 = var270 + var275;
             p.r = Std.int((var270 + var275 > 0.0 ? var276 + 0.5 : (var276 < 0.0 ? var276 - 0.5 : 0.0))) / 255.0;
             var var291: Float;
             var291 = (cast(16777215, UInt)) >>> 8 & 255;
             var var299: Float;
-            var299 = var291 + ((cast(c, UInt) >>> 8 & 255) - var291) * rcRatio178;
+            var299 = var291 + ((cast(c1, UInt) >>> 8 & 255) - var291) * rcRatio178;
             p.g = Std.int((var299 > 0.0 ? var299 + 0.5 : (var299 < 0.0 ? var299 - 0.5 : 0.0))) / 255.0;
             var var312: Float;
             var312 = (cast(16777215, UInt)) & 255;
             var var317: Float;
-            var317 = ((cast(c, UInt) & 255) - var312) * rcRatio178;
+            var317 = ((cast(c1, UInt) & 255) - var312) * rcRatio178;
             var var318: Float;
             var318 = var312 + var317;
             p.b = Std.int((var312 + var317 > 0.0 ? var318 + 0.5 : (var318 < 0.0 ? var318 - 0.5 : 0.0))) / 255.0;
@@ -19063,11 +18553,7 @@ class Fx extends Process {
             p.scaleXMul = rnd(0.97, 0.98);
             p.scaleYMul = 1.0 + rnd(0.02, 0.03);
             p.rotation = 3.14;
-            var var354: Float;
-            var354 = (e.cx + e.xr) * 24.0;
-            var pX: Float;
-            pX = p.x;
-            p.dx = (var354 - p.x) * 0.07;
+            p.dx = ((e1.cx + e1.xr) * 24.0 - p.x) * 0.07;
             p.frictX = p.frictY = rnd(0.92, 0.95);
             p.set_lifeS(0.1);
         }
@@ -22399,15 +21885,11 @@ class Fx extends Process {
         p.dsFrict = 0.7;
         var n: Int = 2;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var23: Array<Dynamic>;
-            var23 = assetsFxTile._fxBeam;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocBg(assetsFxTile._fxBeam[Std.random(assetsFxTile._fxBeam.length)], x, y);
             p.playAnimAndKill(Assets.fx, "fxBeam");
             p.colorAnimS(core, outer, 0.2);
-            var var8: Float;
-            var8 = radius / 117.0;
+            var var8: Float = radius / 117.0;
             var8 += Math.random() * 0.06 * (Std.random(2) * 2 - 1);
             p.setScale(var8);
             p.a = 0.5;
@@ -22415,45 +21897,30 @@ class Fx extends Process {
             var8 += Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             p.rotation = var8;
             var8 = 0.1 * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var78: Float;
-            var78 = var8 * pFps2;
-            var var80: Float;
-            var80 = (var8 * pFps2 < 0.0 ? 0.0 : var78);
+            var pFps: Int = p.fps;
+            var pFps2: Float = p.fps;
+            var var78: Float = var8 * pFps2;
+            var var80: Float = (var8 * pFps2 < 0.0 ? 0.0 : var78);
             p.visible = !p.killed && var80 <= 0.0;
             p.delayF = var80;
         }
         n = 12;
         for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var86: Array<Dynamic>;
-            var86 = assetsFxTile2._fxBeam;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocBg(assetsFxTile2._fxBeam[Std.random(assetsFxTile2._fxBeam.length)], x + (5.0 + Math.random() * 35.0) * (Std.random(2) * 2 - 1), y + (5.0 + Math.random() * 35.0) * (Std.random(2) * 2 - 1));
             p.playAnimAndKill(Assets.fx, "fxBeam", 0.6 + Math.random() * 0.4);
             p.colorAnimS(core, outer, 0.2);
-            var var135: Float;
-            var135 = 0.3 + i / n * 0.3;
-            var var138: Float;
-            var138 = Math.random() * 0.1;
-            var var145: Float;
-            var145 = Std.random(2) * 2 - 1;
+            var var135: Float = 0.3 + i / n * 0.3;
+            var var138: Float = Math.random() * 0.1;
+            var var145: Float = Std.random(2) * 2 - 1;
             p.scaleX = p.scaleY = var135 + var138 * var145;
             p.a = 0.6 + Math.random() * 0.30000000000000004;
             p.rotation = 6.28 * i / n + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var var186: Float;
-            var186 = 0.33 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
-            var var189: Float;
-            var189 = var186 * pFps4;
-            var var191: Float;
-            var191 = (var186 * pFps4 < 0.0 ? 0.0 : var189);
+            var var186: Float = 0.33 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
+            var pFps3: Int = p.fps;
+            var pFps4: Float = p.fps;
+            var var189: Float = var186 * pFps4;
+            var var191: Float = (var186 * pFps4 < 0.0 ? 0.0 : var189);
             p.visible = !p.killed && var191 <= 0.0;
             p.delayF = var191;
         }
@@ -22481,7 +21948,7 @@ class Fx extends Process {
             var var264: Float = (cast(16777215, UInt)) & 255;
             var var268: Float = ((cast(outer, UInt) & 255) - var264) * routerRatio217;
             var var269: Float = var264 + var268;
-            p.b = Std.int((var264 + var268 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var269 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
             var var285: Float = radius * 0.02 + Math.random() * (radius * 0.25 - radius * 0.02);
             var var286: Float = Math.cos(a);
             p.dx = var286 * var285;
@@ -22519,7 +21986,7 @@ class Fx extends Process {
             var var388: Float = (cast(16777215, UInt)) & 255;
             var var393: Float = ((cast(outer, UInt) & 255) - var388) * routerRatio218;
             var var394: Float = var388 + var393;
-            p.b = Std.int((var388 + var393 > 0.0 ? var394 + 0.5 : (var394 < 0.0 ? var394 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var394 > 0.0 ? var394 + 0.5 : (var394 < 0.0 ? var394 - 0.5 : 0.0))) / 255.0;
             var var411: Float = radius * 0.02 + Math.random() * (radius * 0.25 - radius * 0.02);
             var var412: Float = Math.cos(a);
             p.dx = var412 * var411;
@@ -23109,41 +22576,25 @@ class Fx extends Process {
         var n: Int = 50;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var14: Array<Dynamic>;
-            var14 = assetsFxTile._roofGodLight;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile._roofGodLight[Std.random(assetsFxTile._roofGodLight.length)], x - 20.0 + 40 * i / (n - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y);
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.0 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio226: Float = 1.0;
-            var var72: Float;
-            var72 = (cast(16777215, UInt)) >>> 16;
-            var var76: Float;
-            var76 = ((cast(c, UInt) >>> 16) - var72) * rcRatio226;
-            var var77: Float;
-            var77 = var72 + var76;
-            p.r = Std.int((var72 + var76 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) / 255.0;
-            var var91: Float;
-            var91 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var98: Float;
-            var98 = var91 + ((cast(c, UInt) >>> 8 & 255) - var91) * rcRatio226;
+            var var72: Float = (cast(16777215, UInt)) >>> 16;
+            var var76: Float = ((cast(c, UInt) >>> 16) - var72) * rcRatio226;
+            var var77: Float = var72 + var76;
+            p.r = Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0))) / 255.0;
+            var var91: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var98: Float = var91 + ((cast(c, UInt) >>> 8 & 255) - var91) * rcRatio226;
             p.g = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) / 255.0;
-            var var110: Float;
-            var110 = (cast(16777215, UInt)) & 255;
-            var var114: Float;
-            var114 = ((cast(c, UInt) & 255) - var110) * rcRatio226;
-            var var115: Float;
-            var115 = var110 + var114;
-            p.b = Std.int((var110 + var114 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
+            var var110: Float = (cast(16777215, UInt)) & 255;
+            var var114: Float = ((cast(c, UInt) & 255) - var110) * rcRatio226;
+            var var115: Float = var110 + var114;
+            p.b = Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.06, 0.4);
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.rotation = 2.74 + 0.8 * i / (n - 1) + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
@@ -23152,63 +22603,37 @@ class Fx extends Process {
         }
         n = 20;
         for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var178: Array<Dynamic>;
-            var178 = assetsFxTile2._roofGodLight;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._roofGodLight[Std.random(assetsFxTile2._roofGodLight.length)], x - 30.0 + 60 * i / (n - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
-            var pT2: h2d.Tile;
-            pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
+            var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.5 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.0 * pT2.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio227: Float = 1.0;
-            var var240: Float;
-            var240 = (cast(16777215, UInt)) >>> 16;
-            var var245: Float;
-            var245 = ((cast(c, UInt) >>> 16) - var240) * rcRatio227;
-            var var246: Float;
-            var246 = var240 + var245;
-            p.r = Std.int((var240 + var245 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) / 255.0;
-            var var261: Float;
-            var261 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var269: Float;
-            var269 = var261 + ((cast(c, UInt) >>> 8 & 255) - var261) * rcRatio227;
+            var var240: Float = (cast(16777215, UInt)) >>> 16;
+            var var245: Float = ((cast(c, UInt) >>> 16) - var240) * rcRatio227;
+            var var246: Float = var240 + var245;
+            p.r = Std.int((var246 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) / 255.0;
+            var var261: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var269: Float = var261 + ((cast(c, UInt) >>> 8 & 255) - var261) * rcRatio227;
             p.g = Std.int((var269 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
-            var var282: Float;
-            var282 = (cast(16777215, UInt)) & 255;
-            var var287: Float;
-            var287 = ((cast(c, UInt) & 255) - var282) * rcRatio227;
-            var var288: Float;
-            var288 = var282 + var287;
-            p.b = Std.int((var282 + var287 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
+            var var282: Float = (cast(16777215, UInt)) & 255;
+            var var287: Float = ((cast(c, UInt) & 255) - var282) * rcRatio227;
+            var var288: Float = var282 + var287;
+            p.b = Std.int((var288 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.1, 0.5);
             p.scaleX = (0.5 + Math.random() * 0.25) * (Std.random(2) * 2 - 1);
             p.scaleY = 1.8 + Math.random() * 0.19999999999999996;
             p.scaleXMul = 0.97 + Math.random() * 0.010000000000000009;
             p.scaleYMul = 1.0 + (0.02 + Math.random() * 0.009999999999999998);
             p.rotation = 3.14;
-            var pX: Float;
-            pX = p.x;
             p.dx = (x - p.x) * 0.07;
-            var var343: Float;
-            var343 = Math.random() * 0.029999999999999916;
+            var var343: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + var343;
-            var var355: Float;
-            var355 = Math.random() * 0.1 + 0.1 * i / (n - 1);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var358: Float;
-            var358 = var355 * pFps2;
-            var var360: Float;
-            var360 = (var355 * pFps2 < 0.0 ? 0.0 : var358);
+            var var355: Float = Math.random() * 0.1 + 0.1 * i / (n - 1);
+            var var358: Float = var355 * p.fps;
+            var var360: Float = (var358 < 0.0 ? 0.0 : var358);
             p.visible = !p.killed && var360 <= 0.0;
             p.delayF = var360;
             p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
@@ -23219,108 +22644,65 @@ class Fx extends Process {
         var n: Int = 50;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var13: Array<Dynamic>;
-            var13 = assetsFxTile._roofGodLight;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile._roofGodLight[Std.random(assetsFxTile._roofGodLight.length)], (e.cx + e.xr) * 24.0 - 20.0 + 40 * i / (n - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0);
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.0 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio228: Float = 1.0;
-            var var83: Float;
-            var83 = (cast(16777215, UInt)) >>> 16;
-            var var87: Float;
-            var87 = ((cast(c, UInt) >>> 16) - var83) * rcRatio228;
-            var var88: Float;
-            var88 = var83 + var87;
-            p.r = Std.int((var83 + var87 > 0.0 ? var88 + 0.5 : (var88 < 0.0 ? var88 - 0.5 : 0.0))) / 255.0;
-            var var102: Float;
-            var102 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var109: Float;
-            var109 = var102 + ((cast(c, UInt) >>> 8 & 255) - var102) * rcRatio228;
+            var var83: Float = (cast(16777215, UInt)) >>> 16;
+            var var87: Float = ((cast(c, UInt) >>> 16) - var83) * rcRatio228;
+            var var88: Float = var83 + var87;
+            p.r = Std.int((var88 > 0.0 ? var88 + 0.5 : (var88 < 0.0 ? var88 - 0.5 : 0.0))) / 255.0;
+            var var102: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var109: Float = var102 + ((cast(c, UInt) >>> 8 & 255) - var102) * rcRatio228;
             p.g = Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) / 255.0;
-            var var121: Float;
-            var121 = (cast(16777215, UInt)) & 255;
-            var var125: Float;
-            var125 = ((cast(c, UInt) & 255) - var121) * rcRatio228;
-            var var126: Float;
-            var126 = var121 + var125;
-            p.b = Std.int((var121 + var125 > 0.0 ? var126 + 0.5 : (var126 < 0.0 ? var126 - 0.5 : 0.0))) / 255.0;
+            var var121: Float = (cast(16777215, UInt)) & 255;
+            var var125: Float = ((cast(c, UInt) & 255) - var121) * rcRatio228;
+            var var126: Float = var121 + var125;
+            p.b = Std.int((var126 > 0.0 ? var126 + 0.5 : (var126 < 0.0 ? var126 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.06, 0.4);
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
             p.rotation = 2.74 + 0.8 * i / (n - 1) + Math.random() * 0.05 * (Std.random(2) * 2 - 1);
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
         }
-        n = 20;
-        for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var189: Array<Dynamic>;
-            var189 = assetsFxTile2._roofGodLight;
-            p = this.allocTop(assetsFxTile2._roofGodLight[Std.random(assetsFxTile2._roofGodLight.length)], (e.cx + e.xr) * 24.0 - 15.0 + 30 * i / (n - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
-            var pT2: h2d.Tile;
-            pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
+        var n2: Int = 20;
+        for (i in 0...n2) {
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            p = this.allocTop(assetsFxTile2._roofGodLight[Std.random(assetsFxTile2._roofGodLight.length)], (e.cx + e.xr) * 24.0 - 15.0 + 30 * i / (n2 - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 + Math.random() * 3.0 * (Std.random(2) * 2 - 1));
+            var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.5 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.0 * pT2.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio229: Float = 1.0;
-            var var263: Float;
-            var263 = (cast(16777215, UInt)) >>> 16;
-            var var268: Float;
-            var268 = ((cast(c, UInt) >>> 16) - var263) * rcRatio229;
-            var var269: Float;
-            var269 = var263 + var268;
-            p.r = Std.int((var263 + var268 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
-            var var284: Float;
-            var284 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var292: Float;
-            var292 = var284 + ((cast(c, UInt) >>> 8 & 255) - var284) * rcRatio229;
+            var var263: Float = (cast(16777215, UInt)) >>> 16;
+            var var268: Float = ((cast(c, UInt) >>> 16) - var263) * rcRatio229;
+            var var269: Float = var263 + var268;
+            p.r = Std.int((var269 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
+            var var284: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var292: Float = var284 + ((cast(c, UInt) >>> 8 & 255) - var284) * rcRatio229;
             p.g = Std.int((var292 > 0.0 ? var292 + 0.5 : (var292 < 0.0 ? var292 - 0.5 : 0.0))) / 255.0;
-            var var305: Float;
-            var305 = (cast(16777215, UInt)) & 255;
-            var var310: Float;
-            var310 = ((cast(c, UInt) & 255) - var305) * rcRatio229;
-            var var311: Float;
-            var311 = var305 + var310;
-            p.b = Std.int((var305 + var310 > 0.0 ? var311 + 0.5 : (var311 < 0.0 ? var311 - 0.5 : 0.0))) / 255.0;
+            var var305: Float = (cast(16777215, UInt)) & 255;
+            var var310: Float = ((cast(c, UInt) & 255) - var305) * rcRatio229;
+            var var311: Float = var305 + var310;
+            p.b = Std.int((var311 > 0.0 ? var311 + 0.5 : (var311 < 0.0 ? var311 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.1, 0.5);
             p.scaleX = (0.5 + Math.random() * 0.25) * (Std.random(2) * 2 - 1);
             p.scaleY = 1.8 + Math.random() * 0.19999999999999996;
             p.scaleXMul = 0.97 + Math.random() * 0.010000000000000009;
             p.scaleYMul = 1.0 + (0.02 + Math.random() * 0.009999999999999998);
             p.rotation = 3.14;
-            var var364: Float;
-            var364 = (e.cx + e.xr) * 24.0;
-            var pX: Float;
-            pX = p.x;
-            p.dx = (var364 - p.x) * 0.07;
-            var var372: Float;
-            var372 = Math.random() * 0.029999999999999916;
+            p.dx = ((e.cx + e.xr) * 24.0 - p.x) * 0.07;
+            var var372: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + var372;
-            var var384: Float;
-            var384 = Math.random() * 0.1 + 0.1 * i / (n - 1);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var387: Float;
-            var387 = var384 * pFps2;
-            var var389: Float;
-            var389 = (var384 * pFps2 < 0.0 ? 0.0 : var387);
+            var var384: Float = Math.random() * 0.1 + 0.1 * i / (n2 - 1);
+            var pFps2: Float = p.fps;
+            var var387: Float = var384 * pFps2;
+            var var389: Float = (var387 < 0.0 ? 0.0 : var387);
             p.visible = !p.killed && var389 <= 0.0;
             p.delayF = var389;
             p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
@@ -23410,40 +22792,24 @@ class Fx extends Process {
         var n: Int = 20;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var14: Array<Dynamic>;
-            var14 = assetsFxTile._roofGodLight;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile._roofGodLight[Std.random(assetsFxTile._roofGodLight.length)], x - 7.0 + 14 * i / (n - 1) + Math.random() * 2.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0);
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.0 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio232: Float = 1.0;
-            var var76: Float;
-            var76 = (cast(16777215, UInt)) >>> 16;
-            var var81: Float;
-            var81 = ((cast(c, UInt) >>> 16) - var76) * rcRatio232;
-            var var82: Float;
-            var82 = var76 + var81;
-            p.r = Std.int((var76 + var81 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0))) / 255.0;
-            var var96: Float;
-            var96 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var103: Float;
-            var103 = var96 + ((cast(c, UInt) >>> 8 & 255) - var96) * rcRatio232;
+            var var76: Float = (cast(16777215, UInt)) >>> 16;
+            var var81: Float = ((cast(c, UInt) >>> 16) - var76) * rcRatio232;
+            var var82: Float = var76 + var81;
+            p.r = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0))) / 255.0;
+            var var96: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var103: Float = var96 + ((cast(c, UInt) >>> 8 & 255) - var96) * rcRatio232;
             p.g = Std.int((var103 > 0.0 ? var103 + 0.5 : (var103 < 0.0 ? var103 - 0.5 : 0.0))) / 255.0;
-            var var115: Float;
-            var115 = (cast(16777215, UInt)) & 255;
-            var var119: Float;
-            var119 = ((cast(c, UInt) & 255) - var115) * rcRatio232;
-            var var120: Float;
-            var120 = var115 + var119;
+            var var115: Float = (cast(16777215, UInt)) & 255;
+            var var119: Float = ((cast(c, UInt) & 255) - var115) * rcRatio232;
+            var var120: Float = var115 + var119;
             p.b = Std.int((var115 + var119 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.06, 0.4);
             p.scaleMul = 0.95 + Math.random() * 0.020000000000000018;
@@ -23451,42 +22817,26 @@ class Fx extends Process {
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
             p.set_lifeS(0.15 + Math.random() * 0.05000000000000002);
         }
-        n = 10;
-        for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var183: Array<Dynamic>;
-            var183 = assetsFxTile2._roofGodLight;
-            p = this.allocTop(assetsFxTile2._roofGodLight[Std.random(assetsFxTile2._roofGodLight.length)], x - 7.0 + 14 * i / (n - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0);
-            var pT2: h2d.Tile;
-            pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
+        var n2: Int = 10;
+        for (i in 0...n2) {
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            p = this.allocTop(assetsFxTile2._roofGodLight[Std.random(assetsFxTile2._roofGodLight.length)], x - 7.0 + 14 * i / (n2 - 1) + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 6.0);
+            var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.5 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.0 * pT2.height);
             p.animXr = 0.5;
             p.animYr = 0.0;
             var rcRatio233: Float = 1.0;
-            var var237: Float;
-            var237 = (cast(16777215, UInt)) >>> 16;
-            var var242: Float;
-            var242 = ((cast(c, UInt) >>> 16) - var237) * rcRatio233;
-            var var243: Float;
-            var243 = var237 + var242;
+            var var237: Float = (cast(16777215, UInt)) >>> 16;
+            var var242: Float = ((cast(c, UInt) >>> 16) - var237) * rcRatio233;
+            var var243: Float = var237 + var242;
             p.r = Std.int((var237 + var242 > 0.0 ? var243 + 0.5 : (var243 < 0.0 ? var243 - 0.5 : 0.0))) / 255.0;
-            var var258: Float;
-            var258 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var266: Float;
-            var266 = var258 + ((cast(c, UInt) >>> 8 & 255) - var258) * rcRatio233;
+            var var258: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var266: Float = var258 + ((cast(c, UInt) >>> 8 & 255) - var258) * rcRatio233;
             p.g = Std.int((var266 > 0.0 ? var266 + 0.5 : (var266 < 0.0 ? var266 - 0.5 : 0.0))) / 255.0;
-            var var279: Float;
-            var279 = (cast(16777215, UInt)) & 255;
-            var var284: Float;
-            var284 = ((cast(c, UInt) & 255) - var279) * rcRatio233;
-            var var285: Float;
-            var285 = var279 + var284;
+            var var279: Float = (cast(16777215, UInt)) & 255;
+            var var284: Float = ((cast(c, UInt) & 255) - var279) * rcRatio233;
+            var var285: Float = var279 + var284;
             p.b = Std.int((var279 + var284 > 0.0 ? var285 + 0.5 : (var285 < 0.0 ? var285 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.7 + Math.random() * 0.20000000000000007, 0.1, 0.5);
             p.scaleX = (0.5 + Math.random() * 0.25) * (Std.random(2) * 2 - 1);
@@ -23494,41 +22844,26 @@ class Fx extends Process {
             p.scaleXMul = 0.97 + Math.random() * 0.010000000000000009;
             p.scaleYMul = 1.0 + (0.02 + Math.random() * 0.009999999999999998);
             p.rotation = 3.14;
-            var pX: Float;
-            pX = p.x;
             p.dx = (x - p.x) * 0.07;
-            var var340: Float;
-            var340 = Math.random() * 0.029999999999999916;
+            var var340: Float = Math.random() * 0.029999999999999916;
             p.frictX = p.frictY = 0.92 + var340;
-            var var352: Float;
-            var352 = Math.random() * 0.1 + 0.1 * i / (n - 1);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var355: Float;
-            var355 = var352 * pFps2;
-            var var357: Float;
-            var357 = (var352 * pFps2 < 0.0 ? 0.0 : var355);
+            var delayF: Float = Math.random() * 0.1 + 0.1 * i / (n2 - 1);
+            var delayFF: Float = delayF * p.fps;
+            var var357: Float = (delayFF < 0.0 ? 0.0 : delayFF);
             p.visible = !p.killed && var357 <= 0.0;
             p.delayF = var357;
             p.set_lifeS(0.1 + Math.random() * 0.04999999999999999);
         }
-        n = 15;
+        var n3: Int = 15;
         var i1: Int = 0;
-        while (i1 < n) {
+        while (i1 < n3) {
             i1++;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y - 15.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             var var409: Float = 2.0 + Math.random() * 3.0;
-            var pY: Float = p.y;
-            var var411: Float = y - p.y;
-            var pX2: Float = p.x;
-            var var414: Float = Math.atan2(var411, x - p.x);
-            var var415: Float = Math.cos(var414);
-            p.dx = -var415 * var409;
-            var var418: Float = Math.sin(var414);
-            p.dy = -var418 * var409;
+            var var414: Float = Math.atan2(y - p.y, x - p.x);
+            p.dx = -Math.cos(var414) * var409;
+            p.dy = -Math.sin(var414) * var409;
             var rcRatio234: Float = 1.0;
             var var425: Float = (cast(16777215, UInt)) >>> 16;
             var var430: Float = ((cast(c, UInt) >>> 16) - var425) * rcRatio234;
@@ -24275,61 +23610,57 @@ class Fx extends Process {
     }
 
     public function addBrumeEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool): Void {
-        var nx: Dynamic = null;
+        var nx: Null<Float> = null;
         var self = this;
-        var ny: Dynamic = null;
-        var nt: Dynamic = null;
+        var ny: Null<Float> = null;
+        var nt: Null<Float> = null;
         var e: Emitter = new Emitter("brume", 60);
         if (nx != null) {
-            e.x = cast(nx, Float);
+            e.x = nx;
         }
         if (ny != null) {
-            e.y = cast(ny, Float);
+            e.y = ny;
         }
         if (nt != null) {
-            e.tickS = cast(nt, Float);
+            e.tickS = nt;
         }
         e.padding = 100;
         this.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = self.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
+            var vp: Viewport = self.viewport;
+            var x2: Float = e.x;
+            var y2: Float = e.y;
+            var pad: Int = e.padding;
+            if (vp.x + (vp.wid >> 1) + pad < x2) {
                 return false;
             }
-        }
-        return false;
-    };
-        var w: Dynamic = null;
-        var h: Dynamic = null;
+            if (x2 + e.wid < vp.x - (vp.wid >> 1) - pad) {
+                return false;
+            }
+            if (vp.y + (vp.hei >> 1) + pad < y2) {
+                return false;
+            }
+            if (y2 + e.hei < vp.y - (vp.hei >> 1) - pad) {
+                return false;
+            }
+            return true;
+        };
+        var w: Null<Float> = null;
+        var h: Null<Float> = null;
         e.x = posX;
         e.y = posY;
         if (w != null) {
-            e.wid = cast(w, Float);
+            e.wid = w;
         }
         if (h != null) {
-            e.hei = cast(h, Float);
+            e.hei = h;
         }
         if (h == null && w != null) {
-            e.hei = cast(w, Float);
+            e.hei = w;
         }
         e.setSize(width, height);
         e.padding = 500;
-        e.tickS = front ? cast 1 : cast 1;
+        e.tickS = front ? (1 : Float) : (1 : Float);
         e.onUpdate = this.brumeMoving.bind(e, front);
     }
 
@@ -24526,10 +23857,10 @@ class Fx extends Process {
     }
 
     public function addSmogEmitter(posX: Float, posY: Float, width: Float, height: Float, front: Bool, parent: HSpriteBatch, tickS: Float = 0.5): Emitter {
-        var nx: Dynamic = null;
+        var nx: Null<Float> = null;
         var self = this;
-        var ny: Dynamic = null;
-        var nt: Dynamic = null;
+        var ny: Null<Float> = null;
+        var nt: Null<Float> = null;
         var e: Emitter;
         e = new Emitter("smog", 60);
         if (nx != null) {
@@ -24544,30 +23875,16 @@ class Fx extends Process {
         e.padding = 100;
         this.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = self.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || x2 + e.wid < viewport2.x - (viewport2.wid >> 1) - padding2) return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || y2 + e.hei < viewport2.y - (viewport2.hei >> 1) - padding2) return false;
+        return true;
     };
-        var w: Dynamic = null;
-        var h: Dynamic = null;
+        var w: Null<Float> = null;
+        var h: Null<Float> = null;
         e.x = posX;
         e.y = posY;
         if (w != null) {
@@ -26520,8 +25837,6 @@ class Fx extends Process {
             r1 = r + Math.random() * 3.0 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
-            var var21: Array<tool.FxTileCache.FxTile>;
-            var21 = cast assetsFxTile._fxLightning;
             p = this.allocBgNormal(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], (e.cx + e.xr) * 24.0 + Math.cos(a) * r1, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * r1);
             var rcRatio275: Float = 1.0;
             var var89: Float;
@@ -26553,8 +25868,6 @@ class Fx extends Process {
             p.onUpdate = this._trackEntity;
             var assetsFxTile2: tool.FxTileCache;
             assetsFxTile2 = Assets.fxTile;
-            var var180: Array<tool.FxTileCache.FxTile>;
-            var180 = cast assetsFxTile2._fxLineWhite;
             p = this.allocBg(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], (e.cx + e.xr) * 24.0 + Math.cos(a) * r1, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a) * r1);
             var rcRatio276: Float = 1.0;
             var var216: Float;
@@ -26585,16 +25898,15 @@ class Fx extends Process {
             p.onUpdate = this._trackEntity;
         }
         n = 10;
-        var var294: Float = Math.random() * 6.28;
+        var base2: Float = Math.random() * 6.28;
         for (i in 0...n) {
-            var var312: Float;
-            var312 = var294 + 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            r *= 0.6 + Math.random() * 0.20000000000000007;
+            var a2: Float;
+            a2 = base2 + 6.28 * i / n + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            var r2: Float;
+            r2 = r * (0.6 + Math.random() * 0.20000000000000007);
             var assetsFxTile3: tool.FxTileCache;
             assetsFxTile3 = Assets.fxTile;
-            var var321: Array<tool.FxTileCache.FxTile>;
-            var321 = cast assetsFxTile3._fxLineWhite;
-            p = this.allocBgNormal(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], (e.cx + e.xr) * 24.0 + Math.cos(var312) * r, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(var312) * r);
+            p = this.allocBgNormal(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], (e.cx + e.xr) * 24.0 + Math.cos(a2) * r2, (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.sin(a2) * r2);
             var rcRatio277: Float = 1.0;
             var var357: Float;
             var357 = (cast(16777215, UInt)) >>> 16;
@@ -26618,7 +25930,7 @@ class Fx extends Process {
             p.scaleX = 1.0 + Math.random() * 0.19999999999999996;
             p.alphaFlicker = 0.5;
             p.scaleMul = 0.96 + Math.random() * 0.020000000000000018;
-            p.rotation = var312;
+            p.rotation = a2;
             p.set_lifeS(0.1 + Math.random() * 0.1);
             p.userData = e;
             p.onUpdate = this._trackEntity;
@@ -30554,6 +29866,8 @@ class Fx extends Process {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var fx: Fx = this;
+        var x2: Float = x;
+        var y2: Float = y;
         var fxLineWhite: tool.FxTileCache.FxTile = var41;
         var fxDotWhite: tool.FxTileCache.FxTile = var45;
         var fxDirt: tool.FxTileCache.FxTile = var47;
@@ -30566,7 +29880,7 @@ class Fx extends Process {
         for (i in 0...n) {
             var d: Float;
             d = 10.0 * (i / n - 0.5) * 2.0;
-            p = this.allocBg(fxLineWhite, x + cos(a + 1.57) * d, y + sin(a + 1.57) * d);
+            p = fx.allocBg(fxLineWhite, x2 + cos(a + 1.57) * d, y2 + sin(a + 1.57) * d);
             var rcRatio335: Float = 1.0;
             var var138: Float;
             var138 = (cast(16777215, UInt)) >>> 16;
@@ -30592,7 +29906,8 @@ class Fx extends Process {
             p.scaleX = rnd(1.0, 3.0);
             var var199: Float;
             var199 = rnd(2.0, 14.0) * power;
-            p.moveAng(a, var199);
+            p.dx = Math.cos(a) * var199;
+            p.dy = Math.sin(a) * var199;
             p.frictX = p.frictY = rnd(0.9, 0.94);
             p.set_lifeS(rnd(0.2, 0.4));
         }
@@ -30600,7 +29915,7 @@ class Fx extends Process {
         while (i1 < 7) {
             i1++;
             var var227: Float = a + 1.57 * (rand(2, null) * 2 - 1) + rnd(0.0, 0.3, true);
-            p = fx.allocBg(fxDotWhite, x + rnd(0.0, 5.0, true), y + rnd(0.0, 5.0, true));
+            p = fx.allocBg(fxDotWhite, x2 + rnd(0.0, 5.0, true), y2 + rnd(0.0, 5.0, true));
             var rcRatio336: Float = 1.0;
             var var245: Float = (cast(16777215, UInt)) >>> 16;
             var var250: Float = ((cast(c, UInt) >>> 16) - var245) * rcRatio336;
@@ -30625,7 +29940,7 @@ class Fx extends Process {
         while (i1 < 8) {
             i1++;
             a + 1.57 * (rand(2, null) * 2 - 1) + rnd(0.0, 0.3, true);
-            p = fx.allocTopNormal(fxDirt, x + rnd(0.0, 12.0, true), y + rnd(0.0, 3.0, true));
+            p = fx.allocTopNormal(fxDirt, x2 + rnd(0.0, 12.0, true), y2 + rnd(0.0, 3.0, true));
             p.setFadeS(rnd(0.7, 0.8), 0.1, rnd(0.15, 0.25));
             var r11045480Ratio337: Float = 1.0;
             var var361: Float = (cast(16777215, UInt)) >>> 16;
@@ -30644,18 +29959,14 @@ class Fx extends Process {
             p.frictX = p.frictY = rnd(0.85, 0.96);
             p.gy = rnd(0.02, 0.3);
             var var441: Float = rnd(0.3, 1.2);
-            var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var var444: Float = var441 * pFps2;
-            var var446: Float = (var441 * pFps2 < 0.0 ? 0.0 : var444);
-            var pKilled: Bool = p.killed;
+            var var446: Float = (var441 * p.fps < 0.0 ? 0.0 : var441 * p.fps);
             p.visible = !p.killed && var446 <= 0.0;
             p.delayF = var446;
             p.set_lifeS(rnd(0.2, 0.5));
         }
         n = 12;
         for (i in 0...9) {
-            p = fx.allocTop(fxDotLarge0, x - 12.0 + i / (n - 1) * 24.0 + rnd(0.0, 2.0, true), y + rnd(0.0, 1.0, true));
+            p = fx.allocTop(fxDotLarge0, x2 - 12.0 + i / (n - 1) * 24.0 + rnd(0.0, 2.0, true), y2 + rnd(0.0, 1.0, true));
             p.setFadeS(rnd(0.5, 1.0), 0.0, rnd(1.0, 3.0));
             p.alphaFlicker = 0.3;
             var rcRatio338: Float = 1.0;
@@ -32543,65 +31854,36 @@ class Fx extends Process {
         }
         var d: Float = 0.0;
         for (i in 0...n) {
-            x += Math.cos(ang) * d;
-            y += Math.sin(ang) * d;
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var161: Array<tool.FxTileCache.FxTile>;
-            var161 = cast assetsFxTile2._fxLineWhite;
-            p = this.allocTop(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + (6.0 + Math.random()) * (Std.random(2) * 2 - 1), y + (6.0 + Math.random()) * (Std.random(2) * 2 - 1), keepParticlesAlive, null);
+            var px: Float = x + Math.cos(ang) * d;
+            var py: Float = y + Math.sin(ang) * d;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            p = this.allocTop(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], px + (6.0 + Math.random()) * (Std.random(2) * 2 - 1), py + (6.0 + Math.random()) * (Std.random(2) * 2 - 1), keepParticlesAlive, null);
             var rcolRatio355: Float = 1.0;
-            var var196: Float;
-            var196 = (cast(16777215, UInt)) >>> 16;
-            var var201: Float;
-            var201 = ((cast(col, UInt) >>> 16) - var196) * rcolRatio355;
-            var var202: Float;
-            var202 = var196 + var201;
-            p.r = Std.int((var196 + var201 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / 255.0;
-            var var217: Float;
-            var217 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var224: Float;
-            var224 = var217 + ((cast(col, UInt) >>> 8 & 255) - var217) * rcolRatio355;
+            var var196: Float = (cast(16777215, UInt)) >>> 16;
+            var var201: Float = ((cast(col, UInt) >>> 16) - var196) * rcolRatio355;
+            var var202: Float = var196 + var201;
+            p.r = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / 255.0;
+            var var217: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var224: Float = var217 + ((cast(col, UInt) >>> 8 & 255) - var217) * rcolRatio355;
             p.g = Std.int((var224 > 0.0 ? var224 + 0.5 : (var224 < 0.0 ? var224 - 0.5 : 0.0))) / 255.0;
-            var var236: Float;
-            var236 = (cast(16777215, UInt)) & 255;
-            var var240: Float;
-            var240 = ((cast(col, UInt) & 255) - var236) * rcolRatio355;
-            var var241: Float;
-            var241 = var236 + var240;
-            p.b = Std.int((var236 + var240 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0))) / 255.0;
+            var var236: Float = (cast(16777215, UInt)) & 255;
+            var var240: Float = ((cast(col, UInt) & 255) - var236) * rcolRatio355;
+            var var241: Float = var236 + var240;
+            p.b = Std.int((var241 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0))) / 255.0;
             p.a = 0.4 + 0.6 * (1.0 - i / n);
-            var pT2: h2d.Tile;
-            pT2 = p.t;
             p.scaleX = dot / p.t.width;
             p.rotation = ang;
             p.set_lifeS(durationS);
-            var pX: Float;
-            pX = p.x;
-            var pY: Float;
-            pY = p.y;
-            var var278: Float;
-            var278 = 9.0 * Math.sqrt((pX - x) * (pX - x) + (pY - y) * (pY - y)) / this.secToFrames(durationS);
-            var pY2: Float;
-            pY2 = p.y;
-            var var280: Float;
-            var280 = y - p.y;
-            var pX2: Float;
-            pX2 = p.x;
-            var var283: Float;
-            var283 = Math.atan2(var280, x - p.x);
+            var pX: Float = p.x;
+            var pY: Float = p.y;
+            var var278: Float = 9.0 * Math.sqrt((pX - px) * (pX - px) + (pY - py) * (pY - py)) / this.secToFrames(durationS);
+            var var280: Float = py - p.y;
+            var var283: Float = Math.atan2(var280, px - p.x);
             p.moveAng(var283, var278);
             p.frictX = p.frictY = 0.495;
-            var var289: Float;
-            var289 = cast(delayS, Float);
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var292: Float;
-            var292 = var289 * pFps2;
-            var var294: Float;
-            var294 = (var289 * pFps2 < 0.0 ? 0.0 : var292);
+            var var289: Float = cast(delayS, Float);
+            var var292: Float = var289 * p.fps;
+            var var294: Float = (var292 < 0.0 ? 0.0 : var292);
             p.visible = !p.killed && var294 <= 0.0;
             p.delayF = var294;
             d += dot + gap;
@@ -33486,10 +32768,7 @@ class Fx extends Process {
                 tx = x + 5 * (Std.random(2) * 2 - 1) * (1.0 - rat);
             }
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var168: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var var41: Array<tool.FxTileCache.FxTile> = cast assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(assetsFxTile._fxLineWhite.length);
-            var p: HParticle = this.allocTop(var168[random2], tx, ty);
+            var p: HParticle = this.allocTop(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], tx, ty);
             var rcRatio368: Float = 1.0;
             var var177: Float = (cast(16777215, UInt)) >>> 16;
             var var182: Float = ((cast(c, UInt) >>> 16) - var177) * rcRatio368;
@@ -34920,6 +34199,7 @@ class Fx extends Process {
         var cos: ((Float) -> Float) = Math.cos;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
         var var40: tool.FxTileCache.FxTile = assetsFxTile._fxLineMultiWhiteSharp[Std.random(assetsFxTile._fxLineMultiWhiteSharp.length)];
+        var _waterSpout0: ((HParticle) -> Void) = this._waterSpout;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -34931,31 +34211,34 @@ class Fx extends Process {
         var GRID: Int = 24;
         var fx: Fx = this;
         var fxLineMultiWhiteSharp: tool.FxTileCache.FxTile = var40;
-        var _waterSpout: ((HParticle) -> Void) = this._waterSpout;
+        var x2: Float = x;
+        var y2: Float = y;
+        var width2: Float = width;
+        var height2: Float = height;
+        var color2: Int = color;
+        var _waterSpout: ((HParticle) -> Void) = _waterSpout0;
         var i: Int = 0;
         var p: HParticle;
         while (i < 4) {
             i++;
-            p = this.allocBgNormal(fxLineMultiWhiteSharp, x + rnd(-width / 2.0, width / 2.0), y + 5.0 + rnd(-height / 8.0, height / 8.0));
+            p = fx.allocBgNormal(fxLineMultiWhiteSharp, x2 + rnd(-width2 / 2.0, width2 / 2.0), y2 + 5.0 + rnd(-height2 / 8.0, height2 / 8.0));
             var rcolorRatio381: Float = 1.0;
             var var95: Float = (cast(16777215, UInt)) >>> 16;
-            var var100: Float = ((cast(color, UInt) >>> 16) - var95) * rcolorRatio381;
+            var var100: Float = ((cast(color2, UInt) >>> 16) - var95) * rcolorRatio381;
             var var101: Float = var95 + var100;
             p.r = Std.int((var95 + var100 > 0.0 ? var101 + 0.5 : (var101 < 0.0 ? var101 - 0.5 : 0.0))) / 255.0;
             var var116: Float = (cast(16777215, UInt)) >>> 8 & 255;
-            var var123: Float = var116 + ((cast(color, UInt) >>> 8 & 255) - var116) * rcolorRatio381;
+            var var123: Float = var116 + ((cast(color2, UInt) >>> 8 & 255) - var116) * rcolorRatio381;
             p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
             var var135: Float = (cast(16777215, UInt)) & 255;
-            var var139: Float = ((cast(color, UInt) & 255) - var135) * rcolorRatio381;
+            var var139: Float = ((cast(color2, UInt) & 255) - var135) * rcolorRatio381;
             var var140: Float = var135 + var139;
             p.b = Std.int((var135 + var139 > 0.0 ? var140 + 0.5 : (var140 < 0.0 ? var140 - 0.5 : 0.0))) / 255.0;
             p.dx = rnd(-2.0, 2.0);
             p.dy = rnd(20.0, 30.0);
             p.gy = rnd(0.4, 0.7);
             p.gx = rnd(-0.4, 0.7);
-            var pDx: Float = p.dx;
-            var var167: Float = Math.atan2(p.dy, p.dx);
-            p.rotation = var167;
+            p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = p.scaleY = rnd(0.25, 1.0);
             p.setFadeS(rnd(0.6, 0.8), 0.2, 0.4);
             p.scaleX = rnd(1.4, 3.0);
@@ -34963,52 +34246,42 @@ class Fx extends Process {
             p.set_lifeS(rnd(0.5, 0.8));
             p.frictX = p.frictY = 0.93;
             p.onUpdate = _waterSpout;
-            var var192: Float = rnd(0.0, 0.1);
-            var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var var195: Float = var192 * pFps2;
-            var var197: Float = (var192 * pFps2 < 0.0 ? 0.0 : var195);
+            var var192: Float = rnd(0.0, 0.1) * p.fps;
+            var var197: Float = (var192 < 0.0 ? 0.0 : var192);
             p.visible = !p.killed && var197 <= 0.0;
             p.delayF = var197;
         }
         i = 0;
         while (i < 4) {
             i++;
-            p = fx.allocBgNormal(fxLineMultiWhiteSharp, x + rnd(-width / 2.0, width / 2.0), y + 5.0 + rnd(-height / 8.0, height / 8.0));
+            p = fx.allocBgNormal(fxLineMultiWhiteSharp, x2 + rnd(-width2 / 2.0, width2 / 2.0), y2 + 5.0 + rnd(-height2 / 8.0, height2 / 8.0));
             var pT: h2d.Tile = p.t;
-            var width2: Int = pT.width;
             pT.dx = -Std.int(0.2 * pT.width);
-            var height2: Int = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.2;
             p.animYr = 0.5;
             var rcolorRatio382: Float = 1.0;
             var var240: Float = (cast(16777215, UInt)) >>> 16;
-            var var245: Float = ((cast(color, UInt) >>> 16) - var240) * rcolorRatio382;
+            var var245: Float = ((cast(color2, UInt) >>> 16) - var240) * rcolorRatio382;
             var var246: Float = var240 + var245;
             p.r = Std.int((var240 + var245 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) / 255.0;
             var var261: Float = (cast(16777215, UInt)) >>> 8 & 255;
-            var var269: Float = var261 + ((cast(color, UInt) >>> 8 & 255) - var261) * rcolorRatio382;
+            var var269: Float = var261 + ((cast(color2, UInt) >>> 8 & 255) - var261) * rcolorRatio382;
             p.g = Std.int((var269 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
             var var282: Float = (cast(16777215, UInt)) & 255;
-            var var287: Float = ((cast(color, UInt) & 255) - var282) * rcolorRatio382;
+            var var287: Float = ((cast(color2, UInt) & 255) - var282) * rcolorRatio382;
             var var288: Float = var282 + var287;
             p.b = Std.int((var282 + var287 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
             p.dx = rnd(-1.0, 1.0);
             p.dy = rnd(20.0, 30.0);
             p.gy = rnd(0.5, 0.8);
-            var pDx2: Float = p.dx;
-            var var312: Float = Math.atan2(p.dy, p.dx);
-            p.rotation = var312;
+            p.rotation = Math.atan2(p.dy, p.dx);
             p.scaleX = rnd(1.4, 3.0);
             p.scaleMul = 0.92;
             p.frictX = p.frictY = 0.93;
             p.set_lifeS(rnd(0.6, 0.8));
-            var var327: Float = rnd(0.0, 0.1);
-            var pFps3: Int = p.fps;
-            var pFps4: Float = p.fps;
-            var var330: Float = var327 * pFps4;
-            var var332: Float = (var327 * pFps4 < 0.0 ? 0.0 : var330);
+            var var327: Float = rnd(0.0, 0.1) * p.fps;
+            var var332: Float = (var327 < 0.0 ? 0.0 : var327);
             p.visible = !p.killed && var332 <= 0.0;
             p.delayF = var332;
             p.onUpdate = _waterSpout;
@@ -35422,10 +34695,7 @@ class Fx extends Process {
         while (i < 4) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var9 = assetsFxTile._fxLineWhite;
-            var var10 = assetsFxTile._fxLineWhite;
-            var random2: Int = Std.random(var10.length);
-            var p: HParticle = this.allocBg(var9[random2], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
+            var p: HParticle = this.allocBg(assetsFxTile._fxLineWhite[Std.random(assetsFxTile._fxLineWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
             p.scaleX = 0.5 + Math.random() * 0.25;
             p.a = 0.3 + Math.random() * 0.5;
             p.set_lifeS(0.2 + Math.random() * 0.2);
@@ -36942,131 +36212,105 @@ class Fx extends Process {
     }
 
     public function cellBonusAura(e: Entity, c: Int): Void {
-        var d: Int = 18;
-        var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var var13: tool.FxTileCache.FxTile = assetsFxTile._fxSpikedCircle[Std.random(assetsFxTile._fxSpikedCircle.length)];
-        var var49: Float = e.get_headX() + e.dx * 24.0;
-        var var17: Float = e.get_headY();
-        var17 += e.dy * 24.0;
-        var p: HParticle = this.allocBg(var13, var49, var17);
-        var rcRatio399: Float = 1.0;
-        var17 = (cast(16777215, UInt)) >>> 16;
-        var var61: Float = var17 + ((cast(c, UInt) >>> 16) - var17) * rcRatio399;
-        p.r = Std.int((var61 > 0.0 ? var61 + 0.5 : (var61 < 0.0 ? var61 - 0.5 : 0.0))) / 255.0;
-        var var75: Float = (cast(16777215, UInt)) >>> 8 & 255;
-        var var82: Float = var75 + ((cast(c, UInt) >>> 8 & 255) - var75) * rcRatio399;
-        p.g = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0))) / 255.0;
-        var var94: Float = (cast(16777215, UInt)) & 255;
-        var var99: Float = var94 + ((cast(c, UInt) & 255) - var94) * rcRatio399;
-        p.b = Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0))) / 255.0;
-        p.scaleX = p.scaleY = 1.5;
-        p.rotation = Math.random() * 6.28;
-        p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
-        p.setFadeS(0.4 + Math.random() * 0.09999999999999998, 0.1, 0.15);
-        p.set_lifeS(0.1);
-        p.userData = e;
-        p.onUpdate = this._trackEntityHead;
-        var var41: Bool;
-        if (e._level != null) {
-            var var31: LevelMap = (e._level == null ? null : e._level.map);
-            if (var31 != null) {
-                var var129: LevelMap = (e._level == null ? null : e._level.map);
-                var eCx: Int;
-                eCx = e.cx;
-                var var133: Int;
-                var133 = e.cy + 1;
-                var var159: LevelMap;
-                var var161: Int;
-                var var162: Int;
-                if (var129.hasColl(eCx, var133)) {
-                    var eYr: Float;
-                    eYr = e.yr;
-                    var var35: LevelMap = (e._level == null ? null : e._level.map);
-                    var17 = var35.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                    if (eYr >= var17 && e.dy == 0.0) {
-                        var41 = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var159 = null;
-                            } else {
-                                var159 = e._level.map;
-                            }
-                            var161 = e.cx;
-                            var162 = e.cy;
-                            var41 = var161 >= 0 && var161 < var159.wid && var162 >= 0 && var162 < var159.hei && var159.collisions[var161 + var162 * var159.wid] & 512 != 0;
-                        } else {
-                            var41 = false;
-                        }
-                    }
-                } else {
-                    if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                        if (e._level == null) {
-                            var159 = null;
-                        } else {
-                            var159 = e._level.map;
-                        }
-                        var161 = e.cx;
-                        var162 = e.cy;
-                        var41 = var161 >= 0 && var161 < var159.wid && var162 >= 0 && var162 < var159.hei && var159.collisions[var161 + var162 * var159.wid] & 512 != 0;
-                    } else {
-                        var41 = false;
-                    }
-                }
+    var d: Int = 18;
+    var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+    var var13: tool.FxTileCache.FxTile = assetsFxTile._fxSpikedCircle[Std.random(assetsFxTile._fxSpikedCircle.length)];
+    var p: HParticle = this.allocBg(var13, e.get_headX() + e.dx * 24.0, e.get_headY() + e.dy * 24.0);
+    var rcRatio399: Float = 1.0;
+    var var17: Float = (cast(16777215, UInt)) >>> 16;
+    var var61: Float = var17 + ((cast(c, UInt) >>> 16) - var17) * rcRatio399;
+    p.r = Std.int((var61 > 0.0 ? var61 + 0.5 : (var61 < 0.0 ? var61 - 0.5 : 0.0))) / 255.0;
+    var var75: Float = (cast(16777215, UInt)) >>> 8 & 255;
+    var var82: Float = var75 + ((cast(c, UInt) >>> 8 & 255) - var75) * rcRatio399;
+    p.g = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0))) / 255.0;
+    var var94: Float = (cast(16777215, UInt)) & 255;
+    var var99: Float = var94 + ((cast(c, UInt) & 255) - var94) * rcRatio399;
+    p.b = Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0))) / 255.0;
+    p.scaleX = p.scaleY = 1.5;
+    p.rotation = Math.random() * 6.28;
+    p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);
+    p.setFadeS(0.4 + Math.random() * 0.09999999999999998, 0.1, 0.15);
+    p.set_lifeS(0.1);
+    p.userData = e;
+    p.onUpdate = this._trackEntityHead;
+    var var41: Bool;
+    if (e._level != null) {
+        var var31: LevelMap = (e._level == null ? null : e._level.map);
+        if (var31 != null) {
+            var var129: LevelMap = (e._level == null ? null : e._level.map);
+            var var159: LevelMap;
+            var var161: Int;
+            var var162: Int;
+            if (var129.hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                var41 = true;
             } else {
-                var41 = false;
+                if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+                    if (e._level == null) {
+                        var159 = null;
+                    } else {
+                        var159 = e._level.map;
+                    }
+                    var161 = e.cx;
+                    var162 = e.cy;
+                    var41 = var161 >= 0 && var161 < var159.wid && var162 >= 0 && var162 < var159.hei && var159.collisions[var161 + var162 * var159.wid] & 512 != 0;
+                } else {
+                    var41 = false;
+                }
             }
         } else {
             var41 = false;
         }
-        var var44: Bool;
-        if (var41) {
-            var var179: Float = e.dx + e.bdx;
-            var44 = (var179 < 0.0 ? -var179 : var179) >= 0.1;
-        } else {
-            var44 = false;
-        }
-        if (var44) {
-            for (i in 0...5) {
-                var a: Float;
-                a = Math.random() * 6.28;
-                var assetsFxTile2: tool.FxTileCache;
-                assetsFxTile2 = Assets.fxTile;
-                var var189: Array<tool.FxTileCache.FxTile>;
-                var189 = cast assetsFxTile2._fxDotWhite;
-                p = this.allocTop(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - Math.random());
-                var rcRatio400: Float = 1.0;
-                var var229: Float;
-                var229 = (cast(16777215, UInt)) >>> 16;
-                var var234: Float;
-                var234 = ((cast(c, UInt) >>> 16) - var229) * rcRatio400;
-                var var235: Float;
-                var235 = var229 + var234;
-                p.r = Std.int((var229 + var234 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) / 255.0;
-                var var250: Float;
-                var250 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var258: Float;
-                var258 = var250 + ((cast(c, UInt) >>> 8 & 255) - var250) * rcRatio400;
-                p.g = Std.int((var258 > 0.0 ? var258 + 0.5 : (var258 < 0.0 ? var258 - 0.5 : 0.0))) / 255.0;
-                var var270: Float;
-                var270 = (cast(16777215, UInt)) & 255;
-                var var274: Float;
-                var274 = ((cast(c, UInt) & 255) - var270) * rcRatio400;
-                var var275: Float;
-                var275 = var270 + var274;
-                p.b = Std.int((var270 + var274 > 0.0 ? var275 + 0.5 : (var275 < 0.0 ? var275 - 0.5 : 0.0))) / 255.0;
-                p.setFadeS(0.1 + Math.random() * 0.9, 0.1, 0.2 + Math.random() * 0.2);
-                p.dx = -e.dx * 24.0 * (Math.random() * 0.1);
-                if (i % 3 == 0) {
-                    p.gy = Math.random() * 0.11;
-                }
-                var var312: Float;
-                var312 = Math.random() * 0.039999999999999925;
-                p.frictX = p.frictY = 0.92 + var312;
-                p.set_lifeS(0.2 + Math.random() * 1.3);
+    } else {
+        var41 = false;
+    }
+    var var44: Bool;
+    if (var41) {
+        var var179: Float = e.dx + e.bdx;
+        var44 = (var179 < 0.0 ? -var179 : var179) >= 0.1;
+    } else {
+        var44 = false;
+    }
+    if (var44) {
+        for (i in 0...5) {
+            var a: Float;
+            a = Math.random() * 6.28;
+            var assetsFxTile2: tool.FxTileCache;
+            assetsFxTile2 = Assets.fxTile;
+            var var189: Array<tool.FxTileCache.FxTile>;
+            var189 = cast assetsFxTile2._fxDotWhite;
+            p = this.allocTop(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - Math.random());
+            var rcRatio400: Float = 1.0;
+            var var229: Float;
+            var229 = (cast(16777215, UInt)) >>> 16;
+            var var234: Float;
+            var234 = ((cast(c, UInt) >>> 16) - var229) * rcRatio400;
+            var var235: Float;
+            var235 = var229 + var234;
+            p.r = Std.int((var229 + var234 > 0.0 ? var235 + 0.5 : (var235 < 0.0 ? var235 - 0.5 : 0.0))) / 255.0;
+            var var250: Float;
+            var250 = (cast(16777215, UInt)) >>> 8 & 255;
+            var var258: Float;
+            var258 = var250 + ((cast(c, UInt) >>> 8 & 255) - var250) * rcRatio400;
+            p.g = Std.int((var258 > 0.0 ? var258 + 0.5 : (var258 < 0.0 ? var258 - 0.5 : 0.0))) / 255.0;
+            var var270: Float;
+            var270 = (cast(16777215, UInt)) & 255;
+            var var274: Float;
+            var274 = ((cast(c, UInt) & 255) - var270) * rcRatio400;
+            var var275: Float;
+            var275 = var270 + var274;
+            p.b = Std.int((var270 + var274 > 0.0 ? var275 + 0.5 : (var275 < 0.0 ? var275 - 0.5 : 0.0))) / 255.0;
+            p.setFadeS(0.1 + Math.random() * 0.9, 0.1, 0.2 + Math.random() * 0.2);
+            p.dx = -e.dx * 24.0 * (Math.random() * 0.1);
+            if (i % 3 == 0) {
+                p.gy = Math.random() * 0.11;
             }
+            var var312: Float;
+            var312 = Math.random() * 0.039999999999999925;
+            p.frictX = p.frictY = 0.92 + var312;
+            p.set_lifeS(0.2 + Math.random() * 1.3);
         }
     }
+}
 
     public function speech(e: Entity): Void {
         var n: Int = 8;
@@ -38206,27 +37450,23 @@ class Fx extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var25 = new h2d.col.IPoint();
-            if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
+            if (eSpr.pivot.isUsingCoord()) {
                 var25.x = -Std.int(eSpr.pivot.coordX + realX2);
                 var25.y = -Std.int(eSpr.pivot.coordY + realY2);
-            } else {
-                if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
-                    var25.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + realX2);
-                    var25.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + realY2);
-                }
+            } else if (eSpr.pivot.isUsingFactor()) {
+                var25.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + realX2);
+                var25.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + realY2);
             }
         } else {
             var rawTileWidth: Float = eSpr.rawTile.width;
             var rawTileHeight: Float = eSpr.rawTile.height;
             var25 = new h2d.col.IPoint();
-            if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
+            if (eSpr.pivot.isUsingCoord()) {
                 var25.x = -Std.int(eSpr.pivot.coordX);
                 var25.y = -Std.int(eSpr.pivot.coordY);
-            } else {
-                if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
-                    var25.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
-                    var25.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
-                }
+            } else if (eSpr.pivot.isUsingFactor()) {
+                var25.x = -Std.int(rawTileWidth * eSpr.pivot.centerFactorX);
+                var25.y = -Std.int(rawTileHeight * eSpr.pivot.centerFactorY);
             }
         }
         eSpr.rawTile.dx = var25.x;
@@ -38245,27 +37485,23 @@ class Fx extends Process {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var156 = new h2d.col.IPoint();
-            if (!eSpr2.pivot.isUndefined && !eSpr2.pivot.usingFactor) {
+            if (eSpr2.pivot.isUsingCoord()) {
                 var156.x = -Std.int(eSpr2.pivot.coordX + realX3);
                 var156.y = -Std.int(eSpr2.pivot.coordY + realY3);
-            } else {
-                if (!eSpr2.pivot.isUndefined && eSpr2.pivot.usingFactor) {
-                    var156.x = -Std.int(realWid3 * eSpr2.pivot.centerFactorX + realX3);
-                    var156.y = -Std.int(realHei3 * eSpr2.pivot.centerFactorY + realY3);
-                }
+            } else if (eSpr2.pivot.isUsingFactor()) {
+                var156.x = -Std.int(realWid3 * eSpr2.pivot.centerFactorX + realX3);
+                var156.y = -Std.int(realHei3 * eSpr2.pivot.centerFactorY + realY3);
             }
         } else {
             var rawTileWidth2: Float = eSpr2.rawTile.width;
             var rawTileHeight2: Float = eSpr2.rawTile.height;
             var156 = new h2d.col.IPoint();
-            if (!eSpr2.pivot.isUndefined && !eSpr2.pivot.usingFactor) {
+            if (eSpr2.pivot.isUsingCoord()) {
                 var156.x = -Std.int(eSpr2.pivot.coordX);
                 var156.y = -Std.int(eSpr2.pivot.coordY);
-            } else {
-                if (!eSpr2.pivot.isUndefined && eSpr2.pivot.usingFactor) {
-                    var156.x = -Std.int(rawTileWidth2 * eSpr2.pivot.centerFactorX);
-                    var156.y = -Std.int(rawTileHeight2 * eSpr2.pivot.centerFactorY);
-                }
+            } else if (eSpr2.pivot.isUsingFactor()) {
+                var156.x = -Std.int(rawTileWidth2 * eSpr2.pivot.centerFactorX);
+                var156.y = -Std.int(rawTileHeight2 * eSpr2.pivot.centerFactorY);
             }
         }
         eSpr2.rawTile.dx = var156.x;
@@ -38276,10 +37512,10 @@ class Fx extends Process {
         var var240: Float = (cast(16777215, UInt)) >>> 16;
         var var246: Float = var240 + ((cast(c, UInt) >>> 16) - var240) * cRatio100;
         p.r = Std.int((var246 > 0.0 ? var246 + 0.5 : (var246 < 0.0 ? var246 - 0.5 : 0.0))) / 255.0;
-        var var261: Float = (cast(16777215, UInt)) >>> 8 & 255;
+        var var261: Float = (cast(16777215, UInt) >>> 8 & 255);
         var var269: Float = var261 + ((cast(c, UInt) >>> 8 & 255) - var261) * cRatio100;
         p.g = Std.int((var269 > 0.0 ? var269 + 0.5 : (var269 < 0.0 ? var269 - 0.5 : 0.0))) / 255.0;
-        var var281: Float = (cast(16777215, UInt)) & 255;
+        var var281: Float = (cast(16777215, UInt) & 255);
         var var286: Float = var281 + ((cast(c, UInt) & 255) - var281) * cRatio100;
         p.b = Std.int((var286 > 0.0 ? var286 + 0.5 : (var286 < 0.0 ? var286 - 0.5 : 0.0))) / 255.0;
         p.rotation = Std.random(2) * 1.57;
@@ -38303,27 +37539,23 @@ class Fx extends Process {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var352 = new h2d.col.IPoint();
-            if (!eSpr3.pivot.isUndefined && !eSpr3.pivot.usingFactor) {
+            if (eSpr3.pivot.isUsingCoord()) {
                 var352.x = -Std.int(eSpr3.pivot.coordX + realX4);
                 var352.y = -Std.int(eSpr3.pivot.coordY + realY4);
-            } else {
-                if (!eSpr3.pivot.isUndefined && eSpr3.pivot.usingFactor) {
-                    var352.x = -Std.int(realWid4 * eSpr3.pivot.centerFactorX + realX4);
-                    var352.y = -Std.int(realHei4 * eSpr3.pivot.centerFactorY + realY4);
-                }
+            } else if (eSpr3.pivot.isUsingFactor()) {
+                var352.x = -Std.int(realWid4 * eSpr3.pivot.centerFactorX + realX4);
+                var352.y = -Std.int(realHei4 * eSpr3.pivot.centerFactorY + realY4);
             }
         } else {
             var rawTileWidth3: Float = eSpr3.rawTile.width;
             var rawTileHeight3: Float = eSpr3.rawTile.height;
             var352 = new h2d.col.IPoint();
-            if (!eSpr3.pivot.isUndefined && !eSpr3.pivot.usingFactor) {
+            if (eSpr3.pivot.isUsingCoord()) {
                 var352.x = -Std.int(eSpr3.pivot.coordX);
                 var352.y = -Std.int(eSpr3.pivot.coordY);
-            } else {
-                if (!eSpr3.pivot.isUndefined && eSpr3.pivot.usingFactor) {
-                    var352.x = -Std.int(rawTileWidth3 * eSpr3.pivot.centerFactorX);
-                    var352.y = -Std.int(rawTileHeight3 * eSpr3.pivot.centerFactorY);
-                }
+            } else if (eSpr3.pivot.isUsingFactor()) {
+                var352.x = -Std.int(rawTileWidth3 * eSpr3.pivot.centerFactorX);
+                var352.y = -Std.int(rawTileHeight3 * eSpr3.pivot.centerFactorY);
             }
         }
         eSpr3.rawTile.dx = var352.x;
@@ -38342,27 +37574,23 @@ class Fx extends Process {
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
             var461 = new h2d.col.IPoint();
-            if (!eSpr4.pivot.isUndefined && !eSpr4.pivot.usingFactor) {
+            if (eSpr4.pivot.isUsingCoord()) {
                 var461.x = -Std.int(eSpr4.pivot.coordX + realX5);
                 var461.y = -Std.int(eSpr4.pivot.coordY + realY5);
-            } else {
-                if (!eSpr4.pivot.isUndefined && eSpr4.pivot.usingFactor) {
-                    var461.x = -Std.int(realWid5 * eSpr4.pivot.centerFactorX + realX5);
-                    var461.y = -Std.int(realHei5 * eSpr4.pivot.centerFactorY + realY5);
-                }
+            } else if (eSpr4.pivot.isUsingFactor()) {
+                var461.x = -Std.int(realWid5 * eSpr4.pivot.centerFactorX + realX5);
+                var461.y = -Std.int(realHei5 * eSpr4.pivot.centerFactorY + realY5);
             }
         } else {
             var rawTileWidth4: Float = eSpr4.rawTile.width;
             var rawTileHeight4: Float = eSpr4.rawTile.height;
             var461 = new h2d.col.IPoint();
-            if (!eSpr4.pivot.isUndefined && !eSpr4.pivot.usingFactor) {
+            if (eSpr4.pivot.isUsingCoord()) {
                 var461.x = -Std.int(eSpr4.pivot.coordX);
                 var461.y = -Std.int(eSpr4.pivot.coordY);
-            } else {
-                if (!eSpr4.pivot.isUndefined && eSpr4.pivot.usingFactor) {
-                    var461.x = -Std.int(rawTileWidth4 * eSpr4.pivot.centerFactorX);
-                    var461.y = -Std.int(rawTileHeight4 * eSpr4.pivot.centerFactorY);
-                }
+            } else if (eSpr4.pivot.isUsingFactor()) {
+                var461.x = -Std.int(rawTileWidth4 * eSpr4.pivot.centerFactorX);
+                var461.y = -Std.int(rawTileHeight4 * eSpr4.pivot.centerFactorY);
             }
         }
         eSpr4.rawTile.dx = var461.x;
@@ -38373,10 +37601,10 @@ class Fx extends Process {
         var var551: Float = (cast(16777215, UInt)) >>> 16;
         var var557: Float = var551 + ((cast(c, UInt) >>> 16) - var551) * cRatio101;
         p.r = Std.int((var557 > 0.0 ? var557 + 0.5 : (var557 < 0.0 ? var557 - 0.5 : 0.0))) / 255.0;
-        var var572: Float = (cast(16777215, UInt)) >>> 8 & 255;
+        var var572: Float = (cast(16777215, UInt) >>> 8 & 255);
         var var580: Float = var572 + ((cast(c, UInt) >>> 8 & 255) - var572) * cRatio101;
         p.g = Std.int((var580 > 0.0 ? var580 + 0.5 : (var580 < 0.0 ? var580 - 0.5 : 0.0))) / 255.0;
-        var var593: Float = (cast(16777215, UInt)) & 255;
+        var var593: Float = (cast(16777215, UInt) & 255);
         var var599: Float = var593 + ((cast(c, UInt) & 255) - var593) * cRatio101;
         p.b = Std.int((var599 > 0.0 ? var599 + 0.5 : (var599 < 0.0 ? var599 - 0.5 : 0.0))) / 255.0;
         p.rotation = Std.random(2) * 1.57;
@@ -38466,16 +37694,10 @@ class Fx extends Process {
             y = fy + Math.sin(a) * d * ((1 + i) / n) - Math.sin(3.14 * (i + 1) / n) * curve + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
-            var var30: Array<tool.FxTileCache.FxTile>;
-            var30 = cast assetsFxTile._fxDirt;
             p = this.allocBgNormal(assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x, y);
             var pT: h2d.Tile;
             pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.2 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.2;
@@ -38487,7 +37709,7 @@ class Fx extends Process {
             var146 = ((cast(var138, UInt) >>> 16) - var142) * rvar138Ratio417;
             var var147: Float;
             var147 = var142 + var146;
-            p.r = Std.int((var142 + var146 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var147 > 0.0 ? var147 + 0.5 : (var147 < 0.0 ? var147 - 0.5 : 0.0))) / 255.0;
             var var161: Float;
             var161 = (cast(16777215, UInt)) >>> 8 & 255;
             var var168: Float;
@@ -38499,27 +37721,21 @@ class Fx extends Process {
             var184 = ((cast(var138, UInt) & 255) - var180) * rvar138Ratio417;
             var var185: Float;
             var185 = var180 + var184;
-            p.b = Std.int((var180 + var184 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.3 + Math.random() * 0.39999999999999997, 0.0, 0.1);
             p.dx = (0.1 + Math.random() * 0.30000000000000004) * (fx < tx ? 1 : -1);
             p.gy = 0.1 + Math.random() * 0.19999999999999998;
             p.frictX = p.frictY = 0.93;
-            var var218: Float;
-            var218 = Math.random() * 0.5;
-            p.scaleX = p.scaleY = 0.4 + var218;
+            p.scaleX = p.scaleY = 0.4 + Math.random() * 0.5;
             p.scaleXMul = 0.95 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 1.01 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.7 + Math.random() * 0.20000000000000007);
             var var240: Float;
             var240 = 0.35 * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
             var var243: Float;
-            var243 = var240 * pFps2;
+            var243 = var240 * p.fps;
             var var245: Float;
-            var245 = (var240 * pFps2 < 0.0 ? 0.0 : var243);
+            var245 = (var243 < 0.0 ? 0.0 : var243);
             p.visible = !p.killed && var245 <= 0.0;
             p.delayF = var245;
             p.onUpdate = this._slimeDropPhysics;
@@ -38546,8 +37762,6 @@ class Fx extends Process {
             y = fy + Math.sin(a) * d * ((1 + i) / n) - Math.sin(3.14 * (i + 1) / n) * curve + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             var assetsFxTile2: tool.FxTileCache;
             assetsFxTile2 = Assets.fxTile;
-            var var310: Array<Dynamic>;
-            var310 = assetsFxTile2._fxSlimeLine;
             p = this.allocBgNormal(assetsFxTile2._fxSlimeLine[Std.random(assetsFxTile2._fxSlimeLine.length)], x, y);
             var var323: Int = (Std.random(3) == 0 ? c2 : c1);
             var rvar323Ratio418: Float = 1.0;
@@ -38557,7 +37771,7 @@ class Fx extends Process {
             var332 = ((cast(var323, UInt) >>> 16) - var327) * rvar323Ratio418;
             var var333: Float;
             var333 = var327 + var332;
-            p.r = Std.int((var327 + var332 > 0.0 ? var333 + 0.5 : (var333 < 0.0 ? var333 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var333 > 0.0 ? var333 + 0.5 : (var333 < 0.0 ? var333 - 0.5 : 0.0))) / 255.0;
             var var348: Float;
             var348 = (cast(16777215, UInt)) >>> 8 & 255;
             var var356: Float;
@@ -38569,15 +37783,11 @@ class Fx extends Process {
             var372 = ((cast(var323, UInt) & 255) - var368) * rvar323Ratio418;
             var var373: Float;
             var373 = var368 + var372;
-            p.b = Std.int((var368 + var372 > 0.0 ? var373 + 0.5 : (var373 < 0.0 ? var373 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var373 > 0.0 ? var373 + 0.5 : (var373 < 0.0 ? var373 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 0.1);
             var pT2: h2d.Tile;
             pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
             pT2.dx = -Std.int(0.15 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.5 * pT2.height);
             p.animXr = 0.15;
             p.animYr = 0.5;
@@ -38585,31 +37795,19 @@ class Fx extends Process {
             var411 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
             var var417: Float;
             var417 = var411 + (6.0 + Math.random() * 4.0);
-            var pT3: h2d.Tile;
-            pT3 = p.t;
             p.scaleX = var417 / p.t.width;
             p.scaleY = 0.5 + Math.random();
             p.scaleXMul = 0.98 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.93 + Math.random() * 0.019999999999999907;
-            var var437: Float;
-            var437 = Math.atan2(ly - y, lx - x);
-            p.rotation = var437;
-            var pRotation: Float;
-            pRotation = p.rotation;
-            var var443: Float;
-            var443 = 0.1 + Math.random() * 0.19999999999999998;
-            p.moveAng(pRotation, var443);
+            p.rotation = Math.atan2(ly - y, lx - x);
+            p.moveAng(p.rotation, 0.1 + Math.random() * 0.19999999999999998);
             p.set_lifeS(0.3 + 0.1 * (i / n));
             var var460: Float;
             var460 = 0.35 * i / n;
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
             var var463: Float;
-            var463 = var460 * pFps4;
+            var463 = var460 * p.fps;
             var var465: Float;
-            var465 = (var460 * pFps4 < 0.0 ? 0.0 : var463);
+            var465 = (var463 < 0.0 ? 0.0 : var463);
             p.visible = !p.killed && var465 <= 0.0;
             p.delayF = var465;
             p.gy = 0.03 + Math.random() * 0.03;
@@ -38623,31 +37821,20 @@ class Fx extends Process {
         var n: Int = 30;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var17: Array<Dynamic>;
-            var17 = assetsFxTile._fxSlimeGround;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile._fxSlimeGround[Std.random(assetsFxTile._fxSlimeGround.length)], x + Math.random() * 10.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
             var var61: Int = (Std.random(3) == 0 ? c2 : c1);
             var rvar61Ratio419: Float = 1.0;
-            var var65: Float;
-            var65 = (cast(16777215, UInt)) >>> 16;
-            var var70: Float;
-            var70 = ((cast(var61, UInt) >>> 16) - var65) * rvar61Ratio419;
-            var var71: Float;
-            var71 = var65 + var70;
+            var var65: Float = (cast(16777215, UInt)) >>> 16;
+            var var70: Float = ((cast(var61, UInt) >>> 16) - var65) * rvar61Ratio419;
+            var var71: Float = var65 + var70;
             p.r = Std.int((var65 + var70 > 0.0 ? var71 + 0.5 : (var71 < 0.0 ? var71 - 0.5 : 0.0))) / 255.0;
-            var var85: Float;
-            var85 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var92: Float;
-            var92 = var85 + ((cast(var61, UInt) >>> 8 & 255) - var85) * rvar61Ratio419;
+            var var85: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var var92: Float = var85 + ((cast(var61, UInt) >>> 8 & 255) - var85) * rvar61Ratio419;
             p.g = Std.int((var92 > 0.0 ? var92 + 0.5 : (var92 < 0.0 ? var92 - 0.5 : 0.0))) / 255.0;
-            var var104: Float;
-            var104 = (cast(16777215, UInt)) & 255;
-            var var108: Float;
-            var108 = ((cast(var61, UInt) & 255) - var104) * rvar61Ratio419;
-            var var109: Float;
-            var109 = var104 + var108;
+            var var104: Float = (cast(16777215, UInt)) & 255;
+            var var108: Float = ((cast(var61, UInt) & 255) - var104) * rvar61Ratio419;
+            var var109: Float = var104 + var108;
             p.b = Std.int((var104 + var108 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.1, 0.2);
             p.scaleX = 0.4 + Math.random() * 0.29999999999999993;
@@ -38655,85 +37842,51 @@ class Fx extends Process {
             p.scaleXMul = 1.02 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.95 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.2 + 0.1 * (i / n));
-            var var153: Float;
-            var153 = cast(delayS, Float);
+            var var153: Float = cast(delayS, Float);
             var var155: Float = (i <= 3 ? 0.0 : Math.random() * 0.1);
-            var var158: Float;
-            var158 = var153 + var155;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var161: Float;
-            var161 = var158 * pFps2;
-            var var163: Float;
-            var163 = (var158 * pFps2 < 0.0 ? 0.0 : var161);
+            var var158: Float = var153 + var155;
+            var var161: Float = var158 * p.fps;
+            var var163: Float = (var161 < 0.0 ? 0.0 : var161);
             p.visible = !p.killed && var163 <= 0.0;
             p.delayF = var163;
             p.frictX = p.frictY = 0.93;
         }
         n = 20;
         for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var171: Array<tool.FxTileCache.FxTile>;
-            var171 = cast assetsFxTile2._fxDirt;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], x + Math.random() * 25.0 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.1 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.1;
             var var220: Int = (Std.random(3) == 0 ? c2 : c1);
             var rvar220Ratio420: Float = 1.0;
-            var var224: Float;
-            var224 = (cast(16777215, UInt)) >>> 16;
-            var var229: Float;
-            var229 = ((cast(var220, UInt) >>> 16) - var224) * rvar220Ratio420;
-            var var230: Float;
-            var230 = var224 + var229;
+            var var224: Float = (cast(16777215, UInt)) >>> 16;
+            var var229: Float = ((cast(var220, UInt) >>> 16) - var224) * rvar220Ratio420;
+            var var230: Float = var224 + var229;
             p.r = Std.int((var224 + var229 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) / 255.0;
-            var var245: Float;
-            var245 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var253: Float;
-            var253 = var245 + ((cast(var220, UInt) >>> 8 & 255) - var245) * rvar220Ratio420;
+            var var245: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var253: Float = var245 + ((cast(var220, UInt) >>> 8 & 255) - var245) * rvar220Ratio420;
             p.g = Std.int((var253 > 0.0 ? var253 + 0.5 : (var253 < 0.0 ? var253 - 0.5 : 0.0))) / 255.0;
-            var var266: Float;
-            var266 = (cast(16777215, UInt)) & 255;
-            var var271: Float;
-            var271 = ((cast(var220, UInt) & 255) - var266) * rvar220Ratio420;
-            var var272: Float;
-            var272 = var266 + var271;
+            var var266: Float = (cast(16777215, UInt)) & 255;
+            var var271: Float = ((cast(var220, UInt) & 255) - var266) * rvar220Ratio420;
+            var var272: Float = var266 + var271;
             p.b = Std.int((var266 + var271 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.1, 0.2);
-            var var292: Float;
-            var292 = Math.random() * 0.19999999999999996;
+            var var292: Float = Math.random() * 0.19999999999999996;
             p.scaleX = p.scaleY = 0.5 + var292;
             p.scaleXMul = 0.95 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 1.02 + Math.random() * 0.020000000000000018;
             p.gy = Math.random() * 0.07;
-            var var310: Float;
-            var310 = Math.random() * 0.030000000000000027;
+            var var310: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + var310;
             p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
-            var var318: Float;
-            var318 = cast(delayS, Float);
+            var var318: Float = cast(delayS, Float);
             var var320: Float = (i <= 3 ? 0.0 : Math.random() * 0.1);
-            var var323: Float;
-            var323 = var318 + var320;
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
-            var var326: Float;
-            var326 = var323 * pFps4;
-            var var328: Float;
-            var328 = (var323 * pFps4 < 0.0 ? 0.0 : var326);
+            var var323: Float = var318 + var320;
+            var var326: Float = var323 * p.fps;
+            var var328: Float = (var326 < 0.0 ? 0.0 : var326);
             p.visible = !p.killed && var328 <= 0.0;
             p.delayF = var328;
         }
@@ -38757,24 +37910,17 @@ class Fx extends Process {
             p.b = Std.int((var414 + var419 > 0.0 ? var420 + 0.5 : (var420 < 0.0 ? var420 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.3 + Math.random() * 0.39999999999999997, 0.0, 0.1);
             var var441: Float = 5.0 + Math.random() * 3.0;
-            var pY: Float = p.y;
-            var var443: Float = y - p.y;
-            var pX: Float = p.x;
-            var var446: Float = Math.atan2(var443, x - p.x);
-            var var447: Float = Math.cos(var446);
-            p.dx = -var447 * var441;
-            var var450: Float = Math.sin(var446);
-            p.dy = -var450 * var441;
+            var var446: Float = Math.atan2(y - p.y, x - p.x);
+            p.dx = -Math.cos(var446) * var441;
+            p.dy = -Math.sin(var446) * var441;
             p.gy = 0.1 + Math.random() * 0.19999999999999998;
             p.frictX = p.frictY = 0.93;
             var var462: Float = Math.random() * 0.5;
             p.scaleX = p.scaleY = 0.4 + var462;
             p.set_lifeS(0.5 + Math.random() * 0.5);
             var var470: Float = cast(delayS, Float);
-            var pFps5: Int = p.fps;
-            var pFps6: Float = p.fps;
-            var var473: Float = var470 * pFps6;
-            var var475: Float = (var470 * pFps6 < 0.0 ? 0.0 : var473);
+            var var473: Float = var470 * p.fps;
+            var var475: Float = (var473 < 0.0 ? 0.0 : var473);
             p.visible = !p.killed && var475 <= 0.0;
             p.delayF = var475;
             p.onUpdate = this._physics;
@@ -38785,32 +37931,20 @@ class Fx extends Process {
         var n: Int = 30;
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var16: Array<Dynamic>;
-            var16 = assetsFxTile._fxSlimeGround;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocTopNormal(assetsFxTile._fxSlimeGround[Std.random(assetsFxTile._fxSlimeGround.length)], x + dist * i / n * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
             var var60: Int = (Std.random(3) == 0 ? c2 : c1);
             var rvar60Ratio422: Float = 1.0;
-            var var64: Float;
-            var64 = (cast(16777215, UInt)) >>> 16;
-            var var69: Float;
-            var69 = ((cast(var60, UInt) >>> 16) - var64) * rvar60Ratio422;
-            var var70: Float;
-            var70 = var64 + var69;
-            p.r = Std.int((var64 + var69 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0))) / 255.0;
-            var var84: Float;
-            var84 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var91: Float;
-            var91 = var84 + ((cast(var60, UInt) >>> 8 & 255) - var84) * rvar60Ratio422;
+            var var64: Float = (cast(16777215, UInt)) >>> 16;
+            var var69: Float = ((cast(var60, UInt) >>> 16) - var64) * rvar60Ratio422;
+            var var70: Float = var64 + var69;
+            p.r = Std.int((var70 > 0.0 ? var70 + 0.5 : (var70 < 0.0 ? var70 - 0.5 : 0.0))) / 255.0;
+            var var84: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var91: Float = var84 + ((cast(var60, UInt) >>> 8 & 255) - var84) * rvar60Ratio422;
             p.g = Std.int((var91 > 0.0 ? var91 + 0.5 : (var91 < 0.0 ? var91 - 0.5 : 0.0))) / 255.0;
-            var var103: Float;
-            var103 = (cast(16777215, UInt)) & 255;
-            var var107: Float;
-            var107 = ((cast(var60, UInt) & 255) - var103) * rvar60Ratio422;
-            var var108: Float;
-            var108 = var103 + var107;
-            p.b = Std.int((var103 + var107 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) / 255.0;
+            var var103: Float = (cast(16777215, UInt)) & 255;
+            var var108: Float = var103 + ((cast(var60, UInt) & 255) - var103) * rvar60Ratio422;
+            p.b = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.2, 0.5);
             p.scaleX = 0.4 + Math.random() * 0.29999999999999993;
             p.scaleY = 0.8 + Math.random() * 0.3999999999999999;
@@ -38818,78 +37952,41 @@ class Fx extends Process {
             p.scaleYMul = 0.95 + Math.random() * 0.020000000000000018;
             p.frictX = p.frictY = 0.93;
             p.set_lifeS(0.5 + 0.1 * (i / n));
-            var var157: Float;
-            var157 = 0.7 * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var160: Float;
-            var160 = var157 * pFps2;
-            var var162: Float;
-            var162 = (var157 * pFps2 < 0.0 ? 0.0 : var160);
+            var var157: Float = 0.7 * i / n * p.fps;
+            var var162: Float = (var157 < 0.0 ? 0.0 : var157);
             p.visible = !p.killed && var162 <= 0.0;
             p.delayF = var162;
         }
-        n = 35;
-        for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var169: Array<tool.FxTileCache.FxTile>;
-            var169 = cast assetsFxTile2._fxDirt;
-            p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], x + dist * i / n * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+        var n2: Int = 35;
+        for (i in 0...n2) {
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+            p = this.allocTopNormal(assetsFxTile2._fxDirt[Std.random(assetsFxTile2._fxDirt.length)], x + dist * i / n2 * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.1 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.1;
             var var219: Int = (Std.random(3) == 0 ? c2 : c1);
             var rvar219Ratio423: Float = 1.0;
-            var var223: Float;
-            var223 = (cast(16777215, UInt)) >>> 16;
-            var var228: Float;
-            var228 = ((cast(var219, UInt) >>> 16) - var223) * rvar219Ratio423;
-            var var229: Float;
-            var229 = var223 + var228;
-            p.r = Std.int((var223 + var228 > 0.0 ? var229 + 0.5 : (var229 < 0.0 ? var229 - 0.5 : 0.0))) / 255.0;
-            var var244: Float;
-            var244 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var252: Float;
-            var252 = var244 + ((cast(var219, UInt) >>> 8 & 255) - var244) * rvar219Ratio423;
+            var var223: Float = (cast(16777215, UInt)) >>> 16;
+            var var228: Float = ((cast(var219, UInt) >>> 16) - var223) * rvar219Ratio423;
+            var var229: Float = var223 + var228;
+            p.r = Std.int((var229 > 0.0 ? var229 + 0.5 : (var229 < 0.0 ? var229 - 0.5 : 0.0))) / 255.0;
+            var var244: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var252: Float = var244 + ((cast(var219, UInt) >>> 8 & 255) - var244) * rvar219Ratio423;
             p.g = Std.int((var252 > 0.0 ? var252 + 0.5 : (var252 < 0.0 ? var252 - 0.5 : 0.0))) / 255.0;
-            var var265: Float;
-            var265 = (cast(16777215, UInt)) & 255;
-            var var270: Float;
-            var270 = ((cast(var219, UInt) & 255) - var265) * rvar219Ratio423;
-            var var271: Float;
-            var271 = var265 + var270;
-            p.b = Std.int((var265 + var270 > 0.0 ? var271 + 0.5 : (var271 < 0.0 ? var271 - 0.5 : 0.0))) / 255.0;
+            var var265: Float = (cast(16777215, UInt)) & 255;
+            var var271: Float = var265 + ((cast(var219, UInt) & 255) - var265) * rvar219Ratio423;
+            p.b = Std.int((var271 > 0.0 ? var271 + 0.5 : (var271 < 0.0 ? var271 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.1, 0.2);
-            var var291: Float;
-            var291 = Math.random() * 0.19999999999999996;
-            p.scaleX = p.scaleY = 0.5 + var291;
+            p.scaleX = p.scaleY = 0.5 + Math.random() * 0.19999999999999996;
             p.scaleXMul = 0.95 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 1.02 + Math.random() * 0.020000000000000018;
             p.gy = Math.random() * 0.07;
-            var var309: Float;
-            var309 = Math.random() * 0.030000000000000027;
-            p.frictX = p.frictY = 0.9 + var309;
+            p.frictX = p.frictY = 0.9 + Math.random() * 0.030000000000000027;
             p.set_lifeS(0.4 + Math.random() * 0.29999999999999993);
-            var var321: Float;
-            var321 = 0.7 * i / n;
-            var pFps3: Int;
-            pFps3 = p.fps;
-            var pFps4: Float;
-            pFps4 = p.fps;
-            var var324: Float;
-            var324 = var321 * pFps4;
-            var var326: Float;
-            var326 = (var321 * pFps4 < 0.0 ? 0.0 : var324);
+            var var321: Float = 0.7 * i / n2 * p.fps;
+            var var326: Float = (var321 < 0.0 ? 0.0 : var321);
             p.visible = !p.killed && var326 <= 0.0;
             p.delayF = var326;
         }
@@ -38900,30 +37997,20 @@ class Fx extends Process {
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
-            var var15: Array<Dynamic>;
-            var15 = assetsFxTile._fxSlimeGround;
             var p: HParticle;
             p = this.allocBgNormal(assetsFxTile._fxSlimeGround[Std.random(assetsFxTile._fxSlimeGround.length)], x + 8 * i / n * (Std.random(2) * 2 - 1), y - Math.random() * 2.0);
             var var52: Int = (Std.random(2) == 0 ? c2 : c1);
-            var rvar52Ratio424: Float = 1.0;
-            var var56: Float;
-            var56 = (cast(16777215, UInt)) >>> 16;
-            var var61: Float;
-            var61 = ((cast(var52, UInt) >>> 16) - var56) * rvar52Ratio424;
-            var var62: Float;
-            var62 = var56 + var61;
+            var ratio: Float = 1.0;
+            var var56: Float = (16777215 >>> 16 : UInt);
+            var var61: Float = ((cast(var52, UInt) >>> 16) - var56) * ratio;
+            var var62: Float = var56 + var61;
             p.r = Std.int((var56 + var61 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))) / 255.0;
-            var var76: Float;
-            var76 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var83: Float;
-            var83 = var76 + ((cast(var52, UInt) >>> 8 & 255) - var76) * rvar52Ratio424;
+            var var76: Float = (16777215 >>> 8 & 255 : UInt);
+            var var83: Float = var76 + ((cast(var52, UInt) >>> 8 & 255) - var76) * ratio;
             p.g = Std.int((var83 > 0.0 ? var83 + 0.5 : (var83 < 0.0 ? var83 - 0.5 : 0.0))) / 255.0;
-            var var95: Float;
-            var95 = (cast(16777215, UInt)) & 255;
-            var var99: Float;
-            var99 = ((cast(var52, UInt) & 255) - var95) * rvar52Ratio424;
-            var var100: Float;
-            var100 = var95 + var99;
+            var var95: Float = (16777215 & 255 : UInt);
+            var var99: Float = ((cast(var52, UInt) & 255) - var95) * ratio;
+            var var100: Float = var95 + var99;
             p.b = Std.int((var95 + var99 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.1, 0.5 + Math.random());
             p.scaleX = 0.2 + Math.random() * 0.2;
@@ -38931,16 +38018,10 @@ class Fx extends Process {
             p.scaleXMul = 1.02 + Math.random() * 0.020000000000000018;
             p.scaleYMul = 0.93 + Math.random() * 0.039999999999999925;
             p.set_lifeS(0.3 + 0.1 * (i / n));
-            var var150: Float;
-            var150 = 0.7 * i / n;
-            var pFps: Int;
-            pFps = p.fps;
-            var pFps2: Float;
-            pFps2 = p.fps;
-            var var153: Float;
-            var153 = var150 * pFps2;
-            var var155: Float;
-            var155 = (var150 * pFps2 < 0.0 ? 0.0 : var153);
+            var var150: Float = 0.7 * i / n;
+            var pFps: Float = p.fps;
+            var var153: Float = var150 * pFps;
+            var var155: Float = (var150 * pFps < 0.0 ? 0.0 : var153);
             p.visible = !p.killed && var155 <= 0.0;
             p.delayF = var155;
         }
@@ -39055,34 +38136,31 @@ class Fx extends Process {
     }
 
     public function prisonCourtyard(smoke: Int): Void {
-        var var38: Int = this.courtyardSeq + 1;
-        this.courtyardSeq = var38;
-        var var39: Int = var38 % 2;
         var z: Float;
         var px: Float;
         var py: Float;
         var p: HParticle;
-        switch (var39) {
+        switch (++this.courtyardSeq % 2) {
             case 0:
                 z = 0.5 + Math.random() * 0.4;
-                var var8: Null<Float> = cast 24;
-                if (var8 == null) {
-                    var8 = 200.0;
+                var padX: Null<Float> = 24;
+                if (padX == null) {
+                    padX = 200.0;
                 }
                 var viewport2: Viewport = this.viewport;
-                var var50: Float = viewport2.realX - viewport2.wid * 0.5 - cast(var8, Float);
+                var x0: Float = viewport2.realX - viewport2.wid * 0.5 - cast(padX, Float);
                 var viewport3: Viewport = this.viewport;
-                var var57: Float = viewport3.realX + viewport3.wid * 0.5 + cast(var8, Float);
-                px = var50 + Math.random() * (var57 - var50) + this.viewport.dx * 65.0;
-                var var66: Null<Float> = cast 24;
-                if (var66 == null) {
-                    var66 = 200.0;
+                var x1: Float = viewport3.realX + viewport3.wid * 0.5 + cast(padX, Float);
+                px = x0 + Math.random() * (x1 - x0) + this.viewport.dx * 65.0;
+                var padY: Null<Float> = 24;
+                if (padY == null) {
+                    padY = 200.0;
                 }
-                var viewport5: Viewport = this.viewport;
-                var var75: Float = viewport5.realY - viewport5.hei * 0.5 - cast(var66, Float);
                 var viewport4: Viewport = this.viewport;
-                var var82: Float = viewport4.realY + viewport4.hei * 0.5 + cast(var66, Float);
-                py = var75 + Math.random() * (var82 - var75) + this.viewport.dy * 65.0;
+                var y0: Float = viewport4.realY - viewport4.hei * 0.5 - cast(padY, Float);
+                var viewport5: Viewport = this.viewport;
+                var y1: Float = viewport5.realY + viewport5.hei * 0.5 + cast(padY, Float);
+                py = y0 + Math.random() * (y1 - y0) + this.viewport.dy * 65.0;
                 var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 p = this.allocTopNormal(assetsFxTile._foliageCTParallaxA[Std.random(assetsFxTile._foliageCTParallaxA.length)], px, py);
                 var var96: Float = (1.0 + Math.random()) * -1.0;
@@ -39101,24 +38179,24 @@ class Fx extends Process {
                 p.onUpdate = this._ash;
             case 1:
                 z = 0.2 + Math.random() * 0.2;
-                var var165: Null<Float> = cast 24;
-                if (var165 == null) {
-                    var165 = 200.0;
+                var padX2: Null<Float> = 24;
+                if (padX2 == null) {
+                    padX2 = 200.0;
                 }
                 var viewport6: Viewport = this.viewport;
-                var var176: Float = viewport6.realX - viewport6.wid * 0.5 - cast(var165, Float);
+                var x02: Float = viewport6.realX - viewport6.wid * 0.5 - cast(padX2, Float);
                 var viewport7: Viewport = this.viewport;
-                var var185: Float = viewport7.realX + viewport7.wid * 0.5 + cast(var165, Float);
-                px = var176 + Math.random() * (var185 - var176) + this.viewport.dx * 65.0;
-                var var196: Null<Float> = cast 24;
-                if (var196 == null) {
-                    var196 = 200.0;
+                var x12: Float = viewport7.realX + viewport7.wid * 0.5 + cast(padX2, Float);
+                px = x02 + Math.random() * (x12 - x02) + this.viewport.dx * 65.0;
+                var padY2: Null<Float> = 24;
+                if (padY2 == null) {
+                    padY2 = 200.0;
                 }
                 var viewport8: Viewport = this.viewport;
-                var var207: Float = viewport8.realY - viewport8.hei * 0.5 - cast(var196, Float);
+                var y02: Float = viewport8.realY - viewport8.hei * 0.5 - cast(padY2, Float);
                 var viewport9: Viewport = this.viewport;
-                var var216: Float = viewport9.realY + viewport9.hei * 0.5 + cast(var196, Float);
-                py = var207 + Math.random() * (var216 - var207) + this.viewport.dy * 65.0;
+                var y12: Float = viewport9.realY + viewport9.hei * 0.5 + cast(padY2, Float);
+                py = y02 + Math.random() * (y12 - y02) + this.viewport.dy * 65.0;
                 var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
                 p = this.allocTopNormal(assetsFxTile2._foliageCTParallaxB[Std.random(assetsFxTile2._foliageCTParallaxB.length)], px, py);
                 var var242: Float = (1.0 + Math.random()) * -1.0;
@@ -40143,8 +39221,7 @@ class Fx extends Process {
     }
 
     public function biomeClockTower(): Void {
-        var var37: Int = this.clockTowerSeq + 1;
-        this.clockTowerSeq = var37;
+        var var37: Int = ++this.clockTowerSeq;
         var var38: Int = var37 % 3;
         var z: Float;
         var px: Float;
@@ -40153,7 +39230,7 @@ class Fx extends Process {
         switch (var38) {
             case 0:
                 z = 0.5 + Math.random() * 0.4;
-                var var7: Null<Float> = cast 24;
+                var var7: Null<Float> = 24;
                 if (var7 == null) {
                     var7 = 200.0;
                 }
@@ -40162,7 +39239,7 @@ class Fx extends Process {
                 var viewport3: Viewport = this.viewport;
                 var var56: Float = viewport3.realX + viewport3.wid * 0.5 + cast(var7, Float);
                 px = var49 + Math.random() * (var56 - var49) + this.viewport.dx * 65.0;
-                var var65: Null<Float> = cast 24;
+                var var65: Null<Float> = 24;
                 if (var65 == null) {
                     var65 = 200.0;
                 }
@@ -40187,7 +39264,7 @@ class Fx extends Process {
                 p.onUpdate = this._ash;
             case 1:
                 z = 0.2 + Math.random() * 0.2;
-                var var144: Null<Float> = cast 24;
+                var var144: Null<Float> = 24;
                 if (var144 == null) {
                     var144 = 200.0;
                 }
@@ -40196,7 +39273,7 @@ class Fx extends Process {
                 var viewport7: Viewport = this.viewport;
                 var var164: Float = viewport7.realX + viewport7.wid * 0.5 + cast(var144, Float);
                 px = var155 + Math.random() * (var164 - var155) + this.viewport.dx * 65.0;
-                var var175: Null<Float> = cast 24;
+                var var175: Null<Float> = 24;
                 if (var175 == null) {
                     var175 = 200.0;
                 }
@@ -40221,7 +39298,7 @@ class Fx extends Process {
                 p.onUpdate = this._ash;
             case 2:
                 z = Math.random() * 0.1;
-                var var273: Null<Float> = cast 20;
+                var var273: Null<Float> = 20;
                 if (var273 == null) {
                     var273 = 200.0;
                 }
@@ -40230,7 +39307,7 @@ class Fx extends Process {
                 var viewport11: Viewport = this.viewport;
                 var var293: Float = viewport11.realX + viewport11.wid * 0.5 + cast(var273, Float);
                 px = var284 + Math.random() * (var293 - var284) + this.viewport.dx * 65.0;
-                var var304: Null<Float> = cast 20;
+                var var304: Null<Float> = 20;
                 if (var304 == null) {
                     var304 = 200.0;
                 }
@@ -40267,33 +39344,20 @@ class Fx extends Process {
             i++;
             z = 0.5 + Math.random() * 0.4;
             var viewport2: Viewport = this.viewport;
-            var wid2: Int = viewport2.wid;
             var var45: Float = viewport2.realX - viewport2.wid * 0.5 - 200.0;
             var viewport3: Viewport = this.viewport;
-            var realX2: Float = viewport3.realX;
-            var wid3: Int = viewport3.wid;
-            var wid4: Float = viewport3.wid;
-            var var54: Float = Math.random() * (realX2 + wid4 * 0.5 + 200.0 - var45);
-            px = var45 + var54 + this.viewport.dx * 65.0;
+            var var54: Float = viewport3.realX + viewport3.wid * 0.5 + 200.0;
+            px = var45 + Math.random() * (var54 - var45) + this.viewport.dx * 65.0;
             var viewport5: Viewport = this.viewport;
-            var hei2: Int = viewport5.hei;
             var var66: Float = viewport5.realY - viewport5.hei * 0.5 - 200.0;
             var viewport4: Viewport = this.viewport;
-            var realY2: Float = viewport4.realY;
-            var hei3: Int = viewport4.hei;
-            var hei4: Float = viewport4.hei;
-            var var75: Float = Math.random() * (realY2 + hei4 * 0.5 + 200.0 - var66);
-            py = var66 + var75 + this.viewport.dy * 65.0;
+            var var75: Float = viewport4.realY + viewport4.hei * 0.5 + 200.0;
+            py = var66 + Math.random() * (var75 - var66) + this.viewport.dy * 65.0;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-            var var24: Array<Dynamic> = assetsFxTile._snowParallaxA;
-            var var25: Array<Dynamic> = assetsFxTile._snowParallaxA;
-            var random2: Int = Std.random(assetsFxTile._snowParallaxA.length);
-            p = this.allocTopNormal(var24[random2], px, py);
+            p = this.allocTopNormal(assetsFxTile._snowParallaxA[Std.random(assetsFxTile._snowParallaxA.length)], px, py);
             var var86: Float = (1.0 + Math.random()) * -1.0;
             var pT: h2d.Tile = p.t;
-            var width2: Int = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
-            var height2: Int = pT.height;
             pT.dy = -Std.int(var86 * pT.height);
             p.animXr = 0.5;
             p.animYr = var86;
@@ -40364,36 +39428,20 @@ class Fx extends Process {
 
     public function _updateCliffRain(waterColor: Int): ((HParticle) -> Void) {
         return function(p: HParticle) {
-        var var16: Bool;
-        var var106: Float;
-        var var109: Int;
-        var var110: Int;
-        var levelMap2: LevelMap;
-        var var135: Float;
-        var var139: Int;
-        var var142: Int;
-        var var146: Int;
-        var levelMap3: LevelMap;
-        var var174: Float;
-        var var177: Int;
-        var var178: Int;
         var z: Float = p.data0;
         var var35: Float = p.y - (this.viewport.y - this.oldVpY) * 0.6 * z;
         var pX: Float = p.x;
         var viewportX: Float = this.viewport.x;
         p.x = pX - (viewportX - this.oldVpX) * 0.6 * z;
         p.y = var35;
-        var var9: Bool = Math.isNaN(p.data1);
-        if (var9) {
+        if (Math.isNaN(p.data1)) {
             p.data1 = 0.0;
         }
         var x: Float = p.x + p.dx * this.tmod;
         var y: Float = p.y + p.dy * this.tmod;
+        var var16: Bool;
         if (p.data1 > 0.0) {
-            var levelMap: LevelMap = this.level.map;
-            var var13: Int = Std.int((p.x + p.dx * this.tmod) / 24.0);
-            var var15: Int = Std.int((p.y + p.dy * this.tmod) / 24.0);
-            var16 = levelMap.hasColl(var13, var15);
+            var16 = this.level.map.hasColl(Std.int((p.x + p.dx * this.tmod) / 24.0), Std.int((p.y + p.dy * this.tmod) / 24.0));
         } else {
             var16 = false;
         }
@@ -40402,26 +39450,26 @@ class Fx extends Process {
             p.a = 0.0;
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
-            var levelMap4: LevelMap = this.level.map;
-            var16 = levelMap4.hasColl(cx, cy - 1);
+            var16 = this.level.map.hasColl(cx, cy - 1);
             if (!var16) {
-                var106 = y / 24.0;
+                var var106: Float = y / 24.0;
+                var var109: Int;
                 if (var106 >= 0.0) {
                     var109 = Std.int(var106);
                 } else {
-                    var110 = Std.int(var106);
+                    var var110: Int = Std.int(var106);
                     var109 = (var106 == var110 ? var110 : var110 - 1);
                 }
                 y = var109 * 24;
-                levelMap2 = this.level.map;
-                if (!(levelMap2.hasColl(cx - 1, cy))) {
-                    var135 = x / 12.0;
+                if (!this.level.map.hasColl(cx - 1, cy)) {
+                    var var135: Float = x / 12.0;
+                    var var142: Int;
                     if (var135 > 0.0) {
-                        var139 = Std.int(var135 + 0.5);
+                        var var139: Int = Std.int(var135 + 0.5);
                         var142 = (var139 < var135 ? var139 + 1 : var139);
                     } else {
                         if (var135 < 0.0) {
-                            var146 = Std.int(var135 - 0.5);
+                            var var146: Int = Std.int(var135 - 0.5);
                             var142 = (var146 < var135 ? var146 + 1 : var146);
                         } else {
                             var142 = 0;
@@ -40429,13 +39477,13 @@ class Fx extends Process {
                     }
                     x = var142 * 12;
                 }
-                levelMap3 = this.level.map;
-                if (!(levelMap3.hasColl(cx + 1, cy))) {
-                    var174 = x / 12.0;
+                if (!this.level.map.hasColl(cx + 1, cy)) {
+                    var var174: Float = x / 12.0;
+                    var var177: Int;
                     if (var174 >= 0.0) {
                         var177 = Std.int(var174);
                     } else {
-                        var178 = Std.int(var174);
+                        var var178: Int = Std.int(var174);
                         var177 = (var174 == var178 ? var178 : var178 - 1);
                     }
                     x = var177 * 12;
@@ -41894,114 +40942,81 @@ class Fx extends Process {
         var a: Float = Math.atan2(ty - fy, tx - fx);
         var d: Float = Math.sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var p: HParticle;
-        var n: Int;
-        var ang: Float;
         if (cast(endHalos, Bool)) {
             p = this.allocRadius(fx, fy, 10.0, c, null);
             p.a = 0.2;
             p.ds = 0.15;
             p.dsFrict = 0.7;
             p.set_lifeS(0.1);
-            p = this.allocRadius(tx, ty, 24.0, c, false);
-            p.a = 0.25;
-            p.ds = 0.2;
-            p.dsFrict = 0.6;
-            p.set_lifeS(0.0);
-            var var81: Float = 0.05 * p.fps;
+            var n: Int;
+            var p2: HParticle = this.allocRadius(tx, ty, 24.0, c, false);
+            p2.a = 0.25;
+            p2.ds = 0.2;
+            p2.dsFrict = 0.6;
+            p2.set_lifeS(0.0);
+            var var81: Float = 0.05 * p2.fps;
             var var83: Float = (var81 < 0.0 ? 0.0 : var81);
-            p.visible = !p.killed && var83 <= 0.0;
-            p.delayF = var83;
+            p2.visible = !p2.killed && var83 <= 0.0;
+            p2.delayF = var83;
+            var p3: HParticle;
             n = 12;
             for (i in 0...n) {
-                ang = Math.random() * 0.2 * (Std.random(2) * 2 - 1) + 6.28 * i / n;
-                var assetsFxTile: tool.FxTileCache;
-                assetsFxTile = Assets.fxTile;
-                var var31: Array<tool.FxTileCache.FxTile>;
-                var31 = cast assetsFxTile._fxLightning;
-                p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], tx, ty);
-                var var106: Float;
-                var106 = Math.random() * 0.6;
-                var var109: Float;
-                var109 = (c >>> 16 : UInt);
-                var var38: Float;
-                var38 = var109 + ((16777215 >>> 16) - var109) * var106;
-                var var119: Float;
-                var119 = (c >>> 8 & 255 : UInt);
-                var var40: Float;
-                var40 = var119 + ((16777215 >>> 8 & 255) - var119) * var106;
-                var var129: Float;
-                var129 = (c & 255 : UInt);
-                var var42: Float;
-                var42 = var129 + ((16777215 & 255) - var129) * var106;
-                var var156: Int;
-                var156 = Std.int((var38 > 0.0 ? var38 + 0.5 : (var38 < 0.0 ? var38 - 0.5 : 0.0))) << 16 | Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) << 8 | Std.int((var42 > 0.0 ? var42 + 0.5 : (var42 < 0.0 ? var42 - 0.5 : 0.0)));
+                var ang: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1) + 6.28 * i / n;
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+                p3 = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], tx, ty);
+                var var106: Float = Math.random() * 0.6;
+                var var109: Float = (c >>> 16 : UInt);
+                var var38: Float = var109 + ((16777215 >>> 16) - var109) * var106;
+                var var119: Float = (c >>> 8 & 255 : UInt);
+                var var40: Float = var119 + ((16777215 >>> 8 & 255) - var119) * var106;
+                var var129: Float = (c & 255 : UInt);
+                var var42: Float = var129 + ((16777215 & 255) - var129) * var106;
+                var var156: Int = Std.int((var38 > 0.0 ? var38 + 0.5 : (var38 < 0.0 ? var38 - 0.5 : 0.0))) << 16 | Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) << 8 | Std.int((var42 > 0.0 ? var42 + 0.5 : (var42 < 0.0 ? var42 - 0.5 : 0.0)));
                 var rvar156Ratio9073: Float = 1.0;
-                var var161: Float;
-                var161 = (cast(16777215, UInt)) >>> 16;
-                var var47: Float;
-                var47 = (cast(var156, UInt)) >>> 16;
-                var var46: Float;
-                var46 = var161 + (var47 - var161) * rvar156Ratio9073;
-                p.r = Std.int((var161 + (var47 - var161) * rvar156Ratio9073 > 0.0 ? var46 + 0.5 : (var46 < 0.0 ? var46 - 0.5 : 0.0))) / 255.0;
-                var var179: Float;
-                var179 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var49: Float;
-                var49 = (cast(var156, UInt)) >>> 8 & 255;
-                var var186: Float;
-                var186 = var179 + (var49 - var179) * rvar156Ratio9073;
-                p.g = Std.int((var179 + (var49 - var179) * rvar156Ratio9073 > 0.0 ? var186 + 0.5 : (var186 < 0.0 ? var186 - 0.5 : 0.0))) / 255.0;
-                var var198: Float;
-                var198 = (cast(16777215, UInt)) & 255;
-                var var51: Float;
-                var51 = (cast(var156, UInt)) & 255;
-                var var203: Float;
-                var203 = var198 + (var51 - var198) * rvar156Ratio9073;
-                p.b = Std.int((var198 + (var51 - var198) * rvar156Ratio9073 > 0.0 ? var203 + 0.5 : (var203 < 0.0 ? var203 - 0.5 : 0.0))) / 255.0;
-                p.rotation = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                var var228: Float;
-                var228 = 0.3 + Math.random() * 0.3;
-                if (var228 < p.a) {
-                    p.a = var228;
+                var var161: Float = (cast(16777215, UInt)) >>> 16;
+                var var47: Float = (cast(var156, UInt)) >>> 16;
+                var var46: Float = var161 + (var47 - var161) * rvar156Ratio9073;
+                p3.r = Std.int((var161 + (var47 - var161) * rvar156Ratio9073 > 0.0 ? var46 + 0.5 : (var46 < 0.0 ? var46 - 0.5 : 0.0))) / 255.0;
+                var var179: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var49: Float = (cast(var156, UInt)) >>> 8 & 255;
+                var var186: Float = var179 + (var49 - var179) * rvar156Ratio9073;
+                p3.g = Std.int((var179 + (var49 - var179) * rvar156Ratio9073 > 0.0 ? var186 + 0.5 : (var186 < 0.0 ? var186 - 0.5 : 0.0))) / 255.0;
+                var var198: Float = (cast(16777215, UInt)) & 255;
+                var var51: Float = (cast(var156, UInt)) & 255;
+                var var203: Float = var198 + (var51 - var198) * rvar156Ratio9073;
+                p3.b = Std.int((var198 + (var51 - var198) * rvar156Ratio9073 > 0.0 ? var203 + 0.5 : (var203 < 0.0 ? var203 - 0.5 : 0.0))) / 255.0;
+                p3.rotation = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
+                var var228: Float = 0.3 + Math.random() * 0.3;
+                if (var228 < p3.a) {
+                    p3.a = var228;
                 }
-                p.maxAlpha = var228;
-                var var232: Float;
-                var232 = Math.random() * 4.0;
-                p.moveAng(ang, var232);
-                p.frictX = p.frictY = 0.8;
-                p.scaleX = (0.4 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
-                p.scaleY = (0.8 + Math.random() * 0.7) * (Std.random(2) * 2 - 1);
-                p.scaleMul = 0.92;
-                p.alphaFlicker = 0.5;
-                var pFps: Int;
-                pFps = p.fps;
-                var pFps2: Float;
-                pFps2 = p.fps;
-                var var269: Float;
-                var269 = 0.03 * pFps2;
-                var var271: Float;
-                var271 = (0.03 * pFps2 < 0.0 ? 0.0 : var269);
-                p.visible = !p.killed && var271 <= 0.0;
-                p.delayF = var271;
-                p.set_lifeS(0.3 + Math.random() * 0.3);
+                p3.maxAlpha = var228;
+                p3.moveAng(ang, Math.random() * 4.0);
+                p3.frictX = p3.frictY = 0.8;
+                p3.scaleX = (0.4 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
+                p3.scaleY = (0.8 + Math.random() * 0.7) * (Std.random(2) * 2 - 1);
+                p3.scaleMul = 0.92;
+                p3.alphaFlicker = 0.5;
+                var var269: Float = 0.03 * p3.fps;
+                var var271: Float = (var269 < 0.0 ? 0.0 : var269);
+                p3.visible = !p3.killed && var271 <= 0.0;
+                p3.delayF = var271;
+                p3.set_lifeS(0.3 + Math.random() * 0.3);
             }
         }
         for (l in 0...3) {
             var var283: Float = (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
-            a += var283;
-            var lx: Float;
-            lx = fx;
-            var ly: Float;
-            ly = fy;
-            var var297: Float;
-            var297 = d / 16.799999999999997;
+            var a2: Float = a + var283;
+            var lx: Float = fx;
+            var ly: Float = fy;
+            var n: Int;
+            var var297: Float = d / 16.799999999999997;
             if (var297 > 0.0) {
-                var var301: Int;
-                var301 = Std.int(var297 + 0.5);
+                var var301: Int = Std.int(var297 + 0.5);
                 n = (var301 < var297 ? var301 + 1 : var301);
             } else {
                 if (var297 < 0.0) {
-                    var var308: Int;
-                    var308 = Std.int(var297 - 0.5);
+                    var var308: Int = Std.int(var297 - 0.5);
                     n = (var308 < var297 ? var308 + 1 : var308);
                 } else {
                     n = 0;
@@ -42010,61 +41025,32 @@ class Fx extends Process {
             for (i in 0...n) {
                 var offX: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.cos(6.28 * i / n) * curveDist : 0.0);
                 var offY: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.sin(6.28 * i / n) * curveDist : 0.0);
-                var x: Float;
-                x = fx + Math.cos(a) * d * ((1 + i) / n) + offX;
-                var y: Float;
-                y = fy + Math.sin(a) * d * ((1 + i) / n) + offY;
-                ang = Math.atan2(ly - y, lx - x);
-                var assetsFxTile2: tool.FxTileCache;
-                assetsFxTile2 = Assets.fxTile;
-                var var382: Array<tool.FxTileCache.FxTile>;
-                var382 = cast assetsFxTile2._fxLightning;
-                var var386: tool.FxTileCache.FxTile;
-                var386 = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
-                var random2: Float;
-                random2 = Math.random();
-                var var396: Float;
-                var396 = Std.random(2) * 2 - 1;
+                var x: Float = fx + Math.cos(a2) * d * ((1 + i) / n) + offX;
+                var y: Float = fy + Math.sin(a2) * d * ((1 + i) / n) + offY;
+                var ang: Float = Math.atan2(ly - y, lx - x);
+                var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
+                var var386: tool.FxTileCache.FxTile = assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)];
+                var random2: Float = Math.random();
+                var var396: Float = Std.random(2) * 2 - 1;
                 var var55: ((tool.FxTileCache.FxTile, Float, Float, ?Bool, ?{ var __alloc: Int; }, ?Bool) -> HParticle) = (cast(onTop, Bool) ? this.allocTop : this.allocBg);
                 p = var55(var386, x + random2 * var396, y + Math.random() * (Std.random(2) * 2 - 1));
                 p.colorAnimS(c, fadeColor, 0.03 + Math.random() * 0.07);
-                var var418: Float;
-                var418 = cast(thickness, Float);
+                var var418: Float = cast(thickness, Float);
                 p.setFadeS(0.6 + 0.4 * (var418 < 0.0 ? 0.0 : (var418 > 1.0 ? 1.0 : var418)), 0.0, 0.3);
-                var pT: h2d.Tile;
-                pT = p.t;
-                var width2: Int;
-                width2 = pT.width;
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.08 * pT.width);
-                var height2: Int;
-                height2 = pT.height;
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
-                var var449: Float;
-                var449 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
-                var var455: Float;
-                var455 = var449 + (3.0 + Math.random() * 2.0);
-                var pT2: h2d.Tile;
-                pT2 = p.t;
-                p.scaleX = var455 / p.t.width;
+                p.scaleX = (Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (3.0 + Math.random() * 2.0)) / p.t.width;
                 p.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * cast(thickness, Float);
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.05);
-                var var497: Float;
-                var497 = l * 0.1 + 0.06 * i / n;
-                var pFps3: Int;
-                pFps3 = p.fps;
-                var pFps4: Float;
-                pFps4 = p.fps;
-                var var500: Float;
-                var500 = var497 * pFps4;
-                var var502: Float;
-                var502 = (var497 * pFps4 < 0.0 ? 0.0 : var500);
+                var var497: Float = l * 0.1 + 0.06 * i / n;
+                var var500: Float = var497 * p.fps;
+                var var502: Float = (var500 < 0.0 ? 0.0 : var500);
                 p.visible = !p.killed && var502 <= 0.0;
                 p.delayF = var502;
-                var pA: Float;
-                pA = p.a;
                 p.data2 = p.a;
                 p.onUpdate = this._lightningFlicker;
                 lx = x;
@@ -42975,94 +41961,59 @@ class Fx extends Process {
             n = 12;
             for (i in 0...n) {
                 ang = Math.random() * 0.2 * (Std.random(2) * 2 - 1) + 6.28 * i / n;
-                var assetsFxTile: tool.FxTileCache;
-                assetsFxTile = Assets.fxTile;
-                var var30: Array<tool.FxTileCache.FxTile>;
-                var30 = cast assetsFxTile._fxLightning;
+                var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 p = this.allocBg(assetsFxTile._fxLightning[Std.random(assetsFxTile._fxLightning.length)], tx, ty);
-                var var101: Float;
-                var101 = Math.random() * 0.6;
-                var var104: Float;
-                var104 = (c >>> 16 : UInt);
-                var var37: Float;
-                var37 = var104 + ((16777215 >>> 16) - var104) * var101;
-                var var114: Float;
-                var114 = (c >>> 8 & 255 : UInt);
-                var var39: Float;
-                var39 = var114 + ((16777215 >>> 8 & 255) - var114) * var101;
-                var var124: Float;
-                var124 = (c & 255 : UInt);
-                var var41: Float;
-                var41 = var124 + ((16777215 & 255) - var124) * var101;
-                var var151: Int;
-                var151 = Std.int((var37 > 0.0 ? var37 + 0.5 : (var37 < 0.0 ? var37 - 0.5 : 0.0))) << 16 | Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) << 8 | Std.int((var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0)));
-                var rvar151Ratio9077: Float = 1.0;
-                var var156: Float;
-                var156 = (cast(16777215, UInt)) >>> 16;
-                var var46: Float;
-                var46 = (cast(var151, UInt)) >>> 16;
-                var var45: Float;
-                var45 = var156 + (var46 - var156) * rvar151Ratio9077;
-                p.r = Std.int((var156 + (var46 - var156) * rvar151Ratio9077 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) / 255.0;
-                var var174: Float;
-                var174 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var48: Float;
-                var48 = (cast(var151, UInt)) >>> 8 & 255;
-                var var181: Float;
-                var181 = var174 + (var48 - var174) * rvar151Ratio9077;
-                p.g = Std.int((var174 + (var48 - var174) * rvar151Ratio9077 > 0.0 ? var181 + 0.5 : (var181 < 0.0 ? var181 - 0.5 : 0.0))) / 255.0;
-                var var193: Float;
-                var193 = (cast(16777215, UInt)) & 255;
-                var var50: Float;
-                var50 = (cast(var151, UInt)) & 255;
-                var var198: Float;
-                var198 = var193 + (var50 - var193) * rvar151Ratio9077;
-                p.b = Std.int((var193 + (var50 - var193) * rvar151Ratio9077 > 0.0 ? var198 + 0.5 : (var198 < 0.0 ? var198 - 0.5 : 0.0))) / 255.0;
+                var var101: Float = Math.random() * 0.6;
+                var var104: Float = (c >>> 16 : UInt);
+                var var37: Float = var104 + ((16777215 >>> 16) - var104) * var101;
+                var var114: Float = (c >>> 8 & 255 : UInt);
+                var var39: Float = var114 + ((16777215 >>> 8 & 255) - var114) * var101;
+                var var124: Float = (c & 255 : UInt);
+                var var41: Float = var124 + ((16777215 & 255) - var124) * var101;
+                var var151: Int = Std.int((var37 > 0.0 ? var37 + 0.5 : (var37 < 0.0 ? var37 - 0.5 : 0.0))) << 16 | Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) << 8 | Std.int((var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0)));
+                var ratio1: Float = 1.0;
+                var var156: Float = (cast(16777215, UInt)) >>> 16;
+                var var46: Float = (cast(var151, UInt)) >>> 16;
+                var var45: Float = var156 + (var46 - var156) * ratio1;
+                p.r = Std.int((var156 + (var46 - var156) * ratio1 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) / 255.0;
+                var var174: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var48: Float = (cast(var151, UInt)) >>> 8 & 255;
+                var var181: Float = var174 + (var48 - var174) * ratio1;
+                p.g = Std.int((var174 + (var48 - var174) * ratio1 > 0.0 ? var181 + 0.5 : (var181 < 0.0 ? var181 - 0.5 : 0.0))) / 255.0;
+                var var193: Float = (cast(16777215, UInt)) & 255;
+                var var50: Float = (cast(var151, UInt)) & 255;
+                var var198: Float = var193 + (var50 - var193) * ratio1;
+                p.b = Std.int((var193 + (var50 - var193) * ratio1 > 0.0 ? var198 + 0.5 : (var198 < 0.0 ? var198 - 0.5 : 0.0))) / 255.0;
                 p.rotation = ang + Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-                var var223: Float;
-                var223 = 0.3 + Math.random() * 0.3;
+                var var223: Float = 0.3 + Math.random() * 0.3;
                 if (var223 < p.a) {
                     p.a = var223;
                 }
                 p.maxAlpha = var223;
-                var var227: Float;
-                var227 = Math.random() * 4.0;
-                p.moveAng(ang, var227);
+                p.moveAng(ang, Math.random() * 4.0);
                 p.frictX = p.frictY = 0.8;
                 p.scaleX = (0.4 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
                 p.scaleY = (0.8 + Math.random() * 0.7) * (Std.random(2) * 2 - 1);
                 p.scaleMul = 0.92;
                 p.alphaFlicker = 0.5;
-                var pFps: Int;
-                pFps = p.fps;
-                var pFps2: Float;
-                pFps2 = p.fps;
-                var var264: Float;
-                var264 = 0.03 * pFps2;
-                var var266: Float;
-                var266 = (0.03 * pFps2 < 0.0 ? 0.0 : var264);
+                var var264: Float = 0.03 * p.fps;
+                var var266: Float = (var264 < 0.0 ? 0.0 : var264);
                 p.visible = !p.killed && var266 <= 0.0;
                 p.delayF = var266;
                 p.set_lifeS(0.3 + Math.random() * 0.3);
             }
         }
         for (l in 0...3) {
-            var var278: Float = (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
-            a += var278;
-            var lx: Float;
-            lx = fx;
-            var ly: Float;
-            ly = fy;
-            var var292: Float;
-            var292 = d / 21.6;
+            var a2: Float = a + (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
+            var lx: Float = fx;
+            var ly: Float = fy;
+            var var292: Float = d / 21.6;
             if (var292 > 0.0) {
-                var var296: Int;
-                var296 = Std.int(var292 + 0.5);
+                var var296: Int = Std.int(var292 + 0.5);
                 n = (var296 < var292 ? var296 + 1 : var296);
             } else {
                 if (var292 < 0.0) {
-                    var var303: Int;
-                    var303 = Std.int(var292 - 0.5);
+                    var var303: Int = Std.int(var292 - 0.5);
                     n = (var303 < var292 ? var303 + 1 : var303);
                 } else {
                     n = 0;
@@ -43071,54 +42022,30 @@ class Fx extends Process {
             for (i in 0...n) {
                 var offX: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.cos(6.28 * i / n) * curveDist : 0.0);
                 var offY: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.sin(6.28 * i / n) * curveDist : 0.0);
-                var x: Float;
-                x = fx + Math.cos(a) * d * ((1 + i) / n) + offX;
-                var y: Float;
-                y = fy + Math.sin(a) * d * ((1 + i) / n) + offY;
+                var x: Float = fx + Math.cos(a2) * d * ((1 + i) / n) + offX;
+                var y: Float = fy + Math.sin(a2) * d * ((1 + i) / n) + offY;
                 ang = Math.atan2(ly - y, lx - x);
-                var assetsFxTile3: tool.FxTileCache;
-                assetsFxTile3 = Assets.fxTile;
-                var var377: Array<tool.FxTileCache.FxTile>;
-                var377 = cast assetsFxTile3._fxLightning;
+                var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
                 p = this.allocBg(assetsFxTile3._fxLightning[Std.random(assetsFxTile3._fxLightning.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
-                var rcRatio439: Float = 1.0;
-                var var411: Float;
-                var411 = (cast(16777215, UInt)) >>> 16;
-                var var416: Float;
-                var416 = ((cast(c, UInt) >>> 16) - var411) * rcRatio439;
-                var var417: Float;
-                var417 = var411 + var416;
+                var ratio439: Float = 1.0;
+                var var411: Float = (cast(16777215, UInt)) >>> 16;
+                var var416: Float = ((cast(c, UInt) >>> 16) - var411) * ratio439;
+                var var417: Float = var411 + var416;
                 p.r = Std.int((var411 + var416 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
-                var var432: Float;
-                var432 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var440: Float;
-                var440 = var432 + ((cast(c, UInt) >>> 8 & 255) - var432) * rcRatio439;
+                var var432: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var440: Float = var432 + ((cast(c, UInt) >>> 8 & 255) - var432) * ratio439;
                 p.g = Std.int((var440 > 0.0 ? var440 + 0.5 : (var440 < 0.0 ? var440 - 0.5 : 0.0))) / 255.0;
-                var var453: Float;
-                var453 = (cast(16777215, UInt)) & 255;
-                var var458: Float;
-                var458 = ((cast(c, UInt) & 255) - var453) * rcRatio439;
-                var var459: Float;
-                var459 = var453 + var458;
+                var var453: Float = (cast(16777215, UInt)) & 255;
+                var var458: Float = ((cast(c, UInt) & 255) - var453) * ratio439;
+                var var459: Float = var453 + var458;
                 p.b = Std.int((var453 + var458 > 0.0 ? var459 + 0.5 : (var459 < 0.0 ? var459 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(1.0, 0.0, 0.07);
-                var pT: h2d.Tile;
-                pT = p.t;
-                var width2: Int;
-                width2 = pT.width;
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.08 * pT.width);
-                var height2: Int;
-                height2 = pT.height;
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
-                var var492: Float;
-                var492 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
-                var var498: Float;
-                var498 = var492 + (3.0 + Math.random() * 2.0);
-                var pT2: h2d.Tile;
-                pT2 = p.t;
-                p.scaleX = var498 / p.t.width;
+                p.scaleX = (Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (3.0 + Math.random() * 2.0)) / p.t.width;
                 if (hitSomething) {
                     p.scaleY = (1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
                 } else {
@@ -43126,77 +42053,39 @@ class Fx extends Process {
                 }
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.0);
-                var var561: Float;
-                var561 = l * 0.06 + 0.06 * i / n;
-                var pFps3: Int;
-                pFps3 = p.fps;
-                var pFps4: Float;
-                pFps4 = p.fps;
-                var var564: Float;
-                var564 = var561 * pFps4;
-                var var566: Float;
-                var566 = (var561 * pFps4 < 0.0 ? 0.0 : var564);
+                var var561: Float = l * 0.06 + 0.06 * i / n;
+                var var564: Float = var561 * p.fps;
+                var var566: Float = (var564 < 0.0 ? 0.0 : var564);
                 p.visible = !p.killed && var566 <= 0.0;
                 p.delayF = var566;
-                var pA: Float;
-                pA = p.a;
                 p.data2 = p.a;
                 p.onUpdate = this._lightningFlicker;
-                var assetsFxTile2: tool.FxTileCache;
-                assetsFxTile2 = Assets.fxTile;
-                var var573: Array<tool.FxTileCache.FxTile>;
-                var573 = cast assetsFxTile2._fxLineWhite;
+                var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
                 p = this.allocBg(assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
-                var rcoreColorRatio440: Float = 1.0;
-                var var607: Float;
-                var607 = (cast(16777215, UInt)) >>> 16;
-                var var612: Float;
-                var612 = ((cast(coreColor, UInt) >>> 16) - var607) * rcoreColorRatio440;
-                var var613: Float;
-                var613 = var607 + var612;
+                var ratio440: Float = 1.0;
+                var var607: Float = (cast(16777215, UInt)) >>> 16;
+                var var612: Float = ((cast(coreColor, UInt) >>> 16) - var607) * ratio440;
+                var var613: Float = var607 + var612;
                 p.r = Std.int((var607 + var612 > 0.0 ? var613 + 0.5 : (var613 < 0.0 ? var613 - 0.5 : 0.0))) / 255.0;
-                var var628: Float;
-                var628 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var636: Float;
-                var636 = var628 + ((cast(coreColor, UInt) >>> 8 & 255) - var628) * rcoreColorRatio440;
+                var var628: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var636: Float = var628 + ((cast(coreColor, UInt) >>> 8 & 255) - var628) * ratio440;
                 p.g = Std.int((var636 > 0.0 ? var636 + 0.5 : (var636 < 0.0 ? var636 - 0.5 : 0.0))) / 255.0;
-                var var649: Float;
-                var649 = (cast(16777215, UInt)) & 255;
-                var var654: Float;
-                var654 = ((cast(coreColor, UInt) & 255) - var649) * rcoreColorRatio440;
-                var var655: Float;
-                var655 = var649 + var654;
+                var var649: Float = (cast(16777215, UInt)) & 255;
+                var var654: Float = ((cast(coreColor, UInt) & 255) - var649) * ratio440;
+                var var655: Float = var649 + var654;
                 p.b = Std.int((var649 + var654 > 0.0 ? var655 + 0.5 : (var655 < 0.0 ? var655 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(0.2 + 0.8 * (1.0 - i / n), 0.0, 0.07);
-                var pT3: h2d.Tile;
-                pT3 = p.t;
-                var width3: Int;
-                width3 = pT3.width;
+                var pT3: h2d.Tile = p.t;
                 pT3.dx = -Std.int(0.12 * pT3.width);
-                var height3: Int;
-                height3 = pT3.height;
                 pT3.dy = -Std.int(0.5 * pT3.height);
                 p.animXr = 0.12;
                 p.animYr = 0.5;
-                var var698: Float;
-                var698 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
-                var var704: Float;
-                var704 = var698 + (6.0 + Math.random() * 2.0);
-                var pT4: h2d.Tile;
-                pT4 = p.t;
-                p.scaleX = var704 / p.t.width;
+                p.scaleX = (Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (6.0 + Math.random() * 2.0)) / p.t.width;
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.0);
-                var var731: Float;
-                var731 = l * 0.06 + 0.06 * i / n;
-                var pFps5: Int;
-                pFps5 = p.fps;
-                var pFps6: Float;
-                pFps6 = p.fps;
-                var var734: Float;
-                var734 = var731 * pFps6;
-                var var736: Float;
-                var736 = (var731 * pFps6 < 0.0 ? 0.0 : var734);
+                var var731: Float = l * 0.06 + 0.06 * i / n;
+                var var734: Float = var731 * p.fps;
+                var var736: Float = (var734 < 0.0 ? 0.0 : var734);
                 p.visible = !p.killed && var736 <= 0.0;
                 p.delayF = var736;
                 lx = x;
@@ -43221,21 +42110,16 @@ class Fx extends Process {
         var var109: Float = var104 + ((cast(coreColor, UInt) & 255) - var104) * coreColorRatio1;
         p.b = Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.06, 0.1 + Math.random() * 0.1);
-        var var132: Float = Math.random() * 0.5;
-        p.scaleX = p.scaleY = 1.5 + var132;
+        p.scaleX = p.scaleY = 1.5 + Math.random() * 0.5;
         p.rotation = Math.random() * 6.28;
         p.dr = 0.3 + Math.random() * 0.10000000000000003;
         p.set_lifeS(0.1 + Math.random() * 0.1);
         p.scaleMul = 0.94 + Math.random() * 0.020000000000000018;
         for (l in 0...3) {
-            var var154: Float = (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
-            a += var154;
-            var lx: Float;
-            lx = fx;
-            var ly: Float;
-            ly = fy;
-            var var168: Float;
-            var168 = d / 21.6;
+            var aa: Float = a + (l == 0 ? 0.0 : (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1));
+            var lx: Float = fx;
+            var ly: Float = fy;
+            var var168: Float = d / 21.6;
             var n: Int;
             if (var168 > 0.0) {
                 var var172: Int;
@@ -43251,56 +42135,30 @@ class Fx extends Process {
                 }
             }
             for (i in 0...n) {
-                var offX: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.cos(6.28 * i / n) * curveDist : 0.0);
-                var offY: Float = (i != 0 && i != n - 1 ? (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.sin(6.28 * i / n) * curveDist : 0.0);
-                var x: Float;
-                x = fx + Math.cos(a) * d * ((1 + i) / n) + offX;
-                var y: Float;
-                y = fy + Math.sin(a) * d * ((1 + i) / n) + offY;
-                var ang: Float;
-                ang = Math.atan2(ly - y, lx - x);
-                var assetsFxTile2: tool.FxTileCache;
-                assetsFxTile2 = Assets.fxTile;
-                var var247: Array<tool.FxTileCache.FxTile>;
-                var247 = cast assetsFxTile2._fxLightning;
+                var offX: Float = (i == 0 || i == n - 1 ? 0.0 : (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.cos(6.28 * i / n) * curveDist);
+                var offY: Float = (i == 0 || i == n - 1 ? 0.0 : (4.0 + Math.random() * 6.0) * (Std.random(2) * 2 - 1) - Math.sin(6.28 * i / n) * curveDist);
+                var x: Float = fx + Math.cos(aa) * d * ((1 + i) / n) + offX;
+                var y: Float = fy + Math.sin(aa) * d * ((1 + i) / n) + offY;
+                var ang: Float = Math.atan2(ly - y, lx - x);
+                var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
                 p = this.allocBg(assetsFxTile2._fxLightning[Std.random(assetsFxTile2._fxLightning.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
                 var routColorRatio441: Float = 1.0;
-                var var279: Float;
-                var279 = (cast(16777215, UInt)) >>> 16;
-                var var284: Float;
-                var284 = ((cast(outColor, UInt) >>> 16) - var279) * routColorRatio441;
-                var var285: Float;
-                var285 = var279 + var284;
-                p.r = Std.int((var279 + var284 > 0.0 ? var285 + 0.5 : (var285 < 0.0 ? var285 - 0.5 : 0.0))) / 255.0;
-                var var299: Float;
-                var299 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var306: Float;
-                var306 = var299 + ((cast(outColor, UInt) >>> 8 & 255) - var299) * routColorRatio441;
+                var var279: Float = (cast(16777215, UInt)) >>> 16;
+                var var285: Float = var279 + ((cast(outColor, UInt) >>> 16) - var279) * routColorRatio441;
+                p.r = Std.int((var285 > 0.0 ? var285 + 0.5 : (var285 < 0.0 ? var285 - 0.5 : 0.0))) / 255.0;
+                var var299: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var306: Float = var299 + ((cast(outColor, UInt) >>> 8 & 255) - var299) * routColorRatio441;
                 p.g = Std.int((var306 > 0.0 ? var306 + 0.5 : (var306 < 0.0 ? var306 - 0.5 : 0.0))) / 255.0;
-                var var318: Float;
-                var318 = (cast(16777215, UInt)) & 255;
-                var var322: Float;
-                var322 = ((cast(outColor, UInt) & 255) - var318) * routColorRatio441;
-                var var323: Float;
-                var323 = var318 + var322;
-                p.b = Std.int((var318 + var322 > 0.0 ? var323 + 0.5 : (var323 < 0.0 ? var323 - 0.5 : 0.0))) / 255.0;
+                var var318: Float = (cast(16777215, UInt)) & 255;
+                var var323: Float = var318 + ((cast(outColor, UInt) & 255) - var318) * routColorRatio441;
+                p.b = Std.int((var323 > 0.0 ? var323 + 0.5 : (var323 < 0.0 ? var323 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(1.0, 0.0, 0.07);
-                var pT: h2d.Tile;
-                pT = p.t;
-                var width2: Int;
-                width2 = pT.width;
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.08 * pT.width);
-                var height2: Int;
-                height2 = pT.height;
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
-                var var356: Float;
-                var356 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
-                var var362: Float;
-                var362 = var356 + (3.0 + Math.random() * 2.0);
-                var pT2: h2d.Tile;
-                pT2 = p.t;
+                var var362: Float = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (3.0 + Math.random() * 2.0);
                 p.scaleX = var362 / p.t.width;
                 if (hitSomething) {
                     p.scaleY = (1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
@@ -43309,77 +42167,38 @@ class Fx extends Process {
                 }
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.0);
-                var var425: Float;
-                var425 = l * 0.06 + 0.06 * i / n;
-                var pFps: Int;
-                pFps = p.fps;
-                var pFps2: Float;
-                pFps2 = p.fps;
-                var var428: Float;
-                var428 = var425 * pFps2;
-                var var430: Float;
-                var430 = (var425 * pFps2 < 0.0 ? 0.0 : var428);
+                var var425: Float = l * 0.06 + 0.06 * i / n;
+                var var428: Float = var425 * p.fps;
+                var var430: Float = (var428 < 0.0 ? 0.0 : var428);
                 p.visible = !p.killed && var430 <= 0.0;
                 p.delayF = var430;
-                var pA: Float;
-                pA = p.a;
                 p.data2 = p.a;
                 p.onUpdate = this._lightningFlicker;
-                var assetsFxTile3: tool.FxTileCache;
-                assetsFxTile3 = Assets.fxTile;
-                var var436: Array<tool.FxTileCache.FxTile>;
-                var436 = cast assetsFxTile3._fxLineWhite;
+                var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
                 p = this.allocBg(assetsFxTile3._fxLineWhite[Std.random(assetsFxTile3._fxLineWhite.length)], x + Math.random() * (Std.random(2) * 2 - 1), y + Math.random() * (Std.random(2) * 2 - 1));
                 var rcoreColorRatio442: Float = 1.0;
-                var var470: Float;
-                var470 = (cast(16777215, UInt)) >>> 16;
-                var var475: Float;
-                var475 = ((cast(coreColor, UInt) >>> 16) - var470) * rcoreColorRatio442;
-                var var476: Float;
-                var476 = var470 + var475;
-                p.r = Std.int((var470 + var475 > 0.0 ? var476 + 0.5 : (var476 < 0.0 ? var476 - 0.5 : 0.0))) / 255.0;
-                var var491: Float;
-                var491 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var499: Float;
-                var499 = var491 + ((cast(coreColor, UInt) >>> 8 & 255) - var491) * rcoreColorRatio442;
+                var var470: Float = (cast(16777215, UInt)) >>> 16;
+                var var476: Float = var470 + ((cast(coreColor, UInt) >>> 16) - var470) * rcoreColorRatio442;
+                p.r = Std.int((var476 > 0.0 ? var476 + 0.5 : (var476 < 0.0 ? var476 - 0.5 : 0.0))) / 255.0;
+                var var491: Float = (cast(16777215, UInt)) >>> 8 & 255;
+                var var499: Float = var491 + ((cast(coreColor, UInt) >>> 8 & 255) - var491) * rcoreColorRatio442;
                 p.g = Std.int((var499 > 0.0 ? var499 + 0.5 : (var499 < 0.0 ? var499 - 0.5 : 0.0))) / 255.0;
-                var var512: Float;
-                var512 = (cast(16777215, UInt)) & 255;
-                var var517: Float;
-                var517 = ((cast(coreColor, UInt) & 255) - var512) * rcoreColorRatio442;
-                var var518: Float;
-                var518 = var512 + var517;
-                p.b = Std.int((var512 + var517 > 0.0 ? var518 + 0.5 : (var518 < 0.0 ? var518 - 0.5 : 0.0))) / 255.0;
+                var var512: Float = (cast(16777215, UInt)) & 255;
+                var var518: Float = var512 + ((cast(coreColor, UInt) & 255) - var512) * rcoreColorRatio442;
+                p.b = Std.int((var518 > 0.0 ? var518 + 0.5 : (var518 < 0.0 ? var518 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(0.2 + 0.8 * (1.0 - i / n), 0.0, 0.07);
-                var pT3: h2d.Tile;
-                pT3 = p.t;
-                var width3: Int;
-                width3 = pT3.width;
+                var pT3: h2d.Tile = p.t;
                 pT3.dx = -Std.int(0.12 * pT3.width);
-                var height3: Int;
-                height3 = pT3.height;
                 pT3.dy = -Std.int(0.5 * pT3.height);
                 p.animXr = 0.12;
                 p.animYr = 0.5;
-                var var561: Float;
-                var561 = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly));
-                var var567: Float;
-                var567 = var561 + (6.0 + Math.random() * 2.0);
-                var pT4: h2d.Tile;
-                pT4 = p.t;
+                var var567: Float = Math.sqrt((x - lx) * (x - lx) + (y - ly) * (y - ly)) + (6.0 + Math.random() * 2.0);
                 p.scaleX = var567 / p.t.width;
                 p.rotation = ang + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 p.set_lifeS(0.0);
-                var var594: Float;
-                var594 = l * 0.06 + 0.06 * i / n;
-                var pFps3: Int;
-                pFps3 = p.fps;
-                var pFps4: Float;
-                pFps4 = p.fps;
-                var var597: Float;
-                var597 = var594 * pFps4;
-                var var599: Float;
-                var599 = (var594 * pFps4 < 0.0 ? 0.0 : var597);
+                var var594: Float = l * 0.06 + 0.06 * i / n;
+                var var597: Float = var594 * p.fps;
+                var var599: Float = (var597 < 0.0 ? 0.0 : var597);
                 p.visible = !p.killed && var599 <= 0.0;
                 p.delayF = var599;
                 lx = x;
@@ -44800,77 +43619,49 @@ class Fx extends Process {
     }
 
     public function _drip(dp: HParticle): Void {
-        var c: Int = Std.int(dp.data1);
-        var levelMap: LevelMap = this.level.map;
-        var var10: Int = Std.int((dp.x + dp.dx * this.tmod) / 24.0);
-        var var53: Int = Std.int((dp.y + dp.dy * this.tmod + (cast -1)) / 24.0);
-        if (!(levelMap.hasColl(var10, var53))) {
-            if (dp.data0 > 0.0) {
-                var dpScaleY: Float;
-                dpScaleY = dp.scaleY;
-                var var71: Float;
-                var71 = (0.5 - dp.scaleY) * 0.06;
-                dp.scaleY = dpScaleY + var71 * this.tmod;
-                dp.data0 -= this.tmod;
-                if (dp.data0 <= 0.0) {
-                    dp.y += 3.0;
-                    var dpT: h2d.Tile;
-                    dpT = dp.t;
-                    dpT.dx = -Std.int(0.5 * dpT.width);
-                    dpT.dy = -Std.int(0.9 * dpT.height);
-                    dp.animXr = 0.5;
-                    dp.animYr = 0.9;
-                    dp.gy = 0.5 + Math.random() * 0.35;
-                }
-            } else {
-                var dpScaleY2: Float;
-                dpScaleY2 = dp.scaleY;
-                var var107: Float;
-                var107 = (1.5 - dp.scaleY) * 0.08;
-                dp.scaleY = dpScaleY2 + var107 * this.tmod;
-            }
-        } else {
-            var n: Int = 4 + Std.random(5);
-            for (i in 0...n) {
-                var assetsFxTile: tool.FxTileCache;
-                assetsFxTile = Assets.fxTile;
-                var var26: Array<tool.FxTileCache.FxTile>;
-                var26 = cast assetsFxTile._fxPixelWhite;
-                var p: HParticle;
-                p = this.allocBgNormal(assetsFxTile._fxPixelWhite[Std.random(assetsFxTile._fxPixelWhite.length)], dp.x, dp.y + 3.0);
-                p.a = 0.3 + Math.random() * 0.7;
-                var var144: Float;
-                var144 = -0.5 - 2.14 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-                var var148: Float;
-                var148 = 1.0 + Math.random() * 2.0;
-                p.moveAng(var144, var148);
-                var rcRatio457: Float = 1.0;
-                var var157: Float;
-                var157 = (cast(16777215, UInt)) >>> 16;
-                var var162: Float;
-                var162 = ((cast(c, UInt) >>> 16) - var157) * rcRatio457;
-                var var163: Float;
-                var163 = var157 + var162;
-                p.r = Std.int((var157 + var162 > 0.0 ? var163 + 0.5 : (var163 < 0.0 ? var163 - 0.5 : 0.0))) / 255.0;
-                var var177: Float;
-                var177 = (cast(16777215, UInt)) >>> 8 & 255;
-                var var184: Float;
-                var184 = var177 + ((cast(c, UInt) >>> 8 & 255) - var177) * rcRatio457;
-                p.g = Std.int((var184 > 0.0 ? var184 + 0.5 : (var184 < 0.0 ? var184 - 0.5 : 0.0))) / 255.0;
-                var var196: Float;
-                var196 = (cast(16777215, UInt)) & 255;
-                var var200: Float;
-                var200 = ((cast(c, UInt) & 255) - var196) * rcRatio457;
-                var var201: Float;
-                var201 = var196 + var200;
-                p.b = Std.int((var196 + var200 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
-                p.gy = 0.1 + Math.random() * 0.1;
-                p.frictX = p.frictY = 0.9;
-                p.set_lifeS(0.1 + Math.random() * 0.15);
-            }
-            dp.kill();
-        }
-    }
+	var c:Int = cast(dp.data1, Int);
+	if (!this.level.map.hasColl(Std.int((dp.x + dp.dx * this.tmod) / 24.0), Std.int((dp.y + dp.dy * this.tmod + (cast -1)) / 24.0))) {
+		if (dp.data0 > 0.0) {
+			dp.scaleY += (0.5 - dp.scaleY) * 0.06 * this.tmod;
+			dp.data0 -= this.tmod;
+			if (dp.data0 <= 0.0) {
+				dp.y += 3.0;
+				var dpT:h2d.Tile = dp.t;
+				dpT.dx = -Std.int(0.5 * dpT.width);
+				dpT.dy = -Std.int(0.9 * dpT.height);
+				dp.animXr = 0.5;
+				dp.animYr = 0.9;
+				dp.gy = 0.5 + Math.random() * 0.35;
+			}
+		} else {
+			dp.scaleY += (1.5 - dp.scaleY) * 0.08 * this.tmod;
+		}
+	} else {
+		var n:Int = 4 + Std.random(5);
+		for (i in 0...n) {
+			var assetsFxTile:tool.FxTileCache = Assets.fxTile;
+			var p:HParticle = this.allocBgNormal(assetsFxTile._fxPixelWhite[Std.random(assetsFxTile._fxPixelWhite.length)], dp.x, dp.y + 3.0);
+			p.a = 0.3 + Math.random() * 0.7;
+			p.moveAng(-0.5 - 2.14 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1), 1.0 + Math.random() * 2.0);
+			var rcRatio457:Float = 1.0;
+			var var157:Float = (cast(16777215, UInt)) >>> 16;
+			var var162:Float = ((cast(c, UInt) >>> 16) - var157) * rcRatio457;
+			var var163:Float = var157 + var162;
+			p.r = Std.int((var157 + var162 > 0.0 ? var163 + 0.5 : (var163 < 0.0 ? var163 - 0.5 : 0.0))) / 255.0;
+			var var177:Float = (cast(16777215, UInt)) >>> 8 & 255;
+			var var184:Float = var177 + ((cast(c, UInt) >>> 8 & 255) - var177) * rcRatio457;
+			p.g = Std.int((var184 > 0.0 ? var184 + 0.5 : (var184 < 0.0 ? var184 - 0.5 : 0.0))) / 255.0;
+			var var196:Float = (cast(16777215, UInt)) & 255;
+			var var200:Float = ((cast(c, UInt) & 255) - var196) * rcRatio457;
+			var var201:Float = var196 + var200;
+			p.b = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0))) / 255.0;
+			p.gy = 0.1 + Math.random() * 0.1;
+			p.frictX = p.frictY = 0.9;
+			p.set_lifeS(0.1 + Math.random() * 0.15);
+		}
+		dp.kill();
+	}
+}
 
     public function drips(x: Float, y: Float, n: Int, c: Int, fallImmediatly: Null<Bool> = false, wid: Null<Float> = 16.0): Void {
         for (i in 0...n) {
@@ -44936,60 +43727,39 @@ class Fx extends Process {
         var var14: Array<tool.FxTileCache.FxTile>;
         var p: HParticle;
         var pT: h2d.Tile;
-        var width2: Int;
-        var height2: Int;
-        var var69: Float;
-        var var73: Float;
-        var var74: Float;
-        var var88: Float;
-        var var95: Float;
-        var var107: Float;
-        var var111: Float;
-        var var112: Float;
-        var var135: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var144: Float;
-        var var146: Float;
         for (i in 0...n) {
             assetsFxTile = Assets.fxTile;
             var14 = cast assetsFxTile._fxDrip;
             p = this.allocBgNormal(assetsFxTile._fxDrip[Std.random(assetsFxTile._fxDrip.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y);
             pT = p.t;
-            width2 = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
-            height2 = pT.height;
             pT.dy = -Std.int(0.1 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.1;
             p.setFadeS(0.4 + Math.random() * 0.4, 0.15, 0.0);
-            var rcRatio459: Float = 1.0;
-            var69 = (cast(16777215, UInt)) >>> 16;
-            var73 = ((cast(c, UInt) >>> 16) - var69) * rcRatio459;
-            var74 = var69 + var73;
+            var var19: Float = 1.0;
+            var var69: Float = (cast(16777215, UInt) >>> 16);
+            var var73: Float = ((cast(c, UInt) >>> 16) - var69) * var19;
+            var var74: Float = var69 + var73;
             p.r = Std.int((var69 + var73 > 0.0 ? var74 + 0.5 : (var74 < 0.0 ? var74 - 0.5 : 0.0))) / 255.0;
-            var88 = (cast(16777215, UInt)) >>> 8 & 255;
-            var95 = var88 + ((cast(c, UInt) >>> 8 & 255) - var88) * rcRatio459;
+            var var88: Float = (cast(16777215, UInt) >>> 8 & 255);
+            var var95: Float = var88 + ((cast(c, UInt) >>> 8 & 255) - var88) * var19;
             p.g = Std.int((var95 > 0.0 ? var95 + 0.5 : (var95 < 0.0 ? var95 - 0.5 : 0.0))) / 255.0;
-            var107 = (cast(16777215, UInt)) & 255;
-            var111 = ((cast(c, UInt) & 255) - var107) * rcRatio459;
-            var112 = var107 + var111;
+            var var107: Float = (cast(16777215, UInt) & 255);
+            var var111: Float = ((cast(c, UInt) & 255) - var107) * var19;
+            var var112: Float = var107 + var111;
             p.b = Std.int((var107 + var111 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
             p.scaleY = Math.random() * 0.25;
             p.frictX = p.frictY = 0.92;
             p.set_lifeS(5.0);
             p.data0 = this.secToFrames(0.7 + Math.random() * 2.3);
-            p.data1 = c;
+            p.data1 = cast(c, UInt);
             p.onUpdate = this._drip;
-            if (i == 0) {
-                var135 = 0.0;
-            } else {
-                var135 = i * 0.04 + Math.random() * 0.05;
-            }
-            pFps = p.fps;
-            pFps2 = p.fps;
-            var144 = var135 * pFps2;
-            var146 = (var135 * pFps2 < 0.0 ? 0.0 : var144);
+            var var135: Float = i == 0 ? 0.0 : i * 0.04 + Math.random() * 0.05;
+            var pFps: Int = p.fps;
+            var pFps2: Float = p.fps;
+            var var144: Float = var135 * pFps2;
+            var var146: Float = (var135 * pFps2 < 0.0 ? 0.0 : var144);
             p.visible = !p.killed && var146 <= 0.0;
             p.delayF = var146;
         }
@@ -45416,9 +44186,8 @@ class Fx extends Process {
     }
 
     public function itemAltarPicked(x: Float, y: Float, i: tool.InventItem, c: Int): Void {
-        var t: h2d.Tile = cast null;
-        var iKind: tool.InventItemKind = i.kind;
-        switch (iKind) {
+        var t: h2d.Tile;
+        switch (i.kind) {
             case Weapon(enumParam438):
                 t = Assets.getItem(enumParam438);
             case Active(enumParam439):
@@ -45470,10 +44239,7 @@ class Fx extends Process {
             var a: Float = Math.random() * 6.28;
             var d: Float = 12.0 * (0.3 + Math.random() * 0.7);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-            var var95: tool.FxTileCache.FxTile = assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)];
-            var var98: Float = Math.cos(a);
-            var var101: Float = Math.sin(a);
-            p = this.allocBg(var95, x + var98 * d, y + var101 * d);
+            p = this.allocBg(assetsFxTile2._fxDotWhite[Std.random(assetsFxTile2._fxDotWhite.length)], x + Math.cos(a) * d, y + Math.sin(a) * d);
             var r16757504Ratio465: Float = 1.0;
             var var111: Float = (cast(16777215, UInt)) >>> 16;
             var var116: Float = ((cast(16757504, UInt) >>> 16) - var111) * r16757504Ratio465;
@@ -45486,13 +44252,11 @@ class Fx extends Process {
             var var156: Float = ((cast(16757504, UInt) & 255) - var151) * r16757504Ratio465;
             var var157: Float = var151 + var156;
             p.b = Std.int((var151 + var156 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0))) / 255.0;
-            var var169: Int = 1 + Std.random(2);
-            p.scaleX = p.scaleY = var169;
+            p.scaleX = p.scaleY = 1 + Std.random(2);
             p.dx = Math.random() * 2.0 * (Std.random(2) * 2 - 1);
             p.dy = -(Math.random() * 3.0);
             p.gy = -(Math.random() * 0.02);
-            var var193: Float = Math.random() * 0.12;
-            p.frictX = p.frictY = 0.8 + var193;
+            p.frictX = p.frictY = 0.8 + Math.random() * 0.12;
             p.alphaFlicker = 0.3;
             p.set_lifeS(0.5 + Math.random() * 0.5);
         }
@@ -45536,17 +44300,13 @@ class Fx extends Process {
             p.b = Std.int((var380 + var385 > 0.0 ? var386 + 0.5 : (var386 < 0.0 ? var386 - 0.5 : 0.0))) / 255.0;
             p.dx = Math.random() * 0.07 * (Std.random(2) * 2 - 1);
             p.gy = 0.04 + Math.random() * 0.07999999999999999;
-            var var415: Float = Math.random() * 0.12;
-            p.frictX = p.frictY = 0.8 + var415;
+            p.frictX = p.frictY = 0.8 + Math.random() * 0.12;
             p.alphaFlicker = 0.5;
             p.set_lifeS(2.5 + Math.random() * 3.5);
             var var426: Float = Math.random() * 1.6;
-            var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var var429: Float = var426 * pFps2;
-            var var431: Float = (var426 * pFps2 < 0.0 ? 0.0 : var429);
-            p.visible = !p.killed && var431 <= 0.0;
-            p.delayF = var431;
+            var delayF: Float = (var426 * p.fps < 0.0 ? 0.0 : var426 * p.fps);
+            p.visible = !p.killed && delayF <= 0.0;
+            p.delayF = delayF;
             p.onUpdate = this._physicsHard;
         }
     }
@@ -49654,59 +48414,34 @@ class Fx extends Process {
         var n: Int = Std.int((var52 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0)));
         var p: HParticle;
         for (i in 0...n) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var23: Array<Dynamic>;
-            var23 = assetsFxTile._fxTornado;
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.allocMid(assetsFxTile._fxTornado[Std.random(assetsFxTile._fxTornado.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y - 15.0 - i * segHei + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
-            var var89: Float;
-            var89 = i / (n - 1);
-            var var92: Float;
-            var92 = (c0 >>> 16 : UInt);
-            var var98: Float;
-            var98 = var92 + (((c1 >>> 16 : UInt)) - var92) * var89;
-            var var103: Float;
-            var103 = (c0 >>> 8 & 255 : UInt);
-            var var33: Float;
-            var33 = var103 + (((c1 >>> 8 & 255 : UInt)) - var103) * var89;
-            var var112: Float;
-            var112 = (c0 & 255 : UInt);
-            var var35: Float;
-            var35 = var112 + (((c1 & 255 : UInt)) - var112) * var89;
-            var var138: Int;
-            var138 = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) << 16 | Std.int((var33 > 0.0 ? var33 + 0.5 : (var33 < 0.0 ? var33 - 0.5 : 0.0))) << 8 | Std.int((var35 > 0.0 ? var35 + 0.5 : (var35 < 0.0 ? var35 - 0.5 : 0.0)));
+            var var89: Float = i / (n - 1);
+            var var92: Float = (c0 >>> 16 : UInt);
+            var var98: Float = var92 + (((c1 >>> 16 : UInt)) - var92) * var89;
+            var var103: Float = (c0 >>> 8 & 255 : UInt);
+            var var33: Float = var103 + (((c1 >>> 8 & 255 : UInt)) - var103) * var89;
+            var var112: Float = (c0 & 255 : UInt);
+            var var35: Float = var112 + (((c1 & 255 : UInt)) - var112) * var89;
+            var var138: Int = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) << 16 | Std.int((var33 > 0.0 ? var33 + 0.5 : (var33 < 0.0 ? var33 - 0.5 : 0.0))) << 8 | Std.int((var35 > 0.0 ? var35 + 0.5 : (var35 < 0.0 ? var35 - 0.5 : 0.0)));
             var rvar138Ratio9085: Float = 1.0;
-            var var143: Float;
-            var143 = (cast(16777215, UInt)) >>> 16;
-            var var40: Float;
-            var40 = (cast(var138, UInt)) >>> 16;
-            var var39: Float;
-            var39 = var143 + (var40 - var143) * rvar138Ratio9085;
-            p.r = Std.int((var143 + (var40 - var143) * rvar138Ratio9085 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) / 255.0;
-            var var161: Float;
-            var161 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var42: Float;
-            var42 = (cast(var138, UInt)) >>> 8 & 255;
-            var var168: Float;
-            var168 = var161 + (var42 - var161) * rvar138Ratio9085;
-            p.g = Std.int((var161 + (var42 - var161) * rvar138Ratio9085 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0))) / 255.0;
-            var var180: Float;
-            var180 = (cast(16777215, UInt)) & 255;
-            var var44: Float;
-            var44 = (cast(var138, UInt)) & 255;
-            var var185: Float;
-            var185 = var180 + (var44 - var180) * rvar138Ratio9085;
-            p.b = Std.int((var180 + (var44 - var180) * rvar138Ratio9085 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
+            var var143: Float = (cast(16777215, UInt)) >>> 16;
+            var var40: Float = (cast(var138, UInt)) >>> 16;
+            var var39: Float = var143 + (var40 - var143) * rvar138Ratio9085;
+            p.r = Std.int((var39 > 0.0 ? var39 + 0.5 : (var39 < 0.0 ? var39 - 0.5 : 0.0))) / 255.0;
+            var var161: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var42: Float = (cast(var138, UInt)) >>> 8 & 255;
+            var var168: Float = var161 + (var42 - var161) * rvar138Ratio9085;
+            p.g = Std.int((var168 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0))) / 255.0;
+            var var180: Float = (cast(16777215, UInt)) & 255;
+            var var44: Float = (cast(var138, UInt)) & 255;
+            var var185: Float = var180 + (var44 - var180) * rvar138Ratio9085;
+            p.b = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0))) / 255.0;
             p.setFadeS((0.4 + Math.random() * 0.25) * (0.6 + 0.4 * (1.0 - i / (n - 1))), 0.1 + Math.random() * 0.1, 0.1 + Math.random() * 0.1);
             p.scaleX = (0.2 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1)) * widScale;
             p.scaleY = 0.2 + Math.random() * 0.8;
-            var pT: h2d.Tile;
-            pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
+            var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.3 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.3;
             p.animYr = 0.5;
@@ -49714,69 +48449,41 @@ class Fx extends Process {
             p.dy = -Math.random();
             p.dr = Math.random() * 0.03;
             p.rotation = -(0.15 + Math.random() * 0.05000000000000002);
-            var var285: Float;
-            var285 = Math.random() * 0.030000000000000027;
+            var var285: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + var285;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
             p.set_lifeS(0.1 + Math.random() * 0.1);
         }
         n = 0;
         for (i in 0...n) {
-            var assetsFxTile2: tool.FxTileCache;
-            assetsFxTile2 = Assets.fxTile;
-            var var304: Array<Dynamic>;
-            var304 = assetsFxTile2._fxTornadoSharp;
+            var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.allocTop(assetsFxTile2._fxTornadoSharp[Std.random(assetsFxTile2._fxTornadoSharp.length)], x + Math.random() * (wid * 0.3), y - hei * (0.2 + Math.random() * 0.6000000000000001));
-            var random2: Float;
-            random2 = Math.random();
-            var var327: Float;
-            var327 = (c0 >>> 16 : UInt);
-            var var333: Float;
-            var333 = var327 + (((c1 >>> 16 : UInt)) - var327) * random2;
-            var var338: Float;
-            var338 = (c0 >>> 8 & 255 : UInt);
-            var var346: Float;
-            var346 = var338 + (((c1 >>> 8 & 255 : UInt)) - var338) * random2;
-            var var349: Float;
-            var349 = (c0 & 255 : UInt);
-            var var355: Float;
-            var355 = var349 + (((c1 & 255 : UInt)) - var349) * random2;
-            var var378: Int;
-            var378 = Std.int((var333 > 0.0 ? var333 + 0.5 : (var333 < 0.0 ? var333 - 0.5 : 0.0))) << 16 | Std.int((var346 > 0.0 ? var346 + 0.5 : (var346 < 0.0 ? var346 - 0.5 : 0.0))) << 8 | Std.int((var355 > 0.0 ? var355 + 0.5 : (var355 < 0.0 ? var355 - 0.5 : 0.0)));
+            var random2: Float = Math.random();
+            var var327: Float = (c0 >>> 16 : UInt);
+            var var333: Float = var327 + (((c1 >>> 16 : UInt)) - var327) * random2;
+            var var338: Float = (c0 >>> 8 & 255 : UInt);
+            var var346: Float = var338 + (((c1 >>> 8 & 255 : UInt)) - var338) * random2;
+            var var349: Float = (c0 & 255 : UInt);
+            var var355: Float = var349 + (((c1 & 255 : UInt)) - var349) * random2;
+            var var378: Int = Std.int((var333 > 0.0 ? var333 + 0.5 : (var333 < 0.0 ? var333 - 0.5 : 0.0))) << 16 | Std.int((var346 > 0.0 ? var346 + 0.5 : (var346 < 0.0 ? var346 - 0.5 : 0.0))) << 8 | Std.int((var355 > 0.0 ? var355 + 0.5 : (var355 < 0.0 ? var355 - 0.5 : 0.0)));
             var rvar378Ratio9086: Float = 1.0;
-            var var383: Float;
-            var383 = (cast(16777215, UInt)) >>> 16;
-            var var386: Float;
-            var386 = (cast(var378, UInt)) >>> 16;
-            var var389: Float;
-            var389 = var383 + (var386 - var383) * rvar378Ratio9086;
-            p.r = Std.int((var383 + (var386 - var383) * rvar378Ratio9086 > 0.0 ? var389 + 0.5 : (var389 < 0.0 ? var389 - 0.5 : 0.0))) / 255.0;
-            var var404: Float;
-            var404 = (cast(16777215, UInt)) >>> 8 & 255;
-            var var409: Float;
-            var409 = (cast(var378, UInt)) >>> 8 & 255;
-            var var412: Float;
-            var412 = var404 + (var409 - var404) * rvar378Ratio9086;
-            p.g = Std.int((var404 + (var409 - var404) * rvar378Ratio9086 > 0.0 ? var412 + 0.5 : (var412 < 0.0 ? var412 - 0.5 : 0.0))) / 255.0;
-            var var425: Float;
-            var425 = (cast(16777215, UInt)) & 255;
-            var var428: Float;
-            var428 = (cast(var378, UInt)) & 255;
-            var var431: Float;
-            var431 = var425 + (var428 - var425) * rvar378Ratio9086;
-            p.b = Std.int((var425 + (var428 - var425) * rvar378Ratio9086 > 0.0 ? var431 + 0.5 : (var431 < 0.0 ? var431 - 0.5 : 0.0))) / 255.0;
+            var var383: Float = (cast(16777215, UInt)) >>> 16;
+            var var386: Float = (cast(var378, UInt)) >>> 16;
+            var var389: Float = var383 + (var386 - var383) * rvar378Ratio9086;
+            p.r = Std.int((var389 > 0.0 ? var389 + 0.5 : (var389 < 0.0 ? var389 - 0.5 : 0.0))) / 255.0;
+            var var404: Float = (cast(16777215, UInt)) >>> 8 & 255;
+            var var409: Float = (cast(var378, UInt)) >>> 8 & 255;
+            var var412: Float = var404 + (var409 - var404) * rvar378Ratio9086;
+            p.g = Std.int((var412 > 0.0 ? var412 + 0.5 : (var412 < 0.0 ? var412 - 0.5 : 0.0))) / 255.0;
+            var var425: Float = (cast(16777215, UInt)) & 255;
+            var var428: Float = (cast(var378, UInt)) & 255;
+            var var431: Float = var425 + (var428 - var425) * rvar378Ratio9086;
+            p.b = Std.int((var431 > 0.0 ? var431 + 0.5 : (var431 < 0.0 ? var431 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.4 + Math.random() * 0.4, 0.03 + Math.random() * 0.07, 0.1);
             p.scaleX = 0.7 * (0.2 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1)) * widScale;
-            var pScaleX: Float;
-            pScaleX = p.scaleX;
             p.scaleY = p.scaleX * (0.5 + Math.random() * 0.5);
-            var pT2: h2d.Tile;
-            pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
+            var pT2: h2d.Tile = p.t;
             pT2.dx = -Std.int(0.3 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.5 * pT2.height);
             p.animXr = 0.3;
             p.animYr = 0.5;
@@ -49784,8 +48491,7 @@ class Fx extends Process {
             p.dy = -Math.random();
             p.dr = 0.02 + Math.random() * 0.009999999999999998;
             p.rotation = -(0.15 + Math.random() * 0.05000000000000002);
-            var var519: Float;
-            var519 = Math.random() * 0.030000000000000027;
+            var var519: Float = Math.random() * 0.030000000000000027;
             p.frictX = p.frictY = 0.9 + var519;
             p.scaleXMul = 0.93 + Math.random() * 0.029999999999999916;
             p.set_lifeS(0.03 + Math.random() * 0.07);
@@ -49799,25 +48505,25 @@ class Fx extends Process {
             p.setFadeS(0.4 + Math.random() * 0.29999999999999993, 0.1, 0.2 + Math.random() * 0.2);
             var var569: Float = Math.random() * 0.2;
             var var572: Float = ((c0 >>> 16 : UInt));
-            var var579: Float = var572 + ((0 >>> 16) - var572) * var569;
+            var var579: Float = var572 + ((0 >>> 16 : UInt) - var572) * var569;
             var var584: Float = ((c0 >>> 8 & 255 : UInt));
-            var var593: Float = var584 + ((0 >>> 8 & 255) - var584) * var569;
+            var var593: Float = var584 + ((0 >>> 8 & 255 : UInt) - var584) * var569;
             var var596: Float = (c0 & 255 : UInt);
-            var var603: Float = var596 + ((0 & 255) - var596) * var569;
+            var var603: Float = var596 + ((0 & 255 : UInt) - var596) * var569;
             var var626: Int = Std.int((var579 > 0.0 ? var579 + 0.5 : (var579 < 0.0 ? var579 - 0.5 : 0.0))) << 16 | Std.int((var593 > 0.0 ? var593 + 0.5 : (var593 < 0.0 ? var593 - 0.5 : 0.0))) << 8 | Std.int((var603 > 0.0 ? var603 + 0.5 : (var603 < 0.0 ? var603 - 0.5 : 0.0)));
             var rvar626Ratio9087: Float = 1.0;
             var var631: Float = (cast(16777215, UInt)) >>> 16;
             var var634: Float = (cast(var626, UInt)) >>> 16;
             var var637: Float = var631 + (var634 - var631) * rvar626Ratio9087;
-            p.r = Std.int((var631 + (var634 - var631) * rvar626Ratio9087 > 0.0 ? var637 + 0.5 : (var637 < 0.0 ? var637 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var637 > 0.0 ? var637 + 0.5 : (var637 < 0.0 ? var637 - 0.5 : 0.0))) / 255.0;
             var var652: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var657: Float = (cast(var626, UInt)) >>> 8 & 255;
             var var660: Float = var652 + (var657 - var652) * rvar626Ratio9087;
-            p.g = Std.int((var652 + (var657 - var652) * rvar626Ratio9087 > 0.0 ? var660 + 0.5 : (var660 < 0.0 ? var660 - 0.5 : 0.0))) / 255.0;
+            p.g = Std.int((var660 > 0.0 ? var660 + 0.5 : (var660 < 0.0 ? var660 - 0.5 : 0.0))) / 255.0;
             var var673: Float = (cast(16777215, UInt)) & 255;
             var var676: Float = (cast(var626, UInt)) & 255;
             var var679: Float = var673 + (var676 - var673) * rvar626Ratio9087;
-            p.b = Std.int((var673 + (var676 - var673) * rvar626Ratio9087 > 0.0 ? var679 + 0.5 : (var679 < 0.0 ? var679 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var679 > 0.0 ? var679 + 0.5 : (var679 < 0.0 ? var679 - 0.5 : 0.0))) / 255.0;
             var var692: Float = Math.random() * 0.8;
             p.scaleX = p.scaleY = 0.2 + var692;
             p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
@@ -49841,10 +48547,8 @@ class Fx extends Process {
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.2);
             var var809: Float = Math.random() * 0.1;
-            var pFps: Int = p.fps;
-            var pFps2: Float = p.fps;
-            var var812: Float = var809 * pFps2;
-            var var814: Float = (var809 * pFps2 < 0.0 ? 0.0 : var812);
+            var var812: Float = var809 * p.fps;
+            var var814: Float = (var812 < 0.0 ? 0.0 : var812);
             p.visible = !p.killed && var814 <= 0.0;
             p.delayF = var814;
             p.dx = dx;
@@ -49860,8 +48564,6 @@ class Fx extends Process {
         for (i in 0...n) {
             var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
-            var var22: Array<Dynamic>;
-            var22 = assetsFxTile._fxTornado;
             p = this.allocMid(assetsFxTile._fxTornado[Std.random(assetsFxTile._fxTornado.length)], (ck.cx + ck.xr) * 24.0 + Math.random() * 5.0 * (Std.random(2) * 2 - 1), (ck.cy + ck.yr) * 24.0 - 15.0 - i * segHei + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
             var var100: Float;
             var100 = i / (n - 1);
@@ -49906,11 +48608,7 @@ class Fx extends Process {
             p.scaleY = 0.2 + Math.random() * 0.8;
             var pT: h2d.Tile;
             pT = p.t;
-            var width2: Int;
-            width2 = pT.width;
             pT.dx = -Std.int(0.3 * pT.width);
-            var height2: Int;
-            height2 = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.3;
             p.animYr = 0.5;
@@ -49928,8 +48626,6 @@ class Fx extends Process {
         for (i in 0...n) {
             var assetsFxTile2: tool.FxTileCache;
             assetsFxTile2 = Assets.fxTile;
-            var var315: Array<Dynamic>;
-            var315 = assetsFxTile2._fxTornadoSharp;
             p = this.allocTop(assetsFxTile2._fxTornadoSharp[Std.random(assetsFxTile2._fxTornadoSharp.length)], (ck.cx + ck.xr) * 24.0 + Math.random() * (wid * 0.3), (ck.cy + ck.yr) * 24.0 - hei * (0.2 + Math.random() * 0.6000000000000001));
             var random2: Float;
             random2 = Math.random();
@@ -49971,16 +48667,10 @@ class Fx extends Process {
             p.b = Std.int((var448 + (var451 - var448) * rvar401Ratio9089 > 0.0 ? var454 + 0.5 : (var454 < 0.0 ? var454 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.4 + Math.random() * 0.19999999999999996, 0.03 + Math.random() * 0.07, 0.1);
             p.scaleX = 0.7 * (0.5 + 0.5 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1)) * widScale;
-            var pScaleX: Float;
-            pScaleX = p.scaleX;
             p.scaleY = p.scaleX * (0.5 + Math.random() * 0.5);
             var pT2: h2d.Tile;
             pT2 = p.t;
-            var width3: Int;
-            width3 = pT2.width;
             pT2.dx = -Std.int(0.3 * pT2.width);
-            var height3: Int;
-            height3 = pT2.height;
             pT2.dy = -Std.int(0.5 * pT2.height);
             p.animXr = 0.3;
             p.animYr = 0.5;
@@ -50889,14 +49579,11 @@ class Fx extends Process {
     public function breakWoodGround(cx: Int, cy: Int, cwid: Int, chei: Int): Void {
         var centerX: Float = (cx + cwid * 0.5) * 24.0;
         var centerY: Int = (cy - 2) * 24;
-        var var11: Int = cx + cwid;
         var x: Float;
         var y: Float;
         var p: HParticle;
-        for (cx1 in cx...var11) {
-            var var14: Int;
-            var14 = cy + chei;
-            for (cy2 in cy...var14) {
+        for (cx1 in cx...cx + cwid) {
+            for (cy2 in cy...cy + chei) {
                 x = (cx1 + 0.5) * 24.0;
                 y = (cy2 + 0.5) * 24.0;
                 var assetsFxTile: tool.FxTileCache;
@@ -50921,8 +49608,7 @@ class Fx extends Process {
                 p.set_lifeS(0.2 + Math.random() * 0.2);
             }
         }
-        var var149: Int = cx + cwid;
-        for (cx1 in cx...var149) {
+        for (cx1 in cx...cx + cwid) {
             x = (cx1 + 0.5) * 24.0;
             y = (cy + 0.5) * 24.0;
             var i: Int;
@@ -50970,13 +49656,7 @@ class Fx extends Process {
                 i++;
                 var assetsFxTile4: tool.FxTileCache;
                 assetsFxTile4 = Assets.fxTile;
-                var var303: Array<Dynamic>;
-                var303 = assetsFxTile4._fxGibWood;
-                var var304: Array<Dynamic>;
-                var304 = assetsFxTile4._fxGibWood;
-                var random3: Int;
-                random3 = Std.random(assetsFxTile4._fxGibWood.length);
-                p = this.allocBgNormal(var303[random3], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
+                p = this.allocBgNormal(assetsFxTile4._fxGibWood[Std.random(assetsFxTile4._fxGibWood.length)], x + Math.random() * 5.0 * (Std.random(2) * 2 - 1), y + Math.random() * 5.0 * (Std.random(2) * 2 - 1));
                 var var340: Float;
                 var340 = Math.random() * 0.4;
                 var var344: Float;
@@ -51030,18 +49710,8 @@ class Fx extends Process {
                 random5 = Math.random();
                 p.scaleX = p.scaleY = 1.5 + random5;
                 p.colorAnimS(16737828, 4348328, 0.2 + Math.random() * 0.3);
-                var pY: Float;
-                pY = p.y;
-                var var527: Float;
-                var527 = p.y - centerY;
-                var pX: Float;
-                pX = p.x;
-                p.rotation = Math.atan2(var527, p.x - centerX);
-                var pRotation: Float;
-                pRotation = p.rotation;
-                var var536: Float;
-                var536 = 7.0 + Math.random() * 2.0;
-                p.moveAng(pRotation, var536);
+                p.rotation = Math.atan2(p.y - centerY, p.x - centerX);
+                p.moveAng(p.rotation, 7.0 + Math.random() * 2.0);
                 var var544: Float;
                 var544 = Math.random() * 0.04999999999999993;
                 p.frictX = p.frictY = 0.89 + var544;
@@ -52503,39 +51173,19 @@ class Fx extends Process {
 
     public function librarianPentacle(batch: HSpriteBatch, e: Entity): HParticle {
         var sprLib: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxLibrarian);
-        var tile: tool.FxTileCache.FxTile = this.makeFxTile(sprLib.getTileRandom("fxLibrarianPenta", (null : Null<Float>), (null : Null<Float>), null, null), null);
+        var nx: Null<Float> = null;
+        var ny: Null<Float> = null;
+        var tile: tool.FxTileCache.FxTile = this.makeFxTile(sprLib.getTileRandom("fxLibrarianPenta", nx, ny, null, null), null);
         var p: HParticle = this.allocExternal(batch, tile, e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0, (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0) - e.hei * 0.5);
         p.playAnimAndStop(sprLib, "fxLibrarianPenta", cast 2);
         p.set_lifeS(99999.0);
         p.onUpdate = function(_p: HParticle) {
-            var var7: Float;
-            var var26: Float;
-            var var31: Float;
-            if (e != null) {
-                var life2: Int = e.life;
-                if (life2 > 0) {
-                    if (!e.destroyed) {
-                        if (e.spr != null) {
-                            var7 = e.spr.y;
-                        } else {
-                            var7 = (e.cy + e.yr) * 24.0;
-                        }
-                        var26 = var7 - e.hei * 0.5;
-                        if (e.spr != null) {
-                            var31 = e.spr.x;
-                        } else {
-                            var31 = (e.cx + e.xr) * 24.0;
-                        }
-                        p.x = var31;
-                        p.y = var26;
-                    } else {
-                        p.kill();
-                    }
-                } else {
-                    p.kill();
-                }
-            } else {
+            if (e == null || e.life <= 0 || e.destroyed) {
                 p.kill();
+            } else {
+                var y: Float = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                p.x = e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0;
+                p.y = y;
             }
         };
         return p;
@@ -52962,7 +51612,10 @@ class Fx extends Process {
         var fxDirt: tool.FxTileCache.FxTile = var41;
         var x1: Float = x;
         var y1: Float = y;
-        var p: HParticle = this.allocRadius(x, y, 120.0, 10197915, false);
+        var width1: Float = width;
+        var height1: Float = height;
+        var groundY1: Float = groundY;
+        var p: HParticle = fx.allocRadius(x, y, 120.0, 10197915, false);
         p.scaleX = p.scaleY = 0.1;
         p.a = 0.1;
         p.ds = 0.3;
@@ -52970,7 +51623,7 @@ class Fx extends Process {
         p.set_lifeS(0.1);
         var n: Int = 200;
         for (i in 0...n) {
-            p = fx.allocTopNormal(fxDirt, x1 + rnd(0.0, width * 0.5, true), y1 + rnd(0.0, height * 0.5, true));
+            p = fx.allocTopNormal(fxDirt, x1 + rnd(0.0, width1 * 0.5, true), y1 + rnd(0.0, height1 * 0.5, true));
             p.a = 0.8;
             var var102: Int;
             var102 = (i % 2 == 0 ? 10197915 : 14671839);
@@ -52981,7 +51634,7 @@ class Fx extends Process {
             var111 = ((cast(var102, UInt) >>> 16) - var106) * rvar102Ratio548;
             var var112: Float;
             var112 = var106 + var111;
-            p.r = Std.int((var106 + var111 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var112 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
             var var127: Float;
             var127 = (cast(16777215, UInt)) >>> 8 & 255;
             var var134: Float;
@@ -52993,18 +51646,18 @@ class Fx extends Process {
             var150 = ((cast(var102, UInt) & 255) - var146) * rvar102Ratio548;
             var var151: Float;
             var151 = var146 + var150;
-            p.b = Std.int((var146 + var150 > 0.0 ? var151 + 0.5 : (var151 < 0.0 ? var151 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var151 > 0.0 ? var151 + 0.5 : (var151 < 0.0 ? var151 - 0.5 : 0.0))) / 255.0;
             p.scaleX = p.scaleY = rnd(0.5, 2.0);
             p.dx = rnd(0.0, 6.0, true);
             p.dy = -rnd(2.0, 7.0);
-            if (n * 0.25 >= i) {
+            if (i <= n * 0.25) {
                 p.dy *= 1.5;
             }
             p.dr = rnd(0.1, 0.3, true);
             p.frictX = p.frictY = rnd(0.85, 0.91);
             p.gy = rnd(0.65, 0.85);
             p.set_lifeS(rnd(0.5, 1.0));
-            p.groundY = groundY;
+            p.groundY = groundY1;
             p.bounceMul = 0.5;
         }
     }
@@ -54726,34 +53379,28 @@ class Fx extends Process {
         var smokeFx: tool.FxTileCache.FxTile = var47;
         var dirtFx: tool.FxTileCache.FxTile = var48;
         var n: Int = 50;
-        var i: Int = 0;
         var a: Float;
         var p: HParticle;
-        while (i < n) {
-            i++;
+        for (i in 0...n) {
             a = rnd(0.0, 6.28);
             var d: Float = r * rnd(0.2, 0.4);
-            var var109: Float = cos(a);
-            var var77: Float = sin(a);
-            p = fx.allocBg(lineFx, x + var109 * d, y + var77 * d);
+            p = fx.allocBg(lineFx, x + cos(a) * d, y + sin(a) * d);
             p.a = cast(alpha, Float);
             var rcRatio558: Float = 1.0;
             var var118: Float = (cast(16777215, UInt)) >>> 16;
             var var122: Float = ((cast(c, UInt) >>> 16) - var118) * rcRatio558;
             var var123: Float = var118 + var122;
-            p.r = Std.int((var118 + var122 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
             var var137: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var144: Float = var137 + ((cast(c, UInt) >>> 8 & 255) - var137) * rcRatio558;
             p.g = Std.int((var144 > 0.0 ? var144 + 0.5 : (var144 < 0.0 ? var144 - 0.5 : 0.0))) / 255.0;
             var var156: Float = (cast(16777215, UInt)) & 255;
             var var160: Float = ((cast(c, UInt) & 255) - var156) * rcRatio558;
             var var161: Float = var156 + var160;
-            p.b = Std.int((var156 + var160 > 0.0 ? var161 + 0.5 : (var161 < 0.0 ? var161 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var161 > 0.0 ? var161 + 0.5 : (var161 < 0.0 ? var161 - 0.5 : 0.0))) / 255.0;
             var var175: Float = rnd(r * 0.02, r * 0.15);
-            var var176: Float = Math.cos(a);
-            p.dx = var176 * var175;
-            var var178: Float = Math.sin(a);
-            p.dy = var178 * var175;
+            p.dx = Math.cos(a) * var175;
+            p.dy = Math.sin(a) * var175;
             p.rotation = a;
             p.scaleX = rnd(1.0, 3.0);
             p.scaleMul = 0.95;
@@ -54774,21 +53421,21 @@ class Fx extends Process {
             var227 = (cast(var221, UInt)) >>> 16;
             var var230: Float;
             var230 = var224 + (var227 - var224) * rvar221Ratio9107;
-            p.r = Std.int((var224 + (var227 - var224) * rvar221Ratio9107 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var230 > 0.0 ? var230 + 0.5 : (var230 < 0.0 ? var230 - 0.5 : 0.0))) / 255.0;
             var var245: Float;
             var245 = (cast(16777215, UInt)) >>> 8 & 255;
             var var250: Float;
             var250 = (cast(var221, UInt)) >>> 8 & 255;
             var var253: Float;
             var253 = var245 + (var250 - var245) * rvar221Ratio9107;
-            p.g = Std.int((var245 + (var250 - var245) * rvar221Ratio9107 > 0.0 ? var253 + 0.5 : (var253 < 0.0 ? var253 - 0.5 : 0.0))) / 255.0;
+            p.g = Std.int((var253 > 0.0 ? var253 + 0.5 : (var253 < 0.0 ? var253 - 0.5 : 0.0))) / 255.0;
             var var266: Float;
             var266 = (cast(16777215, UInt)) & 255;
             var var269: Float;
             var269 = (cast(var221, UInt)) & 255;
             var var272: Float;
             var272 = var266 + (var269 - var266) * rvar221Ratio9107;
-            p.b = Std.int((var266 + (var269 - var266) * rvar221Ratio9107 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var272 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
             p.scaleX = p.scaleY = rnd(0.4, 0.8);
             p.rotation = rnd(0.0, 6.28);
             p.a = rnd(0.08, 0.1) * cast(alpha, Float);
@@ -54810,28 +53457,24 @@ class Fx extends Process {
             p.fadeOutSpeed = p.a * 0.005;
         }
         n = 7;
-        var i1: Int = 0;
-        while (i1 < n) {
-            i1++;
+        for (i in 0...n) {
             a = rnd(1.6, 3.0);
             p = fx.allocTopNormal(dirtFx, x, y);
             var r7166019Ratio559: Float = 1.0;
             var var358: Float = (cast(16777215, UInt)) >>> 16;
             var var364: Float = ((cast(7166019, UInt) >>> 16) - var358) * r7166019Ratio559;
             var var365: Float = var358 + var364;
-            p.r = Std.int((var358 + var364 > 0.0 ? var365 + 0.5 : (var365 < 0.0 ? var365 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((var365 > 0.0 ? var365 + 0.5 : (var365 < 0.0 ? var365 - 0.5 : 0.0))) / 255.0;
             var var380: Float = (cast(16777215, UInt)) >>> 8 & 255;
             var var389: Float = var380 + ((cast(7166019, UInt) >>> 8 & 255) - var380) * r7166019Ratio559;
             p.g = Std.int((var389 > 0.0 ? var389 + 0.5 : (var389 < 0.0 ? var389 - 0.5 : 0.0))) / 255.0;
             var var402: Float = (cast(16777215, UInt)) & 255;
             var var408: Float = ((cast(7166019, UInt) & 255) - var402) * r7166019Ratio559;
             var var409: Float = var402 + var408;
-            p.b = Std.int((var402 + var408 > 0.0 ? var409 + 0.5 : (var409 < 0.0 ? var409 - 0.5 : 0.0))) / 255.0;
+            p.b = Std.int((var409 > 0.0 ? var409 + 0.5 : (var409 < 0.0 ? var409 - 0.5 : 0.0))) / 255.0;
             var var424: Float = rnd(r * 0.02, r * 0.15);
-            var var425: Float = Math.cos(a);
-            p.dx = var425 * var424;
-            var var427: Float = Math.sin(a);
-            p.dy = var427 * var424;
+            p.dx = Math.cos(a) * var424;
+            p.dy = Math.sin(a) * var424;
             p.rotation = a;
             p.scaleX = rnd(0.9, 1.5);
             p.alphaFlicker = 0.5;

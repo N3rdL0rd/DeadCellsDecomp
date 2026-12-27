@@ -527,7 +527,7 @@ class SaveChoice extends Process {
         super.onResize();
         this.fSave.reflow();
         var fSave2: h2d.Flow = this.fSave;
-        var var6: Int = Std.int(this.get_pixelScale() * 3.0);
+        var var6: Float = Std.int(this.get_pixelScale() * 3.0);
         fSave2.posChanged = true;
         fSave2.y = var6;
         var outerHeight: Int = this.fSave.get_outerHeight();
@@ -566,8 +566,7 @@ class SaveChoice extends Process {
         this.fb.getProperties(this.title).paddingBottom = var130;
         this.title.onResize();
         var line3: HSprite = this.line;
-        var var136: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var142: Int = var136 - Std.int(this.get_pixelScale() * 12.0);
+        var var142: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - Std.int(this.get_pixelScale() * 12.0);
         var line2: HSprite = this.line;
         var var37: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
@@ -579,11 +578,11 @@ class SaveChoice extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var37 = new h2d.col.IPoint();
-            if (!line2.pivot.isUndefined && !line2.pivot.usingFactor) {
+            if (line2.pivot.isUsingCoord()) {
                 var37.x = -Std.int(line2.pivot.coordX + realX2);
                 var37.y = -Std.int(line2.pivot.coordY + realY2);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
+                if (line2.pivot.isUsingFactor()) {
                     var37.x = -Std.int(realWid2 * line2.pivot.centerFactorX + realX2);
                     var37.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
                 }
@@ -592,11 +591,11 @@ class SaveChoice extends Process {
             var rawTileWidth: Float = line2.rawTile.width;
             var rawTileHeight: Float = line2.rawTile.height;
             var37 = new h2d.col.IPoint();
-            if (!line2.pivot.isUndefined && !line2.pivot.usingFactor) {
+            if (line2.pivot.isUsingCoord()) {
                 var37.x = -Std.int(line2.pivot.coordX);
                 var37.y = -Std.int(line2.pivot.coordY);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
+                if (line2.pivot.isUsingFactor()) {
                     var37.x = -Std.int(rawTileWidth * line2.pivot.centerFactorX);
                     var37.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
                 }

@@ -184,7 +184,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
@@ -196,7 +196,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;

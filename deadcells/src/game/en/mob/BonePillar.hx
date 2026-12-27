@@ -56,24 +56,15 @@ class BonePillar extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast 15, 10.0, null, null, true);
         atk.dynOnChargeStart = () -> {
-        var var4: Int;
-        var animStr: String;
         var aTarget2: Entity = this.aTarget;
-        var var30: en.mob.BonePillar = this;
-        if (aTarget2 == null) {
-            var4 = this.dir;
-        } else {
-            var var34: Float = this.cx + this.xr;
-            var4 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var34 * 24.0 ? -1 : 1);
-        }
-        var30.atkDir = var4;
-        var atkDir2: Int = this.atkDir;
-        if (atkDir2 == this.dir) {
+        this.atkDir = (aTarget2 == null ? this.dir : (((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0) ? -1 : 1));
+        var animStr: String;
+        if (this.atkDir == this.dir) {
             animStr = inf.chargeAnim;
         } else {
             animStr = StringTools.replace(inf.chargeAnim, "Right", "Left");
         }
-        var play2: AnimManager = this.spr.get_anim().play(animStr, null, null);
+        var play2: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
@@ -81,16 +72,32 @@ class BonePillar extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var atkDir2: Int = this.atkDir;
-        var animStr: String = (atkDir2 == this.dir ? inf.execAnim : StringTools.replace(inf.execAnim, "Right", "Left"));
-        var play2: AnimManager = this.spr.get_anim().play(animStr, null, null);
+        var animStr: String = (this.atkDir == this.dir ? inf.execAnim : StringTools.replace(inf.execAnim, "Right", "Left"));
+        var play2: libs.heaps.slib.AnimManager = this.spr.get_anim().play(animStr, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27558(__ClosureCtx_12498.Ctx(inf, this), __lam0); };
+        atk.dynOnExecute = function(d: Float): Void {
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+        a.onHit = function(e: Entity, f: Entity) {
+            f.cd._setF(1690304512 | (this.__uid & 2097151), f.cd.baseFps, false);
+        };
+        var ang: Float = (this.atkDir == 1 ? 0.0 : Math.PI);
+        var sx: Float = (this.atkDir == this.dir ? this.get_frontShootX() : this.get_backShootX());
+        var sy: Float = (this.atkDir == this.dir ? this.get_frontShootY() : this.get_backShootY());
+        var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
+        b.init();
+        b.initOrigin(sx, sy);
+        b.maxDist = (cast 11) * 2.0 * 24.0;
+        b.tail = en.BulletTail.Line(16711680, 1.0, null);
+        b.sprScaleX = b.sprScaleY = 0.5;
+        b.canHit = (e: Entity) -> !e.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+        this._level.fx.shoot(sx, sy, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+        return;
+    };
         atk.dynNeedFacing = () -> false;
     }
 

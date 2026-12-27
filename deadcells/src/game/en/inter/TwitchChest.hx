@@ -231,24 +231,17 @@ class TwitchChest extends en.Interactive {
     }
 
     public function open(): Void {
-        var iKind: tool.InventItemKind;
         var var13: String;
         var e: en.loot.GenericCell;
         var e1: en.inter.ItemDrop;
-        var var34: h2d.Tile = cast null;
-        var pivot2: SpritePivot;
-        var var42: LibGroup;
-        var var206: LibGroup;
-        var var47: FrameData;
+        var var34: h2d.Tile;
         if (this.items.length == 0 || this.isOpen) {
             return;
         }
         this.isOpen = true;
         this.hitNearbyMobs(200.0);
-        var items2: Array<tool.InventItem> = cast this.items;
-        for (i in items2) {
-            iKind = i.kind;
-            switch (iKind) {
+        for (i in this.items) {
+            switch (i.kind) {
                 case Weapon(enumParam259):
                     var13 = enumParam259;
                 case Active(enumParam260):
@@ -291,8 +284,7 @@ class TwitchChest extends en.Interactive {
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
         var gameLog: LogManager = this._level.game.log;
         var var140: String = GetText.inlineL113(Lang.t, "La communauté est parvenue à ouvrir le coffre !", null);
-        var kind2: tool.InventItemKind = this.items[0].kind;
-        switch (kind2) {
+        switch (this.items[0].kind) {
             case Weapon(enumParam247):
                 var34 = Assets.getItem(enumParam247);
             case Active(enumParam248):
@@ -322,67 +314,7 @@ class TwitchChest extends en.Interactive {
         }
         gameLog.twitch(var140, null, null, var34);
         this.items = ([] : Array<tool.InventItem>);
-        var spr2: HSprite = this.spr;
-        if (null != null) {
-            if (null.pages == null || null.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (spr2.allocated && spr2.lib != null) {
-                spr2.lib.removeChild(spr2);
-            }
-            spr2.lib = null;
-            if (spr2.allocated) {
-                spr2.lib.addChild(spr2);
-            }
-            if (spr2.pivot.isUndefined) {
-                pivot2 = spr2.pivot;
-                pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                pivot2.usingFactor = true;
-                pivot2.isUndefined = false;
-            }
-        }
-        if (spr2.groupName != "chestTwOpen") {
-            spr2.groupName = "chestTwOpen";
-        }
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var lib3: SpriteLib = spr2.lib;
-            var groupName2: String = spr2.groupName;
-            if (groupName2 == null) {
-                var42 = lib3.currentGroup;
-            } else {
-                var42 = lib3.groups.get(groupName2);
-            }
-            spr2.group = var42;
-            var lib2: SpriteLib = spr2.lib;
-            var groupName3: String = spr2.groupName;
-            if (groupName3 == null) {
-                var206 = lib2.currentGroup;
-            } else {
-                var206 = lib2.groups.get(groupName3);
-            }
-            if (var206 == null) {
-                var47 = null;
-            } else {
-                var47 = var206.frames[0];
-            }
-            spr2.frameData = var47;
-            if (spr2.frameData == null) {
-                throw 'Unknown frame: ${spr2.groupName}(${0})';
-            }
-            if (spr2.rawTile == null) {
-                spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-            } else {
-                spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-            }
-            if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                spr2.onPageChange();
-            }
-            spr2.lastPage = spr2.frameData.page;
-            spr2.setFrame(0);
-        } else {
-            spr2.setEmptyTexture();
-        }
+        this.spr.set(null, "chestTwOpen");
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void { super.onDamage(a); var audioRecv = this._level.lAudio; var loader: hxd.res.Loader = hxd.Res.get_loader(); audioRecv.playEventAt((cast loader.loadCache("sfx/env/hit_broadsword.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.7, null, null); var gameHero: en.Hero = this._level.game.hero; this._level.fx.stoneHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -(gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), 13339258); }
@@ -1248,7 +1180,8 @@ class TwitchChest extends en.Interactive {
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+            var cd1: tool.Cooldown = this.cd;
+            if (!cd1._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd1.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
@@ -1257,7 +1190,8 @@ class TwitchChest extends en.Interactive {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, 8936388);
         }
         if (!this.isOpen) {
-            this.godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
+            var g: libs.heaps.slib.HSpriteBE = this.godRays;
+            g.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (this.isOpen && this.godRays.a > 0.0) {
                 var godRays2: HSpriteBE;

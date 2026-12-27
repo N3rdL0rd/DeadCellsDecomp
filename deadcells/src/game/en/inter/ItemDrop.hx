@@ -1135,15 +1135,12 @@ class ItemDrop extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var25: String = "";
-        var var23: h2d.Tile = cast null;
-        var itemKind2: tool.InventItemKind;
         super.minimapTracking();
         var var2: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var var13: Bool;
-        if (cx2 < 0 || cx2 >= var2.wid || cy2 < 0 || cy2 >= var2.hei || var2.collisions[cx2 + cy2 * var2.wid] & 1 != 0) {
+        if (var2.hasColl(cx2, cy2)) {
             var var9: LevelMap = (this._level == null ? null : this._level.map);
             var13 = var9.collisions[this.cx + this.cy * var9.wid] & 128 != 0;
         } else {
@@ -1154,9 +1151,9 @@ class ItemDrop extends en.Interactive {
             if (!var61.hasMarker("NoMinimap", this.cx, this.cy)) {
                 var minimap2: MiniMap;
                 minimap2 = HUD.ME.minimap;
-                var itemKind: tool.InventItemKind;
-                itemKind = this.item.kind;
-                switch (itemKind) {
+                var var25: String;
+                var var23: h2d.Tile;
+                switch (this.item.kind) {
                     case Weapon(var67):
                         var25 = var67;
                         var23 = Assets.getItem(var67);
@@ -1196,8 +1193,7 @@ class ItemDrop extends en.Interactive {
                         var25 = var89;
                         var23 = Assets.getItem(var89);
                 }
-                itemKind2 = this.item.kind;
-                switch (itemKind2) {
+                switch (this.item.kind) {
                     case Weapon(enumParam108):
                         var25 = enumParam108;
                     case Active(enumParam109):
@@ -2899,10 +2895,9 @@ class ItemDrop extends en.Interactive {
     }
 
     public function replaceItem(newItem: tool.InventItem): Void {
-        var var7: h2d.Tile = cast null;
         this.item = newItem;
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
+        var var7: h2d.Tile;
+        switch (this.item.kind) {
             case Weapon(enumParam69):
                 var7 = Assets.getItem(enumParam69);
             case Active(enumParam70):

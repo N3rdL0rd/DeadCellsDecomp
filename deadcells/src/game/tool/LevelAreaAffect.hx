@@ -235,8 +235,9 @@ class LevelAreaAffect implements hxbit.Serializable {
         if (!tool.LevelAreaAffect.isValidPosFor(level_, affect, cx, cy)) {
             return;
         }
+        var level_Map: LevelMap = level_.map;
         var var15: tool.LevelAreaAffect;
-        if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
+        if (cx >= 0 && cx < level_Map.wid && cy >= 0 && cy < level_Map.hei) {
             var15 = level_.fastAoeAccess[cx + cy * level_.map.wid];
         } else {
             var15 = null;
@@ -248,20 +249,19 @@ class LevelAreaAffect implements hxbit.Serializable {
         var right: Int = cx;
         while (true) {
             var level_Map2: LevelMap = level_.map;
-            var wid2: Int = level_Map2.wid;
+            var spotK9: Int = 5;
             var var45: Int = left - 1 + cy * level_Map2.wid;
             var var23: Bool;
             if (var45 >= level_Map2.fastSpots.length) {
                 var23 = false;
             } else {
                 var var24: SpotFlags = level_Map2.fastSpots[var45];
-                var spotK9: Int = 5;
                 if (var24 != null && (spotK9 > 31 ? var24.high : var24.low) & 1 << spotK9 != 0) { var23 = true; } else { var23 = false; }
             }
             var var72: Bool;
             if (var23) {
-                var level_Map: LevelMap = level_.map;
-                var72 = !(level_Map.hasColl(left - 1, cy));
+                var level_Map3: LevelMap = level_.map;
+                var72 = !(level_Map3.hasColl(left - 1, cy));
             } else {
                 var72 = false;
             }
@@ -271,21 +271,20 @@ class LevelAreaAffect implements hxbit.Serializable {
             left--;
         }
         while (true) {
-            var level_Map3: LevelMap = level_.map;
-            var wid3: Int = level_Map3.wid;
-            var var80: Int = left + 1 + cy * level_Map3.wid;
+            var level_Map4: LevelMap = level_.map;
+            var spotK10: Int = 5;
+            var var80: Int = left + 1 + cy * level_Map4.wid;
             var var83: Bool;
-            if (var80 >= level_Map3.fastSpots.length) {
+            if (var80 >= level_Map4.fastSpots.length) {
                 var83 = false;
             } else {
-                var var86: SpotFlags = level_Map3.fastSpots[var80];
-                var spotK10: Int = 5;
+                var var86: SpotFlags = level_Map4.fastSpots[var80];
                 if (var86 != null && (spotK10 > 31 ? var86.high : var86.low) & 1 << spotK10 != 0) { var83 = true; } else { var83 = false; }
             }
             var var115: Bool;
             if (var83) {
-                var level_Map4: LevelMap = level_.map;
-                var115 = !(level_Map4.hasColl(right + 1, cy));
+                var level_Map5: LevelMap = level_.map;
+                var115 = !(level_Map5.hasColl(right + 1, cy));
             } else {
                 var115 = false;
             }
@@ -294,8 +293,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             }
             right++;
         }
-        var var118: Int = right + 1;
-        for (ax in left...var118) {
+        for (ax in left...right + 1) {
             var var30: Float;
             var30 = cx - ax;
             if (Math.random() < 1.0 - (var30 < 0.0 ? -var30 : var30) / 16.0) {
@@ -377,72 +375,76 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function spreadAffectThroughWater(affect: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
-        var level2: pr.Level = this.level;
-        var var39: Int = this.cx + 1;
-        var cy2: Int = this.cy;
-        var var13: tool.LevelAreaAffect;
-        if (var39 >= 0 && var39 < level2.map.wid && cy2 >= 0 && cy2 < level2.map.hei) {
-            var13 = level2.fastAoeAccess[var39 + cy2 * level2.map.wid];
+        var level: pr.Level = this.level;
+        var x: Int = this.cx + 1;
+        var y: Int = this.cy;
+        var map: LevelMap = level.map;
+        var n: tool.LevelAreaAffect;
+        if (x >= 0 && x < map.wid && y >= 0 && y < map.hei) {
+            n = level.fastAoeAccess[x + y * level.map.wid];
         } else {
-            var13 = null;
+            n = null;
         }
-        if (var13 != null && var13.a == 137) {
-            var level3: pr.Level = this.level;
-            var var50: Int = this.cx + 1;
-            var cy3: Int = this.cy;
-            var var21: tool.LevelAreaAffect;
-            if (var50 >= 0 && var50 < level3.map.wid && cy3 >= 0 && cy3 < level3.map.hei) {
-                var21 = level3.fastAoeAccess[var50 + cy3 * level3.map.wid];
+        if (n != null && n.a == 137) {
+            var level2: pr.Level = this.level;
+            var x2: Int = this.cx + 1;
+            var y2: Int = this.cy;
+            var map2: LevelMap = level2.map;
+            var n2: tool.LevelAreaAffect;
+            if (x2 >= 0 && x2 < map2.wid && y2 >= 0 && y2 < map2.hei) {
+                n2 = level2.fastAoeAccess[x2 + y2 * level2.map.wid];
             } else {
-                var21 = null;
+                n2 = null;
             }
-            var21.applyAnotherAffect(aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, affixes);
+            n2.applyAnotherAffect(aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, affixes);
         }
-        var level5: pr.Level = this.level;
-        var var66: Int = this.cx - 1;
-        var cy4: Int = this.cy;
-        var var79: tool.LevelAreaAffect;
-        if (var66 >= 0 && var66 < level5.map.wid && cy4 >= 0 && cy4 < level5.map.hei) {
-            var79 = level5.fastAoeAccess[var66 + cy4 * level5.map.wid];
+        var level3: pr.Level = this.level;
+        var x3: Int = this.cx - 1;
+        var y3: Int = this.cy;
+        var map3: LevelMap = level3.map;
+        var n3: tool.LevelAreaAffect;
+        if (x3 >= 0 && x3 < map3.wid && y3 >= 0 && y3 < map3.hei) {
+            n3 = level3.fastAoeAccess[x3 + y3 * level3.map.wid];
         } else {
-            var79 = null;
+            n3 = null;
         }
-        if (var79 != null && var79.a == 137) {
+        if (n3 != null && n3.a == 137) {
             var level4: pr.Level = this.level;
-            var var86: Int = this.cx - 1;
-            var cy5: Int = this.cy;
-            var var29: tool.LevelAreaAffect;
-            if (var86 >= 0 && var86 < level4.map.wid && cy5 >= 0 && cy5 < level4.map.hei) {
-                var29 = level4.fastAoeAccess[var86 + cy5 * level4.map.wid];
+            var x4: Int = this.cx - 1;
+            var y4: Int = this.cy;
+            var map4: LevelMap = level4.map;
+            var n4: tool.LevelAreaAffect;
+            if (x4 >= 0 && x4 < map4.wid && y4 >= 0 && y4 < map4.hei) {
+                n4 = level4.fastAoeAccess[x4 + y4 * level4.map.wid];
             } else {
-                var29 = null;
+                n4 = null;
             }
-            var29.applyAnotherAffect(aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, affixes);
+            n4.applyAnotherAffect(aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, affixes);
         }
-        var levelMap: LevelMap = this.level.map;
-        var var113: Int = this.cx + 1 + (this.cy + 1) * levelMap.wid;
-        var var33: Bool;
-        if (var113 >= levelMap.fastSpots.length) {
-            var33 = false;
+        var map5: LevelMap = this.level.map;
+        var spotK1: Int = 5;
+        var i1: Int = this.cx + 1 + (this.cy + 1) * map5.wid;
+        var f1: Bool;
+        if (i1 >= map5.fastSpots.length) {
+            f1 = false;
         } else {
-            var var34: SpotFlags = levelMap.fastSpots[var113];
-            var spotK11: Int = 5;
-            if (var34 != null && (spotK11 > 31 ? var34.high : var34.low) & 1 << spotK11 != 0) { var33 = true; } else { var33 = false; }
+            var s1: SpotFlags = map5.fastSpots[i1];
+            if (s1 != null && (spotK1 > 31 ? s1.high : s1.low) & 1 << spotK1 != 0) { f1 = true; } else { f1 = false; }
         }
-        if (var33) {
+        if (f1) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx + 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
         }
-        var levelMap2: LevelMap = this.level.map;
-        var var143: Int = this.cx - 1 + (this.cy + 1) * levelMap2.wid;
-        var var36: Bool;
-        if (var143 >= levelMap2.fastSpots.length) {
-            var36 = false;
+        var map6: LevelMap = this.level.map;
+        var spotK2: Int = 5;
+        var i2: Int = this.cx - 1 + (this.cy + 1) * map6.wid;
+        var f2: Bool;
+        if (i2 >= map6.fastSpots.length) {
+            f2 = false;
         } else {
-            var var148: SpotFlags = levelMap2.fastSpots[var143];
-            var spotK12: Int = 5;
-            if (var148 != null && (spotK12 > 31 ? var148.high : var148.low) & 1 << spotK12 != 0) { var36 = true; } else { var36 = false; }
+            var s2: SpotFlags = map6.fastSpots[i2];
+            if (s2 != null && (spotK2 > 31 ? s2.high : s2.low) & 1 << spotK2 != 0) { f2 = true; } else { f2 = false; }
         }
-        if (var36) {
+        if (f2) {
             tool.LevelAreaAffect.waterPropagation(this.level, affect, this.cx - 1, this.cy + 1, aoeMinS, aoeMaxS, aDurationS, aValue);
         }
     }

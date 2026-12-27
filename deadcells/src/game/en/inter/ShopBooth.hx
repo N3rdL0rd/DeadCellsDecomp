@@ -599,42 +599,39 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        super.postUpdate();
-        var spr2: HSprite = this.spr;
-        var var45: Float = spr2.y + (Math.sin(this.__uid + pr.Game.ME.ftime * 0.05) * 3.0 - 4.0);
-        spr2.posChanged = true;
-        spr2.y = var45;
-        if (this.largeTip != null && this.largeTip.visible) {
-            this._level.viewport.vertical = -50.0;
+    super.postUpdate();
+    var spr2: HSprite = this.spr;
+    var var45: Float = spr2.y + (Math.sin(this.__uid + pr.Game.ME.ftime * 0.05) * 3.0 - 4.0);
+    spr2.posChanged = true;
+    spr2.y = var45;
+    if (this.largeTip != null && this.largeTip.visible) {
+        this._level.viewport.vertical = -50.0;
+    }
+    if (this.item != null) {
+        var icon2: Icon = this.icon;
+        icon2.posChanged = true;
+        icon2.x = this.spr.x;
+        icon2.posChanged = true;
+        icon2.y = this.spr.y - this.hei * 0.5;
+        if (this.oldMoney != this._level.game.data.money) {
+            this.oldMoney = this._level.game.data.money;
+            this.pText.set_textColor((this._level.game.data.money >= this.price ? cast Text.COLORS.get("GO") : cast Text.COLORS.get("LO")));
         }
-        if (this.item != null) {
-            var icon2: Icon = this.icon;
-            icon2.posChanged = true;
-            icon2.x = this.spr.x;
-            icon2.posChanged = true;
-            icon2.y = this.spr.y - this.hei * 0.5;
-            if (this.oldMoney != this._level.game.data.money) {
-                this.oldMoney = this._level.game.data.money;
-                var pText2: Text;
-                pText2 = this.pText;
-                var var71: Int = (this._level.game.data.money >= this.price ? cast(Text.COLORS.get("GO"), Int) : cast(Text.COLORS.get("LO"), Int));
-                pText2.set_textColor(var71);
-            }
-            if (!this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false)) {
-                this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
-            }
-            if (this.item.getUpgradeLevel() > 0 && !this.cd._hasSetF(627048448, 0.03 * this.cd.baseFps, false)) {
-                this._level.fx.itemUpgradeAura(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 8.0, this.item);
-            }
+        if (!this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false)) {
+            this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
         }
-        if (this.price > 0 && !this.permanentLT.visible) {
-            this.permanentLT.show();
-        } else {
-            if (this.price <= 0 && this.permanentLT.visible) {
-                this.permanentLT.hide();
-            }
+        if (this.item.getUpgradeLevel() > 0 && !this.cd._hasSetF(627048448, 0.03 * this.cd.baseFps, false)) {
+            this._level.fx.itemUpgradeAura(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 8.0, this.item);
         }
     }
+    if (this.price > 0 && !this.permanentLT.visible) {
+        this.permanentLT.show();
+    } else {
+        if (this.price <= 0 && this.permanentLT.visible) {
+            this.permanentLT.hide();
+        }
+    }
+}
 
     public override function dispose(): Void {
         super.dispose();
@@ -705,10 +702,9 @@ class ShopBooth extends en.Interactive {
     }
 
     public function replaceItem(newItem: tool.InventItem): Void {
-        var var7: h2d.Tile = cast null;
+        var var7: h2d.Tile;
         this.item = newItem;
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
+        switch (this.item.kind) {
             case Weapon(enumParam69):
                 var7 = Assets.getItem(enumParam69);
             case Active(enumParam70):

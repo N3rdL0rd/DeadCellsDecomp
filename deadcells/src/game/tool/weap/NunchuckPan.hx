@@ -63,18 +63,15 @@ class NunchuckPan extends tool.Cooldown.Weapon {
             if (owner2.get_pf() == null) {
                 var79 = 0.0;
             } else {
-                var var83: Float;
-                var83 = owner2.cx + owner2.xr;
+                var var83: Float = owner2.cx + owner2.xr;
                 var var85: Int;
                 if (var69 == -1) {
                     var85 = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     var85 = pf.left + pf.wid - 1 + 1;
                 }
-                var var92: Float;
-                var92 = var83 - var85;
+                var var92: Float = var83 - var85;
                 var79 = (var92 < 0.0 ? -var92 : var92);
             }
             if (var77 < var79) {
@@ -92,53 +89,57 @@ class NunchuckPan extends tool.Cooldown.Weapon {
             e = var97.opponentsIterator.reset(var97);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var checkAreahit: ((Entity, Int, Null<Int>, ?Bool) -> Void) = this.checkAreahit;
+            var e1: Entity = e.next();
             if (super.get_cycle() == 7) {
                 var var108: Int = cast(super.get_curSkillInf().props.count, Int) + 1;
                 for (i in 1...var108) {
-                    var delayer2: Delayer;
-                    delayer2 = this.owner._level.delayer;
-                    var checkAreahit2: ((Entity, Int, Null<Int>, ?Null<Bool>) -> Void);
-                    checkAreahit2 = this.checkAreahit;
-                    var cycle: Int;
-                    cycle = super.get_cycle();
-                    var var112: String;
-                    var112 = "nunchuck_atk" + i;
-                    var var37: (Void -> Void);
-                    var37 = () -> {
-        var var2: ((Entity, Int, Null<Int>, ?Null<Bool>) -> Void) = checkAreahit2;
-        var var3: Entity = e1;
-        var var4: Int = cycle;
-        var var6: Null<Int> = 3;
-        var var7: Bool = true;
-        var var8: hl.Ref<Bool> = new hl.Ref(var7);
-        var2(var3, var4, var6, var7);
-        return;
-    };
-                    var var113: Float;
-                    var113 = i;
-                    var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-                    curSkillInf = super.get_curSkillInf();
-                    var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    props2 = curSkillInf.props;
-                    delayer2.addF(var112, var37, var113 * cast(curSkillInf.props.tick, Float));
+                    var delayer2: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    var var112: String = "nunchuck_atk" + i;
+                    delayer2.addF(var112, () -> checkAreahit(e1, cycle, 3, true), i * cast(super.get_curSkillInf().props.tick, Float));
+                }
+            } else if (super.get_cycle() == 8) {
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk1", () -> checkAreahit(e1, cycle, 0), 2.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk2", () -> checkAreahit(e1, cycle, 1), 6.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk3", () -> checkAreahit(e1, cycle, 2), 11.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk4", () -> checkAreahit(e1, cycle, 0), 15.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk5", () -> checkAreahit(e1, cycle, 1), 18.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk6", () -> checkAreahit(e1, cycle, 2), 21.0);
+                }
+                {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk7", () -> checkAreahit(e1, cycle, 0), 25.0);
                 }
             } else {
-                if (super.get_cycle() == 8) {
-                    this.owner._level.delayer.addF("nunchuck_atk1", (__anon_36233).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 2.0);
-                    this.owner._level.delayer.addF("nunchuck_atk2", (__anon_36234).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 6.0);
-                    this.owner._level.delayer.addF("nunchuck_atk3", (__anon_36235).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 11.0);
-                    this.owner._level.delayer.addF("nunchuck_atk4", (__anon_36236).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 15.0);
-                    this.owner._level.delayer.addF("nunchuck_atk5", (__anon_36237).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 18.0);
-                    this.owner._level.delayer.addF("nunchuck_atk6", (__anon_36238).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 21.0);
-                    this.owner._level.delayer.addF("nunchuck_atk7", (__anon_36239).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), 25.0);
-                } else {
-                    var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    props3 = super.get_curSkillInf().props;
-                    if (props3.tick != null && cast(super.get_curSkillInf().props.tick, Float) > 0.0) {
-                        this.owner._level.delayer.addF("nunchuck_delayedhit", (__anon_36240).bind(__ClosureCtx_23003.Ctx(this.checkAreahit, e1, super.get_cycle())), cast(super.get_curSkillInf().props.tick, Float));
-                    }
+                if (super.get_curSkillInf().props.tick != null && cast(super.get_curSkillInf().props.tick, Float) > 0.0) {
+                    var delayer: Delayer = this.owner._level.delayer;
+                    var cycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_delayedhit", () -> checkAreahit(e1, cycle, null), cast(super.get_curSkillInf().props.tick, Float));
                 }
             }
             if (super.canHit(e1, null)) {

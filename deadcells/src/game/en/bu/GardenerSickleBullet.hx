@@ -305,22 +305,14 @@ class GardenerSickleBullet extends en.Bullet {
         spr3.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         for (retina in this.retinas) {
             retina.posChanged = true;
-            var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            retina.x = var32;
+            retina.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
             retina.posChanged = true;
-            var var40: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            retina.y = var40;
-            var anim: AnimManager;
-            anim = retina.get_anim();
-            var anim2: AnimManager;
-            anim2 = this.spr.get_anim();
+            retina.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+            var anim: AnimManager = retina.get_anim();
+            var anim2: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                var var19: AnimInstance;
-                var19 = anim.stack[anim.stack.length - 1];
-                var genSpeed2: Float;
-                genSpeed2 = anim2.genSpeed;
-                var var69: Float = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0);
-                var19.speed = genSpeed2 * var69;
+                var inst: AnimInstance = anim.stack[anim.stack.length - 1];
+                inst.speed = anim2.genSpeed * (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0);
             }
             retina.posChanged = true;
             retina.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);

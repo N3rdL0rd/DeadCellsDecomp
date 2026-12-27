@@ -36,6 +36,8 @@ class ExitToDeathTrigger extends en.Interactive {
         this.sprites = ([] : Array<HSprite>);
         var var8: Null<Float> = 1.0;
         var var9: Null<Float> = 1.0;
+        var dcNs1: Null<Bool> = null;
+        var dcNp1: Null<h2d.Object<Dynamic>> = null;
         if (var9 == null) {
             var9 = 0.0;
         }
@@ -43,19 +45,21 @@ class ExitToDeathTrigger extends en.Interactive {
             var8 = 0.0;
         }
         var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight", 0, null);
-        if (null != null) {
-            null.addChild(exitLight);
+        if (dcNp1 != null) {
+            dcNp1.addChild(exitLight);
         }
         var exitLightPivot: SpritePivot = exitLight.pivot;
         exitLightPivot.centerFactorX = cast(var8, Float);
         exitLightPivot.centerFactorY = cast(var9, Float);
         exitLightPivot.usingFactor = true;
         exitLightPivot.isUndefined = false;
-        if (null != null) {
-            exitLight.smooth = null;
+        if (dcNs1 != null) {
+            exitLight.smooth = dcNs1;
         }
         var var66: Null<Float> = 0.0;
         var var23: Null<Float> = 1.0;
+        var dcNs2: Null<Bool> = null;
+        var dcNp2: Null<h2d.Object<Dynamic>> = null;
         if (var23 == null) {
             var23 = 0.0;
         }
@@ -63,16 +67,16 @@ class ExitToDeathTrigger extends en.Interactive {
             var66 = 0.0;
         }
         var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight", 0, null);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (dcNp2 != null) {
+            dcNp2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var66, Float);
         pivot2.centerFactorY = cast(var23, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (dcNs2 != null) {
+            hSprite.smooth = dcNs2;
         }
         var rightColumns: HSprite = hSprite;
         this._level.scroller.addChildAt(exitLight, Const.DP_ROOM_BACK_DECO);
@@ -99,27 +103,23 @@ class ExitToDeathTrigger extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var45 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            if (hSprite.pivot.isUsingCoord()) {
                 var45.x = -Std.int(hSprite.pivot.coordX + realX2);
                 var45.y = -Std.int(hSprite.pivot.coordY + realY2);
-            } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
-                    var45.x = -Std.int(realWid2 * hSprite.pivot.centerFactorX + realX2);
-                    var45.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY2);
-                }
+            } else if (hSprite.pivot.isUsingFactor()) {
+                var45.x = -Std.int(realWid2 * hSprite.pivot.centerFactorX + realX2);
+                var45.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY2);
             }
         } else {
             var rawTileWidth: Float = hSprite.rawTile.width;
             var rawTileHeight: Float = hSprite.rawTile.height;
             var45 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            if (hSprite.pivot.isUsingCoord()) {
                 var45.x = -Std.int(hSprite.pivot.coordX);
                 var45.y = -Std.int(hSprite.pivot.coordY);
-            } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
-                    var45.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
-                    var45.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
-                }
+            } else if (hSprite.pivot.isUsingFactor()) {
+                var45.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
+                var45.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
             }
         }
         rightColumns.rawTile.dx = var45.x;
@@ -131,6 +131,8 @@ class ExitToDeathTrigger extends en.Interactive {
             if (i % 2 == 0) {
                 var var178: Null<Float> = 0.0;
                 var var52: Null<Float> = 1.0;
+                var dcNs3: Null<Bool> = null;
+                var dcNp3: Null<h2d.Object<Dynamic>> = null;
                 if (var52 == null) {
                     var52 = 0.0;
                 }
@@ -138,20 +140,22 @@ class ExitToDeathTrigger extends en.Interactive {
                     var178 = 0.0;
                 }
                 leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft", 0, null);
-                if (null != null) {
-                    null.addChild(leftColumns);
+                if (dcNp3 != null) {
+                    dcNp3.addChild(leftColumns);
                 }
                 var leftColumnsPivot: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot.centerFactorX = cast(var178, Float);
                 leftColumnsPivot.centerFactorY = cast(var52, Float);
                 leftColumnsPivot.usingFactor = true;
                 leftColumnsPivot.isUndefined = false;
-                if (null != null) {
-                    leftColumns.smooth = null;
+                if (dcNs3 != null) {
+                    leftColumns.smooth = dcNs3;
                 }
             } else {
                 var var194: Null<Float> = 0.0;
                 var var196: Null<Float> = 1.0;
+                var dcNs4: Null<Bool> = null;
+                var dcNp4: Null<h2d.Object<Dynamic>> = null;
                 if (var196 == null) {
                     var196 = 0.0;
                 }
@@ -159,16 +163,16 @@ class ExitToDeathTrigger extends en.Interactive {
                     var194 = 0.0;
                 }
                 leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis", 0, null);
-                if (null != null) {
-                    null.addChild(leftColumns);
+                if (dcNp4 != null) {
+                    dcNp4.addChild(leftColumns);
                 }
                 var leftColumnsPivot2: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot2.centerFactorX = cast(var194, Float);
                 leftColumnsPivot2.centerFactorY = cast(var196, Float);
                 leftColumnsPivot2.usingFactor = true;
                 leftColumnsPivot2.isUndefined = false;
-                if (null != null) {
-                    leftColumns.smooth = null;
+                if (dcNs4 != null) {
+                    leftColumns.smooth = dcNs4;
                 }
             }
             leftColumns.posChanged = true;
@@ -187,27 +191,23 @@ class ExitToDeathTrigger extends en.Interactive {
                 var realWid3: Float = leftColumnsFrameData.realWid;
                 var realHei3: Float = leftColumnsFrameData.realHei;
                 var238 = new h2d.col.IPoint();
-                if (!leftColumns.pivot.isUndefined && !leftColumns.pivot.usingFactor) {
+                if (leftColumns.pivot.isUsingCoord()) {
                     var238.x = -Std.int(leftColumns.pivot.coordX + realX3);
                     var238.y = -Std.int(leftColumns.pivot.coordY + realY3);
-                } else {
-                    if (!leftColumns.pivot.isUndefined && leftColumns.pivot.usingFactor) {
-                        var238.x = -Std.int(realWid3 * leftColumns.pivot.centerFactorX + realX3);
-                        var238.y = -Std.int(realHei3 * leftColumns.pivot.centerFactorY + realY3);
-                    }
+                } else if (leftColumns.pivot.isUsingFactor()) {
+                    var238.x = -Std.int(realWid3 * leftColumns.pivot.centerFactorX + realX3);
+                    var238.y = -Std.int(realHei3 * leftColumns.pivot.centerFactorY + realY3);
                 }
             } else {
                 var rawTileWidth2: Float = leftColumns.rawTile.width;
                 var rawTileHeight2: Float = leftColumns.rawTile.height;
                 var238 = new h2d.col.IPoint();
-                if (!leftColumns.pivot.isUndefined && !leftColumns.pivot.usingFactor) {
+                if (leftColumns.pivot.isUsingCoord()) {
                     var238.x = -Std.int(leftColumns.pivot.coordX);
                     var238.y = -Std.int(leftColumns.pivot.coordY);
-                } else {
-                    if (!leftColumns.pivot.isUndefined && leftColumns.pivot.usingFactor) {
-                        var238.x = -Std.int(rawTileWidth2 * leftColumns.pivot.centerFactorX);
-                        var238.y = -Std.int(rawTileHeight2 * leftColumns.pivot.centerFactorY);
-                    }
+                } else if (leftColumns.pivot.isUsingFactor()) {
+                    var238.x = -Std.int(rawTileWidth2 * leftColumns.pivot.centerFactorX);
+                    var238.y = -Std.int(rawTileHeight2 * leftColumns.pivot.centerFactorY);
                 }
             }
             leftColumns.rawTile.dx = var238.x;

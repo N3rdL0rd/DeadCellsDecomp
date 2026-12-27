@@ -27,7 +27,9 @@ class ClassicDiscreetDoor extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.8, null, null), 600, null);
+        this.cm.__addParallel(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.8, null, null);
+    }, 600, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -40,7 +42,9 @@ class ClassicDiscreetDoor extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.6, null, null), 850, null);
+        this.cm.__addParallel(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.6, null, null);
+    }, 850, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -53,7 +57,9 @@ class ClassicDiscreetDoor extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.7, null, null), 1200, null);
+        this.cm.__addParallel(function(): Void {
+        pr.Game.ME.curLevel.lAudio.playEvent(sfx, 0.7, null, null);
+    }, 1200, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {

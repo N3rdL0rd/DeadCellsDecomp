@@ -347,7 +347,7 @@ class Runner extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(3.5, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -355,32 +355,32 @@ class Runner extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnAttackAnim = function(): Void { __anon_28466(__ClosureCtx_13717.Ctx(atk, this)); };
-        atk.dynOnChargeComplete = function(): Void { __anon_28467(__ClosureCtx_13717.Ctx(atk, this)); };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnAttackAnim = () -> {
+        this.spr.get_anim().play("atk", null, null);
+        atk.playReleaseSfx(null, null);
+        return;
+    };
+        atk.dynOnChargeComplete = () -> {
+        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
+        this.delayer.addS(null, () -> {
+        this._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, 0.66 * atk.getCastSpeed(), null);
+        return;
+    }, 0.03);
+        return;
+    };
+        atk.dynOnTouchEntity = (e) -> {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
+            return;
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+        var inf1 = super.getOldSkillInfos("teleport");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addSurroundingCircle(inf1.radius);
         atk1.canUse = () -> !this.moveBlocked();
         atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
         atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
         atk1.dynOnChargeComplete = () -> {
-        var var55: Int;
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
-        var tcx2: Int = this.tcx;
-        if (this.cx < tcx2) {
-            var55 = 1;
-        } else {
-            var tcx3: Int = this.tcx;
-            if (tcx3 < this.cx) {
-                var55 = -1;
-            } else {
-                var55 = this.dir;
-            }
-        }
-        var var62: Int = (var55 >= 0 ? 1 : -1);
+        var var62:Int = (this.cx < this.tcx ? 1 : (this.tcx < this.cx ? -1 : this.dir)) >= 0 ? 1 : -1;
         if (this.onDirChange != null && this.dir != var62) {
             this.onDirChange(var62);
         }
@@ -739,39 +739,29 @@ class Runner extends en.Mob {
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
-            var var6: Int = (aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var var6: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
             if (dir2 != var6) {
                 super.lookAtDelayed(this.aTarget);
             } else {
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
-                var var33: Float;
-                if (aTarget4 == null) {
-                    var33 = 99999.0;
+                var dist: Float;
+                var aTarget2: Entity = this.aTarget;
+                if (aTarget2 == null) {
+                    dist = 99999.0;
                 } else {
                     var var35: Float;
-                    if (aTarget4 == null) {
+                    if (aTarget2 == null) {
                         var35 = 99999.0;
                     } else {
-                        var var42: Float;
-                        var42 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var var55: Float;
-                        var55 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
-                        var35 = var42 * var42 + var55 * var55;
+                        var k: Float = 0.020833333333333332;
+                        var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                        var dy: Float = this.cy + this.yr - k * this.hei - (aTarget2.cy + aTarget2.yr - k * aTarget2.hei);
+                        var35 = dx * dx + dy * dy;
                     }
-                    var33 = Math.sqrt(var35);
+                    dist = Math.sqrt(var35);
                 }
-                if (var33 > 2.0) {
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
-                    var move2: tool.AutoMove;
-                    move2 = this.move;
-                    var aTargetCx: Int;
-                    aTargetCx = this.aTarget.cx;
-                    var var62: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var pf: Platform;
-                    pf = super.get_pf();
-                    move2.goto(aTargetCx - var62 * 2, pf.walkY);
+                if (dist > 2.0) {
+                    var aTarget4: Entity = this.aTarget;
+                    this.move.goto(this.aTarget.cx - (aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) * 2, super.get_pf().walkY);
                 } else {
                     this.move.stop();
                 }

@@ -73,6 +73,7 @@ class Astrolab extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
+        var astrolab: Astrolab = this;
         var base: RoomNode = super.getId("towerBase");
         var top: RoomNode = super.getId("towerTop");
         var bottom: RoomNode = super.getId("towerBottom");
@@ -82,49 +83,42 @@ class Astrolab extends level.LevelStruct {
                 var8.push(var16);
             }
         }
-        var r: RoomNode = null;
-        for (r_it in var8) {
-            r = r_it;
+        for (r in var8) {
             r.rType = "Teleport";
         }
-        var r: RoomNode = null;
-        for (r_it in this.all.copy()) {
-            r = r_it;
+        for (r in this.all.copy()) {
             if (r.parent != null && !r.isParentOf(base, true) && r.parent.isParentOf(base, null)) {
                 super.createNode("Teleport", null, 59, null).addBefore(r, null);
             }
         }
         var var64: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var69 in this.all) {
-            if (!var69.isInZBranch() && var69.parent != null && !this.isTower(var69) && var69.children.length > 0) {
+            if (!var69.isInZBranch() && var69.parent != null && !astrolab.isTower(var69) && var69.children.length > 0) {
                 var64.push(var69);
             }
         }
         var targets: Array<RoomNode> = var64;
-        var var25: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        targets.sort(var25);
-        var r: RoomNode = null;
-        for (r_it in targets) {
-            r = r_it;
+        targets.sort(function(a: RoomNode, b: RoomNode): Int {
+            return Reflect.compare(a.spawnDistance, b.spawnDistance);
+        });
+        for (r in targets) {
             if (r.parentDistanceType("Teleport", true) > 2) {
                 super.createTeleportBefore(r, 55);
             }
         }
         var var93: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var97 in this.all) {
-            if (!var97.isInZBranch() && !this.isTower(var97) && var97.children.length == 0 && var97.calcTypeDistance("Teleport", true) > 1) {
+            if (!var97.isInZBranch() && !astrolab.isTower(var97) && var97.children.length == 0 && var97.calcTypeDistance("Teleport", true) > 1) {
                 var93.push(var97);
             }
         }
         targets = var93;
-        var r: RoomNode = null;
-        for (r_it in targets) {
-            r = r_it;
+        for (r in targets) {
             super.createTeleportAfter(r, 55);
         }
         var var120: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var124 in this.all) {
-            if (this.isTower(var124) && !var124.isParentOf(top, true)) {
+            if (astrolab.isTower(var124) && !var124.isParentOf(top, true)) {
                 var120.push(var124);
             }
         }

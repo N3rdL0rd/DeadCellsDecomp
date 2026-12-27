@@ -234,50 +234,13 @@ class BridgeLever extends en.Interactive {
         this._level.viewport.goTo((arg0Bridge.cx + arg0Bridge.xr) * 24.0 + this.bridge.dir * 6 * 24, (arg0Bridge2.cy + arg0Bridge2.yr) * 24.0 - arg0Bridge2.hei * 0.5 - 48.0, null);
     }, 0, null);
         gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = (__lam0: Dynamic) -> __anon_23393(viewport2, __lam0);
-        var9 = var8;
-        tw2.create_(var7, var9, null, 0.7, null, 500.0).update(viewport2.updateSizes);
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 0.7, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
-        var var43: CdInst;
         var viewport2: Viewport = this._level.viewport;
         viewport2.customSlowSpeed = -1.0;
-        var cd2: Cooldown = viewport2.cd;
-        var var27: Float = Math.ffloor(4.0 * viewport2.cd.baseFps * 1000.0) / 1000.0;
-        var var10: CdInst = cd2._getCdObject(159383552);
-        if (var10 == null || !(var27 < var10.frames) || !false) {
-            if (var27 <= 0.0) {
-                if (var10 != null) {
-                    cd2.cdList.remove(var10);
-                    var10.frames = 0.0;
-                    var10.cb = null;
-                    cd2.fastCheck.remove(var10.k);
-                }
-            } else {
-                cd2.fastCheck.set(159383552, true);
-                if (var10 != null) {
-                    var10.frames = var27;
-                } else {
-                    cd2.cdList.push(new CdInst(159383552, var27));
-                }
-            }
-            if (null != null) {
-                if (var27 <= 0.0) {
-                    (null : () -> Dynamic)();
-                } else {
-                    var43 = cd2._getCdObject(159383552);
-                    if (var43 == null) {
-                        throw 'cannot bind onComplete(${159383552}): cooldown ${159383552} isn\'t running';
-                    }
-                    var43.cb = null;
-                }
-            }
-        }
+        viewport2.cd._setCd(159383552, 4.0 * viewport2.cd.baseFps, false, null);
     }, 0, null);
         gc.cm.__add(() -> {
         var bridge2: en.inter.PurpleBridge = this.bridge;
@@ -330,14 +293,8 @@ class BridgeLever extends en.Interactive {
     }, 0, null);
         gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
         gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = (__lam0: Dynamic) -> __anon_23401(viewport2, __lam0);
-        var9 = var8;
-        tw2.create_(var7, var9, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }

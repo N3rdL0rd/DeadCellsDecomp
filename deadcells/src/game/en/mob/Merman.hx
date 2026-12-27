@@ -44,13 +44,33 @@ class Merman extends en.mob.Archer {
         super.initSkills();
         if (super.hasOldSkill("shoot")) {
             var shootSkill: OldSkill = super.getOldSkill("shoot");
-            var shootInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
+            var shootInf = super.getOldSkillInfos("shoot");
             shootSkill.dynOnExecute = function(__lam0: Float): Void {
-                __anon_28284(__ClosureCtx_13460.Ctx(shootSkill, shootInf, this), __lam0);
+                shootSkill.playReleaseSfx(null, null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, shootInf.power, null);
+                a.onHit = function(e: Entity, this_: Entity): Void {
+                    this_.cd._setF(1690304512 | (this.__uid & 2097151), this_.cd.baseFps, false);
+                };
+                var ang: Float = this.dir == 1 ? 0.0 : 3.14;
+                for (i in 0...(this.elite ? 2 : 1)) {
+                    var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
+                    b.init();
+                    var diffHeight: Float = i * 22 - (this.elite ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
+                    b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+                    this._level.fx.mermanFireBall((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, 11 * 2.0, b);
+                    b.maxDist = 11 * 2.0 * 24.0;
+                    b.tail = en.BulletTail.Line(16711680, 1.0, null);
+                    b.sprScaleX = b.sprScaleY = 0.5;
+                    b.canHit = function(e: Entity): Bool {
+                        return !e.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+                    };
+                    this._level.fx.shoot(this.get_shootX(), this.get_shootY() + 9.0, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+                    this._level.fx.playEnmAnim("fxMermanAtkA", this.get_shootX(), this.get_shootY(), this.dir, null, null, null);
+                }
             };
         }
         if (this.dodge != null) {
-            var dodgeInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
+            var dodgeInf = super.getOldSkillInfos("dodge");
             this.dodge.dynOnChargeStart = function(): Void {
                 this.spr.get_anim().play(dodgeInf.chargeAnim, null, null);
             };

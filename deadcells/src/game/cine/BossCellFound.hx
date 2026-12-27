@@ -41,57 +41,36 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).sprScaleX + (c).sprScaleY) * 0.5; }, function(this_: Dynamic): Void { (c).sprScaleX = (c).sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
-        var tw2: Float = cast(c, Float);
-        (c).cx = Std.int(tw2 / 24.0);
-        (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    }, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 35, null, 1200.0);
-        _tween.end(function(): Void {
-
-        var var3: String = (null == null ? null : Std.string(null));
-        (this).cm.signal(var3);
-    
-        });
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+        var v: Float = cast(x, Float);
+        c.cx = Std.int(v / 24);
+        c.xr = (v - c.cx * 24) / 24;
+    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
+        var sig = this.cm.signal;
+        _tween.end(function(): Void { sig(cast null); });
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cy + (c).yr) * 24.0; }, function(c: Dynamic) {
-        var tw2: Float = cast(c, Float);
-        (c).cy = Std.int(tw2 / 24.0);
-        (c).yr = (tw2 - (c).cy * 24) / 24.0;
-    }, null, ((hero).cy + (hero).yr) * 24.0 - (hero).hei * 0.5, null, 800.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
+        var v: Float = cast(x, Float);
+        c.cy = Std.int(v / 24);
+        c.yr = (v - c.cy * 24) / 24;
+    }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
         c.c.hasShineFx = false;
     }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var cCd: tool.Cooldown = c.cd;
-        cCd._setF(413138944, 99999.0 * c.cd.baseFps, false);
+        this.cm.__add(function(): Void {
+        c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -104,22 +83,13 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
-        var tw2: Float = cast(c, Float);
-        (c).cx = Std.int(tw2 / 24.0);
-        (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    }, null, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, TType.TEaseOut, 200.0);
-        _tween.end(function(): Void {
-
-        var var3: String = (null == null ? null : Std.string(null));
-        (this).cm.signal(var3);
-    
-        });
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+        var v: Float = cast(x, Float);
+        c.cx = Std.int(v / 24);
+        c.xr = (v - c.cx * 24) / 24;
+    }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
+        var sig = this.cm.signal;
+        _tween.end(function(): Void { sig(cast null); });
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -129,9 +99,8 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
         hero.spr.get_anim().unsuspend();
     }, 0, null);
-        this.cm.__add(function() {
-        var cCd: tool.Cooldown = c.cd;
-        cCd._unsetK(413138944);
+        this.cm.__add(function(): Void {
+        c.cd._unsetK(413138944);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, 13708850, 0.9);
@@ -142,31 +111,21 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cx + (c).xr) * 24.0; }, function(c: Dynamic) {
-        var tw2: Float = cast(c, Float);
-        (c).cx = Std.int(tw2 / 24.0);
-        (c).xr = (tw2 - (c).cx * 24) / 24.0;
-    }, ((hero).cx + (hero).xr) * 24.0 + (hero).dir * 20, ((hero).cx + (hero).xr) * 24.0, null, 300.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
+        var v: Float = cast(x, Float);
+        c.cx = Std.int(v / 24);
+        c.xr = (v - c.cx * 24) / 24;
+    }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
         
-        var tw2: Tweenie = (this).tw;
-        
-        
-        
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return ((c).cy + (c).yr) * 24.0; }, function(c: Dynamic) {
-        var tw2: Float = cast(c, Float);
-        (c).cy = Std.int(tw2 / 24.0);
-        (c).yr = (tw2 - (c).cy * 24) / 24.0;
-    }, null, (hero).get_headY() - 20.0, null, 450.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
+        var v: Float = cast(x, Float);
+        c.cy = Std.int(v / 24);
+        c.yr = (v - c.cy * 24) / 24;
+    }, null, hero.get_headY() - 20.0, null, 450.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -183,10 +142,8 @@ class BossCellFound extends GameCinematic {
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("secretPortal", null, null);
     }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var cCd: tool.Cooldown = c.cd;
-        cCd._setF(413138944, 99999.0 * c.cd.baseFps, false);
+        this.cm.__add(function(): Void {
+        c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -204,6 +161,7 @@ class BossCellFound extends GameCinematic {
         }, 100, null);
         this.cm.__add(function(): Void {
 
+        
         var var1: Null<Float> = 0.35;
         var var3: Null<Float> = 0.8;
         if (var3 == null) {

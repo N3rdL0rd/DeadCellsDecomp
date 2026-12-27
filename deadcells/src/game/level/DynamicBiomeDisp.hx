@@ -434,9 +434,8 @@ class DynamicBiomeDisp extends BiomeDisp {
     }
 
     public function readOrCacheLightConf(lightKind: String, biomeKind: String): { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } {
-        var biomeConfs: haxe.Constraints.IMap<Dynamic, Dynamic> = this.cachedLightConfs.get(biomeKind);
-        if (biomeConfs == null) {
-            this.cachedLightConfs.set(biomeKind, new haxe.ds.StringMap<Dynamic>());
+        if ((cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>) == null) {
+            this.cachedLightConfs.set(biomeKind, (new haxe.ds.StringMap<Dynamic>() : haxe.Constraints.IMap<Dynamic, Dynamic>));
         }
         var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
         if (conf == null) {
@@ -638,12 +637,12 @@ class DynamicBiomeDisp extends BiomeDisp {
         var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor__;
         var mainCamFogConfTopColor: Int = this.mainCamFogConf.topColor;
         var otherCamFogConfTopColor: Int = this.otherCamFogConf.topColor;
-        var var34: Float = (mainCamFogConfTopColor >>> 16 & 255) / (cast 255);
-        var var41: Float = (mainCamFogConfTopColor >>> 8 & 255) / (cast 255);
-        var var46: Float = (mainCamFogConfTopColor & 255) / (cast 255);
-        var var53: Float = (otherCamFogConfTopColor >>> 16 & 255) / (cast 255);
-        var var60: Float = (otherCamFogConfTopColor >>> 8 & 255) / (cast 255);
-        var var65: Float = (otherCamFogConfTopColor & 255) / (cast 255);
+        var var34: Float = ((mainCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var var41: Float = ((mainCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var var46: Float = ((mainCamFogConfTopColor & 255) : UInt) / (255 : UInt);
+        var var53: Float = ((otherCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var var60: Float = ((otherCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var var65: Float = ((otherCamFogConfTopColor & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, blend));
         var var86: Int = Std.int((var34 + (var53 - var34) * min2) * 255.0) << 16 | Std.int((var41 + (var60 - var41) * min2) * 255.0) << 8 | Std.int((var46 + (var65 - var46) * min2) * 255.0);
         var mainCamFogConfTopAlpha: Float = this.mainCamFogConf.topAlpha;
@@ -655,12 +654,12 @@ class DynamicBiomeDisp extends BiomeDisp {
         var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor__;
         var mainCamFogConfBotColor: Int = this.mainCamFogConf.botColor;
         var otherCamFogConfBotColor: Int = this.otherCamFogConf.botColor;
-        var var135: Float = (mainCamFogConfBotColor >>> 16 & 255) / (cast 255);
-        var var143: Float = (mainCamFogConfBotColor >>> 8 & 255) / (cast 255);
-        var var149: Float = (mainCamFogConfBotColor & 255) / (cast 255);
-        var var157: Float = (otherCamFogConfBotColor >>> 16 & 255) / (cast 255);
-        var var165: Float = (otherCamFogConfBotColor >>> 8 & 255) / (cast 255);
-        var var171: Float = (otherCamFogConfBotColor & 255) / (cast 255);
+        var var135: Float = ((mainCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var var143: Float = ((mainCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var var149: Float = ((mainCamFogConfBotColor & 255) : UInt) / (255 : UInt);
+        var var157: Float = ((otherCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
+        var var165: Float = ((otherCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
+        var var171: Float = ((otherCamFogConfBotColor & 255) : UInt) / (255 : UInt);
         var min3: Float = Math.min(1.0, Math.max(0.0, blend));
         var var200: Int = Std.int((var135 + (var157 - var135) * min3) * 255.0) << 16 | Std.int((var143 + (var165 - var143) * min3) * 255.0) << 8 | Std.int((var149 + (var171 - var149) * min3) * 255.0);
         var mainCamFogConfBotAlpha: Float = this.mainCamFogConf.botAlpha;
@@ -701,20 +700,23 @@ class DynamicBiomeDisp extends BiomeDisp {
         var blendRatio: Float = this.getViewportBlendRatio();
         var mainBiomeCelShadow: Int = this.mainBiome.celShadow;
         var otherBiomeCelShadow: Int = this.otherBiome.celShadow;
-        var var33: Float = (mainBiomeCelShadow >>> 16 & 255) / (cast 255);
-        var var40: Float = (mainBiomeCelShadow >>> 8 & 255) / (cast 255);
-        var var45: Float = (mainBiomeCelShadow & 255) / (cast 255);
-        var var52: Float = (otherBiomeCelShadow >>> 16 & 255) / (cast 255);
-        var var59: Float = (otherBiomeCelShadow >>> 8 & 255) / (cast 255);
-        var var64: Float = (otherBiomeCelShadow & 255) / (cast 255);
+        var var33: Float = ((mainBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
+        var var40: Float = ((mainBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
+        var var45: Float = ((mainBiomeCelShadow & 255) : UInt) / (255 : UInt);
+        var var52: Float = ((otherBiomeCelShadow >>> 16 & 255) : UInt) / (255 : UInt);
+        var var59: Float = ((otherBiomeCelShadow >>> 8 & 255) : UInt) / (255 : UInt);
+        var var64: Float = ((otherBiomeCelShadow & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
-        var shadowColorBlend: Int = Std.int((var33 + (var52 - var33) * min2) * 255.0) << 16 | Std.int((var40 + (var59 - var40) * min2) * 255.0) << 8 | Std.int((var45 + (var64 - var45) * min2) * 255.0);
+        var var86: Float = var33 + (var52 - var33) * min2;
+        var var87: Float = var40 + (var59 - var40) * min2;
+        var var88: Float = var45 + (var64 - var45) * min2;
+        var shadowColorBlend: Int = Std.int(var86 * 255.0) << 16 | Std.int(var87 * 255.0) << 8 | Std.int(var88 * 255.0);
         var scrollerShadowColor: h3d.Vector = this.level.scroller.shadowColor;
-        var var86: Int = -16777216 | shadowColorBlend;
+        var var92: Int = -16777216 | shadowColorBlend;
         scrollerShadowColor.x = ((-16777216 | shadowColorBlend) >> 16 & 255) / 255.0;
-        scrollerShadowColor.y = (var86 >> 8 & 255) / 255.0;
-        scrollerShadowColor.z = (var86 & 255) / 255.0;
-        scrollerShadowColor.w = (var86 >>> 24) / 255.0;
+        scrollerShadowColor.y = (var92 >> 8 & 255) / 255.0;
+        scrollerShadowColor.z = (var92 & 255) / 255.0;
+        scrollerShadowColor.w = (var92 >>> 24) / 255.0;
     }
 
     public function updateAmbientFog(): Void {
@@ -749,12 +751,12 @@ class DynamicBiomeDisp extends BiomeDisp {
         var blendRatio: Float = this.getViewportBlendRatio();
         var mainBiomeSmoke: Int = this.mainBiome.smoke;
         var otherBiomeSmoke: Int = this.otherBiome.smoke;
-        var var41: Float = (mainBiomeSmoke >>> 16 & 255) / (cast 255);
-        var var48: Float = (mainBiomeSmoke >>> 8 & 255) / (cast 255);
-        var var53: Float = (mainBiomeSmoke & 255) / (cast 255);
-        var var60: Float = (otherBiomeSmoke >>> 16 & 255) / (cast 255);
-        var var67: Float = (otherBiomeSmoke >>> 8 & 255) / (cast 255);
-        var var72: Float = (otherBiomeSmoke & 255) / (cast 255);
+        var var41: Float = ((mainBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
+        var var48: Float = ((mainBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
+        var var53: Float = ((mainBiomeSmoke & 255) : UInt) / (255 : UInt);
+        var var60: Float = ((otherBiomeSmoke >>> 16 & 255) : UInt) / (255 : UInt);
+        var var67: Float = ((otherBiomeSmoke >>> 8 & 255) : UInt) / (255 : UInt);
+        var var72: Float = ((otherBiomeSmoke & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, blendRatio));
         var smokeColorLerped: Int = Std.int((var41 + (var60 - var41) * min2) * 255.0) << 16 | Std.int((var48 + (var67 - var48) * min2) * 255.0) << 8 | Std.int((var53 + (var72 - var53) * min2) * 255.0);
         var var94: Int = -16777216 | smokeColorLerped;

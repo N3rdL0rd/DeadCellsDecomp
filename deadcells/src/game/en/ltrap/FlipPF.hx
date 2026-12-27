@@ -125,150 +125,44 @@ class FlipPF extends en.LevelTrap {
     }
 
     public function setCollisionState(closed: Bool): Void {
-        var width: Int = this.get_width();
-        for (x in 0...width) {
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
-            var c: Int;
-            c = var7.collisions[this.xLeft + x + this.cy * var7.wid];
-            var c1: Int;
-            c1 = (!closed ? c | 4 : c & -5);
-            c1 = c1 | 32;
-            c1 = c1 & -9;
-            c1 = (closed ? c1 | 2 : c1 & -3);
-            if (closed) {
-                c1 = c1 | 1;
-                c = c1;
-            } else {
-                c1 = c1 & -2;
-                c = c1;
-            }
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
-            var10.collisions[this.xLeft + x + this.cy * var10.wid] = c;
-        }
+    for (x in 0...this.get_width()) {
+        var m:LevelMap = this._level == null ? null : this._level.map;
+        var c:Int = m.collisions[this.xLeft + x + this.cy * m.wid];
+        var nc:Bool = !closed;
+        var c1:Int = nc ? c | 4 : c & -5;
+        c1 = c1 | 32;
+        c1 = c1 & -9;
+        c1 = closed ? c1 | 2 : c1 & -3;
         if (closed) {
-            var var47: LevelMap;
-            if (this._level == null) {
-                var47 = null;
-            } else {
-                var47 = this._level.map;
-            }
-            var var51: Int = this.xLeft - 1;
-            var cy2: Int = this.cy;
-            var var68: Bool;
-            if (var51 >= 0 && var51 < var47.wid && cy2 >= 0 && cy2 < var47.hei) {
-                var68 = var47.collisions[var51 + cy2 * var47.wid] & 1 != 0;
-            } else {
-                var68 = true;
-            }
-            if (!var68) {
-                var var70: LevelMap;
-                if (this._level == null) {
-                    var70 = null;
-                } else {
-                    var70 = this._level.map;
-                }
-                var70.addSpot(15, this.xLeft - 1, this.cy);
-                var var78: LevelMap;
-                if (this._level == null) {
-                    var78 = null;
-                } else {
-                    var78 = this._level.map;
-                }
-                var78.addSpot(15, this.xLeft - 1, this.cy + 1);
-                var var90: LevelMap;
-                if (this._level == null) {
-                    var90 = null;
-                } else {
-                    var90 = this._level.map;
-                }
-                var90.addSpot(15, this.xLeft - 1, this.cy + 2);
-            }
-            var var102: LevelMap;
-            if (this._level == null) {
-                var102 = null;
-            } else {
-                var102 = this._level.map;
-            }
-            var var106: Int = this.xRight + 1;
-            var cy3: Int = this.cy;
-            if (!(var102.hasColl(var106, cy3))) {
-                var var15: LevelMap;
-                if (this._level == null) {
-                    var15 = null;
-                } else {
-                    var15 = this._level.map;
-                }
-                var15.addSpot(14, this.xRight + 1, this.cy);
-                var var135: LevelMap;
-                if (this._level == null) {
-                    var135 = null;
-                } else {
-                    var135 = this._level.map;
-                }
-                var135.addSpot(14, this.xRight + 1, this.cy + 1);
-                var var147: LevelMap;
-                if (this._level == null) {
-                    var147 = null;
-                } else {
-                    var147 = this._level.map;
-                }
-                var147.addSpot(14, this.xRight + 1, this.cy + 2);
-            }
+            c1 = c1 | 1;
+            c = c1;
         } else {
-            var var159: LevelMap;
-            if (this._level == null) {
-                var159 = null;
-            } else {
-                var159 = this._level.map;
-            }
-            var159.removeSpot(14, this.xLeft - 1, this.cy);
-            var var167: LevelMap;
-            if (this._level == null) {
-                var167 = null;
-            } else {
-                var167 = this._level.map;
-            }
-            var167.removeSpot(15, this.xRight + 1, this.cy);
-            var var175: LevelMap;
-            if (this._level == null) {
-                var175 = null;
-            } else {
-                var175 = this._level.map;
-            }
-            var175.removeSpot(14, this.xLeft - 1, this.cy + 1);
-            var var185: LevelMap;
-            if (this._level == null) {
-                var185 = null;
-            } else {
-                var185 = this._level.map;
-            }
-            var185.removeSpot(15, this.xRight + 1, this.cy + 1);
-            var var195: LevelMap;
-            if (this._level == null) {
-                var195 = null;
-            } else {
-                var195 = this._level.map;
-            }
-            var195.removeSpot(14, this.xLeft - 1, this.cy + 2);
-            var var205: LevelMap;
-            if (this._level == null) {
-                var205 = null;
-            } else {
-                var205 = this._level.map;
-            }
-            var205.removeSpot(15, this.xRight + 1, this.cy + 2);
+            c1 = c1 & -2;
+            c = c1;
         }
+        var m2:LevelMap = this._level == null ? null : this._level.map;
+        m2.collisions[this.xLeft + x + this.cy * m2.wid] = c;
     }
+    if (closed) {
+        if (!((this._level == null ? null : this._level.map)).hasColl(this.xLeft - 1, this.cy)) {
+            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy);
+            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy + 1);
+            (this._level == null ? null : this._level.map).addSpot(15, this.xLeft - 1, this.cy + 2);
+        }
+        if (!((this._level == null ? null : this._level.map)).hasColl(this.xRight + 1, this.cy)) {
+            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy);
+            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy + 1);
+            (this._level == null ? null : this._level.map).addSpot(14, this.xRight + 1, this.cy + 2);
+        }
+    } else {
+        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy);
+        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy);
+        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy + 1);
+        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy + 1);
+        (this._level == null ? null : this._level.map).removeSpot(14, this.xLeft - 1, this.cy + 2);
+        (this._level == null ? null : this._level.map).removeSpot(15, this.xRight + 1, this.cy + 2);
+    }
+}
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.FlipPF.__eclids;

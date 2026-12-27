@@ -78,108 +78,39 @@ class ComboMultDrop extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var42: Float;
-        var var9: LevelMap;
-        var var49: LevelMap;
-        var cx2: Int;
-        var var52: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var77: LevelMap;
-        var var79: Int;
-        var var80: Int;
-        var var124: Float;
-        var var132: Float;
         super.postUpdate();
-        var icon2: Icon = this.icon;
-        icon2.posChanged = true;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        icon2.x = var4;
-        icon2.posChanged = true;
-        if (this.spr != null) {
-            var42 = this.spr.y;
-        } else {
-            var42 = (this.cy + this.yr) * 24.0;
-        }
-        icon2.y = var42;
+        var icon: Icon = this.icon;
+        icon.posChanged = true;
+        icon.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
+        icon.posChanged = true;
+        icon.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+        var onSlope: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.map;
-            }
-            if (var9 != null) {
-                if (this._level == null) {
-                    var49 = null;
+            if ((this._level == null ? null : this._level.map) != null) {
+                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        onSlope = true;
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var m1: LevelMap = (this._level == null ? null : this._level.map);
+                        onSlope = this.cx >= 0 && this.cx < m1.wid && this.cy >= 0 && this.cy < m1.hei && m1.collisions[this.cx + this.cy * m1.wid] & 512 != 0;
+                    } else {
+                        onSlope = false;
+                    }
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var m2: LevelMap = (this._level == null ? null : this._level.map);
+                    onSlope = this.cx >= 0 && this.cx < m2.wid && this.cy >= 0 && this.cy < m2.hei && m2.collisions[this.cx + this.cy * m2.wid] & 512 != 0;
                 } else {
-                    var49 = this._level.map;
-                }
-                cx2 = this.cx;
-                var52 = this.cy + 1;
-                if (var49.hasColl(cx2, var52)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = this._level.map;
-                    }
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var77 = null;
-                            } else {
-                                var77 = this._level.map;
-                            }
-                            var79 = this.cx;
-                            var80 = this.cy;
-                            var21 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var77 = null;
-                        } else {
-                            var77 = this._level.map;
-                        }
-                        var79 = this.cx;
-                        var80 = this.cy;
-                        var21 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
-                    } else {
-                        var21 = false;
-                    }
+                    onSlope = false;
                 }
             } else {
-                var21 = false;
+                onSlope = false;
             }
         } else {
-            var21 = false;
+            onSlope = false;
         }
-        if (var21 && !this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false) && this.visible) {
-            var fx2: Fx = this._level.fx;
-            if (this.spr != null) {
-                var124 = this.spr.x;
-            } else {
-                var124 = (this.cx + this.xr) * 24.0;
-            }
-            if (this.spr != null) {
-                var132 = this.spr.y;
-            } else {
-                var132 = (this.cy + this.yr) * 24.0;
-            }
-            fx2.blueprintShine(var124, var132 - 10.0, this.col);
+        if (onSlope && !this.cd._hasSetF(146800640, 0.1 * this.cd.baseFps, false) && this.visible) {
+            var fx: Fx = this._level.fx;
+            fx.blueprintShine(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 10.0, this.col);
         }
     }
 

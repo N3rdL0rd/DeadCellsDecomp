@@ -3659,37 +3659,20 @@ class Assets {
 
     public static function initBackFramesCache(): Void {
         Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
-        var varArr1_117 = (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<DynElem>; }>);
-        var varI1_117: Int = 0;
-        while (true) {
-            if (varI1_117 >= varArr1_117.length) break;
-            var e = varArr1_117[varI1_117++];
-            var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
-            modesList = new haxe.ds.IntMap<Dynamic>();
-            for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
+        var all:Array<{ var animId: String; var modes: Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>; }> = cast Data.backFrames.all;
+        var i = 0;
+        while (i < all.length) {
+            var e = all[i++];
+            var modesList: haxe.Constraints.IMap<Dynamic, Array<{ var end: Int; var start: Int; }>> = new haxe.ds.IntMap<Array<{ var end: Int; var start: Int; }>>();
+            var modes = e.modes;
+            var j = 0;
+            while (j < modes.length) {
+                var mode = modes[j++];
                 if (modesList.get(mode.mode) == null) {
-                    var modeMode: Null<Int>;
-                    modeMode = mode.mode;
-                    var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
-                    var34 = new hl.NativeArray<{ var end: Int; var start: Int; }>(1);
-                    var var21: { var end: Int; var start: Int; };
-                    var21 = cast {};
-                    var21.start = mode.startFrame;
-                    var var38: Int = (mode.endFrame == 0 ? 999 : mode.endFrame);
-                    var21.end = var38;
-                    var34[0] = var21;
-                    var var40: Array<Dynamic>;
-                    var40 = cast hl.types.ArrayObj.alloc(var34);
-                    modesList.set(modeMode, var40);
+                    modesList.set(mode.mode, [{ start: mode.startFrame, end: mode.endFrame == 0 ? 999 : mode.endFrame }]);
                 } else {
-                    var windows: Array<{ var end: Int; var start: Int; }>;
-                    windows = modesList.get(mode.mode);
-                    var var44: { var end: Int; var start: Int; };
-                    var44 = cast {};
-                    var44.start = mode.startFrame;
-                    var var48: Int = (mode.endFrame == 0 ? 999 : mode.endFrame);
-                    var44.end = var48;
-                    windows.push(var44);
+                    var windows = modesList.get(mode.mode);
+                    windows.push({ start: mode.startFrame, end: mode.endFrame == 0 ? 999 : mode.endFrame });
                     modesList.set(mode.mode, windows);
                 }
             }

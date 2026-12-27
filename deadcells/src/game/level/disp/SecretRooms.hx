@@ -42,8 +42,7 @@ class SecretRooms extends BiomeDisp {
             return;
         }
         var canGear: Bool = true;
-        var zXmax: Int = z.xmax;
-        for (x in z.xmin...zXmax) {
+        for (x in z.xmin...z.xmax) {
             var var12: Bool;
             if (z.hasCeiling) {
                 var lmap2: LevelMap;
@@ -66,12 +65,8 @@ class SecretRooms extends BiomeDisp {
                 } else {
                     var var20: SpotFlags;
                     var20 = lmap4.fastSpots[var74];
-                    if (var20 != null) {
-                        var var79: Int = (31 < 17 ? var20.high : var20.low);
-                        var19 = var79 & 1 << 17 != 0;
-                    } else {
-                        var19 = false;
-                    }
+                    var spotK: Int = 17;
+                    var19 = var20 != null && (spotK > 31 ? var20.high : var20.low) & 1 << spotK != 0;
                 }
             } else {
                 var19 = true;
@@ -92,8 +87,7 @@ class SecretRooms extends BiomeDisp {
         }
         if (var99) {
             var can3: Bool = true;
-            var zXmax2: Int = z.xmax;
-            for (x in z.xmin...zXmax2) {
+            for (x in z.xmin...z.xmax) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
                 var var105: Int;

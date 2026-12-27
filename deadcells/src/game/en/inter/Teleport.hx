@@ -213,84 +213,57 @@ class Teleport extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var19: Bool;
-        if (super.canBeActivated(by)) {
-            if (by._level != null) {
-                var var4: LevelMap;
-                if (by._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = by._level.map;
-                }
-                if (var4 != null) {
-                    var var27: LevelMap;
-                    if (by._level == null) {
-                        var27 = null;
-                    } else {
-                        var27 = by._level.map;
-                    }
-                    var byCx: Int;
-                    byCx = by.cx;
-                    var var29: Int;
-                    var29 = by.cy + 1;
-                    var var53: LevelMap;
-                    var var55: Int;
-                    var var56: Int;
-                    if (var27.hasColl(byCx, var29)) {
-                        var byYr: Float;
-                        byYr = by.yr;
-                        var var9: LevelMap;
-                        if (by._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = by._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
-                        if (byYr >= groundYr && by.dy == 0.0) {
-                            var19 = true;
-                        } else {
-                            if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                                if (by._level == null) {
-                                    var53 = null;
-                                } else {
-                                    var53 = by._level.map;
-                                }
-                                var55 = by.cx;
-                                var56 = by.cy;
-                                var19 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
-                    } else {
-                        if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
-                            if (by._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = by._level.map;
-                            }
-                            var55 = by.cx;
-                            var56 = by.cy;
-                            var19 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var19 = false;
-                        }
-                    }
-                } else {
-                    var19 = false;
-                }
-            } else {
-                var19 = false;
-            }
-        } else {
-            var19 = false;
-        }
-        if (var19) {
-            return !by.cd.fastCheck.exists(1323302912);
-        }
-        return false;
-    }
+		var var19: Bool;
+		if (super.canBeActivated(by)) {
+			if (by._level != null) {
+				var var4: LevelMap;
+				if (by._level == null) {
+					var4 = null;
+				} else {
+					var4 = by._level.map;
+				}
+				if (var4 != null) {
+					var var27: LevelMap;
+					if (by._level == null) {
+						var27 = null;
+					} else {
+						var27 = by._level.map;
+					}
+					var byCx: Int;
+					byCx = by.cx;
+					var var29: Int;
+					var29 = by.cy + 1;
+					var var53: LevelMap;
+					var var55: Int;
+					var var56: Int;
+					if (var27.hasColl(byCx, var29) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+						var19 = true;
+					} else if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
+						if (by._level == null) {
+							var53 = null;
+						} else {
+							var53 = by._level.map;
+						}
+						var55 = by.cx;
+						var56 = by.cy;
+						var19 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
+					} else {
+						var19 = false;
+					}
+				} else {
+					var19 = false;
+				}
+			} else {
+				var19 = false;
+			}
+		} else {
+			var19 = false;
+		}
+		if (var19) {
+			return !by.cd.fastCheck.exists(1323302912);
+		}
+		return false;
+	}
 
     public override function onTouch(e: Entity): Void {
         if (!Std.is(e, en.Hero)) {

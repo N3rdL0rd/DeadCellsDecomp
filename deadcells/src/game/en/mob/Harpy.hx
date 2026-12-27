@@ -228,112 +228,74 @@ class Harpy extends en.Mob {
         this.chargeSpeed = cast(inf.props.speed, Float);
         atk.addFrontRect(inf.radius, 1.0, cast 1, null, null);
         atk.canUseOn = function(e: Entity): Bool {
-        var var6: LevelMap;
-        if (!this.charging && !this.cd.fastCheck.exists(1711276032)) {
-            if (this._level == null) {
-                var6 = null;
-            } else {
-                var6 = this._level.map;
+            var var6: LevelMap;
+            if (!this.charging && !this.cd.fastCheck.exists(1711276032)) {
+                if (this._level == null) {
+                    var6 = null;
+                } else {
+                    var6 = this._level.map;
+                }
+                return !var6.hasColl(this.cx, this.cy);
             }
-        } else {
             return false;
-        }
-        var arg0Cx: Int = this.cx;
-        var arg0Cy: Int = this.cy;
-        return !(var6.hasColl(arg0Cx, arg0Cy));
-    };
+        };
         atk.dynOnChargeStart = () -> {
-        if (this.get_mvFly() != null) {
-            var speed2: Float = this.get_mvFly().speed;
-            if (speed2 > 0.1) {
+            if (this.get_mvFly() != null && this.get_mvFly().speed > 0.1) {
                 this.spr.get_anim().play("walkToLoad", null, null);
             } else {
                 this.spr.get_anim().play("idletoDash", null, null);
             }
-        } else {
-            this.spr.get_anim().play("idletoDash", null, null);
-        }
-        this.cancelVelocities();
-        this.move.stop();
-        atk.playChargeSfx(null, null);
-        return;
-    };
+            this.cancelVelocities();
+            this.move.stop();
+            atk.playChargeSfx(null, null);
+        };
         atk.dynOnCharging = (this_) -> {
-        var var23: Float;
-        var aTarget2: Entity;
-        var var27: Int;
-        var var33: Float;
-        var var41: Int;
-        this._level.fx.chargeCaster(this, this_, 16711680);
-        if (this.shouldDecideAttackAngle(atk)) {
-            this.decideChargeAng();
-        } else {
-            var chargeF2: Float = atk.chargeF;
-            if (chargeF2 > 0.0) {
-                var23 = atk.framesToSec(atk.chargeF);
+            this._level.fx.chargeCaster(this, this_, 16711680);
+            if (this.shouldDecideAttackAngle(atk)) {
+                this.decideChargeAng();
             } else {
-                var23 = 0.0;
-            }
-            if (var23 > 0.35) {
-                aTarget2 = this.aTarget;
-                if (aTarget2 == null) {
-                    var27 = this.dir;
-                } else {
-                    var33 = this.cx + this.xr;
-                    var27 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var33 * 24.0 ? -1 : 1);
+                var var23: Float = atk.chargeF > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0;
+                if (var23 > 0.35) {
+                    var aTarget2: Entity = this.aTarget;
+                    var var27: Int = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+                    var var41: Int = (var27 >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != var41) {
+                        this.onDirChange(var41);
+                    }
+                    this.dir = var41;
                 }
-                var41 = (var27 >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var41) {
-                    this.onDirChange(var41);
-                }
-                this.dir = var41;
             }
-        }
-        return;
-    };
+        };
         atk.dynOnChargeComplete = () -> {
-        var var15: Int;
-        this.spr.get_anim().play("atkDash", null, null).loop(null);
-        this.charging = true;
-        this.remainingDist = 24.0 * cast(inf.props.distance, Float);
-        var aTarget2: Entity = this.aTarget;
-        var var31: en.mob.Harpy = this;
-        if (aTarget2 == null) {
-            var15 = this.dir;
-        } else {
-            var var37: Float = this.cx + this.xr;
-            var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var37 * 24.0 ? -1 : 1);
-        }
-        var31.side = var15;
-        this.move.stop();
-        this.cancelVelocities();
-        atk.playReleaseSfx(null, null);
-        return;
-    };
+            this.spr.get_anim().play("atkDash", null, null).loop(null);
+            this.charging = true;
+            this.remainingDist = 24.0 * cast(inf.props.distance, Float);
+            var aTarget2: Entity = this.aTarget;
+            this.side = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            this.move.stop();
+            this.cancelVelocities();
+            atk.playReleaseSfx(null, null);
+        };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.canUse = () -> !this.cd.fastCheck.exists(559939584);
         atk1.addFrontCircle(inf1.radius, null, null);
         atk1.dynOnChargeStart = () -> {
-        this.move.stop();
-        var var26: en.mob.Harpy = this;
-        var26.dx *= 0.03;
-        var var28: en.mob.Harpy = this;
-        var28.dy *= 0.03;
-        atk1.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play("walkToLoadMelee", null, null);
-        play2.play("loadMeleeLoop", 99999, true);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
-        }
-        return;
-    };
+            this.move.stop();
+            this.dx *= 0.03;
+            this.dy *= 0.03;
+            atk1.playChargeSfx(null, null);
+            var play2: AnimManager = this.spr.get_anim().play("walkToLoadMelee", null, null);
+            play2.play("loadMeleeLoop", 99999, true);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = 0.5;
+            }
+        };
         atk1.dynOnChargeComplete = () -> {
-        var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
-        this.spr.get_anim().play("atkMelee", null, null);
-        atk1.playReleaseSfx(null, null);
-        return;
-    };
+            var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+            this.spr.get_anim().play("atkMelee", null, null);
+            atk1.playReleaseSfx(null, null);
+        };
         atk1.dynOnTouchEntity = function(inf): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
         };

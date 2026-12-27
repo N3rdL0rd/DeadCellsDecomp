@@ -303,113 +303,97 @@ class Hero extends Entity {
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var var2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = controller2.getMovementSticks(null);
+        var leftIndex: Int = 11;
+        var rightIndex: Int = 13;
         var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
         var var58: Float;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+        if (controller2.manualLock || controller2.parent.isLocked || (controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id) || Sys.time() < controller2.parent.suspendTimer) {
+            var58 = 0.0;
+        } else {
             var parent3: tool.Controller = controller2.parent;
-            var var21: Int = parent3.get_bindings().primary[11];
+            var var21: Int = parent3.get_bindings().primary[leftIndex];
             var var66: Bool;
-            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var21 >= 0) {
-                var66 = hxd.Key.isDown(var21);
-            } else {
+            if ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || var21 < 0) {
                 var66 = false;
+            } else {
+                var66 = hxd.Key.isDown(var21);
             }
             var var26: Bool;
             if (!var66) {
-                var var70: Int;
-                var70 = parent3.get_bindings().secondary[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var70 >= 0) {
-                    var26 = hxd.Key.isDown(var70);
-                } else {
+                var var70: Int = parent3.get_bindings().secondary[leftIndex];
+                if ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || var70 < 0) {
                     var26 = false;
+                } else {
+                    var26 = hxd.Key.isDown(var70);
                 }
             } else {
                 var26 = true;
             }
             var var28: Bool;
             if (!var26) {
-                var var82: Int;
-                var82 = parent3.get_bindings().third[11];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var82 >= 0) {
-                    var28 = hxd.Key.isDown(var82);
-                } else {
+                var var82: Int = parent3.get_bindings().third[leftIndex];
+                if ((parent3.mode & tool.Controller.ENABLE_KEY) == 0 || var82 < 0) {
                     var28 = false;
+                } else {
+                    var28 = hxd.Key.isDown(var82);
                 }
             } else {
                 var28 = true;
             }
-            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
+            if (!(!var28 && !parent3.padIsDown(parent3.get_bindings().padA[leftIndex]) && !parent3.padIsDown(parent3.get_bindings().padB[leftIndex])) || parent3.padIsDown(parent3.get_bindings().padC[leftIndex])) {
                 var58 = -1.0 * var2;
             } else {
-                var parent2: tool.Controller;
-                parent2 = controller2.parent;
-                var var121: Int;
-                var121 = parent2.get_bindings().primary[13];
+                var parent2: tool.Controller = controller2.parent;
+                var var121: Int = parent2.get_bindings().primary[rightIndex];
                 var var131: Bool;
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var121 >= 0) {
-                    var131 = hxd.Key.isDown(var121);
-                } else {
+                if ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var121 < 0) {
                     var131 = false;
+                } else {
+                    var131 = hxd.Key.isDown(var121);
                 }
                 var var31: Bool;
                 if (!var131) {
-                    var var135: Int;
-                    var135 = parent2.get_bindings().secondary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var135 >= 0) {
-                        var31 = hxd.Key.isDown(var135);
-                    } else {
+                    var var135: Int = parent2.get_bindings().secondary[rightIndex];
+                    if ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var135 < 0) {
                         var31 = false;
+                    } else {
+                        var31 = hxd.Key.isDown(var135);
                     }
                 } else {
                     var31 = true;
                 }
                 var var33: Bool;
                 if (!var31) {
-                    var var147: Int;
-                    var147 = parent2.get_bindings().third[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var147 >= 0) {
-                        var33 = hxd.Key.isDown(var147);
-                    } else {
+                    var var147: Int = parent2.get_bindings().third[rightIndex];
+                    if ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var147 < 0) {
                         var33 = false;
+                    } else {
+                        var33 = hxd.Key.isDown(var147);
                     }
                 } else {
                     var33 = true;
                 }
-                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
+                if (!(!var33 && !parent2.padIsDown(parent2.get_bindings().padA[rightIndex]) && !parent2.padIsDown(parent2.get_bindings().padB[rightIndex])) || parent2.padIsDown(parent2.get_bindings().padC[rightIndex])) {
                     var58 = 1.0 * var2;
                 } else {
                     if (controller2.parent.gc == null) {
                         var58 = 0.0;
                     } else {
-                        var var185: Float;
-                        var185 = 0.0;
+                        var var185: Float = 0.0;
                         for (var189 in movementSticks) {
-                            var parentGc: GamePad;
-                            parentGc = controller2.parent.gc;
+                            var parentGc: GamePad = controller2.parent.gc;
                             var var195: Float;
                             if (leftDeadZone2 == null) {
                                 var195 = -1.0;
                             } else {
-                                var var196: Float;
-                                var196 = cast(leftDeadZone2, Float);
+                                var var196: Float = cast(leftDeadZone2, Float);
                                 var195 = (var196 < 0.0 ? 0.0 : (var196 > 1.0 ? 1.0 : var196));
                             }
                             var var214: Float;
                             if (parentGc.device != null) {
-                                var var199: Int;
-                                var199 = GamePad.MAPPING[var189];
-                                var var208: Float;
-                                if (var199 > -1 && var199 < parentGc.device.values.length) {
-                                    var208 = parentGc.device.values[var199];
-                                } else {
-                                    var208 = 0.0;
-                                }
-                                var var213: Float;
-                                if (var195 < 0.0) {
-                                    var213 = parentGc.deadZone;
-                                } else {
-                                    var213 = var195;
-                                }
+                                var var199: Int = GamePad.MAPPING[var189];
+                                var var208: Float = (var199 > -1 && var199 < parentGc.device.values.length) ? parentGc.device.values[var199] : 0.0;
+                                var var213: Float = (var195 < 0.0 ? parentGc.deadZone : var195);
                                 var214 = (-var213 < var208 && var208 < var213 ? 0.0 : var208);
                             } else {
                                 var214 = 0.0;
@@ -420,8 +404,6 @@ class Hero extends Entity {
                     }
                 }
             }
-        } else {
-            var58 = 0.0;
         }
         if (var58 < 0.0 && this.dir == 1) {
             return true;
@@ -429,113 +411,97 @@ class Hero extends Entity {
         var controller3: tool.Controller.ControllerAccess = this.controller;
         var var226: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
+        var leftIndex2: Int = 11;
+        var rightIndex2: Int = 13;
         var leftDeadZone3: Null<Float> = controller3.leftDeadZone;
         var var243: Float;
-        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+        if (controller3.manualLock || controller3.parent.isLocked || (controller3.parent.exclusiveId != null && controller3.parent.exclusiveId != controller3.id) || Sys.time() < controller3.parent.suspendTimer) {
+            var243 = 0.0;
+        } else {
             var parent4: tool.Controller = controller3.parent;
-            var var247: Int = parent4.get_bindings().primary[11];
+            var var247: Int = parent4.get_bindings().primary[leftIndex2];
             var var257: Bool;
-            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var247 >= 0) {
-                var257 = hxd.Key.isDown(var247);
-            } else {
+            if ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || var247 < 0) {
                 var257 = false;
+            } else {
+                var257 = hxd.Key.isDown(var247);
             }
             var var271: Bool;
             if (!var257) {
-                var var261: Int;
-                var261 = parent4.get_bindings().secondary[11];
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var261 >= 0) {
-                    var271 = hxd.Key.isDown(var261);
-                } else {
+                var var261: Int = parent4.get_bindings().secondary[leftIndex2];
+                if ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || var261 < 0) {
                     var271 = false;
+                } else {
+                    var271 = hxd.Key.isDown(var261);
                 }
             } else {
                 var271 = true;
             }
             var var285: Bool;
             if (!var271) {
-                var var275: Int;
-                var275 = parent4.get_bindings().third[11];
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var275 >= 0) {
-                    var285 = hxd.Key.isDown(var275);
-                } else {
+                var var275: Int = parent4.get_bindings().third[leftIndex2];
+                if ((parent4.mode & tool.Controller.ENABLE_KEY) == 0 || var275 < 0) {
                     var285 = false;
+                } else {
+                    var285 = hxd.Key.isDown(var275);
                 }
             } else {
                 var285 = true;
             }
-            if (!(!var285 && !parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11])) || parent4.padIsDown(parent4.get_bindings().padC[11])) {
+            if (!(!var285 && !parent4.padIsDown(parent4.get_bindings().padA[leftIndex2]) && !parent4.padIsDown(parent4.get_bindings().padB[leftIndex2])) || parent4.padIsDown(parent4.get_bindings().padC[leftIndex2])) {
                 var243 = -1.0 * var226;
             } else {
-                var parent5: tool.Controller;
-                parent5 = controller3.parent;
-                var var317: Int;
-                var317 = parent5.get_bindings().primary[13];
+                var parent5: tool.Controller = controller3.parent;
+                var var317: Int = parent5.get_bindings().primary[rightIndex2];
                 var var327: Bool;
-                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var317 >= 0) {
-                    var327 = hxd.Key.isDown(var317);
-                } else {
+                if ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || var317 < 0) {
                     var327 = false;
+                } else {
+                    var327 = hxd.Key.isDown(var317);
                 }
                 var var340: Bool;
                 if (!var327) {
-                    var var331: Int;
-                    var331 = parent5.get_bindings().secondary[13];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var331 >= 0) {
-                        var340 = hxd.Key.isDown(var331);
-                    } else {
+                    var var331: Int = parent5.get_bindings().secondary[rightIndex2];
+                    if ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || var331 < 0) {
                         var340 = false;
+                    } else {
+                        var340 = hxd.Key.isDown(var331);
                     }
                 } else {
                     var340 = true;
                 }
                 var var354: Bool;
                 if (!var340) {
-                    var var344: Int;
-                    var344 = parent5.get_bindings().third[13];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var344 >= 0) {
-                        var354 = hxd.Key.isDown(var344);
-                    } else {
+                    var var344: Int = parent5.get_bindings().third[rightIndex2];
+                    if ((parent5.mode & tool.Controller.ENABLE_KEY) == 0 || var344 < 0) {
                         var354 = false;
+                    } else {
+                        var354 = hxd.Key.isDown(var344);
                     }
                 } else {
                     var354 = true;
                 }
-                if (!(!var354 && !parent5.padIsDown(parent5.get_bindings().padA[13]) && !parent5.padIsDown(parent5.get_bindings().padB[13])) || parent5.padIsDown(parent5.get_bindings().padC[13])) {
+                if (!(!var354 && !parent5.padIsDown(parent5.get_bindings().padA[rightIndex2]) && !parent5.padIsDown(parent5.get_bindings().padB[rightIndex2])) || parent5.padIsDown(parent5.get_bindings().padC[rightIndex2])) {
                     var243 = 1.0 * var226;
                 } else {
                     if (controller3.parent.gc == null) {
                         var243 = 0.0;
                     } else {
-                        var var385: Float;
-                        var385 = 0.0;
+                        var var385: Float = 0.0;
                         for (var389 in movementSticks2) {
-                            var parentGc2: GamePad;
-                            parentGc2 = controller3.parent.gc;
+                            var parentGc2: GamePad = controller3.parent.gc;
                             var var396: Float;
                             if (leftDeadZone3 == null) {
                                 var396 = -1.0;
                             } else {
-                                var var397: Float;
-                                var397 = cast(leftDeadZone3, Float);
+                                var var397: Float = cast(leftDeadZone3, Float);
                                 var396 = (var397 < 0.0 ? 0.0 : (var397 > 1.0 ? 1.0 : var397));
                             }
                             var var421: Float;
                             if (parentGc2.device != null) {
-                                var var404: Int;
-                                var404 = GamePad.MAPPING[var389];
-                                var var414: Float;
-                                if (var404 > -1 && var404 < parentGc2.device.values.length) {
-                                    var414 = parentGc2.device.values[var404];
-                                } else {
-                                    var414 = 0.0;
-                                }
-                                var var419: Float;
-                                if (var396 < 0.0) {
-                                    var419 = parentGc2.deadZone;
-                                } else {
-                                    var419 = var396;
-                                }
+                                var var404: Int = GamePad.MAPPING[var389];
+                                var var414: Float = (var404 > -1 && var404 < parentGc2.device.values.length) ? parentGc2.device.values[var404] : 0.0;
+                                var var419: Float = (var396 < 0.0 ? parentGc2.deadZone : var396);
                                 var421 = (-var419 < var414 && var414 < var419 ? 0.0 : var414);
                             } else {
                                 var421 = 0.0;
@@ -546,8 +512,6 @@ class Hero extends Entity {
                     }
                 }
             }
-        } else {
-            var243 = 0.0;
         }
         return var243 > 0.0 && this.dir == -1;
     }
@@ -1192,7 +1156,7 @@ class Hero extends Entity {
         this.inventory.onReload();
         var caltrops: Array<en.Caltrop> = pr.Level.inlineL41(this._level.entitiesByClass, 62480);
         if (caltrops.length > 0) {
-            var var11: ((Dynamic, Dynamic) -> Int) = (((c1, c2) -> c2.birth - c1.birth) == null ? null : (c1, c2) -> c2.birth - c1.birth);
+            var var11: ((Dynamic, Dynamic) -> Int) = ((c1: en.Caltrop, c2: en.Caltrop) -> c2.birth - c1.birth);
             caltrops.sort(var11);
             for (i in 0...caltrops.length) {
                 caltrops[i].birth = 0 - i;
@@ -9369,51 +9333,17 @@ this.applyHudLockFade();
                         } else {
                             var48 = e._level.map;
                         }
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var var52: Int;
-                        var52 = e.cy + 1;
-                        var var76: LevelMap;
-                        var var78: Int;
-                        var var79: Int;
-                        if (var48.hasColl(eCx, var52)) {
-                            var eYr: Float;
-                            eYr = e.yr;
-                            var var17: LevelMap;
-                            if (e._level == null) {
-                                var17 = null;
-                            } else {
-                                var17 = e._level.map;
-                            }
-                            var var22: Float;
-                            var22 = e.xr;
-                            var22 = var17.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                            if (eYr >= var22 && e.dy == 0.0) {
-                                var27 = true;
-                            } else {
-                                if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                    if (e._level == null) {
-                                        var76 = null;
-                                    } else {
-                                        var76 = e._level.map;
-                                    }
-                                    var78 = e.cx;
-                                    var79 = e.cy;
-                                    var27 = var78 >= 0 && var78 < var76.wid && var79 >= 0 && var79 < var76.hei && var76.collisions[var78 + var79 * var76.wid] & 512 != 0;
-                                } else {
-                                    var27 = false;
-                                }
-                            }
+                        if (var48.hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                            var27 = true;
                         } else {
                             if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+                                var var76: LevelMap;
                                 if (e._level == null) {
                                     var76 = null;
                                 } else {
                                     var76 = e._level.map;
                                 }
-                                var78 = e.cx;
-                                var79 = e.cy;
-                                var27 = var78 >= 0 && var78 < var76.wid && var79 >= 0 && var79 < var76.hei && var76.collisions[var78 + var79 * var76.wid] & 512 != 0;
+                                var27 = e.cx >= 0 && e.cx < var76.wid && e.cy >= 0 && e.cy < var76.hei && var76.collisions[e.cx + e.cy * var76.wid] & 512 != 0;
                             } else {
                                 var27 = false;
                             }
@@ -11025,92 +10955,98 @@ this.applyHudLockFade();
     }
 
     public override function onEnterRoom(r: Room): Void {
-        super.onEnterRoom(r);
-        var rRType: String = r.rType;
-        switch (rRType) {
-            case "Shop", "ShopMimic":
-                if (Main.ME.options.playShopMusic) {
-                    var music: hxd.res.Sound;
-                    music = this.getCurrentShopMusic(r.merchant);
-                    Audio.ME.overrideMusic(music, null, 1.33);
-                }
-        }
-        var rRTemplate: String = r.rTemplate;
-        switch (rRTemplate) {
-            case "BankElevatorHub":
-            case "DockToShipwreck":
-                Audio.ME.overrideMusic(tool.MusicManager.get("Cliff", null), null, 2.5);
-            case "HyperLightDrifterRoom", "SaveRoom":
-                Audio.ME.overrideMusicVolume(0.0, 1.0);
-        }
-        var var121: Bool;
-        if (!r.revealed && !pr.Game.ME.isScoring()) {
-            var var26: LevelMap;
-            if (this._level == null) {
-                var26 = null;
-            } else {
-                var26 = this._level.map;
+    super.onEnterRoom(r);
+    switch (r.rType) {
+        case "Shop", "ShopMimic":
+            if (Main.ME.options.playShopMusic) {
+                var music: hxd.res.Sound;
+                music = this.getCurrentShopMusic(r.merchant);
+                Audio.ME.overrideMusic(music, null, 1.33);
             }
-            var infosGroup: Int = var26.infos.group;
-            if (infosGroup != 1) {
-                var var31: Null<Int>;
-                var31 = 0;
-                var var89: LevelMap;
-                if (this._level == null) {
-                    var89 = null;
+    }
+    switch (r.rTemplate) {
+        case "BankElevatorHub":
+        case "DockToShipwreck":
+            Audio.ME.overrideMusic(tool.MusicManager.get("Cliff", null), null, 2.5);
+        case "HyperLightDrifterRoom", "SaveRoom":
+            Audio.ME.overrideMusicVolume(0.0, 1.0);
+    }
+    var flagGen: Null<Int>;
+    var flagLoot: Null<Int>;
+    var flagGameplay: Null<Int>;
+    var flagMeta: Null<Int>;
+    var flagVisual: Null<Int>;
+    flagGen = null;
+    flagLoot = null;
+    flagGameplay = null;
+    flagMeta = 0;
+    flagVisual = null;
+    var var121: Bool;
+    if (!r.revealed && !pr.Game.ME.isScoring()) {
+        var var26: LevelMap;
+        if (this._level == null) {
+            var26 = null;
+        } else {
+            var26 = this._level.map;
+        }
+        var infosGroup: Int = var26.infos.group;
+        if (infosGroup != 1) {
+            var var89: LevelMap;
+            if (this._level == null) {
+                var89 = null;
+            } else {
+                var89 = this._level.map;
+            }
+            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            infosFlagsProps = var89.infos.flagsProps;
+            var var34: Bool;
+            if (flagGen != null) {
+                var34 = infosFlagsProps.genFlags & 1 << cast(flagGen, Int) != 0;
+            } else {
+                if (flagLoot != null) {
+                    var34 = infosFlagsProps.lootFlags & 1 << cast(flagLoot, Int) != 0;
                 } else {
-                    var89 = this._level.map;
-                }
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                infosFlagsProps = var89.infos.flagsProps;
-                var var34: Bool;
-                if (null != null) {
-                    var34 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var34 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    if (flagGameplay != null) {
+                        var34 = infosFlagsProps.gameplayFlags & 1 << cast(flagGameplay, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var34 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        if (flagMeta != null) {
+                            var34 = infosFlagsProps.metaFlags & 1 << cast(flagMeta, Int) != 0;
                         } else {
-                            if (var31 != null) {
-                                var34 = infosFlagsProps.metaFlags & 1 << cast(var31, Int) != 0;
-                            } else {
-                                var34 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                            }
+                            var34 = flagVisual == null || infosFlagsProps.visualFlags & 1 << cast(flagVisual, Int) != 0;
                         }
                     }
                 }
-                var121 = !var34;
-            } else {
-                var121 = false;
             }
+            var121 = !var34;
         } else {
             var121 = false;
         }
-        if (var121) {
-            var var123: LevelMap;
+    } else {
+        var121 = false;
+    }
+    if (var121) {
+        var var123: LevelMap;
+        if (this._level == null) {
+            var123 = null;
+        } else {
+            var123 = this._level.map;
+        }
+        if (var123.infos.id != "Challenge") {
+            var var37: User;
             if (this._level == null) {
-                var123 = null;
+                var37 = null;
             } else {
-                var123 = this._level.map;
+                var37 = this._level.game.user;
             }
-            if (var123.infos.id != "Challenge") {
-                var var37: User;
-                if (this._level == null) {
-                    var37 = null;
-                } else {
-                    var37 = this._level.game.user;
-                }
-                if (var37.itemMeta.hasPermanentItem("ExploKey") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("ExploKey"))) {
-                    r.revealed = true;
-                    if (this.isExplorersInstinctActive()) {
-                        this.triggerExplorerInstinct();
-                    }
+            if (var37.itemMeta.hasPermanentItem("ExploKey") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("ExploKey"))) {
+                r.revealed = true;
+                if (this.isExplorersInstinctActive()) {
+                    this.triggerExplorerInstinct();
                 }
             }
         }
     }
+}
 
     public function getCurrentShopMusic(merchant: MerchantData): hxd.res.Sound {
         var var7: LevelMap;
@@ -20539,7 +20475,8 @@ this.applyHudLockFade();
         if (cx2 >= 0 && cx2 < var3.wid && var43 >= 0 && var43 < var3.hei) {
             if (var3.collisions[cx2 + var43 * var3.wid] & 8 != 0) {
                 if (var3.hasColl(cx2, var43 + 1)) {
-                    var15 = cx2 >= 0 && cx2 < var3.wid && var43 - 1 >= 0 && var43 - 1 < var3.hei && var3.collisions[cx2 + (var43 - 1) * var3.wid] & 512 != 0;
+                    var belowY: Int = var43 - 1;
+                    var15 = cx2 >= 0 && cx2 < var3.wid && belowY >= 0 && belowY < var3.hei && var3.collisions[cx2 + belowY * var3.wid] & 512 != 0;
                 } else {
                     var15 = true;
                 }
@@ -20563,20 +20500,16 @@ this.applyHudLockFade();
         var wetGround: Bool;
         if (!this.cd.fastCheck.exists(10485760)) {
             var var122: pr.Level = this._level;
-            var cx3: Int = this.cx;
-            var cy2: Int = this.cy;
-            var var24: tool.LevelAreaAffect = (cx3 >= 0 && cx3 < var122.map.wid && cy2 >= 0 && cy2 < var122.map.hei ? var122.fastAoeAccess[cx3 + cy2 * var122.map.wid] : null);
+            var map1: LevelMap = var122.map;
+            var var24: tool.LevelAreaAffect = (this.cx >= 0 && this.cx < map1.wid && this.cy >= 0 && this.cy < map1.hei ? var122.fastAoeAccess[this.cx + this.cy * var122.map.wid] : null);
             var var32: Bool;
             if (var24 != null && var24.a == 137) {
                 var32 = true;
             } else {
                 var var23: pr.Level;
                 var23 = this._level;
-                var cx4: Int;
-                cx4 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
-                var var28: tool.LevelAreaAffect = (cx4 >= 0 && cx4 < var23.map.wid && cy3 >= 0 && cy3 < var23.map.hei ? var23.fastAoeAccess[cx4 + cy3 * var23.map.wid] : null);
+                var map2: LevelMap = var23.map;
+                var var28: tool.LevelAreaAffect = (this.cx >= 0 && this.cx < map2.wid && this.cy >= 0 && this.cy < map2.hei ? var23.fastAoeAccess[this.cx + this.cy * var23.map.wid] : null);
                 var32 = var28 != null && var28.a == 94;
             }
             wetGround = var32 || this._level.map.biome.id == "Cliff";
@@ -21441,53 +21374,22 @@ this.applyHudLockFade();
                         } else {
                             var57 = this._level.map;
                         }
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var var59: Int;
-                        var59 = this.cy + 1;
-                        var var84: LevelMap;
-                        var var86: Int;
-                        var var87: Int;
-                        if (var57.hasColl(cx2, var59)) {
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var17: LevelMap;
+                        if (var57.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                            var25 = true;
+                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var var84: LevelMap;
                             if (this._level == null) {
-                                var17 = null;
+                                var84 = null;
                             } else {
-                                var17 = this._level.map;
+                                var84 = this._level.map;
                             }
-                            var groundYr: Float;
-                            groundYr = var17.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr2 >= groundYr && this.dy == 0.0) {
-                                var25 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var84 = null;
-                                    } else {
-                                        var84 = this._level.map;
-                                    }
-                                    var86 = this.cx;
-                                    var87 = this.cy;
-                                    var25 = var86 >= 0 && var86 < var84.wid && var87 >= 0 && var87 < var84.hei && var84.collisions[var86 + var87 * var84.wid] & 512 != 0;
-                                } else {
-                                    var25 = false;
-                                }
-                            }
+                            var var86: Int;
+                            var86 = this.cx;
+                            var var87: Int;
+                            var87 = this.cy;
+                            var25 = var86 >= 0 && var86 < var84.wid && var87 >= 0 && var87 < var84.hei && var84.collisions[var86 + var87 * var84.wid] & 512 != 0;
                         } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var84 = null;
-                                } else {
-                                    var84 = this._level.map;
-                                }
-                                var86 = this.cx;
-                                var87 = this.cy;
-                                var25 = var86 >= 0 && var86 < var84.wid && var87 >= 0 && var87 < var84.hei && var84.collisions[var86 + var87 * var84.wid] & 512 != 0;
-                            } else {
-                                var25 = false;
-                            }
+                            var25 = false;
                         }
                     } else {
                         var25 = false;

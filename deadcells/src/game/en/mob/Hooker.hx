@@ -243,7 +243,10 @@ class Hooker extends en.Mob {
         atk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("atk", null, null);
         };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28070(__ClosureCtx_13202.Ctx(atk, this), __lam0); };
+        atk.dynOnExecute = (power: Float) -> {
+        this._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", (this.cx + this.xr) * 24.0 + this.dir * 18, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 22.0, this.dir, 0.75, atk.getCastSpeed(), null);
+        atk.playReleaseSfx(null, null);
+    };
         atk.dynOnTouchEntity = (this_) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         tool.atk.AttackUtils.hit(a, this_);

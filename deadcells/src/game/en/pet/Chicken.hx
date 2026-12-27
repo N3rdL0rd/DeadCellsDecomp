@@ -41,68 +41,21 @@ class Chicken extends en.Pet {
         super.initGfx();
         super.initSprite(Assets.gameElements, null, null, null, null, null, null, null);
         this.spr.get_anim().registerStateAnim("chickenFlyFront", 4, null, function(): Bool {
-        var var2: LevelMap;
-        var var24: LevelMap;
-        var arg0Cx: Int;
-        var var26: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
         var var49: LevelMap;
         var var51: Int;
         var var52: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var24 = null;
+            if ((this._level == null ? null : this._level.map) != null) {
+                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var49 = (this._level == null ? null : this._level.map);
+                    var51 = this.cx;
+                    var52 = this.cy;
+                    var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
                 } else {
-                    var24 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var26 = this.cy + 1;
-                if (var24.hasColl(arg0Cx, var26)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var49 = null;
-                            } else {
-                                var49 = this._level.map;
-                            }
-                            var51 = this.cx;
-                            var52 = this.cy;
-                            var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = this._level.map;
-                        }
-                        var51 = this.cx;
-                        var52 = this.cy;
-                        var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var18 = false;
                 }
             } else {
                 var18 = false;
@@ -113,68 +66,21 @@ class Chicken extends en.Pet {
         return !var18 && this.delayedDirVal != 0;
     });
         this.spr.get_anim().registerStateAnim("chickenFlySide", 3, null, function(): Bool {
-        var var2: LevelMap;
-        var var24: LevelMap;
-        var arg0Cx: Int;
-        var var26: Int;
-        var arg0Yr: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
         var var49: LevelMap;
         var var51: Int;
         var var52: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var24 = null;
+            if ((this._level == null ? null : this._level.map) != null) {
+                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var49 = (this._level == null ? null : this._level.map);
+                    var51 = this.cx;
+                    var52 = this.cy;
+                    var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
                 } else {
-                    var24 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var26 = this.cy + 1;
-                if (var24.hasColl(arg0Cx, var26)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var49 = null;
-                            } else {
-                                var49 = this._level.map;
-                            }
-                            var51 = this.cx;
-                            var52 = this.cy;
-                            var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = this._level.map;
-                        }
-                        var51 = this.cx;
-                        var52 = this.cy;
-                        var18 = var51 >= 0 && var51 < var49.wid && var52 >= 0 && var52 < var49.hei && var49.collisions[var51 + var52 * var49.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var18 = false;
                 }
             } else {
                 var18 = false;
@@ -1269,69 +1175,18 @@ class Chicken extends en.Pet {
 
     public function getBeneathPf(): Platform {
         var var2: LevelMap;
-        var var28: LevelMap;
-        var cx2: Int;
-        var var30: Int;
-        var yr2: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
-        var var53: LevelMap;
-        var var55: Int;
-        var var56: Int;
-        var var74: LevelMap;
-        var var78: LevelMap;
         if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
+            var2 = (this._level == null ? null : this._level.map);
             if (var2 != null) {
-                if (this._level == null) {
-                    var28 = null;
+                var var28: LevelMap = (this._level == null ? null : this._level.map);
+                if (var28.hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var18 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var53: LevelMap = (this._level == null ? null : this._level.map);
+                    var18 = this.cx >= 0 && this.cx < var53.wid && this.cy >= 0 && this.cy < var53.hei && var53.collisions[this.cx + this.cy * var53.wid] & 512 != 0;
                 } else {
-                    var28 = this._level.map;
-                }
-                cx2 = this.cx;
-                var30 = this.cy + 1;
-                if (var28.hasColl(cx2, var30)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var53 = null;
-                            } else {
-                                var53 = this._level.map;
-                            }
-                            var55 = this.cx;
-                            var56 = this.cy;
-                            var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var53 = null;
-                        } else {
-                            var53 = this._level.map;
-                        }
-                        var55 = this.cx;
-                        var56 = this.cy;
-                        var18 = var55 >= 0 && var55 < var53.wid && var56 >= 0 && var56 < var53.hei && var53.collisions[var55 + var56 * var53.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
+                    var18 = false;
                 }
             } else {
                 var18 = false;
@@ -1343,22 +1198,13 @@ class Chicken extends en.Pet {
             return super.get_pf();
         }
         if (super.distToGroundCase() <= 3.0) {
-            if (this._level == null) {
-                var74 = null;
-            } else {
-                var74 = this._level.map;
-            }
-        } else {
-            return null;
+            var var74: LevelMap = (this._level == null ? null : this._level.map);
+            var cx3: Int = this.cx;
+            var var78: LevelMap = (this._level == null ? null : this._level.map);
+            var groundY: Int = var78.getGroundY(this.cx, this.cy);
+            return var74.platformGrid[cx3 + groundY * var74.wid];
         }
-        var cx3: Int = this.cx;
-        if (this._level == null) {
-            var78 = null;
-        } else {
-            var78 = this._level.map;
-        }
-        var groundY: Int = var78.getGroundY(this.cx, this.cy);
-        return var74.platformGrid[cx3 + groundY * var74.wid];
+        return null;
     }
 
     public function delayedDir(d: Int): Void {

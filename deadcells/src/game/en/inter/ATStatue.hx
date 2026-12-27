@@ -278,37 +278,22 @@ class ATStatue extends Entity {
         this._level.cm.__beginNewQueue();
         this._level.cm.__add(function() { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/temple_enmpop.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
         this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var var17: Float = this.cx + this.xr;
-        var var7: LevelMap = (this._level == null ? null : this._level.map);
-        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var var17: Float = this.cx + this.xr;
-        var var7: LevelMap = (this._level == null ? null : this._level.map);
-        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {
-        var fx2: Fx = this._level.fx;
-        var var17: Float = this.cx + this.xr;
-        var var7: LevelMap = (this._level == null ? null : this._level.map);
-        fx2.lightningBolt(var17 * 24.0, var7.getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
-    }, 0, null);
+            this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getCeilY(this.cx, this.cy, null, null) * 24, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        }, 0, null);
         this._level.cm.__add(function() {}, 100, null);
         this._level.cm.__add(function() {}, 200, null);
         this._level.cm.__add(() -> this._level.viewport.shakeS(0.0, 0.5, 0.3), 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, null), 0, null);
         this._level.cm.__add(function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, 200.0);
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, 200.0);
     }, 0, null);
         this._level.cm.__add(function() {
         this.isReleased = true;

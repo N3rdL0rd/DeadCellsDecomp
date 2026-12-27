@@ -106,12 +106,13 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
         super.setActivatedByHero(byHero);
         if (byHero) {
             var attackDataBaseDmg: Dynamic = this.attackData.baseDmg;
+            var rand: libs.Rand = null;
+            var flag = false;
             var var8: Float;
             if (attackDataBaseDmg == null) {
                 var8 = 0.0;
             } else {
-                var typeof2: Type.ValueType;
-                typeof2 = Type.typeof(attackDataBaseDmg);
+                var typeof2: Type.ValueType = Type.typeof(attackDataBaseDmg);
                 switch (typeof2) {
                     case TInt, TFloat:
                         var8 = cast(attackDataBaseDmg, Float);
@@ -129,39 +130,34 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                             var var18: Array<Float>;
                             var18 = attackDataBaseDmg;
                             if (var18.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var var44: Float;
-                                    var44 = var18[0];
+                                if (flag || Cdb.NO_RANDOM) {
+                                    var8 = var18[0];
+                                } else {
+                                    var var44: Float = var18[0];
                                     var var22: Float;
-                                    if (null == null) {
+                                    if (rand == null) {
                                         var22 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var var54: Float;
-                                        var54 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var54;
+                                        var var54: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = var54;
                                         var22 = 0.9 + ((Std.int(var54) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var var66: Float;
-                                    var66 = var44 * var22;
+                                    var var66: Float = var44 * var22;
                                     var var79: Float = (Type.typeof(var18[0]) == Type.ValueType.TInt ? Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0))) : var66);
                                     var8 = var79;
-                                } else {
-                                    var8 = var18[0];
                                 }
                             } else {
-                                if (false) {
+                                if (flag) {
                                     var8 = (var18[0] + var18[1]) * 0.5;
                                 } else {
-                                    if (null == null) {
-                                        var var97: Float;
-                                        var97 = var18[0];
-                                        var8 = var97 + Math.random() * (var18[1] - var97);
+                                    if (rand == null) {
+                                        var var97: Float = var18[0];
+                                        var var98: Float = var18[1];
+                                        var8 = var97 + Math.random() * (var98 - var97);
                                     } else {
-                                        var var113: Float;
-                                        var113 = var18[0];
-                                        var var121: Float;
-                                        var121 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var121;
+                                        var var113: Float = var18[0];
+                                        var var121: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                        rand.seed = var121;
                                         var8 = var113 + ((Std.int(var121) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var113);
                                     }
                                 }

@@ -146,16 +146,10 @@ class AlucardCoffin extends Entity {
     }
 
     public function disappear(): Void {
-        var _tween: Tween = this.tw.create_(function():Dynamic { return this.glow.alpha; }, (_setV:Dynamic) -> this.glow.alpha = cast(_setV, Float), cast 1, 0.0, null, 700.0);
+        var _tween: Tween = this.tw.create_(function():Dynamic { return this.glow.alpha; }, function(_setV:Dynamic):Void { this.glow.alpha = cast(_setV, Float); }, 1, 0.0, null, 700.0);
         _tween.onEnd = function() {
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var tw2: (Void -> Dynamic) = () -> this.glow_wireframe.alpha;
-        var var4: (Void -> Float) = (tw2 == null ? null : () -> cast(tw2(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.glow_wireframe.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 1, 0.0, 1000.0);
-        _tween.onEnd = () -> this.destroy();
+        var _tween2: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.glow_wireframe.alpha; }, function(_setV:Dynamic):Void { this.glow_wireframe.alpha = cast(_setV, Float); }, 1, 0.0, 1000.0);
+        _tween2.onEnd = () -> this.destroy();
     };
     }
 

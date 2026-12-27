@@ -195,15 +195,8 @@ class TrainingDoor extends en.Interactive {
         if (this.isOpen) {
             Audio.ME.stopMusic(cast 1);
             (new UseZDoor(by, this, function() {})).onDisposeCb = function() {
-        var var5: LaunchMode;
         Main.ME.writeSave();
-        var var14: Main = Main.ME;
-        if (this._level.game.isTraining()) {
-            var5 = LaunchMode.LoadSave;
-        } else {
-            var5 = LaunchMode.NewTrainingGame(this._level.game.data.cgData != null);
-        }
-        var14.launchGame(var5, null, null);
+        Main.ME.launchGame(if (this._level.game.isTraining()) LaunchMode.LoadSave else LaunchMode.NewTrainingGame(this._level.game.data.cgData != null), null, null);
     };
         } else {
             new ClassicDiscreetDoor(by, this, null);

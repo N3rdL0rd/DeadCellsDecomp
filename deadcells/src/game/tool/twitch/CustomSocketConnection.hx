@@ -113,18 +113,15 @@ class CustomSocketConnection {
     }
 
     public function analyse(rawData: String): Void {
-        var doParse2: Dynamic = null;
-        var var10: String;
         var jsonObject: { var data: String; var type: String; } = null;
         var payloadDecoded: String = null;
         try {
             var strData: String = haxe.crypto.Base64.decode(rawData).toString();
-            doParse2 = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
-            var var11: { var data: String; var type: String; } = doParse2;
+            var var11: { var data: String; var type: String; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(strData)).doParse());
             jsonObject = var11;
-            var payload: String = jsonObject.data;
+            var payload: String = var11.data;
             payloadDecoded = haxe.crypto.Base64.decode(payload).toString();
-            if (jsonObject.type == "connectionRequest" && !this.connected && this.connecting) {
+            if (var11.type == "connectionRequest" && !this.connected && this.connecting) {
                 this.sendConnectionData();
             } else {
                 if (var11.type == "connectionSuccessful") {
@@ -132,14 +129,8 @@ class CustomSocketConnection {
                     this.connecting = false;
                 }
             }
-        } catch (doParse2:Dynamic) {
-            var onError2: ((String, String) -> Void) = this.onError;
-            if (doParse2 == null) {
-                var10 = null;
-            } else {
-                var10 = Std.string(doParse2);
-            }
-            onError2(rawData, var10);
+        } catch (e:Dynamic) {
+            this.onError(rawData, e == null ? null : Std.string(e));
         }
         if (jsonObject != null && payloadDecoded != null) {
             this.onMessage(jsonObject.type, payloadDecoded);

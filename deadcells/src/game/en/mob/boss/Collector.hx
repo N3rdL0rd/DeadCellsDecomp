@@ -4124,95 +4124,44 @@ class Collector extends en.mob.Boss {
     }
 
     public function backToFight(): Void {
-        var var2: Room;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var var4: LevelMap = (this._level == null ? null : this._level.map);
-            var2 = var4.getRoomAt(this.cx, this.cy);
-        }
-        var ss: Marker = var2.getMarker("CustomSpot", "spawnMobMiddle");
+        var ss: Marker = (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).getMarker("CustomSpot", "spawnMobMiddle");
         var fx2: Fx = this._level.fx;
-        var var50: Float = this.cx + this.xr;
-        var var60: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var62: Room;
-        if (this._level == null) {
-            var62 = null;
-        } else {
-            var var64: LevelMap = (this._level == null ? null : this._level.map);
-            var62 = var64.getRoomAt(this.cx, this.cy);
-        }
-        var var75: Float = (var62.x + ss.cx + 0.5) * 24.0;
-        var var77: Room;
-        if (this._level == null) {
-            var77 = null;
-        } else {
-            var var79: LevelMap = (this._level == null ? null : this._level.map);
-            var77 = var79.getRoomAt(this.cx, this.cy);
-        }
-        fx2.entityTeleport(var50 * 24.0, var60, var75, (var77.y + ss.cy + 0.5) * 24.0, 16737792);
-        var var93: Room;
-        if (this._level == null) {
-            var93 = null;
-        } else {
-            var var95: LevelMap = (this._level == null ? null : this._level.map);
-            var93 = var95.getRoomAt(this.cx, this.cy);
-        }
-        var var101: Int = var93.x + ss.cx;
-        var var103: Room;
-        if (this._level == null) {
-            var103 = null;
-        } else {
-            var var105: LevelMap = (this._level == null ? null : this._level.map);
-            var103 = var105.getRoomAt(this.cx, this.cy);
-        }
-        super.setPosCase(var101, var103.y + ss.cy, null, null);
+        fx2.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + ss.cx + 0.5) * 24.0, ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + ss.cy + 0.5) * 24.0, 16737792);
+        super.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + ss.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + ss.cy, null, null);
         super.lockAiS(1.0);
         this.isSafe = false;
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic {
+        var tween: Tween = viewport2.tw.create_(function(): Dynamic {
             return viewport2.zoom;
         }, function(var1: Dynamic): Void {
             viewport2.set_zoom(cast(var1, Float));
-        }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        }, null, 1.0, null, 500.0);
+        tween.update(viewport2.updateSizes);
         this.cameraTrackingDisabled = false;
         this.numAtkBeforePause = 0;
         if (this.phase == 4) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(528482304, this.cd.baseFps, false);
+        } else if (this.numAtkBeforePause > 0) {
+            this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
         } else {
-            if (this.numAtkBeforePause > 0) {
-                this.cd._setS(528482304, 1.5, false);
-            } else {
-                if (this.phase == 1) {
-                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
-                } else {
-                    if (this.phase == 2) {
-                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
-                    } else {
-                        if (this.phase == 3) {
-                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
-                        }
-                    }
-                }
-                var cd7: tool.Cooldown;
-                cd7 = this.cd;
-                var cd8: tool.Cooldown;
-                cd8 = this.cd;
-                var get7: tool.Cooldown.CdInst;
-                get7 = this.cd.fastCheck.get(528482304);
-                var var284: Float = (get7 == null ? 0.0 : get7.frames);
-                cd7._setF(31457280, var284 / this.cd.baseFps * cd8.baseFps, false);
-                this.say(this.randomSay[this.currentSay], null, null, null);
-                this.currentSay++;
-                var currentSay2: Int;
-                currentSay2 = this.currentSay;
-                if (currentSay2 >= this.randomSay.length) {
-                    this.currentSay = 0;
-                }
-                this.numAtkBeforePause = (this.phase == 3 ? 2 : 3);
+            if (this.phase == 1) {
+                this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+            } else if (this.phase == 2) {
+                this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
+            } else if (this.phase == 3) {
+                this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
             }
+            var cd7: tool.Cooldown = this.cd;
+            var cd8: tool.Cooldown = this.cd;
+            var get7: tool.Cooldown.CdInst = this.cd.fastCheck.get(528482304);
+            cd7._setF(31457280, (get7 == null ? 0.0 : get7.frames) / this.cd.baseFps * cd8.baseFps, false);
+            this.say(this.randomSay[this.currentSay], null, null, null);
+            this.currentSay++;
+            if (this.currentSay >= this.randomSay.length) {
+                this.currentSay = 0;
+            }
+            this.numAtkBeforePause = (this.phase == 3 ? 2 : 3);
         }
         super.removeAllAffects(5);
         var phaseTimer2: Float = this.phaseTimer;

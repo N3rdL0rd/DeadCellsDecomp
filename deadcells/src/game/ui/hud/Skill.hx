@@ -307,7 +307,7 @@ class Skill extends h2d.Layers {
         if (ctrlBg) {
             this.mainBg = UIBox.drawBoxHud(0.0, 0.0, 0, 0, null);
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull");
+        var hSprite: HSprite = new HSprite(Assets.ui, "skillSlotFull", 0, null);
         var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -326,7 +326,7 @@ class Skill extends h2d.Layers {
         this.iconBgShader = new RGBReplace(0, 0, null);
         (cast this.iconBg.addShader(this.iconBgShader) : RGBReplace);
         this.setIconBgColors(null, null);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary");
+        var hSprite2: HSprite = new HSprite(Assets.ui, "skillSlotLegendary", 0, null);
         var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);

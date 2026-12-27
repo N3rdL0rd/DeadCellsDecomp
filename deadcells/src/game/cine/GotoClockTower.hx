@@ -27,19 +27,17 @@ class GotoClockTower extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        this.cm.__addParallel(() -> hero.spr.get_anim().play("what", null, null), 600, null);
+        this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("what", null, null); }, 600, null);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
     
         }, 1000, null);
-        this.cm.__add(() -> {
+        this.cm.__add(function(): Void {
         var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
         portal_.init();
-        var var10: Array<en.inter.Portal> = portal;
-        var10[0] = portal_;
-        return;
+        portal[0] = portal_;
     }, 0, null);
         this.cm.__add(function(): Void {
         portal[0].setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 + 10.0);

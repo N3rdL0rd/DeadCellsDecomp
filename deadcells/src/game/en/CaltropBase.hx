@@ -27,17 +27,10 @@ class CaltropBase extends Entity {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            var var14: Float;
             var var16: Bool;
             if (e._targetable && e.isOpponent(this.hero) && e.cy == this.cy) {
-                var var37: Float;
-                var37 = (e.cx + e.xr) * 24.0;
-                var14 = this.cx;
-                var14 += this.xr;
-                var14 *= 24.0;
-                var var40: Float;
-                var40 = var37 - var14;
-                var14 = (var40 < 0.0 ? -var40 : var40);
+                var var14: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                var14 = var14 < 0.0 ? -var14 : var14;
                 var16 = var14 < 24.0;
             } else {
                 var16 = false;
@@ -45,48 +38,16 @@ class CaltropBase extends Entity {
             var var27: Bool;
             if (var16) {
                 if (e._level != null) {
-                    var var17: LevelMap;
-                    if (e._level == null) {
-                        var17 = null;
-                    } else {
-                        var17 = e._level.map;
-                    }
+                    var var17: LevelMap = (e._level == null ? null : e._level.map);
                     if (var17 != null) {
-                        var var47: LevelMap;
-                        if (e._level == null) {
-                            var47 = null;
-                        } else {
-                            var47 = e._level.map;
-                        }
-                        var eCx: Int;
-                        eCx = e.cx;
-                        var var51: Int;
-                        var51 = e.cy + 1;
-                        var var77: LevelMap;
-                        var var79: Int;
-                        var var80: Int;
-                        if (var47.hasColl(eCx, var51)) {
-                            var eYr: Float;
-                            eYr = e.yr;
-                            var var20: LevelMap;
-                            if (e._level == null) {
-                                var20 = null;
-                            } else {
-                                var20 = e._level.map;
-                            }
-                            var14 = e.xr;
-                            var14 = var20.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                            if (eYr >= var14 && e.dy == 0.0) {
+                        if ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1)) {
+                            if (e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                                 var27 = true;
                             } else {
                                 if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                    if (e._level == null) {
-                                        var77 = null;
-                                    } else {
-                                        var77 = e._level.map;
-                                    }
-                                    var79 = e.cx;
-                                    var80 = e.cy;
+                                    var var77: LevelMap = (e._level == null ? null : e._level.map);
+                                    var var79: Int = e.cx;
+                                    var var80: Int = e.cy;
                                     var27 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
                                 } else {
                                     var27 = false;
@@ -94,13 +55,9 @@ class CaltropBase extends Entity {
                             }
                         } else {
                             if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var77 = null;
-                                } else {
-                                    var77 = e._level.map;
-                                }
-                                var79 = e.cx;
-                                var80 = e.cy;
+                                var var77: LevelMap = (e._level == null ? null : e._level.map);
+                                var var79: Int = e.cx;
+                                var var80: Int = e.cy;
                                 var27 = var79 >= 0 && var79 < var77.wid && var80 >= 0 && var80 < var77.hei && var77.collisions[var79 + var80 * var77.wid] & 512 != 0;
                             } else {
                                 var27 = false;

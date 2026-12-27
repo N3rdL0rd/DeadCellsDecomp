@@ -1126,20 +1126,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initMove(): Void {
         this.move = new tool.mv.MvFly(this);
         super.get_mvFly().onTargetReached = function() {
-        var arg0Cd3: tool.Cooldown;
-        var arg0Cd4: tool.Cooldown;
         if (this.moveDest != null) {
             this.setPosPixel(this.moveDest.x, this.moveDest.y + (this.cy + this.yr) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
         }
         this.resetMove();
         if (this.phases[this.bossLevel] == 0) {
-            var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._setF(748683264, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false);
+            var cd0: tool.Cooldown = this.cd;
+            cd0._setF(748683264, (1.0 + Math.random() * 2.0) * cd0.baseFps, false);
             return;
         }
         if (this.cd.fastCheck.exists(752877568)) {
-            var arg0Cd2: tool.Cooldown = this.cd;
-            arg0Cd2._unsetK(752877568);
+            this.cd._unsetK(752877568);
             this.unlockAi();
             if (this.scytheComboFx != null) {
                 this.scytheComboFx.kill();
@@ -1147,8 +1144,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (this.scytheThrow.isReady() && Math.random() < 0.5) {
                 this.lockAiS(0.1);
-                arg0Cd3 = this.cd;
-                arg0Cd3._setF(748683264, 0.15 * this.cd.baseFps, false);
+                this.cd._setF(748683264, 0.15 * this.cd.baseFps, false);
             } else {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
                 this.spr.get_anim().play("hacheMenu_deleteSythe", null, null);
@@ -1156,14 +1152,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetMove();
                 this.lockAiAdaptedS(0.8 + Math.random() * 0.5);
                 this.resetAffectResist();
-                arg0Cd4 = this.cd;
-                arg0Cd4._setF(748683264, 0.1 * this.cd.baseFps, false);
+                this.cd._setF(748683264, 0.1 * this.cd.baseFps, false);
             }
             return;
         }
         this.lockAiAdaptedS(0.4);
-        var arg0Cd5: tool.Cooldown = this.cd;
-        arg0Cd5._setF(748683264, 0.5 * this.cd.baseFps, false);
+        this.cd._setF(748683264, 0.5 * this.cd.baseFps, false);
     };
     }
 
@@ -2167,37 +2161,24 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.nextAction = usableActions.draw(null);
         }
-        var var107: Int = Type.enumIndex(this.nextAction);
-        var cxDest: Int;
-        var dirToHero: Int;
-        var xDest: Float;
-        switch (var107) {
+        switch (Type.enumIndex(this.nextAction)) {
             case 1, 3:
-                if (Math.abs(this.cx - this.arenaRight.cx) < Math.abs(this.cx - this.arenaLeft.cx)) {
-                    cxDest = this.arenaRight.cx;
-                } else {
-                    cxDest = this.arenaLeft.cx;
-                }
-                var gameHero3: en.Hero = this._level.game.hero;
-                this.moveDest = new tool.FPoint((cxDest + 0.5) * 24.0, (gameHero3.cy + gameHero3.yr) * 24.0 - this.hei / 2.0 - 5.0);
+                var cxDest: Int = if (Math.abs(this.cx - this.arenaRight.cx) < Math.abs(this.cx - this.arenaLeft.cx)) this.arenaRight.cx else this.arenaLeft.cx;
+                var gameHeroA: en.Hero = this._level.game.hero;
+                this.moveDest = new tool.FPoint((cxDest + 0.5) * 24.0, (gameHeroA.cy + gameHeroA.yr) * 24.0 - this.hei / 2.0 - 5.0);
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Distance;
                 this.moveSpeed = 0.7;
             case 2:
-                var gameHero4: en.Hero = this._level.game.hero;
-                if (gameHero4 == null) {
-                    dirToHero = this.dir;
-                } else {
-                    dirToHero = ((gameHero4.cx + gameHero4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var gameHeroB: en.Hero = this._level.game.hero;
+                var dirToHeroB: Int = gameHeroB == null ? this.dir : ((gameHeroB.cx + gameHeroB.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var gameHeroC: en.Hero = this._level.game.hero;
+                var xDestB: Float = (gameHeroC.cx + gameHeroC.xr) * 24.0 - dirToHeroB * 3 * 24;
+                if (dirToHeroB < 0 && (this.arenaRight.cx + 1) * 24 < xDestB || dirToHeroB > 0 && xDestB < this.arenaLeft.cx * 24) {
+                    var gameHeroD: en.Hero = this._level.game.hero;
+                    xDestB = (gameHeroD.cx + gameHeroD.xr) * 24.0 + dirToHeroB * 3 * 24;
                 }
-                var gameHero5: en.Hero = this._level.game.hero;
-                xDest = (gameHero5.cx + gameHero5.xr) * 24.0 - dirToHero * 3 * 24;
-                if (dirToHero < 0 && (this.arenaRight.cx + 1) * 24 < xDest || dirToHero > 0 && xDest < this.arenaLeft.cx * 24) {
-                    var gameHero2: en.Hero;
-                    gameHero2 = this._level.game.hero;
-                    xDest = (gameHero2.cx + gameHero2.xr) * 24.0 + dirToHero * 3 * 24;
-                }
-                var gameHero6: en.Hero = this._level.game.hero;
-                this.moveDest = new tool.FPoint(xDest, (gameHero6.cy + gameHero6.yr) * 24.0 - this.hei / 2.0 - 12.0);
+                var gameHeroE: en.Hero = this._level.game.hero;
+                this.moveDest = new tool.FPoint(xDestB, (gameHeroE.cy + gameHeroE.yr) * 24.0 - this.hei / 2.0 - 12.0);
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Distance;
                 this.moveSpeed = 0.7;
             case 4:
@@ -2206,21 +2187,16 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd2._setF(748683264, 0.25 * this.cd.baseFps, false);
                 this.resetMove();
             case 5:
-                var gameHero7: en.Hero = this._level.game.hero;
-                if (gameHero7 == null) {
-                    dirToHero = this.dir;
-                } else {
-                    dirToHero = ((gameHero7.cx + gameHero7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var gameHeroF: en.Hero = this._level.game.hero;
+                var dirToHeroF: Int = gameHeroF == null ? this.dir : ((gameHeroF.cx + gameHeroF.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var gameHeroG: en.Hero = this._level.game.hero;
+                var xDestF: Float = (gameHeroG.cx + gameHeroG.xr) * 24.0 - dirToHeroF * 24;
+                if (dirToHeroF < 0 && (this.arenaRight.cx + 1) * 24 < xDestF || dirToHeroF > 0 && xDestF < this.arenaLeft.cx * 24) {
+                    var gameHeroH: en.Hero = this._level.game.hero;
+                    xDestF = (gameHeroH.cx + gameHeroH.xr) * 24.0 + dirToHeroF * 24;
                 }
-                var gameHero8: en.Hero = this._level.game.hero;
-                xDest = (gameHero8.cx + gameHero8.xr) * 24.0 - dirToHero * 24;
-                if (dirToHero < 0 && (this.arenaRight.cx + 1) * 24 < xDest || dirToHero > 0 && xDest < this.arenaLeft.cx * 24) {
-                    var gameHero9: en.Hero;
-                    gameHero9 = this._level.game.hero;
-                    xDest = (gameHero9.cx + gameHero9.xr) * 24.0 + dirToHero * 24;
-                }
-                var gameHero10: en.Hero = this._level.game.hero;
-                this.moveDest = new tool.FPoint(xDest, (gameHero10.cy + gameHero10.yr) * 24.0 - this.hei / 2.0 - 5.0);
+                var gameHeroI: en.Hero = this._level.game.hero;
+                this.moveDest = new tool.FPoint(xDestF, (gameHeroI.cy + gameHeroI.yr) * 24.0 - this.hei / 2.0 - 5.0);
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Distance;
                 this.moveSpeed = 0.7;
         }

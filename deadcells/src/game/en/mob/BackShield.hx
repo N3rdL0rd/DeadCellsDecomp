@@ -269,11 +269,6 @@ class BackShield extends en.Mob {
     this.spr.get_anim().play("atkLoad", null, null).loop(null);
 };
         atk.dynOnExecute = function(_arg: Float) {
-        var var74: Float;
-        var var78: Float;
-        var var80: Int;
-        var pf: Platform;
-        var var88: Float;
         this.spr.get_anim().play("atk", null, null);
         var d: Int = this.dir * 3;
         this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + d * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16742656);
@@ -281,17 +276,19 @@ class BackShield extends en.Mob {
         if (this.life > 0 && !this.destroyed) {
             var var62: Int = (var58 > 0.0 ? 1 : -1);
             var var72: Float = 0.5 + (this.dx + this.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
+            var var74: Float;
             if (this.get_pf() == null) {
                 var74 = 0.0;
             } else {
-                var78 = this.cx + this.xr;
+                var var78: Float = this.cx + this.xr;
+                var var80: Int;
                 if (var62 == -1) {
                     var80 = this.get_pf().left;
                 } else {
-                    pf = this.get_pf();
+                    var pf: Platform = this.get_pf();
                     var80 = pf.left + pf.wid - 1 + 1;
                 }
-                var88 = var78 - var80;
+                var var88: Float = var78 - var80;
                 var74 = (var88 < 0.0 ? -var88 : var88);
             }
             if (var72 < var74) {

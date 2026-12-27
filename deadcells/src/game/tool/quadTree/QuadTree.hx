@@ -188,14 +188,14 @@ class QuadTree {
             return false;
         }
         this.nbEntities++;
-        if (this.divided || this.entities.length >= this.capacity && this.minimumSquareSize < this.boundary.w / 2.0 && this.minimumSquareSize < this.boundary.h / 2.0) {
-            if (!this.divided) {
-                this.subdivide();
-            }
-        } else {
+        if ((this.entities.length < this.capacity || this.minimumSquareSize >= this.boundary.w / 2.0 || this.minimumSquareSize >= this.boundary.h / 2.0) && this.divided == false) {
             this.points.push(point);
             this.entities.push(entity);
             return true;
+        } else {
+            if (!this.divided && this.minimumSquareSize < this.boundary.w / 2.0 && this.minimumSquareSize < this.boundary.h / 2.0) {
+                this.subdivide();
+            }
         }
         if (this.divided) {
             if (this.northEast.insert(point.cx, point.cy, entity)) {

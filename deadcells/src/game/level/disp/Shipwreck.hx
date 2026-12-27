@@ -846,130 +846,63 @@ class Shipwreck extends DynamicBiomeDisp {
         var ncolSelector: Selector = new Selector(65792, 65800, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         ncolSelector = new Selector(768, 776, Compare.Equal, 0, null);
-        var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
-        while (iterator2.hasNext()) {
-            rects.push(iterator2.next());
+        {
+            var iterator2: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
+            while (iterator2.hasNext()) {
+                var r: Rectangle = iterator2.next();
+                rects.push(r);
+            }
         }
         var ncolSelector1: Selector = new Selector(4194560, 4194568, Compare.Equal, 0, null);
-        var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
-        while (iterator3.hasNext()) {
-            rects.push(iterator3.next());
+        {
+            var iterator3: { function hasNext(): Bool; function next(): Rectangle; } = (cast this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.MinRects) : { function iterator(): { function hasNext(): Bool; function next(): Rectangle; }; }).iterator();
+            while (iterator3.hasNext()) {
+                var r: Rectangle = iterator3.next();
+                rects.push(r);
+            }
         }
-        spriteName = "outline/outlineBoatCornerFront";
-        var outlineBoatSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize(spriteName);
+        var cornerSpriteName: String = "outline/outlineBoatCornerFront";
+        var outlineBoatSpriteSizes: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = this.getSortedDeckOfTileSize(cornerSpriteName);
         var maxWidth: Int = this.getMaxWidth(outlineBoatSpriteSizes);
         var maxHeight: Int = this.getMaxHeight(outlineBoatSpriteSizes);
         var maxSideLength: Float = Math.max(maxWidth, maxHeight);
         if (outlineBoatSpriteSizes.length != 0) {
             outlineBoatSpriteSizes.reverse();
             var cornerPoints: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-            var wid: Int;
-            var hei: Int;
             for (rect in rects) {
-                if (rect.x != 0 && rect.x != this.lmap.wid - 1 && rect.y != 0 && rect.y != this.lmap.hei - 1) {
-                    cornerPoints.push(new tool.CPoint(rect.x, rect.y));
-                    if (rect.wid > 1) {
-                        cornerPoints.push(new tool.CPoint(rect.x + rect.wid - 1, rect.y));
-                    } else {
-                        if (rect.hei > 1) {
-                            cornerPoints.push(new tool.CPoint(rect.x, rect.y + rect.hei - 1));
-                        }
+                if (rect.x == 0 || rect.x == this.lmap.wid - 1 || rect.y == 0 || rect.y == this.lmap.hei - 1) {
+                    continue;
+                }
+                cornerPoints.push(new tool.CPoint(rect.x, rect.y));
+                if (rect.wid > 1) {
+                    cornerPoints.push(new tool.CPoint(rect.x + rect.wid - 1, rect.y));
+                } else {
+                    if (rect.hei > 1) {
+                        cornerPoints.push(new tool.CPoint(rect.x, rect.y + rect.hei - 1));
                     }
                 }
             }
             var flipMode: TileFlipMode = TileFlipMode.None;
+            var cx: Int;
+            var cy: Int;
             for (point in cornerPoints) {
-                var cx: Int;
                 cx = point.cx;
-                var cy: Int;
                 cy = point.cy;
-                var lmap6: LevelMap;
-                lmap6 = this.lmap;
-                var var153: Bool = (cx - 1 >= 0 && cx - 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.collisions[cx - 1 + cy * lmap6.wid] & 225 == 1 : true);
-                var var38: Bool;
-                if (var153) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    if (cx >= 0 && cx < lmap2.wid && cy - 1 >= 0 && cy - 1 < lmap2.hei) {
-                        var38 = lmap2.collisions[cx + (cy - 1) * lmap2.wid] & 225 == 1;
-                    } else {
-                        var38 = true;
-                    }
-                } else {
-                    var38 = false;
-                }
-                var var42: CornerType;
                 var type: CornerType;
-                if (var38) {
-                    var42 = CornerType.TopLeft;
-                    type = var42;
+                if (this.lmap.hasCollEq(cx - 1, cy, 225, 1) && this.lmap.hasCollEq(cx, cy - 1, 225, 1)) {
+                    type = CornerType.TopLeft;
+                } else if (this.lmap.hasCollEq(cx + 1, cy, 225, 1) && this.lmap.hasCollEq(cx, cy - 1, 225, 1)) {
+                    type = CornerType.TopRight;
+                } else if (this.lmap.hasCollEq(cx - 1, cy, 225, 1) && this.lmap.hasCollEq(cx, cy + 1, 225, 1)) {
+                    type = CornerType.BotLeft;
+                } else if (this.lmap.hasCollEq(cx + 1, cy, 225, 1) && this.lmap.hasCollEq(cx, cy + 1, 225, 1)) {
+                    type = CornerType.BotRight;
                 } else {
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
-                    var var190: Bool = (cx + 1 >= 0 && cx + 1 < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.collisions[cx + 1 + cy * lmap7.wid] & 225 == 1 : true);
-                    var var43: Bool;
-                    if (var190) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
-                        if (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei) {
-                            var43 = lmap3.collisions[cx + (cy - 1) * lmap3.wid] & 225 == 1;
-                        } else {
-                            var43 = true;
-                        }
-                    } else {
-                        var43 = false;
-                    }
-                    if (var43) {
-                        var42 = CornerType.TopRight;
-                        type = var42;
-                    } else {
-                        var lmap8: LevelMap;
-                        lmap8 = this.lmap;
-                        var var227: Bool = (cx - 1 >= 0 && cx - 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.collisions[cx - 1 + cy * lmap8.wid] & 225 == 1 : true);
-                        var var46: Bool;
-                        if (var227) {
-                            var lmap4: LevelMap;
-                            lmap4 = this.lmap;
-                            if (cx >= 0 && cx < lmap4.wid && cy + 1 >= 0 && cy + 1 < lmap4.hei) {
-                                var46 = lmap4.collisions[cx + (cy + 1) * lmap4.wid] & 225 == 1;
-                            } else {
-                                var46 = true;
-                            }
-                        } else {
-                            var46 = false;
-                        }
-                        if (var46) {
-                            var42 = CornerType.BotLeft;
-                            type = var42;
-                        } else {
-                            var lmap9: LevelMap;
-                            lmap9 = this.lmap;
-                            var var264: Bool = (cx + 1 >= 0 && cx + 1 < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.collisions[cx + 1 + cy * lmap9.wid] & 225 == 1 : true);
-                            var var49: Bool;
-                            if (var264) {
-                                var lmap5: LevelMap;
-                                lmap5 = this.lmap;
-                                if (cx >= 0 && cx < lmap5.wid && cy + 1 >= 0 && cy + 1 < lmap5.hei) {
-                                    var49 = lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 225 == 1;
-                                } else {
-                                    var49 = true;
-                                }
-                            } else {
-                                var49 = false;
-                            }
-                            if (!var49) {
-                                continue;
-                            }
-                            var42 = CornerType.BotRight;
-                            type = var42;
-                        }
-                    }
+                    continue;
                 }
-                var dx: Int;
-                dx = 0;
-                var dy: Int;
-                dy = 0;
-                switch (var42) {
+                var dx: Int = 0;
+                var dy: Int = 0;
+                switch (type) {
                     case TopLeft:
                         dx = 1;
                         dy = 1;
@@ -983,49 +916,19 @@ class Shipwreck extends DynamicBiomeDisp {
                         dx = 1;
                         dy = -1;
                 }
-                wid = 0;
-                var valid: Bool;
-                valid = true;
-                while (valid) {
-                    var var291: Float;
-                    var291 = wid;
-                    if (!(maxSideLength >= var291)) {
-                        break;
-                    }
+                var wid: Int = 0;
+                var valid: Bool = true;
+                while (valid && maxSideLength >= wid) {
                     wid++;
-                    var tx: Int;
-                    tx = cx + wid * dx;
-                    var lmap10: LevelMap;
-                    lmap10 = this.lmap;
-                    var var310: Bool = (tx >= 0 && tx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.collisions[tx + cy * lmap10.wid] & 225 == 1 : true);
-                    if (!var310) {
-                        var lmap11: LevelMap;
-                        lmap11 = this.lmap;
-                        valid = tx < 0 || tx >= lmap11.wid || cy - dy < 0 || cy - dy >= lmap11.hei || lmap11.collisions[tx + (cy - dy) * lmap11.wid] & 225 == 1;
-                    } else {
-                        valid = false;
-                    }
+                    var tx: Int = cx + wid * dx;
+                    valid = !this.lmap.hasCollEq(tx, cy, 225, 1) && this.lmap.hasCollEq(tx, cy - dy, 225, 1);
                 }
-                hei = 0;
-                valid = true;
-                while (valid) {
-                    var var330: Float;
-                    var330 = hei;
-                    if (!(maxSideLength >= var330)) {
-                        break;
-                    }
+                var hei: Int = 0;
+                var valid2: Bool = true;
+                while (valid2 && maxSideLength >= hei) {
                     hei++;
-                    var ty: Int;
-                    ty = cy + hei * dy;
-                    var lmap12: LevelMap;
-                    lmap12 = this.lmap;
-                    if (!(lmap12.hasCollEq(cx, ty, 225, 1))) {
-                        var lmap13: LevelMap;
-                        lmap13 = this.lmap;
-                        valid = cx - dx < 0 || cx - dx >= lmap13.wid || ty < 0 || ty >= lmap13.hei || lmap13.collisions[cx - dx + ty * lmap13.wid] & 225 == 1;
-                    } else {
-                        valid = false;
-                    }
+                    var ty: Int = cy + hei * dy;
+                    valid2 = !this.lmap.hasCollEq(cx, ty, 225, 1) && this.lmap.hasCollEq(cx - dx, ty, 225, 1);
                 }
                 switch (type) {
                     case TopLeft:
@@ -1037,8 +940,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     case BotLeft:
                         cy = cy - hei + 1;
                 }
-                var tileData: { var frames: Array<Int>; var height: Int; var width: Int; };
-                tileData = this.getBiggestSpriteSizeThatFit(wid, hei, outlineBoatSpriteSizes);
+                var tileData: { var frames: Array<Int>; var height: Int; var width: Int; } = this.getBiggestSpriteSizeThatFit(wid, hei, outlineBoatSpriteSizes);
                 switch (type) {
                     case TopLeft:
                         flipMode = TileFlipMode.FlipY;
@@ -1049,23 +951,18 @@ class Shipwreck extends DynamicBiomeDisp {
                     case BotLeft:
                         flipMode = TileFlipMode.None;
                 }
-                var var392: Int;
                 switch (type) {
                     case TopLeft:
                     case TopRight:
                         cx += wid - tileData.width;
                     case BotRight:
-                        var392 = cx + (wid - tileData.width);
-                        cx = var392;
+                        cx += wid - tileData.width;
                         cy += hei - tileData.height;
                     case BotLeft:
                         cy += hei - tileData.height;
                 }
-                var tileDataFrames: Array<Int>;
-                tileDataFrames = tileData.frames;
-                var frame: Int;
-                frame = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
-                super.addTileAtFrame(this.groupFrontWalls, spriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
+                var frame: Int = tileData.frames[Std.random(tileData.frames.length - 1 + 1)];
+                super.addTileAtFrame(this.groupFrontWalls, cornerSpriteName, cx, cy, frame, cast 0, cast 0, cast 0, cast 0, 2, 0, null, flipMode, null, null);
             }
         }
     }
@@ -1811,19 +1708,11 @@ class Shipwreck extends DynamicBiomeDisp {
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
-        var var4: Int = this.holeCpt + 1;
-        this.holeCpt = var4;
-        var4 = var4 % 2;
-        var doHoles: Bool = var4 != 0 || r.flags.value & 32 != 0;
-        var hei: Int;
-        var4 = r.y + r.hei;
-        var horizonCY2: Int = this.horizonCY;
-        var wid: Int;
-        if (horizonCY2 >= var4) {
+        var doHoles: Bool = ++this.holeCpt % 2 != 0 || (r.flags.value & 32) != 0;
+        if (r.y + r.hei <= this.horizonCY) {
             super.createHoles(r, true, false, false);
         } else {
-            var4 = r.y;
-            if (var4 < this.horizonCY && this.horizonCY < r.y + r.hei) {
+            if (r.y < this.horizonCY && this.horizonCY < r.y + r.hei) {
                 if (this.horizonCY - r.y > 8) {
                     this.createHolesWithBounds(r, new Rectangle(r.x, r.y, r.wid, this.horizonCY - r.y), true, false, false);
                 }
@@ -1838,23 +1727,19 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         for (m in r.getMarkersOfType("CustomDeco")) {
             if (m.customId == "SW_Diorama") {
-                var posX: Int;
-                posX = (r.x + m.cx) * 24;
-                var posY: Int;
-                posY = (r.y + m.cy) * 24;
-                wid = m.width * 24;
-                hei = m.height * 24;
+                var posX: Int = (r.x + m.cx) * 24;
+                var posY: Int = (r.y + m.cy) * 24;
+                var wid: Int = m.width * 24;
+                var hei: Int = m.height * 24;
                 this.dioramaFog = new h2d.Graphics(null);
                 this.dioramaFog.blendMode = h2d.BlendMode.Alpha;
                 this.dioramaFog.beginFill(this.lmap.infos.props.fogColor, 1.0);
                 this.dioramaFog.drawRect(posX, posY, wid, hei);
                 this.dioramaFog.endFill();
                 this.level.scroller.addChildAt(this.dioramaFog, Const.DP_ROOM_SMOKE);
-                var tex: h3d.mat.Texture;
-                tex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+                var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                 tex.set_wrap(h3d.mat.Wrap.Repeat);
-                var fogShader: Foggy;
-                fogShader = new Foggy(tex);
+                var fogShader: Foggy = new Foggy(tex);
                 fogShader.speed__ = 0.015;
                 fogShader.contrib__ = 1.0;
                 fogShader.constModified = true;

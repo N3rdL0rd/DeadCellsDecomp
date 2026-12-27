@@ -1764,14 +1764,7 @@ class OldMobSkill extends OldSkill {
                 } else {
                     var134 = true;
                 }
-                var var43: pr.Game;
-                var43 = pr.Game.ME;
-                var curLevel2: pr.Level;
-                curLevel2 = var43.curLevel;
-                var curLevelFx: Fx;
-                curLevelFx = var43.curLevel.fx;
-                var var45: Null<Int> = (var134 ? 65280 : 16711680);
-                curLevelFx.debugArea(a1, var45);
+                pr.Game.ME.curLevel.fx.debugArea(a1, (var134 ? 65280 : 16711680));
             }
         }
         if (this.chargeMaxF <= 0.0) {

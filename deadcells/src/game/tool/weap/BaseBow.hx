@@ -322,23 +322,15 @@ class BaseBow extends tool.Cooldown.Weapon {
     }
 
     public override function interrupt(): Void {
-        var var44: Float;
-        var var48: Float;
-        var var11: Bool;
-        var var22: Bool;
-        var kind2: tool.InventItemKind;
-        var var20: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var28: Bool;
-        var var92: Bool;
-        var var39: LibGroup;
         var dynamicCharge2: Int = super.get_curSkillInf().dynamicCharge;
+        var var11: Bool;
         if (dynamicCharge2 == 3) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
+            var var44: Float;
             if (curSkill.chargeF <= 0.01) {
                 var44 = 1.0;
             } else {
+                var var48: Float;
                 var48 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
                 var44 = (var48 < 0.0 ? 0.0 : (var48 > 1.0 ? 1.0 : var48));
             }
@@ -346,11 +338,15 @@ class BaseBow extends tool.Cooldown.Weapon {
         } else {
             var11 = false;
         }
+        var var92: Bool;
         if (var11) {
             var item2: tool.InventItem = this.item;
+            var var22: Bool;
+            var var20: String;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var22 = false;
             } else {
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
                 switch (kind2) {
                     case Weapon(enumParam113):
@@ -382,9 +378,12 @@ class BaseBow extends tool.Cooldown.Weapon {
                 }
                 var22 = var20 != null;
             }
+            var var28: Bool;
             if (var22) {
                 if (item2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind3: tool.InventItemKind;
                     kind3 = item2.kind;
                     switch (kind3) {
                         case Weapon(enumParam125):
@@ -431,6 +430,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         if (this.owner.cd.fastCheck.exists(1279262720) && this.owner.spr.groupName != this.getAnimId()) {
             var sprLib: SpriteLib = this.owner.spr.lib;
             var animId: String = this.getAnimId();
+            var var39: LibGroup;
             if (animId == null) {
                 var39 = sprLib.currentGroup;
             } else {
@@ -539,14 +539,13 @@ class BaseBow extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        var lockCtrlAfter2: Float = super.get_curSkillInf().lockCtrlAfter;
-        if (lockCtrlAfter2 > 0.0) {
+        if (super.get_curSkillInf().lockCtrlAfter > 0.0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             ownerCd._setF(1279262720, super.get_curSkillInf().lockCtrlAfter * ownerCd2.baseFps, false);
         }
         if (!this.disableSounds) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         this.playShootAnim();
         this.shoot(null);

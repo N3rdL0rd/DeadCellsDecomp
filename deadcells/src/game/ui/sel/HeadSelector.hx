@@ -57,11 +57,6 @@ class HeadSelector extends GridSelector {
     }
 
     public override function initGrid(): Void {
-        var heroHead: tool.HeroHead;
-        var var36: pr.Game;
-        var user2: User;
-        var hasUnlockedItem2: Bool;
-        var var41: ((Dynamic, Dynamic) -> Int);
         this.heads = ([] : Array<{ var head: tool.HeroHead; var id: String; }>);
         var i: Int = 0;
         this.headContainer = new h2d.Object<Dynamic>(this.root);
@@ -69,6 +64,7 @@ class HeadSelector extends GridSelector {
         var get2: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
         var headContainer2: h2d.Object<Dynamic> = this.headContainer;
         if (var14 == null) {
             var14 = 0.0;
@@ -85,34 +81,23 @@ class HeadSelector extends GridSelector {
         pivot2.centerFactorY = cast(var14, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.lockedSprite = hSprite;
         this.lockedSprite.set_visible(false);
-        var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = cast (cast (Data.customHead.all)).copy();
+        var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = (cast Data.customHead.all : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>).copy();
         for (headInf in availableHeads) {
-            heroHead = null;
-            var36 = pr.Game.ME;
-            user2 = var36.user;
-            hasUnlockedItem2 = var36.user.itemMeta.hasUnlockedItem(headInf.item);
-            if (hasUnlockedItem2) {
+            var heroHead: tool.HeroHead = null;
+            if (pr.Game.ME.user.itemMeta.hasUnlockedItem(headInf.item)) {
                 heroHead = this.createHeroHead(headInf);
             }
             i++;
-            this.heads.push(cast { id: headInf.item, head: heroHead });
+            this.heads.push({ id: headInf.item, head: heroHead });
         }
-        var heads2: Array<{ var head: tool.HeroHead; var id: String; }> = cast this.heads;
-        if (((a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1)) == null) {
-            var41 = null;
-        } else {
-            var41 = (a, b) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1);
-        }
-        heads2.sort(var41);
+        this.heads.sort((a: { var head: tool.HeroHead; var id: String; }, b: { var head: tool.HeroHead; var id: String; }) -> (pr.Game.ME.user.itemMeta.hasUnlockedItem(a.id) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1));
         super.initEntries(this.heads.length);
-        var headsLength: Int = this.heads.length;
-        for (i in 0...headsLength) {
+        for (i in 0...this.heads.length) {
             if (this.heads[i].id == this.userHead) {
                 this.curHeadId = i;
                 break;

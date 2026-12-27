@@ -2769,130 +2769,95 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
     }
 
     public function onOwnerTouch(e: Entity): Void {
-        if (!super.isActive()) {
-            return;
-        }
-        var var100: Bool;
-        if (Std.is(e, en.Mob) && this.hero.isOpponent(e) && e._targetable) {
-            var var23: Bool;
-            if (e._level != null) {
-                var var8: LevelMap;
-                if (e._level == null) {
-                    var8 = null;
-                } else {
-                    var8 = e._level.map;
-                }
-                if (var8 != null) {
-                    var var56: LevelMap;
-                    if (e._level == null) {
-                        var56 = null;
-                    } else {
-                        var56 = e._level.map;
-                    }
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var var58: Int;
-                    var58 = e.cy + 1;
-                    var var82: LevelMap;
-                    var var84: Int;
-                    var var85: Int;
-                    if (var56.hasColl(eCx, var58)) {
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var var13: LevelMap;
-                        if (e._level == null) {
-                            var13 = null;
-                        } else {
-                            var13 = e._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var13.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= groundYr && e.dy == 0.0) {
-                            var23 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var82 = null;
-                                } else {
-                                    var82 = e._level.map;
-                                }
-                                var84 = e.cx;
-                                var85 = e.cy;
-                                var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
-                            } else {
-                                var23 = false;
-                            }
-                        }
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var82 = null;
-                            } else {
-                                var82 = e._level.map;
-                            }
-                            var84 = e.cx;
-                            var85 = e.cy;
-                            var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
-                        } else {
-                            var23 = false;
-                        }
-                    }
-                } else {
-                    var23 = false;
-                }
-            } else {
-                var23 = false;
-            }
-            var100 = !var23;
-        } else {
-            var100 = false;
-        }
-        var var125: Bool;
-        if (var100) {
-            var cd2: tool.Cooldown = this.cd;
-            var var106: Int = 727711744 | (e.__uid & 2097151);
-            var cdBaseFps: Float = this.cd.baseFps;
-            var var109: Bool;
-            if (cd2.fastCheck.exists(var106)) {
-                var109 = true;
-            } else {
-                cd2._setF(var106, cdBaseFps, false);
-                var109 = false;
-            }
-            var125 = !var109;
-        } else {
-            var125 = false;
-        }
-        if (var125) {
-            var hero2: en.Hero = this.hero;
-            var var136: Dynamic;
-            if (this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
-                var136 = cast(this.skillInfos.props.power, Float) + cast(this.skillInfos.props.buff, Float);
-            } else {
-                var136 = this.skillInfos.props.power;
-            }
-            var hero3: en.Hero = this.hero;
-            var brutalityTier2: Int = hero3.brutalityTier;
-            var survivalTier2: Int = hero3.survivalTier;
-            var var143: Int;
-            if (survivalTier2 < brutalityTier2) {
-                var143 = brutalityTier2;
-            } else {
-                var143 = survivalTier2;
-            }
-            var tacticTier2: Int = hero3.tacticTier;
-            var var149: Int = hero3.brutalityTier + hero3.survivalTier + hero3.tacticTier;
-            var var150: Int;
-            if (tacticTier2 < var143) {
-                var150 = var143;
-            } else {
-                var150 = tacticTier2;
-            }
-            var var154: Float = (var149 + var150) / 4.0;
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero2, [var136], Std.int(var154));
-            tool.atk.AttackUtils.hit(a, e);
-        }
-    }
+	if (!super.isActive()) {
+		return;
+	}
+	var var100: Bool;
+	if (Std.is(e, en.Mob) && this.hero.isOpponent(e) && e._targetable) {
+		var var23: Bool;
+		if (e._level != null) {
+			var var8: LevelMap = (e._level == null ? null : e._level.map);
+			if (var8 != null) {
+				var var56: LevelMap = (e._level == null ? null : e._level.map);
+				if (var56.hasColl(e.cx, e.cy + 1)) {
+					if (e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+						var23 = true;
+					} else {
+						if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+							var var82: LevelMap = (e._level == null ? null : e._level.map);
+							var var84: Int = e.cx;
+							var var85: Int = e.cy;
+							var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
+						} else {
+							var23 = false;
+						}
+					}
+				} else {
+					if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+						var var82: LevelMap = (e._level == null ? null : e._level.map);
+						var var84: Int = e.cx;
+						var var85: Int = e.cy;
+						var23 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
+					} else {
+						var23 = false;
+					}
+				}
+			} else {
+				var23 = false;
+			}
+		} else {
+			var23 = false;
+		}
+		var100 = !var23;
+	} else {
+		var100 = false;
+	}
+	var var125: Bool;
+	if (var100) {
+		var cd2: tool.Cooldown = this.cd;
+		var var106: Int = 727711744 | (e.__uid & 2097151);
+		var cdBaseFps: Float = this.cd.baseFps;
+		var var109: Bool;
+		if (cd2.fastCheck.exists(var106)) {
+			var109 = true;
+		} else {
+			cd2._setF(var106, cdBaseFps, false);
+			var109 = false;
+		}
+		var125 = !var109;
+	} else {
+		var125 = false;
+	}
+	if (var125) {
+		var hero2: en.Hero = this.hero;
+		var var136: Dynamic;
+		if (this.hero._level.game.user.itemMeta.hasPermanentItem("BreakableGroundKey")) {
+			var136 = cast(this.skillInfos.props.power, Float) + cast(this.skillInfos.props.buff, Float);
+		} else {
+			var136 = this.skillInfos.props.power;
+		}
+		var hero3: en.Hero = this.hero;
+		var brutalityTier2: Int = hero3.brutalityTier;
+		var survivalTier2: Int = hero3.survivalTier;
+		var var143: Int;
+		if (survivalTier2 < brutalityTier2) {
+			var143 = brutalityTier2;
+		} else {
+			var143 = survivalTier2;
+		}
+		var tacticTier2: Int = hero3.tacticTier;
+		var var149: Int = hero3.brutalityTier + hero3.survivalTier + hero3.tacticTier;
+		var var150: Int;
+		if (tacticTier2 < var143) {
+			var150 = var143;
+		} else {
+			var150 = tacticTier2;
+		}
+		var var154: Float = (var149 + var150) / 4.0;
+		var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(hero2, [var136], Std.int(var154));
+		tool.atk.AttackUtils.hit(a, e);
+	}
+}
 
     public override function onEnd(): Void {
         super.onEnd();

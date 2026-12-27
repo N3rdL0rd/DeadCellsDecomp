@@ -153,40 +153,8 @@ class MobSelector extends GridSelector {
     }
 
     public override function beforeUpdateSelection(): Void {
-        var var3: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-        var var2: HSprite;
-        if (var3 != null) {
-            var userUserStats: UserStats = pr.Game.ME.user.userStats;
-            var var24: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-            var hasSeenMob2: Bool = userUserStats.hasSeenMob(var24.id);
-            if (!hasSeenMob2) {
-                var2 = this.lockedSprite;
-            } else {
-                var var36: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-                var2 = var36.spr;
-            }
-        } else {
-            var2 = this.lockedSprite;
-        }
-        if (var2 != null) {
-            var var48: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-            var var75: HSprite;
-            if (var48 != null) {
-                var userUserStats2: UserStats;
-                userUserStats2 = pr.Game.ME.user.userStats;
-                var var64: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-                var hasSeenMob3: Bool;
-                hasSeenMob3 = userUserStats2.hasSeenMob(var64.id);
-                if (!hasSeenMob3) {
-                    var75 = this.lockedSprite;
-                } else {
-                    var var79: { var id: String; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]);
-                    var75 = var79.spr;
-                }
-            } else {
-                var75 = this.lockedSprite;
-            }
-            var75.set_visible(false);
+        if (((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]) == null ? this.lockedSprite : (pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite)) != null) {
+            ((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]) == null ? this.lockedSprite : (pr.Game.ME.user.userStats.hasSeenMob((super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).id) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.mobs[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite)).set_visible(false);
         }
     }
 

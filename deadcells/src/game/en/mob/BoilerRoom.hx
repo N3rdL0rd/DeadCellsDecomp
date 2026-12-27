@@ -265,78 +265,45 @@ class BoilerRoom extends en.Mob {
     }
 
     public function initPaws(): Void {
-        this.tentacles = ([] : Array<en.mob.AnimatedPaw>);
-        var stepAng: Float = 2.0 * Math.PI / this.tentacleCount;
-        for (i in 0...(this.tentacleCount)) {
-            var tentacles2: Array<en.mob.AnimatedPaw>;
-            tentacles2 = cast this.tentacles;
-            var var13: SpriteLib = (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas"));
-            var animatedPaw: en.mob.AnimatedPaw;
-            animatedPaw = new en.mob.AnimatedPaw(this, var13, null, true);
-            tentacles2[i] = animatedPaw;
-            var mode: en.mob.PawMode = (i < this.tentacleCount / 2.0 ? en.mob.PawMode.Ground : en.mob.PawMode.Ceiling);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var propsFixedCD: Null<Float>;
-            propsFixedCD = this._infos.props.fixedCD;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var var63: Float;
-            var63 = cast(propsFixedCD, Float);
-            var props2: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
-            props2 = this._infos.props;
-            var moveCD2: Null<Float>;
-            moveCD2 = props2.moveCD;
-            var startingCD: Float;
-            startingCD = i * (var63 + cast(props2.moveCD, Float)) / this.tentacleCount;
-            this.tentacles[i].init(this._level, 8, 5, mode, startingCD, stepAng * i + stepAng / 2.0);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var var90: en.mob.AnimatedPaw;
-            var90 = this.tentacles[i];
-            var props3: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
-            props3 = this._infos.props;
-            var moveCD3: Null<Float>;
-            moveCD3 = props3.moveCD;
-            var90.moveCD = cast(props3.moveCD, Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var var106: en.mob.AnimatedPaw;
-            var106 = this.tentacles[i];
-            var props4: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
-            props4 = this._infos.props;
-            var fixedCD2: Null<Float>;
-            fixedCD2 = props4.fixedCD;
-            var106.fixedCD = cast(props4.fixedCD, Float);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var var122: en.mob.AnimatedPaw;
-            var122 = this.tentacles[i];
-            var props5: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
-            props5 = this._infos.props;
-            var yStepOffset2: Null<Float>;
-            yStepOffset2 = props5.yStepOffset;
-            var122.yStepOffset = cast(props5.yStepOffset, Float);
-            this.tentacles[i].set_hasClaw(true);
-            var var137: en.mob.AnimatedPaw;
-            var137 = this.tentacles[i];
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var glowInnerColor2: Null<Int>;
-            glowInnerColor2 = this._infos.glowInnerColor;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var137.setGlowColor(cast(glowInnerColor2, Int), cast(this._infos.glowOuterColor, Int));
-        }
-        this._level.scroller.over(this.spr);
-    }
+	this.tentacles = ([] : Array<en.mob.AnimatedPaw>);
+	var stepAng: Float = 2.0 * Math.PI / this.tentacleCount;
+	for (i in 0...(this.tentacleCount)) {
+		this.tentacles[i] = new en.mob.AnimatedPaw(this, (this.black ? Assets.lib.get("atlas/blackboilerroom.atlas") : Assets.lib.get("atlas/boilerroom.atlas")), null, true);
+		var mode: en.mob.PawMode = (i < this.tentacleCount / 2.0 ? en.mob.PawMode.Ground : en.mob.PawMode.Ceiling);
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		var propsFixedCD: Null<Float> = this._infos.props.fixedCD;
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		var startingCD: Float = i * (cast(propsFixedCD, Float) + cast(this._infos.props.moveCD, Float)) / this.tentacleCount;
+		this.tentacles[i].init(this._level, 8, 5, mode, startingCD, stepAng * i + stepAng / 2.0);
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		this.tentacles[i].moveCD = cast(this._infos.props.moveCD, Float);
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		this.tentacles[i].fixedCD = cast(this._infos.props.fixedCD, Float);
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		this.tentacles[i].yStepOffset = cast(this._infos.props.yStepOffset, Float);
+		this.tentacles[i].set_hasClaw(true);
+		var paw: en.mob.AnimatedPaw = this.tentacles[i];
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
+		if (this._infos == null) {
+			this._infos = Data.mob.byId.get(this.type);
+		}
+		paw.setGlowColor(cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
+	}
+	this._level.scroller.over(this.spr);
+}
 
     public override function dispose(): Void {
         super.dispose();

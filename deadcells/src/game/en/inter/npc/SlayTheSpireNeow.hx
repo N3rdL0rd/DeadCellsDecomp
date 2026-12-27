@@ -237,7 +237,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         hero.dir = var7;
     }, 0, null);
-        gc.cm.__add(() -> __anon_26280(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
+        gc.cm.__add(function() {
+            hero.spr.get_anim().play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
+        }, 0, null);
         gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(function() {
         var var7: Int = (hero.dir * -1 >= 0 ? 1 : -1);
@@ -253,7 +255,9 @@ class SlayTheSpireNeow extends en.inter.Npc {
         gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> __anon_26291(__ClosureCtx_9656.Ctx(hero, gc)), 0, null);
+        gc.cm.__add(function() {
+            hero.spr.get_anim().play("ohYes", null, null).onEnd(function() { gc.cm.signal("anim"); });
+        }, 0, null);
         gc.cm.__add(function() {}, 0, "anim");
         gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this._level.viewport.track(hero, null), 0, null);

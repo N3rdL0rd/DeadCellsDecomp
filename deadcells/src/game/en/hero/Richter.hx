@@ -1343,7 +1343,8 @@ class Richter extends en.Hero {
         this.onDieDone = true;
         tool.log.LogUtils.logInformation("Hero died", cast { fileName: "src/en/hero/Richter.hx", lineNumber: 237, className: "en.hero.Richter", methodName: "onDie" });
         if (this.lastAtkData != null) {
-            if (this.lastAtkData.source != null && Std.is(this.lastAtkData.source, en.Mob)) {
+            var atkData: tool.atk.AttackData = this.lastAtkData;
+            if (atkData.source != null && Std.is(atkData.source, en.Mob)) {
                 userUserStats = this._level.game.user.userStats;
                 lastAtkDataSource = (cast this.lastAtkData.source : en.Mob);
                 if (lastAtkDataSource._infos == null) {
@@ -1351,7 +1352,8 @@ class Richter extends en.Hero {
                 }
                 userUserStats.killedByMob(lastAtkDataSource._infos.id);
             } else {
-                if (this.lastAtkData.source != null && Std.is(this.lastAtkData.source, en.LevelTrap)) {
+                var atkData2: tool.atk.AttackData = this.lastAtkData;
+                if (atkData2.source != null && Std.is(atkData2.source, en.LevelTrap)) {
                     if (this._level.isSecret) {
                         this._level.slm.fail();
                         userUserStats2 = this._level.game.user.userStats;

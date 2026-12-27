@@ -632,46 +632,19 @@ class GiantDeath4 extends GameCinematic {
                     var var60: LevelMap;
                     var var62: Int;
                     var var63: Int;
-                    if (var34.hasColl(cx2, var36)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var10: LevelMap;
+                    if (var34.hasColl(cx2, var36) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var20 = true;
+                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                         if (hero2._level == null) {
-                            var10 = null;
+                            var60 = null;
                         } else {
-                            var10 = hero2._level.map;
+                            var60 = hero2._level.map;
                         }
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var60 = null;
-                                } else {
-                                    var60 = hero2._level.map;
-                                }
-                                var62 = hero2.cx;
-                                var63 = hero2.cy;
-                                var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
+                        var62 = hero2.cx;
+                        var63 = hero2.cy;
+                        var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
                     } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var60 = null;
-                            } else {
-                                var60 = hero2._level.map;
-                            }
-                            var62 = hero2.cx;
-                            var63 = hero2.cy;
-                            var20 = var62 >= 0 && var62 < var60.wid && var63 >= 0 && var63 < var60.hei && var60.collisions[var62 + var63 * var60.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        var20 = false;
                     }
                 } else {
                     var20 = false;

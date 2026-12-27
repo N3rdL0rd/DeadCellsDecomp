@@ -342,10 +342,11 @@ class SwampHeart extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
+        var self: SwampHeart = this;
         var levelSlib: SpriteLib = this.level.slib;
         var var87: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (var91 in (levelSlib.groups.get("waterJunk/waterJunk") : LibGroup).anim) {
-            var87.push(this.level.slib.getTile("waterJunk/waterJunk", var91, 0.0, 1.0, null));
+            var87.push(self.level.slib.getTile("waterJunk/waterJunk", var91, 0.0, 1.0, null));
         }
         var waterJunk: Array<h2d.Tile> = var87;
         var nlayers: Int = 3;
@@ -357,122 +358,72 @@ class SwampHeart extends BiomeDisp {
         var from: Float;
         var to: Float;
         for (i in 0...nlayers) {
-            var var38: Float;
-            var38 = i;
-            var38 *= 0.1;
-            var sx: Float;
-            sx = 1.0 + var38;
+            var sx: Float = 1.0 + i * 0.1;
             l = p.createLayer(0, sx, 1.0);
-            var38 = this.water.yMin;
-            var38 = this.water.yMin + i;
-            var38 += 2.0;
-            var38 *= 24.0;
-            var rng2: Rand;
-            rng2 = this.rng;
-            var var46: Null<Bool>;
-            var46 = true;
+            var var38: Float = (this.water.yMin + i + 2.0) * 24.0;
+            var rng2: Rand = this.rng;
+            var var46: Null<Bool> = true;
             if (var46 == null) {
                 var46 = false;
             }
-            var var39: Float;
-            var39 = rng2.seed;
-            var39 = rng2.seed * 16807.0;
-            var39 %= 2147483647.0;
+            var var39: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var39;
-            var var36: Int;
-            var36 = Std.int(var39);
-            var36 = var36 & 1073741823;
-            var36 = var36 % 10007;
-            var var50: Float;
-            var50 = var36;
-            var50 /= 10007.0;
-            var50 *= 6.0;
+            var var36: Int = (Std.int(var39) & 1073741823) % 10007;
+            var var50: Float = var36 / 10007.0 * 6.0;
             var var113: Int;
             if (cast(var46, Bool)) {
-                var var105: Float;
-                var105 = (rng2.seed * 16807.0) % 2147483647.0;
+                var var105: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var105;
                 var113 = ((Std.int(var105) & 1073741823) : Int) % 2 * 2 - 1;
             } else {
                 var113 = 1;
             }
             y = var38 + var50 * var113;
-            var rng3: Rand;
-            rng3 = this.rng;
-            var seed2: Float;
-            seed2 = rng3.seed;
-            var var119: Float;
-            var119 = (rng3.seed * 16807.0) % 2147483647.0;
+            var rng3: Rand = this.rng;
+            var var119: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var119;
-            from = (this.water.xMin + 3 + ((Std.int(var119) & 1073741823) : Int) % 5) * 24.0;
-            var rng4: Rand;
-            rng4 = this.rng;
-            var seed3: Float;
-            seed3 = rng4.seed;
-            var var133: Float;
-            var133 = (rng4.seed * 16807.0) % 2147483647.0;
+            from = (this.water.xMin + (3 + ((Std.int(var119) & 1073741823) : Int) % 5)) * 24.0;
+            var rng4: Rand = this.rng;
+            var var133: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var133;
             to = (this.water.xMax + ((Std.int(var133) & 1073741823) : Int) % 5) * 24.0;
-            var randMin: Int;
-            randMin = -10;
-            var randMax: Int;
-            randMax = 150;
+            var randMin: Int = -10;
+            var randMax: Int = 150;
             l.hfillRand(waterJunk, y, from, to, randMin, randMax, this.rng.random);
         }
+        var self2: SwampHeart = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var var61: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var150: Int = 0;
-        var anim2: Array<Int> = (levelSlib2.groups.get("waterRock") : LibGroup).anim;
-        while (var150 < anim2.length) {
-            var var156: Int;
-            if ((var150 : UInt) >= (anim2.length : UInt)) {
-                var156 = 0;
-            } else {
-                var156 = anim2[var150];
-            }
-            var150++;
-            var61.push(this.level.slib.getTile("waterRock", var156, 0.0, 1.0, null));
+        for (var156 in (levelSlib2.groups.get("waterRock") : LibGroup).anim) {
+            var61.push(self2.level.slib.getTile("waterRock", var156, 0.0, 1.0, null));
         }
         var rocks: Array<h2d.Tile> = var61;
+        var self3: SwampHeart = this;
         var levelSlib3: SpriteLib = this.level.slib;
-        var var68: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var boats: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (var176 in (levelSlib3.groups.get("boat") : LibGroup).anim) {
-            var68.push(this.level.slib.getTile("boat", var176, 0.0, 1.0, null));
+            boats.push(self3.level.slib.getTile("boat", var176, 0.0, 1.0, null));
         }
-        var rocksAndBoats: Array<h2d.Tile> = cast rocks.concat(var68);
+        var rocksAndBoats: Array<h2d.Tile> = rocks.concat(boats);
         nlayers = 3;
         for (i in 0...nlayers) {
             p = super.createParallaxBatch(t, Const.DP_FOREGROUND);
             p.blendMode = h2d.BlendMode.None;
-            var s: Reflected;
-            s = new Reflected((i + 4 + this.water.yMin) * 24.0);
+            var s: Reflected = new Reflected((i + 4 + this.water.yMin) * 24.0);
             (cast p.addShader(s) : Reflected);
             super.applyLayerConf(p, "MainFrontWalls");
-            l = p.createLayer(0, 1.0 + i * 0.1, 1.0);
+            var sx: Float = 1.0 + i * 0.1;
+            l = p.createLayer(0, sx, 1.0);
             y = (this.water.yMin + i + 2.0) * 24.0;
-            var rng5: Rand;
-            rng5 = this.rng;
-            var seed4: Float;
-            seed4 = rng5.seed;
-            var var221: Float;
-            var221 = (rng5.seed * 16807.0) % 2147483647.0;
+            var rng5: Rand = this.rng;
+            var var221: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = var221;
-            from = (this.water.xMin + 3 + ((Std.int(var221) & 1073741823) : Int) % 5) * 24.0;
-            var rng6: Rand;
-            rng6 = this.rng;
-            var seed5: Float;
-            seed5 = rng6.seed;
-            var var238: Float;
-            var238 = (rng6.seed * 16807.0) % 2147483647.0;
+            from = (this.water.xMin + (3 + ((Std.int(var221) & 1073741823) : Int) % 5)) * 24.0;
+            var rng6: Rand = this.rng;
+            var var238: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var238;
             to = (this.water.xMax + ((Std.int(var238) & 1073741823) : Int) % 5) * 24.0;
-            var var71: Array<h2d.Tile>;
-            if (i > 0) {
-                var71 = rocksAndBoats;
-            } else {
-                var71 = rocks;
-            }
-            l.hfill(var71, y + 3.0, from, to, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, null);
+            l.hfill(i > 0 ? rocksAndBoats : rocks, y + 3.0, from, to, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, null);
         }
         this.createInsects(InsectType.Big, 1);
         this.createInsects(InsectType.Medium, 3);
@@ -600,7 +551,7 @@ class SwampHeart extends BiomeDisp {
         }
     }
 
-    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<Dynamic>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         this.parallaxVFillName = inf.name == "SHTreeE" ? null : inf.tileName;
         super.parallaxHFill(p, cast tiles, inf, rng, onAdd, this.horizonY, null);
     }
@@ -1005,34 +956,33 @@ class SwampHeart extends BiomeDisp {
     }
 
     public function resetInsect(insect: { var cd: Float; var dx: Float; var dy: Float; var hbe: HSpriteBE; var type: InsectType; }): Void {
-        var var6: Float = 0.0;
-        var var45: Float;
-        var var19: Int = 2 * Std.random(2) - 1;
-        var var20: Int = Type.enumIndex(insect.type);
-        switch (var20) {
-            case 0:
-                var6 = 6.6 + Math.random() * 0.6000000000000005;
-            case 1:
-                var6 = 4.8 + Math.random() * 0.7000000000000002;
-            case 2:
-                var6 = 2.9 + Math.random() * 0.3999999999999999;
+        var dir: Int = 2 * Std.random(2) - 1;
+        var speed: Float;
+        switch (insect.type) {
+            case Big:
+                speed = 6.6 + Math.random() * 0.6000000000000005;
+            case Medium:
+                speed = 4.8 + Math.random() * 0.7000000000000002;
+            case Small:
+                speed = 2.9 + Math.random() * 0.3999999999999999;
         }
-        insect.dx = var19 * var6;
+        insect.dx = dir * speed;
         insect.dy = 0.0;
         var insectHbe: HSpriteBE = insect.hbe;
+        var x: Float;
         if (insect.dx > 0.0) {
             var levelViewport: Viewport = this.level.viewport;
-            var45 = levelViewport.realX - levelViewport.wid * 0.5 - 50.0;
+            x = levelViewport.realX - levelViewport.wid * 0.5 - 50.0;
         } else {
             var levelViewport2: Viewport = this.level.viewport;
-            var45 = levelViewport2.realX + levelViewport2.wid * 0.5 + 50.0;
+            x = levelViewport2.realX + levelViewport2.wid * 0.5 + 50.0;
         }
         var levelViewport3: Viewport = this.level.viewport;
-        var var63: Float = levelViewport3.realY - levelViewport3.hei * 0.5;
-        var viewportHei: Int = this.level.viewport.hei;
-        var var69: Float = 0.2 + Math.random() * 0.39999999999999997;
-        insectHbe.x = var45;
-        insectHbe.y = var63 + viewportHei * var69;
+        var y: Float = levelViewport3.realY - levelViewport3.hei * 0.5;
+        var hei: Int = this.level.viewport.hei;
+        var rand: Float = 0.2 + Math.random() * 0.39999999999999997;
+        insectHbe.x = x;
+        insectHbe.y = y + hei * rand;
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
 

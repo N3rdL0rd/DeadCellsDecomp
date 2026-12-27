@@ -283,15 +283,22 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserVise");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+        var inf = super.getOldSkillInfos("laserVise");
+        var atk = super.createOldMobSkill(inf);
         atk.dynOnChargeStart = () -> {
-        this.leftEyeTargetX = this.combatZoneCXMin * 24;
-        this.rightEyeTargetX = this.combatZoneCXMax * 24;
-        atk.playChargeSfx(null, null);
-        return;
-    };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29550(__ClosureCtx_14883.Ctx(inf, atk, this), __lam0); };
+            this.leftEyeTargetX = this.combatZoneCXMin * 24;
+            this.rightEyeTargetX = this.combatZoneCXMax * 24;
+            atk.playChargeSfx(null, null);
+        };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            var cd2 = this.cd;
+            var dur = cast(inf.props.duration, Float);
+            dur *= this.cd.baseFps;
+            cd2._setF(1077936128, dur, false);
+            atk.playReleaseSfx(null, null);
+            var e = this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_giant_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
+            e.holdWhile(this.isLasering, true, 0.2, null);
+        };
         atk.addSurroundingCircle(20.0);
     }
 
@@ -1237,16 +1244,18 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var v: Float;
         for (i in 0...wid) {
             v = rmap.data[i];
-            var var19: (Void -> Void);
-            var19 = () -> __anon_29555(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
-            this.delayer.addS(null, var19, v * 2.0);
+            var cb: (Float, Float) -> Void = this.createStalactite;
+            var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
+            var y: Float = this.combatZoneCYMin * 24;
+            this.delayer.addS(null, () -> cb(x, y), v * 2.0);
         }
         rmap.shuffle();
         for (i in 0...wid) {
             v = rmap.data[i];
-            var var127: (Void -> Void);
-            var127 = () -> __anon_29556(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
-            this.delayer.addS(null, var127, 3.0 + v * 2.0);
+            var cb: (Float, Float) -> Void = this.createStalactite;
+            var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
+            var y: Float = this.combatZoneCYMin * 24;
+            this.delayer.addS(null, () -> cb(x, y), 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1633681408, 3.0 * this.cd.baseFps, false);
@@ -1300,12 +1309,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(1);
         }
         this.dir = 1;
-        var curHeadOffsetX2: Float = this.curHeadOffsetX;
-        var var23: Float = (this.headOffsetTargetX - this.curHeadOffsetX) * 0.2;
-        this.curHeadOffsetX = curHeadOffsetX2 + var23;
-        var curHeadOffsetY2: Float = this.curHeadOffsetY;
-        var var30: Float = (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
-        this.curHeadOffsetY = curHeadOffsetY2 + var30;
+        this.curHeadOffsetX = this.curHeadOffsetX + (this.headOffsetTargetX - this.curHeadOffsetX) * 0.2;
+        this.curHeadOffsetY = this.curHeadOffsetY + (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1077936128)) {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserVise");
@@ -1902,12 +1907,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var fadeOutTime: Float = 0.3;
         var points: Array<h2d.col.Point> = (right ? cast this.rightShoulderSlotPoints : cast this.leftShoulderSlotPoints);
         if (oldCharges < newCharges) {
-            this.delayer.addS("handCharge", () -> __anon_29565(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.05);
-            this.delayer.addS("braceCharge", () -> __anon_29566(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.1);
-            this.delayer.addS("lowerCharge", () -> __anon_29567(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.15);
-            this.delayer.addS("upperCharge", () -> __anon_29568(__ClosureCtx_14905.Ctx(hand, color, fadeOutTime, this)), 0.2);
-            this.delayer.addS("shoulderCharge", () -> __anon_29569(__ClosureCtx_14907.Ctx(shoulder, color, fadeOutTime, this)), 0.25);
-            this.delayer.addS("shoulderSlot", () -> __anon_29570(__ClosureCtx_14909.Ctx(right, newCharges, shoulder, points, this)), 0.3);
+            this.delayer.addS("handCharge", () -> subColorBlink(hand.spr, color, 1.0, fadeOutTime), 0.05);
+            this.delayer.addS("braceCharge", () -> subColorBlink(hand.arm.bracelet, color, 1.0, fadeOutTime), 0.1);
+            this.delayer.addS("lowerCharge", () -> subColorBlink(hand.arm.lower, color, 1.0, fadeOutTime), 0.15);
+            this.delayer.addS("upperCharge", () -> subColorBlink(hand.arm.upper, color, 1.0, fadeOutTime), 0.2);
+            this.delayer.addS("shoulderCharge", () -> subColorBlink(shoulder, color, 1.0, fadeOutTime), 0.25);
+            this.delayer.addS("shoulderSlot", () -> {
+                updateSlotsGfx(right, newCharges);
+                var pt: h2d.col.Point = points[newCharges - 1];
+                fxSlot(pt, shoulder, 30, 1.0);
+            }, 0.3);
         } else {
             if (newCharges < oldCharges) {
                 var diff: Int;

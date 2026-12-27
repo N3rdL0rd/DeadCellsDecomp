@@ -430,108 +430,81 @@ class StiltVillage extends BiomeDisp {
     }
 
     public override function decorateZone(z: DecoZone): Void {
-        if (z.gFlags & 64 != 0) {
-            return;
-        }
-        var sliceWid: Int = 3;
-        var sliceHei: Int = 4;
-        var sliceSpace: Int = 1;
-        if (z.hasGround && z.gFlags & 8 != 0 && z.flags & 16 == 0) {
-            var ymax: Int;
-            var py: Int = z.ymax * 24;
-            var nslices: Int = Math.floor((z.xmax - z.xmin - sliceWid) / (sliceWid + sliceSpace));
-            var ymin: Int;
-            if (nslices > 0 && z.ymax - z.ymin >= sliceHei) {
-                var idoor: Int;
-                if (nslices > 1) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var75: Float;
-                    var75 = (rng2.seed * 16807.0) % 2147483647.0;
-                    rng2.seed = var75;
-                    idoor = (((Std.int(var75) & 1073741823) : Int) % 2 * 2 - 1 > 0 ? 0 : nslices - 1);
-                } else {
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var var92: Float;
-                    var92 = (rng3.seed * 16807.0) % 2147483647.0;
-                    rng3.seed = var92;
-                    idoor = (((Std.int(var92) & 1073741823) : Int) % 10007 / 10007.0 < 0.4 ? -1 : 0);
-                }
-                var dx: Float;
-                dx = (z.xmax - z.xmin) * 24 / (nslices + 1);
-                var hw: Int;
-                hw = (sliceWid >> 1) * 24;
-                ymin = z.ymax - sliceHei;
-                ymax = z.ymax + 1;
-                for (i in 0...nslices) {
-                    var px: Int;
-                    px = Std.int(z.xmin * 24 + dx * (i + 1));
-                    if (i == idoor) {
-                        var var130: Int;
-                        var var131: Int;
-                        if (nslices == 1) {
-                            var rng4: Rand;
-                            rng4 = this.rng;
-                            var var16: Float;
-                            var16 = rng4.seed;
-                            var16 = rng4.seed * 16807.0;
-                            var16 %= 2147483647.0;
-                            rng4.seed = var16;
-                            var130 = (((Std.int(var16) & 1073741823) : Int) % 2 * 2 - 1 > 0 ? -1 : 1);
-                            var131 = var130;
-                        } else {
-                            var130 = (idoor == 0 ? -1 : 1);
-                            var131 = var130;
-                        }
-                        var tileRandom: h2d.Tile;
-                        tileRandom = this.level.slib.getTileRandom("smallDoor", 0.5 + 0.25 * var130, 1.0, this.rng.random, null);
-                        super.addPixelTile(this.groupBackWallProps, tileRandom, px, py, 262144, null, null, null, null, null);
-                        var var30: Float;
-                        var30 = px + var131 * 24;
-                        var var37: Float;
-                        var37 = py;
-                        var37 -= 60.0;
-                        super.addLantern(var30, var37);
-                    } else {
-                        var tileRandom2: h2d.Tile;
-                        tileRandom2 = this.level.slib.getTileRandom("windowLight", 0.5, 1.33, this.rng.random, null);
-                        super.addPixelTile(this.groupBackWallProps, tileRandom2, px, py, 262144, null, null, null, null, null);
-                        super.addDecoLight(px, py - 60.0, "StiltWindow");
-                    }
-                }
+    var self = this;
+    if (z.gFlags & 64 != 0) {
+        return;
+    }
+    var sliceWid: Int = 3;
+    var sliceHei: Int = 4;
+    var sliceSpace: Int = 1;
+    if (z.hasGround && z.gFlags & 8 != 0 && z.flags & 16 == 0) {
+        var ymax: Int;
+        var py: Int = z.ymax * 24;
+        var nslices: Int = Math.floor((z.xmax - z.xmin - sliceWid) / (sliceWid + sliceSpace));
+        var ymin: Int;
+        if (nslices > 0 && z.ymax - z.ymin >= sliceHei) {
+            var idoor: Int;
+            if (nslices > 1) {
+                var rng2: Rand = this.rng;
+                var var75: Float = (rng2.seed * 16807.0) % 2147483647.0;
+                rng2.seed = var75;
+                idoor = (((Std.int(var75) & 1073741823) % 2 * 2 - 1) > 0 ? 0 : nslices - 1);
             } else {
-                if (z.xmax - z.xmin > 2) {
-                    var var173: Float;
-                    var173 = (z.xmax + z.xmin) * 0.5 * 24.0;
-                    var rng5: Rand;
-                    rng5 = this.rng;
-                    var var180: Float;
-                    var180 = (z.xmax - z.xmin) * 0.33;
-                    var var182: Null<Bool>;
-                    var182 = true;
-                    if (var182 == null) {
-                        var182 = false;
-                    }
-                    var var188: Float;
-                    var188 = (rng5.seed * 16807.0) % 2147483647.0;
-                    rng5.seed = var188;
-                    var var197: Float;
-                    var197 = ((Std.int(var188) & 1073741823) : Int) % 10007 / 10007.0 * var180;
-                    var var211: Int;
-                    if (cast(var182, Bool)) {
-                        var var202: Float;
-                        var202 = (rng5.seed * 16807.0) % 2147483647.0;
-                        rng5.seed = var202;
-                        var211 = ((Std.int(var202) & 1073741823) : Int) % 2 * 2 - 1;
+                var rng3: Rand = this.rng;
+                var var92: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                rng3.seed = var92;
+                idoor = (((Std.int(var92) & 1073741823) % 10007 / 10007.0) < 0.4 ? -1 : 0);
+            }
+            var dx: Float = (z.xmax - z.xmin) * 24 / (nslices + 1);
+            var hw: Int = (sliceWid >> 1) * 24;
+            ymin = z.ymax - sliceHei;
+            ymax = z.ymax + 1;
+            for (i in 0...nslices) {
+                var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
+                if (i == idoor) {
+                    var var130: Int;
+                    if (nslices == 1) {
+                        var rng4: Rand = self.rng;
+                        var var16: Float = (rng4.seed * 16807.0) % 2147483647.0;
+                        rng4.seed = var16;
+                        var130 = (((Std.int(var16) & 1073741823) % 2 * 2 - 1) > 0 ? -1 : 1);
                     } else {
-                        var211 = 1;
+                        var130 = (idoor == 0 ? -1 : 1);
                     }
-                    super.addCandle(Std.int(var173 + var197 * var211), py);
+                    var tileRandom: h2d.Tile = self.level.slib.getTileRandom("smallDoor", 0.5 + 0.25 * var130, 1.0, self.rng.random, null);
+                    self.addPixelTile(self.groupBackWallProps, tileRandom, px, py, 262144, null, null, null, null, null);
+                    self.addLantern(px + var130 * 24, py - 60.0);
+                } else {
+                    var tileRandom2: h2d.Tile = self.level.slib.getTileRandom("windowLight", 0.5, 1.33, self.rng.random, null);
+                    self.addPixelTile(self.groupBackWallProps, tileRandom2, px, py, 262144, null, null, null, null, null);
+                    self.addDecoLight(px, py - 60.0, "StiltWindow");
                 }
+            }
+        } else {
+            if (z.xmax - z.xmin > 2) {
+                var var173: Float = (z.xmax + z.xmin) * 0.5 * 24.0;
+                var rng5: Rand = this.rng;
+                var var180: Float = (z.xmax - z.xmin) * 0.33;
+                var var182: Null<Bool> = true;
+                if (var182 == null) {
+                    var182 = false;
+                }
+                var var188: Float = (rng5.seed * 16807.0) % 2147483647.0;
+                rng5.seed = var188;
+                var var197: Float = ((Std.int(var188) & 1073741823) % 10007 / 10007.0) * var180;
+                var var211: Int;
+                if (cast(var182, Bool)) {
+                    var var202: Float = (rng5.seed * 16807.0) % 2147483647.0;
+                    rng5.seed = var202;
+                    var211 = ((Std.int(var202) & 1073741823) % 2 * 2 - 1);
+                } else {
+                    var211 = 1;
+                }
+                super.addCandle(Std.int(var173 + var197 * var211), py);
             }
         }
     }
+}
 
     public function isTransparent(cx: Int, cy: Int, wid: Int, hei: Int, dir: Null<Int> = 1): Bool {
         for (x in 0...wid) {

@@ -355,11 +355,11 @@ class UpdatePopUp extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var22 = new h2d.col.IPoint();
-            if (!leftCorner3.pivot.isUndefined && !leftCorner3.pivot.usingFactor) {
+            if (leftCorner3.pivot.isUsingCoord()) {
                 var22.x = -Std.int(leftCorner3.pivot.coordX + realX2);
                 var22.y = -Std.int(leftCorner3.pivot.coordY + realY2);
             } else {
-                if (!leftCorner3.pivot.isUndefined && leftCorner3.pivot.usingFactor) {
+                if (leftCorner3.pivot.isUsingFactor()) {
                     var22.x = -Std.int(realWid2 * leftCorner3.pivot.centerFactorX + realX2);
                     var22.y = -Std.int(realHei2 * leftCorner3.pivot.centerFactorY + realY2);
                 }
@@ -368,11 +368,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth: Float = leftCorner3.rawTile.width;
             var rawTileHeight: Float = leftCorner3.rawTile.height;
             var22 = new h2d.col.IPoint();
-            if (!leftCorner3.pivot.isUndefined && !leftCorner3.pivot.usingFactor) {
+            if (leftCorner3.pivot.isUsingCoord()) {
                 var22.x = -Std.int(leftCorner3.pivot.coordX);
                 var22.y = -Std.int(leftCorner3.pivot.coordY);
             } else {
-                if (!leftCorner3.pivot.isUndefined && leftCorner3.pivot.usingFactor) {
+                if (leftCorner3.pivot.isUsingFactor()) {
                     var22.x = -Std.int(rawTileWidth * leftCorner3.pivot.centerFactorX);
                     var22.y = -Std.int(rawTileHeight * leftCorner3.pivot.centerFactorY);
                 }
@@ -392,11 +392,11 @@ class UpdatePopUp extends Process {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var202 = new h2d.col.IPoint();
-            if (!leftCorner4.pivot.isUndefined && !leftCorner4.pivot.usingFactor) {
+            if (leftCorner4.pivot.isUsingCoord()) {
                 var202.x = -Std.int(leftCorner4.pivot.coordX + realX3);
                 var202.y = -Std.int(leftCorner4.pivot.coordY + realY3);
             } else {
-                if (!leftCorner4.pivot.isUndefined && leftCorner4.pivot.usingFactor) {
+                if (leftCorner4.pivot.isUsingFactor()) {
                     var202.x = -Std.int(realWid3 * leftCorner4.pivot.centerFactorX + realX3);
                     var202.y = -Std.int(realHei3 * leftCorner4.pivot.centerFactorY + realY3);
                 }
@@ -405,11 +405,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth2: Float = leftCorner4.rawTile.width;
             var rawTileHeight2: Float = leftCorner4.rawTile.height;
             var202 = new h2d.col.IPoint();
-            if (!leftCorner4.pivot.isUndefined && !leftCorner4.pivot.usingFactor) {
+            if (leftCorner4.pivot.isUsingCoord()) {
                 var202.x = -Std.int(leftCorner4.pivot.coordX);
                 var202.y = -Std.int(leftCorner4.pivot.coordY);
             } else {
-                if (!leftCorner4.pivot.isUndefined && leftCorner4.pivot.usingFactor) {
+                if (leftCorner4.pivot.isUsingFactor()) {
                     var202.x = -Std.int(rawTileWidth2 * leftCorner4.pivot.centerFactorX);
                     var202.y = -Std.int(rawTileHeight2 * leftCorner4.pivot.centerFactorY);
                 }
@@ -429,11 +429,11 @@ class UpdatePopUp extends Process {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var292 = new h2d.col.IPoint();
-            if (!rightCornerTop3.pivot.isUndefined && !rightCornerTop3.pivot.usingFactor) {
+            if (rightCornerTop3.pivot.isUsingCoord()) {
                 var292.x = -Std.int(rightCornerTop3.pivot.coordX + realX4);
                 var292.y = -Std.int(rightCornerTop3.pivot.coordY + realY4);
             } else {
-                if (!rightCornerTop3.pivot.isUndefined && rightCornerTop3.pivot.usingFactor) {
+                if (rightCornerTop3.pivot.isUsingFactor()) {
                     var292.x = -Std.int(realWid4 * rightCornerTop3.pivot.centerFactorX + realX4);
                     var292.y = -Std.int(realHei4 * rightCornerTop3.pivot.centerFactorY + realY4);
                 }
@@ -442,11 +442,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth3: Float = rightCornerTop3.rawTile.width;
             var rawTileHeight3: Float = rightCornerTop3.rawTile.height;
             var292 = new h2d.col.IPoint();
-            if (!rightCornerTop3.pivot.isUndefined && !rightCornerTop3.pivot.usingFactor) {
+            if (rightCornerTop3.pivot.isUsingCoord()) {
                 var292.x = -Std.int(rightCornerTop3.pivot.coordX);
                 var292.y = -Std.int(rightCornerTop3.pivot.coordY);
             } else {
-                if (!rightCornerTop3.pivot.isUndefined && rightCornerTop3.pivot.usingFactor) {
+                if (rightCornerTop3.pivot.isUsingFactor()) {
                     var292.x = -Std.int(rawTileWidth3 * rightCornerTop3.pivot.centerFactorX);
                     var292.y = -Std.int(rawTileHeight3 * rightCornerTop3.pivot.centerFactorY);
                 }
@@ -466,11 +466,11 @@ class UpdatePopUp extends Process {
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
             var382 = new h2d.col.IPoint();
-            if (!rightCornerTop4.pivot.isUndefined && !rightCornerTop4.pivot.usingFactor) {
+            if (rightCornerTop4.pivot.isUsingCoord()) {
                 var382.x = -Std.int(rightCornerTop4.pivot.coordX + realX5);
                 var382.y = -Std.int(rightCornerTop4.pivot.coordY + realY5);
             } else {
-                if (!rightCornerTop4.pivot.isUndefined && rightCornerTop4.pivot.usingFactor) {
+                if (rightCornerTop4.pivot.isUsingFactor()) {
                     var382.x = -Std.int(realWid5 * rightCornerTop4.pivot.centerFactorX + realX5);
                     var382.y = -Std.int(realHei5 * rightCornerTop4.pivot.centerFactorY + realY5);
                 }
@@ -479,11 +479,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth4: Float = rightCornerTop4.rawTile.width;
             var rawTileHeight4: Float = rightCornerTop4.rawTile.height;
             var382 = new h2d.col.IPoint();
-            if (!rightCornerTop4.pivot.isUndefined && !rightCornerTop4.pivot.usingFactor) {
+            if (rightCornerTop4.pivot.isUsingCoord()) {
                 var382.x = -Std.int(rightCornerTop4.pivot.coordX);
                 var382.y = -Std.int(rightCornerTop4.pivot.coordY);
             } else {
-                if (!rightCornerTop4.pivot.isUndefined && rightCornerTop4.pivot.usingFactor) {
+                if (rightCornerTop4.pivot.isUsingFactor()) {
                     var382.x = -Std.int(rawTileWidth4 * rightCornerTop4.pivot.centerFactorX);
                     var382.y = -Std.int(rawTileHeight4 * rightCornerTop4.pivot.centerFactorY);
                 }
@@ -503,11 +503,11 @@ class UpdatePopUp extends Process {
             var realWid6: Float = frameData6.realWid;
             var realHei6: Float = frameData6.realHei;
             var472 = new h2d.col.IPoint();
-            if (!rightCornerBot3.pivot.isUndefined && !rightCornerBot3.pivot.usingFactor) {
+            if (rightCornerBot3.pivot.isUsingCoord()) {
                 var472.x = -Std.int(rightCornerBot3.pivot.coordX + realX6);
                 var472.y = -Std.int(rightCornerBot3.pivot.coordY + realY6);
             } else {
-                if (!rightCornerBot3.pivot.isUndefined && rightCornerBot3.pivot.usingFactor) {
+                if (rightCornerBot3.pivot.isUsingFactor()) {
                     var472.x = -Std.int(realWid6 * rightCornerBot3.pivot.centerFactorX + realX6);
                     var472.y = -Std.int(realHei6 * rightCornerBot3.pivot.centerFactorY + realY6);
                 }
@@ -516,11 +516,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth5: Float = rightCornerBot3.rawTile.width;
             var rawTileHeight5: Float = rightCornerBot3.rawTile.height;
             var472 = new h2d.col.IPoint();
-            if (!rightCornerBot3.pivot.isUndefined && !rightCornerBot3.pivot.usingFactor) {
+            if (rightCornerBot3.pivot.isUsingCoord()) {
                 var472.x = -Std.int(rightCornerBot3.pivot.coordX);
                 var472.y = -Std.int(rightCornerBot3.pivot.coordY);
             } else {
-                if (!rightCornerBot3.pivot.isUndefined && rightCornerBot3.pivot.usingFactor) {
+                if (rightCornerBot3.pivot.isUsingFactor()) {
                     var472.x = -Std.int(rawTileWidth5 * rightCornerBot3.pivot.centerFactorX);
                     var472.y = -Std.int(rawTileHeight5 * rightCornerBot3.pivot.centerFactorY);
                 }
@@ -540,11 +540,11 @@ class UpdatePopUp extends Process {
             var realWid7: Float = frameData7.realWid;
             var realHei7: Float = frameData7.realHei;
             var562 = new h2d.col.IPoint();
-            if (!rightCornerBot4.pivot.isUndefined && !rightCornerBot4.pivot.usingFactor) {
+            if (rightCornerBot4.pivot.isUsingCoord()) {
                 var562.x = -Std.int(rightCornerBot4.pivot.coordX + realX7);
                 var562.y = -Std.int(rightCornerBot4.pivot.coordY + realY7);
             } else {
-                if (!rightCornerBot4.pivot.isUndefined && rightCornerBot4.pivot.usingFactor) {
+                if (rightCornerBot4.pivot.isUsingFactor()) {
                     var562.x = -Std.int(realWid7 * rightCornerBot4.pivot.centerFactorX + realX7);
                     var562.y = -Std.int(realHei7 * rightCornerBot4.pivot.centerFactorY + realY7);
                 }
@@ -553,11 +553,11 @@ class UpdatePopUp extends Process {
             var rawTileWidth6: Float = rightCornerBot4.rawTile.width;
             var rawTileHeight6: Float = rightCornerBot4.rawTile.height;
             var562 = new h2d.col.IPoint();
-            if (!rightCornerBot4.pivot.isUndefined && !rightCornerBot4.pivot.usingFactor) {
+            if (rightCornerBot4.pivot.isUsingCoord()) {
                 var562.x = -Std.int(rightCornerBot4.pivot.coordX);
                 var562.y = -Std.int(rightCornerBot4.pivot.coordY);
             } else {
-                if (!rightCornerBot4.pivot.isUndefined && rightCornerBot4.pivot.usingFactor) {
+                if (rightCornerBot4.pivot.isUsingFactor()) {
                     var562.x = -Std.int(rawTileWidth6 * rightCornerBot4.pivot.centerFactorX);
                     var562.y = -Std.int(rawTileHeight6 * rightCornerBot4.pivot.centerFactorY);
                 }
@@ -912,117 +912,15 @@ class UpdatePopUp extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
-        var tw3: Tweenie = this.tw;
-        var var50: (Void -> Dynamic) = () -> this.fb.y;
-        var var51: (Void -> Float) = (var50 == null ? null : () -> cast(var50(), Float));
-        var var52: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(_setV, Float);
-    };
-        var var53: ((Float) -> Void);
-        var53 = var52;
-        var fbY: Float = this.fb.y;
-        var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw3, var51, var53, null, fbY + var57, 200.0);
-        var tw4: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var leftCornerY: Float = this.leftCorner.y;
-        var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
-        var arg0LeftCorner: HSprite = this.leftCorner;
-        arg0LeftCorner.posChanged = true;
-        arg0LeftCorner.y = cast(_setV, Float);
-    }, null, leftCornerY + var75, 200.0);
-        var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var rightCornerTopY: Float = this.rightCornerTop.y;
-        var var95: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
-        var arg0RightCornerTop: HSprite = this.rightCornerTop;
-        arg0RightCornerTop.posChanged = true;
-        arg0RightCornerTop.y = cast(_setV, Float);
-    }, null, rightCornerTopY + var95, 200.0);
-        var tw6: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var rightCornerBotY: Float = this.rightCornerBot.y;
-        var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
-        var arg0RightCornerBot: HSprite = this.rightCornerBot;
-        arg0RightCornerBot.posChanged = true;
-        arg0RightCornerBot.y = cast(_setV, Float);
-    }, null, rightCornerBotY + var115, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic): Void { var f: FlowBox = this.fb; f.posChanged = true; f.y = cast(_setV, Float); }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic): Void { var f: HSprite = this.leftCorner; f.posChanged = true; f.y = cast(_setV, Float); }, null, this.leftCorner.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic): Void { var f: HSprite = this.rightCornerTop; f.posChanged = true; f.y = cast(_setV, Float); }, null, this.rightCornerTop.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic): Void { var f: HSprite = this.rightCornerBot; f.posChanged = true; f.y = cast(_setV, Float); }, null, this.rightCornerBot.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         for (spr in this.rightMidSprites) {
-            var tw7: Tweenie;
-            tw7 = this.tw;
-            
-
-            
-            
-
-            
-
-            var sprY: Float;
-            sprY = spr.y;
-            var var136: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
-        spr.posChanged = true;
-        spr.y = cast(_setV, Float);
-    }, null, sprY + var136, 200.0);
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.y; }, function(_setV: Dynamic): Void { var f: HSprite = spr; f.posChanged = true; f.y = cast(_setV, Float); }, null, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         }
-        var cd2: Cooldown = this.cd;
-        var var146: Float = 0.2 * this.cd.baseFps;
-        var destroy2: (Void -> Void) = this.destroy;
-        var var150: Float = Math.ffloor(var146 * 1000.0) / 1000.0;
-        var var36: CdInst = cd2._getCdObject(268435456);
-        if (var36 == null || !(var150 < var36.frames) || !false) {
-            if (var150 <= 0.0) {
-                if (var36 != null) {
-                    cd2.cdList.remove(var36);
-                    var36.frames = 0.0;
-                    var36.cb = null;
-                    cd2.fastCheck.remove(var36.k);
-                }
-            } else {
-                cd2.fastCheck.set(268435456, true);
-                if (var36 != null) {
-                    var36.frames = var150;
-                } else {
-                    cd2.cdList.push(new CdInst(268435456, var150));
-                }
-            }
-            if (destroy2 != null) {
-                if (var150 <= 0.0) {
-                    destroy2();
-                } else {
-                    var var170: CdInst;
-                    var170 = cd2._getCdObject(268435456);
-                    if (var170 == null) {
-                        throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
-                    }
-                    var170.cb = destroy2;
-                }
-            }
-        }
+        this.cd._setCd(268435456, 0.2 * this.cd.baseFps, false, this.destroy);
     }
 
     public override function onDispose(): Void {
@@ -1050,43 +948,26 @@ class UpdatePopUp extends Process {
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var55: Int;
-        var var63: Bool;
-        var var67: Int;
-        var var17: Bool;
-        var var79: Int;
-        var var19: Bool;
-        var var89: Bool;
         super.update();
         if (this.controller != null) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
+            var act: Int = 14;
+            var var89: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                parent2 = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
-                    var55 = parent2.get_bindings().primary[14];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var55 >= 0) {
-                        var63 = hxd.Key.isPressed(var55);
-                    } else {
-                        var63 = false;
-                    }
+                var parent2: tool.Controller = controller2.parent;
+                if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
+                    var var55: Int = parent2.get_bindings().primary[act];
+                    var var63: Bool = ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var55 < 0 ? false : hxd.Key.isPressed(var55));
+                    var var17: Bool;
                     if (!var63) {
-                        var67 = parent2.get_bindings().secondary[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0) {
-                            var17 = hxd.Key.isPressed(var67);
-                        } else {
-                            var17 = false;
-                        }
+                        var var67: Int = parent2.get_bindings().secondary[act];
+                        var17 = ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var67 < 0 ? false : hxd.Key.isPressed(var67));
                     } else {
                         var17 = true;
                     }
                     if (!var17) {
-                        var79 = parent2.get_bindings().third[14];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0) {
-                            var19 = hxd.Key.isPressed(var79);
-                        } else {
-                            var19 = false;
-                        }
+                        var var79: Int = parent2.get_bindings().third[act];
+                        var var19: Bool = ((parent2.mode & tool.Controller.ENABLE_KEY) == 0 || var79 < 0 ? false : hxd.Key.isPressed(var79));
                         var89 = var19;
                     } else {
                         var89 = true;

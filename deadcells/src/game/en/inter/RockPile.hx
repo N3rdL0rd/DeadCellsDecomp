@@ -150,70 +150,58 @@ class RockPile extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var2: User;
-        if (this._level == null) {
-            var2 = null;
-        } else {
-            var2 = this._level.game.user;
-        }
-        var story2: tool.StoryManager = var2.story;
-        var var7: Null<Int>;
-        if (story2.counters.exists("kingKilled")) {
-            var7 = story2.counters.get("kingKilled");
-        } else {
-            var7 = 0;
-        }
-        var var40: Bool;
-        if (var7 == 1) {
-            var var35: User;
-            if (this._level == null) {
-                var35 = null;
-            } else {
-                var35 = this._level.game.user;
-            }
-            var40 = !var35.itemMeta.hasUnlockedItem("KingDefault");
-        } else {
-            var40 = false;
-        }
-        this.visible = var40;
-        super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        spr2.x -= 10.0;
-        var i: Int = 0;
-        for (e in this.blocks) {
-            var eE: HSprite;
-            eE = e.e;
-            eE.posChanged = true;
-            eE.x = e.x;
-            var eE2: HSprite;
-            eE2 = e.e;
-            eE2.posChanged = true;
-            eE2.y = e.y;
-            e.e.set_visible(this.visible);
-            if (this.cd.fastCheck.exists(1163919360)) {
-                var eE3: HSprite;
-                eE3 = e.e;
-                var var70: Float;
-                var70 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-                eE3.posChanged = true;
-                eE3.x = var70;
-                var eE4: HSprite;
-                eE4 = e.e;
-                var var94: Float;
-                var94 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-                eE4.posChanged = true;
-                eE4.y = var94;
-            }
-            i++;
-        }
-        if (this.cd.fastCheck.exists(1163919360)) {
-            var spr3: HSprite = this.spr;
-            var var112: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
-            spr3.posChanged = true;
-            spr3.x = var112;
-        }
+    var story2: tool.StoryManager = (this._level == null ? null : this._level.game.user).story;
+    var var7: Null<Int>;
+    if (story2.counters.exists("kingKilled")) {
+        var7 = story2.counters.get("kingKilled");
+    } else {
+        var7 = 0;
     }
+    var var40: Bool;
+    if (var7 == 1) {
+        var40 = (this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault") ? false : true;
+    } else {
+        var40 = false;
+    }
+    this.visible = var40;
+    super.postUpdate();
+    var spr2: HSprite = this.spr;
+    spr2.posChanged = true;
+    spr2.x -= 10.0;
+    var i: Int = 0;
+    for (e in this.blocks) {
+        var eE: HSprite;
+        eE = e.e;
+        eE.posChanged = true;
+        eE.x = e.x;
+        var eE2: HSprite;
+        eE2 = e.e;
+        eE2.posChanged = true;
+        eE2.y = e.y;
+        e.e.set_visible(this.visible);
+        if (this.cd.fastCheck.exists(1163919360)) {
+            var eE3: HSprite;
+            eE3 = e.e;
+            var var70: Float;
+            var70 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
+            eE3.posChanged = true;
+            eE3.x = var70;
+            var eE4: HSprite;
+            eE4 = e.e;
+            var var94: Float;
+            var94 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
+            eE4.posChanged = true;
+            eE4.y = var94;
+        }
+        i++;
+    }
+    if (this.cd.fastCheck.exists(1163919360)) {
+        var spr3: HSprite = this.spr;
+        var var112: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
+        spr3.posChanged = true;
+        spr3.x = var112;
+    }
+}
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
@@ -236,60 +224,28 @@ class RockPile extends en.Interactive {
             e.y += e.dy;
             e.dx *= 0.96;
             e.dy *= 0.96;
-            var eE: HSprite;
-            eE = e.e;
-            var rotation2: Float;
-            rotation2 = eE.rotation;
-            var var74: Float;
-            var74 = e.dx * 0.03;
+            var eE: HSprite = e.e;
+            var rotation2: Float = eE.rotation;
+            var var74: Float = e.dx * 0.03;
             var var129: Bool;
             if (this._level != null) {
                 var var17: LevelMap = (this._level == null ? null : this._level.map);
                 if (var17 != null) {
                     var var79: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var84: Int;
-                    var84 = this.cy + 1;
-                    var var111: LevelMap;
-                    var var113: Int;
-                    var var114: Int;
-                    if (var79.hasColl(cx2, var84)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var25: LevelMap = (this._level == null ? null : this._level.map);
-                        var var27: Float;
-                        var27 = this.xr;
-                        var27 = var25.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var27 && this.dy == 0.0) {
+                    if (var79.hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             var129 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var111 = null;
-                                } else {
-                                    var111 = this._level.map;
-                                }
-                                var113 = this.cx;
-                                var114 = this.cy;
-                                var129 = var113 >= 0 && var113 < var111.wid && var114 >= 0 && var114 < var111.hei && var111.collisions[var113 + var114 * var111.wid] & 512 != 0;
-                            } else {
-                                var129 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var111 = null;
-                            } else {
-                                var111 = this._level.map;
-                            }
-                            var113 = this.cx;
-                            var114 = this.cy;
-                            var129 = var113 >= 0 && var113 < var111.wid && var114 >= 0 && var114 < var111.hei && var111.collisions[var113 + var114 * var111.wid] & 512 != 0;
+                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var var111: LevelMap = (this._level == null ? null : this._level.map);
+                            var129 = this.cx >= 0 && this.cx < var111.wid && this.cy >= 0 && this.cy < var111.hei && var111.collisions[this.cx + this.cy * var111.wid] & 512 != 0;
                         } else {
                             var129 = false;
                         }
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var111: LevelMap = (this._level == null ? null : this._level.map);
+                        var129 = this.cx >= 0 && this.cx < var111.wid && this.cy >= 0 && this.cy < var111.hei && var111.collisions[this.cx + this.cy * var111.wid] & 512 != 0;
+                    } else {
+                        var129 = false;
                     }
                 } else {
                     var129 = false;
@@ -302,10 +258,8 @@ class RockPile extends en.Interactive {
             var var168: Bool;
             if (!e.onGround) {
                 var var140: LevelMap = (this._level == null ? null : this._level.map);
-                var var145: Int;
-                var145 = Std.int(e.x / 24.0);
-                var var151: Int;
-                var151 = Std.int((e.y + 2.0) / 24.0);
+                var var145: Int = Std.int(e.x / 24.0);
+                var var151: Int = Std.int((e.y + 2.0) / 24.0);
                 var168 = var140.hasColl(var145, var151);
             } else {
                 var168 = false;

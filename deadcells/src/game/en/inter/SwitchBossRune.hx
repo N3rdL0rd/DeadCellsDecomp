@@ -789,23 +789,9 @@ class SwitchBossRune extends en.Interactive {
 
     public function updateLight(): Void {
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var var11: User = (this._level == null ? null : this._level.game.user);
-        var var9: Float = (var11.br_numActivated() > 0 ? 1.0 : 0.0);
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.lightOn.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); }, null, var9, 300.0);
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.lightOn.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOn.globalAlpha = cast(_setV, Float); }, null, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 1.0 : 0.0), 300.0);
         var tw3: Tweenie = this.tw;
-        var var22: (Void -> Dynamic) = () -> this.lightOff.globalAlpha;
-        var var23: (Void -> Float) = (var22 == null ? null : () -> cast(var22(), Float));
-        var var24: ((Dynamic) -> Void) = (_setV) -> this.lightOff.globalAlpha = cast(_setV, Float);
-        var var25: ((Float) -> Void);
-        var25 = var24;
-        var var28: User = (this._level == null ? null : this._level.game.user);
-        var var33: Float = (var28.br_numActivated() > 0 ? 0.0 : 1.0);
-        _tween = Tweenie.inlineL357(tw3, var23, var25, null, var33, 300.0);
+        Tweenie.inlineL357(tw3, function(): Dynamic { return this.lightOff.globalAlpha; }, function(_setV: Dynamic): Void { this.lightOff.globalAlpha = cast(_setV, Float); }, null, ((this._level == null ? null : this._level.game.user).br_numActivated() > 0 ? 0.0 : 1.0), 300.0);
     }
 
     public function lock(): Void {

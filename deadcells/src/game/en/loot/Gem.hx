@@ -52,40 +52,7 @@ class Gem extends en.Loot {
 
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Gem);
 
-    public override function initGfx(): Void {
-        var var53: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var81: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var85: LibGroup;
-        var var88: FrameData;
-        super.initGfx();
-        super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null);
-        super.setDepth(Const.DP_FOREGROUND);
-        var spr2: HSprite = this.spr;
-        if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-            var groupName2: String = spr2.groupName;
-            var var16: ((Int) -> Int) = (null == null ? Std.random : null);
-            var lib2: SpriteLib = spr2.lib;
-            if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
-                throw "Unknown group " + groupName2;
-            }
-            if (groupName2 == null) {
-                var53 = lib2.currentGroup;
-            } else {
-                var53 = lib2.groups.get(groupName2);
-            }
-            var var58: Int = (var16 == null ? Std.random : var16)(var53.frames.length);
-                        spr2.set(null, groupName2, var58);
-        }
-        var spr3: HSprite = this.spr;
-        var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
-        spr3.posChanged = true;
-        spr3.rotation = var134;
-    }
+    public override function initGfx(): Void { super.initGfx(); super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null); super.setDepth(Const.DP_FOREGROUND); var spr2: HSprite = this.spr; var var16: ((Int) -> Int) = null; if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) { var lib4: SpriteLib = null; var groupName2: String = spr2.groupName; var var57: ((Int) -> Int) = (var16 == null ? Std.random : var16); var lib2: SpriteLib = spr2.lib; var a: Int = 0; var b: Int = 0; if (groupName2 == null || a < b || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) { throw "Unknown group " + groupName2; } var var53: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2)); var var58: Int = (var57 == null ? Std.random : var57)(var53.frames.length); spr2.set(lib4, groupName2, var58); } var spr3: HSprite = this.spr; var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1); spr3.posChanged = true; spr3.rotation = var134; }
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();

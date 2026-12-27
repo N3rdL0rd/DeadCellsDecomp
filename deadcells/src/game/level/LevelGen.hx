@@ -216,32 +216,23 @@ class LevelGen {
         var maps: Array<LevelMap> = var6;
         if (genDat.valid) {
             var findMap: ((RoomNode) -> LevelMap) = function(rn: RoomNode): LevelMap {
-                var var9: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
-                var mapsLength2: Int = genDat.maps.length;
-                for (i in 0...mapsLength2) {
-                    var9 = genDat.maps[i];
-                    for (p in var9.placed) {
+                for (i in 0...genDat.maps.length) {
+                    for (p in (cast genDat.maps[i].placed : Array<RoomNode>)) {
                         if (p.uid == rn.uid) {
-                            return var6[i];
+                            return maps[i];
                         }
                     }
                 }
                 throw 'assert on seed $seed : map of Room#${rn.uid} not found';
             };
-            var mapsLength: Int = genDat.maps.length;
-            for (i in 0...mapsLength) {
+            for (i in 0...genDat.maps.length) {
                 var mapn: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
                 mapn = genDat.maps[i];
-                var mapd: LevelMap;
-                mapd = maps[i];
-                for (rn in mapn.placed) {
-                    var rnId: Int;
-                    rnId = rn.id;
-                    var rd: Room;
-                    rd = mapd.rooms[rn.id];
-                    var var56: Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>;
-                    var56 = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
-                    for (zl in (cast rn.zLinks : Array<{ var contentClue: ZDoorContentClue; var dest: RoomNode; var doorId: String; var id: Int; }>)) {
+                var mapd: LevelMap = maps[i];
+                for (rn in (cast mapn.placed : Array<RoomNode>)) {
+                    var rd: Room = mapd.rooms[rn.id];
+                    var var56: Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }> = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
+                    for (zl in rn.zLinks) {
                         var56.push({ id: zl.id, map: findMap(zl.dest), doorId: zl.doorId, contentClue: zl.contentClue });
                     }
                     rd.zLinks = var56;

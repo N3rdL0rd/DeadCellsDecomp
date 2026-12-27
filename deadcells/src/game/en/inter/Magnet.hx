@@ -75,47 +75,26 @@ class Magnet extends en.Interactive {
             this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
             var var29: Bool;
             if (this._level != null) {
-                var var20: LevelMap = (this._level == null ? null : this._level.map);
-                if (var20 != null) {
-                    var var67: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var71: Int;
-                    var71 = this.cy + 1;
-                    var var98: LevelMap;
-                    var var100: Int;
-                    var var101: Int;
-                    if (var67.hasColl(cx2, var71)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var23: LevelMap = (this._level == null ? null : this._level.map);
-                        var10 = var23.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var10 && this.dy == 0.0) {
+                if ((this._level == null ? null : this._level.map) != null) {
+                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             var29 = true;
                         } else {
                             if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var98 = null;
-                                } else {
-                                    var98 = this._level.map;
-                                }
-                                var100 = this.cx;
-                                var101 = this.cy;
-                                var29 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
+                                var lmap2: LevelMap = (this._level == null ? null : this._level.map);
+                                var cx2: Int = this.cx;
+                                var cy2: Int = this.cy;
+                                var29 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
                             } else {
                                 var29 = false;
                             }
                         }
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var98 = null;
-                            } else {
-                                var98 = this._level.map;
-                            }
-                            var100 = this.cx;
-                            var101 = this.cy;
-                            var29 = var100 >= 0 && var100 < var98.wid && var101 >= 0 && var101 < var98.hei && var98.collisions[var100 + var101 * var98.wid] & 512 != 0;
+                            var lmap3: LevelMap = (this._level == null ? null : this._level.map);
+                            var cx3: Int = this.cx;
+                            var cy3: Int = this.cy;
+                            var29 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
                         } else {
                             var29 = false;
                         }

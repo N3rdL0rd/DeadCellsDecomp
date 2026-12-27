@@ -1032,32 +1032,37 @@ class Cliff extends DynamicBiomeDisp {
 
     public function placeRuneFabric(tileName: String, px: Float, py: Float): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        if (tileName == null || 0 < 0 || !levelSlib.groups.exists(tileName) || (levelSlib.groups.get(tileName) : LibGroup).frames.length <= 0) {
+        var randFn: Null<Int->Int> = null;
+        var parent: Null<h2d.Object<Dynamic>> = null;
+        var frameMin: Int = 0;
+        if (tileName == null || frameMin < 0 || !levelSlib.groups.exists(tileName) || (levelSlib.groups.get(tileName) : LibGroup).frames.length <= frameMin) {
             throw "Unknown group " + tileName;
         }
         var var47: LibGroup = (tileName == null ? levelSlib.currentGroup : levelSlib.groups.get(tileName));
-        var var19: Null<Int> = (null == null ? Std.random : null)(var47.frames.length);
+        var pick: Int->Int = (randFn == null ? Std.random : randFn);
+        var var19: Null<Int> = pick(var47.frames.length);
+        var smooth: Null<Bool> = null;
         if (var19 == null) {
             var19 = 0;
         }
-        var spriteFabric: HSprite = new HSprite(levelSlib, tileName, var19);
-        if (null != null) {
-            null.addChild(spriteFabric);
+        var spriteFabric: HSprite = new HSprite(levelSlib, tileName, var19, null);
+        if (parent != null) {
+            parent.addChild(spriteFabric);
         }
         var spriteFabricPivot: SpritePivot = spriteFabric.pivot;
         spriteFabricPivot.centerFactorX = 0.0;
         spriteFabricPivot.centerFactorY = 0.0;
         spriteFabricPivot.usingFactor = true;
         spriteFabricPivot.isUndefined = false;
-        if (null != null) {
-            spriteFabric.smooth = null;
+        if (smooth != null) {
+            spriteFabric.smooth = smooth;
         }
         this.level.scroller.addChildAt(spriteFabric, Const.DP_ROOM_MAIN_BACK);
         super.applyLayerConf(spriteFabric, "MainProps");
         var shaderNorm: NormalMap = new NormalMap(this.level.norm);
         (cast spriteFabric.addShader(shaderNorm) : NormalMap);
         var var35: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var35[0] = cast { inner: 12278476, outer: 6036618, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+        var35[0] = cast { inner: 12278476, outer: (6036618 : Null<Int>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var35);
         var glow: GlowKey = new GlowKey(colorsData);
         (cast spriteFabric.addShader(glow) : GlowKey);
@@ -1230,214 +1235,145 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var size: Int = 7;
-        var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
-        if (nalcoves == 0) {
-            return;
-        }
-        var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
-        var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
-        var floorY: Int = z.ymax * 24;
-        for (i in 0...nalcoves) {
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var rngRandom: ((Int) -> Int);
-            rngRandom = this.rng.random;
-            if (0 < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
-                throw "Unknown group " + "alcove";
-            }
-            var var35: ((Int) -> Int);
-            var35 = (rngRandom == null ? Std.random : rngRandom);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = levelSlib.groups;
-            var get2: LibGroup;
-            get2 = levelSlib.groups.get("alcove");
-            var frames2: Array<FrameData>;
-            frames2 = cast get2.frames;
-            var frame: Int;
-            frame = var35(get2.frames.length);
-            tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var var38: Float;
-            var38 = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var var113: Float;
-            var113 = var38 + (margin + tile.width) * (i + 1);
-            var tileWidth2: Int;
-            tileWidth2 = tile.width;
-            var px: Int;
-            px = Std.int(var113 - (tile.width >> 1));
-            var tileWidth3: Int;
-            tileWidth3 = tile.width;
-            var var125: Float;
-            var125 = (px - tile.width * 0.5) / 24.0;
-            var cxMin: Int;
-            var var44: Int;
-            if (var125 >= 0.0) {
-                cxMin = Std.int(var125);
-            } else {
-                var44 = Std.int(var125);
-                cxMin = (var125 == var44 ? var44 : var44 - 1);
-            }
-            var var133: Float;
-            var133 = (px + tile.width * 0.5) / 24.0;
-            var cxMax: Int;
-            if (var133 > 0.0) {
-                var44 = Std.int(var133 + 0.5);
-                cxMax = (var44 < var133 ? var44 + 1 : var44);
-            } else {
-                if (var133 < 0.0) {
-                    var44 = Std.int(var133 - 0.5);
-                    cxMax = (var44 < var133 ? var44 + 1 : var44);
-                } else {
-                    cxMax = 0;
-                }
-            }
-            var var49: Null<Int>;
-            var49 = cxMin;
-            var zYmax: Null<Int>;
-            zYmax = z.ymax;
-            var var51: Null<Int>;
-            var51 = cxMax;
-            var44 = z.ymax;
-            var underZone: DecoZone;
-            underZone = new DecoZone(var49, zYmax, var51, z.ymax + 1);
-            underZone.init(this.lmap);
-            var44 = underZone.flags;
-            if (underZone.flags & 128 != 0 || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null) == null) {
-                continue;
-            }
-            var fxLevelCandle: SpriteLib;
-            fxLevelCandle = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-            var sbAddWalls2: HSpriteBatch;
-            sbAddWalls2 = this.sbAddWalls;
-            var tile2: h2d.Tile;
-            tile2 = sbAddWalls2.tile;
-            if (sbAddWalls2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                sbAddWalls2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
-            }
-            var fx: HSpriteBE;
-            fx = new HSpriteBE(sbAddWalls2, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
-            var fxPivot: SpritePivot;
-            fxPivot = fx.pivot;
-            fxPivot.centerFactorX = 0.0;
-            fxPivot.centerFactorY = 0.0;
-            fxPivot.usingFactor = true;
-            fxPivot.isUndefined = false;
-            fx.updateTile();
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            var var172: AnimManager;
-            var172 = fx._animManager;
-            fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
-            var fxPivot2: SpritePivot;
-            fxPivot2 = fx.pivot;
-            fxPivot2.centerFactorX = 0.5;
-            fxPivot2.centerFactorY = 1.0;
-            fxPivot2.usingFactor = true;
-            fxPivot2.isUndefined = false;
-            fx.updateTile();
-            fx.x = px;
-            fx.y = floorY;
-            if (fx._animManager == null) {
-                fx._animManager = new AnimManager(fx);
-                if (fx.batch != null) {
-                    fx.batch.hasUpdate = true;
-                }
-                if (fx.onAnimManAlloc != null) {
-                    fx.onAnimManAlloc(fx._animManager);
-                }
-            }
-            var var194: AnimManager;
-            var194 = fx._animManager;
-            if (!var194.destroyed && var194.stack.length > 0) {
-                var194.stack[var194.stack.length - 1].speed = 0.5;
-            }
-            super.addDecoLight(px, floorY - 24, "CliffAlcove");
-        }
+    var size: Int = 7;
+    var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
+    if (nalcoves == 0) {
+        return;
     }
+    var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
+    var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
+    var floorY: Int = z.ymax * 24;
+    for (i in 0...nalcoves) {
+        var levelSlib: SpriteLib = this.level.slib;
+        var rngRandom: ((Int) -> Int) = this.rng.random;
+        var j: Int = 0;
+        if (j < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            throw "Unknown group " + "alcove";
+        }
+        var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
+        tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
+        var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+        var cxMin: Int;
+        var v: Float = (px - tile.width * 0.5) / 24.0;
+        if (v >= 0.0) {
+            cxMin = Std.int(v);
+        } else {
+            var vv: Int = Std.int(v);
+            cxMin = (v == vv ? vv : vv - 1);
+        }
+        var cxMax: Int;
+        var v2: Float = (px + tile.width * 0.5) / 24.0;
+        if (v2 > 0.0) {
+            var vv2: Int = Std.int(v2 + 0.5);
+            cxMax = (vv2 < v2 ? vv2 + 1 : vv2);
+        } else {
+            if (v2 < 0.0) {
+                var vv3: Int = Std.int(v2 - 0.5);
+                cxMax = (vv3 < v2 ? vv3 + 1 : vv3);
+            } else {
+                cxMax = 0;
+            }
+        }
+        var underZone: DecoZone = new DecoZone(cxMin, z.ymax, cxMax, z.ymax + 1);
+        underZone.init(this.lmap);
+        if (underZone.flags & 128 != 0 || super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null) == null) {
+            continue;
+        }
+        var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
+        var sbAddWalls: HSpriteBatch = this.sbAddWalls;
+        var tile2: h2d.Tile = sbAddWalls.tile;
+        if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
+            sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
+        }
+        var fx: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffAlcoveFlame/fxCliffAlcoveFlame", 0);
+        var fxPivot: SpritePivot = fx.pivot;
+        fxPivot.centerFactorX = 0.0;
+        fxPivot.centerFactorY = 0.0;
+        fxPivot.usingFactor = true;
+        fxPivot.isUndefined = false;
+        fx.updateTile();
+        if (fx._animManager == null) {
+            fx._animManager = new AnimManager(fx);
+            if (fx.batch != null) {
+                fx.batch.hasUpdate = true;
+            }
+            if (fx.onAnimManAlloc != null) {
+                fx.onAnimManAlloc(fx._animManager);
+            }
+        }
+        fx._animManager.play("fxCliffAlcoveFlame/fxCliffAlcoveFlame", 99999, null);
+        var fxPivot2: SpritePivot = fx.pivot;
+        fxPivot2.centerFactorX = 0.5;
+        fxPivot2.centerFactorY = 1.0;
+        fxPivot2.usingFactor = true;
+        fxPivot2.isUndefined = false;
+        fx.updateTile();
+        fx.x = px;
+        fx.y = floorY;
+        if (fx._animManager == null) {
+            fx._animManager = new AnimManager(fx);
+            if (fx.batch != null) {
+                fx.batch.hasUpdate = true;
+            }
+            if (fx.onAnimManAlloc != null) {
+                fx.onAnimManAlloc(fx._animManager);
+            }
+        }
+        var anim: AnimManager = fx._animManager;
+        if (!anim.destroyed && anim.stack.length > 0) {
+            anim.stack[anim.stack.length - 1].speed = 0.5;
+        }
+        super.addDecoLight(px, floorY - 24, "CliffAlcove");
+    }
+}
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             if (mCustomId != null) {
-                var isCabled: Bool;
-                var dir: Int;
-                var var70: Int;
-                var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                var var23: Float;
-                var var25: Float;
-                var var26: Array<Float>;
-                var px: Float;
-                var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                var var94: Float;
-                var var95: Array<Float>;
-                var py: Float;
-                var groupBackProps2: StaticGeometryGroup;
-                var var104: String;
-                var var32: Null<Float>;
-                var var34: Null<Float>;
-                var var37: ((Int, Int, Int, Int, Float, Float, Float, Float) -> en.deco.CliffCraneCage);
-                var var39: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void);
-                var var40: TileFlipMode;
-                var z: DecoZone;
                 switch (mCustomId) {
                     case "crane":
-                        isCabled = Std.random(2) * 2 - 1 == 1;
-                        if (m.dir == 0) {
-                            dir = 1;
-                        } else {
-                            dir = m.dir;
-                        }
-                        var70 = (m.dir == 1 ? 1 : 0);
-                        if (Data.truelle == null) {
-                            var19 = null;
-                        } else {
-                            var19 = Data.truelle.byId.get("CliffCrane");
-                        }
-                        var23 = (mcx + var70) * 24;
-                        var25 = dir;
-                        if (var19 == null) {
-                            var26 = null;
-                        } else {
-                            var26 = var19.value0;
-                        }
-                        px = var23 - var25 * var26[0];
-                        if (Data.truelle == null) {
-                            var27 = null;
-                        } else {
-                            var27 = Data.truelle.byId.get("CliffCrane");
-                        }
-                        var94 = (mcy + 1) * 24;
-                        if (var27 == null) {
-                            var95 = null;
-                        } else {
-                            var95 = var27.value0;
-                        }
-                        py = var94 - var95[1];
-                        groupBackProps2 = this.groupBackProps;
-                        var104 = "crane" + (isCabled ? "Cable" : "");
+                        var isCabled: Bool = Std.random(2) * 2 - 1 == 1;
+                        var dir: Int = (m.dir == 0 ? 1 : m.dir);
+                        var var70: Int = (m.dir == 1 ? 1 : 0);
+                        var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                        var var23: Float = (mcx + var70) * 24;
+                        var var25: Float = dir;
+                        var var26: Array<Float> = (var19 == null ? null : var19.value0);
+                        var px: Float = var23 - var25 * var26[0];
+                        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                        var var94: Float = (mcy + 1) * 24;
+                        var var95: Array<Float> = (var27 == null ? null : var27.value0);
+                        var py: Float = var94 - var95[1];
+                        var groupBackProps2: StaticGeometryGroup = this.groupBackProps;
+                        var var104: String = "crane" + (isCabled ? "Cable" : "");
+                        var var32: Null<Float>;
                         if (dir == 1) {
                             var32 = 0.0;
                         } else {
                             var32 = 1.0;
                         }
-                        var34 = 0.0;
-                        var37 = (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): en.deco.CliffCraneCage { return __anon_32808(this, isCabled, dir, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); });
-                        var39 = var37;
+                        var var34: Null<Float> = 0.0;
+                        var var37: ((Int, Int, Int, Int, Float, Float, Float, Float) -> en.deco.CliffCraneCage) = function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): en.deco.CliffCraneCage {
+                            var var9: Float = (dir == 1 ? __a5 : __a4);
+                            var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                            var var20: Float = dir;
+                            var var21: Array<Float> = (var13 == null ? null : var13.value1);
+                            var chainPx: Float = var9 - var20 * var21[0];
+                            var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                            var var47: Array<Float> = (var22 == null ? null : var22.value1);
+                            var chainPy: Float = __a6 + var47[1];
+                            var level2: pr.Level = this.level;
+                            var var58: Int = 4 + Std.random(3);
+                            var cliffCraneCage: en.deco.CliffCraneCage = new en.deco.CliffCraneCage(level2, chainPx, chainPy, isCabled, var58 * 24);
+                            cliffCraneCage.init();
+                            return cliffCraneCage;
+                        };
+                        var var39: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void) = var37;
+                        var var40: TileFlipMode;
                         if (dir == 1) {
                             var40 = TileFlipMode.None;
                         } else {
@@ -1445,15 +1381,13 @@ class Cliff extends DynamicBiomeDisp {
                         }
                         super.addRandomPixelTile(groupBackProps2, var104, px, py, var32, var34, null, null, var39, var40, null, null, null);
                     case "scroller":
-                        z = new DecoZone(null, null, null, null);
+                        var z: DecoZone = new DecoZone(null, null, null, null);
                         z.xmin = mcx;
                         z.xmax = mcx + m.width;
                         z.ymin = mcy;
                         z.ymax = mcy + m.height;
                         z.init(this.lmap);
                         this.addScroller(z);
-                    default:
-                        continue;
                 }
             }
         }
@@ -1827,18 +1761,13 @@ class Cliff extends DynamicBiomeDisp {
 
     public override function renderWallTransitions(): Void {
         var var74: Int = this.lmap.wid * this.lmap.hei;
-        var var6: Array<Dynamic> = [];
+        var hg: Array<Bool> = [];
         if (var74 > 0) {
-            var6[var74 - 1] = cast(null, Bool);
+            hg[var74 - 1] = cast(null, Bool);
         }
-        var hg: Array<Dynamic> = var6;
-        var lmapHei: Int = this.lmap.hei;
-        for (y in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
-            for (x in 0...lmapWid) {
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
+        for (y in 0...this.lmap.hei) {
+            for (x in 0...this.lmap.wid) {
+                var lmap4: LevelMap = this.lmap;
                 var var91: Int;
                 if (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei) {
                     var91 = lmap4.decoGrid[x + y * lmap4.wid];
@@ -1847,8 +1776,7 @@ class Cliff extends DynamicBiomeDisp {
                 }
                 var var24: Bool;
                 if (var91 & 8 == 0) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    var lmap2: LevelMap = this.lmap;
                     var var106: Int;
                     if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
                         var106 = lmap2.decoGrid[x + y * lmap2.wid];
@@ -1856,8 +1784,7 @@ class Cliff extends DynamicBiomeDisp {
                         var106 = 0;
                     }
                     if (var106 & 64 != 0) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
+                        var lmap3: LevelMap = this.lmap;
                         var var122: Int;
                         if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
                             var122 = lmap3.decoGrid[x + y * lmap3.wid];
@@ -1871,53 +1798,34 @@ class Cliff extends DynamicBiomeDisp {
                 } else {
                     var24 = false;
                 }
-                var var132: Int;
-                var132 = x + y * this.lmap.wid;
-                hg[var132] = var24;
+                hg[x + y * this.lmap.wid] = var24;
             }
         }
-        var isHole: ((Int, Int, Array<Dynamic>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Dynamic>): Bool {
-        if (cx < 0 || cx >= this.lmap.wid || cy < 0 || cy >= this.lmap.hei) {
-            return false;
-        }
-        return holeGrid[cx + cy * this.lmap.wid];
-    };
-        var lmapHei2: Int = this.lmap.hei;
-        for (cy in 0...lmapHei2) {
-            var lmapWid2: Int;
-            lmapWid2 = this.lmap.wid;
-            for (cx in 0...lmapWid2) {
-                var sample: Int;
-                sample = 0;
+        var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
+            if (cx < 0 || cx >= this.lmap.wid || cy < 0 || cy >= this.lmap.hei) {
+                return false;
+            }
+            return holeGrid[cx + cy * this.lmap.wid];
+        };
+        for (cy in 0...this.lmap.hei) {
+            for (cx in 0...this.lmap.wid) {
+                var sample: Int = 0;
                 sample = sample | (isHole(cx - 1, cy - 1, hg) ? 1 : 0);
                 sample = sample | (isHole(cx, cy - 1, hg) ? 1 : 0) << 1;
                 sample = sample | (isHole(cx - 1, cy, hg) ? 1 : 0) << 2;
                 sample = sample | (isHole(cx, cy, hg) ? 1 : 0) << 3;
-                var t: h2d.Tile;
-                t = null;
-                var a: Float;
-                a = 0.0;
-                var var41: Float;
-                var var46: Float;
-                var var52: Float;
-                var var54: Float;
-                var var60: Float;
+                var t: h2d.Tile = null;
+                var a: Float = 0.0;
                 switch (sample) {
                     case 1:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
-                        var41 = Math.PI;
-                        var41 = -Math.PI;
-                        var41 *= 0.5;
-                        a = var41;
+                        a = -Math.PI * 0.5;
                     case 2:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
                         a = 0.0;
                     case 3:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
-                        var46 = Math.PI;
-                        var46 = -Math.PI;
-                        var46 *= 0.5;
-                        a = var46;
+                        a = -Math.PI * 0.5;
                     case 4:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
                         a = Math.PI;
@@ -1926,15 +1834,10 @@ class Cliff extends DynamicBiomeDisp {
                         a = Math.PI;
                     case 7:
                         t = this.level.slib.getTileRandom("rockStampEdge", 0.6, 0.3, this.rng.random, null);
-                        var52 = Math.PI;
-                        var52 = -Math.PI;
-                        var52 *= 0.5;
-                        a = var52;
+                        a = -Math.PI * 0.5;
                     case 8:
                         t = this.level.slib.getTileRandom("rockStampCorner", 0.5, 0.5, this.rng.random, null);
-                        var54 = Math.PI;
-                        var54 = Math.PI * 0.5;
-                        a = var54;
+                        a = Math.PI * 0.5;
                     case 10:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
                         a = 0.0;
@@ -1943,9 +1846,7 @@ class Cliff extends DynamicBiomeDisp {
                         a = 0.0;
                     case 12:
                         t = this.level.slib.getTileRandom("rockStampSide", 0.5, 0.5, this.rng.random, null);
-                        var60 = Math.PI;
-                        var60 = Math.PI * 0.5;
-                        a = var60;
+                        a = Math.PI * 0.5;
                     case 13:
                         t = this.level.slib.getTileRandom("rockStampEdge", 0.6, 0.3, this.rng.random, null);
                         a = Math.PI;
@@ -1955,13 +1856,11 @@ class Cliff extends DynamicBiomeDisp {
                     default:
                         continue;
                 }
-                var groupBackWallProps2: StaticGeometryGroup;
-                groupBackWallProps2 = this.groupBackWallProps;
+                var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
                 if (t == null) {
                     tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
                 } else {
-                    var objectFromTile: h2d.TileGroup;
-                    objectFromTile = groupBackWallProps2.getObjectFromTile(t);
+                    var objectFromTile: h2d.TileGroup = groupBackWallProps2.getObjectFromTile(t);
                     if (objectFromTile != null) {
                         objectFromTile.content.addTransform(cx * 24, cy * 24, 1.0, 1.0, a, objectFromTile.curColor, t);
                     }

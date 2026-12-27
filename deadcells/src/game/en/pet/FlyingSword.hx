@@ -4602,16 +4602,13 @@ class FlyingSword extends en.Pet {
 
     public function chooseWeaponToReplace(): tool.Cooldown.Weapon {
         var weapon: tool.Cooldown.Weapon = null;
-        for (weapon_it in (cast (cast this.parent : en.Hero).weaponsManager.mainWeapons : Array<tool.Cooldown.Weapon>)) {
-            weapon = weapon_it;
+        for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
             if (weapon == null) {
                 return null;
             }
         }
         var nbNotFlyingSwords: Int = 0;
-        var weapon: tool.Cooldown.Weapon = null;
-        for (weapon_it in (cast (cast this.parent : en.Hero).weaponsManager.mainWeapons : Array<tool.Cooldown.Weapon>)) {
-            weapon = weapon_it;
+        for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
             if (weapon.wInfos.item == "NotFlyingSword") {
                 nbNotFlyingSwords++;
             }
@@ -4620,7 +4617,7 @@ class FlyingSword extends en.Pet {
             if (this.weaponItem == null) {
                 return null;
             }
-            for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
+            for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
                 if (weapon.item.permanentId == this.weaponItem.permanentId) {
                     return weapon;
                 }
@@ -4628,7 +4625,7 @@ class FlyingSword extends en.Pet {
             return null;
         }
         if (nbNotFlyingSwords > 0) {
-            for (weapon in cast(this.parent, en.Hero).weaponsManager.mainWeapons) {
+            for (weapon in (cast this.parent : en.Hero).weaponsManager.mainWeapons) {
                 if (weapon.wInfos.item != "NotFlyingSword") {
                     return weapon;
                 }

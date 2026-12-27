@@ -3978,9 +3978,10 @@ class PerkSelect extends Process {
         fCount2.posChanged = true;
         fCount2.y = var83;
         var var86: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var coWindowWid: String = "co_windowWid";
+        var v02: Null<Float> = (cast Data.gui.byId.get(coWindowWid) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_windowWid";
+            throw "Castle - GUI : there is no float value for " + coWindowWid;
         }
         this.perkMask.width = Std.int(var86 * (cast(v02, Float) * 0.01));
         var var25: Int = Std.int(this.get_pixelScale() * 200.0);
@@ -4026,7 +4027,7 @@ class PerkSelect extends Process {
         var line3: HSprite = this.line;
         var var194: Int = this.perkMask.width - Std.int(this.get_pixelScale() * 12.0);
         var line2: HSprite = this.line;
-        var var49: h2d.col.IPoint;
+        var offset: h2d.col.IPoint;
         if (!line2.destroyed && line2.lib != null && line2.groupName != null && line2.frameData != null) {
             var frameData2: FrameData = line2.frameData;
             line2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -4035,34 +4036,36 @@ class PerkSelect extends Process {
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var49 = new h2d.col.IPoint();
+            offset = new h2d.col.IPoint();
             var pivot2: SpritePivot = line2.pivot;
             if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                var49.x = -Std.int(line2.pivot.coordX + realX2);
-                var49.y = -Std.int(line2.pivot.coordY + realY2);
+                offset.x = -Std.int(line2.pivot.coordX + realX2);
+                offset.y = -Std.int(line2.pivot.coordY + realY2);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
-                    var49.x = -Std.int(realWid2 * line2.pivot.centerFactorX + realX2);
-                    var49.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
+                var pivot2b: SpritePivot = line2.pivot;
+                if (!pivot2b.isUndefined && pivot2b.usingFactor) {
+                    offset.x = -Std.int(realWid2 * line2.pivot.centerFactorX + realX2);
+                    offset.y = -Std.int(realHei2 * line2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth: Float = line2.rawTile.width;
             var rawTileHeight: Float = line2.rawTile.height;
-            var49 = new h2d.col.IPoint();
+            offset = new h2d.col.IPoint();
             var pivot3: SpritePivot = line2.pivot;
             if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                var49.x = -Std.int(line2.pivot.coordX);
-                var49.y = -Std.int(line2.pivot.coordY);
+                offset.x = -Std.int(line2.pivot.coordX);
+                offset.y = -Std.int(line2.pivot.coordY);
             } else {
-                if (!line2.pivot.isUndefined && line2.pivot.usingFactor) {
-                    var49.x = -Std.int(rawTileWidth * line2.pivot.centerFactorX);
-                    var49.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
+                var pivot3b: SpritePivot = line2.pivot;
+                if (!pivot3b.isUndefined && pivot3b.usingFactor) {
+                    offset.x = -Std.int(rawTileWidth * line2.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * line2.pivot.centerFactorY);
                 }
             }
         }
-        line2.rawTile.dx = var49.x;
-        line2.rawTile.dy = var49.y;
+        line2.rawTile.dx = offset.x;
+        line2.rawTile.dy = offset.y;
         line3.posChanged = true;
         line3.scaleX = var194 / line2.rawTile.width;
         var line4: HSprite = this.line;
@@ -4089,7 +4092,7 @@ class PerkSelect extends Process {
         var gb4: HSprite = this.gb;
         var perkMaskWidth2: Int = this.perkMask.width;
         var gb5: HSprite = this.gb;
-        var var330: h2d.col.IPoint;
+        var offset2: h2d.col.IPoint;
         if (!gb5.destroyed && gb5.lib != null && gb5.groupName != null && gb5.frameData != null) {
             var frameData3: FrameData = gb5.frameData;
             gb5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -4098,34 +4101,36 @@ class PerkSelect extends Process {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var330 = new h2d.col.IPoint();
+            offset2 = new h2d.col.IPoint();
             var pivot4: SpritePivot = gb5.pivot;
             if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                var330.x = -Std.int(gb5.pivot.coordX + realX3);
-                var330.y = -Std.int(gb5.pivot.coordY + realY3);
+                offset2.x = -Std.int(gb5.pivot.coordX + realX3);
+                offset2.y = -Std.int(gb5.pivot.coordY + realY3);
             } else {
-                if (!gb5.pivot.isUndefined && gb5.pivot.usingFactor) {
-                    var330.x = -Std.int(realWid3 * gb5.pivot.centerFactorX + realX3);
-                    var330.y = -Std.int(realHei3 * gb5.pivot.centerFactorY + realY3);
+                var pivot4b: SpritePivot = gb5.pivot;
+                if (!pivot4b.isUndefined && pivot4b.usingFactor) {
+                    offset2.x = -Std.int(realWid3 * gb5.pivot.centerFactorX + realX3);
+                    offset2.y = -Std.int(realHei3 * gb5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = gb5.rawTile.width;
             var rawTileHeight2: Float = gb5.rawTile.height;
-            var330 = new h2d.col.IPoint();
+            offset2 = new h2d.col.IPoint();
             var pivot5: SpritePivot = gb5.pivot;
             if (!pivot5.isUndefined && !pivot5.usingFactor) {
-                var330.x = -Std.int(gb5.pivot.coordX);
-                var330.y = -Std.int(gb5.pivot.coordY);
+                offset2.x = -Std.int(gb5.pivot.coordX);
+                offset2.y = -Std.int(gb5.pivot.coordY);
             } else {
-                if (!gb5.pivot.isUndefined && gb5.pivot.usingFactor) {
-                    var330.x = -Std.int(rawTileWidth2 * gb5.pivot.centerFactorX);
-                    var330.y = -Std.int(rawTileHeight2 * gb5.pivot.centerFactorY);
+                var pivot5b: SpritePivot = gb5.pivot;
+                if (!pivot5b.isUndefined && pivot5b.usingFactor) {
+                    offset2.x = -Std.int(rawTileWidth2 * gb5.pivot.centerFactorX);
+                    offset2.y = -Std.int(rawTileHeight2 * gb5.pivot.centerFactorY);
                 }
             }
         }
-        gb5.rawTile.dx = var330.x;
-        gb5.rawTile.dy = var330.y;
+        gb5.rawTile.dx = offset2.x;
+        gb5.rawTile.dy = offset2.y;
         gb4.posChanged = true;
         gb4.scaleY = perkMaskWidth2 / gb5.rawTile.height;
         var gb6: HSprite = this.gb;
@@ -4139,7 +4144,7 @@ class PerkSelect extends Process {
         var gt3: HSprite = this.gt;
         var perkMaskWidth3: Int = this.perkMask.width;
         var gt4: HSprite = this.gt;
-        var var426: h2d.col.IPoint;
+        var offset3: h2d.col.IPoint;
         if (!gt4.destroyed && gt4.lib != null && gt4.groupName != null && gt4.frameData != null) {
             var frameData4: FrameData = gt4.frameData;
             gt4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -4148,34 +4153,36 @@ class PerkSelect extends Process {
             var realY4: Float = frameData4.realY;
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
-            var426 = new h2d.col.IPoint();
+            offset3 = new h2d.col.IPoint();
             var pivot6: SpritePivot = gt4.pivot;
             if (!pivot6.isUndefined && !pivot6.usingFactor) {
-                var426.x = -Std.int(gt4.pivot.coordX + realX4);
-                var426.y = -Std.int(gt4.pivot.coordY + realY4);
+                offset3.x = -Std.int(gt4.pivot.coordX + realX4);
+                offset3.y = -Std.int(gt4.pivot.coordY + realY4);
             } else {
-                if (!gt4.pivot.isUndefined && gt4.pivot.usingFactor) {
-                    var426.x = -Std.int(realWid4 * gt4.pivot.centerFactorX + realX4);
-                    var426.y = -Std.int(realHei4 * gt4.pivot.centerFactorY + realY4);
+                var pivot6b: SpritePivot = gt4.pivot;
+                if (!pivot6b.isUndefined && pivot6b.usingFactor) {
+                    offset3.x = -Std.int(realWid4 * gt4.pivot.centerFactorX + realX4);
+                    offset3.y = -Std.int(realHei4 * gt4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawTileWidth3: Float = gt4.rawTile.width;
             var rawTileHeight3: Float = gt4.rawTile.height;
-            var426 = new h2d.col.IPoint();
+            offset3 = new h2d.col.IPoint();
             var pivot7: SpritePivot = gt4.pivot;
             if (!pivot7.isUndefined && !pivot7.usingFactor) {
-                var426.x = -Std.int(gt4.pivot.coordX);
-                var426.y = -Std.int(gt4.pivot.coordY);
+                offset3.x = -Std.int(gt4.pivot.coordX);
+                offset3.y = -Std.int(gt4.pivot.coordY);
             } else {
-                if (!gt4.pivot.isUndefined && gt4.pivot.usingFactor) {
-                    var426.x = -Std.int(rawTileWidth3 * gt4.pivot.centerFactorX);
-                    var426.y = -Std.int(rawTileHeight3 * gt4.pivot.centerFactorY);
+                var pivot7b: SpritePivot = gt4.pivot;
+                if (!pivot7b.isUndefined && pivot7b.usingFactor) {
+                    offset3.x = -Std.int(rawTileWidth3 * gt4.pivot.centerFactorX);
+                    offset3.y = -Std.int(rawTileHeight3 * gt4.pivot.centerFactorY);
                 }
             }
         }
-        gt4.rawTile.dx = var426.x;
-        gt4.rawTile.dy = var426.y;
+        gt4.rawTile.dx = offset3.x;
+        gt4.rawTile.dy = offset3.y;
         gt3.posChanged = true;
         gt3.scaleY = perkMaskWidth3 / gt4.rawTile.height;
         var gt5: HSprite = this.gt;

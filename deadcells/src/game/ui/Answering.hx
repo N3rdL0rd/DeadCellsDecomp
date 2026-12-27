@@ -60,16 +60,16 @@ class Answering extends Process {
         this.lBox.select();
         this.rBox.unselect();
         this.sel = this.lBox;
-        var _tween: Tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.rBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
-        _tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.lBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
+        var _tween: Tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.rBox.root).offsetY) : (Void -> Dynamic)), (cast ((function(_setV: Dynamic): Void { this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int); }) : (Dynamic -> Void)) : (Float -> Void)), null, 0.0, null, 200.0);
+        _tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.lBox.root).offsetY) : (Void -> Dynamic)), (cast ((function(_setV: Dynamic): Void { this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int); }) : (Dynamic -> Void)) : (Float -> Void)), null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
     }
 
     public function selectNo(): Void {
         this.rBox.select();
         this.lBox.unselect();
         this.sel = this.rBox;
-        var _tween: Tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.lBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int), null, 0.0, null, 200.0);
-        _tween = this.tw.create_((cast (() -> cast this.flow.getProperties(this.rBox.root).offsetY) : (Void -> Dynamic)), (_setV) -> this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int), null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.flow.getProperties(this.lBox.root).offsetY; }, function(_setV: Dynamic): Void { this.flow.getProperties(this.lBox.root).offsetY = cast(_setV, Int); }, null, 0.0, null, 200.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.flow.getProperties(this.rBox.root).offsetY; }, function(_setV: Dynamic): Void { this.flow.getProperties(this.rBox.root).offsetY = cast(_setV, Int); }, null, -Std.int(3.0 * this.get_pixelScale()), null, 200.0);
     }
 
     public function hasSelection(): Bool {

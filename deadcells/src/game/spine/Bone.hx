@@ -90,18 +90,12 @@ class Bone implements spine.Updatable {
         this.ashearY = shearY;
         this.appliedValid = true;
         var parent: spine.Bone = this.parent;
-        var la: Float;
-        var lb: Float;
-        var lc: Float;
-        var ld: Float;
-        var cos: Float;
-        var sin: Float;
         if (parent == null) {
             var rotationY: Float = rotation + 90.0 + shearY;
-            la = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-            lb = Math.cos(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
-            lc = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-            ld = Math.sin(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+            var la: Float = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            var lb: Float = Math.cos(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+            var lc: Float = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            var ld: Float = Math.sin(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
             var skeleton: spine.Skeleton = this.skeleton;
             if (skeleton.flipX) {
                 x = -x;
@@ -125,154 +119,113 @@ class Bone implements spine.Updatable {
         var pb: Float = parent.b;
         var pc: Float = parent.c;
         var pd: Float = parent.d;
-        var parentWorldX: Float = parent.worldX;
-        this.worldX = pa * x + pb * y + parentWorldX;
-        var parentWorldY: Float = parent.worldY;
-        this.worldY = pc * x + pd * y + parentWorldY;
-        var _continueAfterSwitch0: Bool = false;
-        if (true) {
-            var _switchCond0: Int = this.data.transformMode;
-            if (_switchCond0 == 0) {
-                var var73: Float;
-                var73 = rotation + 90.0 + shearY;
-                la = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-                lb = Math.cos(var73 * spine.utils.SpineUtils.degRad) * scaleY;
-                lc = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-                ld = Math.sin(var73 * spine.utils.SpineUtils.degRad) * scaleY;
-                this.a = pa * la + pb * lc;
-                this.b = pa * lb + pb * ld;
-                this.c = pc * la + pd * lc;
-                this.d = pc * lb + pd * ld;
-                return;
+        this.worldX = pa * x + pb * y + parent.worldX;
+        this.worldY = pc * x + pd * y + parent.worldY;
+        var mode: Int = this.data.transformMode;
+        if (mode == 0) {
+            var rotationY: Float = rotation + 90.0 + shearY;
+            var la: Float = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            var lb: Float = Math.cos(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+            var lc: Float = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            var ld: Float = Math.sin(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+            this.a = pa * la + pb * lc;
+            this.b = pa * lb + pb * ld;
+            this.c = pc * la + pd * lc;
+            this.d = pc * lb + pd * ld;
+            return;
+        } else if (mode == 1) {
+            var rotationY: Float = rotation + 90.0 + shearY;
+            this.a = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            this.b = Math.cos(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+            this.c = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
+            this.d = Math.sin(rotationY * spine.utils.SpineUtils.degRad) * scaleY;
+        } else if (mode == 2) {
+            var s: Float = pa * pa + pc * pc;
+            var prx: Float = 0.0;
+            if (s > 0.0001) {
+                s = Math.abs(pa * pd - pb * pc) / s;
+                pb = pc * s;
+                pd = pa * s;
+                prx = Math.atan2(pc, pa) * spine.utils.SpineUtils.radDeg;
+            } else {
+                pa = 0.0;
+                pc = 0.0;
+                prx = 90.0 - Math.atan2(pd, pb) * spine.utils.SpineUtils.radDeg;
             }
-            var s: Float;
-            var za: Float;
-            var zc: Float;
-            var zb: Float;
-            var zd: Float;
-            var var103: Float;
-            var var129: Float;
-            var prx: Float;
-            var var151: Float;
-            var var155: Float;
-            var var160: Float;
-            switch (_switchCond0) {
-                case 1:
-                    var103 = rotation + 90.0 + shearY;
-                    this.a = Math.cos((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-                    this.b = Math.cos(var103 * spine.utils.SpineUtils.degRad) * scaleY;
-                    this.c = Math.sin((rotation + shearX) * spine.utils.SpineUtils.degRad) * scaleX;
-                    this.d = Math.sin(var103 * spine.utils.SpineUtils.degRad) * scaleY;
-                case 2:
-                    var129 = pa * pa + pc * pc;
-                    prx = 0.0;
-                    if (var129 > 0.0001) {
-                        s = Math.abs(pa * pd - pb * pc) / var129;
-                        pb = pc * s;
-                        pd = pa * s;
-                        prx = Math.atan2(pc, pa) * spine.utils.SpineUtils.radDeg;
-                    } else {
-                        pa = 0.0;
-                        pc = 0.0;
-                        prx = 90.0 - Math.atan2(pd, pb) * spine.utils.SpineUtils.radDeg;
-                    }
-                    var151 = rotation + shearX - prx;
-                    var155 = rotation + shearY - prx + 90.0;
-                    var160 = Math.cos(var151 * spine.utils.SpineUtils.degRad) * scaleX;
-                    lb = Math.cos(var155 * spine.utils.SpineUtils.degRad) * scaleY;
-                    lc = Math.sin(var151 * spine.utils.SpineUtils.degRad) * scaleX;
-                    ld = Math.sin(var155 * spine.utils.SpineUtils.degRad) * scaleY;
-                    this.a = pa * var160 - pb * lc;
-                    this.b = pa * lb - pb * ld;
-                    this.c = pc * var160 + pd * lc;
-                    this.d = pc * lb + pd * ld;
-                default:
-                    if (_switchCond0 == 3) {
-                        cos = Math.cos(rotation * spine.utils.SpineUtils.degRad);
-                        sin = Math.sin(rotation * spine.utils.SpineUtils.degRad);
-                        var var191: Float;
-                        var191 = pa * cos + pb * sin;
-                        var var194: Float;
-                        var194 = pc * cos + pd * sin;
-                        s = Math.sqrt(var191 * var191 + (pc * cos + pd * sin) * (pc * cos + pd * sin));
-                        if (s > 1e-05) {
-                            s = 1.0 / s;
-                        }
-                        za = var191 * s;
-                        zc = var194 * s;
-                        s = Math.sqrt(za * za + zc * zc);
-                        var var209: Float;
-                        var209 = 1.57079635 + Math.atan2(zc, za);
-                        var var210: Float;
-                        var210 = Math.cos(var209) * s;
-                        var var211: Float;
-                        var211 = Math.sin(var209) * s;
-                        la = Math.cos(shearX * spine.utils.SpineUtils.degRad) * scaleX;
-                        lb = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        lc = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
-                        ld = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        var var234: Bool = (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY);
-                        var var2810: Float;
-                        var var2910: Float;
-                        if (var234) {
-                            zb = -var210;
-                            zd = -var211;
-                            var2810 = zb;
-                            var2910 = zd;
-                        } else {
-                            var2810 = var210;
-                            var2910 = var211;
-                        }
-                        this.a = za * la + var2810 * lc;
-                        this.b = za * lb + var2810 * ld;
-                        this.c = zc * la + var2910 * lc;
-                        this.d = zc * lb + var2910 * ld;
-                        return;
-                    }
-                    if (_switchCond0 == 4) {
-                        cos = Math.cos(rotation * spine.utils.SpineUtils.degRad);
-                        sin = Math.sin(rotation * spine.utils.SpineUtils.degRad);
-                        za = pa * cos + pb * sin;
-                        zc = pc * cos + pd * sin;
-                        s = Math.sqrt(za * za + zc * zc);
-                        if (s > 1e-05) {
-                            s = 1.0 / s;
-                        }
-                        za *= s;
-                        zc *= s;
-                        s = Math.sqrt(za * za + zc * zc);
-                        var var276: Float;
-                        var276 = 1.57079635 + Math.atan2(zc, za);
-                        zb = Math.cos(var276) * s;
-                        zd = Math.sin(var276) * s;
-                        la = Math.cos(shearX * spine.utils.SpineUtils.degRad) * scaleX;
-                        lb = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        lc = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
-                        ld = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
-                        var var306: Bool = (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY);
-                        if (var306) {
-                            zb = -zb;
-                            zd = -zd;
-                        }
-                        this.a = za * la + zb * lc;
-                        this.b = za * lb + zb * ld;
-                        this.c = zc * la + zd * lc;
-                        this.d = zc * lb + zd * ld;
-                        return;
-                    }
+            var rx: Float = rotation + shearX - prx;
+            var ry: Float = rotation + shearY - prx + 90.0;
+            var la: Float = Math.cos(rx * spine.utils.SpineUtils.degRad) * scaleX;
+            var lb: Float = Math.cos(ry * spine.utils.SpineUtils.degRad) * scaleY;
+            var lc: Float = Math.sin(rx * spine.utils.SpineUtils.degRad) * scaleX;
+            var ld: Float = Math.sin(ry * spine.utils.SpineUtils.degRad) * scaleY;
+            this.a = pa * la - pb * lc;
+            this.b = pa * lb - pb * ld;
+            this.c = pc * la + pd * lc;
+            this.d = pc * lb + pd * ld;
+        } else if (mode == 3) {
+            var cos: Float = Math.cos(rotation * spine.utils.SpineUtils.degRad);
+            var sin: Float = Math.sin(rotation * spine.utils.SpineUtils.degRad);
+            var za: Float = pa * cos + pb * sin;
+            var zc: Float = pc * cos + pd * sin;
+            var s: Float = Math.sqrt(za * za + zc * zc);
+            if (s > 0.00001) {
+                s = 1.0 / s;
             }
+            za *= s;
+            zc *= s;
+            s = Math.sqrt(za * za + zc * zc);
+            var r: Float = 1.57079635 + Math.atan2(zc, za);
+            var zb: Float = Math.cos(r) * s;
+            var zd: Float = Math.sin(r) * s;
+            var la: Float = Math.cos(shearX * spine.utils.SpineUtils.degRad) * scaleX;
+            var lb: Float = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
+            var lc: Float = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
+            var ld: Float = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
+            if (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY) {
+                zb = -zb;
+                zd = -zd;
+            }
+            this.a = za * la + zb * lc;
+            this.b = za * lb + zb * ld;
+            this.c = zc * la + zd * lc;
+            this.d = zc * lb + zd * ld;
+            return;
+        } else if (mode == 4) {
+            var cos: Float = Math.cos(rotation * spine.utils.SpineUtils.degRad);
+            var sin: Float = Math.sin(rotation * spine.utils.SpineUtils.degRad);
+            var za: Float = pa * cos + pb * sin;
+            var zc: Float = pc * cos + pd * sin;
+            var s: Float = Math.sqrt(za * za + zc * zc);
+            if (s > 0.00001) {
+                s = 1.0 / s;
+            }
+            za *= s;
+            zc *= s;
+            s = Math.sqrt(za * za + zc * zc);
+            var r: Float = 1.57079635 + Math.atan2(zc, za);
+            var zb: Float = Math.cos(r) * s;
+            var zd: Float = Math.sin(r) * s;
+            var la: Float = Math.cos(shearX * spine.utils.SpineUtils.degRad) * scaleX;
+            var lb: Float = Math.cos((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
+            var lc: Float = Math.sin(shearX * spine.utils.SpineUtils.degRad) * scaleX;
+            var ld: Float = Math.sin((90.0 + shearY) * spine.utils.SpineUtils.degRad) * scaleY;
+            if (this.data.transformMode != 4 ? pa * pd - pb * pc < 0.0 : this.skeleton.flipX != this.skeleton.flipY) {
+                zb = -zb;
+                zd = -zd;
+            }
+            this.a = za * la + zb * lc;
+            this.b = za * lb + zb * ld;
+            this.c = zc * la + zd * lc;
+            this.d = zc * lb + zd * ld;
+            return;
         }
         if (this.skeleton.flipX) {
-            var a2: Float = this.a;
-            this.a = -a2;
-            var b2: Float = this.b;
-            this.b = -b2;
+            this.a = -this.a;
+            this.b = -this.b;
         }
         if (this.skeleton.flipY) {
-            var c2: Float = this.c;
-            this.c = -c2;
-            var d2: Float = this.d;
-            this.d = -d2;
+            this.c = -this.c;
+            this.d = -this.d;
         }
     }
 }

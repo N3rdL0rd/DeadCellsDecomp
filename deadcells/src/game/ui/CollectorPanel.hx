@@ -215,20 +215,11 @@ class CollectorPanel extends Process {
     public function highlightNextBluePrint(): Void {
         var i: Null<Int> = this.toHighlight.shift();
         this.metaList.select(cast(i, Int), true, true, function() {
-        var var16: String;
         var e: ListEntry = this.metaList.entries[cast(i, Int)];
         e.content.set_visible(true);
         var t: Float = this.unlockedFx(e);
-        var delayer2: Delayer = this.delayer;
-        var var21: Null<Int> = i;
-        if (var21 == null) {
-            var16 = null;
-        } else {
-            var16 = Std.string(var21);
-        }
-        delayer2.addS("highlight" + var16, function() {
-        var toHighlightLength: Int = this.toHighlight.length;
-        if (toHighlightLength > 0) {
+        this.delayer.addS("highlight" + (i == null ? null : Std.string(i)), function() {
+        if (this.toHighlight.length > 0) {
             this.highlightNextBluePrint();
         } else {
             this.metaList.select(cast(i, Int), true, true, null);

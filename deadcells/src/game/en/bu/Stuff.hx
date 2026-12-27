@@ -33,149 +33,49 @@ class Stuff extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var17: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var66: LibGroup;
-        var var22: FrameData;
-        var spr3: HSprite;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var136: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var141: LibGroup;
-        var var144: FrameData;
-        var spr4: HSprite;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var221: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var226: LibGroup;
-        var var229: FrameData;
-        var spr5: HSprite;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName8: String;
-        var var306: LibGroup;
-        var lib9: SpriteLib;
-        var groupName9: String;
-        var var311: LibGroup;
-        var var314: FrameData;
-        var spr6: HSprite;
-        var pivot6: SpritePivot;
-        var lib10: SpriteLib;
-        var groupName10: String;
-        var var391: LibGroup;
-        var lib11: SpriteLib;
-        var groupName11: String;
-        var var396: LibGroup;
-        var var399: FrameData;
-        var spr7: HSprite;
-        var pivot7: SpritePivot;
-        var lib12: SpriteLib;
-        var groupName12: String;
-        var var476: LibGroup;
-        var lib13: SpriteLib;
-        var groupName13: String;
-        var var481: LibGroup;
-        var var484: FrameData;
-        var spr8: HSprite;
-        var pivot8: SpritePivot;
-        var lib14: SpriteLib;
-        var groupName14: String;
-        var var561: LibGroup;
-        var lib15: SpriteLib;
-        var groupName15: String;
-        var var566: LibGroup;
-        var var569: FrameData;
-        var spr9: HSprite;
-        var pivot9: SpritePivot;
-        var lib16: SpriteLib;
-        var groupName16: String;
-        var var646: LibGroup;
-        var lib17: SpriteLib;
-        var groupName17: String;
-        var var651: LibGroup;
-        var var654: FrameData;
-        var spr10: HSprite;
-        var pivot10: SpritePivot;
-        var lib18: SpriteLib;
-        var groupName18: String;
-        var var731: LibGroup;
-        var lib19: SpriteLib;
-        var groupName19: String;
-        var var736: LibGroup;
-        var var739: FrameData;
-        var spr11: HSprite;
-        var pivot11: SpritePivot;
-        var lib20: SpriteLib;
-        var groupName20: String;
-        var var816: LibGroup;
-        var lib21: SpriteLib;
-        var groupName21: String;
-        var var821: LibGroup;
-        var var824: FrameData;
-        super.initGfx();
-        var randP: Int = Std.random(3);
-        if (Std.random(101) == 1) {
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, "thrown_items_gun");
-        } else {
-            var propsBiomeType: Int = this._level.map.infos.props.biomeType;
-            switch (propsBiomeType) {
-                case 1:
-                    switch (randP) {
-                        case 0:
-                            spr7 = this.spr;
-                                                        spr7.set(null, "thrown_items_statue");
-                        case 1:
-                            spr8 = this.spr;
-                                                        spr8.set(null, "thrown_items_knife");
-                        default:
-                            spr6 = this.spr;
-                                                        spr6.set(null, "thrown_items_butcherknife");
-                    }
-                case 2:
-                    switch (randP) {
-                        case 0:
-                            spr10 = this.spr;
-                                                        spr10.set(null, "thrown_items_bottleRed");
-                        case 1:
-                            spr11 = this.spr;
-                                                        spr11.set(null, "thrown_items_bottleGreen");
-                        default:
-                            spr9 = this.spr;
-                                                        spr9.set(null, "thrown_items_molotov");
-                    }
-                default:
-                    switch (randP) {
-                        case 0:
-                            spr4 = this.spr;
-                                                        spr4.set(null, "thrown_items_lamp");
-                        case 1:
-                            spr5 = this.spr;
-                                                        spr5.set(null, "thrown_items_vase");
-                        default:
-                            spr3 = this.spr;
-                                                        spr3.set(null, "thrown_items_lacrymo");
-                    }
-            }
+    super.initGfx();
+    var randP: Int = Std.random(3);
+    if (Std.random(101) == 1) {
+        this.spr.set(null, "thrown_items_gun");
+    } else {
+        switch (this._level.map.infos.props.biomeType) {
+            case 1:
+                switch (randP) {
+                    case 0:
+                        this.spr.set(null, "thrown_items_statue");
+                    case 1:
+                        this.spr.set(null, "thrown_items_knife");
+                    default:
+                        this.spr.set(null, "thrown_items_butcherknife");
+                }
+            case 2:
+                switch (randP) {
+                    case 0:
+                        this.spr.set(null, "thrown_items_bottleRed");
+                    case 1:
+                        this.spr.set(null, "thrown_items_bottleGreen");
+                    default:
+                        this.spr.set(null, "thrown_items_molotov");
+                }
+            default:
+                switch (randP) {
+                    case 0:
+                        this.spr.set(null, "thrown_items_lamp");
+                    case 1:
+                        this.spr.set(null, "thrown_items_vase");
+                    default:
+                        this.spr.set(null, "thrown_items_lacrymo");
+                }
         }
-        var color2: Int = this.color;
-        var var35: Null<Float> = cast 2;
-        if (var35 == null) {
-            var35 = 1.0;
-        }
-        super.removeAllLights(true);
-        super.createLight(color2, 1.2 * cast(var35, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
     }
+    var color2: Int = this.color;
+    var var35: Null<Float> = cast 2;
+    if (var35 == null) {
+        var35 = 1.0;
+    }
+    super.removeAllLights(true);
+    super.createLight(color2, 1.2 * cast(var35, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+}
 
     public function generateOnionSkinBetween(e: Entity, ox: Float, tx: Float, onionDist: Float): Void {
         if (onionDist <= 0.0) {

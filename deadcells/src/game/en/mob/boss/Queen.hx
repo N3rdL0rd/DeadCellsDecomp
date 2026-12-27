@@ -6221,10 +6221,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getIncomingEnemyBullets(): Array<en.Bullet> {
+        var q = this;
         var var2: Array<en.Bullet> = ([] : Array<en.Bullet>);
         for (var12 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
-            if (var12.parent == this.nemesisTarget && !this.isIgnoredBullet(var12)) {
-                var var24: Int = (this == null ? var12.dir : ((this.cx + this.xr) * 24.0 < (var12.cx + var12.xr) * 24.0 ? -1 : 1));
+            if (var12.parent == q.nemesisTarget && !q.isIgnoredBullet(var12)) {
+                var var24: Int = (q == null ? var12.dir : (((q.cx + q.xr) * 24.0 < (var12.cx + var12.xr) * 24.0) ? -1 : 1));
                 if (var24 == var12.dir && !var12.atk.hasTag(12)) {
                     var2.push(var12);
                 }
@@ -7318,53 +7319,17 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function initHeadFx(): Void {
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
-        var var9: Float;
-        if (w2 < 0.0) {
-            var9 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var9 = 1.0;
-            } else {
-                var9 = w2;
-            }
-        }
+        var var9: Float = w2 < 0.0 ? 0.0 : (w2 > 1.0 ? 1.0 : w2);
         var var103: Int = Std.int(var9 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
-        var var15: Float;
-        if (x2 < 0.0) {
-            var15 = 0.0;
-        } else {
-            if (x2 > 1.0) {
-                var15 = 1.0;
-            } else {
-                var15 = x2;
-            }
-        }
+        var var15: Float = x2 < 0.0 ? 0.0 : (x2 > 1.0 ? 1.0 : x2);
         var var109: Int = var103 | Std.int(var15 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
-        var var21: Float;
-        if (y2 < 0.0) {
-            var21 = 0.0;
-        } else {
-            if (y2 > 1.0) {
-                var21 = 1.0;
-            } else {
-                var21 = y2;
-            }
-        }
+        var var21: Float = y2 < 0.0 ? 0.0 : (y2 > 1.0 ? 1.0 : y2);
         var var116: Int = var109 | Std.int(var21 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
-        var var26: Float;
-        if (z2 < 0.0) {
-            var26 = 0.0;
-        } else {
-            if (z2 > 1.0) {
-                var26 = 1.0;
-            } else {
-                var26 = z2;
-            }
-        }
-        var var124: Int = var116 | Std.int(var26 * 255.0 + 0.499) & 16777215;
+        var var26: Float = z2 < 0.0 ? 0.0 : (z2 > 1.0 ? 1.0 : z2);
+        var var124: Int = (var116 | Std.int(var26 * 255.0 + 0.499)) & 16777215;
         var var133: Float = (var124 >> 16 & 255) / 255.0;
         var var135: Float = (var124 >> 8 & 255) / 255.0;
         var var137: Float = (var124 & 255) / 255.0;
@@ -7425,40 +7390,37 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var179 = var46;
         } else {
             var var181: Float = var36 * 6.0;
-            var46 = Math.floor(var36 * 6.0);
+            var46 = Math.floor(var181);
             var var183: Float = 0.1 * (1.0 - var37);
             var var185: Float = 0.1 * (1.0 - var37 * (var181 - var46));
             var var191: Float = 0.1 * (1.0 - var37 * (1.0 - (var181 - var46)));
             var var192: Float;
             var var193: Float;
             var var194: Float;
-            if (var46 != 0 && var46 != 6) {
-                switch (var46) {
-                    case 1:
-                        var192 = var185;
-                        var193 = 0.1;
-                        var194 = var183;
-                    case 2:
-                        var192 = var183;
-                        var193 = 0.1;
-                        var194 = var191;
-                    case 3:
-                        var192 = var183;
-                        var193 = var185;
-                        var194 = 0.1;
-                    case 4:
-                        var192 = var191;
-                        var193 = var183;
-                        var194 = 0.1;
-                    default:
-                        var192 = 0.1;
-                        var193 = var183;
-                        var194 = var185;
-                }
-            } else {
+            if (var46 == 0 || var46 == 6) {
                 var192 = 0.1;
                 var193 = var191;
                 var194 = var183;
+            } else if (var46 == 1) {
+                var192 = var185;
+                var193 = 0.1;
+                var194 = var183;
+            } else if (var46 == 2) {
+                var192 = var183;
+                var193 = 0.1;
+                var194 = var191;
+            } else if (var46 == 3) {
+                var192 = var183;
+                var193 = var185;
+                var194 = 0.1;
+            } else if (var46 == 4) {
+                var192 = var191;
+                var193 = var183;
+                var194 = 0.1;
+            } else {
+                var192 = 0.1;
+                var193 = var183;
+                var194 = var185;
             }
             var179 = Math.round(var192 * 255.0);
             var178 = Math.round(var193 * 255.0);
@@ -7509,6 +7471,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var74: Null<Int> = 0;
         var var75: Null<Float> = 0.5;
         var var76: Null<Float> = 0.5;
+        var smooth: Null<Bool> = null;
+        var parent2: h2d.Object<Dynamic> = null;
         if (var76 == null) {
             var76 = 0.0;
         }
@@ -7519,16 +7483,16 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var74 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "fxLineWhiteSharp", var74);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (parent2 != null) {
+            parent2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var75, Float);
         pivot2.centerFactorY = cast(var76, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (smooth != null) {
+            hSprite.smooth = smooth;
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
@@ -7545,6 +7509,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var267: Null<Int> = 0;
         var var269: Null<Float> = 0.5;
         var var86: Null<Float> = 0.5;
+        var smooth2: Null<Bool> = null;
+        var parent3: h2d.Object<Dynamic> = null;
         if (var86 == null) {
             var86 = 0.0;
         }
@@ -7555,16 +7521,16 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var267 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.fx, "fxSmallStar", var267);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (parent3 != null) {
+            parent3.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var269, Float);
         pivot3.centerFactorY = cast(var86, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.eyeLeft = hSprite2;
         var eyeLeft2: HSprite = this.eyeLeft;
@@ -7581,6 +7547,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var296: Null<Int> = 0;
         var var298: Null<Float> = 0.5;
         var var93: Null<Float> = 0.5;
+        var smooth3: Null<Bool> = null;
+        var parent4: h2d.Object<Dynamic> = null;
         if (var93 == null) {
             var93 = 0.0;
         }
@@ -7591,16 +7559,16 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var296 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.fx, "fxSmallStar", var296);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (parent4 != null) {
+            parent4.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var298, Float);
         pivot4.centerFactorY = cast(var93, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (smooth3 != null) {
+            hSprite3.smooth = smooth3;
         }
         this.eyeRight = hSprite3;
         var eyeRight2: HSprite = this.eyeRight;
@@ -7764,10 +7732,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow: ((Float, Float) -> Float) = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -7775,7 +7744,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -7786,8 +7755,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this._level.fx;
         var fxTile: tool.FxTileCache = Assets.fxTile;
-        var var88: Float = e.cx + e.xr;
+        var var88: Float = (e.cx + e.xr) * 24.0;
         var var98: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+        var lastRatioRaw: Float = this.lastChargeRatio;
         var var41: ((HParticle) -> Void) = this._level.fx._trackEntity;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
@@ -7799,10 +7769,10 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var fx: Fx = fx2;
-        var handX: Float = var88 * 24.0;
+        var handX: Float = var88;
         var handY: Float = var98;
         var ratio1: Float = ratio;
-        var lastRatio: Float = this.lastChargeRatio;
+        var lastRatio: Float = lastRatioRaw;
         var totalChargeDuration1: Float = totalChargeDuration;
         var followFunction: ((HParticle) -> Void) = var41;
         var tracked: Entity = e;
@@ -7835,10 +7805,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleMul = 0.75;
             p.setFadeS(2.0, 0.0, lifeS);
             p.colorAnimS(color1, color2, totalChargeDuration1 * (1.0 - ratio1));
-            var pY: Float = p.y;
-            var var123: Float = handY - p.y;
-            var pX: Float = p.x;
-            var var126: Float = Math.atan2(var123, handX - p.x);
+            var var126: Float = Math.atan2(handY - p.y, handX - p.x);
             var var127: Float = Math.cos(var126);
             p.dx = var127 * 6.0;
             var var130: Float = Math.sin(var126);

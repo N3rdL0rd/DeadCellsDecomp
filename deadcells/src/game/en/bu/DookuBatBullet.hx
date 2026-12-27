@@ -127,17 +127,18 @@ class DookuBatBullet extends en.Bullet {
     public override function initBulletSprite(): Void {
         var assetsFx: SpriteLib = Assets.fx;
         var parentBatch2: HSpriteBatch = this.parentBatch;
+        var rand: Null<Int->Int> = null;
         if (0 < 0 || !assetsFx.groups.exists("DLCPurple/batDooku") || (assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "DLCPurple/batDooku";
         }
-        var var17: Null<Int> = (null == null ? Std.random : null)((assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length);
-        if (var17 == null) {
-            var17 = 0;
+        var frame: Null<Int> = (rand == null ? Std.random : rand)((assetsFx.groups.get("DLCPurple/batDooku") : LibGroup).frames.length);
+        if (frame == null) {
+            frame = 0;
         }
         if (parentBatch2.tile.isDisposed() && assetsFx.pages.length == 1) {
             parentBatch2.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(parentBatch2, assetsFx, "DLCPurple/batDooku", var17);
+        var hSpriteBE: HSpriteBE = new HSpriteBE(parentBatch2, assetsFx, "DLCPurple/batDooku", frame);
         var pivot2: SpritePivot = hSpriteBE.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;

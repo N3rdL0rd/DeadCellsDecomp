@@ -36,25 +36,13 @@ class MoreMobs extends pr.InfectionRule {
     public override function onActiveUpdate(): Void {
         var var15: Bool;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
-            var var8: Null<Int> = 0;
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = super.get_game().curLevel.map.infos.flagsProps;
-            if (null != null) {
-                var15 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var15 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var15 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (var8 != null) {
-                            var15 = infosFlagsProps.metaFlags & 1 << cast(var8, Int) != 0;
-                        } else {
-                            var15 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                        }
-                    }
-                }
-            }
+            var zzShiftGen0: Null<Int> = null;
+            var zzShiftLoot0: Null<Int> = null;
+            var zzShiftGameplay0: Null<Int> = null;
+            var zzShiftMeta0: Null<Int> = 0;
+            var zzShiftVisual0: Null<Int> = null;
+            var infosFlagsProps = super.get_game().curLevel.map.infos.flagsProps;
+            var15 = zzShiftGen0 != null ? infosFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? infosFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0 : zzShiftVisual0 == null || infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
         } else {
             var15 = true;
         }
@@ -68,8 +56,7 @@ class MoreMobs extends pr.InfectionRule {
                 this.spawnMobAtPos(mobSpawningPoint);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                var var84: Float;
-                cd2._setCd(734003200, this.generateCDforMoreMobsRule() * this.cd.baseFps, false, null);
+                cd2._setCd(734003200, this.generateCDforMoreMobsRule() * cd2.baseFps, false, null);
             }
         }
     }

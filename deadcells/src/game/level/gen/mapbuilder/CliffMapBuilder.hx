@@ -367,14 +367,14 @@ class CliffMapBuilder extends MapBuilder {
     }
 
     public override function afterLevelMapInitProcess(levelMap: LevelMap): LevelMap {
+        var self: CliffMapBuilder = this;
         var var4: Array<Room> = ([] : Array<Room>);
         for (var12 in levelMap.rooms) {
             var var18: Bool;
             if (var12.rGroup == 97) {
-                var var11: Array<Room>;
-                var11 = ([] : Array<Room>);
+                var var11: Array<Room> = ([] : Array<Room>);
                 for (var14 in (cast var12.children : Array<Room>)) {
-                    if (this.isBorder(var14)) {
+                    if (self.isBorder(var14)) {
                         var11.push(var14);
                     }
                 }
@@ -388,46 +388,15 @@ class CliffMapBuilder extends MapBuilder {
         }
         var lastBorderRoom: Array<Room> = var4;
         for (room in lastBorderRoom) {
-            var levelMapWid: Int;
-            levelMapWid = levelMap.wid;
-            for (cx in room.x...levelMapWid) {
-                var var57: Int;
-                var57 = room.y + room.hei;
-                for (cy in room.y + room.hei - 3...var57) {
+            for (cx in room.x...levelMap.wid) {
+                for (cy in room.y + room.hei - 3...room.y + room.hei) {
                     levelMap.addSpot(12, cx, cy);
                 }
             }
         }
-        var levelMapWid2: Int = levelMap.wid;
-        for (cx1 in 0...levelMapWid2) {
-            var levelMapHei: Int;
-            levelMapHei = levelMap.hei;
-            for (cy1 in 0...levelMapHei) {
-                var var161: Bool;
-                if (this.inRoomCells != null) {
-                    if (!this.inRoomCells[cx1 + cy1 * levelMap.wid]) {
-                        if (!(levelMap.hasColl(cx1, cy1))) {
-                            var var131: Bool;
-                            if (!(levelMap.hasColl(cx1, cy1 + 1))) {
-                                var131 = levelMap.hasColl(cx1, cy1 + 2) && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid];
-                            } else {
-                                var131 = true;
-                            }
-                            if (!var131) {
-                                var161 = levelMap.hasColl(cx1, cy1 + 3) && !this.inRoomCells[cx1 + (cy1 + 2) * levelMap.wid];
-                            } else {
-                                var161 = true;
-                            }
-                        } else {
-                            var161 = false;
-                        }
-                    } else {
-                        var161 = false;
-                    }
-                } else {
-                    var161 = false;
-                }
-                if (var161) {
+        for (cx1 in 0...levelMap.wid) {
+            for (cy1 in 0...levelMap.hei) {
+                if (this.inRoomCells != null && !this.inRoomCells[cx1 + cy1 * levelMap.wid] && !levelMap.hasColl(cx1, cy1) && (levelMap.hasColl(cx1, cy1 + 1) || levelMap.hasColl(cx1, cy1 + 2) && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid] || levelMap.hasColl(cx1, cy1 + 3) && !this.inRoomCells[cx1 + (cy1 + 2) * levelMap.wid])) {
                     levelMap.addSpot(12, cx1, cy1);
                 }
             }

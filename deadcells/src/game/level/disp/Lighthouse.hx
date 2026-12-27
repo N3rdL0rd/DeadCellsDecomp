@@ -316,40 +316,33 @@ class Lighthouse extends DynamicBiomeDisp {
         this.level.scroller.addChildAt(w, Const.DP_BACKGROUND);
         var y: Float = this.reflectY + 24.0;
         var levelFx: Fx = this.level.fx;
+        var nx: Null<Float> = null;
+        var ny: Null<Float> = null;
+        var nt: Null<Float> = null;
         var e: Emitter = new Emitter("waterWave", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (nx != null) {
+            e.x = cast(nx, Float);
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ny != null) {
+            e.y = cast(ny, Float);
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (nt != null) {
+            e.tickS = cast(nt, Float);
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || (viewport2.x - (viewport2.wid >> 1) - padding2) > x2 + e.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || (viewport2.y - (viewport2.hei >> 1) - padding2) > y2 + e.hei) {
+            return false;
+        }
+        return true;
     };
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var var32: Null<Float> = lmapBounds2.xMax - lmapBounds2.xMin;
@@ -370,73 +363,49 @@ class Lighthouse extends DynamicBiomeDisp {
         var i: Int = 0;
         while (i < 15) {
             i++;
-            var var6: Lighthouse = this;
-            var level2: pr.Level = var6.level;
-            var levelViewport: Viewport = var6.level.viewport;
-            var wid2: Int = levelViewport.wid;
+            var levelViewport: Viewport = this.level.viewport;
             var var23: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
-            var var24: Lighthouse = this;
-            var level3: pr.Level = var24.level;
-            var levelViewport2: Viewport = var24.level.viewport;
-            var realX2: Float = levelViewport2.realX;
-            var wid3: Int = levelViewport2.wid;
-            var wid4: Float = levelViewport2.wid;
-            var levelFx2: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - var23);
-            var x: Float = var23 + levelFx2;
+            var levelViewport2: Viewport = this.level.viewport;
+            var varMaxX: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
+            var x: Float = var23 + Math.random() * (varMaxX - var23);
             var y2: Float = e.y;
             var y3: Float = e.y;
-            var var38: Emitter = e;
-            var hei2: Float = var38.hei;
-            var var39: Float = y3 + var38.hei;
-            var var42: Float = Math.random() * (var39 - 1.0 - y2);
-            var y: Float = y2 + var42;
-            var var43: Emitter = e;
-            var y4: Float = var43.y;
-            var var45: Float = y - var43.y;
-            var var46: Emitter = e;
-            var hei3: Float = var46.hei;
-            var z: Float = var45 / var46.hei;
-            var var48: Lighthouse = this;
-            var level4: pr.Level = var48.level;
-            var48.level.fx.waterWave(this.sbWaterFx, x, y, z);
+            var hei2: Float = e.hei;
+            var top: Float = y3 + hei2 - 1.0;
+            var y: Float = y2 + Math.random() * (top - y2);
+            var z: Float = (y - e.y) / e.hei;
+            this.level.fx.waterWave(this.sbWaterFx, x, y, z);
         }
         return;
     };
         var levelFx2: Fx = this.level.fx;
+        var nx1: Null<Float> = null;
+        var ny1: Null<Float> = null;
+        var nt1: Null<Float> = null;
         var e1: Emitter = new Emitter("waterHalo", 60);
-        if (null != null) {
-            e1.x = cast(null, Float);
+        if (nx1 != null) {
+            e1.x = cast(nx1, Float);
         }
-        if (null != null) {
-            e1.y = cast(null, Float);
+        if (ny1 != null) {
+            e1.y = cast(ny1, Float);
         }
-        if (null != null) {
-            e1.tickS = cast(null, Float);
+        if (nt1 != null) {
+            e1.tickS = cast(nt1, Float);
         }
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx2.viewport;
         var x2: Float = e1.x;
         var y2: Float = e1.y;
         var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || (viewport2.x - (viewport2.wid >> 1) - padding2) > x2 + e1.wid) {
+            return false;
         }
-        return false;
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || (viewport2.y - (viewport2.hei >> 1) - padding2) > y2 + e1.hei) {
+            return false;
+        }
+        return true;
     };
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         var var43: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
@@ -460,8 +429,10 @@ class Lighthouse extends DynamicBiomeDisp {
         var var31: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = var22 + Math.random() * (var31 - var22);
         var y2: Float = e1.y;
-        var var38: Float = e1.y + e1.hei;
-        var y: Float = y2 + Math.random() * (var38 - 1.0 - y2);
+        var y3: Float = e1.y;
+        var hei2: Float = e1.hei;
+        var top: Float = y3 + hei2 - 1.0;
+        var y: Float = y2 + Math.random() * (top - y2);
         var z: Float = (y - e1.y) / e1.hei;
         this.level.fx.waterHalo(this.sbWaterFx, x, y, z, null);
         return;
@@ -1087,66 +1058,51 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var size: Int = 7;
-        var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
-        if (nalcoves == 0) {
-            return;
-        }
-        var tile: h2d.Tile = this.level.slib.getTileRandom("lighthouseAlcoveSmall", 0.5, 1.0, this.rng.random, null);
-        tile = this.level.slib.getTileRandom("lighthouseAlcoveSmall", 0.5, 1.0, this.rng.random, null);
-        var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
-        var floorY: Int = z.ymax * 24;
-        var px: Int = z.xmin;
-        for (i in 0...nalcoves) {
-            var levelSlib: SpriteLib;
-            levelSlib = this.level.slib;
-            var rngRandom: ((Int) -> Int);
-            rngRandom = this.rng.random;
-            if (0 < 0 || !levelSlib.groups.exists("lighthouseAlcoveSmall") || (levelSlib.groups.get("lighthouseAlcoveSmall") : LibGroup).frames.length <= 0) {
-                throw "Unknown group " + "lighthouseAlcoveSmall";
-            }
-            var var38: ((Int) -> Int);
-            var38 = (rngRandom == null ? Std.random : rngRandom);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = levelSlib.groups;
-            var get2: LibGroup;
-            get2 = levelSlib.groups.get("lighthouseAlcoveSmall");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var frame: Int;
-            frame = var38(get2.frames.length);
-            tile = this.level.slib.getTile("lighthouseAlcoveSmall", frame, 0.5, 1.0, null);
-            var var41: Float;
-            var41 = z.xmin * 24;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var var110: Float;
-            var110 = var41 + (margin + tile.width) * (i + 1);
-            var tileWidth2: Int;
-            tileWidth2 = tile.width;
-            px = Std.int(var110 - (tile.width >> 1));
-            var t: h2d.Tile;
-            t = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
-            if (t == null) {
-                continue;
-            }
-        }
-        var lmap2: LevelMap = this.lmap;
-        var var53: DecoFlag = DecoFlag.BgWallHole;
-        var var124: Int = Std.int(px / 24) - 2;
-        var var126: Int = z.ymin + 1;
-        for (var129 in 0...4) {
-            for (var55 in 0...4) {
-                var var132: Int;
-                var132 = var124 + var55 + (var126 + var129) * lmap2.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var var135: Int;
-                var135 = 1 << Type.enumIndex(var53);
-                decoGrid2[var132] = decoGrid2[var132] | var135;
-            }
-        }
-    }
+	var size: Int = 7;
+	var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
+	if (nalcoves == 0) {
+		return;
+	}
+	var tile: h2d.Tile = this.level.slib.getTileRandom("lighthouseAlcoveSmall", 0.5, 1.0, this.rng.random, null);
+	tile = this.level.slib.getTileRandom("lighthouseAlcoveSmall", 0.5, 1.0, this.rng.random, null);
+	var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
+	var floorY: Int = z.ymax * 24;
+	var px: Int = z.xmin;
+	for (i in 0...nalcoves) {
+		var levelSlib: SpriteLib = this.level.slib;
+		var rngRandom: ((Int) -> Int) = this.rng.random;
+		var zero: Int = 0;
+		if ("lighthouseAlcoveSmall" == null || zero < 0 || !levelSlib.groups.exists("lighthouseAlcoveSmall") || (levelSlib.groups.get("lighthouseAlcoveSmall") : LibGroup).frames.length <= zero) {
+			throw "Unknown group " + "lighthouseAlcoveSmall";
+		}
+		var var38: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
+		var groups2: haxe.ds.StringMap<LibGroup> = levelSlib.groups;
+		var get2: LibGroup = groups2.get("lighthouseAlcoveSmall");
+		var frame: Int = var38(get2.frames.length);
+		tile = this.level.slib.getTile("lighthouseAlcoveSmall", frame, 0.5, 1.0, null);
+		px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+		var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+		if (t == null) {
+			continue;
+		}
+	}
+	var lmap2: LevelMap = this.lmap;
+	var var53: DecoFlag = DecoFlag.BgWallHole;
+	var var124: Int = Std.int(px / 24) - 2;
+	var var126: Int = z.ymin + 1;
+	var w: Int = 4;
+	var h: Int = 4;
+	for (var129 in 0...w) {
+		for (var55 in 0...h) {
+			var var132: Int = var124 + var55 + (var126 + var129) * lmap2.wid;
+			var decoGrid2: Array<Int> = lmap2.decoGrid;
+			var var135: Int = 1 << Type.enumIndex(var53);
+			var varrmw0: Int;
+			varrmw0 = decoGrid2[var132];
+			decoGrid2[var132] = varrmw0 | var135;
+		}
+	}
+}
 
     public override function decorateLevel(): Void {
         var ncolSelector: Selector = new Selector(8, 65738, Compare.Equal, 0, null);
@@ -1903,6 +1859,7 @@ class Lighthouse extends DynamicBiomeDisp {
     }
 
     public override function renderBackWalls(): Void {
+        var self = this;
         for (room in this.lmap.rooms) {
             for (bgWall in room.getMarkersOfType("BgWall")) {
                 var var69: Int;
@@ -1958,23 +1915,23 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         this.renderLadders();
         var availableStamps: RandDeck = new RandDeck(this.rng.random);
-        var levelSlib: SpriteLib = this.level.slib;
+        var levelSlib: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib.groups.exists("stampWallSmall") && (levelSlib.groups.get("stampWallSmall") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 1, id: "stampWallSmall" });
         }
-        var levelSlib2: SpriteLib = this.level.slib;
+        var levelSlib2: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib2.groups.exists("stampWallMedium") && (levelSlib2.groups.get("stampWallMedium") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 2, id: "stampWallMedium" });
         }
-        var levelSlib3: SpriteLib = this.level.slib;
+        var levelSlib3: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib3.groups.exists("stampWallBig") && (levelSlib3.groups.get("stampWallBig") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 3, id: "stampWallBig" });
         }
-        var levelSlib4: SpriteLib = this.level.slib;
+        var levelSlib4: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib4.groups.exists("stampWallHuge") && (levelSlib4.groups.get("stampWallHuge") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 4, id: "stampWallHuge" });
         }
-        var levelSlib5: SpriteLib = this.level.slib;
+        var levelSlib5: SpriteLib = self.level.slib;
         if (0 >= 0 && levelSlib5.groups.exists("stampWallGigantic") && (levelSlib5.groups.get("stampWallGigantic") : LibGroup).frames.length > 0) {
             availableStamps.push({ size: 6, id: "stampWallGigantic" });
         }
@@ -2000,8 +1957,6 @@ class Lighthouse extends DynamicBiomeDisp {
                         i++;
                         var s: { var id: String; var size: Int; };
                         s = availableStamps.pop();
-                        var sId: String;
-                        sId = s.id;
                         if (this.addWallStamp(cx, cy, s.size, s.id)) {
                             break;
                         }

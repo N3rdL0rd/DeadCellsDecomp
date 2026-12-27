@@ -41,15 +41,11 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -63,9 +59,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -82,9 +76,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -96,9 +88,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -120,15 +110,11 @@ class BootlegHomunculus extends en.mob.BootlegBase {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -141,9 +127,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -160,9 +144,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -174,9 +156,7 @@ class BootlegHomunculus extends en.mob.BootlegBase {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }

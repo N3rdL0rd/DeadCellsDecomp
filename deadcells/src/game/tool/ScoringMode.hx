@@ -38,7 +38,7 @@ class ScoringMode {
             this.game.delayer.addS(null, function() {
         this.game.pause();
         this.game.hud.hide(null);
-        var mp: ModalPopUp = new ModalPopUp(true, null);
+        var mp: ModalPopUp = new ModalPopUp();
         mp.text(GetText.inlineL113(Lang.t, "Avertissement", null), 15843890, true);
         mp.text(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE_LOCK_SCORE", null), null, true);
         mp.onClose = function() {

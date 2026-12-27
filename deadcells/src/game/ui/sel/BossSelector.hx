@@ -186,114 +186,92 @@ class BossSelector extends GridSelector {
     }
 
     public function updateOrderList(): Void {
-        var var6: ((Dynamic, Dynamic) -> Int);
-        var entryIndex: Int;
-        var addOrderListSection2: FlowBox;
-        var arrow: HSprite;
-        var arrowPivot: SpritePivot;
-        var var50: Float;
-        var spr: HSprite;
-        var var57: Float;
-        var sprFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var38: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var sprRawTile: h2d.Tile;
-        var sprRawTile2: h2d.Tile;
-        var sprRawTile3: h2d.Tile;
-        var var134: Float;
-        if (this.rightFlow == null) {
-            return;
-        }
-        this.rightFlow.removeChildren();
-        var pickedBoss2: Array<{ var idx: Int; var kind: String; var state: Int; }> = cast this.pickedBoss;
-        var var5: (({ var idx: Int; var kind: String; var state: Int; }, { var idx: Int; var kind: String; var state: Int; }) -> Int) = (a, b) -> this.getSectionIndex(a.idx) - this.getSectionIndex(b.idx);
-        var6 = var5;
-        pickedBoss2.sort(var6);
-        var curSectionIndex: Int = -1;
-        var curSection: h2d.Flow = null;
-        for (entry in this.pickedBoss) {
-            if (entry.state <= 0) {
-                continue;
-            }
-            entryIndex = this.getSectionIndex(entry.idx);
-            if (entryIndex != curSectionIndex) {
-                addOrderListSection2 = this.addOrderListSection(curSection);
-                curSection = addOrderListSection2;
-                curSectionIndex = entryIndex;
-            } else {
-                arrow = new HSprite(Assets.ui, "listArrowDownOff");
-                var zzParent1: h2d.Object<Dynamic> = null;
-                if (zzParent1 != null) {
-                    zzParent1.addChild(arrow);
-                }
-                arrowPivot = arrow.pivot;
-                arrowPivot.centerFactorX = 0.0;
-                arrowPivot.centerFactorY = 0.0;
-                arrowPivot.usingFactor = true;
-                arrowPivot.isUndefined = false;
-                var zzSmooth1: Null<Bool> = null;
-                if (zzSmooth1 != null) {
-                    arrow.smooth = zzSmooth1;
-                }
-                var50 = 0.3 * this.get_pixelScale();
-                arrow.posChanged = true;
-                arrow.scaleX = var50;
-                arrow.posChanged = true;
-                arrow.scaleY = var50;
-                curSection.addChild(arrow);
-            }
-            spr = this.getBossSpr(entry.idx, entry.state == 2);
-            var57 = 20.0 * this.get_pixelScale();
-            if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
-                sprFrameData = spr.frameData;
-                spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
-                spr.rawTile.setSize(sprFrameData.wid, sprFrameData.hei);
-                realX2 = sprFrameData.realX;
-                realY2 = sprFrameData.realY;
-                realWid2 = sprFrameData.realWid;
-                realHei2 = sprFrameData.realHei;
-                var38 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                    var38.x = -Std.int(spr.pivot.coordX + realX2);
-                    var38.y = -Std.int(spr.pivot.coordY + realY2);
-                } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                        var38.x = -Std.int(realWid2 * spr.pivot.centerFactorX + realX2);
-                        var38.y = -Std.int(realHei2 * spr.pivot.centerFactorY + realY2);
-                    }
-                }
-            } else {
-                rawTileWidth = spr.rawTile.width;
-                rawTileHeight = spr.rawTile.height;
-                var38 = new h2d.col.IPoint();
-                if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
-                    var38.x = -Std.int(spr.pivot.coordX);
-                    var38.y = -Std.int(spr.pivot.coordY);
-                } else {
-                    if (!spr.pivot.isUndefined && spr.pivot.usingFactor) {
-                        var38.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
-                        var38.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
-                    }
-                }
-            }
-            sprRawTile = spr.rawTile;
-            spr.rawTile.dx = var38.x;
-            sprRawTile2 = spr.rawTile;
-            spr.rawTile.dy = var38.y;
-            sprRawTile3 = spr.rawTile;
-            var134 = var57 / spr.rawTile.width;
-            spr.posChanged = true;
-            spr.scaleX = var134;
-            spr.posChanged = true;
-            spr.scaleY = var134;
-            curSection.addChild(spr);
-        }
+    if (this.rightFlow == null) {
+        return;
     }
+    this.rightFlow.removeChildren();
+    this.pickedBoss.sort((a, b) -> this.getSectionIndex(a.idx) - this.getSectionIndex(b.idx));
+    var curSectionIndex: Int = -1;
+    var curSection: h2d.Flow = null;
+    for (entry in this.pickedBoss) {
+        if (entry.state <= 0) {
+            continue;
+        }
+        var entryIndex: Int = this.getSectionIndex(entry.idx);
+        if (entryIndex != curSectionIndex) {
+            curSection = this.addOrderListSection(curSection);
+            curSectionIndex = entryIndex;
+        } else {
+            var arrowSmooth: Null<Bool> = null;
+            var arrowParent: h2d.Object<Dynamic> = null;
+            var arrow: HSprite = new HSprite(Assets.ui, "listArrowDownOff", 0, null);
+            if (arrowParent != null) {
+                arrowParent.addChild(arrow);
+            }
+            var arrowPivot: SpritePivot = arrow.pivot;
+            arrowPivot.centerFactorX = 0.0;
+            arrowPivot.centerFactorY = 0.0;
+            arrowPivot.usingFactor = true;
+            arrowPivot.isUndefined = false;
+            if (arrowSmooth != null) {
+                arrow.smooth = arrowSmooth;
+            }
+            var arrowScale: Float = 0.3 * this.get_pixelScale();
+            arrow.posChanged = true;
+            arrow.scaleX = arrowScale;
+            arrow.posChanged = true;
+            arrow.scaleY = arrowScale;
+            curSection.addChild(arrow);
+        }
+        var spr: HSprite = this.getBossSpr(entry.idx, entry.state == 2);
+        var sprScale: Float = 20.0 * this.get_pixelScale();
+        var offset: h2d.col.IPoint;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+            var frameData: FrameData = spr.frameData;
+            spr.rawTile.setPosition(frameData.x, frameData.y);
+            spr.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX: Float = frameData.realX;
+            var realY: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            offset = new h2d.col.IPoint();
+            var pivot1: SpritePivot = spr.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
+                offset.x = -Std.int(spr.pivot.coordX + realX);
+                offset.y = -Std.int(spr.pivot.coordY + realY);
+            } else {
+                var pivot2: SpritePivot = spr.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
+                    offset.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                    offset.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
+                }
+            }
+        } else {
+            var rawTileWidth: Float = spr.rawTile.width;
+            var rawTileHeight: Float = spr.rawTile.height;
+            offset = new h2d.col.IPoint();
+            var pivot3: SpritePivot = spr.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                offset.x = -Std.int(spr.pivot.coordX);
+                offset.y = -Std.int(spr.pivot.coordY);
+            } else {
+                var pivot4: SpritePivot = spr.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
+                    offset.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
+                }
+            }
+        }
+        spr.rawTile.dx = offset.x;
+        spr.rawTile.dy = offset.y;
+        var scale: Float = sprScale / spr.rawTile.width;
+        spr.posChanged = true;
+        spr.scaleX = scale;
+        spr.posChanged = true;
+        spr.scaleY = scale;
+        curSection.addChild(spr);
+    }
+}
 
     public function getSectionIndex(index: Int): Int {
         var sectionsLength: Int = this.sections.length;
@@ -442,103 +420,7 @@ class BossSelector extends GridSelector {
         }
     }
 
-    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void {
-        var bgGroup: String = "iconBRCustomBack";
-        var bgFrontGroup: String = "iconBRCustomFrame";
-        if (state > 0) {
-            bgFrontGroup = bgFrontGroup + "Selected";
-        }
-        if (state > 1) {
-            bgFrontGroup = bgFrontGroup + "Mod";
-        }
-        if (hasCursor) {
-            bgGroup = bgGroup + "Highlight";
-        }
-        var entryWid: Int = this.get_entryWid();
-        var var21: h2d.col.IPoint;
-        if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) {
-            var bgFrontSprFrameData: FrameData = bgFrontSpr.frameData;
-            bgFrontSpr.rawTile.setPosition(bgFrontSprFrameData.x, bgFrontSprFrameData.y);
-            bgFrontSpr.rawTile.setSize(bgFrontSprFrameData.wid, bgFrontSprFrameData.hei);
-            var realX2: Float = bgFrontSprFrameData.realX;
-            var realY2: Float = bgFrontSprFrameData.realY;
-            var realWid2: Float = bgFrontSprFrameData.realWid;
-            var realHei2: Float = bgFrontSprFrameData.realHei;
-            var21 = new h2d.col.IPoint();
-            if (!bgFrontSpr.pivot.isUndefined && !bgFrontSpr.pivot.usingFactor) {
-                var21.x = -Std.int(bgFrontSpr.pivot.coordX + realX2);
-                var21.y = -Std.int(bgFrontSpr.pivot.coordY + realY2);
-            } else {
-                if (!bgFrontSpr.pivot.isUndefined && bgFrontSpr.pivot.usingFactor) {
-                    var21.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2);
-                    var21.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2);
-                }
-            }
-        } else {
-            var rawTileWidth: Float = bgFrontSpr.rawTile.width;
-            var rawTileHeight: Float = bgFrontSpr.rawTile.height;
-            var21 = new h2d.col.IPoint();
-            if (!bgFrontSpr.pivot.isUndefined && !bgFrontSpr.pivot.usingFactor) {
-                var21.x = -Std.int(bgFrontSpr.pivot.coordX);
-                var21.y = -Std.int(bgFrontSpr.pivot.coordY);
-            } else {
-                if (!bgFrontSpr.pivot.isUndefined && bgFrontSpr.pivot.usingFactor) {
-                    var21.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX);
-                    var21.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY);
-                }
-            }
-        }
-        bgFrontSpr.rawTile.dx = var21.x;
-        bgFrontSpr.rawTile.dy = var21.y;
-        bgFrontSpr.posChanged = true;
-        bgSpr.posChanged = true;
-        var var9: Int = bgFrontSpr.rawTile.width;
-        bgSpr.scaleX = bgFrontSpr.scaleX = entryWid / var9;
-        var entryHei: Int = this.get_entryHei();
-        var var111: h2d.col.IPoint;
-        if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) {
-            var bgFrontSprFrameData2: FrameData = bgFrontSpr.frameData;
-            bgFrontSpr.rawTile.setPosition(bgFrontSprFrameData2.x, bgFrontSprFrameData2.y);
-            bgFrontSpr.rawTile.setSize(bgFrontSprFrameData2.wid, bgFrontSprFrameData2.hei);
-            var realX3: Float = bgFrontSprFrameData2.realX;
-            var realY3: Float = bgFrontSprFrameData2.realY;
-            var realWid3: Float = bgFrontSprFrameData2.realWid;
-            var realHei3: Float = bgFrontSprFrameData2.realHei;
-            var111 = new h2d.col.IPoint();
-            if (!bgFrontSpr.pivot.isUndefined && !bgFrontSpr.pivot.usingFactor) {
-                var111.x = -Std.int(bgFrontSpr.pivot.coordX + realX3);
-                var111.y = -Std.int(bgFrontSpr.pivot.coordY + realY3);
-            } else {
-                if (!bgFrontSpr.pivot.isUndefined && bgFrontSpr.pivot.usingFactor) {
-                    var111.x = -Std.int(realWid3 * bgFrontSpr.pivot.centerFactorX + realX3);
-                    var111.y = -Std.int(realHei3 * bgFrontSpr.pivot.centerFactorY + realY3);
-                }
-            }
-        } else {
-            var rawTileWidth2: Float = bgFrontSpr.rawTile.width;
-            var rawTileHeight2: Float = bgFrontSpr.rawTile.height;
-            var111 = new h2d.col.IPoint();
-            if (!bgFrontSpr.pivot.isUndefined && !bgFrontSpr.pivot.usingFactor) {
-                var111.x = -Std.int(bgFrontSpr.pivot.coordX);
-                var111.y = -Std.int(bgFrontSpr.pivot.coordY);
-            } else {
-                if (!bgFrontSpr.pivot.isUndefined && bgFrontSpr.pivot.usingFactor) {
-                    var111.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX);
-                    var111.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY);
-                }
-            }
-        }
-        bgFrontSpr.rawTile.dx = var111.x;
-        bgFrontSpr.rawTile.dy = var111.y;
-        bgFrontSpr.posChanged = true;
-        bgSpr.posChanged = true;
-        var9 = bgFrontSpr.rawTile.height;
-        bgSpr.scaleY = bgFrontSpr.scaleY = entryHei / var9;
-        var zzLib1: Dynamic = null;
-                bgSpr.set(zzLib1, bgGroup);
-        var zzLib2: Dynamic = null;
-                bgFrontSpr.set(zzLib2, bgFrontGroup);
-    }
+    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void { var bgGroup:String = "iconBRCustomBack"; var bgFrontGroup:String = "iconBRCustomFrame"; if (state > 0) { bgFrontGroup += "Selected"; } if (state > 1) { bgFrontGroup += "Mod"; } if (hasCursor) { bgGroup += "Highlight"; } var entryWid:Int = this.get_entryWid(); var offset:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData.x, frameData.y); bgFrontSpr.rawTile.setSize(frameData.wid, frameData.hei); var realX:Float = frameData.realX; var realY:Float = frameData.realY; var realWid:Float = frameData.realWid; var realHei:Float = frameData.realHei; offset = new h2d.col.IPoint(); var pivot1:SpritePivot = bgFrontSpr.pivot; if (!pivot1.isUndefined && !pivot1.usingFactor) { offset.x = -Std.int(bgFrontSpr.pivot.coordX + realX); offset.y = -Std.int(bgFrontSpr.pivot.coordY + realY); } else { var pivot2:SpritePivot = bgFrontSpr.pivot; if (!pivot2.isUndefined && pivot2.usingFactor) { offset.x = -Std.int(realWid * bgFrontSpr.pivot.centerFactorX + realX); offset.y = -Std.int(realHei * bgFrontSpr.pivot.centerFactorY + realY); } } } else { var rawTileWidth:Float = bgFrontSpr.rawTile.width; var rawTileHeight:Float = bgFrontSpr.rawTile.height; offset = new h2d.col.IPoint(); var pivot3:SpritePivot = bgFrontSpr.pivot; if (!pivot3.isUndefined && !pivot3.usingFactor) { offset.x = -Std.int(bgFrontSpr.pivot.coordX); offset.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot4:SpritePivot = bgFrontSpr.pivot; if (!pivot4.isUndefined && pivot4.usingFactor) { offset.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX); offset.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset.x; bgFrontSpr.rawTile.dy = offset.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; bgSpr.scaleX = bgFrontSpr.scaleX = entryWid / bgFrontSpr.rawTile.width; var entryHei:Int = this.get_entryHei(); var offset2:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData2:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData2.x, frameData2.y); bgFrontSpr.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2:Float = frameData2.realX; var realY2:Float = frameData2.realY; var realWid2:Float = frameData2.realWid; var realHei2:Float = frameData2.realHei; offset2 = new h2d.col.IPoint(); var pivot5:SpritePivot = bgFrontSpr.pivot; if (!pivot5.isUndefined && !pivot5.usingFactor) { offset2.x = -Std.int(bgFrontSpr.pivot.coordX + realX2); offset2.y = -Std.int(bgFrontSpr.pivot.coordY + realY2); } else { var pivot6:SpritePivot = bgFrontSpr.pivot; if (!pivot6.isUndefined && pivot6.usingFactor) { offset2.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2); offset2.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2); } } } else { var rawTileWidth2:Float = bgFrontSpr.rawTile.width; var rawTileHeight2:Float = bgFrontSpr.rawTile.height; offset2 = new h2d.col.IPoint(); var pivot7:SpritePivot = bgFrontSpr.pivot; if (!pivot7.isUndefined && !pivot7.usingFactor) { offset2.x = -Std.int(bgFrontSpr.pivot.coordX); offset2.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot8:SpritePivot = bgFrontSpr.pivot; if (!pivot8.isUndefined && pivot8.usingFactor) { offset2.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX); offset2.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset2.x; bgFrontSpr.rawTile.dy = offset2.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; bgSpr.scaleY = bgFrontSpr.scaleY = entryHei / bgFrontSpr.rawTile.height; bgSpr.set(null, bgGroup); bgFrontSpr.set(null, bgFrontGroup); }
 
     public function getSelectedState(index: Int): Null<Int> {
         var self: BossSelector = this;
@@ -578,15 +460,15 @@ class BossSelector extends GridSelector {
             }
             switch (enumFromCdbId) {
                 case RiseOfTheGiant:
-                    var10 = tool.DLC.installMask & 1 != 0;
+                    var10 = (tool.DLC.installMask & 1) != 0;
                 case BadSeed:
-                    var10 = tool.DLC.installMask & 2 != 0;
+                    var10 = (tool.DLC.installMask & 2) != 0;
                 case FatalFalls:
-                    var10 = tool.DLC.installMask & 4 != 0;
+                    var10 = (tool.DLC.installMask & 4) != 0;
                 case TheQueenAndTheSea:
-                    var10 = tool.DLC.installMask & 8 != 0;
+                    var10 = (tool.DLC.installMask & 8) != 0;
                 case Purple:
-                    var10 = tool.DLC.installMask & 16 != 0;
+                    var10 = (tool.DLC.installMask & 16) != 0;
             }
         } else {
             var10 = true;
@@ -615,15 +497,15 @@ class BossSelector extends GridSelector {
                 }
                 switch (enumFromCdbId2) {
                     case RiseOfTheGiant:
-                        var69 = tool.DLC.installMask & 1 != 0;
+                        var69 = (tool.DLC.installMask & 1) != 0;
                     case BadSeed:
-                        var69 = tool.DLC.installMask & 2 != 0;
+                        var69 = (tool.DLC.installMask & 2) != 0;
                     case FatalFalls:
-                        var69 = tool.DLC.installMask & 4 != 0;
+                        var69 = (tool.DLC.installMask & 4) != 0;
                     case TheQueenAndTheSea:
-                        var69 = tool.DLC.installMask & 8 != 0;
+                        var69 = (tool.DLC.installMask & 8) != 0;
                     case Purple:
-                        var69 = tool.DLC.installMask & 16 != 0;
+                        var69 = (tool.DLC.installMask & 16) != 0;
                 }
             } else {
                 var69 = true;
@@ -634,7 +516,10 @@ class BossSelector extends GridSelector {
         if (!var69) {
             return true;
         }
-        return pr.Game.ME.user.userStats.getReachedBiomeCount(bossData.level) <= 0;
+        if (pr.Game.ME.user.userStats.getReachedBiomeCount(bossData.level) > 0) {
+            return false;
+        }
+        return true;
     }
 
     public override function onResize(): Void {

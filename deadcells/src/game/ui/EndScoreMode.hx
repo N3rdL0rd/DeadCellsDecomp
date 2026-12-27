@@ -214,46 +214,25 @@ class EndScoreMode extends Process {
         this.saveScoreSuccess = null;
         this.fControlLabel.alpha = 0.0;
         tool.ServerApi.saveScore(Main.ME.dailyParam, pr.Game.ME.scoring.exploScore.get(), pr.Game.ME.scoring.exploScore.bug, Math.round(pr.Game.ME.data.gameTimeS), this.scoreState, function(r: tool.Result) {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         var _tween: Tween;
-        var var48: (Void -> Float);
-        var var50: ((Float) -> Void);
-        var var62: (Void -> Float);
-        
         switch (r) {
         case Error(s):
             this.saveScoreSuccess = false;
             this.sendText.set_text(GetText.inlineL113(Lang.t, "Échec de l'envoi du score : ::reason::", { _reason: s }));
             this.sendText.set_textColor(15081242);
-            var arg0Tw: Tweenie = this.tw;
-            
-            
-            var var16: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
-            var17 = var16;
-            _tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sendText.alpha; }, var17, cast 0, 1.0, 200.0);
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         case Data(enumParam73):
             var sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; } = enumParam73;
             this.saveScoreSuccess = true;
             this.sendText.set_text(GetText.inlineL113(Lang.t, "Score envoyé avec succés !", null));
             this.sendText.set_textColor(1632035);
             this.setControlLabel(false);
-            var arg0Tw2: Tweenie = this.tw;
-            
-            
-            var var49: ((Dynamic) -> Void) = (_setV) -> this.sendText.alpha = cast(_setV, Float);
-            var50 = var49;
-            _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sendText.alpha; }, var50, cast 0, 1.0, 200.0);
+            _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sendText.alpha; }, function(_setV: Dynamic): Void { this.sendText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             this.showRank(sr);
         }
         this.onResize();
         this.controller.manualLock = false;
-        var arg0Tw3: Tweenie = this.tw;
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(arg0Tw3, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 200.0);
     });
     }
 

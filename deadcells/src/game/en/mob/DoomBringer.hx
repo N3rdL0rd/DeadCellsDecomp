@@ -34,15 +34,11 @@ class DoomBringer extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -56,9 +52,7 @@ class DoomBringer extends en.Mob {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -75,9 +69,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -89,9 +81,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -113,15 +103,11 @@ class DoomBringer extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
                 get2 = null;
@@ -134,9 +120,7 @@ class DoomBringer extends en.Mob {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -153,9 +137,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -167,9 +149,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -188,15 +168,11 @@ class DoomBringer extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var21: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -210,9 +186,7 @@ class DoomBringer extends en.Mob {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -229,9 +203,7 @@ class DoomBringer extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -243,9 +215,7 @@ class DoomBringer extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -423,72 +393,46 @@ class DoomBringer extends en.Mob {
         super.fixedUpdate();
         if (!super.hasSkillCharging() && !this.cd._hasSetS(706740224, (4.0 + Math.random() * 2.0), false)) {
             var rndSaying: Int = Std.random(3);
-            var var57: String;
-            var var104: String;
-            var var160: String;
+            var saying: String;
             switch (rndSaying) {
                 case 0:
-                    var57 = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_0", null);
+                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_0", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var57, null, null, null);
+                        super.say(saying, null, null, null);
                         if (this.lastSay != null) {
-                            var cd3: tool.Cooldown;
-                            cd3 = this.cd;
-                            var cd4: tool.Cooldown;
-                            cd4 = this.cd;
-                            var get3: tool.Cooldown.CdInst;
-                            get3 = this.cd.fastCheck.get(226492416);
-                            var var65: Float;
-                            if (get3 == null) {
-                                var65 = 0.0;
-                            } else {
-                                var65 = get3.frames;
-                            }
-                            cd3._setF(226492416, var65 / this.cd.baseFps * 0.7 * cd4.baseFps, false);
+                            var cd2: tool.Cooldown = this.cd;
+                            var cd3: tool.Cooldown = this.cd;
+                            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var19: Float = (get2 == null ? 0.0 : get2.frames);
+                            cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 case 1:
-                    var104 = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_1", null);
+                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_1", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var104, null, null, null);
+                        super.say(saying, null, null, null);
                         if (this.lastSay != null) {
-                            var cd5: tool.Cooldown;
-                            cd5 = this.cd;
-                            var cd6: tool.Cooldown;
-                            cd6 = this.cd;
-                            var get5: tool.Cooldown.CdInst;
-                            get5 = this.cd.fastCheck.get(226492416);
-                            var var119: Float;
-                            if (get5 == null) {
-                                var119 = 0.0;
-                            } else {
-                                var119 = get5.frames;
-                            }
-                            cd5._setF(226492416, var119 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
+                            var cd4: tool.Cooldown = this.cd;
+                            var cd5: tool.Cooldown = this.cd;
+                            var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var78: Float = (get4 == null ? 0.0 : get4.frames);
+                            cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 case 2:
-                    var160 = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_2", null);
+                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_2", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var160, null, null, null);
+                        super.say(saying, null, null, null);
                         if (this.lastSay != null) {
-                            var cd7: tool.Cooldown;
-                            cd7 = this.cd;
-                            var cd8: tool.Cooldown;
-                            cd8 = this.cd;
-                            var get7: tool.Cooldown.CdInst;
-                            get7 = this.cd.fastCheck.get(226492416);
-                            var var175: Float;
-                            if (get7 == null) {
-                                var175 = 0.0;
-                            } else {
-                                var175 = get7.frames;
-                            }
-                            cd7._setF(226492416, var175 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
+                            var cd6: tool.Cooldown = this.cd;
+                            var cd7: tool.Cooldown = this.cd;
+                            var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var134: Float = (get6 == null ? 0.0 : get6.frames);
+                            cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }

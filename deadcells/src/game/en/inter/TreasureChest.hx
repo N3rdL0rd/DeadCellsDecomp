@@ -608,29 +608,29 @@ class TreasureChest extends en.Interactive {
                 if (e == null) {
                     var39 = 99999.0;
                 } else {
-                    var var46: Float;
-                    var46 = this.cx + this.xr - (e.cx + e.xr);
-                    var var59: Float;
-                    var59 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    var39 = var46 * var46 + var59 * var59;
+                    var k: Float = 0.020833333333333332;
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var dy: Float = this.cy + this.yr - k * this.hei - (e.cy + e.yr - k * e.hei);
+                    var39 = dx * dx + dy * dy;
                 }
                 var12 = Math.sqrt(var39);
             }
-            var var66: Float = (d < var12 - 1.0 ? d : var12 - 1.0);
+            var m: Float = var12 - 1.0;
+            var var66: Float = (d < m ? d : m);
             d = var66;
         }
         var var70: Float = 1.0 - d / 9.0;
         var int: Float = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
-        var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
-        rune2.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune2.posChanged = true;
-        rune2.y = (this.cy + this.yr) * 24.0 - 52.0;
-        var runeGlow2: HSprite = this.runeGlow;
-        runeGlow2.posChanged = true;
-        runeGlow2.x = this.rune.x;
-        runeGlow2.posChanged = true;
-        runeGlow2.y = this.rune.y;
+        var rune: HSprite = this.rune;
+        rune.posChanged = true;
+        rune.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
+        rune.posChanged = true;
+        rune.y = (this.cy + this.yr) * 24.0 - 52.0;
+        var runeGlow: HSprite = this.runeGlow;
+        runeGlow.posChanged = true;
+        runeGlow.x = this.rune.x;
+        runeGlow.posChanged = true;
+        runeGlow.y = this.rune.y;
         this.glowT += super.get_tmod() * 0.3 * (0.4 + 0.6 * int);
         var var114: Float = 0.7 + 0.3 * Math.cos(this.glowT);
         this.runeGlow.alpha = (0.3 + 0.7 * int) * var114;
@@ -638,7 +638,9 @@ class TreasureChest extends en.Interactive {
         this.rune.set_visible(this.runeGlow.set_visible(!this.isOpen));
         if (!this.isOpen) {
             this._level.fx.bigChestDust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this._level.map.getCeilY(this.cx, this.cy, null, null) * 24, 16762368);
-            if (!this.cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false)) {
+            var cd: tool.Cooldown = this.cd;
+            var cd2: tool.Cooldown = this.cd;
+            if (!cd._hasSetF(146800640, (0.1 + Math.random() * 0.1) * cd2.baseFps, false)) {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
@@ -647,15 +649,12 @@ class TreasureChest extends en.Interactive {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, (this.isTrapped ? 13970248 : 8936388));
         }
         if (!this.isOpen) {
-            this.godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
+            var godRays: libs.heaps.slib.HSpriteBE = this.godRays;
+            godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (this.isOpen && this.godRays.a > 0.0) {
-                var godRays2: HSpriteBE;
-                godRays2 = this.godRays;
-                godRays2.a *= 0.99;
-                var godRaysA: Float;
-                godRaysA = this.godRays.a;
-                if (godRaysA <= 0.02) {
+                this.godRays.a *= 0.99;
+                if (this.godRays.a <= 0.02) {
                     this.godRays.a = 0.0;
                 }
             }

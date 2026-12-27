@@ -48,7 +48,11 @@ class UseRunicZDoor extends GameCinematic {
         door.open();
     }, 0, null);
             this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.33, null, null), 200, null);
+        this.cm.__addParallel(function(): Void {
+        var audioTmp3 = pr.Game.ME.curLevel.lAudio;
+        var loaderTmp3 = hxd.Res.get_loader();
+        audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound) : hxd.res.Sound), 0.33, null, null);
+    }, 200, null);
     }, 0, null);
             this.cm.__add(function(): Void {
 

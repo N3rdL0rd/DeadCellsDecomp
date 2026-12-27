@@ -232,7 +232,15 @@ class LightningWall extends en.LevelTrap {
         var la: level.LevelAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         this.soundEvent = la.playEventAt((cast loader.loadCache("sfx/env/trap_electric_loop.wav", hxd.res.Sound) : hxd.res.Sound), soundX, soundY, 0.25, null, null);
-        this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, (__lam0: hxd.snd.Channel) -> __anon_26767(__ClosureCtx_11771.Ctx(soundX, soundY, this), __lam0));
+        this.soundEvent.holdWhile(() -> this.canBeActive(), true, 0.25, function(__lam0: hxd.snd.Channel): Void {
+            var hero1: en.Hero = this._level.game.hero;
+            var heroX: Float = (hero1.cx + hero1.xr) * 24.0;
+            var hero2: en.Hero = this._level.game.hero;
+            var heroY: Float = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+            var dist: Float = Math.sqrt((soundX - heroX) * (soundX - heroX) + (soundY - heroY) * (soundY - heroY));
+            var k: Float = dist / (24 * (10 + this.len));
+            __lam0.set_volume(1.0 - (k < 0.0 ? 0.0 : (k > 1.0 ? 1.0 : k)));
+        });
     }
 
     public function canBeActive(): Bool {

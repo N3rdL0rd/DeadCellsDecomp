@@ -621,6 +621,7 @@ class Screamer extends en.Mob {
     }
 
     public function prepareTeleport(): Void {
+        var s: en.mob.Screamer = this;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var path: tool.Path = new tool.Path();
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
@@ -629,13 +630,12 @@ class Screamer extends en.Mob {
         for (var57 in 0...(h.elementsCount)) {
             var var110: Bool;
             if (!h.all[var57].out) {
-                var item2: h2d.col.IPoint;
-                item2 = h.all[var57].item;
+                var item2: h2d.col.IPoint = untyped h.all[var57].item;
                 var var22: LevelMap;
-                if (this._level == null) {
+                if (s._level == null) {
                     var22 = null;
                 } else {
-                    var22 = this._level.map;
+                    var22 = s._level.map;
                 }
                 var x2: Int;
                 x2 = item2.x;
@@ -644,10 +644,10 @@ class Screamer extends en.Mob {
                 var var98: Bool;
                 if (!(var22.hasColl(x2, y2))) {
                     var var26: LevelMap;
-                    if (this._level == null) {
+                    if (s._level == null) {
                         var26 = null;
                     } else {
-                        var26 = this._level.map;
+                        var26 = s._level.map;
                     }
                     var x3: Int;
                     x3 = item2.x;
@@ -659,10 +659,10 @@ class Screamer extends en.Mob {
                 }
                 if (!var98) {
                     var var100: LevelMap;
-                    if (this._level == null) {
+                    if (s._level == null) {
                         var100 = null;
                     } else {
-                        var100 = this._level.map;
+                        var100 = s._level.map;
                     }
                     var var107: Int;
                     var107 = item2.x + item2.y * var100.wid;
@@ -689,20 +689,19 @@ class Screamer extends en.Mob {
         for (var132 in 0...(h.elementsCount)) {
             var var173: Bool;
             if (!h.all[var132].out) {
-                var item3: h2d.col.IPoint;
-                item3 = h.all[var132].item;
+                var item3: h2d.col.IPoint = untyped h.all[var132].item;
                 var var147: LevelMap;
-                if (this._level == null) {
+                if (s._level == null) {
                     var147 = null;
                 } else {
-                    var147 = this._level.map;
+                    var147 = s._level.map;
                 }
                 if (var147.platformGrid[item3.x + item3.y * var147.wid] != null) {
                     var var159: LevelMap;
-                    if (this._level == null) {
+                    if (s._level == null) {
                         var159 = null;
                     } else {
-                        var159 = this._level.map;
+                        var159 = s._level.map;
                     }
                     var173 = var159.platformGrid[item3.x + item3.y * var159.wid].wid < 3;
                 } else {
@@ -718,13 +717,12 @@ class Screamer extends en.Mob {
         for (var182 in 0...(h.elementsCount)) {
             var var206: Bool;
             if (!h.all[var182].out) {
-                var item4: h2d.col.IPoint;
-                item4 = h.all[var182].item;
+                var item4: h2d.col.IPoint = untyped h.all[var182].item;
                 var var197: LevelMap;
-                if (this._level == null) {
+                if (s._level == null) {
                     var197 = null;
                 } else {
-                    var197 = this._level.map;
+                    var197 = s._level.map;
                 }
                 var roomAt: Room;
                 roomAt = var197.getRoomAt(item4.x, item4.y);
@@ -739,7 +737,7 @@ class Screamer extends en.Mob {
         for (var215 in 0...(h.elementsCount)) {
             var var234: Bool;
             if (!h.all[var215].out) {
-                h.all[var215].item;
+                var itemX: h2d.col.IPoint = untyped h.all[var215].item;
                 path.length = path.offset = 0;
                 var234 = path.length == 0 || path.length >= 10;
             } else {
@@ -751,26 +749,22 @@ class Screamer extends en.Mob {
         }
         for (var243 in 0...(h.elementsCount)) {
             if (!h.all[var243].out) {
-                var item5: h2d.col.IPoint;
-                item5 = h.all[var243].item;
+                var item5: h2d.col.IPoint = untyped h.all[var243].item;
                 var var258: LevelMap;
-                if (this._level == null) {
+                if (s._level == null) {
                     var258 = null;
                 } else {
-                    var258 = this._level.map;
+                    var258 = s._level.map;
                 }
                 var var262: tool.DecisionHelper.DecisionElement;
                 var262 = h.all[var243];
-                var262.score += (var258.platformGrid[item5.x + item5.y * var258.wid] != this.aTarget.get_pf() ? 10.0 : 0.0);
+                var262.score += (var258.platformGrid[item5.x + item5.y * var258.wid] != s.aTarget.get_pf() ? 10.0 : 0.0);
             }
         }
         for (vp in this.visitedPoint) {
-            var hElementsCount6: Int;
-            hElementsCount6 = h.elementsCount;
-            for (var284 in 0...hElementsCount6) {
+            for (var284 in 0...(h.elementsCount)) {
                 if (!h.all[var284].out) {
-                    var item6: h2d.col.IPoint;
-                    item6 = h.all[var284].item;
+                    var item6: h2d.col.IPoint = untyped h.all[var284].item;
                     var x4: Float;
                     x4 = item6.x;
                     var y3: Float;
@@ -791,13 +785,12 @@ class Screamer extends en.Mob {
                 var327 = h.all[var318];
                 var score2: Float;
                 score2 = var327.score;
-                var item7: h2d.col.IPoint;
-                item7 = h.all[var318].item;
+                var item7: h2d.col.IPoint = untyped h.all[var318].item;
                 var var338: LevelMap;
-                if (this._level == null) {
+                if (s._level == null) {
                     var338 = null;
                 } else {
-                    var338 = this._level.map;
+                    var338 = s._level.map;
                 }
                 var roomAt2: Room;
                 roomAt2 = var338.getRoomAt(item7.x, item7.y);
@@ -806,12 +799,11 @@ class Screamer extends en.Mob {
         }
         for (var351 in 0...(h.elementsCount)) {
             if (!h.all[var351].out) {
-                var item8: h2d.col.IPoint;
-                item8 = h.all[var351].item;
+                var item8: h2d.col.IPoint = untyped h.all[var351].item;
                 var var368: Float;
-                var368 = this.cx + this.xr;
+                var368 = s.cx + s.xr;
                 var var376: Float;
-                var376 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var376 = s.cy + s.yr - 0.020833333333333332 * s.hei;
                 var var380: Float;
                 var380 = item8.x + 0.5;
                 var var384: Float;
@@ -823,10 +815,9 @@ class Screamer extends en.Mob {
         }
         for (var402 in 0...(h.elementsCount)) {
             if (!h.all[var402].out) {
-                var item9: h2d.col.IPoint;
-                item9 = h.all[var402].item;
+                var item9: h2d.col.IPoint = untyped h.all[var402].item;
                 var aTarget2: Entity;
-                aTarget2 = this.aTarget;
+                aTarget2 = s.aTarget;
                 var var420: Float;
                 var420 = aTarget2.cx + aTarget2.xr;
                 var var428: Float;

@@ -193,83 +193,62 @@ class Save {
     }
 
     public static function listSlots(includeUser: Bool = false): Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> {
-        var chunkPos: Int;
-        var timestamp: Float;
-        var s: hxbit.Serializer = cast null;
-        var var34: Dynamic;
-        var var25: Dynamic;
-        var var71: Int;
-        var slots: Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> = ([] : Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }>);
-        var startIndex: Int = 0;
-        var var7: Int = startIndex;
-        while (var7 < tool.Save.NUM_SLOTS) {
-            var i: Int = var7;
-            var7++;
-            var var13: Null<Int>;
-            if (i < 0) {
-                var13 = null;
-            } else {
-                var13 = i;
-            }
-            var f: String = tool.Save.fileName(var13);
-            var exists2: Bool = tool.File.exists(f);
-            var bytes: haxe.io.Bytes;
-            if (exists2) {
-                bytes = tool.File.getBytes(f);
-            } else {
-                bytes = null;
-            }
-            var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
-            if (bytes == null) {
-                h = null;
-            } else {
-                h = tool.Save.readHeader(bytes);
-            }
-            var var19: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; } = { index: i, exists: bytes != null, usable: tool.Save.canUseSave(bytes, h), header: h, lastChange: null, versionNumber: null, dlcMask: null, user: null, loadError: false };
-            slots.push(var19);
-            try {
-                if (h == null) {
-                    continue;
-                }
-                var data: haxe.io.Bytes = haxe.zip.Uncompress.run(bytes.sub(h.hsize, bytes.length - h.hsize), null);
-                if (h.flags & 8 != 0) {
-                    chunkPos = tool.Save.getPosition(data, h, tool.SaveContent.S_Date);
-                    timestamp = data.getDouble(chunkPos);
-                    var19.lastChange = Date.fromTime(timestamp * 1000.0);
-                }
-                if (h.flags & 128 != 0) {
-                    chunkPos = tool.Save.getPosition(data, h, tool.SaveContent.S_VersionNumber);
-                    var19.versionNumber = data.getFloat(chunkPos);
-                }
-                if (var19.versionNumber == null) {
-                    var19.versionNumber = tool.Save.guessVersionNumber(h);
-                }
-                if (h.flags & 256 != 0) {
-                    chunkPos = tool.Save.getPosition(data, h, tool.SaveContent.S_DLCMask);
-                    var19.dlcMask = data.getInt32(chunkPos);
-                }
-                if (includeUser && h.flags & 1 != 0 && tool.Save.shouldLoadUser(h)) {
-                    s = new hxbit.Serializer();
-                    s.refs = new haxe.ds.IntMap<Dynamic>();
-                    s.beginLoad(data, tool.Save.getPosition(data, h, tool.SaveContent.S_User));
-                    var34 = User;
-                    var25 = (User : Dynamic).__clid;
-                    var71 = cast(var25, Int);
-                    var25 = s.getRef(User, var71);
-                    var19.user = var25;
-                    if (var19.user != null) {
-                        var19.user.onReload();
-                    }
-                    s.endLoad();
-                }
-                continue;
-            } catch (var25:Dynamic) {
-                slots[i].loadError = true;
+    var slots: Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> = [];
+    var startIndex: Int = 0;
+    for (i in startIndex...tool.Save.NUM_SLOTS) {
+        var f: String = tool.Save.fileName(i < 0 ? null : i);
+        var exists: Bool = tool.File.exists(f);
+        var bytes: haxe.io.Bytes = exists ? tool.File.getBytes(f) : null;
+        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = bytes == null ? null : tool.Save.readHeader(bytes);
+        var newSlot: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; } = {
+            index: i,
+            exists: bytes != null,
+            usable: tool.Save.canUseSave(bytes, h),
+            header: h,
+            lastChange: null,
+            versionNumber: null,
+            dlcMask: null,
+            user: null,
+            loadError: false
+        };
+        slots.push(newSlot);
+        try {
+            if (h == null) {
                 continue;
             }
+            var data: haxe.io.Bytes = haxe.zip.Uncompress.run(bytes.sub(h.hsize, bytes.length - h.hsize), null);
+            if (h.flags & 8 != 0) {
+                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_Date);
+                var timestamp: Float = data.getDouble(chunkPos);
+                newSlot.lastChange = Date.fromTime(timestamp * 1000.0);
+            }
+            if (h.flags & 128 != 0) {
+                var chunkPos2: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_VersionNumber);
+                newSlot.versionNumber = data.getFloat(chunkPos2);
+            }
+            if (newSlot.versionNumber == null) {
+                newSlot.versionNumber = tool.Save.guessVersionNumber(h);
+            }
+            if (h.flags & 256 != 0) {
+                var chunkPos3: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_DLCMask);
+                newSlot.dlcMask = data.getInt32(chunkPos3);
+            }
+            if (includeUser && h.flags & 1 != 0 && tool.Save.shouldLoadUser(h)) {
+                var s: hxbit.Serializer = new hxbit.Serializer();
+                s.refs = new haxe.ds.IntMap<Dynamic>();
+                s.beginLoad(data, tool.Save.getPosition(data, h, tool.SaveContent.S_User));
+                newSlot.user = cast(s.getRef(User, cast((User : Dynamic).__clid, Int)));
+                if (newSlot.user != null) {
+                    newSlot.user.onReload();
+                }
+                s.endLoad();
+            }
+        } catch (e:Dynamic) {
+            slots[i].loadError = true;
         }
-        return slots;
     }
+    return slots;
+}
 
     public static function delete(slot: Null<Int>): Void {
         tool.File.delete(tool.Save.fileName(slot));

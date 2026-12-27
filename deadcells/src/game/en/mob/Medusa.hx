@@ -164,70 +164,28 @@ class Medusa extends en.mob.Boss {
         var leftToRightPossibleAnims: Array<String> = ["Idle", "Walk", "WalkToIdle", "IdleToWalk"];
         var canPlayLeftToRight: Bool = false;
         for (anim in leftToRightPossibleAnims) {
-            if (this.spr != null && this.spr.get_anim() != null) {
-                var var14: AnimInstance;
-                var14 = this.spr.get_anim().stack[0];
-                if (var14 != null) {
-                    var var56: AnimInstance;
-                    var56 = this.spr.get_anim().stack[0];
-                    if (var56.group != null) {
-                        var var64: AnimInstance;
-                        var64 = this.spr.get_anim().stack[0];
-                        if (var64.group == anim) {
-                            canPlayLeftToRight = true;
-                            break;
-                        }
-                    }
-                }
+            if (this.spr != null && this.spr.get_anim() != null && this.spr.get_anim().stack[0] != null && this.spr.get_anim().stack[0].group != null && this.spr.get_anim().stack[0].group == anim) {
+                canPlayLeftToRight = true;
+                break;
             }
         }
         var var30: Bool;
         if (this._level != null) {
-            var var18: LevelMap = (this._level == null ? null : this._level.map);
-            if (var18 != null) {
-                var var71: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var76: Int;
-                var76 = this.cy + 1;
-                var var100: LevelMap;
-                var var102: Int;
-                var var103: Int;
-                if (var71.hasColl(cx2, var76)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var20: LevelMap = (this._level == null ? null : this._level.map);
-                    var groundYr: Float;
-                    groundYr = var20.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
+            if ((this._level == null ? null : this._level.map) != null) {
+                if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         var30 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var100 = null;
-                            } else {
-                                var100 = this._level.map;
-                            }
-                            var102 = this.cx;
-                            var103 = this.cy;
-                            var30 = var102 >= 0 && var102 < var100.wid && var103 >= 0 && var103 < var100.hei && var100.collisions[var102 + var103 * var100.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var100 = null;
-                        } else {
-                            var100 = this._level.map;
-                        }
-                        var102 = this.cx;
-                        var103 = this.cy;
-                        var30 = var102 >= 0 && var102 < var100.wid && var103 >= 0 && var103 < var100.hei && var100.collisions[var102 + var103 * var100.wid] & 512 != 0;
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var71: LevelMap = (this._level == null ? null : this._level.map);
+                        var30 = this.cx >= 0 && this.cx < var71.wid && this.cy >= 0 && this.cy < var71.hei && var71.collisions[this.cx + this.cy * var71.wid] & 512 != 0;
                     } else {
                         var30 = false;
                     }
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var71b: LevelMap = (this._level == null ? null : this._level.map);
+                    var30 = this.cx >= 0 && this.cx < var71b.wid && this.cy >= 0 && this.cy < var71b.hei && var71b.collisions[this.cx + this.cy * var71b.wid] & 512 != 0;
+                } else {
+                    var30 = false;
                 }
             } else {
                 var30 = false;

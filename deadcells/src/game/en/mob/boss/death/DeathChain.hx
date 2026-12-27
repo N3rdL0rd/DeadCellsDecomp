@@ -15,7 +15,7 @@ class DeathCustomChain extends tool.Chain {
         var __dcNp: Null<h2d.Object<Dynamic>> = null;
         var __dcNs: Null<Bool> = null;
         super(Assets.gameElements, "RottingCorps", false, null, 1);
-        var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps");
+        var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps", 0);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -37,11 +37,13 @@ class DeathCustomChain extends tool.Chain {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var26 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            var pivot3: SpritePivot = hSprite.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var26.x = -Std.int(hSprite.pivot.coordX + realX2);
                 var26.y = -Std.int(hSprite.pivot.coordY + realY2);
             } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
+                var pivot4: SpritePivot = hSprite.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var26.x = -Std.int(realWid2 * hSprite.pivot.centerFactorX + realX2);
                     var26.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY2);
                 }
@@ -50,11 +52,13 @@ class DeathCustomChain extends tool.Chain {
             var rawTileWidth: Float = hSprite.rawTile.width;
             var rawTileHeight: Float = hSprite.rawTile.height;
             var26 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            var pivot5: SpritePivot = hSprite.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var26.x = -Std.int(hSprite.pivot.coordX);
                 var26.y = -Std.int(hSprite.pivot.coordY);
             } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
+                var pivot6: SpritePivot = hSprite.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var26.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
                     var26.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                 }

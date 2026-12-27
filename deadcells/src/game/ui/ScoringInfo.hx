@@ -264,35 +264,17 @@ class ScoringInfo extends Process {
 
     public function fxCombo(): Void {
         var t: Float = 0.3;
-        var tw2: Tweenie = this.tw;
-        var var5: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleX;
-        var var6: (Void -> Float) = (var5 == null ? null : () -> cast(var5(), Float));
-        var var7: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.scaleX; }, function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.posChanged = true;
         arg0FxNovaCombo.scaleX = cast(_setV, Float);
-    };
-        var var8: ((Float) -> Void);
-        var8 = var7;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
-        var tw3: Tweenie = this.tw;
-        var var45: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleY;
-        var var46: (Void -> Float) = (var45 == null ? null : () -> cast(var45(), Float));
-        var var47: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+    }, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.scaleY; }, function(_setV: Dynamic) {
         var arg0FxNovaCombo: HSprite = this.fxNovaCombo;
         arg0FxNovaCombo.posChanged = true;
         arg0FxNovaCombo.scaleY = cast(_setV, Float);
-    };
-        var var48: ((Float) -> Void);
-        var48 = var47;
-        _tween = Tweenie.inlineL357(tw3, var46, var48, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
-        var tw4: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.fxNovaCombo.alpha; }, function(_setV: Dynamic): Void { this.fxNovaCombo.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
+    }, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaCombo.alpha; }, function(_setV: Dynamic): Void { this.fxNovaCombo.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
         var spr: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.leftPart);
         var var77: Float = 22.0 * this.get_pixelScale();
         var var81: Float = 20.0 * this.get_pixelScale();
@@ -314,34 +296,16 @@ class ScoringInfo extends Process {
         text.x = var97;
         text.posChanged = true;
         text.y = var104;
-        t = 0.3;
-        var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
+        var t2: Float = 0.3;
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
-    }, null, 2.0, t * 1000.0);
-        var tw6: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
+    }, null, 2.0, t2 * 1000.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
-    }, null, 2.0, t * 1000.0);
-        var tw7: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0);
+    }, null, 2.0, t2 * 1000.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t2 * 1000.0);
         _tween.end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);
@@ -356,35 +320,17 @@ class ScoringInfo extends Process {
     public function fxTime(): Void {
         this.previousTime = Std.int(pr.Game.ME.scoring.getTimeLeftS());
         var t: Float = 0.3;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fxNovaTime.scaleX; }, function(_setV: Dynamic) {
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.scaleX; }, function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.posChanged = true;
         arg0FxNovaTime.scaleX = cast(_setV, Float);
     }, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
-        var tw3: Tweenie = this.tw;
-        var var44: (Void -> Dynamic) = () -> this.fxNovaTime.scaleY;
-        var var45: (Void -> Float) = (var44 == null ? null : () -> cast(var44(), Float));
-        var var46: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.scaleY; }, function(_setV: Dynamic) {
         var arg0FxNovaTime: HSprite = this.fxNovaTime;
         arg0FxNovaTime.posChanged = true;
         arg0FxNovaTime.scaleY = cast(_setV, Float);
-    };
-        var var47: ((Float) -> Void);
-        var47 = var46;
-        _tween = Tweenie.inlineL357(tw3, var45, var47, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
-        var tw4: Tweenie = this.tw;
-        var var61: (Void -> Dynamic) = () -> this.fxNovaTime.alpha;
-        var var62: (Void -> Float) = (var61 == null ? null : () -> cast(var61(), Float));
-        var var63: ((Dynamic) -> Void) = (_setV) -> this.fxNovaTime.alpha = cast(_setV, Float);
-        var var64: ((Float) -> Void);
-        var64 = var63;
-        _tween = Tweenie.inlineL357(tw4, var62, var64, 0.75, 0.0, t * 1000.0);
+    }, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxNovaTime.alpha; }, function(_setV: Dynamic): Void { this.fxNovaTime.alpha = cast(_setV, Float); }, 0.75, 0.0, t * 1000.0);
         var spr: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.rightPart);
         var var76: Float = 23.0 * this.get_pixelScale();
         var var80: Float = 37.0 * this.get_pixelScale();
@@ -393,8 +339,7 @@ class ScoringInfo extends Process {
         spr.posChanged = true;
         spr.y = var80;
         var text: h2d.Text = new h2d.Text(Assets.fontOnlyNum16, spr);
-        var dTime2: String = Lang.dTime(pr.Game.ME.scoring.getTimeLeftS());
-        text.set_text(dTime2);
+        text.set_text(Lang.dTime(pr.Game.ME.scoring.getTimeLeftS()));
         var pixelScale: Float = Std.int(this.get_pixelScale());
         text.posChanged = true;
         text.scaleX = pixelScale;
@@ -407,34 +352,15 @@ class ScoringInfo extends Process {
         text.posChanged = true;
         text.y = var105;
         t = 0.3;
-        var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleX; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
     }, null, 2.0, t * 1000.0);
-        var tw6: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.scaleY; }, function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
     }, null, 2.0, t * 1000.0);
-        var tw7: Tweenie = this.tw;
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0);
-        _tween.end(() -> {
+        Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, cast 1, 0.0, t * 1000.0).end(() -> {
         if (spr != null && spr.parent != null) {
             spr.parent.removeChild(spr);
         }
@@ -445,219 +371,7 @@ class ScoringInfo extends Process {
     });
     }
 
-    public override function onResize(): Void {
-        super.onResize();
-        var comboBG2: HSprite = this.comboBG;
-        var pixelScale: Float = this.get_pixelScale();
-        comboBG2.posChanged = true;
-        comboBG2.scaleX = pixelScale;
-        comboBG2.posChanged = true;
-        comboBG2.scaleY = pixelScale;
-        var textComboNum2: h2d.Text = this.textComboNum;
-        var pixelScale2: Float = Std.int(this.get_pixelScale());
-        textComboNum2.posChanged = true;
-        textComboNum2.scaleX = pixelScale2;
-        textComboNum2.posChanged = true;
-        textComboNum2.scaleY = pixelScale2;
-        this.textCombo.onResize();
-        var scoreBG2: HSprite = this.scoreBG;
-        var pixelScale3: Float = this.get_pixelScale();
-        scoreBG2.posChanged = true;
-        scoreBG2.scaleX = pixelScale3;
-        scoreBG2.posChanged = true;
-        scoreBG2.scaleY = pixelScale3;
-        var textScore2: h2d.Text = this.textScore;
-        var pixelScale4: Float = Std.int(this.get_pixelScale());
-        textScore2.posChanged = true;
-        textScore2.scaleX = pixelScale4;
-        textScore2.posChanged = true;
-        textScore2.scaleY = pixelScale4;
-        this.textTime.onResize();
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        var var131: Float;
-        if (this.isHidden) {
-            var comboBG3: HSprite = this.comboBG;
-            var var19: h2d.col.IPoint;
-            if (!comboBG3.destroyed && comboBG3.lib != null && comboBG3.groupName != null && comboBG3.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = comboBG3.frameData;
-                comboBG3.rawTile.setPosition(frameData2.x, frameData2.y);
-                comboBG3.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var19 = new h2d.col.IPoint();
-                if (!comboBG3.pivot.isUndefined && !comboBG3.pivot.usingFactor) {
-                    var19.x = -Std.int(comboBG3.pivot.coordX + realX2);
-                    var19.y = -Std.int(comboBG3.pivot.coordY + realY2);
-                } else {
-                    if (!comboBG3.pivot.isUndefined && comboBG3.pivot.usingFactor) {
-                        var19.x = -Std.int(realWid2 * comboBG3.pivot.centerFactorX + realX2);
-                        var19.y = -Std.int(realHei2 * comboBG3.pivot.centerFactorY + realY2);
-                    }
-                }
-            } else {
-                var rawTileWidth: Float;
-                rawTileWidth = comboBG3.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = comboBG3.rawTile.height;
-                var19 = new h2d.col.IPoint();
-                if (!comboBG3.pivot.isUndefined && !comboBG3.pivot.usingFactor) {
-                    var19.x = -Std.int(comboBG3.pivot.coordX);
-                    var19.y = -Std.int(comboBG3.pivot.coordY);
-                } else {
-                    if (!comboBG3.pivot.isUndefined && comboBG3.pivot.usingFactor) {
-                        var19.x = -Std.int(rawTileWidth * comboBG3.pivot.centerFactorX);
-                        var19.y = -Std.int(rawTileHeight * comboBG3.pivot.centerFactorY);
-                    }
-                }
-            }
-            comboBG3.rawTile.dx = var19.x;
-            comboBG3.rawTile.dy = var19.y;
-            var131 = -comboBG3.rawTile.width * this.comboBG.scaleX * this.wrapper.scaleX;
-        } else {
-            var131 = 0.0;
-        }
-        var var136: Float = var131 + 4.0 * this.get_pixelScale();
-        var var141: Int = Std.int(this.get_pixelScale() * 4.0);
-        wrapper2.posChanged = true;
-        wrapper2.x = var136;
-        wrapper2.posChanged = true;
-        wrapper2.y = var141;
-        var rightPart2: h2d.Object<Dynamic> = this.rightPart;
-        var comboBG4: HSprite = this.comboBG;
-        var var166: h2d.col.IPoint;
-        if (!comboBG4.destroyed && comboBG4.lib != null && comboBG4.groupName != null && comboBG4.frameData != null) {
-            var frameData3: FrameData = comboBG4.frameData;
-            comboBG4.rawTile.setPosition(frameData3.x, frameData3.y);
-            comboBG4.rawTile.setSize(frameData3.wid, frameData3.hei);
-            var realX3: Float = frameData3.realX;
-            var realY3: Float = frameData3.realY;
-            var realWid3: Float = frameData3.realWid;
-            var realHei3: Float = frameData3.realHei;
-            var166 = new h2d.col.IPoint();
-            if (!comboBG4.pivot.isUndefined && !comboBG4.pivot.usingFactor) {
-                var166.x = -Std.int(comboBG4.pivot.coordX + realX3);
-                var166.y = -Std.int(comboBG4.pivot.coordY + realY3);
-            } else {
-                if (!comboBG4.pivot.isUndefined && comboBG4.pivot.usingFactor) {
-                    var166.x = -Std.int(realWid3 * comboBG4.pivot.centerFactorX + realX3);
-                    var166.y = -Std.int(realHei3 * comboBG4.pivot.centerFactorY + realY3);
-                }
-            }
-        } else {
-            var rawTileWidth2: Float = comboBG4.rawTile.width;
-            var rawTileHeight2: Float = comboBG4.rawTile.height;
-            var166 = new h2d.col.IPoint();
-            if (!comboBG4.pivot.isUndefined && !comboBG4.pivot.usingFactor) {
-                var166.x = -Std.int(comboBG4.pivot.coordX);
-                var166.y = -Std.int(comboBG4.pivot.coordY);
-            } else {
-                if (!comboBG4.pivot.isUndefined && comboBG4.pivot.usingFactor) {
-                    var166.x = -Std.int(rawTileWidth2 * comboBG4.pivot.centerFactorX);
-                    var166.y = -Std.int(rawTileHeight2 * comboBG4.pivot.centerFactorY);
-                }
-            }
-        }
-        comboBG4.rawTile.dx = var166.x;
-        comboBG4.rawTile.dy = var166.y;
-        rightPart2.posChanged = true;
-        rightPart2.x = comboBG4.rawTile.width * this.comboBG.scaleX;
-        rightPart2.posChanged = true;
-        rightPart2.y = 0.0;
-        var fxNovaCombo2: HSprite = this.fxNovaCombo;
-        var leftPartX: Float = this.leftPart.x;
-        var comboBG5: HSprite = this.comboBG;
-        var var265: h2d.col.IPoint;
-        if (!comboBG5.destroyed && comboBG5.lib != null && comboBG5.groupName != null && comboBG5.frameData != null) {
-            var frameData4: FrameData = comboBG5.frameData;
-            comboBG5.rawTile.setPosition(frameData4.x, frameData4.y);
-            comboBG5.rawTile.setSize(frameData4.wid, frameData4.hei);
-            var realX4: Float = frameData4.realX;
-            var realY4: Float = frameData4.realY;
-            var realWid4: Float = frameData4.realWid;
-            var realHei4: Float = frameData4.realHei;
-            var265 = new h2d.col.IPoint();
-            if (!comboBG5.pivot.isUndefined && !comboBG5.pivot.usingFactor) {
-                var265.x = -Std.int(comboBG5.pivot.coordX + realX4);
-                var265.y = -Std.int(comboBG5.pivot.coordY + realY4);
-            } else {
-                if (!comboBG5.pivot.isUndefined && comboBG5.pivot.usingFactor) {
-                    var265.x = -Std.int(realWid4 * comboBG5.pivot.centerFactorX + realX4);
-                    var265.y = -Std.int(realHei4 * comboBG5.pivot.centerFactorY + realY4);
-                }
-            }
-        } else {
-            var rawTileWidth3: Float = comboBG5.rawTile.width;
-            var rawTileHeight3: Float = comboBG5.rawTile.height;
-            var265 = new h2d.col.IPoint();
-            if (!comboBG5.pivot.isUndefined && !comboBG5.pivot.usingFactor) {
-                var265.x = -Std.int(comboBG5.pivot.coordX);
-                var265.y = -Std.int(comboBG5.pivot.coordY);
-            } else {
-                if (!comboBG5.pivot.isUndefined && comboBG5.pivot.usingFactor) {
-                    var265.x = -Std.int(rawTileWidth3 * comboBG5.pivot.centerFactorX);
-                    var265.y = -Std.int(rawTileHeight3 * comboBG5.pivot.centerFactorY);
-                }
-            }
-        }
-        comboBG5.rawTile.dx = var265.x;
-        comboBG5.rawTile.dy = var265.y;
-        var var338: Float = leftPartX + comboBG5.rawTile.width * this.comboBG.scaleX * 0.5;
-        var leftPartY: Float = this.leftPart.y;
-        var comboBG6: HSprite = this.comboBG;
-        var var361: h2d.col.IPoint;
-        if (!comboBG6.destroyed && comboBG6.lib != null && comboBG6.groupName != null && comboBG6.frameData != null) {
-            var frameData5: FrameData = comboBG6.frameData;
-            comboBG6.rawTile.setPosition(frameData5.x, frameData5.y);
-            comboBG6.rawTile.setSize(frameData5.wid, frameData5.hei);
-            var realX5: Float = frameData5.realX;
-            var realY5: Float = frameData5.realY;
-            var realWid5: Float = frameData5.realWid;
-            var realHei5: Float = frameData5.realHei;
-            var361 = new h2d.col.IPoint();
-            if (!comboBG6.pivot.isUndefined && !comboBG6.pivot.usingFactor) {
-                var361.x = -Std.int(comboBG6.pivot.coordX + realX5);
-                var361.y = -Std.int(comboBG6.pivot.coordY + realY5);
-            } else {
-                if (!comboBG6.pivot.isUndefined && comboBG6.pivot.usingFactor) {
-                    var361.x = -Std.int(realWid5 * comboBG6.pivot.centerFactorX + realX5);
-                    var361.y = -Std.int(realHei5 * comboBG6.pivot.centerFactorY + realY5);
-                }
-            }
-        } else {
-            var rawTileWidth4: Float = comboBG6.rawTile.width;
-            var rawTileHeight4: Float = comboBG6.rawTile.height;
-            var361 = new h2d.col.IPoint();
-            if (!comboBG6.pivot.isUndefined && !comboBG6.pivot.usingFactor) {
-                var361.x = -Std.int(comboBG6.pivot.coordX);
-                var361.y = -Std.int(comboBG6.pivot.coordY);
-            } else {
-                if (!comboBG6.pivot.isUndefined && comboBG6.pivot.usingFactor) {
-                    var361.x = -Std.int(rawTileWidth4 * comboBG6.pivot.centerFactorX);
-                    var361.y = -Std.int(rawTileHeight4 * comboBG6.pivot.centerFactorY);
-                }
-            }
-        }
-        comboBG6.rawTile.dx = var361.x;
-        comboBG6.rawTile.dy = var361.y;
-        fxNovaCombo2.posChanged = true;
-        fxNovaCombo2.x = var338;
-        fxNovaCombo2.posChanged = true;
-        fxNovaCombo2.y = leftPartY + comboBG6.rawTile.height * this.comboBG.scaleY * 0.5;
-        var fxNovaTime2: HSprite = this.fxNovaTime;
-        var var443: Float = this.rightPart.x + 23.0 * this.get_pixelScale();
-        var var450: Float = this.rightPart.y + 37.0 * this.get_pixelScale();
-        fxNovaTime2.posChanged = true;
-        fxNovaTime2.x = var443;
-        fxNovaTime2.posChanged = true;
-        fxNovaTime2.y = var450;
-    }
+    public override function onResize(): Void { super.onResize(); var comboBG2: HSprite = this.comboBG; var pixelScale: Float = this.get_pixelScale(); comboBG2.posChanged = true; comboBG2.scaleX = pixelScale; comboBG2.posChanged = true; comboBG2.scaleY = pixelScale; var textComboNum2: h2d.Text = this.textComboNum; var pixelScale2: Int = Std.int(this.get_pixelScale()); textComboNum2.posChanged = true; textComboNum2.scaleX = pixelScale2; textComboNum2.posChanged = true; textComboNum2.scaleY = pixelScale2; this.textCombo.onResize(); var scoreBG2: HSprite = this.scoreBG; var pixelScale3: Float = this.get_pixelScale(); scoreBG2.posChanged = true; scoreBG2.scaleX = pixelScale3; scoreBG2.posChanged = true; scoreBG2.scaleY = pixelScale3; var textScore2: h2d.Text = this.textScore; var pixelScale4: Int = Std.int(this.get_pixelScale()); textScore2.posChanged = true; textScore2.scaleX = pixelScale4; textScore2.posChanged = true; textScore2.scaleY = pixelScale4; this.textTime.onResize(); var wrapper2: h2d.Object<Dynamic> = this.wrapper; var var131: Float; if (this.isHidden) { var comboBG3: HSprite = this.comboBG; var var19: h2d.col.IPoint; if (!comboBG3.destroyed && comboBG3.lib != null && comboBG3.groupName != null && comboBG3.frameData != null) { var frameData2: FrameData = comboBG3.frameData; comboBG3.rawTile.setPosition(frameData2.x, frameData2.y); comboBG3.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2: Float = frameData2.realX; var realY2: Float = frameData2.realY; var realWid2: Float = frameData2.realWid; var realHei2: Float = frameData2.realHei; var19 = new h2d.col.IPoint(); if (comboBG3.pivot.isUsingCoord()) { var19.x = -Std.int(comboBG3.pivot.coordX + realX2); var19.y = -Std.int(comboBG3.pivot.coordY + realY2); } else { if (comboBG3.pivot.isUsingFactor()) { var19.x = -Std.int(realWid2 * comboBG3.pivot.centerFactorX + realX2); var19.y = -Std.int(realHei2 * comboBG3.pivot.centerFactorY + realY2); } } } else { var rawTileWidth: Float = comboBG3.rawTile.width; var rawTileHeight: Float = comboBG3.rawTile.height; var19 = new h2d.col.IPoint(); if (comboBG3.pivot.isUsingCoord()) { var19.x = -Std.int(comboBG3.pivot.coordX); var19.y = -Std.int(comboBG3.pivot.coordY); } else { if (comboBG3.pivot.isUsingFactor()) { var19.x = -Std.int(rawTileWidth * comboBG3.pivot.centerFactorX); var19.y = -Std.int(rawTileHeight * comboBG3.pivot.centerFactorY); } } } comboBG3.rawTile.dx = var19.x; comboBG3.rawTile.dy = var19.y; var131 = -comboBG3.rawTile.width * this.comboBG.scaleX * this.wrapper.scaleX; } else { var131 = 0.0; } var var136: Float = var131 + 4.0 * this.get_pixelScale(); var var141: Int = Std.int(this.get_pixelScale() * 4.0); wrapper2.posChanged = true; wrapper2.x = var136; wrapper2.posChanged = true; wrapper2.y = var141; var rightPart2: h2d.Object<Dynamic> = this.rightPart; var comboBG4: HSprite = this.comboBG; var var166: h2d.col.IPoint; if (!comboBG4.destroyed && comboBG4.lib != null && comboBG4.groupName != null && comboBG4.frameData != null) { var frameData3: FrameData = comboBG4.frameData; comboBG4.rawTile.setPosition(frameData3.x, frameData3.y); comboBG4.rawTile.setSize(frameData3.wid, frameData3.hei); var realX3: Float = frameData3.realX; var realY3: Float = frameData3.realY; var realWid3: Float = frameData3.realWid; var realHei3: Float = frameData3.realHei; var166 = new h2d.col.IPoint(); if (comboBG4.pivot.isUsingCoord()) { var166.x = -Std.int(comboBG4.pivot.coordX + realX3); var166.y = -Std.int(comboBG4.pivot.coordY + realY3); } else { if (comboBG4.pivot.isUsingFactor()) { var166.x = -Std.int(realWid3 * comboBG4.pivot.centerFactorX + realX3); var166.y = -Std.int(realHei3 * comboBG4.pivot.centerFactorY + realY3); } } } else { var rawTileWidth2: Float = comboBG4.rawTile.width; var rawTileHeight2: Float = comboBG4.rawTile.height; var166 = new h2d.col.IPoint(); if (comboBG4.pivot.isUsingCoord()) { var166.x = -Std.int(comboBG4.pivot.coordX); var166.y = -Std.int(comboBG4.pivot.coordY); } else { if (comboBG4.pivot.isUsingFactor()) { var166.x = -Std.int(rawTileWidth2 * comboBG4.pivot.centerFactorX); var166.y = -Std.int(rawTileHeight2 * comboBG4.pivot.centerFactorY); } } } comboBG4.rawTile.dx = var166.x; comboBG4.rawTile.dy = var166.y; rightPart2.posChanged = true; rightPart2.x = comboBG4.rawTile.width * this.comboBG.scaleX; rightPart2.posChanged = true; rightPart2.y = 0.0; var fxNovaCombo2: HSprite = this.fxNovaCombo; var leftPartX: Float = this.leftPart.x; var comboBG5: HSprite = this.comboBG; var var265: h2d.col.IPoint; if (!comboBG5.destroyed && comboBG5.lib != null && comboBG5.groupName != null && comboBG5.frameData != null) { var frameData4: FrameData = comboBG5.frameData; comboBG5.rawTile.setPosition(frameData4.x, frameData4.y); comboBG5.rawTile.setSize(frameData4.wid, frameData4.hei); var realX4: Float = frameData4.realX; var realY4: Float = frameData4.realY; var realWid4: Float = frameData4.realWid; var realHei4: Float = frameData4.realHei; var265 = new h2d.col.IPoint(); if (comboBG5.pivot.isUsingCoord()) { var265.x = -Std.int(comboBG5.pivot.coordX + realX4); var265.y = -Std.int(comboBG5.pivot.coordY + realY4); } else { if (comboBG5.pivot.isUsingFactor()) { var265.x = -Std.int(realWid4 * comboBG5.pivot.centerFactorX + realX4); var265.y = -Std.int(realHei4 * comboBG5.pivot.centerFactorY + realY4); } } } else { var rawTileWidth3: Float = comboBG5.rawTile.width; var rawTileHeight3: Float = comboBG5.rawTile.height; var265 = new h2d.col.IPoint(); if (comboBG5.pivot.isUsingCoord()) { var265.x = -Std.int(comboBG5.pivot.coordX); var265.y = -Std.int(comboBG5.pivot.coordY); } else { if (comboBG5.pivot.isUsingFactor()) { var265.x = -Std.int(rawTileWidth3 * comboBG5.pivot.centerFactorX); var265.y = -Std.int(rawTileHeight3 * comboBG5.pivot.centerFactorY); } } } comboBG5.rawTile.dx = var265.x; comboBG5.rawTile.dy = var265.y; var var338: Float = leftPartX + comboBG5.rawTile.width * this.comboBG.scaleX * 0.5; var leftPartY: Float = this.leftPart.y; var comboBG6: HSprite = this.comboBG; var var361: h2d.col.IPoint; if (!comboBG6.destroyed && comboBG6.lib != null && comboBG6.groupName != null && comboBG6.frameData != null) { var frameData5: FrameData = comboBG6.frameData; comboBG6.rawTile.setPosition(frameData5.x, frameData5.y); comboBG6.rawTile.setSize(frameData5.wid, frameData5.hei); var realX5: Float = frameData5.realX; var realY5: Float = frameData5.realY; var realWid5: Float = frameData5.realWid; var realHei5: Float = frameData5.realHei; var361 = new h2d.col.IPoint(); if (comboBG6.pivot.isUsingCoord()) { var361.x = -Std.int(comboBG6.pivot.coordX + realX5); var361.y = -Std.int(comboBG6.pivot.coordY + realY5); } else { if (comboBG6.pivot.isUsingFactor()) { var361.x = -Std.int(realWid5 * comboBG6.pivot.centerFactorX + realX5); var361.y = -Std.int(realHei5 * comboBG6.pivot.centerFactorY + realY5); } } } else { var rawTileWidth4: Float = comboBG6.rawTile.width; var rawTileHeight4: Float = comboBG6.rawTile.height; var361 = new h2d.col.IPoint(); if (comboBG6.pivot.isUsingCoord()) { var361.x = -Std.int(comboBG6.pivot.coordX); var361.y = -Std.int(comboBG6.pivot.coordY); } else { if (comboBG6.pivot.isUsingFactor()) { var361.x = -Std.int(rawTileWidth4 * comboBG6.pivot.centerFactorX); var361.y = -Std.int(rawTileHeight4 * comboBG6.pivot.centerFactorY); } } } comboBG6.rawTile.dx = var361.x; comboBG6.rawTile.dy = var361.y; fxNovaCombo2.posChanged = true; fxNovaCombo2.x = var338; fxNovaCombo2.posChanged = true; fxNovaCombo2.y = leftPartY + comboBG6.rawTile.height * this.comboBG.scaleY * 0.5; var fxNovaTime2: HSprite = this.fxNovaTime; var var443: Float = this.rightPart.x + 23.0 * this.get_pixelScale(); var var450: Float = this.rightPart.y + 37.0 * this.get_pixelScale(); fxNovaTime2.posChanged = true; fxNovaTime2.x = var443; fxNovaTime2.posChanged = true; fxNovaTime2.y = var450; }
 
     public override function update(): Void {
         super.update();

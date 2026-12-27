@@ -66,6 +66,7 @@ class Crypt extends level.LevelStruct {
     }
 
     public function addRoomsForCrypt(type: String, templateId: String, group: Null<Int>, num: Int, start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): Array<RoomNode> {
+        var self: level.struct.Crypt = this;
         if (num <= 0) {
             return ([] : Array<RoomNode>);
         }
@@ -73,7 +74,7 @@ class Crypt extends level.LevelStruct {
         var targets: Array<RoomNode> = super.listBetween(start, ends, minSpawnDist);
         var var18: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var21 in targets) {
-            if (var21 != super.getId("midDoor")) {
+            if (var21 != self.getId("midDoor")) {
                 var18.push(var21);
             }
         }

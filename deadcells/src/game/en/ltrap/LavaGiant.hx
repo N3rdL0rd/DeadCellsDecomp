@@ -143,11 +143,11 @@ class LavaGiant extends en.LevelTrap {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            if (spr3.pivot.isUsingCoord()) {
                 var17.x = -Std.int(spr3.pivot.coordX + realX2);
                 var17.y = -Std.int(spr3.pivot.coordY + realY2);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                if (spr3.pivot.isUsingFactor()) {
                     var17.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
                     var17.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
                 }
@@ -156,11 +156,11 @@ class LavaGiant extends en.LevelTrap {
             var rawTileWidth: Float = spr3.rawTile.width;
             var rawTileHeight: Float = spr3.rawTile.height;
             var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            if (spr3.pivot.isUsingCoord()) {
                 var17.x = -Std.int(spr3.pivot.coordX);
                 var17.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                if (spr3.pivot.isUsingFactor()) {
                     var17.x = -Std.int(rawTileWidth * spr3.pivot.centerFactorX);
                     var17.y = -Std.int(rawTileHeight * spr3.pivot.centerFactorY);
                 }
@@ -171,9 +171,8 @@ class LavaGiant extends en.LevelTrap {
         spr2.posChanged = true;
         spr2.scaleX = var37 / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
-        var var118: Float = this.chei + this.overflowTarget * this.overflowCoeff;
+        var var118: Float = (this.chei + this.overflowTarget * this.overflowCoeff) * 24.0;
         var spr5: HSprite = this.spr;
-        var var141: h2d.col.IPoint;
         if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
             var frameData3: FrameData = spr5.frameData;
             spr5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -182,34 +181,34 @@ class LavaGiant extends en.LevelTrap {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var141 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
-                var141.x = -Std.int(spr5.pivot.coordX + realX3);
-                var141.y = -Std.int(spr5.pivot.coordY + realY3);
+            var17 = new h2d.col.IPoint();
+            if (spr5.pivot.isUsingCoord()) {
+                var17.x = -Std.int(spr5.pivot.coordX + realX3);
+                var17.y = -Std.int(spr5.pivot.coordY + realY3);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
-                    var141.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
-                    var141.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
+                if (spr5.pivot.isUsingFactor()) {
+                    var17.x = -Std.int(realWid3 * spr5.pivot.centerFactorX + realX3);
+                    var17.y = -Std.int(realHei3 * spr5.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = spr5.rawTile.width;
             var rawTileHeight2: Float = spr5.rawTile.height;
-            var141 = new h2d.col.IPoint();
-            if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
-                var141.x = -Std.int(spr5.pivot.coordX);
-                var141.y = -Std.int(spr5.pivot.coordY);
+            var17 = new h2d.col.IPoint();
+            if (spr5.pivot.isUsingCoord()) {
+                var17.x = -Std.int(spr5.pivot.coordX);
+                var17.y = -Std.int(spr5.pivot.coordY);
             } else {
-                if (!spr5.pivot.isUndefined && spr5.pivot.usingFactor) {
-                    var141.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
-                    var141.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
+                if (spr5.pivot.isUsingFactor()) {
+                    var17.x = -Std.int(rawTileWidth2 * spr5.pivot.centerFactorX);
+                    var17.y = -Std.int(rawTileHeight2 * spr5.pivot.centerFactorY);
                 }
             }
         }
-        spr5.rawTile.dx = var141.x;
-        spr5.rawTile.dy = var141.y;
+        spr5.rawTile.dx = var17.x;
+        spr5.rawTile.dy = var17.y;
         spr4.posChanged = true;
-        spr4.scaleY = var118 * 24.0 / spr5.rawTile.height;
+        spr4.scaleY = var118 / spr5.rawTile.height;
         var spr6: HSprite = this.spr;
         spr6.posChanged = true;
         spr6.x = this.cx * 24;
@@ -217,15 +216,12 @@ class LavaGiant extends en.LevelTrap {
         spr6.y = (this.cy - this.overflowTarget * this.overflowCoeff) * 24.0;
         var surface2: HSprite = this.surface;
         surface2.posChanged = true;
-        var var231: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        surface2.x = var231;
+        surface2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         surface2.posChanged = true;
-        var var240: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        surface2.y = var240;
+        surface2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var surface3: HSprite = this.surface;
         var var249: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
-        var var270: h2d.col.IPoint;
         if (!surface4.destroyed && surface4.lib != null && surface4.groupName != null && surface4.frameData != null) {
             var frameData4: FrameData = surface4.frameData;
             surface4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -234,39 +230,37 @@ class LavaGiant extends en.LevelTrap {
             var realY4: Float = frameData4.realY;
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
-            var270 = new h2d.col.IPoint();
-            if (!surface4.pivot.isUndefined && !surface4.pivot.usingFactor) {
-                var270.x = -Std.int(surface4.pivot.coordX + realX4);
-                var270.y = -Std.int(surface4.pivot.coordY + realY4);
+            var17 = new h2d.col.IPoint();
+            if (surface4.pivot.isUsingCoord()) {
+                var17.x = -Std.int(surface4.pivot.coordX + realX4);
+                var17.y = -Std.int(surface4.pivot.coordY + realY4);
             } else {
-                if (!surface4.pivot.isUndefined && surface4.pivot.usingFactor) {
-                    var270.x = -Std.int(realWid4 * surface4.pivot.centerFactorX + realX4);
-                    var270.y = -Std.int(realHei4 * surface4.pivot.centerFactorY + realY4);
+                if (surface4.pivot.isUsingFactor()) {
+                    var17.x = -Std.int(realWid4 * surface4.pivot.centerFactorX + realX4);
+                    var17.y = -Std.int(realHei4 * surface4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
             var rawTileWidth3: Float = surface4.rawTile.width;
             var rawTileHeight3: Float = surface4.rawTile.height;
-            var270 = new h2d.col.IPoint();
-            if (!surface4.pivot.isUndefined && !surface4.pivot.usingFactor) {
-                var270.x = -Std.int(surface4.pivot.coordX);
-                var270.y = -Std.int(surface4.pivot.coordY);
+            var17 = new h2d.col.IPoint();
+            if (surface4.pivot.isUsingCoord()) {
+                var17.x = -Std.int(surface4.pivot.coordX);
+                var17.y = -Std.int(surface4.pivot.coordY);
             } else {
-                if (!surface4.pivot.isUndefined && surface4.pivot.usingFactor) {
-                    var270.x = -Std.int(rawTileWidth3 * surface4.pivot.centerFactorX);
-                    var270.y = -Std.int(rawTileHeight3 * surface4.pivot.centerFactorY);
+                if (surface4.pivot.isUsingFactor()) {
+                    var17.x = -Std.int(rawTileWidth3 * surface4.pivot.centerFactorX);
+                    var17.y = -Std.int(rawTileHeight3 * surface4.pivot.centerFactorY);
                 }
             }
         }
-        surface4.rawTile.dx = var270.x;
-        surface4.rawTile.dy = var270.y;
+        surface4.rawTile.dx = var17.x;
+        surface4.rawTile.dy = var17.y;
         surface3.posChanged = true;
         surface3.scaleX = var249 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
-            var var370: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var var378: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            fx2.lavaGiant(var370, var378, this.cwid * 24, this.chei * 24);
+            fx2.lavaGiant((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.cwid * 24, this.chei * 24);
         }
     }
 

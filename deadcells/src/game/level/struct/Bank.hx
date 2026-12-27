@@ -336,7 +336,8 @@ class Bank extends level.LevelStruct {
     public override function addTeleports(): Void {
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
-            if (!var10.isInZBranch() && var10.parent != null && var10.parent != super.getId("start") && var10.parent != super.getId("hub") && var10.parent != super.getId("end") && !var10.hasParent(this.miStart, null)) {
+            var temp: level.struct.Bank = this;
+            if (!var10.isInZBranch() && var10.parent != null && var10.parent != temp.getId("start") && var10.parent != temp.getId("hub") && var10.parent != temp.getId("end") && !var10.hasParent(temp.miStart, null)) {
                 var3.push(var10);
             }
         }

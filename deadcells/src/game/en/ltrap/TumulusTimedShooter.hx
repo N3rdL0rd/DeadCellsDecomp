@@ -75,51 +75,51 @@ class TumulusTimedShooter extends en.LevelTrap {
         fx2.warningTumulusTrap(this, (cast 1) * 24.0, (cast 10) * 24.0, var10, r, 16755097);
     };
         this.shoot.dynOnExecute = function(_arg: Float) {
-        var var44: Float;
-        var var47: Float;
-        var var12: Float;
-        var var57: Float;
-        var var69: Float;
-        var var82: Float;
-        var var85: Float;
-        var var101: Float;
-        var var109: Float;
+        var var76: Float;
         var var2: Array<Float> = [15.0];
+        var rand: libs.Rand = null;
         if (var2.length == 1) {
             if (Cdb.NO_RANDOM) {
-                var44 = var2[0];
+                var76 = var2[0];
             } else {
-                var47 = var2[0];
-                if (null == null) {
-                    var12 = 0.9 + Math.random() * 0.20000000000000007;
+                var var79: Float;
+                var79 = var2[0];
+                var var85: Float;
+                if (rand == null) {
+                    var85 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
-                    var57 = (null.seed * 16807.0) % 2147483647.0;
-                    null.seed = var57;
-                    var12 = 0.9 + ((Std.int(var57) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                    var var90: Float;
+                    var90 = (rand.seed * 16807.0) % 2147483647.0;
+                    rand.seed = var90;
+                    var85 = 0.9 + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
-                var69 = var47 * var12;
-                if (Type.typeof(var2[0]) == Type.ValueType.TInt) {
-                    var82 = Std.int((var69 > 0.0 ? var69 + 0.5 : (var69 < 0.0 ? var69 - 0.5 : 0.0)));
-                } else {
-                    var82 = var69;
-                }
-                var44 = var82;
+                var var102: Float;
+                var102 = var79 * var85;
+                var var116: Float = (Type.typeof(var2[0]) == Type.ValueType.TInt ? Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) : var102);
+                var76 = var116;
             }
         } else {
-            if (null == null) {
-                var85 = var2[0];
-                var44 = var85 + Math.random() * (var2[1] - var85);
+            if (rand == null) {
+                var var119: Float;
+                var119 = var2[0];
+                var var120: Float;
+                var120 = var2[1];
+                var76 = var119 + Math.random() * (var120 - var119);
             } else {
-                var101 = var2[0];
-                var109 = (null.seed * 16807.0) % 2147483647.0;
-                null.seed = var109;
-                var44 = var101 + ((Std.int(var109) & 1073741823) : Int) % 10007 / 10007.0 * (var2[1] - var101);
+                var var135: Float;
+                var135 = var2[0];
+                var var143: Float;
+                var143 = (rand.seed * 16807.0) % 2147483647.0;
+                rand.seed = var143;
+                var76 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var2[1] - var135);
             }
         }
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var44, null);
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var76, null);
         atk.addTag(19);
         (new en.bu.Saw(this, atk, this.ang, 0.5)).init();
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_shot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+        var audioRecv: level.LevelAudio = this._level.lAudio;
+        var loader: hxd.res.Loader = hxd.Res.get_loader();
+        audioRecv.playEventAt((cast loader.loadCache("sfx/env/trap_shot.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     };
     }
 

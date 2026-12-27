@@ -55,28 +55,28 @@ class Boss extends en.Mob {
     }
 
     public function getBossRoom(): Room {
-        var room: Room = null;
+        var room: Room;
         for (room_it in this._level.map.rooms) {
             room = room_it;
             if (room.rType == "Boss") {
                 return room;
             }
         }
-        var var7: Room;
         if (this._level == null) {
-            var7 = null;
+            room = null;
         } else {
             var var15: LevelMap = (this._level == null ? null : this._level.map);
-            var7 = var15.getRoomAt(this.cx, this.cy);
+            room = var15.getRoomAt(this.cx, this.cy);
         }
-        if (var7 != null) {
+        if (room != null) {
             if (this._level == null) {
                 return null;
             }
             var var21: LevelMap = (this._level == null ? null : this._level.map);
             return var21.getRoomAt(this.cx, this.cy);
         }
-        for (room in this._level.map.rooms) {
+        for (room_it2 in this._level.map.rooms) {
+            room = room_it2;
             if (room.rType == "Combat") {
                 return room;
             }

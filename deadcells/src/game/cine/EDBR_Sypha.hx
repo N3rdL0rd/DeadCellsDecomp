@@ -30,7 +30,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
     }, 0, null);
-            this.cm.__add(() -> {
+            this.cm.__add(function(): Void {
         var var1: Room;
         var var4: LevelMap;
         if (boss._level == null) {
@@ -44,18 +44,14 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
             var1 = var4.getRoomAt(boss.cx, boss.cy);
         }
         this.heroWalkUntil(h, (var1.x + middleM.cx + 5) * 24, -1, 2.0, null);
-        return;
     }, 0, null);
             this.cm.__add(function(): Void {
 
     
         }, 1000, null);
             this.cm.__add(function(): Void {
-
-        var var43: CdInst;
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var cd2: Cooldown = curLevelViewport.cd;
-        cd2._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
+        var viewport: Viewport = pr.Game.ME.curLevel.viewport;
+        viewport.cd._setCd(226492416, 3.0 * viewport.cd.baseFps, false, null);
     
         }, 0, null);
             this.cm.__add(function(): Void {
@@ -135,10 +131,11 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function() {
-        if (boss.onDirChange != null && boss.dir != 1) {
-            boss.onDirChange(1);
+        var dir:Int = 1;
+        if (boss.onDirChange != null && boss.dir != dir) {
+            boss.onDirChange(dir);
         }
-        boss.dir = 1;
+        boss.dir = dir;
     }, 0, null);
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);
@@ -186,14 +183,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
     
         }, 700, null);
             this.cm.__add(function(): Void {
-
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
     
         }, 0, null);
             this.cm.__add(function(): Void {

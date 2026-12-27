@@ -31,10 +31,10 @@ class ExitToDookuTrigger extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.sprites = ([] : Array<HSprite>);
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs: Null<Bool> = null;
         var var7: Null<Float> = 1.0;
         var var8: Null<Float> = 1.0;
         if (var8 == null) {
@@ -43,7 +43,7 @@ class ExitToDookuTrigger extends en.Interactive {
         if (var7 == null) {
             var7 = 0.0;
         }
-        var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight");
+        var exitLight: HSprite = new HSprite(this._level.slib, "transitionLight", 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(exitLight);
         }
@@ -57,23 +57,25 @@ class ExitToDookuTrigger extends en.Interactive {
         }
         var var65: Null<Float> = 0.0;
         var var22: Null<Float> = 1.0;
+        var __dcNp2: Null<h2d.Object<Dynamic>> = null;
+        var __dcNs2: Null<Bool> = null;
         if (var22 == null) {
             var22 = 0.0;
         }
         if (var65 == null) {
             var65 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight");
-        if (__dcNp != null) {
-            __dcNp.addChild(hSprite);
+        var hSprite: HSprite = new HSprite(this._level.slib, "transitionColumnsRight", 0, null);
+        if (__dcNp2 != null) {
+            __dcNp2.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var65, Float);
         pivot2.centerFactorY = cast(var22, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
+        if (__dcNs2 != null) {
+            hSprite.smooth = __dcNs2;
         }
         var rightColumns: HSprite = hSprite;
         this._level.scroller.addChildAt(exitLight, Const.DP_ROOM_BACK_DECO);
@@ -100,11 +102,11 @@ class ExitToDookuTrigger extends en.Interactive {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var44 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            if (hSprite.pivot.isUsingCoord()) {
                 var44.x = -Std.int(hSprite.pivot.coordX + realX2);
                 var44.y = -Std.int(hSprite.pivot.coordY + realY2);
             } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
+                if (hSprite.pivot.isUsingFactor()) {
                     var44.x = -Std.int(realWid2 * hSprite.pivot.centerFactorX + realX2);
                     var44.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY2);
                 }
@@ -113,11 +115,11 @@ class ExitToDookuTrigger extends en.Interactive {
             var rawTileWidth: Float = hSprite.rawTile.width;
             var rawTileHeight: Float = hSprite.rawTile.height;
             var44 = new h2d.col.IPoint();
-            if (!hSprite.pivot.isUndefined && !hSprite.pivot.usingFactor) {
+            if (hSprite.pivot.isUsingCoord()) {
                 var44.x = -Std.int(hSprite.pivot.coordX);
                 var44.y = -Std.int(hSprite.pivot.coordY);
             } else {
-                if (!hSprite.pivot.isUndefined && hSprite.pivot.usingFactor) {
+                if (hSprite.pivot.isUsingFactor()) {
                     var44.x = -Std.int(rawTileWidth * hSprite.pivot.centerFactorX);
                     var44.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                 }
@@ -132,44 +134,48 @@ class ExitToDookuTrigger extends en.Interactive {
             if (i % 2 == 0) {
                 var var177: Null<Float> = 0.0;
                 var var51: Null<Float> = 1.0;
+                var __dcNp3: Null<h2d.Object<Dynamic>> = null;
+                var __dcNs3: Null<Bool> = null;
                 if (var51 == null) {
                     var51 = 0.0;
                 }
                 if (var177 == null) {
                     var177 = 0.0;
                 }
-                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft");
-                if (__dcNp != null) {
-                    __dcNp.addChild(leftColumns);
+                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeft", 0, null);
+                if (__dcNp3 != null) {
+                    __dcNp3.addChild(leftColumns);
                 }
                 var leftColumnsPivot: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot.centerFactorX = cast(var177, Float);
                 leftColumnsPivot.centerFactorY = cast(var51, Float);
                 leftColumnsPivot.usingFactor = true;
                 leftColumnsPivot.isUndefined = false;
-                if (__dcNs != null) {
-                    leftColumns.smooth = __dcNs;
+                if (__dcNs3 != null) {
+                    leftColumns.smooth = __dcNs3;
                 }
             } else {
                 var var193: Null<Float> = 0.0;
                 var var195: Null<Float> = 1.0;
+                var __dcNp4: Null<h2d.Object<Dynamic>> = null;
+                var __dcNs4: Null<Bool> = null;
                 if (var195 == null) {
                     var195 = 0.0;
                 }
                 if (var193 == null) {
                     var193 = 0.0;
                 }
-                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis");
-                if (__dcNp != null) {
-                    __dcNp.addChild(leftColumns);
+                leftColumns = new HSprite(this._level.slib, "transitionColumnsLeftBis", 0, null);
+                if (__dcNp4 != null) {
+                    __dcNp4.addChild(leftColumns);
                 }
                 var leftColumnsPivot2: SpritePivot = leftColumns.pivot;
                 leftColumnsPivot2.centerFactorX = cast(var193, Float);
                 leftColumnsPivot2.centerFactorY = cast(var195, Float);
                 leftColumnsPivot2.usingFactor = true;
                 leftColumnsPivot2.isUndefined = false;
-                if (__dcNs != null) {
-                    leftColumns.smooth = __dcNs;
+                if (__dcNs4 != null) {
+                    leftColumns.smooth = __dcNs4;
                 }
             }
             leftColumns.posChanged = true;
@@ -188,11 +194,11 @@ class ExitToDookuTrigger extends en.Interactive {
                 var realWid3: Float = leftColumnsFrameData.realWid;
                 var realHei3: Float = leftColumnsFrameData.realHei;
                 var237 = new h2d.col.IPoint();
-                if (!leftColumns.pivot.isUndefined && !leftColumns.pivot.usingFactor) {
+                if (leftColumns.pivot.isUsingCoord()) {
                     var237.x = -Std.int(leftColumns.pivot.coordX + realX3);
                     var237.y = -Std.int(leftColumns.pivot.coordY + realY3);
                 } else {
-                    if (!leftColumns.pivot.isUndefined && leftColumns.pivot.usingFactor) {
+                    if (leftColumns.pivot.isUsingFactor()) {
                         var237.x = -Std.int(realWid3 * leftColumns.pivot.centerFactorX + realX3);
                         var237.y = -Std.int(realHei3 * leftColumns.pivot.centerFactorY + realY3);
                     }
@@ -201,11 +207,11 @@ class ExitToDookuTrigger extends en.Interactive {
                 var rawTileWidth2: Float = leftColumns.rawTile.width;
                 var rawTileHeight2: Float = leftColumns.rawTile.height;
                 var237 = new h2d.col.IPoint();
-                if (!leftColumns.pivot.isUndefined && !leftColumns.pivot.usingFactor) {
+                if (leftColumns.pivot.isUsingCoord()) {
                     var237.x = -Std.int(leftColumns.pivot.coordX);
                     var237.y = -Std.int(leftColumns.pivot.coordY);
                 } else {
-                    if (!leftColumns.pivot.isUndefined && leftColumns.pivot.usingFactor) {
+                    if (leftColumns.pivot.isUsingFactor()) {
                         var237.x = -Std.int(rawTileWidth2 * leftColumns.pivot.centerFactorX);
                         var237.y = -Std.int(rawTileHeight2 * leftColumns.pivot.centerFactorY);
                     }

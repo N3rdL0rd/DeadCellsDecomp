@@ -43,8 +43,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         if (this.tpId == null) {
             return;
         }
-        var tpId2: String = this.tpId;
-        switch (tpId2) {
+        switch (this.tpId) {
             case "BankFloorTP1", "BankFloorTP2":
                 if (!this.get_heroHasCard() && !this.activated) {
                     if (!this.cd.fastCheck.exists(8388608)) {
@@ -53,17 +52,12 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
                     return;
                 }
                 (pr.Level.inlineL41(this._level.entitiesByClass, 44218) : Array<en.inter.elevator.MultiFloorElevator>)[0].callFromLevel(to.pt.cy);
-                this.activated = true;
-                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
-                return;
             case "MI_BankChallenge":
                 new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<en.MIChallengeRoom>)[0].endChallenge(true));
                 return;
-            default:
-                this.activated = true;
-                new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
-                return;
         }
+        this.activated = true;
+        new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
     }
 
     public override function getCLID(): Int {

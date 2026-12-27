@@ -139,41 +139,19 @@ class HeavyAxe extends tool.Cooldown.Weapon {
                 var var113: LevelMap;
                 var var115: Int;
                 var var116: Int;
-                if (cx2 < 0 || cx2 >= var86.wid || var89 < 0 || var89 >= var86.hei || var86.collisions[cx2 + var89 * var86.wid] & 1 != 0) {
-                    var yr2: Float;
-                    yr2 = owner3.yr;
-                    var var22: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var groundYr: Float;
-                    groundYr = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                    if (yr2 >= groundYr && owner3.dy == 0.0) {
-                        var30 = true;
+                if (var86.hasColl(cx2, var89) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                    var30 = true;
+                } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
+                    if (owner3._level == null) {
+                        var113 = null;
                     } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            if (owner3._level == null) {
-                                var113 = null;
-                            } else {
-                                var113 = owner3._level.map;
-                            }
-                            var115 = owner3.cx;
-                            var116 = owner3.cy;
-                            var30 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
+                        var113 = owner3._level.map;
                     }
+                    var115 = owner3.cx;
+                    var116 = owner3.cy;
+                    var30 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
                 } else {
-                    if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                        if (owner3._level == null) {
-                            var113 = null;
-                        } else {
-                            var113 = owner3._level.map;
-                        }
-                        var115 = owner3.cx;
-                        var116 = owner3.cy;
-                        var30 = var115 >= 0 && var115 < var113.wid && var116 >= 0 && var116 < var113.hei && var113.collisions[var115 + var116 * var113.wid] & 512 != 0;
-                    } else {
-                        var30 = false;
-                    }
+                    var30 = false;
                 }
             } else {
                 var30 = false;

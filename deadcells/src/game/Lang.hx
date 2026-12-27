@@ -1248,13 +1248,7 @@ class Lang {
     }
 
     public static function getId(l: String, level_: Int = 0): String {
-        var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = null;
-        var varArr4_1280 = Lang.LANGS;
-        var varI4_1280: Int = 0;
-        while (true) {
-            if (varI4_1280 >= varArr4_1280.length) break;
-            var lg_it = varArr4_1280[varI4_1280++];
-            lg = lg_it;
+        for (lg in Lang.LANGS) {
             if (lg.id == l) {
                 return lg.id;
             }
@@ -1262,9 +1256,7 @@ class Lang {
         if (level_ >= 2) {
             return null;
         }
-        var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = null;
-        for (lg_it in Lang.LANGS) {
-            lg = lg_it;
+        for (lg in Lang.LANGS) {
             for (c in lg.codes) {
                 if (c.toLowerCase() == l.toLowerCase()) {
                     return lg.id;
@@ -1515,7 +1507,7 @@ class Lang {
             q2.close();
             return;
         }
-        var defaults: Array<Dynamic> = Lang.listDefaults();
+        var defaults = Lang.listDefaults();
         var getScore: ((String) -> Int) = function(l: String): Int {
         var d: String;
         var s: Int = -1;
@@ -1537,8 +1529,7 @@ class Lang {
         };
         var best: Item = null;
         var bestScore: Int = -1;
-        var q2ResultsReturned: Int = q2.resultsReturned;
-        for (i in 0...q2ResultsReturned) {
+        for (i in 0...q2.resultsReturned) {
             obj = q2.getResult(i);
             if (obj.result == 9) {
                 continue;
@@ -1619,12 +1610,6 @@ class Lang {
     }
 
     public static function init(): Void {
-        var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; };
-        var arg: String;
-        var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
-        var var44: Int = 0;
-        var datWarnings: Array<String> = null;
-        var w: String = null;
         Lang.sanitize();
         Lang.check();
         if (!Lang.initDone) {
@@ -1634,7 +1619,7 @@ class Lang {
         var mods: Array<Item> = Item.listSubscribed();
         if (mods != null) {
             for (mod in mods) {
-                inf = mod.getInstallInfo();
+                var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; } = mod.getInstallInfo();
                 if (inf == null) {
                     mod.download(true);
                 } else {
@@ -1647,34 +1632,27 @@ class Lang {
         }
         var args: Array<String> = Sys.args();
         while (args.length > 0) {
-            arg = args.shift();
+            var arg: String = args.shift();
             if (arg == "--workshop-test" && args.length > 0) {
                 tool.mod.ModManager.instance.deactivateAllMods(true);
-                var shift2: Dynamic = args.shift();
-                var p: String = shift2;
+                var p: String = args.shift();
                 Sys.println("[Workshop] Try to load mod content at: " + p);
                 try {
-                    dat = tool.WorkshopManager.Mod.parsePath(p);
+                    var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = tool.WorkshopManager.Mod.parsePath(p);
                     if (dat != null && dat.warnings != null) {
-                        var44 = 0;
-                        datWarnings = cast dat.warnings;
-                        while (true) {
-                            if (var44 >= datWarnings.length) {
-                                break;
-                            }
-                            w = datWarnings[var44];
-                            var44++;
+                        var i: Int = 0;
+                        var datWarnings: Array<String> = cast dat.warnings;
+                        while (i < datWarnings.length) {
+                            var w: String = datWarnings[i];
+                            i++;
                             Sys.println("[Workshop] Warning: " + w);
-                            continue;
                         }
                     }
                     if (dat.category == "language") {
                         Lang.readModPath(p, "_debug");
                     }
-                    continue;
-                } catch (shift2:Dynamic) {
-                    Sys.println("[Workshop] Error: " + Std.string(shift2));
-                    continue;
+                } catch (e:Dynamic) {
+                    Sys.println("[Workshop] Error: " + Std.string(e));
                 }
             }
         }

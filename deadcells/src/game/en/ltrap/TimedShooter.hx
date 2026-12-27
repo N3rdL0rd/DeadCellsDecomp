@@ -73,25 +73,25 @@ class TimedShooter extends en.LevelTrap {
         };
         this.shoot.dynOnCharging = function(r): Void { this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, r, 16464900); };
         this.shoot.dynOnExecute = function(_arg: Float) {
-        var b: en.bu.MagicMissile;
-        var d: Float;
-        var var73: Float;
-        this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_multishot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
-        this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, cast 6, null);
-        atk.addTag(19);
-        var n: Int = Std.int(cast 3);
-        for (i in 0...n) {
-            b = new en.bu.MagicMissile(this, atk, this.ang, 0.8, 4789228, true);
-            b.init();
-            d = -6.0 + 12 * i / (n - 1);
-            b.offsetOrigin(Math.cos(this.ang + 1.57) * d, Math.sin(this.ang + 1.57) * d);
-            var73 = i * 0.12;
-            b.bulletDelayF = (var73 <= 0.0 ? 0.0 : 60.0 * var73);
-            b.maxDist = 17280.0;
-            b.hasSound = false;
-        }
-    };
+            var b: en.bu.MagicMissile;
+            var d: Float;
+            var var73: Float;
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_multishot.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.75, null, null);
+            this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), this.ang, 4789228);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 6.0, null);
+            atk.addTag(19);
+            var n: Int = Std.int(cast 3);
+            for (i in 0...n) {
+                b = new en.bu.MagicMissile(this, atk, this.ang, 0.8, 4789228, true);
+                b.init();
+                d = -6.0 + 12 * i / (n - 1);
+                b.offsetOrigin(Math.cos(this.ang + 1.57) * d, Math.sin(this.ang + 1.57) * d);
+                var73 = i * 0.12;
+                b.bulletDelayF = (var73 <= 0.0 ? 0.0 : 60.0 * var73);
+                b.maxDist = 17280.0;
+                b.hasSound = false;
+            }
+        };
     }
 
     public override function dispose(): Void {

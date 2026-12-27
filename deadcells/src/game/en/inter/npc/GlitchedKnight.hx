@@ -95,8 +95,26 @@ class GlitchedKnight extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        if (this.progress <= 0 && !this.cd.fastCheck.exists(878706688)) {
-            var onComplete: (Void -> Void) = function() {
+        if (this.progress > 0 || this.cd.fastCheck.exists(878706688)) {
+            var sentence: String = this.getSentence();
+            if (this.life > 0 && !this.destroyed) {
+                super.say(sentence, null, null, null);
+                if (this.lastSay != null) {
+                    var cd3: tool.Cooldown;
+                    cd3 = this.cd;
+                    var cd2: tool.Cooldown;
+                    cd2 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
+                    get2 = this.cd.fastCheck.get(226492416);
+                    var var18: Float = (get2 == null ? 0.0 : get2.frames);
+                    cd3._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
+                    this.lastSay.hideBg();
+                    this.lastSay.tf.set_textColor(16777215);
+                }
+            }
+            return;
+        }
+        var onComplete: (Void -> Void) = function() {
         var var8: User;
         this.h.spr.get_anim().stopWithStateAnims();
         if (this.progress < 1) {
@@ -111,71 +129,53 @@ class GlitchedKnight extends en.inter.Npc {
         this.stopTalking();
         this._level.viewport.track(this.h, null);
     };
-            this.setHeadFlip(false);
-            if (this.progress == 0) {
-                var gc: GameCinematic;
-                gc = new GameCinematic();
-                gc.cm.__beginNewQueue();
-                gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() {}, 100, null);
-                gc.cm.__add(() -> this.h.lookAt(this), 0, null);
-                gc.cm.__add(function() {}, 300, null);
-                gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(function() {}, 600, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeSay(), 0, null);
-                gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(function() {}, 400, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(function() { this.h.spr.get_anim().play("travolta", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
-                gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc.cm.__add(() -> __anon_25700(__ClosureCtx_11276.Ctx(this, gc)), 0, null);
-                gc.cm.__add(function() {}, 0, "anim");
-                gc.cm.__add(() -> onComplete(), 0, null);
-                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-                gc.onSkip = onComplete;
-            }
-            this.cd._setS(878706688, 99999.0, false);
-            return;
+        this.setHeadFlip(false);
+        if (this.progress == 0) {
+            var gc: GameCinematic;
+            gc = new GameCinematic();
+            gc.cm.__beginNewQueue();
+            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, 2.0, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() {}, 100, null);
+            gc.cm.__add(() -> this.h.lookAt(this), 0, null);
+            gc.cm.__add(function() {}, 300, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(function() {}, 600, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeSay(), 0, null);
+            gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() {}, 400, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("travolta", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { this.h.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeAllSays(), 0, null);
+            gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null).onEnd(() -> gc.cm.signal("anim")); }, 0, null);
+            gc.cm.__add(function() {}, 0, "anim");
+            gc.cm.__add(() -> onComplete(), 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.onSkip = onComplete;
         }
-        var sentence: String = this.getSentence();
-        if (this.life > 0 && !this.destroyed) {
-            super.say(sentence, null, null, null);
-            if (this.lastSay != null) {
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var get2: tool.Cooldown.CdInst;
-                get2 = this.cd.fastCheck.get(226492416);
-                var var18: Float = (get2 == null ? 0.0 : get2.frames);
-                cd3._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
-            }
-        }
+        this.cd._setS(878706688, 99999.0, false);
     }
 
     public function setHeadFlip(v: Bool): Void {

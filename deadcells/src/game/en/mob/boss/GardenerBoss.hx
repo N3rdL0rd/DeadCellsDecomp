@@ -3394,7 +3394,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function addLigament(): Void {
-        var n2: Int = 4;
         this.leftLigamentAttacked = false;
         this.rightLigamentAttacked = false;
         this.upLigamentFromSource = false;
@@ -3423,17 +3422,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }, function(_setV: Dynamic): Void {
             this.tw_roomLeftPointX = cast(_setV, Int);
         }, null, this.roomLeftPointX, TType.TEaseOut, 400.0);
-        _tween = this.tw.create_(function(): Dynamic {
+        this.tw.create_(function(): Dynamic {
             return this.tw_roomRightPointX;
         }, function(_setV: Dynamic): Void {
             this.tw_roomRightPointX = cast(_setV, Int);
         }, null, this.roomRightPointX, TType.TEaseOut, 400.0);
-        _tween = this.tw.create_(function(): Dynamic {
+        this.tw.create_(function(): Dynamic {
             return this.tw_roomTopLeftPointY;
         }, function(_setV: Dynamic): Void {
             this.tw_roomTopLeftPointY = cast(_setV, Int);
         }, null, this.roomTopPointY, TType.TEaseOut, 400.0);
-        _tween = this.tw.create_(function(): Dynamic {
+        this.tw.create_(function(): Dynamic {
             return this.tw_roomTopRightPointY;
         }, function(_setV: Dynamic): Void {
             this.tw_roomTopRightPointY = cast(_setV, Int);
@@ -3449,58 +3448,68 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.ligamentsLeft1 = ([] : Array<tool.BrambleLigament>);
             this.ligamentsLeft2 = ([] : Array<tool.BrambleLigament>);
             this.ligamentsLeft3 = ([] : Array<tool.BrambleLigament>);
-            var n: Int = 4;
-            var e: tool.BrambleLigament;
-            for (i in 0...n) {
-                e = new tool.BrambleLigament(this.ligamentSb, 14 + i, 0.8 + Math.random() * 0.19999999999999996, 1);
-                e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
-                this.ligamentsLeft1.push(e);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 14 + i, 0.8 + Math.random() * 0.19999999999999996, 1);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsLeft1.push(e);
+                }
             }
-            n = 4;
-            var e1: tool.BrambleLigament;
-            for (i in 0...n) {
-                e1 = new tool.BrambleLigament(this.ligamentSb, 10 + i, 0.8 + Math.random() * 0.19999999999999996, 2);
-                e1.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e1.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e1.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
-                this.ligamentsLeft2.push(e1);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 10 + i, 0.8 + Math.random() * 0.19999999999999996, 2);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsLeft2.push(e);
+                }
             }
-            n = 4;
-            var e11: tool.BrambleLigament;
-            for (i in 0...n) {
-                e11 = new tool.BrambleLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, 3);
-                e11.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e11.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e11.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
-                this.ligamentsLeft3.push(e11);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, 3);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsLeft3.push(e);
+                }
             }
             this.ligamentsRight1 = ([] : Array<tool.BrambleLigament>);
             this.ligamentsRight2 = ([] : Array<tool.BrambleLigament>);
             this.ligamentsRight3 = ([] : Array<tool.BrambleLigament>);
-            n = 4;
-            for (i in 0...n) {
-                e = new tool.BrambleLigament(this.ligamentSb, 14 + i, 0.8 + Math.random() * 0.19999999999999996, 1);
-                e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
-                this.ligamentsRight1.push(e);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 14 + i, 0.8 + Math.random() * 0.19999999999999996, 1);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsRight1.push(e);
+                }
             }
-            var n1: Int = 4;
-            for (i in 0...n1) {
-                e1 = new tool.BrambleLigament(this.ligamentSb, 10 + i, 0.8 + Math.random() * 0.19999999999999996, 2);
-                e1.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e1.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e1.curveDist = 70.0 + 30 * i / (n1 - 1) + Math.random() * 15.0;
-                this.ligamentsRight2.push(e1);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 10 + i, 0.8 + Math.random() * 0.19999999999999996, 2);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsRight2.push(e);
+                }
             }
-            for (i in 0...n2) {
-                e11 = new tool.BrambleLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, 3);
-                e11.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
-                e11.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
-                e11.curveDist = 70.0 + 30 * i / (4 - 1) + Math.random() * 15.0;
-                this.ligamentsRight3.push(e11);
+            {
+                var n: Int = 4;
+                for (i in 0...n) {
+                    var e = new tool.BrambleLigament(this.ligamentSb, 8 + i, 0.8 + Math.random() * 0.19999999999999996, 3);
+                    e.offX = (2.0 + Math.random() * 7.0) * (Std.random(2) * 2 - 1);
+                    e.offY = (2.0 + Math.random() * 4.0) * (Std.random(2) * 2 - 1);
+                    e.curveDist = 70.0 + 30 * i / (n - 1) + Math.random() * 15.0;
+                    this.ligamentsRight3.push(e);
+                }
             }
         }
     }
@@ -3781,78 +3790,27 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onTouchGround(): Void {
-        var var5: String;
         var oldSkill: OldSkill;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var fx2: Fx;
-        var var290: Float;
-        var oldSkill2: OldSkill;
         if (this.tryToPreventDeathBool) {
             var anim: AnimManager = this.spr.get_anim();
-            if (!anim.destroyed && anim.stack.length > 0) {
-                var5 = anim.stack[0].group;
-            } else {
-                var5 = null;
-            }
-            if (var5 != "death") {
+            if ((!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null) != "death") {
                 this.spr.get_anim().play("death", null, null).stopOnLastFrame();
             }
             return;
         }
         super.onTouchGround();
-        if (!this.isDashing && this.action != en.mob.boss.BossAction.Dashing) {
-            if (this.affects[8].length <= 0 && this.action != en.mob.boss.BossAction.Stun || !this.cd.fastCheck.exists(2027945984)) {
-                if (this.action == en.mob.boss.BossAction.Sickles && this.cd.fastCheck.exists(1990197248)) {
-                    oldSkill = super.getOldSkill("stomp");
-                    if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                        throw "Not a OldMobSkill: " + "stomp";
-                    }
-                    Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                    this.lockAiS(super.getOldSkillInfos("stomp").coolDown);
-                    cd4 = this.cd;
-                    cd4._unsetK(1990197248);
-                    var audioTmp14 = this._level.lAudio;
-                    var loaderTmp14 = hxd.Res.get_loader();
-                    audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                    this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
-                    this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
-                    this.onCeiling = false;
-                    this.onCeilingPitchFork = false;
-                    this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
-                    return;
-                }
-                if (this.action == en.mob.boss.BossAction.Sickles && !this.cd.fastCheck.exists(1988100096) && !this.sicklesFloatingAround) {
-                    this.set_isHittable(true);
-                    cd5 = this.cd;
-                    cd5._setF(1988100096, 1.0 / this.currentSpeed * this.cd.baseFps, false);
-                    fx2 = this._level.fx;
-                    if (this.spr != null) {
-                        var290 = this.spr.x;
-                    } else {
-                        var290 = (this.cx + this.xr) * 24.0;
-                    }
-                    fx2.mushroomAnnounce(var290, (this.cy + this.yr) * 24.0, 1.0);
-                    this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8206400, 5188388, cast 1);
-                    this.spr.get_anim().stopWithStateAnims();
-                    this.onCeiling = false;
-                    this.onCeilingPitchFork = false;
-                    oldSkill2 = super.getOldSkill("sickleAtkA");
-                    if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
-                        throw "Not a OldMobSkill: " + "sickleAtkA";
-                    }
-                    Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                    this.nbSickle++;
-                }
-                if (super.aiLocked() && !this.isBuried && this.action != en.mob.boss.BossAction.Shovel && this.action != en.mob.boss.BossAction.Sickles) {
-                    this.set_isHittable(true);
-                    this.onCeiling = false;
-                    this.spr.get_anim().play("stunIdle", null, null);
-                }
-                return;
-            }
-            var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(2027945984);
+        if (this.isDashing || this.action == en.mob.boss.BossAction.Dashing) {
+            this.bump(this.dir * -1 * 3.5, 0.0, null);
+            this.spr.get_anim().stopWithStateAnims();
+            this.spr.get_anim().play("jumpLoad", null, null);
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(2017460224, 0.3 * this.cd.baseFps, false);
+            this.action = en.mob.boss.BossAction.Run;
+            this.isDashing = false;
+            return;
+        }
+        if (!(this.affects[8].length <= 0 && this.action != en.mob.boss.BossAction.Stun) && this.cd.fastCheck.exists(2027945984)) {
+            this.cd._unsetK(2027945984);
             this.stunForS(1.5);
             var gameHero: en.Hero = this._level.game.hero;
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1000, Std.int((gameHero.brutalityTier + gameHero.survivalTier + gameHero.tacticTier) / 3.0), this);
@@ -3865,13 +3823,44 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             audioTmp15.playEventAt((cast loaderTmp15.loadCache("sfx/enm/enm_gardener_stomp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             return;
         }
-        this.bump(this.dir * -1 * 3.5, 0.0, null);
-        this.spr.get_anim().stopWithStateAnims();
-        this.spr.get_anim().play("jumpLoad", null, null);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(2017460224, 0.3 * this.cd.baseFps, false);
-        this.action = en.mob.boss.BossAction.Run;
-        this.isDashing = false;
+        if (this.action == en.mob.boss.BossAction.Sickles && this.cd.fastCheck.exists(1990197248)) {
+            oldSkill = super.getOldSkill("stomp");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "stomp";
+            }
+            Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+            this.lockAiS(super.getOldSkillInfos("stomp").coolDown);
+            this.cd._unsetK(1990197248);
+            var audioTmp14 = this._level.lAudio;
+            var loaderTmp14 = hxd.Res.get_loader();
+            audioTmp14.playEventAt((cast loaderTmp14.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
+            this.spr.get_anim().play("stompLand", null, null).stopOnLastFrame();
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, null, null);
+            this.onCeiling = false;
+            this.onCeilingPitchFork = false;
+            this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
+            return;
+        }
+        if (this.action == en.mob.boss.BossAction.Sickles && !this.cd.fastCheck.exists(1988100096) && !this.sicklesFloatingAround) {
+            this.set_isHittable(true);
+            this.cd._setF(1988100096, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            this._level.fx.mushroomAnnounce(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0);
+            this._level.fx.solidExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 8206400, 5188388, cast 1);
+            this.spr.get_anim().stopWithStateAnims();
+            this.onCeiling = false;
+            this.onCeilingPitchFork = false;
+            oldSkill = super.getOldSkill("sickleAtkA");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "sickleAtkA";
+            }
+            Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+            this.nbSickle++;
+        }
+        if (super.aiLocked() && !this.isBuried && this.action != en.mob.boss.BossAction.Shovel && this.action != en.mob.boss.BossAction.Sickles) {
+            this.set_isHittable(true);
+            this.onCeiling = false;
+            this.spr.get_anim().play("stunIdle", null, null);
+        }
     }
 
     public function bounceBackToCeiling(): Void {
@@ -4019,19 +4008,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!this.cd._hasSetF(2051014656, 2.0 * this.cd.baseFps, false)) {
                 this.toggleVisibility(true);
             }
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(2006974464, 1.0 / this.currentSpeed * this.cd.baseFps, false);
+            this.cd._setF(2006974464, 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this.jumpToCeiling(speed);
             return;
         }
         if (this.onCeiling && !this.cd.fastCheck.exists(2027945984) && this.aTarget != null) {
             if (!this.cd.fastCheck.exists(2009071616)) {
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
-                cd4._setF(2009071616, cast(inf.props.duration, Float) / this.currentSpeed * this.cd.baseFps, false);
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
-                cd5._setF(2053111808, 0.5 * this.cd.baseFps, false);
+                this.cd._setF(2009071616, cast(inf.props.duration, Float) / this.currentSpeed * this.cd.baseFps, false);
+                this.cd._setF(2053111808, 0.5 * this.cd.baseFps, false);
             }
             var anim: AnimManager = this.spr.get_anim();
             var var190: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
@@ -4045,37 +4029,26 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 + 25.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, 1, this.waterPoisonColorLight);
                 this._level.fx.waterSpout((this.cx + this.xr) * 24.0 + this.dir * 15 - 15.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 65.0, -1, this.waterPoisonColorLight);
                 if (this.cd._hasSetF(2055208960, 0.5 * this.cd.baseFps, false)) {
-                    var fx2: Fx;
-                    fx2 = this._level.fx;
-                    var var327: Float;
-                    var327 = this.cx + this.xr;
-                    var var40: LevelMap = (this._level == null ? null : this._level.map);
-                    fx2.mushSpores(var327 * 24.0, (var40.getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
-                    var oldSkill: OldSkill;
-                    oldSkill = super.getOldSkill("wateringCan");
+                    this._level.fx.mushSpores((this.cx + this.xr) * 24.0, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, -0.5 + Math.random(), 0, 0.2);
+                    var oldSkill: OldSkill = super.getOldSkill("wateringCan");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "wateringCan";
                     }
-                    var atkRoots: tool.skill.OldMobSkill;
-                    atkRoots = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                    var atkRoots: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
                     atkRoots.removeAllAreas();
                     atkRoots.addBelowRect(3.0, 10.0, cast 0, cast 1, false);
-                    var oldSkill2: OldSkill;
-                    oldSkill2 = super.getOldSkill("wateringCan");
+                    var oldSkill2: OldSkill = super.getOldSkill("wateringCan");
                     if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "wateringCan";
                     }
                     Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     this.spr.get_anim().play(super.getOldSkillInfos("wateringCan").execAnim, null, null).loop(null);
                 }
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
-                var var391: Float;
-                var391 = gameHero.cx + gameHero.xr - (this.cx + this.xr);
+                var gameHero: en.Hero = this._level.game.hero;
+                var var391: Float = gameHero.cx + gameHero.xr - (this.cx + this.xr);
                 var var50: Bool;
                 if ((var391 < 0.0 ? -var391 : var391) < 2.0) {
-                    var gameHero2: en.Hero;
-                    gameHero2 = this._level.game.hero;
+                    var gameHero2: en.Hero = this._level.game.hero;
                     var50 = gameHero2.collisionMode == CollisionMode.Ladder || gameHero2.collisionMode == CollisionMode.WallGrab;
                 } else {
                     var50 = false;
@@ -4085,13 +4058,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (this.aTarget.cx < this.cx) {
-                var dx2: Float;
-                dx2 = this.dx;
-                if (-0.6 * this.currentSpeed < dx2) {
+                if (-0.6 * this.currentSpeed < this.dx) {
                     this.dx -= cast(inf.props.speed, Float) * (1.0 + (this.currentSpeed - 1.0) / 2.0);
                 }
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                 spr2.posChanged = true;
                 spr2.scaleX = -1.0;
                 if (this.onDirChange != null && this.dir != -1) {
@@ -4100,13 +4070,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dir = -1;
             }
             if (this.cx < this.aTarget.cx) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 spr3.posChanged = true;
                 spr3.scaleX = 1.0;
-                var dx3: Float;
-                dx3 = this.dx;
-                if (dx3 < 0.6 * this.currentSpeed) {
+                if (this.dx < 0.6 * this.currentSpeed) {
                     this.dx += cast(inf.props.speed, Float) * (1.0 + (this.currentSpeed - 1.0) / 2.0);
                 }
                 if (this.onDirChange != null && this.dir != 1) {

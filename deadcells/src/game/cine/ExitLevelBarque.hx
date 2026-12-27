@@ -113,8 +113,7 @@ class ExitLevelBarque extends GameCinematic {
         }, this.commonDx, targetDx, TType.TEaseIn, inTimeS * 1000.0);
         _tween.onUpdate = function(): Float {
             this.hero.dx = this.commonDx;
-            this.barque.dx = this.commonDx;
-            return this.commonDx;
+            return this.barque.dx = this.commonDx;
         };
     }
 

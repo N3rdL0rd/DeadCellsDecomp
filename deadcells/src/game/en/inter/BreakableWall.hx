@@ -294,10 +294,9 @@ class BreakableWall extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var x: Float;
         if (this.shake > 0.0) {
-            var blocksLength: Int = this.blocks.length;
-            for (i in 0...blocksLength) {
+            for (i in 0...this.blocks.length) {
+                var x: Float;
                 x = (this.cx + this.xr) * 24.0 - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
                 var var12: HSprite;
                 var12 = this.blocks[i];
@@ -329,10 +328,7 @@ class BreakableWall extends en.Interactive {
             var var145: Float = (canGlowInner22 & 255 : UInt);
             var var31: Float = var145 + (((canGlowInner12 & 255 : UInt)) - var145) * var122;
             var var151: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var var35: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = cast {};
-            var35.key = colorDataKey;
-            var35.inner = Std.int((var130 > 0.0 ? var130 + 0.5 : (var130 < 0.0 ? var130 - 0.5 : 0.0))) << 16 | Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) << 8 | Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0)));
-            var35.outer = colorData.outer;
+            var var35: { var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; } = { key: colorDataKey, inner: Std.int((var130 > 0.0 ? var130 + 0.5 : (var130 < 0.0 ? var130 - 0.5 : 0.0))) << 16 | Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) << 8 | Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))), outer: colorData.outer };
             var151[0] = cast var35;
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var151);
             this.canGlow.setGlowDatas(colorsData);
@@ -368,8 +364,7 @@ class BreakableWall extends en.Interactive {
 
     public function failBreak(source: Entity): Void {
         var dirTo = if (source == null) this.dir else {
-            var x = (this.cx + this.xr) * 24.0;
-            (source.cx + source.xr) * 24.0 < x ? -1 : 1;
+            (source.cx + source.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1;
         };
         this.shake = 1.5;
         this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null);

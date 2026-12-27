@@ -757,189 +757,152 @@ class MapBuilder {
     }
 
     public function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var var39: ColType = cast null;
-        var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var t: RoomLinkType;
-        var peerNode: RoomNode;
-        var idx: Int;
-        var var204: Bool;
-        var lnkVert: Bool;
-        var dir: Direction;
-        var lnkDoorX: Int;
-        var lnkDoorY: Int;
-        var peerNodeId: Int;
-        var var230: Int;
-        var var391: ColType;
-        var cellValue: ColType;
-        var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        if (rn.subTeleportTo != null) {
-            rn.addGenData({ subTeleportTo: rn.subTeleportTo.id });
-        }
-        rd.genData = rn.genData;
-        rd.x = rn.x;
-        rd.y = rn.y;
-        rd.wid = rn.template.wid;
-        rd.hei = rn.template.hei;
-        rd.tplName = rn.template.name;
-        rd.name = rn.uid;
-        rd.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(rn.flags);
-        rd.exitLevel = rn.exitLevel;
-        rd.exitName = rn.exitName;
-        rd.exitColor = rn.exitColor;
-        if (rn.template.flip) {
-            var rdFlags: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-            var var21: RoomFlag = RoomFlag.TemplateFlip;
-            var var72: Int = rdFlags.value & 1 << Type.enumIndex(var21);
-            if (var72 == 0) {
-                if (rdFlags.obj != null) {
-                    rdFlags.obj.networkSetBit(rdFlags.bit);
-                }
-                rdFlags.value = rdFlags.value | 1 << Type.enumIndex(var21);
+    if (rn.subTeleportTo != null) {
+        rn.addGenData({ subTeleportTo: rn.subTeleportTo.id });
+    }
+    rd.genData = rn.genData;
+    rd.x = rn.x;
+    rd.y = rn.y;
+    rd.wid = rn.template.wid;
+    rd.hei = rn.template.hei;
+    rd.tplName = rn.template.name;
+    rd.name = rn.uid;
+    rd.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(rn.flags);
+    rd.exitLevel = rn.exitLevel;
+    rd.exitName = rn.exitName;
+    rd.exitColor = rn.exitColor;
+    if (rn.template.flip) {
+        var rdFlags: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
+        var var21: RoomFlag = RoomFlag.TemplateFlip;
+        var var72: Int = rdFlags.value & 1 << Type.enumIndex(var21);
+        if (var72 == 0) {
+            if (rdFlags.obj != null) {
+                rdFlags.obj.networkSetBit(rdFlags.bit);
             }
+            rdFlags.value = rdFlags.value | 1 << Type.enumIndex(var21);
         }
-        if (rn.template.dat.flags & 1 << 3 != 0) {
-            var rdFlags2: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-            var var89: RoomFlag = RoomFlag.Holes;
-            var var94: Int = rdFlags2.value & 1 << Type.enumIndex(var89);
-            if (var94 == 0) {
-                if (rdFlags2.obj != null) {
-                    rdFlags2.obj.networkSetBit(rdFlags2.bit);
-                }
-                rdFlags2.value = rdFlags2.value | 1 << Type.enumIndex(var89);
+    }
+    if (rn.template.dat.flags & 1 << cast(3, Int) != 0) {
+        var rdFlags2: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
+        var var89: RoomFlag = RoomFlag.Holes;
+        var var94: Int = rdFlags2.value & 1 << Type.enumIndex(var89);
+        if (var94 == 0) {
+            if (rdFlags2.obj != null) {
+                rdFlags2.obj.networkSetBit(rdFlags2.bit);
             }
+            rdFlags2.value = rdFlags2.value | 1 << Type.enumIndex(var89);
         }
-        rd.spawnDistance = rn.spawnDistance;
-        rd.npcs = rn.npcs;
-        dat.rooms[rd.id] = rd;
-        var n: RoomNode = rn.parent;
-        while (n != null) {
-            var nRType: String = n.rType;
-            switch (nRType) {
-                case "BreakableGroundGate":
-                    rd.metaGates.push("BreakableGroundKey");
-                case "LadderGate":
-                    rd.metaGates.push("LadderKey");
-                case "TeleportGate":
-                    rd.metaGates.push("TeleportKey");
-                case "WallJumpGate":
-                    rd.metaGates.push("WallJumpKey");
-            }
-            n = n.parent;
+    }
+    rd.spawnDistance = rn.spawnDistance;
+    rd.npcs = rn.npcs;
+    dat.rooms[rd.id] = rd;
+    var n: RoomNode = rn.parent;
+    while (n != null) {
+        switch (n.rType) {
+            case "BreakableGroundGate":
+                rd.metaGates.push("BreakableGroundKey");
+            case "LadderGate":
+                rd.metaGates.push("LadderKey");
+            case "TeleportGate":
+                rd.metaGates.push("TeleportKey");
+            case "WallJumpGate":
+                rd.metaGates.push("WallJumpKey");
         }
-        this.fillRoomCollisions(rn, dat, inRoomCells);
-        var m: Marker = null;
-        for (m_it in rn.template.markers) {
-            m = m_it;
-            rd.markers.push(m);
-        }
-        var lnk: RoomTemplateLink = null;
-        for (lnk_it in rn.template.links) {
-            lnk = lnk_it;
-            if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0) {
-                for (p in (cast lnk.cells : Array<tool.CPoint>)) {
-                    var var169: Int;
-                    var169 = rn.x + p.cx;
-                    var var171: Int;
-                    var171 = rn.y + p.cy;
-                    var39 = ColType.Plain;
-                    dat.setCell(var169, var171, var39);
-                    for (m in rd.markers.copy()) {
-                        dataRoomMarker = Data.roomMarker;
-                        byId2 = dataRoomMarker.byId;
-                        if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
-                            rd.markers.remove(m);
-                        }
-                    }
-                }
-            }
-        }
-        for (lnk in rn.template.links) {
-            t = null;
-            peerNode = null;
-            if (lnk == rn.parentLink) {
-                t = RoomLinkType.Enter;
-                peerNode = rn.parent;
-            } else {
-                idx = rn.childrenLinks.indexOf(lnk, null);
-                if (idx < 0) {
-                    continue;
-                }
-                t = RoomLinkType.Exit;
-                peerNode = rn.children[idx];
-            }
-            if (lnk.vert) {
-                var204 = lnk.doorY == 0;
-            } else {
-                var204 = lnk.doorX == 0;
-            }
-            lnkVert = lnk.vert;
-            switch (t) {
-                case Enter:
-                    if (lnkVert) {
-                        if (var204) {
-                            dir = Direction.Down;
-                        } else {
-                            dir = Direction.Up;
-                        }
-                    } else {
-                        if (var204) {
-                            dir = Direction.Right;
-                        } else {
-                            dir = Direction.Left;
-                        }
-                    }
-                case Exit:
-                    if (lnkVert) {
-                        if (var204) {
-                            dir = Direction.Up;
-                        } else {
-                            dir = Direction.Down;
-                        }
-                    } else {
-                        if (var204) {
-                            dir = Direction.Left;
-                        } else {
-                            dir = Direction.Right;
-                        }
-                    }
-                default:
-                    dir = null;
-            }
-            lnkDoorX = lnk.doorX;
-            lnkDoorY = lnk.doorY;
-            peerNodeId = peerNode.id;
-            rd.links.push(new RoomLink(lnkDoorX, lnkDoorY, t, drooms[peerNode.id], dir));
-        }
-        for (m1 in rn.template.mobs) {
-            rd.mobs.push(m1);
-        }
-        var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
-        for (b in blocks) {
-            var230 = Type.enumIndex(b.type);
-            switch (var230) {
-                case 0:
-                    cellValue = ColType.Plain;
-                    var391 = cellValue;
-                case 1:
-                    cellValue = ColType.Empty;
-                    var391 = cellValue;
-                default:
-                    var391 = var39;
-            }
-            for (p in b.cells) {
-                dat.setCell(rn.x + p.cx, rn.y + p.cy, var391);
+        n = n.parent;
+    }
+    this.fillRoomCollisions(rn, dat, inRoomCells);
+    for (m in rn.template.markers) {
+        rd.markers.push(m);
+    }
+    for (lnk in rn.template.links) {
+        if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0) {
+            for (p in (cast lnk.cells : Array<tool.CPoint>)) {
+                dat.setCell(rn.x + p.cx, rn.y + p.cy, ColType.Plain);
                 for (m in rd.markers.copy()) {
-                    dataRoomMarker2 = Data.roomMarker;
-                    byId3 = dataRoomMarker2.byId;
-                    if (!(cast dataRoomMarker2.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
+                    var byId2: haxe.ds.StringMap<Dynamic> = dataRoomMarker.byId;
+                    if (!(cast byId2.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }
             }
         }
     }
+    for (lnk in rn.template.links) {
+        var t: RoomLinkType = null;
+        var peerNode: RoomNode = null;
+        if (lnk == rn.parentLink) {
+            t = RoomLinkType.Enter;
+            peerNode = rn.parent;
+        } else {
+            var idx = rn.childrenLinks.indexOf(lnk, null);
+            if (idx < 0) {
+                continue;
+            }
+            t = RoomLinkType.Exit;
+            peerNode = rn.children[idx];
+        }
+        var var204: Bool = lnk.vert ? lnk.doorY == 0 : lnk.doorX == 0;
+        var lnkVert: Bool = lnk.vert;
+        var dir: Direction;
+        switch (t) {
+            case Enter:
+                if (lnkVert) {
+                    if (var204) {
+                        dir = Direction.Down;
+                    } else {
+                        dir = Direction.Up;
+                    }
+                } else {
+                    if (var204) {
+                        dir = Direction.Right;
+                    } else {
+                        dir = Direction.Left;
+                    }
+                }
+            case Exit:
+                if (lnkVert) {
+                    if (var204) {
+                        dir = Direction.Up;
+                    } else {
+                        dir = Direction.Down;
+                    }
+                } else {
+                    if (var204) {
+                        dir = Direction.Left;
+                    } else {
+                        dir = Direction.Right;
+                    }
+                }
+            default:
+                dir = null;
+        }
+        rd.links.push(new RoomLink(lnk.doorX, lnk.doorY, t, drooms[peerNode.id], dir));
+    }
+    for (m in rn.template.mobs) {
+        rd.mobs.push(m);
+    }
+    var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
+    for (b in blocks) {
+        var cellValue: ColType;
+        switch (b.type) {
+            case level.RndBlockType.Add:
+                cellValue = ColType.Plain;
+            case level.RndBlockType.Del:
+                cellValue = ColType.Empty;
+        }
+        for (p in b.cells) {
+            dat.setCell(rn.x + p.cx, rn.y + p.cy, cellValue);
+            for (m in rd.markers.copy()) {
+                var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
+                var byId3: haxe.ds.StringMap<Dynamic> = dataRoomMarker2.byId;
+                if (!(cast byId3.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    rd.markers.remove(m);
+                }
+            }
+        }
+    }
+}
 
     public function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
         for (ty in 0...rn.template.hei) {

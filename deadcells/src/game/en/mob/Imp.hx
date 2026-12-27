@@ -144,21 +144,21 @@ class Imp extends en.Mob {
     }
 
     public function getFleePosition(): { var x: Int; var y: Int; } {
+        var self = this;
         var propsDistance: Float = cast(this.teleJump.infos.props.distance, Float);
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(propsDistance)) : Array<Dynamic>));
         for (var49 in 0...(dh.elementsCount)) {
             var var115: Bool;
             if (!dh.all[var49].out) {
-                var item2: h2d.col.IPoint;
-                item2 = dh.all[var49].item;
-                var var22: LevelMap = (this._level == null ? null : this._level.map);
+                var item2: h2d.col.IPoint = untyped dh.all[var49].item;
+                var var22: LevelMap = (self._level == null ? null : self._level.map);
                 var x2: Int;
                 x2 = item2.x;
                 var var59: Int;
                 var59 = item2.y - 1;
                 var var91: Bool;
                 if (!(var22.hasColl(x2, var59))) {
-                    var var26: LevelMap = (this._level == null ? null : this._level.map);
+                    var var26: LevelMap = (self._level == null ? null : self._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
@@ -169,7 +169,7 @@ class Imp extends en.Mob {
                 }
                 var var33: Bool;
                 if (var91) {
-                    var var93: LevelMap = (this._level == null ? null : this._level.map);
+                    var var93: LevelMap = (self._level == null ? null : self._level.map);
                     var x4: Int;
                     x4 = item2.x;
                     var var98: Int;
@@ -188,10 +188,9 @@ class Imp extends en.Mob {
         }
         for (var125 in 0...(dh.elementsCount)) {
             if (!dh.all[var125].out) {
-                var item3: h2d.col.IPoint;
-                item3 = dh.all[var125].item;
+                var item3: h2d.col.IPoint = untyped dh.all[var125].item;
                 var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                gameHero = self._level.game.hero;
                 var var141: Float;
                 var141 = gameHero.cx + gameHero.xr;
                 var var147: Float;
@@ -207,9 +206,8 @@ class Imp extends en.Mob {
         }
         for (var171 in 0...(dh.elementsCount)) {
             if (!dh.all[var171].out) {
-                var item4: h2d.col.IPoint;
-                item4 = dh.all[var171].item;
-                var var186: LevelMap = (this._level == null ? null : this._level.map);
+                var item4: h2d.col.IPoint = untyped dh.all[var171].item;
+                var var186: LevelMap = (self._level == null ? null : self._level.map);
                 var var190: tool.DecisionHelper.DecisionElement;
                 var190 = dh.all[var171];
                 var190.score += (var186.platformGrid[item4.x + (item4.y + 1) * var186.wid] != super.get_pf() ? 35.0 : 0.0);
@@ -217,13 +215,14 @@ class Imp extends en.Mob {
         }
         for (var209 in 0...(dh.elementsCount)) {
             if (!dh.all[var209].out) {
-                dh.all[var209].item;
+                var item5: h2d.col.IPoint = untyped dh.all[var209].item;
                 var var225: tool.DecisionHelper.DecisionElement;
                 var225 = dh.all[var209];
                 var225.score += Math.random() * 70.0;
             }
         }
-        return cast dh.getBest();
+        var best: h2d.col.IPoint = dh.getBest();
+        return best;
     }
 
     public override function behaviourAi(): Void {

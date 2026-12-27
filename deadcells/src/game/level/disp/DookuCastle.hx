@@ -972,11 +972,11 @@ class DookuCastle extends BiomeDisp {
     public override function renderWallTransitions(): Void {
         this.renderCrenels();
         var var47: Int = this.lmap.wid * this.lmap.hei;
-        var var6: Array<Dynamic> = [];
+        var var6: Array<Bool> = [];
         if (var47 > 0) {
             var6[var47 - 1] = cast(null, Bool);
         }
-        var hg: Array<Dynamic> = var6;
+        var hg: Array<Bool> = var6;
         var lmapHei: Int = this.lmap.hei;
         for (y in 0...lmapHei) {
             var lmapWid: Int;
@@ -1006,7 +1006,7 @@ class DookuCastle extends BiomeDisp {
                 hg[var105] = var24;
             }
         }
-        var isHole: ((Int, Int, Array<Dynamic>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Dynamic>): Bool {
+        var isHole: ((Int, Int, Array<Bool>) -> Bool) = function(cx: Int, cy: Int, holeGrid: Array<Bool>): Bool {
         if (cx < 0 || cx >= this.lmap.wid || cy < 0 || cy >= this.lmap.hei) {
             return false;
         }
@@ -1105,7 +1105,6 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function renderCrenels(): Void {
-        var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
         var canPlaceCrenelAt: ((Int, Int) -> { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; }) = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
         var dfBot: Int;
         var dfLeft: Int;
@@ -1115,37 +1114,22 @@ class DookuCastle extends BiomeDisp {
         var arg0Lmap: LevelMap = this.lmap;
         var df: Int = (cx >= 0 && cx < arg0Lmap.wid && cy >= 0 && cy < arg0Lmap.hei ? arg0Lmap.decoGrid[cx + cy * arg0Lmap.wid] : 0);
         var arg0Lmap2: LevelMap = this.lmap;
-        if (cx >= 0 && cx < arg0Lmap2.wid && cy + 1 >= 0 && cy + 1 < arg0Lmap2.hei) {
-            dfBot = arg0Lmap2.decoGrid[cx + (cy + 1) * arg0Lmap2.wid];
-        } else {
-            dfBot = 0;
-        }
+        var y1: Int = cy + 1;
+        dfBot = (cx >= 0 && cx < arg0Lmap2.wid && y1 >= 0 && y1 < arg0Lmap2.hei ? arg0Lmap2.decoGrid[cx + y1 * arg0Lmap2.wid] : 0);
         var arg0Lmap3: LevelMap = this.lmap;
-        if (cx - 1 >= 0 && cx - 1 < arg0Lmap3.wid && cy >= 0 && cy < arg0Lmap3.hei) {
-            dfLeft = arg0Lmap3.decoGrid[cx - 1 + cy * arg0Lmap3.wid];
-        } else {
-            dfLeft = 0;
-        }
+        var x1: Int = cx - 1;
+        dfLeft = (x1 >= 0 && x1 < arg0Lmap3.wid && cy >= 0 && cy < arg0Lmap3.hei ? arg0Lmap3.decoGrid[x1 + cy * arg0Lmap3.wid] : 0);
         var arg0Lmap4: LevelMap = this.lmap;
-        var var67: Int = cx - 1;
-        if (var67 >= 0 && var67 < arg0Lmap4.wid && cy + 1 >= 0 && cy + 1 < arg0Lmap4.hei) {
-            dfBotLeft = arg0Lmap4.decoGrid[var67 + (cy + 1) * arg0Lmap4.wid];
-        } else {
-            dfBotLeft = 0;
-        }
+        var x1b: Int = cx - 1;
+        var y1b: Int = cy + 1;
+        dfBotLeft = (x1b >= 0 && x1b < arg0Lmap4.wid && y1b >= 0 && y1b < arg0Lmap4.hei ? arg0Lmap4.decoGrid[x1b + y1b * arg0Lmap4.wid] : 0);
         var arg0Lmap5: LevelMap = this.lmap;
-        if (cx + 1 >= 0 && cx + 1 < arg0Lmap5.wid && cy >= 0 && cy < arg0Lmap5.hei) {
-            dfRight = arg0Lmap5.decoGrid[cx + 1 + cy * arg0Lmap5.wid];
-        } else {
-            dfRight = 0;
-        }
+        var x2: Int = cx + 1;
+        dfRight = (x2 >= 0 && x2 < arg0Lmap5.wid && cy >= 0 && cy < arg0Lmap5.hei ? arg0Lmap5.decoGrid[x2 + cy * arg0Lmap5.wid] : 0);
         var arg0Lmap6: LevelMap = this.lmap;
-        var var92: Int = cx + 1;
-        if (var92 >= 0 && var92 < arg0Lmap6.wid && cy + 1 >= 0 && cy + 1 < arg0Lmap6.hei) {
-            dfBotRight = arg0Lmap6.decoGrid[var92 + (cy + 1) * arg0Lmap6.wid];
-        } else {
-            dfBotRight = 0;
-        }
+        var x2b: Int = cx + 1;
+        var y1c: Int = cy + 1;
+        dfBotRight = (x2b >= 0 && x2b < arg0Lmap6.wid && y1c >= 0 && y1c < arg0Lmap6.hei ? arg0Lmap6.decoGrid[x2b + y1c * arg0Lmap6.wid] : 0);
         var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = { canPlace: false, isOnSlope: false, isNextToWall: false };
         var isInInvisible: Bool = df & 256 != 0;
         var isOnFrontOfBgWall: Bool = df & 8 != 0;
@@ -1159,12 +1143,9 @@ class DookuCastle extends BiomeDisp {
         crenelCond.isNextToWall = wallLeft || wallRight;
         return crenelCond;
     };
-        var lmapHei: Int = this.lmap.hei;
-        for (cy in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
-            for (cx in 0...lmapWid) {
-                crenelCond = canPlaceCrenelAt(cx, cy);
+        for (cy in 0...this.lmap.hei) {
+            for (cx in 0...this.lmap.wid) {
+                var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = canPlaceCrenelAt(cx, cy);
                 if (!crenelCond.canPlace && !crenelCond.isOnSlope) {
                     continue;
                 }
@@ -1191,8 +1172,7 @@ class DookuCastle extends BiomeDisp {
                 var var23: Int;
                 var23 = widthLeft + 1;
                 for (i in 1...var23) {
-                    var cond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
-                    cond = canPlaceCrenelAt(cx + i, cy);
+                    var cond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } = canPlaceCrenelAt(cx + i, cy);
                     if (cond.isNextToWall) {
                         nextToWall = true;
                     }
@@ -1204,7 +1184,8 @@ class DookuCastle extends BiomeDisp {
                 if (!nextToWall && !onSlope) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var var61: Int = (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx - 1 + cy * lmap2.wid] : 0);
+                    var xx: Int = cx - 1;
+                    var var61: Int = (xx >= 0 && xx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[xx + cy * lmap2.wid] : 0);
                     if (var61 & 1 == 0) {
                         if (widthLeft < 2) {
                             tile = "crenelSmallLeft";
@@ -1261,7 +1242,8 @@ class DookuCastle extends BiomeDisp {
                     } else {
                         var lmap3: LevelMap;
                         lmap3 = this.lmap;
-                        var var110: Int = (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + 1 + cy * lmap3.wid] : 0);
+                        var xx2: Int = cx + 1;
+                        var var110: Int = (xx2 >= 0 && xx2 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[xx2 + cy * lmap3.wid] : 0);
                         if (var110 & 64 != 0) {
                             tile = "crenelSlopeLeft";
                         } else {
@@ -1290,21 +1272,9 @@ class DookuCastle extends BiomeDisp {
             }
         }
         var lmap5: LevelMap = this.lmap;
-        var hei2: Int = lmap5.hei;
-        for (var6 in 0...hei2) {
-            var wid3: Int;
-            wid3 = lmap5.wid;
-            for (var9 in 0...wid3) {
-                if (var9 >= 0 && var9 < lmap5.wid && var6 >= 0 && var6 < lmap5.hei) {
-                    var decoGrid3: Array<Int>;
-                    decoGrid3 = lmap5.decoGrid;
-                    var var10: Int;
-                    var10 = var9 + var6 * lmap5.wid;
-                    if (!((var10 : UInt) >= (decoGrid3.length : UInt))) {
-                        var var164: Int;
-                        var164 = decoGrid3[var10];
-                    }
-                }
+        for (var6 in 0...lmap5.hei) {
+            for (var9 in 0...lmap5.wid) {
+                var df: Int = ((var9 >= 0 && var9 < lmap5.wid && var6 >= 0 && var6 < lmap5.hei ? lmap5.decoGrid[var9 + var6 * lmap5.wid] : 0) & -2);
             }
         }
     }

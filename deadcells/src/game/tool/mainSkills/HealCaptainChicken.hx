@@ -33,39 +33,26 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
 
     public override function onStart(): Void {
         super.onStart();
-        var healCalls2: Int = this.healCalls;
-        this.healCalls = healCalls2 + 1;
+        var healCalls2: Int = this.healCalls++;
         var u: String;
         if (healCalls2 >= 3) {
-            var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-            if (current == null) {
-                u = null;
-            } else {
-                u = current.userNick;
-            }
+            var cur = en.tpet.CaptainChicken.getCurrent();
+            u = cur == null ? null : cur.userNick;
             var gameTwitch: tool.TwitchIrc = this.hero._level.game.twitch;
-            var var33: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet car il ne répondait pas.", { _user: "@" + u });
-            var var35: String = (gameTwitch.mainChannel == null ? "__main" : gameTwitch.mainChannel);
-            gameTwitch.sendMessage(var35, var33);
+            var msg = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet car il ne répondait pas.", { _user: "@" + u });
+            gameTwitch.sendMessage(gameTwitch.mainChannel == null ? "__main" : gameTwitch.mainChannel, msg);
             this.hero._level.game.log.twitch(GetText.inlineL113(Lang.t, "Votre poulet ::user:: ne répond pas, un nouveau vote a été lancé.", { _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
             this.hero._level.game.banCurrentChicken();
         } else {
-            var current2: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-            if (current2 == null) {
-                u = null;
-            } else {
-                u = current2.userNick;
-            }
+            var cur2 = en.tpet.CaptainChicken.getCurrent();
+            u = cur2 == null ? null : cur2.userNick;
             this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Soin demandé à ::user:: (tentative ::n::)", { _user: "@" + u, _n: this.healCalls }), 5820824, Assets.getItem("Flask1"), 0.66);
             if (this.hero._level.game.data.twitchNewVoteSystem) {
                 this.hero._level.game.sendTwitchExtensionMessage("needHealing", haxe.format.JsonPrinter.print({ count: this.healCalls }, null, null));
             } else {
-                var gameTwitch2: tool.TwitchIrc;
-                gameTwitch2 = this.hero._level.game.twitch;
-                var var97: String;
-                var97 = GetText.inlineL113(Lang.t, "Poulet ::user::, j'ai besoin d'un soin : choisissez \"::cmdYes::\" ou \"::cmdNo::\".", { _user: "@" + u, _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal" });
-                var var99: String = (gameTwitch2.mainChannel == null ? "__main" : gameTwitch2.mainChannel);
-                gameTwitch2.sendMessage(var99, var97);
+                var gameTwitch2: tool.TwitchIrc = this.hero._level.game.twitch;
+                var msg2 = GetText.inlineL113(Lang.t, "Poulet ::user::, j'ai besoin d'un soin : choisissez \"::cmdYes::\" ou \"::cmdNo::\".", { _user: "@" + u, _cmdYes: ["heal", "potion", "life"].join("\", \""), _cmdNo: "noheal" });
+                gameTwitch2.sendMessage(gameTwitch2.mainChannel == null ? "__main" : gameTwitch2.mainChannel, msg2);
             }
         }
     }

@@ -122,62 +122,19 @@ class PullBomb extends en.LevelTrap {
         var var138: Float = Math.cos(a) * pow_ * dr;
         var var36: Bool;
         if (e._level != null) {
-            var var25: LevelMap;
-            if (e._level == null) {
-                var25 = null;
-            } else {
-                var25 = e._level.map;
-            }
-            if (var25 != null) {
-                var var142: LevelMap;
-                if (e._level == null) {
-                    var142 = null;
-                } else {
-                    var142 = e._level.map;
-                }
-                var eCx: Int;
-                eCx = e.cx;
-                var var146: Int;
-                var146 = e.cy + 1;
-                var var171: LevelMap;
-                var var173: Int;
-                var var174: Int;
-                if (var142.hasColl(eCx, var146)) {
-                    var eYr: Float;
-                    eYr = e.yr;
-                    var var28: LevelMap;
-                    if (e._level == null) {
-                        var28 = null;
-                    } else {
-                        var28 = e._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var28.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                    if (eYr >= groundYr && e.dy == 0.0) {
-                        var36 = true;
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var171 = null;
-                            } else {
-                                var171 = e._level.map;
-                            }
-                            var173 = e.cx;
-                            var174 = e.cy;
-                            var36 = var173 >= 0 && var173 < var171.wid && var174 >= 0 && var174 < var171.hei && var171.collisions[var173 + var174 * var171.wid] & 512 != 0;
-                        } else {
-                            var36 = false;
-                        }
-                    }
+            if ((e._level == null ? null : e._level.map) != null) {
+                if ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    var36 = true;
                 } else {
                     if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+                        var var171: LevelMap;
                         if (e._level == null) {
                             var171 = null;
                         } else {
                             var171 = e._level.map;
                         }
-                        var173 = e.cx;
-                        var174 = e.cy;
+                        var var173: Int = e.cx;
+                        var var174: Int = e.cy;
                         var36 = var173 >= 0 && var173 < var171.wid && var174 >= 0 && var174 < var171.hei && var171.collisions[var173 + var174 * var171.wid] & 512 != 0;
                     } else {
                         var36 = false;
@@ -189,13 +146,7 @@ class PullBomb extends en.LevelTrap {
         } else {
             var36 = false;
         }
-        var var191: Float;
-        if (var36) {
-            var191 = ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py);
-        } else {
-            var191 = py;
-        }
-        e.bump(var138, var191, null);
+        e.bump(var138, (var36 ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
         e.setAffectS(68, 0.1);
         if (!e.cd._hasSetF(792723456, 0.06 * e.cd.baseFps, false)) {
             var var228: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);

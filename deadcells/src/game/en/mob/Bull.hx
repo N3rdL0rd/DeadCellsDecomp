@@ -327,7 +327,11 @@ class Bull extends en.Mob {
         }
         this.currentTarget = e;
         var ad = tool.atk.AttackUtils.createFromMob(this, this.infCharge.power, null);
-        ad.onHit = (source, target) -> __anon_27651(__ClosureCtx_12637.Ctx(ad, this), source, target);
+        ad.onHit = function(source, target) {
+            if (ad.hitResult == HitResult.Block) {
+                this.interruptCharge();
+            }
+        };
         tool.atk.AttackUtils.hit(ad, this.currentTarget);
     }
 

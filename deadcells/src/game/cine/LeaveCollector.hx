@@ -73,14 +73,8 @@ class LeaveCollector extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var7: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        var10 = var9;
-        tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -89,37 +83,14 @@ class LeaveCollector extends GameCinematic {
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
-        this.onSkip = () -> {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
+        this.onSkip = function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        var var10: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var10 == null) {
-            var11 = null;
-        } else {
-            var11 = function(): Float {
-
-        return cast((var10)(), Float);
-    
-        };
-        }
-        var var12: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        if (var12 == null) {
-            var13 = null;
-        } else {
-            var13 = function(var1: Float): Void {
-
-        (var12)(var1);
-    
-        };
-        }
-        tw2.create_(var11, var13, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         coll.closeSay();
         pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
         this.destroyed = true;
-        return;
     };
     }
 

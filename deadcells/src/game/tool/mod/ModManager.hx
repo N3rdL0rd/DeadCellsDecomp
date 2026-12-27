@@ -34,29 +34,23 @@ class ModManager {
     }
 
     public function refreshModsList(): Void {
-        var bytes: haxe.io.Bytes = cast null;
-        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
-        var var1: tool.mod.ModManager = this;
-        var pop2: Dynamic;
-        do {
-            pop2 = this.modStates.pop();
-        } while (pop2 != null);
+        var bytes: haxe.io.Bytes;
+        var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; };
+        while (this.modStates.pop() != null) {
+        }
         var mods: Array<Item> = Item.listSubscribed();
         var modItems: Array<Item> = new Array();
         if (mods != null) {
             for (mod in mods) {
-                var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; };
-                inf = mod.getInstallInfo();
+                var inf = mod.getInstallInfo();
                 if (inf == null) {
                     continue;
                 }
-                var infPath: String;
-                infPath = inf.path;
-                var hasScriptFolder: Bool;
-                hasScriptFolder = sys.FileSystem.exists(inf.path + "/Scripts");
-                var infPath2: String;
-                infPath2 = inf.path;
-                if (!sys.FileSystem.exists(inf.path + "/res.pak") && !hasScriptFolder || !sys.FileSystem.exists(inf.path + "/settings.json")) {
+                var hasScriptFolder: Bool = sys.FileSystem.exists(inf.path + "/Scripts");
+                if (!sys.FileSystem.exists(inf.path + "/res.pak") && !hasScriptFolder) {
+                    continue;
+                }
+                if (!sys.FileSystem.exists(inf.path + "/settings.json")) {
                     continue;
                 }
                 try {
@@ -72,64 +66,42 @@ class ModManager {
                 } catch (var19:Dynamic) {
                     data = null;
                 }
-                if (data == null || data.name == null) {
+                if (data == null) {
                     continue;
                 }
-                this.modStates.push(new tool.mod.ModManager.ModState(mod, data.name + " (" + (cast (haxe.Int64.toStr((mod.id : UID).getInt64())) : String) + ")", inf.path + "/res.pak", hasScriptFolder));
+                if (data.name == null) {
+                    continue;
+                }
+                this.modStates.push(new ModState(mod, data.name + " (" + haxe.Int64.toStr((mod.id : UID).getInt64()) + ")", inf.path + "/res.pak", hasScriptFolder));
                 modItems.push(mod);
             }
             var query: Query = Query.details(modItems);
             query.set_returnKeyValueTags(true);
-            query.send((this_) -> {
-        var result: Pkg_steam_ugc_Query_Result;
-        var bShouldWarn: Bool;
-        var modIndex: Int;
-        var modStates2: Array<Dynamic>;
-        var int64: Dynamic;
-        var int642: Dynamic;
-        var var55: Bool;
-        var modStates3: Array<Dynamic>;
-        if (this_ && var1.modStates != null) {
-            var resultsReturned2: Int = query.resultsReturned;
-            for (i in 0...resultsReturned2) {
-                result = query.getResult(i);
-                bShouldWarn = true;
-                if (result != null && result.keyValueTags != null) {
-                    modIndex = 0;
-                    while (modIndex < result.keyValueTags.length) {
-                        if (result.keyValueTags[modIndex].key == "warnMeta") {
-                            break;
+            query.send((bSuccess) -> {
+                if (bSuccess && this.modStates != null) {
+                    for (i in 0...query.resultsReturned) {
+                        var result: Pkg_steam_ugc_Query_Result = query.getResult(i);
+                        var bShouldWarn: Bool = true;
+                        if (result != null && result.keyValueTags != null) {
+                            var modIndex: Int = 0;
+                            while (modIndex < result.keyValueTags.length && result.keyValueTags[modIndex].key != "warnMeta") {
+                                modIndex++;
+                            }
+                            bShouldWarn = modIndex >= result.keyValueTags.length || result.keyValueTags[modIndex].value == "true";
                         }
-                        modIndex++;
-                    }
-                    bShouldWarn = modIndex >= result.keyValueTags.length || result.keyValueTags[modIndex].value == "true";
-                }
-                if (result != null && result.id != null) {
-                    modIndex = 0;
-                    while (true) {
-                        modStates2 = var1.modStates;
-                        if (modIndex < modStates2.length) {
-                            int64 = (var1.modStates[modIndex].item.id : UID).getInt64();
-                            int642 = (result.id : UID).getInt64();
-                            var55 = int64.high != int642.high || int64.low != int642.low;
-                        } else {
-                            var55 = false;
+                        if (result != null && result.id != null) {
+                            var modIndex2: Int = 0;
+                            while (modIndex2 < this.modStates.length && (this.modStates[modIndex2].item.id : UID).getInt64() != (result.id : UID).getInt64()) {
+                                modIndex2++;
+                            }
+                            if (modIndex2 < this.modStates.length) {
+                                this.modStates[modIndex2].shouldWarn = bShouldWarn;
+                            }
                         }
-                        if (!var55) {
-                            break;
-                        }
-                        modIndex++;
-                    }
-                    modStates3 = var1.modStates;
-                    if (modIndex < modStates3.length) {
-                        var1.modStates[modIndex].shouldWarn = bShouldWarn;
                     }
                 }
-            }
-        }
-        query.close();
-        return;
-    });
+                query.close();
+            });
         }
     }
 
@@ -306,49 +278,29 @@ class ModState {
     }
 
     public function updateFileList(): Void {
-        var fileInput: sys.io.FileInput = cast null;
-        var modPakInfo: hxd.fmt.pak.Data = cast null;
-        var directories: Array<hxd.fmt.pak.Data.File> = null;
-        var fullPaths: Array<String> = null;
-        var i: Int = 0;
-        var var24: Int = 0;
-        var content2: Array<hxd.fmt.pak.Data.File> = null;
-        var f: hxd.fmt.pak.Data.File = cast null;
-        var fileList2: Array<String> = null;
-        var var44: String = null;
         try {
             if (this.fileList.length == 0 && sys.FileSystem.exists(this.pakPath)) {
-                fileInput = sys.io.File.read(this.pakPath);
-                modPakInfo = (new hxd.fmt.pak.Reader(fileInput)).readHeader();
-                directories = new Array();
-                fullPaths = new Array();
-                i = 0;
+                var fileInput: sys.io.FileInput = sys.io.File.read(this.pakPath);
+                var modPakInfo: hxd.fmt.pak.Data = (new hxd.fmt.pak.Reader(fileInput)).readHeader();
+                var directories: Array<hxd.fmt.pak.Data.File> = new Array();
+                var fullPaths: Array<String> = new Array();
+                var i: Int = 0;
                 directories.push(modPakInfo.root);
                 fullPaths.push("");
-                while (true) {
-                    if (i >= directories.length) {
-                        break;
-                    }
-                    var24 = 0;
-                    content2 = cast directories[i].content;
-                    while (true) {
-                        if (var24 >= content2.length) {
-                            break;
-                        }
-                        f = content2[var24];
-                        var24++;
+                while (i < directories.length) {
+                    var j: Int = 0;
+                    var content: Array<hxd.fmt.pak.Data.File> = directories[i].content;
+                    while (j < content.length) {
+                        var f: hxd.fmt.pak.Data.File = content[j];
+                        j++;
                         if (f.isDirectory) {
                             directories.push(f);
                             fullPaths.push(fullPaths[i] + "/" + f.name);
-                            continue;
+                        } else {
+                            this.fileList.push(fullPaths[i] + "/" + f.name);
                         }
-                        fileList2 = cast this.fileList;
-                        var44 = fullPaths[i] + "/" + f.name;
-                        fileList2.push(var44);
-                        continue;
                     }
                     i++;
-                    continue;
                 }
             }
         } catch (var1:Dynamic) {

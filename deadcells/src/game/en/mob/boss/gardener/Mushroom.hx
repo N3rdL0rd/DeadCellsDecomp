@@ -826,21 +826,10 @@ class Mushroom extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var9: LevelMap;
-        var var55: LevelMap;
-        var cx2: Int;
-        var var58: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var82: LevelMap;
-        var var84: Int;
-        var var85: Int;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.y;
         } else {
@@ -853,57 +842,41 @@ class Mushroom extends en.Interactive {
         var spr4: HSprite = this.spr;
         spr4.posChanged = true;
         spr4.scaleY = this.sprScaleY;
+        var var21: Bool;
         if (this._level != null) {
+            var var9: LevelMap;
             if (this._level == null) {
                 var9 = null;
             } else {
                 var9 = this._level.map;
             }
             if (var9 != null) {
+                var var55: LevelMap;
                 if (this._level == null) {
                     var55 = null;
                 } else {
                     var55 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var58: Int;
                 var58 = this.cy + 1;
-                if (var55.hasColl(cx2, var58)) {
-                    yr2 = this.yr;
+                if (var55.hasColl(cx2, var58) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var21 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var82: LevelMap;
                     if (this._level == null) {
-                        var13 = null;
+                        var82 = null;
                     } else {
-                        var13 = this._level.map;
+                        var82 = this._level.map;
                     }
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var82 = null;
-                            } else {
-                                var82 = this._level.map;
-                            }
-                            var84 = this.cx;
-                            var85 = this.cy;
-                            var21 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
+                    var var84: Int;
+                    var84 = this.cx;
+                    var var85: Int;
+                    var85 = this.cy;
+                    var21 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var82 = null;
-                        } else {
-                            var82 = this._level.map;
-                        }
-                        var84 = this.cx;
-                        var85 = this.cy;
-                        var21 = var84 >= 0 && var84 < var82.wid && var85 >= 0 && var85 < var82.hei && var82.collisions[var84 + var85 * var82.wid] & 512 != 0;
-                    } else {
-                        var21 = false;
-                    }
+                    var21 = false;
                 }
             } else {
                 var21 = false;

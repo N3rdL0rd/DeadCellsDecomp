@@ -2721,7 +2721,7 @@ class BiomeDisp extends LevelDisp {
 
     public function addFloorStamps(name: String, scale: Null<Float>, ratio: Null<Float>): Void {
         if (scale == null) {
-            0.11;
+            scale = 0.11;
         }
         if (ratio == null) {
             ratio = this.lmap.biome.floorStamps;
@@ -2778,11 +2778,9 @@ class BiomeDisp extends LevelDisp {
         for (s in segs) {
             var rects: Array<Rectangle>;
             rects = this.lmap.parser.scanRectangles(s, 2, colSelector, null);
-            var var46: ((Dynamic, Dynamic) -> Int) = (((a, b) -> a.x - b.x) == null ? null : (a, b) -> a.x - b.x);
-            rects.sort(var46);
-            var rectsLength: Int;
-            rectsLength = rects.length;
-            for (i in 0...rectsLength) {
+            var byX: (Rectangle, Rectangle)->Int = (a, b) -> a.x - b.x;
+            rects.sort(byX);
+            for (i in 0...rects.length) {
                 this._addFloorStamps(rects[i], i == 0, i == rects.length - 1);
             }
         }
@@ -5816,26 +5814,7 @@ class BiomeDisp extends LevelDisp {
             mcx = r.x + m.cx;
             var mcy: Int;
             mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
-            var var18: Float;
-            var var226: Int;
-            var var30: Float;
-            var var230: Int;
-            var t: h2d.Tile;
-            var px: Float;
-            var py: Int;
-            var l: PointLight;
-            var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }>;
-            var assetsFx: SpriteLib;
-            var sbAddProps2: HSpriteBatch;
-            var var274: Null<Float>;
-            var var276: Null<Float>;
-            var light_: HSpriteBE;
-            var light_Pivot: SpritePivot;
-            var window: HSpriteBE;
-            var var396: Int;
-            switch (mCustomId) {
+            switch (m.customId) {
                 case "armory":
                     super.addTile(this.groupBackProps, "armory_corps", mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                     super.addTile(this.groupFrontWallProps, "armory_dome", mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
@@ -5844,38 +5823,22 @@ class BiomeDisp extends LevelDisp {
                 case "PrisonwoodenBeam", "alchemyBibli", "armor", "billot", "spawnerDecoPlatform", "spawnerJunk", "spawnerPillar":
                     super.addTile(this.groupBackProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
                 case "brasero":
-                    var18 = mcx;
-                    var18 += m.xr;
-                    var18 *= 24.0;
-                    var226 = Std.int(var18);
-                    var30 = mcy;
-                    var30 += m.yr;
-                    var30 += 1.0;
-                    var30 *= 24.0;
-                    this.addBrasero(var226, Std.int(var30));
+                    this.addBrasero(Std.int((mcx + m.xr) * 24.0), Std.int((mcy + m.yr + 1.0) * 24.0));
                 case "candle":
-                    var18 = mcx;
-                    var18 += m.xr;
-                    var18 *= 24.0;
-                    var230 = Std.int(var18);
-                    var30 = mcy;
-                    var30 += m.yr;
-                    var30 += 1.0;
-                    var30 *= 24.0;
-                    this.addCandle(var230, Std.int(var30));
+                    this.addCandle(Std.int((mcx + m.xr) * 24.0), Std.int((mcy + m.yr + 1.0) * 24.0));
                 case "flagMetaObject":
-                    t = Assets.common.getTileRandom("flagMetaObject", 0.5, 0.0, this.rng.random, null);
-                    px = (r.x + m.cx + m.width * 0.5) * 24.0;
-                    py = (r.y + m.cy) * 24;
+                    var t: h2d.Tile = Assets.common.getTileRandom("flagMetaObject", 0.5, 0.0, this.rng.random, null);
+                    var px: Float = (r.x + m.cx + m.width * 0.5) * 24.0;
+                    var py: Int = (r.y + m.cy) * 24;
                     super.addPixelTile(this.groupBackProps, t, px, py + 72, 262144, null, null, null, null, null);
                     this.addLantern(px, py + 48);
-                    l = super.addLight(px, py + 120, 16777215, 6.0, 0.8, 0.2, false);
+                    var l: PointLight = super.addLight(px, py + 120, 16777215, 6.0, 0.8, 0.2, false);
                     l.depth = 0.5;
-                    rays = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }>);
-                    assetsFx = Assets.fx;
-                    sbAddProps2 = this.sbAddProps;
-                    var274 = 0.5;
-                    var276 = 0.0;
+                    var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; }> = [];
+                    var assetsFx: SpriteLib = Assets.fx;
+                    var sbAddProps2: HSpriteBatch = this.sbAddProps;
+                    var var274: Null<Float> = 0.5;
+                    var var276: Null<Float> = 0.0;
                     if (var276 == null) {
                         var276 = 0.0;
                     }
@@ -5885,8 +5848,8 @@ class BiomeDisp extends LevelDisp {
                     if (sbAddProps2.tile.isDisposed() && assetsFx.pages.length == 1) {
                         sbAddProps2.tile.setTexture(assetsFx.pages[0].innerTex);
                     }
-                    light_ = new HSpriteBE(sbAddProps2, assetsFx, "treasureGodRay", 0);
-                    light_Pivot = light_.pivot;
+                    var light_: HSpriteBE = new HSpriteBE(sbAddProps2, assetsFx, "treasureGodRay", 0);
+                    var light_Pivot: SpritePivot = light_.pivot;
                     light_Pivot.centerFactorX = cast(var274, Float);
                     light_Pivot.centerFactorY = cast(var276, Float);
                     light_Pivot.usingFactor = true;
@@ -5895,7 +5858,7 @@ class BiomeDisp extends LevelDisp {
                     light_.a = 0.75;
                     light_.x = px;
                     light_.y = py - 36.0;
-                    this.bossFlags.push(cast { x: px, y: py, h: m.height * 24, rays: rays });
+                    this.bossFlags.push({ x: px, y: py, h: m.height * 24, rays: cast rays });
                 case "lantern":
                     this.addLantern(Std.int((mcx + m.xr) * 24.0), Std.int((mcy + m.yr + 1.0) * 24.0));
                 case "bibliRoof", "prionSmallWindow":
@@ -5904,10 +5867,10 @@ class BiomeDisp extends LevelDisp {
                     super.addTile(this.groupBackProps, "skeletonSpawn", mcx, mcy, cast 0, 0.76, cast 0, 0.76, null, null, null, null, null, null);
                 case "spawnerWindow":
                     super.addTile(this.groupBackWallProps, "spawnerWindow", mcx, mcy, 0.5, 0.5, 0.5, 0.5, null, null, null, null, null, null);
-                    window = super.addFX("spawnWindow", mcx, mcy, 0.31, 0.44);
+                    var window: HSpriteBE = super.addFX("spawnWindow", mcx, mcy, 0.31, 0.44);
                     super.addLight(window.x, window.y + 72.0, 1046779, 4.0, 0.8, 0.2, false);
                 case "torch":
-                    var396 = Std.int((mcx + m.xr) * 24.0);
+                    var var396: Int = Std.int((mcx + m.xr) * 24.0);
                     this.addTorch(var396, Std.int((mcy + m.yr + 1.0) * 24.0), null);
                 case "towerBottomLeft":
                     super.addTile(this.groupBackWalls, "towerBottom", mcx + 2, mcy, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
@@ -5917,8 +5880,6 @@ class BiomeDisp extends LevelDisp {
                     super.addTile(this.groupFrontWalls, "towerBottom", mcx + 10, mcy + 2, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
                 case "weaponDeco":
                     super.addTile(this.groupBackWallProps, m.customId, mcx, mcy, m.xr, m.yr, m.xr, m.yr, null, null, null, null, null, null);
-                default:
-                    continue;
             }
         }
     }
@@ -6124,35 +6085,21 @@ class BiomeDisp extends LevelDisp {
 
     public function _addFloorJunk(z: DecoZone, density: Float): Void {
         var inside: Bool = z.flags & 8 != 0;
-        var var51: Int = Type.enumIndex(this.junkMode);
-        var var10: RandDeck;
         var deck: RandDeck;
-        switch (var51) {
-            case 0:
-                if (inside) {
-                    var10 = this.floorJunkDeck;
-                } else {
-                    var10 = null;
-                }
-                deck = var10;
-            case 1:
-                if (inside) {
-                    var10 = this.floorJunkDeck;
-                } else {
-                    var10 = this.outsideJunkDeck;
-                }
-                deck = var10;
-            case 2:
-                var10 = this.floorJunkDeck;
-                deck = var10;
+        switch (this.junkMode) {
+            case JunkMode.OnlyInside:
+                deck = inside ? this.floorJunkDeck : null;
+            case JunkMode.InsideOutside:
+                deck = inside ? this.floorJunkDeck : this.outsideJunkDeck;
+            case JunkMode.SameInsideOutside:
+                deck = this.floorJunkDeck;
             default:
-                var10 = null;
                 deck = null;
         }
-        if (var10 == null) {
+        if (deck == null) {
             return;
         }
-        if (var10 == this.floorJunkDeck && this.floorWallJunkDeck.size > 0 && z.gFlags & 8 != 0 && z.flags & 16 == 0 && z.flags & 262144 == 0) {
+        if (deck == this.floorJunkDeck && this.floorWallJunkDeck.size > 0 && z.gFlags & 8 != 0 && z.flags & 16 == 0 && z.flags & 262144 == 0) {
             deck = this.floorWallJunkDeck;
         }
         if (deck.size == 0) {
@@ -6163,8 +6110,8 @@ class BiomeDisp extends LevelDisp {
         var entries: Array<{ var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }> = ([] : Array<{ var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }>);
         var px: Int = z.xmin * 24;
         while (remainingWid > 0) {
-            var tile2: h2d.Tile = (cast deck.peek() : { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }).tile;
-            if (remainingWid < tile2.width) {
+            tile = (cast deck.peek() : { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }).tile;
+            if (remainingWid < tile.width) {
                 break;
             }
             var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; } = deck.pop();
@@ -6179,28 +6126,22 @@ class BiomeDisp extends LevelDisp {
             i++;
             entries.pop();
         }
-        var var92: Int = z.ymax * 24;
+        var py: Int = z.ymax * 24;
         var ranges: Array<{ var xmax: Int; var xmin: Int; }> = ([] : Array<{ var xmax: Int; var xmin: Int; }>);
         for (e in entries) {
-            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, var92, this.junkDecoFlags, 524288, null, (function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void { __anon_31616(var92, ranges, e, this, __a0, __a1, __a2, __a3, __a4, __a5, __a6, __a7); }), null, null);
+            tile = super.addPixelTile(this.floorJunkTileGroup, e.entry.tile, e.px, py, this.junkDecoFlags, 524288, null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, fx: Float, fy: Float, gx: Float, gy: Float): Void {
+                ranges.push({ xmax: xmax, xmin: xmin });
+                this.onAddFloorJunk(e.entry, e.px, py, xmin, xmax, ymin, ymax);
+            }), null, null);
         }
         for (r in ranges) {
-            var rXmax: Int;
-            rXmax = r.xmax;
+            var rXmax: Int = r.xmax;
             for (cx in r.xmin...rXmax) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var112: Int;
-                var112 = z.ymax - 1;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var wid2: Int;
-                wid2 = lmap2.wid;
-                var var113: Int;
-                var113 = cx + var112 * lmap2.wid;
-                var wid3: Int;
-                wid3 = lmap2.wid;
-                decoGrid2[var113] = lmap2.decoGrid[cx + var112 * lmap2.wid] | 524288;
+                var lmap2: LevelMap = this.lmap;
+                var wid2: Int = lmap2.wid;
+                var idx: Int = cx + (z.ymax - 1) * lmap2.wid;
+                var wid3: Int = lmap2.wid;
+                lmap2.decoGrid[idx] = lmap2.decoGrid[cx + (z.ymax - 1) * lmap2.wid] | 524288;
             }
         }
     }

@@ -8311,7 +8311,8 @@ class StatsPanel extends Process {
         this.updateCursor(id);
         this.gt.alpha = 0.0;
         var var43: Float = this.fContent.y + this.fContent.get_outerHeight();
-        this.gb.alpha = (this.contentMask.height < var43 ? 1.0 : 0.0);
+        var alpha: Float = (this.contentMask.height < var43 ? 1.0 : 0.0);
+        this.gb.alpha = alpha;
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.fContent.get_outerHeight() > this.contentMask.height));
         var sliderScroller2: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;

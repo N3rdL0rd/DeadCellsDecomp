@@ -3487,42 +3487,38 @@ class LevelMap implements hxbit.Serializable {
                 var var18: Bool;
                 if ((this.hasColl(x, y)) == wantedColl) {
                     if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                        if (this.collisions[x + y * this.wid] & 32 == 0) {
-                            if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                if (this.collisions[x + y * this.wid] & 64 == 0) {
-                                    if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                        if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                            if (this.hasColl(x, y + 1)) {
-                                                var18 = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                            } else {
-                                                var18 = true;
-                                            }
-                                        } else {
-                                            var18 = false;
-                                        }
+                        if (this.collisions[x + y * this.wid] & 32 != 0) {
+                            var18 = true;
+                        } else if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
+                            if (this.collisions[x + y * this.wid] & 64 != 0) {
+                                var18 = true;
+                            } else if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
+                                if (this.collisions[x + y * this.wid] & 8 != 0) {
+                                    if (this.hasColl(x, y + 1)) {
+                                        var18 = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
                                     } else {
-                                        var18 = false;
-                                    }
-                                } else {
-                                    var18 = true;
-                                }
-                            } else {
-                                if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
-                                    if (this.collisions[x + y * this.wid] & 8 != 0) {
-                                        if (this.hasColl(x, y + 1)) {
-                                            var18 = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
-                                        } else {
-                                            var18 = true;
-                                        }
-                                    } else {
-                                        var18 = false;
+                                        var18 = true;
                                     }
                                 } else {
                                     var18 = false;
                                 }
+                            } else {
+                                var18 = false;
                             }
                         } else {
-                            var18 = true;
+                            if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
+                                if (this.collisions[x + y * this.wid] & 8 != 0) {
+                                    if (this.hasColl(x, y + 1)) {
+                                        var18 = x >= 0 && x < this.wid && y - 1 >= 0 && y - 1 < this.hei && this.collisions[x + (y - 1) * this.wid] & 512 != 0;
+                                    } else {
+                                        var18 = true;
+                                    }
+                                } else {
+                                    var18 = false;
+                                }
+                            } else {
+                                var18 = false;
+                            }
                         }
                     } else {
                         if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {

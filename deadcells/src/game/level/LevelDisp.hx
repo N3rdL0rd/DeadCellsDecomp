@@ -157,12 +157,12 @@ class LevelDisp extends Process {
         var var9: Float = (datAmbient >> 16 & 255) * var7;
         var var12: Float = (datAmbient >> 8 & 255) * var7;
         var var81: Float = (datAmbient & 255) * var7;
-        (datAmbient >>> 24) * var7;
+        var varAlpha: Float = (datAmbient >>> 24) * var7;
         var scrollerAmbientLight: h3d.Vector = this.level.scroller.ambientLight;
         scrollerAmbientLight.x = var9;
         scrollerAmbientLight.y = var12;
         scrollerAmbientLight.z = var81;
-        scrollerAmbientLight.w = 1.0;
+        scrollerAmbientLight.w = (varAlpha = 1.0);
         var scrollerFogColor: h3d.Vector = this.level.scroller.fogColor;
         var var91: Int = -16777216 | dat.fog;
         scrollerFogColor.x = (var91 >> 16 & 255) / 255.0;
@@ -175,8 +175,7 @@ class LevelDisp extends Process {
         scrollerShadowColor.y = (var116 >> 8 & 255) / 255.0;
         scrollerShadowColor.z = (var116 & 255) / 255.0;
         scrollerShadowColor.w = (var116 >>> 24) / 255.0;
-        var var139: Null<Int> = (dat.cloud == null ? 16777215 : dat.cloud);
-        var var141: Int = -16777216 | cast(var139, Int);
+        var var141: Int = -16777216 | cast(dat.cloud == null ? 16777215 : dat.cloud, Int);
         this.cloudColor = new h3d.Vector((var141 >> 16 & 255) * 0.00392156862745098, (var141 >> 8 & 255) * 0.00392156862745098, (var141 & 255) * 0.00392156862745098, (var141 >>> 24) * 0.00392156862745098);
         this.level.scroller.fogFactor = dat.fogScale;
         var var163: Int = -16777216 | dat.smoke;
@@ -200,19 +199,18 @@ class LevelDisp extends Process {
         this.applyGroupLayerConf(this.groupFrontWalls, "MainFrontWalls");
         this.applyGroupLayerConf(this.groupFrontWallProps, "MainFrontWalls");
         this.applyLayerConf(this.sbLevelPropsFront, "MainFrontWalls");
-        this.level.scroller.depthScale = cast 110;
+        this.level.scroller.depthScale = cast(110.0, Float);
         if (this.smokeShader != null) {
             this.tgSmoke.removeShader(this.smokeShader);
         }
-        var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
+        var tex: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
         tex.set_wrap(h3d.mat.Wrap.Repeat);
         this.smokeShader = new Foggy(tex);
         (cast this.tgSmoke.addShader(this.smokeShader) : Foggy);
         if (dat.smokeShader != null) {
             var sdat: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; } = dat.smokeShader;
             if (sdat.mode != null) {
-                var smokeShader2: Foggy;
-                smokeShader2 = this.smokeShader;
+                var smokeShader2: Foggy = this.smokeShader;
                 smokeShader2.constModified = true;
                 smokeShader2.mode__ = cast(sdat.mode, Int);
             }
@@ -237,53 +235,20 @@ class LevelDisp extends Process {
         }
         var smokeColor3: h3d.Vector = this.smokeColor;
         var w2: Float = smokeColor3.w;
-        var var261: Float = smokeColor3.x * 0.33;
-        var var264: Float = smokeColor3.y * 0.33;
-        var var267: Float = smokeColor3.z * 0.33;
-        var var55: Float;
-        if (w2 < 0.0) {
-            var55 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var55 = 1.0;
-            } else {
-                var55 = w2;
-            }
-        }
+        var x2: Float = smokeColor3.x;
+        var y2: Float = smokeColor3.y;
+        var z2: Float = smokeColor3.z;
+        x2 *= 0.33;
+        y2 *= 0.33;
+        z2 *= 0.33;
+        var var55: Float = w2 < 0.0 ? 0.0 : (w2 > 1.0 ? 1.0 : w2);
         var var274: Int = Std.int(var55 * 255.0 + 0.499) << 24;
-        var var59: Float;
-        if (var261 < 0.0) {
-            var59 = 0.0;
-        } else {
-            if (var261 > 1.0) {
-                var59 = 1.0;
-            } else {
-                var59 = var261;
-            }
-        }
+        var var59: Float = x2 < 0.0 ? 0.0 : (x2 > 1.0 ? 1.0 : x2);
         var var279: Int = var274 | Std.int(var59 * 255.0 + 0.499) << 16;
-        var var65: Float;
-        if (var264 < 0.0) {
-            var65 = 0.0;
-        } else {
-            if (var264 > 1.0) {
-                var65 = 1.0;
-            } else {
-                var65 = var264;
-            }
-        }
+        var var65: Float = y2 < 0.0 ? 0.0 : (y2 > 1.0 ? 1.0 : y2);
         var var285: Int = var279 | Std.int(var65 * 255.0 + 0.499) << 8;
-        var var70: Float;
-        if (var267 < 0.0) {
-            var70 = 0.0;
-        } else {
-            if (var267 > 1.0) {
-                var70 = 1.0;
-            } else {
-                var70 = var267;
-            }
-        }
-        this.biomeFxColor = var285 | Std.int(var70 * 255.0 + 0.499) & 16777215;
+        var var70: Float = z2 < 0.0 ? 0.0 : (z2 > 1.0 ? 1.0 : z2);
+        this.biomeFxColor = (var285 | Std.int(var70 * 255.0 + 0.499)) & 16777215;
         if (!ui.Console.ME.flags.exists("nofx")) {
             this.loadCamFog(dat);
         }
@@ -919,68 +884,32 @@ class LevelDisp extends Process {
         }
     }
 
-    public function parallaxHFill(p: ParallaxGroup, tiles: Array<Dynamic>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
-        var var15: Float;
-        var var16: Float;
-        var fromX: Null<Float>;
-        if (inf.fill.fromX != null) {
-            var pBounds: h2d.col.Bounds = p.bounds;
-            var boundsXMin: Float = p.bounds.xMin;
-            var15 = pBounds.xMax;
-            var16 = pBounds.xMin;
-            var15 -= var16;
-            var16 = cast(inf.fill.fromX, Float);
-            var15 *= var16;
-            var var26: Float = boundsXMin + var15;
-            fromX = var26;
-        } else {
-            fromX = null;
-        }
-        var toX: Null<Float>;
-        if (inf.fill.toX != null) {
-            var pBounds2: h2d.col.Bounds = p.bounds;
-            var boundsXMin2: Float = p.bounds.xMin;
-            var15 = pBounds2.xMax;
-            var16 = pBounds2.xMin;
-            var15 -= var16;
-            var16 = cast(inf.fill.toX, Float);
-            var15 *= var16;
-            var var35: Float = boundsXMin2 + var15;
-            toX = var35;
-        } else {
-            toX = null;
-        }
-        if (inf.fill.hfill == 1) {
-            var fillDensityX: Float = cast(inf.fill.densityX, Float);
-            var15 = 0.0;
-            var density: Null<Float> = (var15 < fillDensityX ? inf.fill.densityX : 1.0);
-            var15 = cast(inf.fill.offsetY, Float);
-            var var45: Float = y + var15;
-            var fillScrollX2: Null<Float> = inf.fill.scrollX;
-            if (fillScrollX2 != null) {
-                var15 = cast(fillScrollX2, Float);
-                new hl.Ref(var15);
-            }
-            p.hfill(cast tiles, var45, fromX, toX, density, rng, onAdd);
-        } else {
-            if (inf.fill.hfill == 2) {
-                var16 = cast(inf.fill.offsetY, Float);
-                var var52: Float;
-                var52 = y + var16;
-                var fillMinSpaceX: Int;
-                fillMinSpaceX = cast(inf.fill.minSpaceX, Int);
-                var fillMaxSpaceX: Int;
-                fillMaxSpaceX = cast(inf.fill.maxSpaceX, Int);
-                var fillScrollX: Null<Float>;
-                fillScrollX = inf.fill.scrollX;
-                if (fillScrollX != null) {
-                    var16 = cast(fillScrollX, Float);
-                    new hl.Ref(var16);
-                }
-                p.hfillRand(cast tiles, var52, fromX, toX, fillMinSpaceX, fillMaxSpaceX, rng, onAdd, randomAdditionalTile);
-            }
-        }
-    }
+    public function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+	var fromX:Null<Float>;
+	if (inf.fill.fromX != null) {
+		var pBounds:h2d.col.Bounds = p.bounds;
+		var boundsXMin:Float = p.bounds.xMin;
+		fromX = boundsXMin + (pBounds.xMax - pBounds.xMin) * cast(inf.fill.fromX, Float);
+	} else {
+		fromX = null;
+	}
+	var toX:Null<Float>;
+	if (inf.fill.toX != null) {
+		var pBounds2:h2d.col.Bounds = p.bounds;
+		var boundsXMin2:Float = p.bounds.xMin;
+		toX = boundsXMin2 + (pBounds2.xMax - pBounds2.xMin) * cast(inf.fill.toX, Float);
+	} else {
+		toX = null;
+	}
+	if (inf.fill.hfill == 1) {
+		var density:Null<Float> = cast(inf.fill.densityX, Float) > 0 ? inf.fill.densityX : 1.0;
+		p.hfill(tiles, y + cast(inf.fill.offsetY, Float), fromX, toX, density, rng, onAdd, inf.fill.scrollX);
+	} else {
+		if (inf.fill.hfill == 2) {
+			p.hfillRand(tiles, y + cast(inf.fill.offsetY, Float), fromX, toX, cast(inf.fill.minSpaceX, Int), cast(inf.fill.maxSpaceX, Int), rng, onAdd, inf.fill.scrollX, randomAdditionalTile);
+		}
+	}
+}
 
     public function parallaxVFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void)): Void {
         var fromY: Null<Float>;

@@ -1768,62 +1768,15 @@ class HUD extends Process {
     }
 
     public function toggleVisibilityRightUI(b: Bool): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var _tween: Tween;
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
-        var tw4: Tweenie;
-        var var34: (Void -> Dynamic);
-        var var35: (Void -> Float);
-        var var36: ((Dynamic) -> Void);
-        var var37: ((Float) -> Void);
-        var tw5: Tweenie;
-        var var45: (Void -> Dynamic);
-        var var46: (Void -> Float);
-        var var47: ((Dynamic) -> Void);
-        var var48: ((Float) -> Void);
         if (b && !this.rightUIIsSemiHidden) {
             this.rightUIIsSemiHidden = b;
-            var tw2: Tweenie = this.tw;
-            
-            
-            var var8: ((Dynamic) -> Void) = (_setV) -> this.rightFlow.alpha = cast(_setV, Float);
-            var9 = var8;
-            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.rightFlow.alpha; }, var9, null, this.get_maxAlpha() / 3.0, 200.0);
-            var tw3: Tweenie = this.tw;
-            var var20: (Void -> Dynamic) = () -> this.topRightFlow.alpha;
-            if (var20 == null) {
-                var21 = null;
-            } else {
-                var21 = () -> cast(var20(), Float);
-            }
-            var var22: ((Dynamic) -> Void) = (_setV) -> this.topRightFlow.alpha = cast(_setV, Float);
-            var23 = var22;
-            _tween = Tweenie.inlineL357(tw3, var21, var23, null, this.get_maxAlpha() / 3.0, 200.0);
+            this.tw.create_(function(): Dynamic { return this.rightFlow.alpha; }, function(_setV: Dynamic): Void { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, null, 200.0);
+            this.tw.create_(function(): Dynamic { return this.topRightFlow.alpha; }, function(_setV: Dynamic): Void { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha() / 3.0, null, 200.0);
         } else {
             if (!b && this.rightUIIsSemiHidden) {
                 this.rightUIIsSemiHidden = b;
-                tw4 = this.tw;
-                var34 = () -> this.rightFlow.alpha;
-                if (var34 == null) {
-                    var35 = null;
-                } else {
-                    var35 = () -> cast(var34(), Float);
-                }
-                var36 = (_setV) -> this.rightFlow.alpha = cast(_setV, Float);
-                var37 = var36;
-                _tween = Tweenie.inlineL357(tw4, var35, var37, null, this.get_maxAlpha(), 200.0);
-                tw5 = this.tw;
-                var45 = () -> this.topRightFlow.alpha;
-                if (var45 == null) {
-                    var46 = null;
-                } else {
-                    var46 = () -> cast(var45(), Float);
-                }
-                var47 = (_setV) -> this.topRightFlow.alpha = cast(_setV, Float);
-                var48 = var47;
-                _tween = Tweenie.inlineL357(tw5, var46, var48, null, this.get_maxAlpha(), 200.0);
+                this.tw.create_(function(): Dynamic { return this.rightFlow.alpha; }, function(_setV: Dynamic): Void { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), null, 200.0);
+                this.tw.create_(function(): Dynamic { return this.topRightFlow.alpha; }, function(_setV: Dynamic): Void { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), null, 200.0);
             }
         }
     }

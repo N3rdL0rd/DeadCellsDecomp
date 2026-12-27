@@ -646,81 +646,36 @@ class ClusterGrenader extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var oldSkill: OldSkill;
         if (!super.inDetectArea(e)) {
-            oldSkill = super.getOldSkill("mainGrenade");
+            var oldSkill: OldSkill = super.getOldSkill("mainGrenade");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "mainGrenade";
             }
-        } else {
-            return true;
-        }
-        var var9: Room;
-        if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null) {
+            if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) == null) return false;
+            if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) return false;
+            if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == null) return false;
+            var id1: Int;
             if (this._level == null) {
-                var9 = null;
+                id1 = -1;
             } else {
-                var var11: LevelMap = (this._level == null ? null : this._level.map);
-                var9 = var11.getRoomAt(this.cx, this.cy);
+                var m1: LevelMap = this._level == null ? null : this._level.map;
+                var cx1: Int = this.cx;
+                var cy1: Int = this.cy;
+                id1 = (cx1 >= 0 && cx1 < m1.wid && cy1 >= 0 && cy1 < m1.hei) ? m1.cellToRoom[cx1 + cy1 * m1.wid] : -1;
             }
-        } else {
-            return false;
-        }
-        if (var9 != null) {
-            var var30: Room;
+            var id2: Int;
             if (e._level == null) {
-                var30 = null;
+                id2 = -1;
             } else {
-                var var32: LevelMap = (e._level == null ? null : e._level.map);
-                var30 = var32.getRoomAt(e.cx, e.cy);
+                var m2: LevelMap = e._level == null ? null : e._level.map;
+                var cx2: Int = e.cx;
+                var cy2: Int = e.cy;
+                id2 = (cx2 >= 0 && cx2 < m2.wid && cy2 >= 0 && cy2 < m2.hei) ? m2.cellToRoom[cx2 + cy2 * m2.wid] : -1;
             }
-            if (var30 != null) {
-                var var38: Int;
-                if (this._level == null) {
-                    var38 = -1;
-                } else {
-                    var var40: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var cy2: Int;
-                    cy2 = this.cy;
-                    var var48: Int = (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei ? var40.cellToRoom[cx2 + cy2 * var40.wid] : -1);
-                    var38 = var48;
-                }
-                var var53: Int;
-                if (e._level == null) {
-                    var53 = -1;
-                } else {
-                    var var55: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var eCy: Int;
-                    eCy = e.cy;
-                    var var67: Int = (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei ? var55.cellToRoom[eCx + eCy * var55.wid] : -1);
-                    var53 = var67;
-                }
-                var var72: Room;
-                if (var38 != var53) {
-                    if (this._level == null) {
-                        var72 = null;
-                    } else {
-                        var var74: LevelMap = (this._level == null ? null : this._level.map);
-                        var72 = var74.getRoomAt(this.cx, this.cy);
-                    }
-                } else {
-                    return true;
-                }
-                var var21: Room;
-                if (e._level == null) {
-                    var21 = null;
-                } else {
-                    var var80: LevelMap = (e._level == null ? null : e._level.map);
-                    var21 = var80.getRoomAt(e.cx, e.cy);
-                }
-                return var72.isConnected(var21);
-            }
+            if (id1 == id2) return true;
+            return (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected(e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
         }
-        return false;
+        return true;
     }
 
     public override function onLand(floors: Float): Void {

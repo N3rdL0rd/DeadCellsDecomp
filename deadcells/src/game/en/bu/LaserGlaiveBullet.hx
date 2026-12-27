@@ -65,15 +65,15 @@ class LaserGlaiveBullet extends en.Bullet {
     public function bounce(): Void {
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.removeIf(function(e: Entity): Bool {
-        var var8: Entity;
-        if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
-            var arg0HitEntities: Array<Dynamic> = this.hitEntities;
-            var8 = arg0HitEntities[arg0HitEntities.length - 1];
-        } else {
-            return true;
-        }
-        return e == var8;
-    });
+            var var8: Entity;
+            if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
+                var h: Array<Entity> = this.hitEntities;
+                var8 = h[h.length - 1];
+            } else {
+                return true;
+            }
+            return e == var8;
+        });
         th.filterByDistance(this.maxDist * 0.041666666666666664, null, null);
         th.filterUntargetables();
         th.removeBreakables();

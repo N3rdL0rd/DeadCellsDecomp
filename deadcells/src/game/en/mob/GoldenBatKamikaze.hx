@@ -41,10 +41,8 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         atk.dynOnChargeStart = () -> {
         this.move.stop();
         atk.playChargeSfx(null, null);
-        var var12: en.mob.GoldenBatKamikaze = this;
-        var12.dx *= 0.5;
-        var var14: en.mob.GoldenBatKamikaze = this;
-        var14.dy *= 0.5;
+        this.dx *= 0.5;
+        this.dy *= 0.5;
         return;
     };
         atk.dynOnCharging = function(r: Float) {
@@ -52,7 +50,13 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27966(__ClosureCtx_13065.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.playReleaseSfx(null, null);
+        this._level.viewport.shakeS(1.0, 1.0, 0.5);
+        en.mob.BatKamikazeTemplate.explode(this, inf);
+        this.markAsSuicided();
+        this.kill();
+    };
     }
 
     public override function dropLoot(): Void {

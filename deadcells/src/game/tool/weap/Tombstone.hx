@@ -179,14 +179,11 @@ class Tombstone extends tool.Cooldown.Weapon {
         var doomedOne: Bool = false;
         for (mob in targetMobs) {
             if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.fastCheck.exists(1428160512)) {
-                var var78: Int = (this.modelNumRandDeck != null ? cast(this.modelNumRandDeck.pop(), Int) : 1);
-                this.modelNum = var78;
+                this.modelNum = (this.modelNumRandDeck != null ? (this.modelNumRandDeck.pop() : Null<Int>) : 1);
                 var tombstone: en.TombstoneEntity;
                 tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
                 tombstone.init();
-                var mobCd: tool.Cooldown;
-                mobCd = mob.cd;
-                mobCd._setF(1428160512, cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
+                mob.cd._setF(1428160512, cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
                 doomedOne = true;
             } else {
                 if (ratio <= 0.0) {

@@ -35,45 +35,26 @@ class Prison extends BiomeDisp {
         this.biome = biome;
         switch (biome) {
             case "PrisonCorrupt":
-                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var var69: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-                var69[0] = cast { tile: "bigDoor", space: 5 };
-                this.bigDoorTiles = cast hl.types.ArrayObj.alloc(var69);
-                var var76: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-                var76[0] = cast { tile: "smallDoor", space: 3 };
-                this.smallDoorTiles = cast hl.types.ArrayObj.alloc(var76);
+                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigDoorTiles = [{ tile: "bigDoor", space: 5 }];
+                this.smallDoorTiles = [{ tile: "smallDoor", space: 3 }];
                 this.fxTorch = "fxTorchYellow";
                 this.fxCauldron = "fxTorchYellow";
                 this.fxBrasero = "fxTorchYellow";
             case "PrisonDepths":
-                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var var99: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(2);
-                var99[0] = cast { tile: "bigDoor", space: 6 };
-                var99[1] = cast { tile: "prisonBigAlcove", space: 6 };
-                this.bigDoorTiles = cast hl.types.ArrayObj.alloc(var99);
-                var var111: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-                var111[0] = cast { tile: "smallDoor", space: 4 };
-                this.smallDoorTiles = cast hl.types.ArrayObj.alloc(var111);
-                var toTexture4: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var toTexture2: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallBg_1.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                var var128: hl.NativeArray<h3d.mat.Texture> = new hl.NativeArray<h3d.mat.Texture>(3);
-                var128[0] = toTexture4;
-                var128[1] = toTexture2;
-                var loadCache2: hxd.res.Image = (cast loader.loadCache("scroller/prison/archeSmallBg_2.png", hxd.res.Image) : hxd.res.Image);
-                var128[2] = loadCache2.toTexture();
-                this.smallHoleBgTex = cast hl.types.ArrayObj.alloc(var128);
-                var toTexture5: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var toTexture3: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/archeSmallFg_1.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var loader2: hxd.res.Loader = hxd.Res.get_loader();
-                var var148: hl.NativeArray<h3d.mat.Texture> = new hl.NativeArray<h3d.mat.Texture>(3);
-                var148[0] = toTexture5;
-                var148[1] = toTexture3;
-                var loadCache3: hxd.res.Image = (cast loader2.loadCache("scroller/prison/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image);
-                var148[2] = loadCache3.toTexture();
-                this.smallHoleFgTex = cast hl.types.ArrayObj.alloc(var148);
+                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigDoorTiles = [{ tile: "bigDoor", space: 6 }, { tile: "prisonBigAlcove", space: 6 }];
+                this.smallDoorTiles = [{ tile: "smallDoor", space: 4 }];
+                var texBg0:h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallBg_0.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var texBg1:h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallBg_1.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var loaderBg:hxd.res.Loader = hxd.Res.get_loader();
+                this.smallHoleBgTex = [texBg0, texBg1, (cast loaderBg.loadCache("scroller/prison/archeSmallBg_2.png", hxd.res.Image) : hxd.res.Image).toTexture()];
+                var texFg0:h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallFg_0.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var texFg1:h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("scroller/prison/archeSmallFg_1.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                var loaderFg:hxd.res.Loader = hxd.Res.get_loader();
+                this.smallHoleFgTex = [texFg0, texFg1, (cast loaderFg.loadCache("scroller/prison/archeSmallFg_2.png", hxd.res.Image) : hxd.res.Image).toTexture()];
                 this.fxTorch = "fxTorchTurquoise";
                 this.fxCauldron = "fxTorchYellow";
                 this.fxBrasero = "fxTorchYellow";
@@ -84,28 +65,20 @@ class Prison extends BiomeDisp {
                 Assets.loadAtlas(DynamicLoadAtlas.FxMedusa);
                 Assets.loadAtlas(DynamicLoadAtlas.FxTick);
                 Assets.loadAtlas(DynamicLoadAtlas.FxLibrarian);
-                this.bigHoleBgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                this.bigHoleFgTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var var179: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-                var179[0] = cast { tile: "bigDoor", space: 5 };
-                this.bigDoorTiles = cast hl.types.ArrayObj.alloc(var179);
-                var var187: hl.NativeArray<{ var space: Int; var tile: String; }> = new hl.NativeArray<{ var space: Int; var tile: String; }>(1);
-                var187[0] = cast { tile: "smallDoor", space: 3 };
-                this.smallDoorTiles = cast hl.types.ArrayObj.alloc(var187);
+                this.bigHoleBgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerA.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigHoleFgTex = (cast hxd.Res.get_loader().loadCache("scroller/prison/prisonStartScrollerB.png", hxd.res.Image) : hxd.res.Image).toTexture();
+                this.bigDoorTiles = [{ tile: "bigDoor", space: 5 }];
+                this.smallDoorTiles = [{ tile: "smallDoor", space: 3 }];
                 this.fxTorch = "fxTorchTurquoise";
                 this.fxCauldron = "fxTorchYellow";
                 this.fxBrasero = "fxTorchYellow";
             default:
                 throw "unhandled biome";
         }
-        var var198: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var198[0] = cast { inner: 13466880, outer: 5515264 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var198);
+        var colorsData:Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 13466880, outer: 5515264 }];
         this.groupBackWallProps.addShader(new GlowKey(colorsData));
         if (biome == "PrisonCorrupt") {
-            var var204: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var204[0] = cast { inner: 13466880, outer: 5515264, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-            colorsData = cast hl.types.ArrayObj.alloc(var204);
+            colorsData = [{ inner: 13466880, outer: 5515264, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
             this.groupMainProps.addShader(new GlowKey(colorsData));
         }
     }
@@ -685,7 +658,7 @@ class Prison extends BiomeDisp {
     public function addMushroom(px: Int, py: Int): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("glowingMushroom") || (levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length <= 0) {
+        if ((0 : Int) < (0 : Int) || !levelSlib.groups.exists("glowingMushroom") || (levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "glowingMushroom";
         }
         var f: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length);

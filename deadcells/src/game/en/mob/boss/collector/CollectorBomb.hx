@@ -1019,38 +1019,15 @@ class CollectorBomb extends en.Grenade {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
-        var var4: Float;
-        if (this.spr != null) {
-            var4 = this.spr.x;
-        } else {
-            var4 = (this.cx + this.xr) * 24.0;
-        }
-        glow2.x = var4;
-        glow2.posChanged = true;
-        var var31: Float;
-        if (this.spr != null) {
-            var31 = this.spr.y;
-        } else {
-            var31 = (this.cy + this.yr) * 24.0;
-        }
-        glow2.y = var31;
-        var var40: Float = 0.7 + Math.random() * 0.30000000000000004;
-        this.glow.alpha = var40;
+        var glow: HSprite = this.glow;
+        glow.posChanged = true;
+        glow.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
+        glow.posChanged = true;
+        glow.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+        this.glow.alpha = 0.7 + Math.random() * 0.30000000000000004;
         if (!this.cd._hasSetF(1619001344, 0.2 * this.cd.baseFps, false)) {
             if (this.target == null) {
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var var68: Float;
-                var68 = this.cx + this.xr;
-                var var22: LevelMap;
-                if (this._level == null) {
-                    var22 = null;
-                } else {
-                    var22 = this._level.map;
-                }
-                fx2.showGrenadeTarget(this, var68 * 24.0, (var22.getGroundY(this.cx, this.cy) + 1) * 24, this.explosionRadius);
+                this._level.fx.showGrenadeTarget(this, (this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
             } else {
                 this._level.fx.showGrenadeTarget(this, this.target.x, this.target.y, this.explosionRadius);
             }

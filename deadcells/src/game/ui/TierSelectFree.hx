@@ -168,127 +168,127 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function firstOnResize(): Void {
-        var var2: Null<Float> = 0.5;
-        var var4: Null<Float> = 1.0;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
-        if (var4 == null) {
-            var4 = 0.0;
-        }
-        if (var2 == null) {
-            var2 = 0.0;
-        }
-        var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff");
-        if (selection2 != null) {
-            selection2.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = cast(var2, Float);
-        pivot2.centerFactorY = cast(var4, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
-        if (zzSmooth0 != null) {
-            hSprite.smooth = zzSmooth0;
-        }
-        this.arrowUp = hSprite;
-        var var62: Null<Float> = 0.5;
-        var var19: Null<Float> = 1.0;
-        var arrowUp3: h2d.Object<Dynamic> = this.arrowUp;
-        if (var19 == null) {
-            var19 = 0.0;
-        }
-        if (var62 == null) {
-            var62 = 0.0;
-        }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp");
-        if (arrowUp3 != null) {
-            arrowUp3.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = cast(var62, Float);
-        pivot3.centerFactorY = cast(var19, Float);
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
-        if (zzSmooth1 != null) {
-            hSprite2.smooth = zzSmooth1;
-        }
-        this.arrowUpOn = hSprite2;
-        var arrowUp2: HSprite = this.arrowUp;
-        arrowUp2.posChanged = true;
-        arrowUp2.x = this.selection.width / 2.0;
-        this.arrowUpOn.alpha = 0.0;
-        var var85: Null<Float> = 0.5;
-        var var28: Null<Float> = 0.0;
-        var selection3: h2d.TileGroup.ScaleGrid = this.selection;
-        if (var28 == null) {
-            var28 = 0.0;
-        }
-        if (var85 == null) {
-            var85 = 0.0;
-        }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff");
-        if (selection3 != null) {
-            selection3.addChild(hSprite3);
-        }
-        var pivot4: SpritePivot = hSprite3.pivot;
-        pivot4.centerFactorX = cast(var85, Float);
-        pivot4.centerFactorY = cast(var28, Float);
-        pivot4.usingFactor = true;
-        pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
-        if (zzSmooth2 != null) {
-            hSprite3.smooth = zzSmooth2;
-        }
-        this.arrowDown = hSprite3;
-        var var102: Null<Float> = 0.5;
-        var var32: Null<Float> = 0.0;
-        var arrowDown3: h2d.Object<Dynamic> = this.arrowDown;
-        if (var32 == null) {
-            var32 = 0.0;
-        }
-        if (var102 == null) {
-            var102 = 0.0;
-        }
-        var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown");
-        if (arrowDown3 != null) {
-            arrowDown3.addChild(hSprite4);
-        }
-        var pivot5: SpritePivot = hSprite4.pivot;
-        pivot5.centerFactorX = cast(var102, Float);
-        pivot5.centerFactorY = cast(var32, Float);
-        pivot5.usingFactor = true;
-        pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
-        if (zzSmooth3 != null) {
-            hSprite4.smooth = zzSmooth3;
-        }
-        this.arrowDownOn = hSprite4;
-        var arrowDown2: HSprite = this.arrowDown;
-        arrowDown2.posChanged = true;
-        arrowDown2.x = this.selection.width / 2.0;
-        var arrowDown4: HSprite = this.arrowDown;
-        arrowDown4.posChanged = true;
-        arrowDown4.y = this.selection.height / 2.0;
-        this.arrowDownOn.alpha = 0.0;
-        this.fInfo = new h2d.Flow(null);
-        this.fInfo.set_minWidth(this.fInfo.set_maxWidth(this.fTier.maxWidth));
-        this.fInfo.set_minHeight(this.fInfo.set_maxHeight(this.get_infoHei()));
-        this.fInfo.set_horizontalAlign(this.fInfo.set_verticalAlign(h2d.FlowAlign.Middle));
-        this.fInfo.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
-        this.fb.addChild(this.fInfo);
-        this.infoTotalText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.infoTotalText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.infoTotalText.set_textAlign(h2d.Align.MultilineCenter);
-        this.fInfo.addChild(this.infoTotalText);
-        this.infoRecommendedText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
-        this.infoRecommendedText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.infoRecommendedText.set_textAlign(h2d.Align.MultilineCenter);
-        this.fInfo.addChild(this.infoRecommendedText);
-        super.firstOnResize();
-        this.curTotalScrolls = this.chosenBrut + this.chosenTact + this.chosenSurv;
-        this.updateArrowsVisuals();
+    var zzSmooth0: Null<Bool> = null;
+    var var2: Null<Float> = 0.5;
+    var var4: Null<Float> = 1.0;
+    var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+    if (var4 == null) {
+        var4 = 0.0;
     }
+    if (var2 == null) {
+        var2 = 0.0;
+    }
+    var hSprite: HSprite = new HSprite(Assets.ui, "selectArrowUpOff", 0, null);
+    if (selection2 != null) {
+        selection2.addChild(hSprite);
+    }
+    var pivot2: SpritePivot = hSprite.pivot;
+    pivot2.centerFactorX = cast(var2, Float);
+    pivot2.centerFactorY = cast(var4, Float);
+    pivot2.usingFactor = true;
+    pivot2.isUndefined = false;
+    if (zzSmooth0 != null) {
+        hSprite.smooth = zzSmooth0;
+    }
+    this.arrowUp = hSprite;
+    var zzSmooth1: Null<Bool> = null;
+    var var62: Null<Float> = 0.5;
+    var var19: Null<Float> = 1.0;
+    var arrowUp3: h2d.Object<Dynamic> = this.arrowUp;
+    if (var19 == null) {
+        var19 = 0.0;
+    }
+    if (var62 == null) {
+        var62 = 0.0;
+    }
+    var hSprite2: HSprite = new HSprite(Assets.ui, "selectArrowUp", 0, null);
+    if (arrowUp3 != null) {
+        arrowUp3.addChild(hSprite2);
+    }
+    var pivot3: SpritePivot = hSprite2.pivot;
+    pivot3.centerFactorX = cast(var62, Float);
+    pivot3.centerFactorY = cast(var19, Float);
+    pivot3.usingFactor = true;
+    pivot3.isUndefined = false;
+    if (zzSmooth1 != null) {
+        hSprite2.smooth = zzSmooth1;
+    }
+    this.arrowUpOn = hSprite2;
+    var arrowUp2: HSprite = this.arrowUp;
+    arrowUp2.posChanged = true;
+    arrowUp2.x = this.selection.width / 2.0;
+    this.arrowUpOn.alpha = 0.0;
+    var zzSmooth2: Null<Bool> = null;
+    var var85: Null<Float> = 0.5;
+    var var28: Null<Float> = 0.0;
+    var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+    if (var28 == null) {
+        var28 = 0.0;
+    }
+    if (var85 == null) {
+        var85 = 0.0;
+    }
+    var hSprite3: HSprite = new HSprite(Assets.ui, "selectArrowDownOff", 0, null);
+    if (selection3 != null) {
+        selection3.addChild(hSprite3);
+    }
+    var pivot4: SpritePivot = hSprite3.pivot;
+    pivot4.centerFactorX = cast(var85, Float);
+    pivot4.centerFactorY = cast(var28, Float);
+    pivot4.usingFactor = true;
+    pivot4.isUndefined = false;
+    if (zzSmooth2 != null) {
+        hSprite3.smooth = zzSmooth2;
+    }
+    this.arrowDown = hSprite3;
+    var zzSmooth3: Null<Bool> = null;
+    var var102: Null<Float> = 0.5;
+    var var32: Null<Float> = 0.0;
+    var arrowDown3: h2d.Object<Dynamic> = this.arrowDown;
+    if (var32 == null) {
+        var32 = 0.0;
+    }
+    if (var102 == null) {
+        var102 = 0.0;
+    }
+    var hSprite4: HSprite = new HSprite(Assets.ui, "selectArrowDown", 0, null);
+    if (arrowDown3 != null) {
+        arrowDown3.addChild(hSprite4);
+    }
+    var pivot5: SpritePivot = hSprite4.pivot;
+    pivot5.centerFactorX = cast(var102, Float);
+    pivot5.centerFactorY = cast(var32, Float);
+    pivot5.usingFactor = true;
+    pivot5.isUndefined = false;
+    if (zzSmooth3 != null) {
+        hSprite4.smooth = zzSmooth3;
+    }
+    this.arrowDownOn = hSprite4;
+    var arrowDown2: HSprite = this.arrowDown;
+    arrowDown2.posChanged = true;
+    arrowDown2.x = this.selection.width / 2.0;
+    var arrowDown4: HSprite = this.arrowDown;
+    arrowDown4.posChanged = true;
+    arrowDown4.y = this.selection.height / 2.0;
+    this.arrowDownOn.alpha = 0.0;
+    this.fInfo = new h2d.Flow(null);
+    this.fInfo.set_minWidth(this.fInfo.set_maxWidth(this.fTier.maxWidth));
+    this.fInfo.set_minHeight(this.fInfo.set_maxHeight(this.get_infoHei()));
+    this.fInfo.set_horizontalAlign(this.fInfo.set_verticalAlign(h2d.FlowAlign.Middle));
+    this.fInfo.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
+    this.fb.addChild(this.fInfo);
+    this.infoTotalText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
+    this.infoTotalText.set_textColor(cast(Text.COLORS.get("ST"), Int));
+    this.infoTotalText.set_textAlign(h2d.Align.MultilineCenter);
+    this.fInfo.addChild(this.infoTotalText);
+    this.infoRecommendedText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
+    this.infoRecommendedText.set_textColor(cast(Text.COLORS.get("ST"), Int));
+    this.infoRecommendedText.set_textAlign(h2d.Align.MultilineCenter);
+    this.fInfo.addChild(this.infoRecommendedText);
+    super.firstOnResize();
+    this.curTotalScrolls = this.chosenBrut + this.chosenTact + this.chosenSurv;
+    this.updateArrowsVisuals();
+}
 
     public override function onResize(): Void {
         super.onResize();
@@ -907,21 +907,10 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.hud.hideBuffs();
             pr.Game.ME.resume();
         }
-        var tw2: Tweenie = this.tw;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var89: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    }, null, fbY - var89, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+        var ts: ui.TierSelect = this;
+        var tween: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fControlLabel.alpha; }, function(_setV: Dynamic): Void { ts.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
+        var tween2: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fb.y; }, function(_setV: Dynamic): Void { var fb2: FlowBox = ts.fb; fb2.posChanged = true; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
         }
@@ -936,21 +925,14 @@ class TierSelectFree extends TierSelect {
             pr.Game.ME.hud.hideBuffs();
             pr.Game.ME.resume();
         }
-        var tw2: Tweenie = this.tw;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        var var45: (Void -> Dynamic) = () -> this.fb.y;
-        var var46: (Void -> Float) = (var45 == null ? null : () -> cast(var45(), Float));
-        var var47: ((Dynamic) -> Void) = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-        var var48: ((Float) -> Void);
-        var48 = var47;
-        var fbY: Float = this.fb.y;
-        var var52: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(var46, var48, null, fbY - var52, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+        var ts: ui.TierSelect = this;
+        var tween: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fControlLabel.alpha; }, function(_setV: Dynamic): Void { ts.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
+        var tween2: libs.misc.Tween = this.tw.create_(function(): Dynamic { return ts.fb.y; }, function(_setV: Dynamic): Void {
+            var fb2: ui.FlowBox = ts.fb;
+            fb2.posChanged = true;
+            fb2.y = cast(_setV, Float);
+        }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        tween2.onEnd = function(): Void { ts.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
         }

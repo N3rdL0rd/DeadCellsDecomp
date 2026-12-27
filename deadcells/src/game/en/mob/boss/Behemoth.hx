@@ -1033,48 +1033,20 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var7: LevelMap = (this._level == null ? null : this._level.map);
                     if (var7 != null) {
                         var var53: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx2: Int;
-                        cx2 = this.cx;
-                        var var56: Int;
-                        var56 = this.cy + 1;
-                        var var80: LevelMap;
-                        var var82: Int;
-                        var var83: Int;
-                        if (var53.hasColl(cx2, var56)) {
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var11: LevelMap = (this._level == null ? null : this._level.map);
-                            var groundYr: Float;
-                            groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr2 >= groundYr && this.dy == 0.0) {
+                        if (var53.hasColl(this.cx, this.cy + 1)) {
+                            if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                                 var21 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var80 = null;
-                                    } else {
-                                        var80 = this._level.map;
-                                    }
-                                    var82 = this.cx;
-                                    var83 = this.cy;
-                                    var21 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
-                                } else {
-                                    var21 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var80 = null;
-                                } else {
-                                    var80 = this._level.map;
-                                }
-                                var82 = this.cx;
-                                var83 = this.cy;
-                                var21 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
+                            } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                                var var80: LevelMap = (this._level == null ? null : this._level.map);
+                                var21 = this.cx >= 0 && this.cx < var80.wid && this.cy >= 0 && this.cy < var80.hei && var80.collisions[this.cx + this.cy * var80.wid] & 512 != 0;
                             } else {
                                 var21 = false;
                             }
+                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var var80: LevelMap = (this._level == null ? null : this._level.map);
+                            var21 = this.cx >= 0 && this.cx < var80.wid && this.cy >= 0 && this.cy < var80.hei && var80.collisions[this.cx + this.cy * var80.wid] & 512 != 0;
+                        } else {
+                            var21 = false;
                         }
                     } else {
                         var21 = false;

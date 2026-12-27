@@ -59,7 +59,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
     public function updateState(): Void {
         var var16: Bool;
         if (!this.isOpened) {
-            var length2: Int = (this.lvl.entitiesByClass.get(54511) : Array<Dynamic>).length;
+            var length2: Int = (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>).length;
             var var41: Array<en.inter.button.ATSwitch> = ([] : Array<en.inter.button.ATSwitch>);
             for (var15 in (cast this.lvl.entitiesByClass.get(54511) : Array<en.inter.button.ATSwitch>)) {
                 if (var15.isActivated()) {
@@ -72,8 +72,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         }
         if (var16) {
             Audio.ME.stopMusic(cast 1);
-            var lvlLDisp: LevelDisp = this.lvl.lDisp;
-            var disp: AncientTemple = Std.downcast(lvlLDisp, AncientTemple);
+            var disp: AncientTemple = Std.downcast(this.lvl.lDisp, AncientTemple);
             if (disp == null) {
                 throw "nope, should be disp.AncientTemple";
             }

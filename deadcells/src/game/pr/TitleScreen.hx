@@ -372,7 +372,11 @@ class TitleScreen extends Pkg_ui_Process {
             tool.DLC.installMask = var7;
             tool.DLC.installMaskCacheDirty = false;
         }
-        this.build.set_text(Std.string('v${Main.GAME_VERSION} ($var36${tool.DLC.installMask} - Steam)'));
+        var versionID: String = var36 + tool.DLC.installMask;
+        versionID += " - Steam";
+        var buildTxt: Text = this.build;
+        var text: String = Std.string('v${Main.GAME_VERSION} (${versionID})');
+        buildTxt.set_text(text);
         var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.getCurrent();
         if (lg != null && lg.isMod) {
             var build2: Text = this.build;
@@ -403,8 +407,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.isMainMenu = true;
         this.clearMenu();
         this.addMenu(GetText.inlineL113(Lang.t, "Jouer", null), () -> this.playMenu(), null, null);
-        var var30: (Void -> Void) = this.showOptions.bind(null);
-        this.addMenu(GetText.inlineL113(Lang.t, "Options", null), var30, null, null);
+        this.addMenu(GetText.inlineL113(Lang.t, "Options", null), (this.showOptions.bind(null) : Void -> Void), null, null);
         var slotName: String = GetText.inlineL113(Lang.t, "Slot ::index::", { _index: cast(Main.ME.options.curSlot, Int) + 1 });
         this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde : ::name::", { _name: slotName }), this.saveMenu, null, null);
         if (Main.canOpenURL()) {
@@ -420,10 +423,11 @@ class TitleScreen extends Pkg_ui_Process {
             Boot.exit();
         }, null, null);
         this.news.onMove = function() {
-        if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer)) {
-            this.selectNews(true);
-        }
-    };
+            var controller: tool.Controller.ControllerAccess = this.controller;
+            if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer)) {
+                this.selectNews(true);
+            }
+        };
         this.fControlLabel.reflow();
         this.select(0);
     }
@@ -661,7 +665,8 @@ class TitleScreen extends Pkg_ui_Process {
         var mi: { var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; } = cast { t: t, inter: inter, cb: cb, isEnable: isEnable, help: help };
         this.menuItems.push(mi);
         inter.onClick = function(e: hxd.Event) {
-        if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && this.menuItems.length != 0) {
+        var controller: tool.Controller.ControllerAccess = this.controller;
+        if (!controller.manualLock && !controller.parent.isLocked && (controller.parent.exclusiveId == null || controller.parent.exclusiveId == controller.id) && !(Sys.time() < controller.parent.suspendTimer) && this.menuItems.length != 0) {
             if (this.menuItems[this.curMenu].isEnable && !this.newsSelected) {
                 var audioTmp1 = Audio.ME;
                 var loaderTmp1 = hxd.Res.get_loader();

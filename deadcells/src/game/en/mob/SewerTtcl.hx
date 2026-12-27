@@ -866,6 +866,7 @@ class SewerTtcl extends en.Mob {
     }
 
     public function isPfLongEnoughForSweep(): Bool {
+        var self = this;
         if (super.get_pf() == null) {
             return false;
         }
@@ -873,32 +874,17 @@ class SewerTtcl extends en.Mob {
         while (true) {
             var var25: Int = this.cx + rightCount + 1;
             var cy2: Int = this.cy;
-            var var7: LevelMap;
-            if (this._level == null) {
-                var7 = null;
-            } else {
-                var7 = this._level.map;
-            }
+            var var7: LevelMap = (self._level == null ? null : self._level.map);
             var var59: Bool;
             if (var7.hasColl(var25, cy2 + 1)) {
-                var var12: LevelMap;
-                if (this._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = this._level.map;
-                }
+                var var12: LevelMap = (self._level == null ? null : self._level.map);
                 var59 = !(var12.hasColl(var25, cy2));
             } else {
                 var59 = false;
             }
             var var119: Bool;
             if (var59) {
-                var var61: LevelMap;
-                if (this._level == null) {
-                    var61 = null;
-                } else {
-                    var61 = this._level.map;
-                }
+                var var61: LevelMap = (self._level == null ? null : self._level.map);
                 var var64: Int = cy2 + 1;
                 var var19: Bool;
                 if (var25 >= 0 && var25 < var61.wid && cy2 + 1 >= 0 && cy2 + 1 < var61.hei) {
@@ -931,32 +917,17 @@ class SewerTtcl extends en.Mob {
         while (true) {
             var var125: Int = this.cx - leftCount - 1;
             var cy3: Int = this.cy;
-            var var128: LevelMap;
-            if (this._level == null) {
-                var128 = null;
-            } else {
-                var128 = this._level.map;
-            }
+            var var128: LevelMap = (self._level == null ? null : self._level.map);
             var var169: Bool;
             if (var128.hasColl(var125, cy3 + 1)) {
-                var var150: LevelMap;
-                if (this._level == null) {
-                    var150 = null;
-                } else {
-                    var150 = this._level.map;
-                }
+                var var150: LevelMap = (self._level == null ? null : self._level.map);
                 var169 = !(var150.hasColl(var125, cy3));
             } else {
                 var169 = false;
             }
             var var233: Bool;
             if (var169) {
-                var var171: LevelMap;
-                if (this._level == null) {
-                    var171 = null;
-                } else {
-                    var171 = this._level.map;
-                }
+                var var171: LevelMap = (self._level == null ? null : self._level.map);
                 var var174: Int = cy3 + 1;
                 var var231: Bool;
                 if (var125 >= 0 && var125 < var171.wid && cy3 + 1 >= 0 && cy3 + 1 < var171.hei) {

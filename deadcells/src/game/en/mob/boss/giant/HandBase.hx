@@ -43,44 +43,34 @@ class ShootGridPattern implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var grid2: Array<Null<Bool>> = cast this.grid;
+        var grid2: Array<Bool> = (cast this.grid : Array<Bool>);
         if (grid2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var var19: Int = grid2.length + 1;
             if (var19 >= 0 && var19 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var19;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var19;
+                }
             } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
                 }
@@ -90,17 +80,13 @@ class ShootGridPattern implements hxbit.Serializable {
             for (var10 in grid2) {
                 var var52: Int;
                 var52 = (var10 ? 1 : 0);
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
+                var out6: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out6.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos5 + 1;
-                b5[pos5] = var52;
+                @:privateAccess {
+                    out6.b[out6.pos++] = var52;
+                }
             }
         }
         var wid2: Int = this.wid;
@@ -109,19 +95,17 @@ class ShootGridPattern implements hxbit.Serializable {
             if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                 (@:privateAccess out7.__expand(0));
             }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = wid2;
+            @:privateAccess {
+                out7.b[out7.pos++] = wid2;
+            }
         } else {
             var out8: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                 (@:privateAccess out8.__expand(0));
             }
-            var b7: hl.Bytes = (@:privateAccess out8.b);
-            var pos7: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos7 + 1;
-            b7[pos7] = 128;
+            @:privateAccess {
+                out8.b[out8.pos++] = 128;
+            }
             var out9: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                 (@:privateAccess out9.__expand(0));
@@ -135,19 +119,17 @@ class ShootGridPattern implements hxbit.Serializable {
             if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                 (@:privateAccess out10.__expand(0));
             }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = hei2;
+            @:privateAccess {
+                out10.b[out10.pos++] = hei2;
+            }
         } else {
             var out11: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                 (@:privateAccess out11.__expand(0));
             }
-            var b9: hl.Bytes = (@:privateAccess out11.b);
-            var pos9: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos9 + 1;
-            b9[pos9] = 128;
+            @:privateAccess {
+                out11.b[out11.pos++] = 128;
+            }
             var out12: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                 (@:privateAccess out12.__expand(0));
@@ -1042,241 +1024,183 @@ class HandBase extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var112: Float;
-        var var18: Bool;
-        var var6: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var spr5: HSprite;
-        var x2: Float;
-        var var229: Float;
-        var rotationTarget: Float;
-        var r: Float;
-        var var42: Float;
-        var var39: Float;
-        var spr6: HSprite;
-        var spr7: HSprite;
-        var var319: Float;
-        var v: Float;
-        var v1: Float;
-        var curAnim: String;
-        var chargingOldSkill2: OldSkill;
-        var var410: Float;
-        var spr8: HSprite;
-        var var487: Float;
-        var var559: String;
-        super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        spr2.y -= this.hei * 0.5;
-        this.time += super.get_tmod();
-        var maskShaderUvDelta__: h3d.Vector = this.maskShader.uvDelta__;
-        maskShaderUvDelta__.x = this.time * 0.015 * (this.right ? -1 : 1);
-        maskShaderUvDelta__.y = 0.0;
-        maskShaderUvDelta__.z = 0.0;
-        maskShaderUvDelta__.w = 1.0;
-        var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale__;
-        maskShaderUvScale__.x = this.impulseDir;
-        maskShaderUvScale__.y = 1.0;
-        maskShaderUvScale__.z = 0.0;
-        maskShaderUvScale__.w = 1.0;
-        if (this.curAction == en.mob.boss.giant.GHAction.GH_Idle && !this.forceClosed) {
-            var spr3: HSprite = this.spr;
-            var var88: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid) * 2.0;
-            spr3.posChanged = true;
-            spr3.x = var88;
-            var spr4: HSprite = this.spr;
-            var y2: Float = spr4.y;
-            var var98: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
-            spr4.posChanged = true;
-            spr4.y = y2 + var98 * 4.0;
-            if (!super.aiLocked()) {
-                this.idleTime += super.get_tmod() / 60.0;
-            }
+    super.postUpdate();
+    var spr2: HSprite = this.spr;
+    spr2.posChanged = true;
+    spr2.y -= this.hei * 0.5;
+    this.time += super.get_tmod();
+    var maskShaderUvDelta__: h3d.Vector = this.maskShader.uvDelta__;
+    maskShaderUvDelta__.x = this.time * 0.015 * (this.right ? -1 : 1);
+    maskShaderUvDelta__.y = 0.0;
+    maskShaderUvDelta__.z = 0.0;
+    maskShaderUvDelta__.w = 1.0;
+    var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale__;
+    maskShaderUvScale__.x = this.impulseDir;
+    maskShaderUvScale__.y = 1.0;
+    maskShaderUvScale__.z = 0.0;
+    maskShaderUvScale__.w = 1.0;
+    if (this.curAction == en.mob.boss.giant.GHAction.GH_Idle && !this.forceClosed) {
+        var spr3: HSprite = this.spr;
+        var var88: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid) * 2.0;
+        spr3.posChanged = true;
+        spr3.x = var88;
+        var spr4: HSprite = this.spr;
+        var y2: Float = spr4.y;
+        var var98: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
+        spr4.posChanged = true;
+        spr4.y = y2 + var98 * 4.0;
+        if (!super.aiLocked()) {
+            this.idleTime += super.get_tmod() / 60.0;
         }
-        if (this.curAction == en.mob.boss.giant.GHAction.GH_Swipe) {
-            if (super.isChargingSkill("swipe")) {
-                cd2 = this.cd;
-                var112 = 0.015 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(-1610612736)) {
-                    var18 = true;
-                } else {
-                    var6 = Math.ffloor(var112 * 1000.0);
-                    var6 /= 1000.0;
-                    get2 = cd2.fastCheck.get(-1610612736);
-                    if (get2 == null || !(var6 < get2.frames) || !false) {
-                        if (var6 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var6;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1610612736, var6);
-                                cd2.fastCheck.set(-1610612736, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var18 = false;
-                }
-                if (!var18) {
-                    spr5 = this.spr;
-                    x2 = spr5.x;
-                    var6 = 2.0 + Math.random() * 2.0;
-                    var6 *= Std.random(2) * 2 - 1;
-                    spr5.posChanged = true;
-                    spr5.x = x2 + var6;
-                }
-                if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
-                    tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
-                }
+    }
+    if (this.curAction == en.mob.boss.giant.GHAction.GH_Swipe) {
+        if (super.isChargingSkill("swipe")) {
+            if (!this.cd._hasSetS(-1610612736, 0.015, false)) {
+                var spr5: HSprite = this.spr;
+                var x2: Float = spr5.x;
+                var var6: Float = 2.0 + Math.random() * 2.0;
+                var6 *= Std.random(2) * 2 - 1;
+                spr5.posChanged = true;
+                spr5.x = x2 + var6;
             }
-            if (this.cd.fastCheck.exists(1075838976)) {
-                if (!this.cd._hasSetS(-1606418432, 0.03, false)) {
-                    this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
-                    this._level.fx.giantSparkTrail(this);
-                }
-                if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
-                    tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
-                }
-            }
-        }
-        if (super.isChargingSkill("chargeSuper")) {
-            if (this.right) {
-                var229 = Math.PI * 0.25;
-            } else {
-                var229 = -Math.PI * 0.25;
-            }
-            rotationTarget = var229;
-            var chargingOldSkill: OldSkill = super.getChargingOldSkill();
-            if (chargingOldSkill.chargeF <= 0.01) {
-                r = 1.0;
-            } else {
-                var42 = chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
-                var39 = 1.0 - var42;
-                var42 = (1.0 - var42 < 0.0 ? 0.0 : (var39 > 1.0 ? 1.0 : var39));
-                r = var42;
-            }
-            this.setGlowAlpha(r, 1);
-            if (!this.cd._hasSetS(-1604321280, 0.03, false)) {
-                spr6 = this.spr;
-                var42 = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-                spr6.posChanged = true;
-                spr6.x = var42;
-                spr7 = this.spr;
-                var42 = spr7.y + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-                spr7.posChanged = true;
-                spr7.y = var42;
-            }
-        } else {
-            if (!super.isChargingSkill("bulletHell") && !super.isChargingSkill("stompHell") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell") {
-                if (this.cd.fastCheck.exists(20971520)) {
-                    if (this.right) {
-                        var319 = Math.PI * 0.25;
-                    } else {
-                        var319 = -Math.PI * 0.25;
-                    }
-                    rotationTarget = var319;
-                } else {
-                    rotationTarget = 0.0;
-                    if (this.glowFx.alpha > 0.0) {
-                        v = this.glowFx.alpha;
-                        v1 = v - super.get_tmod() * 0.045;
-                        if (v1 < 0.0) {
-                            v1 = 0.0;
-                        }
-                        this.setGlowAlpha(v1, null);
-                    }
-                }
-            } else {
-                rotationTarget = 0.0;
-                if (this.glowFx.alpha < 1.0) {
-                    v = this.glowFx.alpha;
-                    v1 = v + super.get_tmod() * 0.04;
-                    if (v1 > 1.0) {
-                        v1 = 1.0;
-                    }
-                    this.setGlowAlpha(v1, -1);
-                }
-            }
-        }
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            curAnim = anim.stack[0].group;
-        } else {
-            curAnim = null;
-        }
-        this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
-        if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.fastCheck.exists(144703488) || super.isChargingSkill("stomp") || this.cd.fastCheck.exists(1080033280) || super.isChargingSkill("doubleStomp"))) {
             if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
-        if (this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid) {
-            if (super.isChargingSkill("shootGrid")) {
-                chargingOldSkill2 = super.getChargingOldSkill();
-                if (chargingOldSkill2.chargeF <= 0.01) {
-                    r = 1.0;
-                } else {
-                    var410 = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
-                    r = (var410 < 0.0 ? 0.0 : (var410 > 1.0 ? 1.0 : var410));
-                }
-                this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
+        if (this.cd.fastCheck.exists(1075838976)) {
+            if (!this.cd._hasSetS(-1606418432, 0.03, false)) {
+                this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
+                this._level.fx.giantSparkTrail(this);
             }
-            if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
-                if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
-                    spr8 = this.spr;
-                    var487 = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
-                    spr8.posChanged = true;
-                    spr8.x = var487;
-                }
-                if (!this.cd._hasSetS(897581056, 0.06, false)) {
-                    this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
-                }
+            if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
+                tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
-        var var545: Int = ((this.right ? -1 : 1) >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var545) {
-            this.onDirChange(var545);
-        }
-        this.dir = var545;
-        var anim2: AnimManager = this.spr.get_anim();
-        if (!anim2.destroyed && anim2.stack.length > 0) {
-            var559 = anim2.stack[0].group;
-        } else {
-            var559 = null;
-        }
-        if (var559 == (this.right ? "rightHandSpell" : "leftHandSpell")) {
-            var overFx2: HSprite = this.overFx;
-            overFx2.posChanged = true;
-            overFx2.x = this.spr.x;
-            overFx2.posChanged = true;
-            overFx2.y = this.spr.y;
-            var overFx3: HSprite = this.overFx;
-            overFx3.posChanged = true;
-            overFx3.rotation = this.spr.rotation;
-            this.overFx.set_visible(true);
-        } else {
-            this.overFx.set_visible(false);
-        }
-        var glowFx2: HSprite = this.glowFx;
-        glowFx2.posChanged = true;
-        glowFx2.x = this.spr.x;
-        glowFx2.posChanged = true;
-        glowFx2.y = this.spr.y;
-        var glowFx3: HSprite = this.glowFx;
-        glowFx3.posChanged = true;
-        glowFx3.rotation = this.spr.rotation;
-        var spr9: HSprite = this.spr;
-        spr9.posChanged = true;
-        spr9.rotation = rotationTarget;
-        this.arm.postUpdate(super.get_tmod());
     }
+    var rotationTarget: Float;
+    if (super.isChargingSkill("chargeSuper")) {
+        rotationTarget = this.right ? Math.PI * 0.25 : -Math.PI * 0.25;
+        var chargingOldSkill: OldSkill = super.getChargingOldSkill();
+        var r: Float;
+        if (chargingOldSkill.chargeF <= 0.01) {
+            r = 1.0;
+        } else {
+            var var410: Float = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
+            r = var410 < 0.0 ? 0.0 : (var410 > 1.0 ? 1.0 : var410);
+        }
+        this.setGlowAlpha(r, 1);
+        if (!this.cd._hasSetS(-1604321280, 0.03, false)) {
+            var spr6: HSprite = this.spr;
+            var var42: Float = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+            spr6.posChanged = true;
+            spr6.x = var42;
+            var spr7: HSprite = this.spr;
+            var42 = spr7.y + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+            spr7.posChanged = true;
+            spr7.y = var42;
+        }
+    } else {
+        if (!super.isChargingSkill("bulletHell") && !super.isChargingSkill("stompHell") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell") {
+            if (this.cd.fastCheck.exists(20971520)) {
+                rotationTarget = this.right ? Math.PI * 0.25 : -Math.PI * 0.25;
+            } else {
+                rotationTarget = 0.0;
+                if (this.glowFx.alpha > 0.0) {
+                    var v: Float = this.glowFx.alpha;
+                    var v1: Float = v - super.get_tmod() * 0.045;
+                    if (v1 < 0.0) {
+                        v1 = 0.0;
+                    }
+                    this.setGlowAlpha(v1, null);
+                }
+            }
+        } else {
+            rotationTarget = 0.0;
+            if (this.glowFx.alpha < 1.0) {
+                var v2: Float = this.glowFx.alpha;
+                var v1b: Float = v2 + super.get_tmod() * 0.04;
+                if (v1b > 1.0) {
+                    v1b = 1.0;
+                }
+                this.setGlowAlpha(v1b, -1);
+            }
+        }
+    }
+    var anim: AnimManager = this.spr.get_anim();
+    var curAnim: String;
+    if (!anim.destroyed && anim.stack.length > 0) {
+        curAnim = anim.stack[0].group;
+    } else {
+        curAnim = null;
+    }
+    this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
+    if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.fastCheck.exists(144703488) || super.isChargingSkill("stomp") || this.cd.fastCheck.exists(1080033280) || super.isChargingSkill("doubleStomp"))) {
+        if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
+            tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
+        }
+    }
+    if (this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid) {
+        if (super.isChargingSkill("shootGrid")) {
+            var chargingOldSkill2: OldSkill = super.getChargingOldSkill();
+            var r2: Float;
+            if (chargingOldSkill2.chargeF <= 0.01) {
+                r2 = 1.0;
+            } else {
+                var var410b: Float = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
+                r2 = var410b < 0.0 ? 0.0 : (var410b > 1.0 ? 1.0 : var410b);
+            }
+            this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r2, 16737860);
+        }
+        if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
+            if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
+                var spr8: HSprite = this.spr;
+                var var487: Float = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
+                spr8.posChanged = true;
+                spr8.x = var487;
+            }
+            if (!this.cd._hasSetS(897581056, 0.06, false)) {
+                this.giant.fxBulletPortal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 64.0, (this.right ? -1 : 1), 16737860);
+            }
+        }
+    }
+    var var545: Int = ((this.right ? -1 : 1) >= 0 ? 1 : -1);
+    if (this.onDirChange != null && this.dir != var545) {
+        this.onDirChange(var545);
+    }
+    this.dir = var545;
+    var anim2: AnimManager = this.spr.get_anim();
+    var var559: String;
+    if (!anim2.destroyed && anim2.stack.length > 0) {
+        var559 = anim2.stack[0].group;
+    } else {
+        var559 = null;
+    }
+    if (var559 == (this.right ? "rightHandSpell" : "leftHandSpell")) {
+        var overFx2: HSprite = this.overFx;
+        overFx2.posChanged = true;
+        overFx2.x = this.spr.x;
+        overFx2.posChanged = true;
+        overFx2.y = this.spr.y;
+        var overFx3: HSprite = this.overFx;
+        overFx3.posChanged = true;
+        overFx3.rotation = this.spr.rotation;
+        this.overFx.set_visible(true);
+    } else {
+        this.overFx.set_visible(false);
+    }
+    var glowFx2: HSprite = this.glowFx;
+    glowFx2.posChanged = true;
+    glowFx2.x = this.spr.x;
+    glowFx2.posChanged = true;
+    glowFx2.y = this.spr.y;
+    var glowFx3: HSprite = this.glowFx;
+    glowFx3.posChanged = true;
+    glowFx3.rotation = this.spr.rotation;
+    var spr9: HSprite = this.spr;
+    spr9.posChanged = true;
+    spr9.rotation = rotationTarget;
+    this.arm.postUpdate(super.get_tmod());
+}
 
     public override function behaviourAi(): Void {
         if (this.aTarget == null) {
@@ -1375,81 +1299,42 @@ class HandBase extends en.Mob {
             }
         }
         if (this.cd.fastCheck.exists(144703488)) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
+            var inf = super.getOldSkillInfos("stomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
-                var keepLeft: Bool;
-                keepLeft = true;
-                var keepRight: Bool;
-                keepRight = true;
-                var giantCombatZoneCWid: Int;
-                giantCombatZoneCWid = this.giant.combatZoneCWid;
-                for (d in 0...giantCombatZoneCWid) {
-                    var cxL: Int;
-                    cxL = this.cx + d * -1;
-                    var cxR: Int;
-                    cxR = this.cx + d;
-                    var var32: Bool;
-                    if (keepLeft) {
-                        var var30: LevelMap = (this._level == null ? null : this._level.map);
-                        var var163: Int;
-                        var163 = this.giant.combatZoneCYMax - 1 + 1;
-                        var32 = var30.hasColl(cxL, var163);
-                    } else {
-                        var32 = false;
-                    }
-                    var var199: Bool;
-                    if (var32) {
-                        var var177: LevelMap = (this._level == null ? null : this._level.map);
-                        var var182: Int;
-                        var182 = this.giant.combatZoneCYMax - 1;
-                        var199 = !(var177.hasColl(cxL, var182));
-                    } else {
-                        var199 = false;
-                    }
-                    if (var199) {
-                        var var40: (Void -> Void);
-                        var40 = () -> __anon_30277(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
-                        this.delayer.addS(null, var40, d * 0.05);
+                var keepLeft = true;
+                var keepRight = true;
+                for (d in 0...this.giant.combatZoneCWid) {
+                    var cxL = this.cx + d * -1;
+                    var cxR = this.cx + d;
+                    if (keepLeft && (this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
+                        var cb = this.shockWaveHit;
+                        var x = (cxL + 0.5) * 24.0;
+                        var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                        var p = inf.props.power2;
+                        var f: Void->Void = () -> cb(x, y, p);
+                        this.delayer.addS(null, f, d * 0.05);
                     } else {
                         keepLeft = false;
                     }
-                    var var43: Bool;
-                    if (keepRight) {
-                        var var221: LevelMap = (this._level == null ? null : this._level.map);
-                        var var228: Int;
-                        var228 = this.giant.combatZoneCYMax - 1 + 1;
-                        var43 = var221.hasColl(cxR, var228);
-                    } else {
-                        var43 = false;
-                    }
-                    var var268: Bool;
-                    if (var43) {
-                        var var246: LevelMap = (this._level == null ? null : this._level.map);
-                        var var251: Int;
-                        var251 = this.giant.combatZoneCYMax - 1;
-                        var268 = !(var246.hasColl(cxR, var251));
-                    } else {
-                        var268 = false;
-                    }
-                    if (var268) {
-                        var var287: (Void -> Void);
-                        var287 = () -> __anon_30278(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
-                        this.delayer.addS(null, var287, d * 0.05);
+                    if (keepRight && (this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
+                        var cb2 = this.shockWaveHit;
+                        var x2 = (cxR + 0.5) * 24.0;
+                        var y2: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                        var p2 = inf.props.power2;
+                        var f2: Void->Void = () -> cb2(x2, y2, p2);
+                        this.delayer.addS(null, f2, d * 0.05);
                     } else {
                         keepRight = true;
                     }
                 }
                 this._level.viewport.shakeS(0.0, 2.0, 1.5);
                 this._level.viewport.bumpAng(1.57, 4.0);
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                cd2._unsetK(144703488);
+                this.cd._unsetK(144703488);
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
-                var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill("stomp");
+                var oldSkill: OldSkill = super.getOldSkill("stomp");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "stomp";
                 }

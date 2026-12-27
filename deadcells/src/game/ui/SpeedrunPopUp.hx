@@ -565,67 +565,13 @@ class SpeedrunPopUp extends Process {
             this.controller.dispose();
         }
         this.controller = null;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
-        var fbY: Float = this.fb.y;
-        var var56: Int;
-        if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var56 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var56 = hxd.Window.getInstance().get_height();
-        }
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
+        _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
-    }, null, fbY + var56, 200.0);
-        var cd2: Cooldown = this.cd;
-        var var65: Float = 0.2 * this.cd.baseFps;
-        var destroy2: (Void -> Void) = this.destroy;
-        var var69: Float = Math.ffloor(var65 * 1000.0) / 1000.0;
-        var var28: CdInst = cd2._getCdObject(268435456);
-        if (var28 == null || !(var69 < var28.frames) || !false) {
-            if (var69 <= 0.0) {
-                if (var28 != null) {
-                    cd2.cdList.remove(var28);
-                    var28.frames = 0.0;
-                    var28.cb = null;
-                    cd2.fastCheck.remove(var28.k);
-                }
-            } else {
-                cd2.fastCheck.set(268435456, true);
-                if (var28 != null) {
-                    var28.frames = var69;
-                } else {
-                    cd2.cdList.push(new CdInst(268435456, var69));
-                }
-            }
-            if (destroy2 != null) {
-                if (var69 <= 0.0) {
-                    destroy2();
-                } else {
-                    var var86: CdInst;
-                    var86 = cd2._getCdObject(268435456);
-                    if (var86 == null) {
-                        throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
-                    }
-                    var86.cb = destroy2;
-                }
-            }
-        }
+    }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
+        this.cd._setCd(268435456, 0.2 * this.cd.baseFps, false, this.destroy);
         if (!this.onEndDone && this.onEnd != null) {
             this.onEndDone = true;
             this.onEnd();

@@ -236,7 +236,7 @@ class Ammo extends en.Loot {
 
     public function droppedByMob(sprId: String): Void {
         var spr2: HSprite = this.spr;
-                spr2.set(null, sprId, 0);
+        spr2.set(null, sprId);
         this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         this.dy = -(0.6 + Math.random() * 0.4);
         this.dr = (0.3 + Math.random() * 0.10000000000000003) * (Std.random(2) * 2 - 1);

@@ -16,58 +16,24 @@ class CdbTypeConverter {
     }
 
     public static function getGlowData(info: Dynamic): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
-        var var7: Int;
-        var var10: Array<Dynamic>;
-        var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationMask: Dynamic; @:optional var animationSpeed: Null<Float>; var glowInner: Int; @:optional var glowKey: Null<Int>; @:optional var glowOuter: Null<Int>; var isAnimated: Bool; @:optional var power: Null<Float>; } = null;
-        var animationTextureMask: h3d.mat.Texture = cast null;
-        var noiseTexture: NoiseTexture = cast null;
-        var glowDataGlowKey: Null<Int>;
-        var var16: { @:optional var animationIntensity: Null<Float>; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = null;
-        var glowDataGlowInner: Int;
-        var glowDataGlowOuter: Null<Int>;
-        var glowDataPower: Null<Float>;
-        var glowDataAnimationSpeed: Null<Float>;
-        var glowDataAnimationIntensity: Null<Float>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
-        try {
-            var var6: Dynamic = (info : Dynamic).glowData;
-            if (var6 != null) {
-                var6 = ((info : Dynamic).glowData : Dynamic).length;
-                var7 = cast(var6, Int);
-                for (i in 0...var7) {
-                    var6 = (info : Dynamic).glowData;
-                    var10 = var6;
-                    var6 = var10[i];
-                    glowData = var6;
-                    animationTextureMask = null;
-                    if (glowData.isAnimated) {
-                        var6 = glowData.animationMask;
-                        noiseTexture = tool.CdbTypeConverter.convertNoiseTextureEnum(var6);
-                        animationTextureMask = Assets.getNoiseTexture(noiseTexture);
-                    }
-                    glowDataGlowKey = glowData.glowKey;
-                    var16 = cast {};
-                    var16.key = glowData.glowKey;
-                    glowDataGlowInner = glowData.glowInner;
-                    var16.inner = glowData.glowInner;
-                    glowDataGlowOuter = glowData.glowOuter;
-                    var16.outer = glowData.glowOuter;
-                    glowDataPower = glowData.power;
-                    var16.power = glowData.power;
-                    var16.animationTextureMask = animationTextureMask;
-                    glowDataAnimationSpeed = glowData.animationSpeed;
-                    var16.animationSpeed = glowData.animationSpeed;
-                    glowDataAnimationIntensity = glowData.animationIntensity;
-                    var16.animationIntensity = glowData.animationIntensity;
-                    colorsData.push(cast var16);
-                    continue;
-                }
-            }
-        } catch (var6:Dynamic) {
-            tool.log.LogUtils.logError("Trying to extract glow infos from incompatible data type : " + Std.string(Type.getClass(info)) + ".", cast { fileName: "src/tool/CdbTypeConverter.hx", lineNumber: 47, className: "tool.CdbTypeConverter", methodName: "getGlowData" });
-        }
-        return colorsData;
-    }
+	var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
+	try {
+		if (info.glowData != null) {
+			for (i in 0...cast(info.glowData.length, Int)) {
+				var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationMask: Dynamic; @:optional var animationSpeed: Null<Float>; var glowInner: Int; @:optional var glowKey: Null<Int>; @:optional var glowOuter: Null<Int>; var isAnimated: Bool; @:optional var power: Null<Float>; } = (info.glowData : Array<Dynamic>)[i];
+				var animationTextureMask: h3d.mat.Texture = null;
+				if (glowData.isAnimated) {
+					var noiseTexture = tool.CdbTypeConverter.convertNoiseTextureEnum(glowData.animationMask);
+					animationTextureMask = Assets.getNoiseTexture(noiseTexture);
+				}
+				colorsData.push({ key: glowData.glowKey, inner: glowData.glowInner, outer: glowData.glowOuter, power: glowData.power, animationTextureMask: animationTextureMask, animationSpeed: glowData.animationSpeed, animationIntensity: glowData.animationIntensity });
+			}
+		}
+	} catch (e:Dynamic) {
+		tool.log.LogUtils.logError("Trying to extract glow infos from incompatible data type : " + Std.string(Type.getClass(info)) + ".", { fileName: "src/tool/CdbTypeConverter.hx", lineNumber: 47, className: "tool.CdbTypeConverter", methodName: "getGlowData" });
+	}
+	return colorsData;
+}
 
     public static function convertNoiseTextureEnum(dataEnum: Dynamic): NoiseTexture {
         if (cast(dataEnum, Float) != (cast 0) && cast(dataEnum, Float) != (cast 0)) {

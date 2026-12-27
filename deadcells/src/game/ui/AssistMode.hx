@@ -113,30 +113,9 @@ class AssistMode extends OptionsBase {
         this.tutoBox.set_isVertical(true);
         this.tutoBox.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.tutoBox.set_verticalAlign(h2d.FlowAlign.Middle);
-        var tutoBox4: FlowBox = this.tutoBox;
-        var var13: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var13 > 0) {
-            var13 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var13 = hxd.Window.getInstance().get_width();
-        }
-        tutoBox4.set_minWidth(Std.int(var13 * 0.6));
-        var tutoBox2: FlowBox = this.tutoBox;
-        var13 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var13 > 0) {
-            var13 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var13 = hxd.Window.getInstance().get_width();
-        }
-        tutoBox2.set_maxWidth(Std.int(var13 * 0.6));
-        var tutoBox3: FlowBox = this.tutoBox;
-        var13 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        if (var13 > 0) {
-            var13 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var13 = hxd.Window.getInstance().get_height();
-        }
-        tutoBox3.set_minHeight(Std.int(var13 * 0.5));
+        this.tutoBox.set_minWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
+        this.tutoBox.set_maxWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
+        this.tutoBox.set_minHeight(Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5));
         this.tutoBox.padBot = cast 35;
         this.mainFlow.set_minWidth(this.mainFlow.maxWidth);
         var mainFlow2: h2d.Flow = this.mainFlow;
@@ -150,13 +129,9 @@ class AssistMode extends OptionsBase {
         var process2: Process = bg2.process;
         var var93: Float = cast(mainFlowMaxHeight, Int);
         var var94: Float = cast(v02, Float) * 0.01;
-        var13 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        if (var13 > 0) {
-            var13 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var13 = hxd.Window.getInstance().get_height();
-        }
-        mainFlow2.set_minHeight(Std.int(var93 - var94 * var13));
+        var var13: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var minH: Float = var93 - var94 * var13;
+        mainFlow2.set_minHeight(Std.int(minH));
         var properties: h2d.Flow.FlowProperties = this.mainFlow.getProperties(this.tutoBox);
         properties.verticalAlign = h2d.FlowAlign.Middle;
         properties.horizontalAlign = h2d.FlowAlign.Middle;
@@ -171,13 +146,15 @@ class AssistMode extends OptionsBase {
         var tutoBoxBox: UIBox = this.tutoBox.box;
         var var27: Int = tutoBoxBox.hei + Std.int(tutoBoxBox.padV * tutoBoxBox.get_pixelScale()) * 2 - this.botFlow.get_outerHeight();
         var var31: Int = Std.int(this.get_pixelScale() * 12.0);
+        var y: Float = var27 - var31;
         arg0BotFlow.posChanged = true;
         arg0BotFlow.x = var7;
         arg0BotFlow.posChanged = true;
-        arg0BotFlow.y = var27 - var31;
+        arg0BotFlow.y = y;
     };
+        var zzSmooth0: Null<Bool> = null;
         var botFlow2: h2d.Flow = this.botFlow;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (botFlow2 != null) {
             botFlow2.addChild(line);
         }
@@ -186,7 +163,6 @@ class AssistMode extends OptionsBase {
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             line.smooth = zzSmooth0;
         }
@@ -255,12 +231,13 @@ class AssistMode extends OptionsBase {
     public override function update(): Void {
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var act: Int = 14;
         var var84: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+            if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
                 var var50: Int;
-                var50 = parent2.get_bindings().primary[14];
+                var50 = parent2.get_bindings().primary[act];
                 var var58: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var50 >= 0) {
                     var58 = hxd.Key.isPressed(var50);
@@ -268,20 +245,22 @@ class AssistMode extends OptionsBase {
                     var58 = false;
                 }
                 var var17: Bool;
-                if (!var58) {
+                if (var58) {
+                    var17 = true;
+                } else {
                     var var62: Int;
-                    var62 = parent2.get_bindings().secondary[14];
+                    var62 = parent2.get_bindings().secondary[act];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var62 >= 0) {
                         var17 = hxd.Key.isPressed(var62);
                     } else {
                         var17 = false;
                     }
-                } else {
-                    var17 = true;
                 }
-                if (!var17) {
+                if (var17) {
+                    var84 = true;
+                } else {
                     var var74: Int;
-                    var74 = parent2.get_bindings().third[14];
+                    var74 = parent2.get_bindings().third[act];
                     var var19: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var74 >= 0) {
                         var19 = hxd.Key.isPressed(var74);
@@ -289,8 +268,6 @@ class AssistMode extends OptionsBase {
                         var19 = false;
                     }
                     var84 = var19;
-                } else {
-                    var84 = true;
                 }
             } else {
                 var84 = true;

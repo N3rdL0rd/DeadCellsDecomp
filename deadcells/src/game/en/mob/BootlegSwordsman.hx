@@ -328,7 +328,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
         return;
         };
-        atk.dynOnTouchEntity = function(__lam0: Entity): Void { __anon_27622(__ClosureCtx_12588.Ctx(this, inf), __lam0); };
+        atk.dynOnTouchEntity = function(__lam0: Entity): Void { tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, __lam0); };
         return atk;
     };
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");
@@ -338,15 +338,9 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeComplete = () -> {
-        var var7: Int;
         var hero2: Entity = pr.Game.ME.hero;
         var heroDir: Int = pr.Game.ME.hero.dir;
-        if (hero2 == null) {
-            var7 = this.dir;
-        } else {
-            var var43: Float = this.cx + this.xr;
-            var7 = ((hero2.cx + hero2.xr) * 24.0 < var43 * 24.0 ? -1 : 1);
-        }
+        var var7: Int = hero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (hero2.cx + hero2.xr) * 24.0 ? -1 : 1);
         if (heroDir == var7) {
             atk.interrupt();
             var cd2: tool.Cooldown = this.cd;

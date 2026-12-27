@@ -74,14 +74,20 @@ class S_Fly extends en.Mob {
             loop2.stack[loop2.stack.length - 1].speed = 0.2;
         }
         this.move.stop();
-        var var34: en.mob.S_Fly = this;
-        var34.dx *= 0.1;
-        var var37: en.mob.S_Fly = this;
-        var37.dy *= 0.1;
+        this.dx *= 0.1;
+        this.dy *= 0.1;
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnChargeComplete = function(): Void { __anon_28502(__ClosureCtx_13777.Ctx(atk, this)); };
+        atk.dynOnChargeComplete = () -> {
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35);
+        var anim: AnimManager = this.spr.get_anim();
+        anim.play("atk", null, null).loop(null);
+        if (!anim.destroyed && anim.stack.length > 0) {
+            anim.stack[anim.stack.length - 1].playDuration = 9.0;
+        }
+        atk.playReleaseSfx(null, null);
+    };
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };

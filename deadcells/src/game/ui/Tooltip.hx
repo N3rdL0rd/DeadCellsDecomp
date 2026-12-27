@@ -40,7 +40,7 @@ class Tooltip extends Window {
 
     public function show(): Void {
         this.visible = true;
-        var _tween: Tween = this.tw.create_((cast (() -> cast this.root.alpha) : (Void -> Dynamic)), (_setV) -> this.root.alpha = cast(_setV, Float), cast 0, 1.0, null, cast 200);
+        var _tween: Tween = this.tw.create_((cast (() -> cast this.root.alpha) : (Void -> Dynamic)), (_setV:Dynamic) -> { this.root.alpha = cast(_setV, Float); return null; }, cast 0, 1.0, null, cast 200);
         super.resume();
     }
 
@@ -70,7 +70,7 @@ class Tooltip extends Window {
         this.offset = Std.int(cast(off, Float));
         if (this.offset != 0) {
             
-            Tweenie.inlineL357(this.tw, function(): Dynamic { return this.offset; }, (_setV) -> this.offset = cast(_setV, Int), (this.offset + 8 : Float), this.offset, cast 250);
+            Tweenie.inlineL357(this.tw, function(): Dynamic { return this.offset; }, function(_setV: Dynamic): Void { this.offset = cast(_setV, Int); }, (this.offset + 8 : Float), this.offset, cast 250);
         }
         this.x = this.getTrackedX();
         this.y = this.getTrackedY();

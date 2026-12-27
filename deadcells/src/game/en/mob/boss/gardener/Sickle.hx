@@ -737,49 +737,22 @@ class Sickle extends en.Bullet {
                 cx2 = this.cx;
                 var var62: Int;
                 var62 = this.cy + 1;
-                var var86: LevelMap;
-                var var88: Int;
-                var var89: Int;
-                if (var59.hasColl(cx2, var62)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var13: LevelMap;
+                if (var59.hasColl(cx2, var62) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var21 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var86: LevelMap;
                     if (this._level == null) {
-                        var13 = null;
+                        var86 = null;
                     } else {
-                        var13 = this._level.map;
+                        var86 = this._level.map;
                     }
-                    var groundYr: Float;
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var21 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var86 = null;
-                            } else {
-                                var86 = this._level.map;
-                            }
-                            var88 = this.cx;
-                            var89 = this.cy;
-                            var21 = var88 >= 0 && var88 < var86.wid && var89 >= 0 && var89 < var86.hei && var86.collisions[var88 + var89 * var86.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
+                    var var88: Int;
+                    var88 = this.cx;
+                    var var89: Int;
+                    var89 = this.cy;
+                    var21 = var88 >= 0 && var88 < var86.wid && var89 >= 0 && var89 < var86.hei && var86.collisions[var88 + var89 * var86.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var86 = null;
-                        } else {
-                            var86 = this._level.map;
-                        }
-                        var88 = this.cx;
-                        var89 = this.cy;
-                        var21 = var88 >= 0 && var88 < var86.wid && var89 >= 0 && var89 < var86.hei && var86.collisions[var88 + var89 * var86.wid] & 512 != 0;
-                    } else {
-                        var21 = false;
-                    }
+                    var21 = false;
                 }
             } else {
                 var21 = false;

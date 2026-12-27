@@ -1109,36 +1109,7 @@ class Katana extends tool.Cooldown.Weapon {
         }
     }
 
-    public function addDashKillWithoutHit(): Void {
-        this.dashKillWithoutHitCount++;
-        var dashKillWithoutHitCount2: Float = this.dashKillWithoutHitCount;
-        var value02: Float = cast((cast Data.truelle.byId.get("KatanaKillWithoutHit") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float);
-        if (dashKillWithoutHitCount2 >= value02 && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) {
-            this.owner._level.game.user.itemMeta.unlockItem("KatanaZero");
-            this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false);
-            this.owner._level.viewport.shakeS(0.4, 0.4, 0.4);
-            var owner4: en.Hero = this.owner;
-            var owner2: en.Hero = this.owner;
-            this.owner._level.fx.dust((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215);
-            var var27: Null<Float> = 0.3;
-            var var28: Null<Float> = cast 1;
-            if (var28 == null) {
-                var28 = 0.1;
-            }
-            if (var27 == null) {
-                var27 = 0.35;
-            }
-            this.owner._level.fx.customMask(16777215, cast(var27, Float), 0.04, cast(var28, Float), cast(var28, Float) * 1.5, null);
-            var owner5: en.Hero = this.owner;
-            var owner3: en.Hero = this.owner;
-            var fx2: Fx = this.owner._level.fx;
-            var var117: Float = (owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24;
-            var var127: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
-            var ownerDir: Int = this.owner.dir;
-            var var132: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
-            fx2.katanaZeroHitLine(var117, var127, ownerDir, var132);
-        }
-    }
+    public function addDashKillWithoutHit(): Void { this.dashKillWithoutHitCount++; if (this.dashKillWithoutHitCount >= cast((cast Data.truelle.byId.get("KatanaKillWithoutHit") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) && !this.owner._level.game.user.itemMeta.hasRevealedItem("KatanaZero") && !this.owner._level.game.hero.hasBlueprint("KatanaZero")) { this.owner._level.game.user.itemMeta.unlockItem("KatanaZero"); this.owner._level.game.log.blueprint("KatanaZero", "Enigma", true, false); this.owner._level.viewport.shakeS(0.4, 0.4, 0.4); var owner4: en.Hero = this.owner; var owner2: en.Hero = this.owner; this.owner._level.fx.dust((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, 48.0, 60, 16777215); var var27: Null<Float> = 0.3; var var28: Null<Float> = cast 1; if (var28 == null) { var28 = 0.1; } if (var27 == null) { var27 = 0.35; } this.owner._level.fx.customMask(16777215, cast(var27, Float), 0.04, cast(var28, Float), cast(var28, Float) * 1.5, null); var owner5: en.Hero = this.owner; var owner3: en.Hero = this.owner; var fx2: Fx = this.owner._level.fx; fx2.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI)); } }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         this.dashKillWithoutHitCount = 0;

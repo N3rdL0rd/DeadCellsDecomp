@@ -103,7 +103,9 @@ class EnterDookuBossRoom {
             }
             this.boss._level.viewport.track(this.fakeDooku, null);
             var pickedCine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase;
-            if (!game.isBossRush() && !game.isTraining()) {
+            if (game.isBossRush() || game.isTraining()) {
+                pickedCine = new EDBR_BossRush(this);
+            } else {
                 if (this.h.hasSkin("beheadedDooku", null)) {
                     pickedCine = new EDBR_Dooku(this);
                 } else {
@@ -145,11 +147,11 @@ class EnterDookuBossRoom {
                         }
                     }
                 }
-            } else {
-                pickedCine = new EDBR_BossRush(this);
             }
             if (pickedCine != null && pickedCine.canSkip()) {
-                pickedCine.onSkip = this.killCine.bind(pickedCine);
+                pickedCine.onSkip = function(): Void {
+                    this.killCine(pickedCine);
+                };
             }
         }
     }

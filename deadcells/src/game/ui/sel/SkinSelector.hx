@@ -271,14 +271,15 @@ class SkinSelector extends GridSelector {
     }
 
     public function isEntryIncompatible(i: Int): Bool {
-        var var25: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; };
         var heroHeadSkin: String = Main.ME.user.heroHeadSkin;
         if (heroHeadSkin == null) {
             return false;
         }
+        var var25 = this.skins[i];
+        var heads: Array<String> = cast var25.incompatibleHeads;
         var var10: Int = -1;
         var var20: Int = -1;
-        for (var6 in this.skins[i].incompatibleHeads) {
+        for (var6 in heads) {
             var20++;
             if (var6 == heroHeadSkin) {
                 var10 = var20;
@@ -303,18 +304,10 @@ class SkinSelector extends GridSelector {
     }
 
     public override function beforeUpdateSelection(): Void {
-        var var3: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
         var var2: HSprite;
+        var var3: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
         if (var3 != null) {
-            var userItemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
-            var var24: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-            var hasUnlockedItem2: Bool = userItemMeta.hasUnlockedItem(var24.id);
-            if (hasUnlockedItem2 && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
-                var var41: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-                var2 = var41.spr;
-            } else {
-                var2 = this.lockedSprite;
-            }
+            var2 = pr.Game.ME.user.itemMeta.hasUnlockedItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite;
         } else {
             var2 = this.lockedSprite;
         }
@@ -322,17 +315,7 @@ class SkinSelector extends GridSelector {
             var var53: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
             var var85: HSprite;
             if (var53 != null) {
-                var userItemMeta2: tool.ItemMetaManager;
-                userItemMeta2 = pr.Game.ME.user.itemMeta;
-                var var69: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-                var hasUnlockedItem3: Bool;
-                hasUnlockedItem3 = userItemMeta2.hasUnlockedItem(var69.id);
-                if (hasUnlockedItem3 && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
-                    var var89: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-                    var85 = var89.spr;
-                } else {
-                    var85 = this.lockedSprite;
-                }
+                var85 = pr.Game.ME.user.itemMeta.hasUnlockedItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite;
             } else {
                 var85 = this.lockedSprite;
             }
@@ -4073,15 +4056,11 @@ class SkinSelector extends GridSelector {
     }
 
     public function getHeadX(): Float {
-        var var2: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
+        var curSkin: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
         var heroSpr: HSprite;
-        if (var2 != null) {
-            var userItemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
-            var var31: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-            var hasUnlockedItem2: Bool = userItemMeta.hasUnlockedItem(var31.id);
-            if (hasUnlockedItem2 && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
-                var var48: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-                heroSpr = var48.spr;
+        if (curSkin != null) {
+            if (pr.Game.ME.user.itemMeta.hasUnlockedItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
+                heroSpr = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).spr;
             } else {
                 heroSpr = this.lockedSprite;
             }
@@ -4103,21 +4082,7 @@ class SkinSelector extends GridSelector {
     }
 
     public function getHeadY(): Float {
-        var var2: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-        var heroSpr: HSprite;
-        if (var2 != null) {
-            var userItemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
-            var var31: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-            var hasUnlockedItem2: Bool = userItemMeta.hasUnlockedItem(var31.id);
-            if (hasUnlockedItem2 && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
-                var var48: { var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; } = (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]);
-                heroSpr = var48.spr;
-            } else {
-                heroSpr = this.lockedSprite;
-            }
-        } else {
-            heroSpr = this.lockedSprite;
-        }
+        var heroSpr: HSprite = ((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]) != null && pr.Game.ME.user.itemMeta.hasUnlockedItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).id) && !this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) ? (super.getEntryAt(this.curX, this.curY) == null ? null : this.skins[super.getEntryAt(this.curX, this.curY).i]).spr : this.lockedSprite;
         var trackName: String = heroSpr.groupName;
         var exists2: Bool = this.animationTracks.exists(trackName);
         if (!exists2) {

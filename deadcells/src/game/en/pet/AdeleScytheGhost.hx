@@ -185,52 +185,42 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public function initSprState(): Void {
-        var copiedStateAnimSpd: Float;
-        var copiedStateAnimSpd2: Float;
-        var props2: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
-        var moveSpeedMul2: Null<Float>;
-        var sprDataStateAnims: Array<StateAnim> = cast this.sprData.stateAnims;
-        var var5: ((Dynamic, Dynamic) -> Int) = (((a, b) -> a.priority - b.priority) == null ? null : (a, b) -> a.priority - b.priority);
-        sprDataStateAnims.sort(var5);
-        var baseStateAnim: StateAnim = this.sprData.stateAnims[0];
-        if (baseStateAnim != null) {
-            this.baseAnim = baseStateAnim.group;
-            this.baseAnimSpd = baseStateAnim.spd;
-        }
-        var copiedStateAnim: StateAnim = null;
-        for (copiedStateAnim_it in this.sprData.stateAnims) {
-            copiedStateAnim = copiedStateAnim_it;
-            if (copiedStateAnim.group.indexOf("fall", null) != -1 || copiedStateAnim.group.indexOf("Fall", null) != -1) {
-                this.chargeAnim = copiedStateAnim.group;
-                this.chargeAnimSpd = copiedStateAnim.spd;
-            }
-            if (!this.isFlying && copiedStateAnim.group.indexOf("walk", null) != -1 || copiedStateAnim.group.indexOf("Walk", null) != -1) {
-                this.walkAnim = copiedStateAnim.group;
-                copiedStateAnimSpd = copiedStateAnim.spd;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                this.walkAnimSpd = copiedStateAnimSpd * cast(this._infos.props.moveSpeedMul, Float);
-            }
-        }
-        if (!this.isFlying && this.walkAnim == null) {
-            for (copiedStateAnim in this.sprData.stateAnims) {
-                if (copiedStateAnim.group.indexOf("run", null) == -1 && copiedStateAnim.group.indexOf("Run", null) == -1 && copiedStateAnim.group.indexOf("bootlegWalk", null) == -1) {
-                    continue;
-                }
-                this.walkAnim = copiedStateAnim.group;
-                copiedStateAnimSpd2 = copiedStateAnim.spd;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                props2 = this._infos.props;
-                moveSpeedMul2 = props2.moveSpeedMul;
-                this.walkAnimSpd = copiedStateAnimSpd2 * cast(props2.moveSpeedMul, Float);
-            }
-        }
-        this.copiedNrmShader = this.sprData.mob.nrmShader;
-        this.minPfSize = 1;
+    this.sprData.stateAnims.sort((a, b) -> a.priority - b.priority);
+    var baseStateAnim: StateAnim = this.sprData.stateAnims[0];
+    if (baseStateAnim != null) {
+        this.baseAnim = baseStateAnim.group;
+        this.baseAnimSpd = baseStateAnim.spd;
     }
+    for (copiedStateAnim in this.sprData.stateAnims) {
+        if (copiedStateAnim.group.indexOf("fall", null) != -1 || copiedStateAnim.group.indexOf("Fall", null) != -1) {
+            this.chargeAnim = copiedStateAnim.group;
+            this.chargeAnimSpd = copiedStateAnim.spd;
+        }
+        if (!this.isFlying && copiedStateAnim.group.indexOf("walk", null) != -1 || copiedStateAnim.group.indexOf("Walk", null) != -1) {
+            this.walkAnim = copiedStateAnim.group;
+            var copiedStateAnimSpd: Float = copiedStateAnim.spd;
+            if (this._infos == null) {
+                this._infos = Data.mob.byId.get(this.type);
+            }
+            this.walkAnimSpd = copiedStateAnimSpd * cast(this._infos.props.moveSpeedMul, Float);
+        }
+    }
+    if (!this.isFlying && this.walkAnim == null) {
+        for (copiedStateAnim in this.sprData.stateAnims) {
+            if (copiedStateAnim.group.indexOf("run", null) == -1 && copiedStateAnim.group.indexOf("Run", null) == -1 && copiedStateAnim.group.indexOf("bootlegWalk", null) == -1) {
+                continue;
+            }
+            this.walkAnim = copiedStateAnim.group;
+            var copiedStateAnimSpd2: Float = copiedStateAnim.spd;
+            if (this._infos == null) {
+                this._infos = Data.mob.byId.get(this.type);
+            }
+            this.walkAnimSpd = copiedStateAnimSpd2 * cast(this._infos.props.moveSpeedMul, Float);
+        }
+    }
+    this.copiedNrmShader = this.sprData.mob.nrmShader;
+    this.minPfSize = 1;
+}
 
     public override function init(): Void {
         super.init();

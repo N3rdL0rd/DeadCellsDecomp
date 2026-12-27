@@ -53,7 +53,15 @@ class Worm extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnAttackAnim = function(): Void { __anon_28924(__ClosureCtx_14377.Ctx(atk, this)); };
+        atk.dynOnAttackAnim = () -> {
+        atk.playReleaseSfx(null, null);
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, atk.getCastSpeed(), null);
+        var anim: libs.heaps.slib.AnimManager = this.spr.get_anim();
+        anim.play("atk", null, null).loop(null);
+        if (!anim.destroyed && anim.stack.length > 0) {
+            anim.stack[anim.stack.length - 1].playDuration = 9.0;
+        }
+    };
         atk.dynOnTouchEntity = function(this_: Entity): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };

@@ -30,7 +30,8 @@ class EntityLight {
         this.e = e;
         this.offX = this.offY = 0.0;
         this.globalAlpha = 1.0;
-        var var10: Float = (1.0 < 0.0 ? 0.0 : (1.0 < 1.0 ? 1.0 : 1.0));
+        var var10: Float = 1.0;
+        var10 = var10 < 0.0 ? 0.0 : (var10 > 1.0 ? 1.0 : var10);
         this.invalidateDebug = true;
         if (this.core != null) {
             this.core.a = var10 * this.globalAlpha;
@@ -38,14 +39,15 @@ class EntityLight {
         this.coreAlpha = var10;
         if (this.core != null) {
             var core2: HSpriteBE = this.core;
-            var var44: Float = 16777215 >>> 16;
-            var var50: Float = var44 + ((0 >>> 16) - var44) * 1.0;
+            var k: Float = 1.0;
+            var var44: Float = (16777215 : UInt) >>> 16;
+            var var50: Float = var44 + (((0 : UInt) >>> 16) - var44) * k;
             core2.r = Std.int((var50 > 0.0 ? var50 + 0.5 : (var50 < 0.0 ? var50 - 0.5 : 0.0))) / 255.0;
-            var var64: Float = 16777215 >>> 8 & 255;
-            var var72: Float = var64 + ((0 >>> 8 & 255) - var64) * 1.0;
+            var var64: Float = (16777215 : UInt) >>> 8 & 255;
+            var var72: Float = var64 + (((0 : UInt) >>> 8 & 255) - var64) * k;
             core2.g = Std.int((var72 > 0.0 ? var72 + 0.5 : (var72 < 0.0 ? var72 - 0.5 : 0.0))) / 255.0;
-            var var84: Float = 16777215 & 255;
-            var var90: Float = var84 + ((0 & 255) - var84) * 1.0;
+            var var84: Float = (16777215 : UInt) & 255;
+            var var90: Float = var84 + (((0 : UInt) & 255) - var84) * k;
             core2.b = Std.int((var90 > 0.0 ? var90 + 0.5 : (var90 < 0.0 ? var90 - 0.5 : 0.0))) / 255.0;
         }
         this.invalidateDebug = true;
@@ -60,7 +62,8 @@ class EntityLight {
             this.invalidateDebug = true;
             this.l.shader.intensity__ = 2.0 * this.globalAlpha;
             this.intensity = 2.0;
-            if (col != null) {
+            var hasCol: Bool = col != null;
+            if (hasCol) {
                 this.l.setColor(cast(col, Int));
             }
             this.l.set_range(radius);

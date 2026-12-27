@@ -597,60 +597,33 @@ class MvWalk extends tool.AutoMove {
             this.cancelJump();
         }
         if (this.curJump != null) {
-            var tx: Float;
-            var curJump2: { var fx: Float; var hei: Float; var ratio: Float; var spd: Float; var tx: Float; var y: Float; } = this.curJump;
-            curJump2.ratio += this.getJumpSpeed();
+            this.curJump.ratio += this.getJumpSpeed();
             if (this.curJump.ratio > 1.0) {
                 this.cancelJump();
             } else {
-                tx = this.curJump.fx + this.curJump.ratio * (this.curJump.tx - this.curJump.fx);
-                var var51: Float;
-                var51 = this.curJump.ratio * 2.0 - 1.0;
-                var var57: Float;
-                var57 = this.curJump.ratio * 2.0 - 1.0;
-                var var62: Float;
-                var62 = this.curJump.ratio * 2.0 - 1.0;
-                var ty: Float;
-                ty = this.curJump.y - this.curJump.hei * (1.0 - (var51 < 0.0 ? -var51 : var51) * ((var57 < 0.0 ? -var57 : var57) * (var62 < 0.0 ? -var62 : var62)));
-                var parent2: Entity;
-                parent2 = this.parent;
+                var tx: Float = this.curJump.fx + this.curJump.ratio * (this.curJump.tx - this.curJump.fx);
+                var var51: Float = this.curJump.ratio * 2.0 - 1.0;
+                var var57: Float = this.curJump.ratio * 2.0 - 1.0;
+                var var62: Float = this.curJump.ratio * 2.0 - 1.0;
+                var ty: Float = this.curJump.y - this.curJump.hei * (1.0 - (var51 < 0.0 ? -var51 : var51) * ((var57 < 0.0 ? -var57 : var57) * (var62 < 0.0 ? -var62 : var62)));
+                var parent2: Entity = this.parent;
                 this.parent.dx = (tx - (parent2.cx + parent2.xr) * 24.0) / 24.0;
-                var parent3: Entity;
-                parent3 = this.parent;
+                var parent3: Entity = this.parent;
                 this.parent.dy = (ty - (parent3.cy + parent3.yr) * 24.0) / 24.0;
             }
         }
         var i: Int = 0;
         while (i < this.path.length) {
             var path3: tool.Path = this.path;
-            var offset2: Int = path3.offset;
-            var var19: Int = i + path3.offset;
-            var data2: Array<tool.CPoint> = cast path3.data;
-            var var25: tool.CPoint;
-            var25 = path3.data[var19 % (path3.data.length : Int)];
+            var var25: tool.CPoint = path3.data[(i + path3.offset) % path3.data.length];
             if (var25.cx == this.parent.cx && var25.cy == this.parent.cy) {
                 var j: Int = 0;
                 var var102: Int = i + 1;
                 while (j < var102) {
                     j++;
-                    var path2: tool.Path;
-                    path2 = this.path;
-                    var data3: Array<tool.CPoint>;
-                    data3 = cast path2.data;
-                    var data4: Array<tool.CPoint>;
-                    data4 = cast path2.data;
-                    var var105: Int;
-                    var105 = (path2.offset : Int) % (path2.data.length : Int);
-                    if (!((var105 : UInt) >= (data3.length : UInt))) {
-                        data3[var105];
-                    }
-                    var offset3: Int;
-                    offset3 = path2.offset;
-                    var var112: Int;
-                    var112 = path2.offset + 1;
-                    var data5: Array<tool.CPoint>;
-                    data5 = cast path2.data;
-                    path2.offset = var112 % (path2.data.length : Int);
+                    var path2: tool.Path = this.path;
+                    var pt2: tool.CPoint = path2.data[(path2.offset : Int) % (path2.data.length : Int)];
+                    path2.offset = (path2.offset + 1) % path2.data.length;
                     path2.length--;
                 }
                 break;
@@ -661,9 +634,9 @@ class MvWalk extends tool.AutoMove {
             return;
         }
         var path4: tool.Path = this.path;
-        this.t = path4.data[(path4.offset : Int) % (path4.data.length : Int)];
+        this.t = path4.data[path4.offset % path4.data.length];
         var path5: tool.Path = this.path;
-        this.next = path5.data[((1 + path5.offset) : Int) % (path5.data.length : Int)];
+        this.next = path5.data[(1 + path5.offset) % path5.data.length];
         if (this.canWalk()) {
             this.updateWalk();
         }

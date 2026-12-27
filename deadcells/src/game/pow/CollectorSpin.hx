@@ -1232,14 +1232,11 @@ class CollectorSpin extends Power {
             var loaderTmp3 = hxd.Res.get_loader();
             var playEvent2: Event = audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_spin_release2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             playEvent2.holdWhile(function(): Bool {
-        var var12: Array<Dynamic>;
         var arg0Owner: en.Hero = (cast this.owner : en.Hero);
         if (arg0Owner.life > 0 && !arg0Owner.destroyed) {
-            var12 = this.owner.affects[62];
-        } else {
-            return false;
+            return this.owner.affects[62].length > 0;
         }
-        return var12.length > 0;
+        return false;
     }, true, 0.5, (chan) -> chan.set_volume((pow.CollectorSpin.getTimeLeft() > 1.5 ? 1.0 : 0.5)));
         }
     }

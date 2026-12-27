@@ -865,45 +865,23 @@ class Credits extends GameCinematic {
         if (this.bg != null) {
             this.bg.clear();
             this.bg.beginFill(0);
-            var bg2: h2d.Graphics = this.bg;
-            var var8: Int = Process.CUSTOM_STAGE_WIDTH;
-            if (var8 > 0) {
-                var8 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var8 = hxd.Window.getInstance().get_width();
-            }
-            var var12: Float = var8;
-            var8 = Process.CUSTOM_STAGE_HEIGHT;
-            if (var8 > 0) {
-                var8 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var8 = hxd.Window.getInstance().get_height();
-            }
-            bg2.drawRect(0.0, 0.0, var12, var8);
+            this.bg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.bg.endFill();
         }
         if (this.fg != null) {
             this.fg.clear();
             this.fg.beginFill(0);
-            var fg2: h2d.Graphics = this.fg;
-            var var41: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var43: Float = var41;
-            var var48: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            fg2.drawRect(0.0, 0.0, var43, var48);
+            this.fg.drawRect(0.0, 0.0, cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int), cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int));
             this.fg.endFill();
         }
         if (this.activeSections != null) {
             for (s in this.activeSections) {
                 s.onResize();
-                var var59: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                var var65: Float;
-                var65 = var59 - s.get_outerWidth() >> 1;
+                var var65: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - s.get_outerWidth()) >> 1;
                 s.posChanged = true;
                 s.x = var65;
                 if (!s.scrolling) {
-                    var var71: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                    var var77: Float;
-                    var77 = var71 - s.get_outerHeight() >> 1;
+                    var var77: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - s.get_outerHeight()) >> 1;
                     s.posChanged = true;
                     s.y = var77;
                 }

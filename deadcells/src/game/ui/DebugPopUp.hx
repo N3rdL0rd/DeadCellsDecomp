@@ -199,33 +199,24 @@ class DebugPopUp extends Window {
 
     public override function render(): Void {
         super.render();
-        var ctrap2: h2d.Interactive = this.ctrap;
+        var ctrap: h2d.Interactive = this.ctrap;
         var var26: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        ctrap2.posChanged = true;
-        ctrap2.scaleX = var26 / this.ctrap.width;
-        var ctrap3: h2d.Interactive = this.ctrap;
+        ctrap.posChanged = true;
+        ctrap.scaleX = var26 / this.ctrap.width;
+        var ctrap2: h2d.Interactive = this.ctrap;
         var var33: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        ctrap3.posChanged = true;
-        ctrap3.scaleY = var33 / this.ctrap.height;
+        ctrap2.posChanged = true;
+        ctrap2.scaleY = var33 / this.ctrap.height;
         var b: h2d.col.Bounds = this.flow.getSize(null);
+        var win: Wrapper = this.win;
+        var var54: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5 - (b.xMax - b.xMin) * 0.5);
+        win.posChanged = true;
+        win.x = var54;
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.win.y; }, function(_setV: Dynamic) {
         var win2: Wrapper = this.win;
-        var var44: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var48: Float = var44 * 0.5;
-        var var54: Int = Std.int(var48 - (b.xMax - b.xMin) * 0.5);
         win2.posChanged = true;
-        win2.x = var54;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var var61: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.win.y; }, function(_setV: Dynamic) {
-        var arg0Win: Wrapper = this.win;
-        arg0Win.posChanged = true;
-        arg0Win.y = cast(_setV, Float);
-    }, null, var61 * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
+        win2.y = cast(_setV, Float);
+    }, null, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
     }
 
     public function getFirstInteractive(): WindowElement {

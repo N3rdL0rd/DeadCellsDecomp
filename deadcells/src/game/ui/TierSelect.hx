@@ -2557,12 +2557,26 @@ class TierInfo {
         var baseLife: Int = this.getBaseLife();
         var scaleFactor: Float = 1.15;
         var var26: Float = 100.0 * (scaleFactor - 1.0);
-        var roundedScaleFactor: Int = Std.int((100.0 * (scaleFactor - 1.0) > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0)));
+        var roundedScaleFactor: Int = Std.int(var26 > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0));
         var totalScale: Array<Float> = ([] : Array<Float>);
         var scaledLife: Array<Int> = ([] : Array<Int>);
         var lifeDelta: Array<Int> = ([] : Array<Int>);
         var lifeDeltaPct: Array<Float> = ([] : Array<Float>);
-        var calculateScale: ((Int, Int, Int, Int) -> Void) = (__lam0: Int, __lam1: Int, __lam2: Int, __lam3: Int) -> __anon_37607(__ClosureCtx_24352.Ctx(baseLife, scaleFactor, totalScale, scaledLife, lifeDelta, lifeDeltaPct, this), __lam0, __lam1, __lam2, __lam3);
+        var calculateScale: ((Int, Int, Int, Int) -> Void) = function(tier: Int, brutIncrease: Int, tactIncrease: Int, survIncrease: Int): Void {
+            var var25: Float = 100.0 * (Math.pow(scaleFactor, tier) - 1.0);
+            var var7: Int = Std.int(var25 > 0.0 ? var25 + 0.5 : (var25 < 0.0 ? var25 - 0.5 : 0.0));
+            totalScale[0] = var7;
+            var heroInventory: tool.Inventory = this.hero.inventory;
+            var var38: Int = this.get_brutTier() + brutIncrease;
+            var var41: Int = this.get_tactTier() + tactIncrease;
+            var survTier: Int = this.get_survTier();
+            var scaleHeroLifeToTier2: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, var38, var41, survTier + survIncrease);
+            scaledLife[0] = scaleHeroLifeToTier2;
+            lifeDelta[0] = scaledLife[0] - baseLife;
+            var var75: Float = 100 * lifeDelta[0] / baseLife;
+            var var80: Int = Std.int(var75 > 0.0 ? var75 + 0.5 : (var75 < 0.0 ? var75 - 0.5 : 0.0));
+            lifeDeltaPct[0] = var80;
+        };
         var tier2: String = this.tier;
         switch (tier2) {
             case "Brutality":

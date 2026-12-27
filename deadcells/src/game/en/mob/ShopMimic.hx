@@ -180,7 +180,7 @@ class ShopMimic extends en.Mob {
     }
 
     public function initStateAnims(): Void {
-        this.spr.get_anim().registerStateAnim("jump", 23, 2.25 * cast(this.walkBounceInf.props.speed, Float), function(): Bool {
+    this.spr.get_anim().registerStateAnim("jump", 23, 2.25 * cast(this.walkBounceInf.props.speed, Float), function(): Bool {
         var var4: Float;
         if (this.get_mvBounce() != null && this.get_mvBounce().curJump != null) {
             var mvBounce: tool.mv.MobWalkBounce = this.get_mvBounce();
@@ -194,7 +194,7 @@ class ShopMimic extends en.Mob {
         }
         return var4 < 0.8;
     }, false, null);
-        this.spr.get_anim().registerStateAnim("fall", 22, null, function(): Bool {
+    this.spr.get_anim().registerStateAnim("fall", 22, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
         var arg0Cx: Int;
@@ -204,8 +204,6 @@ class ShopMimic extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -238,9 +236,7 @@ class ShopMimic extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -252,9 +248,7 @@ class ShopMimic extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -272,7 +266,7 @@ class ShopMimic extends en.Mob {
         }
         return !var71;
     });
-        this.spr.get_anim().registerStateAnimWithDuration("loadJump", 21, cast(this.walkBounceInf.props.delay, Float), function(): Bool {
+    this.spr.get_anim().registerStateAnimWithDuration("loadJump", 21, cast(this.walkBounceInf.props.delay, Float), function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
         var arg0Cx: Int;
@@ -282,8 +276,6 @@ class ShopMimic extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
                 var2 = null;
@@ -315,9 +307,7 @@ class ShopMimic extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -329,9 +319,7 @@ class ShopMimic extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -347,8 +335,8 @@ class ShopMimic extends en.Mob {
         }
         return false;
     }, false, null);
-        this.spr.get_anim().registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
-        this.spr.get_anim().registerStateAnim("land", 19, null, function(): Bool {
+    this.spr.get_anim().registerStateAnim("stun", 20, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
+    this.spr.get_anim().registerStateAnim("land", 19, null, function(): Bool {
         var var2: LevelMap;
         var var26: LevelMap;
         var arg0Cx: Int;
@@ -358,8 +346,6 @@ class ShopMimic extends en.Mob {
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
             if (this._level == null) {
                 var2 = null;
@@ -391,9 +377,7 @@ class ShopMimic extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -405,9 +389,7 @@ class ShopMimic extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -423,9 +405,9 @@ class ShopMimic extends en.Mob {
         }
         return false;
     });
-        this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
-        this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
-    }
+    this.spr.get_anim().registerTransition("land", "idle", "rise", null, null, null);
+    this.spr.get_anim().registerTransition("stun", "idle", "stunIdle", null, null, null);
+}
 
     public override function initSkills(): Void {
         super.initSkills();
@@ -2243,13 +2225,13 @@ class ShopMimic extends en.Mob {
         this.midRange.ignoreInterrupt = false;
         this.itemToEat.disableAllPhysics(true);
         var itemToEat2: en.inter.ItemDrop = this.itemToEat;
-        var tw2: Tweenie = this.tw;
-        var _tween: Tween = tw2.create_(function(): Dynamic {
+        var _tween: Tween = this.tw.create_(function(): Dynamic {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
         return (arg0ItemToEat.cx + arg0ItemToEat.xr) * 24.0;
     }, function(_setV: Dynamic) {
         var arg0ItemToEat: en.inter.ItemDrop = this.itemToEat;
-        arg0ItemToEat.setPosPixel(cast(_setV, Float), (arg0ItemToEat.cy + arg0ItemToEat.yr) * 24.0);
+        var x: Float = cast(_setV, Float);
+        arg0ItemToEat.setPosPixel(x, (arg0ItemToEat.cy + arg0ItemToEat.yr) * 24.0);
     }, (itemToEat2.cx + itemToEat2.xr) * 24.0, (this.cx + this.xr) * 24.0, TType.TElasticStart, t * 1000.0);
         _tween.end(this.destroyItem);
     }

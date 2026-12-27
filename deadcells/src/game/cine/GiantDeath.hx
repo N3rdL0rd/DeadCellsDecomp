@@ -671,81 +671,35 @@ class GiantDeath extends GameCinematic {
 
     public override function update(): Void {
         super.update();
-        var var20: Bool;
+        var landed: Bool;
         if (!this.heroLanded) {
-            var hero2: en.Hero = this.hero;
-            if (hero2._level != null) {
-                var var5: LevelMap;
-                if (hero2._level == null) {
-                    var5 = null;
-                } else {
-                    var5 = hero2._level.map;
-                }
-                if (var5 != null) {
-                    var var28: LevelMap;
-                    if (hero2._level == null) {
-                        var28 = null;
+            var h: en.Hero = this.hero;
+            if (h._level != null) {
+                var m: LevelMap = h._level == null ? null : h._level.map;
+                if (m != null) {
+                    var m2: LevelMap = h._level == null ? null : h._level.map;
+                    var cx:Int = h.cx;
+                    var cy:Int = h.cy + 1;
+                    if (m2.hasColl(cx, cy) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                        landed = true;
+                    } else if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
+                        var m3: LevelMap = h._level == null ? null : h._level.map;
+                        var x:Int = h.cx;
+                        var y:Int = h.cy;
+                        landed = x >= 0 && x < m3.wid && y >= 0 && y < m3.hei && m3.collisions[x + y * m3.wid] & 512 != 0;
                     } else {
-                        var28 = hero2._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = hero2.cx;
-                    var var30: Int;
-                    var30 = hero2.cy + 1;
-                    var var54: LevelMap;
-                    var var56: Int;
-                    var var57: Int;
-                    if (var28.hasColl(cx2, var30)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var10: LevelMap;
-                        if (hero2._level == null) {
-                            var10 = null;
-                        } else {
-                            var10 = hero2._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var54 = null;
-                                } else {
-                                    var54 = hero2._level.map;
-                                }
-                                var56 = hero2.cx;
-                                var57 = hero2.cy;
-                                var20 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
-                    } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var54 = null;
-                            } else {
-                                var54 = hero2._level.map;
-                            }
-                            var56 = hero2.cx;
-                            var57 = hero2.cy;
-                            var20 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0;
-                        } else {
-                            var20 = false;
-                        }
+                        landed = false;
                     }
                 } else {
-                    var20 = false;
+                    landed = false;
                 }
             } else {
-                var20 = false;
+                landed = false;
             }
         } else {
-            var20 = false;
+            landed = false;
         }
-        if (var20) {
+        if (landed) {
             this.cm.signal("heroLanded");
             this.heroLanded = true;
         }

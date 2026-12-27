@@ -34,7 +34,7 @@ class CemeteryGraveCave extends en.Interactive {
     }
 
     public function getKeySprite(): h2d.Bitmap {
-        var keyTile: h2d.Tile = cast null;
+        var keyTile: h2d.Tile;
         var kind2: tool.InventItemKind = tool.InventItem.fromItem("CavernKey", null).kind;
         switch (kind2) {
             case Weapon(enumParam48):

@@ -75,11 +75,7 @@ class Stalactite extends en.Bullet {
         }
         var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);
         if (q < 1.0) {
-            var fx2: Fx = this._level.fx;
-            var var70: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var oy2: Float = this.oy;
-            var var30: LevelMap = (this._level == null ? null : this._level.map);
-            fx2.warnGiantStalactite(q, var70, oy2, (var30.getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
+            this._level.fx.warnGiantStalactite(q, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.oy, ((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24, 15229200);
         }
     }
 

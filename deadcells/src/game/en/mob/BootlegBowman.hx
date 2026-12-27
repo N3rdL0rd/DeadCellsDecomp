@@ -48,64 +48,34 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
+            get2 = this._level == null ? null : this._level.map;
             if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
+                    var8 = this._level == null ? null : this._level.map;
                     groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -116,74 +86,42 @@ class BootlegBowman extends en.mob.BootlegBase {
         } else {
             var18 = false;
         }
-        if (!var18) {
-            var71 = this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
-        } else {
+        if (var18) {
             return false;
         }
-        return !var71;
+        return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
+            get2 = this._level == null ? null : this._level.map;
             if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                var26 = this._level == null ? null : this._level.map;
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
+                    var8 = this._level == null ? null : this._level.map;
                     groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = this._level == null ? null : this._level.map;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = this._level == null ? null : this._level.map;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -1168,66 +1106,25 @@ class BootlegBowman extends en.mob.BootlegBase {
         var var19: Bool;
         if (this.get_isFleeing()) {
             if (this._level != null) {
-                var var4: LevelMap;
-                if (this._level == null) {
-                    var4 = null;
-                } else {
-                    var4 = this._level.map;
-                }
-                if (var4 != null) {
-                    var var33: LevelMap;
-                    if (this._level == null) {
-                        var33 = null;
-                    } else {
-                        var33 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var35: Int;
-                    var35 = this.cy + 1;
-                    var var59: LevelMap;
-                    var var61: Int;
-                    var var62: Int;
-                    if (var33.hasColl(cx2, var35)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var9: LevelMap;
-                        if (this._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
+                if ((this._level == null ? null : this._level.map) != null) {
+                    if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                             var19 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var59 = null;
-                                } else {
-                                    var59 = this._level.map;
-                                }
-                                var61 = this.cx;
-                                var62 = this.cy;
-                                var19 = var61 >= 0 && var61 < var59.wid && var62 >= 0 && var62 < var59.hei && var59.collisions[var61 + var62 * var59.wid] & 512 != 0;
-                            } else {
-                                var19 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var59 = null;
-                            } else {
-                                var59 = this._level.map;
-                            }
-                            var61 = this.cx;
-                            var62 = this.cy;
-                            var19 = var61 >= 0 && var61 < var59.wid && var62 >= 0 && var62 < var59.hei && var59.collisions[var61 + var62 * var59.wid] & 512 != 0;
+                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var var52: LevelMap = (this._level == null ? null : this._level.map);
+                            var var54: Int = this.cx;
+                            var var55: Int = this.cy;
+                            var19 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
                         } else {
                             var19 = false;
                         }
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var52b: LevelMap = (this._level == null ? null : this._level.map);
+                        var var54b: Int = this.cx;
+                        var var55b: Int = this.cy;
+                        var19 = var54b >= 0 && var54b < var52b.wid && var55b >= 0 && var55b < var52b.hei && var52b.collisions[var54b + var55b * var52b.wid] & 512 != 0;
+                    } else {
+                        var19 = false;
                     }
                 } else {
                     var19 = false;
@@ -1269,10 +1166,9 @@ class BootlegBowman extends en.mob.BootlegBase {
             if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
                 (@:privateAccess out2.__expand(0));
             }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
+            @:privateAccess {
+                out2.b[out2.pos++] = 0;
+            }
         } else {
             var fbits: Int = 0;
             if (v.jumpDest != null) {
@@ -1282,151 +1178,108 @@ class BootlegBowman extends en.mob.BootlegBase {
                 fbits = fbits | 2;
             }
             var var25: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
+            if (var25 >= 0 && var25 < 128) {
+                var out3: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var25;
+                @:privateAccess {
+                    out3.b[out3.pos++] = var25;
+                }
             } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
+                var out4: haxe.io.BytesBuffer = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
+                @:privateAccess {
+                    out4.b[out4.pos++] = 128;
+                }
+                var out5: haxe.io.BytesBuffer = __ctx.out;
+                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
                 (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var25);
                 @:privateAccess out5.pos += 4;
             }
             if (fbits & 1 != 0) {
-                var v1: { var x: Int; var y: Int; };
-                v1 = v.jumpDest;
+                var v1: { var x: Int; var y: Int; } = v.jumpDest;
                 if (v1 == null) {
-                    var out6: haxe.io.BytesBuffer;
-                    out6 = __ctx.out;
+                    var out6: haxe.io.BytesBuffer = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
-                    var b5: hl.Bytes;
-                    b5 = (@:privateAccess out6.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
+                    @:privateAccess {
+                        out6.b[out6.pos++] = 0;
+                    }
                 } else {
-                    var var67: Int;
-                    var67 = 0 + 1;
+                    var fbits: Int = 0;
+                    var var67: Int = fbits + 1;
                     if (var67 >= 0 && var67 < 128) {
-                        var out7: haxe.io.BytesBuffer;
-                        out7 = __ctx.out;
+                        var out7: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
-                        var b6: hl.Bytes;
-                        b6 = (@:privateAccess out7.b);
-                        var pos6: Int;
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var67;
+                        @:privateAccess {
+                            out7.b[out7.pos++] = var67;
+                        }
                     } else {
-                        var out8: haxe.io.BytesBuffer;
-                        out8 = __ctx.out;
+                        var out8: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
-                        var b7: hl.Bytes;
-                        b7 = (@:privateAccess out8.b);
-                        var pos7: Int;
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        var out9: haxe.io.BytesBuffer;
-                        out9 = __ctx.out;
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
+                        @:privateAccess {
+                            out8.b[out8.pos++] = 128;
+                        }
+                        var out9: haxe.io.BytesBuffer = __ctx.out;
+                        if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
                             (@:privateAccess out9.__expand(0));
                         }
                         (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var67);
                         @:privateAccess out9.pos += 4;
                     }
-                    var v1X: Int;
-                    v1X = v1.x;
+                    var v1X: Int = v1.x;
                     if (v1X >= 0 && v1X < 128) {
-                        var out10: haxe.io.BytesBuffer;
-                        out10 = __ctx.out;
+                        var out10: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                             (@:privateAccess out10.__expand(0));
                         }
-                        var b8: hl.Bytes;
-                        b8 = (@:privateAccess out10.b);
-                        var pos8: Int;
-                        pos8 = (@:privateAccess out10.pos);
-                        @:privateAccess out10.pos = pos8 + 1;
-                        b8[pos8] = v1X;
+                        @:privateAccess {
+                            out10.b[out10.pos++] = v1X;
+                        }
                     } else {
-                        var out11: haxe.io.BytesBuffer;
-                        out11 = __ctx.out;
+                        var out11: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                             (@:privateAccess out11.__expand(0));
                         }
-                        var b9: hl.Bytes;
-                        b9 = (@:privateAccess out11.b);
-                        var pos9: Int;
-                        pos9 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos9 + 1;
-                        b9[pos9] = 128;
-                        var out12: haxe.io.BytesBuffer;
-                        out12 = __ctx.out;
-                        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
+                        @:privateAccess {
+                            out11.b[out11.pos++] = 128;
+                        }
+                        var out12: haxe.io.BytesBuffer = __ctx.out;
+                        if ((@:privateAccess out12.pos) + 4 > (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
                         (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), v1X);
                         @:privateAccess out12.pos += 4;
                     }
-                    var v1Y: Int;
-                    v1Y = v1.y;
+                    var v1Y: Int = v1.y;
                     if (v1Y >= 0 && v1Y < 128) {
-                        var out13: haxe.io.BytesBuffer;
-                        out13 = __ctx.out;
+                        var out13: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                             (@:privateAccess out13.__expand(0));
                         }
-                        var b10: hl.Bytes;
-                        b10 = (@:privateAccess out13.b);
-                        var pos10: Int;
-                        pos10 = (@:privateAccess out13.pos);
-                        @:privateAccess out13.pos = pos10 + 1;
-                        b10[pos10] = v1Y;
+                        @:privateAccess {
+                            out13.b[out13.pos++] = v1Y;
+                        }
                     } else {
-                        var out14: haxe.io.BytesBuffer;
-                        out14 = __ctx.out;
+                        var out14: haxe.io.BytesBuffer = __ctx.out;
                         if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                             (@:privateAccess out14.__expand(0));
                         }
-                        var b11: hl.Bytes;
-                        b11 = (@:privateAccess out14.b);
-                        var pos11: Int;
-                        pos11 = (@:privateAccess out14.pos);
-                        @:privateAccess out14.pos = pos11 + 1;
-                        b11[pos11] = 128;
-                        var out15: haxe.io.BytesBuffer;
-                        out15 = __ctx.out;
-                        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
+                        @:privateAccess {
+                            out14.b[out14.pos++] = 128;
+                        }
+                        var out15: haxe.io.BytesBuffer = __ctx.out;
+                        if ((@:privateAccess out15.pos) + 4 > (@:privateAccess out15.size)) {
                             (@:privateAccess out15.__expand(0));
                         }
                         (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), v1Y);

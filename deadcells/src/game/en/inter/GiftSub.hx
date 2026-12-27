@@ -49,13 +49,7 @@ class GiftSub extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(132120576)) {
-            var var7: pr.Level = this._level;
-            var cx2: Int = this.cx;
-            var cy2: Int = this.cy;
-            var var10: LevelMap = (this._level == null ? null : this._level.map);
-            var mobDmgTier2: Int = var10.mobDmgTier;
-            var var43: LevelMap = (this._level == null ? null : this._level.map);
-            var zombie: en.mob.Zombie = new en.mob.Zombie(var7, cx2, cy2, mobDmgTier2, var43.mobLifeTier);
+            var zombie: en.mob.Zombie = new en.mob.Zombie(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
             zombie.init();
             zombie.setElite(false);
             zombie.eliteAnger();
@@ -66,13 +60,7 @@ class GiftSub extends en.Interactive {
             zombie.setAffectS(66, 99999.0);
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("HugeGem", null)));
             zombie.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
-            var var60: pr.Level = this._level;
-            var cx3: Int = this.cx;
-            var cy3: Int = this.cy;
-            var var64: LevelMap = (this._level == null ? null : this._level.map);
-            var mobDmgTier3: Int = var64.mobDmgTier;
-            var var68: LevelMap = (this._level == null ? null : this._level.map);
-            var mage360: en.mob.Mage360 = new en.mob.Mage360(var60, cx3, cy3, mobDmgTier3, var68.mobLifeTier);
+            var mage360: en.mob.Mage360 = new en.mob.Mage360(this._level, this.cx, this.cy, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
             mage360.init();
             mage360.setElite(true);
             mage360.eliteAnger();
@@ -83,11 +71,7 @@ class GiftSub extends en.Interactive {
             mage360.setNemesisTarget(this._level.game.hero);
             mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("BigGem", null)));
             mage360.addToLoot(LootType.InvItem(tool.InventItem.fromItem("ChristmasKey", null)));
-            var fx2: Fx = this._level.fx;
-            var var99: Float = this.cx + this.xr;
-            var var110: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-            var var115: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-            fx2.giftExplosion(var99 * 24.0, var110, 15523809, 13640757, var115);
+            this._level.fx.giftExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15523809, 13640757, this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
             var var30: Null<Float> = 0.15;
             var var31: Null<Float> = 0.6;
             if (var31 == null) {

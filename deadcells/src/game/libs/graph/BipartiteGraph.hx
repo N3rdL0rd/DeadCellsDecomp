@@ -126,11 +126,11 @@ class BipartiteGraph {
         }
         var matchCount: Array<Int> = var16;
         var n5: Int = this.n;
-        var var19: Array<Dynamic> = [];
+        var var19: Array<Bool> = [];
         if (n5 > 0) {
             var19[n5 - 1] = cast(null, Bool);
         }
-        var coverU: Array<Dynamic> = var19;
+        var coverU: Array<Bool> = var19;
         var n6: Int = this.n;
         for (u in 0...n6) {
             var var25: Array<Int>;
@@ -153,11 +153,11 @@ class BipartiteGraph {
         }
         var matchV: Array<Int> = var115;
         var m4: Int = this.m;
-        var var30: Array<Dynamic> = [];
+        var var30: Array<Bool> = [];
         if (m4 > 0) {
             var30[m4 - 1] = cast(null, Bool);
         }
-        var coverV: Array<Dynamic> = var30;
+        var coverV: Array<Bool> = var30;
         var m5: Int = this.m;
         for (v in 0...m5) {
             var var34: Array<Int>;
@@ -323,7 +323,7 @@ class BipartiteGraph {
         return false;
     }
 
-    public function walk(list: Array<Int>, v: Int, adjL: Array<Array<Int>>, matchL: Array<Int>, coverL: Array<Dynamic>, matchR: Array<Int>, coverR: Array<Dynamic>): Void {
+    public function walk(list: Array<Int>, v: Int, adjL: Array<Array<Int>>, matchL: Array<Int>, coverL: Array<Bool>, matchR: Array<Int>, coverR: Array<Bool>): Void {
         if (!coverL[v] && matchL[v] < 0) {
             while (v >= 0) {
                 coverL[v] = true;

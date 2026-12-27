@@ -481,7 +481,13 @@ import ui.hud.MiniMap;
     }
 
     public function getDiveAttackData(): { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } {
-        for (skill in (cast (cast Data.hero.byId.get("Beheaded") : { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<DynElem>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; }).skills : Array<{ var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }>)) {
+        var hero = (cast Data.hero.byId.get("Beheaded") : { var id: String; var name: String; var props: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; }; var skills: Array<{ var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }>; var sounds: { var death: String; var dmg: String; var duck: String; var fall: String; var stun: String; }; });
+        var skills = hero.skills;
+        var i = 0;
+        while (i < skills.length) {
+            var j = i;
+            i++;
+            var skill = skills[j];
             if (skill.skill == "DiveAttack") {
                 return skill;
             }
@@ -1203,445 +1209,7 @@ import ui.hud.MiniMap;
         Main.ME.writeSave();
     }
 
-    public override function init(): Void {
-        super.init();
-        this.permanentTW = new Tweenie(super.getDefaultFrameRate());
-        this.levelSignals = new tool.signals.LevelSignals();
-        var ldat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = null;
-        var var172: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        if (this.map.id == "ModedLevel") {
-            var172 = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(null);
-            ldat = var172;
-        } else {
-            var172 = Data.level.byId.get(this.map.id);
-            ldat = var172;
-        }
-        if (var172 == null) {
-            ldat = Data.level.byId.get(this.map.id);
-        }
-        if (this.viewport == null) {
-            this.viewport = new Viewport(this);
-        }
-        this.entitiesByClass = new haxe.ds.IntMap<Array<Entity>>();
-        if (pr.Level.ENTITIES_CLIDS == null) {
-            var m: Array<Dynamic> = (haxe.rtti.Meta.getType(pr.Level) : Dynamic).entitiesByClassUsed;
-            var var188: Array<Int> = ([] : Array<Int>);
-            for (e1 in m) {
-                var188.push(cast(e1, Int));
-            }
-            pr.Level.ENTITIES_CLIDS = var188;
-        }
-        var clid: Int = 0;
-        for (clid_it in pr.Level.ENTITIES_CLIDS) {
-            clid = clid_it;
-            this.entitiesByClass.set(clid, ([] : Array<Entity>));
-        }
-        for (e in this.entities) {
-            for (clid in (cast e.getEntityCLIDS() : Array<Int>)) {
-                var a: Array<Entity>;
-                a = cast this.entitiesByClass.get(clid);
-                if (a != null) {
-                    a.push(e);
-                }
-            }
-        }
-        this.splatters = ([] : Array<Splatter>);
-        this.entityLights = ([] : Array<tool.EntityLight>);
-        this.uiProcesses = ([] : Array<Pkg_ui_Process>);
-        this.entitiesGC = ([] : Array<Entity>);
-        this.accu = 0.0;
-        var levelCirColBufferMaxCount: Int = pr.Level.cirColBufferMaxCount;
-        var var239: Array<Entity> = ([] : Array<Entity>);
-        if (levelCirColBufferMaxCount > 0) {
-            var239[levelCirColBufferMaxCount - 1] = cast null;
-        }
-        this.cirColEntitiesBuffer = var239;
-        Boot.tryRender();
-        this.root = new h2d.Layers(null);
-        FlashLight.alloc(this, 64);
-        var var37: Null<Int> = 0;
-        var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = ldat.flagsProps;
-        var var40: Bool;
-        if (null != null) {
-            var40 = ldatFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                var40 = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var40 = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var40 = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var40 = var37 == null || ldatFlagsProps.visualFlags & 1 << cast(var37, Int) != 0;
-                    }
-                }
-            }
-        }
-        this.scroller = new LightedLayers(this, var40);
-        this.scroller.backgroundColor = Std.int(255.0) << 24 | 11265535;
-        this.root.addChildAt(this.scroller, Const.ROOT_DP_MAIN);
-        tool.OnionSkin.alloc(this, 128);
-        Boot.tryRender();
-        this.controller = Boot.ME.controller.createAccess("level", null);
-        this.cm = new Cinematic(Std.int(super.getDefaultFrameRate()));
-        var bgCtx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
-        this.scroller.addChildAt(bgCtx, Const.DP_ROOM_BACK_FX);
-        var midCtx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
-        this.scroller.addChildAt(midCtx, Const.DP_ROOM_MAIN_FX);
-        var topCtx: TopFx = new TopFx(null);
-        this.scroller.addChildAt(topCtx, Const.DP_FOREGROUND_FX);
-        this.fx = new Fx(this, bgCtx, midCtx, topCtx);
-        Boot.tryRender();
-        this.map.init();
-        Boot.tryRender();
-        this.map.buildBlurredCols();
-        Boot.tryRender();
-        var biome: String = this.map.biome.id;
-        var rsrc: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = Assets.lib.getLevel((cast Data.biome.byId.get(biome) : { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }).atlasName, this.onLevelAssetsReloaded);
-        this.slib = rsrc.slib;
-        this.norm = rsrc.norm;
-        this.lAudio = new LevelAudio(this);
-        Boot.tryRender();
-        var var66: LevelDisp;
-        switch (biome) {
-            case "AncientTemple":
-                var66 = new AncientTemple(this, this.map, biome);
-            case "Astrolab":
-                var66 = new Astrolab(this, this.map);
-            case "Bank":
-                var66 = new Bank(this, this.map);
-            case "BeholderPit":
-                var66 = new BeholderPit(this, this.map, biome);
-            case "BossRushZone":
-                var66 = new BossRushZone(this, this.map);
-            case "Bridge":
-                var66 = new Bridge(this, this.map);
-            case "BridgeBoatDock":
-                var66 = new Docks(this, this.map);
-            case "Castle":
-                var66 = new Castle(this, this.map, biome);
-            case "CastleAlchemy":
-                var66 = new CastleAlchemy(this, this.map, biome);
-            case "CastleTorture":
-                var66 = new CastleTorture(this, this.map, biome);
-            case "CastleVegan":
-                var66 = new CastleVegan(this, this.map, biome);
-            case "Cavern":
-                var66 = new Cavern(this, this.map, biome);
-            case "Cemetery", "CemeteryInt":
-                var66 = new Cemetery(this, this.map, biome);
-            case "Cliff":
-                var66 = new Cliff(this, this.map, biome, "Cliff_outside");
-            case "ClockTower":
-                var66 = new ClockTower(this, this.map, biome);
-            case "Crypt":
-                var66 = new Crypt(this, this.map);
-            case "DeathArena":
-                var66 = new DeathArena(this, this.map);
-            case "Distillery":
-                var66 = new Distillery(this, this.map);
-            case "DookuArena":
-                var66 = new DookuArena(this, this.map, biome, "DookuBeastArena");
-            case "DookuCastle":
-                var66 = new DookuCastle(this, this.map);
-            case "GardenerStage":
-                var66 = new GardenerStage(this, this.map, biome, "Gardener_outside");
-            case "Giant":
-                var66 = new Cavern(this, this.map, biome);
-            case "Greenhouse":
-                var66 = new Greenhouse(this, this.map, biome, "Greenhouse_underground");
-            case "LighthouseBottom":
-                var66 = new Lighthouse(this, this.map, biome, "LighthouseTop");
-            case "LighthouseTop":
-                var66 = new Lighthouse(this, this.map, biome, "LighthouseTop");
-            case "Observatory":
-                var66 = new Observatory(this, this.map);
-            case "Ossuary":
-                var66 = new Ossuary(this, this.map);
-            case "PhotoRoom":
-                var66 = new PhotoRoom(this, this.map, null);
-            case "PrisonCorrupt":
-                var66 = new Prison(this, this.map, biome);
-            case "PrisonCourtyard":
-                var66 = new PrisonCourtyard(this, this.map, biome);
-            case "PrisonCourtyard2":
-                var66 = new PrisonCourtyard(this, this.map, biome);
-            case "PrisonDepths":
-                var66 = new Prison(this, this.map, biome);
-            case "PrisonHub":
-                var66 = new Prison(this, this.map, biome);
-            case "PrisonRoof":
-                var66 = new PrisonRoof(this, this.map);
-            case "PrisonRoofCorrupt":
-                var66 = new PrisonRoof(this, this.map);
-            case "PrisonStart":
-                var66 = new Prison(this, this.map, biome);
-            case "PurpleGarden":
-                var66 = new PurpleGarden(this, this.map);
-            case "QueenArena":
-                var66 = new QueenArena(this, this.map, biome);
-            case "RichterCastle":
-                var66 = new RichterCastle(this, this.map);
-            case "SecretRooms":
-                var66 = new SecretRooms(this, this.map);
-            case "Sewer":
-                var66 = new Sewer(this, this.map);
-            case "SewerOld":
-                var66 = new Sewer(this, this.map, true);
-            case "Shipwreck", "Shipwreck_underground":
-                var66 = new Shipwreck(this, this.map, biome, "Shipwreck_underground");
-            case "SkinningBiome":
-                var66 = new Prison(this, this.map, biome);
-            case "StiltVillage", "StiltVillageInt":
-                var66 = new StiltVillage(this, this.map);
-            case "Swamp":
-                var66 = new Swamp(this, this.map);
-            case "SwampHeart":
-                var66 = new SwampHeart(this, this.map);
-            case "Template":
-                var66 = new Template(this, this.map);
-            case "Throne":
-                var66 = new Throne(this, this.map);
-            case "TopClockTower":
-                var66 = new TopClockTower(this, this.map, biome);
-            case "Tumulus", "TumulusInt":
-                var66 = new Tumulus(this, this.map, biome);
-            default:
-                throw "no disp specified for this biome " + biome;
-        }
-        this.lDisp = var66;
-        Boot.tryRender();
-        var qTreeBoundary: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(0, 0, Std.int(Math.max(this.map.wid, this.map.hei)), Std.int(Math.max(this.map.wid, this.map.hei)));
-        var qTreeCapacity: Int = 4;
-        var minSquareRangeSize: Int = 1;
-        this.qTree = new tool.quadTree.QuadTree(qTreeBoundary, qTreeCapacity, minSquareRangeSize, this.lDisp.debug);
-        var assetsGameElements5: SpriteLib = Assets.gameElements;
-        if (assetsGameElements5.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbUi = this.createStandardBatch(assetsGameElements5.pages[0], Const.DP_CTX_UI);
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-        if (assetsGameElements.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbCritters = this.createStandardBatch(assetsGameElements.pages[0], Const.DP_ROOM_BACK_FX);
-        this.sbCritters.blendMode = h2d.BlendMode.None;
-        this.lDisp.applyLayerConf(this.sbCritters, "MainFrontWalls");
-        var c: SplatterCont = new SplatterCont(null);
-        this.scroller.addChildAt(c, Const.DP_ROOM_BACK_FX);
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        if (assetsGameElements2.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbSplatters = new HSpriteBatch(assetsGameElements2.pages[0], null);
-        this.sbSplatters.hasRotationScale = true;
-        c.addChild(this.sbSplatters);
-        var assetsGameElements3: SpriteLib = Assets.gameElements;
-        if (assetsGameElements3.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbBodyPart = new HSpriteBatch(assetsGameElements3.pages[0], null);
-        this.sbBodyPart.hasRotationScale = true;
-        this.scroller.addChildAt(this.sbBodyPart, Const.DP_ROOM_BACK);
-        var assetsGameElements4: SpriteLib = Assets.gameElements;
-        if (assetsGameElements4.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbBodyPartFront = new HSpriteBatch(assetsGameElements4.pages[0], null);
-        this.sbBodyPartFront.hasRotationScale = true;
-        this.scroller.addChildAt(this.sbBodyPartFront, Const.DP_ROOM_FRONT_HERO);
-        var slib2: SpriteLib = this.slib;
-        if (slib2.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbPendulum_ChainBack = this.createStandardBatch(slib2.pages[0], Const.DP_ROOM_BACK);
-        (cast this.sbPendulum_ChainBack.addShader(new NormalMap(this.norm)) : NormalMap);
-        this.sbPendulum_ChainBack.blendMode = h2d.BlendMode.None;
-        this.lDisp.applyLayerConf(this.sbPendulum_ChainBack, "MainAction");
-        var slib3: SpriteLib = this.slib;
-        if (slib3.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        this.sbPendulum_ChainFront = this.createStandardBatch(slib3.pages[0], Const.DP_ROOM_FRONT);
-        (cast this.sbPendulum_ChainFront.addShader(new NormalMap(this.norm)) : NormalMap);
-        this.sbPendulum_ChainFront.blendMode = h2d.BlendMode.None;
-        this.lDisp.applyLayerConf(this.sbPendulum_ChainBack, "MainBackProps");
-        var levelGlowColorData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(this.map.biome);
-        if (levelGlowColorData.length > 0) {
-            var glowShader: GlowKey = new GlowKey(levelGlowColorData);
-            (cast this.sbPendulum_ChainBack.addShader(glowShader) : GlowKey);
-            (cast this.sbPendulum_ChainFront.addShader(glowShader) : GlowKey);
-        }
-        this.mask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), null);
-        var maskTile: h2d.Tile = this.mask.tile;
-        maskTile.dx = -Std.int(0.5 * maskTile.width);
-        maskTile.dy = -Std.int(0.5 * maskTile.height);
-        this.bgDarkener = new h2d.Bitmap(h2d.Tile.fromColor(Main.ME.options.backgroundDarkenerColor, 1, 1, Main.ME.options.backgroundDarkenerAlpha, null), null);
-        var bgDarkenerTile: h2d.Tile = this.bgDarkener.tile;
-        bgDarkenerTile.dx = -Std.int(0.5 * bgDarkenerTile.width);
-        bgDarkenerTile.dy = -Std.int(0.5 * bgDarkenerTile.height);
-        this.scroller.addChildAt(this.bgDarkener, Const.DP_ROOM_BACK_DECO);
-        this.critters = ([] : Array<Critter>);
-        var var146: Null<Int> = 1;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
-        var var932: Bool;
-        if (null != null) {
-            var932 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-        } else {
-            if (null != null) {
-                var932 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-            } else {
-                if (null != null) {
-                    var932 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var932 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        var932 = var146 == null || infosFlagsProps.visualFlags & 1 << cast(var146, Int) != 0;
-                    }
-                }
-            }
-        }
-        if (!var932) {
-            new CritterGen(this);
-        }
-        var rseed: Rand = new Rand(this.map.seed);
-        for (r in this.map.rooms) {
-            for (m1 in (cast r.markers : Array<Marker>)) {
-                if (m1.kind != "Critters") {
-                    continue;
-                }
-                var m1CustomId: String;
-                m1CustomId = m1.customId;
-                if (m1CustomId != null) {
-                    var var988: Float;
-                    var n: Int;
-                    var i: Int;
-                    var cx: Int;
-                    var j: Int;
-                    var var1065: Float;
-                    switch (m1CustomId) {
-                        case "bats":
-                            var988 = m1.width / 10.0;
-                            if (var988 > 0.0) {
-                                var var992: Int;
-                                var992 = Std.int(var988 + 0.5);
-                                n = (var992 < var988 ? var992 + 1 : var992);
-                            } else {
-                                if (var988 < 0.0) {
-                                    var var997: Int;
-                                    var997 = Std.int(var988 - 0.5);
-                                    n = (var997 < var988 ? var997 + 1 : var997);
-                                } else {
-                                    n = 0;
-                                }
-                            }
-                            i = 0;
-                            while (i < n) {
-                                i++;
-                                var var1005: Int;
-                                var1005 = (m1.width : Int) - 2 - 1;
-                                var var1010: Float;
-                                var1010 = (rseed.seed * 16807.0) % 2147483647.0;
-                                rseed.seed = var1010;
-                                cx = r.x + m1.cx + 2 + ((Std.int(var1010) & 1073741823) : Int) % ((var1005 - 2 + 1) : Int);
-                                j = 0;
-                                var var1023: Float;
-                                var1023 = (rseed.seed * 16807.0) % 2147483647.0;
-                                rseed.seed = var1023;
-                                var var1030: Int;
-                                var1030 = 3 + ((Std.int(var1023) & 1073741823) : Int) % 5;
-                                while (j < var1030) {
-                                    j++;
-                                    var var1032: Null<Bool>;
-                                    var1032 = true;
-                                    if (var1032 == null) {
-                                        var1032 = false;
-                                    }
-                                    var var1037: Float;
-                                    var1037 = (rseed.seed * 16807.0) % 2147483647.0;
-                                    rseed.seed = var1037;
-                                    var var1041: Int;
-                                    var1041 = ((Std.int(var1037) & 1073741823) : Int) % 3;
-                                    var var1054: Int;
-                                    if (cast(var1032, Bool)) {
-                                        var var1046: Float;
-                                        var1046 = (rseed.seed * 16807.0) % 2147483647.0;
-                                        rseed.seed = var1046;
-                                        var1054 = ((Std.int(var1046) & 1073741823) : Int) % 2 * 2 - 1;
-                                    } else {
-                                        var1054 = 1;
-                                    }
-                                    new Bat(this, cx + var1041 * var1054, r.y + m1.cy + 1);
-                                }
-                            }
-                        case "crow":
-                            var1065 = m1.width / 10.0;
-                            if (var1065 > 0.0) {
-                                var var1069: Int;
-                                var1069 = Std.int(var1065 + 0.5);
-                                n = (var1069 < var1065 ? var1069 + 1 : var1069);
-                            } else {
-                                if (var1065 < 0.0) {
-                                    var var1076: Int;
-                                    var1076 = Std.int(var1065 - 0.5);
-                                    n = (var1076 < var1065 ? var1076 + 1 : var1076);
-                                } else {
-                                    n = 0;
-                                }
-                            }
-                            i = 0;
-                            while (i < n) {
-                                i++;
-                                var var1086: Int;
-                                var1086 = (m1.width : Int) - 2 - 1;
-                                var var1091: Float;
-                                var1091 = (rseed.seed * 16807.0) % 2147483647.0;
-                                rseed.seed = var1091;
-                                cx = r.x + m1.cx + 2 + ((Std.int(var1091) & 1073741823) : Int) % ((var1086 - 2 + 1) : Int);
-                                j = 0;
-                                var var1109: Float;
-                                var1109 = (rseed.seed * 16807.0) % 2147483647.0;
-                                rseed.seed = var1109;
-                                var var1116: Int;
-                                var1116 = 3 + ((Std.int(var1109) & 1073741823) : Int) % 5;
-                                while (j < var1116) {
-                                    j++;
-                                    var var1118: Null<Bool>;
-                                    var1118 = true;
-                                    if (var1118 == null) {
-                                        var1118 = false;
-                                    }
-                                    var var1125: Float;
-                                    var1125 = (rseed.seed * 16807.0) % 2147483647.0;
-                                    rseed.seed = var1125;
-                                    var var1130: Int;
-                                    var1130 = ((Std.int(var1125) & 1073741823) : Int) % 3;
-                                    var var1146: Int;
-                                    if (cast(var1118, Bool)) {
-                                        var var1136: Float;
-                                        var1136 = (rseed.seed * 16807.0) % 2147483647.0;
-                                        rseed.seed = var1136;
-                                        var1146 = ((Std.int(var1136) & 1073741823) : Int) % 2 * 2 - 1;
-                                    } else {
-                                        var1146 = 1;
-                                    }
-                                    new Crow(this, cx + var1130 * var1146, r.y + m1.cy);
-                                }
-                            }
-                        default:
-                            continue;
-                    }
-                }
-            }
-            Boot.tryRender();
-        }
-        this.onResize();
-        this.onApplyOptions();
-        this.newViewportRect = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
-    }
+    public override function init(): Void { super.init(); this.permanentTW = new Tweenie(super.getDefaultFrameRate()); this.levelSignals = new tool.signals.LevelSignals(); var ldat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = null; var var172: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }; if (this.map.id == "ModedLevel") { var172 = tool.mod.script.ScriptManager.get_instance().getCustomLevelInfo(null); ldat = var172; } else { var172 = Data.level.byId.get(this.map.id); ldat = var172; } if (var172 == null) { ldat = Data.level.byId.get(this.map.id); } if (this.viewport == null) { this.viewport = new Viewport(this); } this.entitiesByClass = new haxe.ds.IntMap<Array<Entity>>(); if (pr.Level.ENTITIES_CLIDS == null) { var m: Array<Dynamic> = (haxe.rtti.Meta.getType(pr.Level) : Dynamic).entitiesByClassUsed; var var188: Array<Int> = ([] : Array<Int>); for (e1 in m) { var188.push(cast(e1, Int)); } pr.Level.ENTITIES_CLIDS = var188; } var clid: Int = 0; for (clid_it in pr.Level.ENTITIES_CLIDS) { clid = clid_it; this.entitiesByClass.set(clid, ([] : Array<Entity>)); } for (e in this.entities) { for (clid in (cast e.getEntityCLIDS() : Array<Int>)) { var a: Array<Entity>; a = cast this.entitiesByClass.get(clid); if (a != null) { a.push(e); } } } this.splatters = ([] : Array<Splatter>); this.entityLights = ([] : Array<tool.EntityLight>); this.uiProcesses = ([] : Array<Pkg_ui_Process>); this.entitiesGC = ([] : Array<Entity>); this.accu = 0.0; var levelCirColBufferMaxCount: Int = pr.Level.cirColBufferMaxCount; var var239: Array<Entity> = ([] : Array<Entity>); if (levelCirColBufferMaxCount > 0) { var239[levelCirColBufferMaxCount - 1] = cast null; } this.cirColEntitiesBuffer = var239; Boot.tryRender(); this.root = new h2d.Layers(null); FlashLight.alloc(this, 64); var var37: Null<Int> = 0; var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = ldat.flagsProps; var var40: Bool; var var33: Null<Int> = null; var var34: Null<Int> = null; var var35: Null<Int> = null; var var36: Null<Int> = null; if (var33 != null) { var40 = ldatFlagsProps.genFlags & 1 << cast(var33, Int) != 0; } else if (var34 != null) { var40 = ldatFlagsProps.lootFlags & 1 << cast(var34, Int) != 0; } else if (var35 != null) { var40 = ldatFlagsProps.gameplayFlags & 1 << cast(var35, Int) != 0; } else if (var36 != null) { var40 = ldatFlagsProps.metaFlags & 1 << cast(var36, Int) != 0; } else { var40 = var37 == null || ldatFlagsProps.visualFlags & 1 << cast(var37, Int) != 0; } this.scroller = new LightedLayers(this, var40); this.scroller.backgroundColor = Std.int(255.0) << 24 | 11265535; this.root.addChildAt(this.scroller, Const.ROOT_DP_MAIN); tool.OnionSkin.alloc(this, 128); Boot.tryRender(); this.controller = Boot.ME.controller.createAccess("level", null); this.cm = new Cinematic(Std.int(super.getDefaultFrameRate())); var bgCtx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null); this.scroller.addChildAt(bgCtx, Const.DP_ROOM_BACK_FX); var midCtx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null); this.scroller.addChildAt(midCtx, Const.DP_ROOM_MAIN_FX); var topCtx: TopFx = new TopFx(null); this.scroller.addChildAt(topCtx, Const.DP_FOREGROUND_FX); this.fx = new Fx(this, bgCtx, midCtx, topCtx); Boot.tryRender(); this.map.init(); Boot.tryRender(); this.map.buildBlurredCols(); Boot.tryRender(); var biome: String = this.map.biome.id; var rsrc: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = Assets.lib.getLevel((cast Data.biome.byId.get(biome) : { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }).atlasName, this.onLevelAssetsReloaded); this.slib = rsrc.slib; this.norm = rsrc.norm; this.lAudio = new LevelAudio(this); Boot.tryRender(); var var66: LevelDisp; switch (biome) { case "AncientTemple": var66 = new AncientTemple(this, this.map, biome); case "Astrolab": var66 = new Astrolab(this, this.map); case "Bank": var66 = new Bank(this, this.map); case "BeholderPit": var66 = new BeholderPit(this, this.map, biome); case "BossRushZone": var66 = new BossRushZone(this, this.map); case "Bridge": var66 = new Bridge(this, this.map); case "BridgeBoatDock": var66 = new Docks(this, this.map); case "Castle": var66 = new Castle(this, this.map, biome); case "CastleAlchemy": var66 = new CastleAlchemy(this, this.map, biome); case "CastleTorture": var66 = new CastleTorture(this, this.map, biome); case "CastleVegan": var66 = new CastleVegan(this, this.map, biome); case "Cavern": var66 = new Cavern(this, this.map, biome); case "Cemetery", "CemeteryInt": var66 = new Cemetery(this, this.map, biome); case "Cliff": var66 = new Cliff(this, this.map, biome, "Cliff_outside"); case "ClockTower": var66 = new ClockTower(this, this.map, biome); case "Crypt": var66 = new Crypt(this, this.map); case "DeathArena": var66 = new DeathArena(this, this.map); case "Distillery": var66 = new Distillery(this, this.map); case "DookuArena": var66 = new DookuArena(this, this.map, biome, "DookuBeastArena"); case "DookuCastle": var66 = new DookuCastle(this, this.map); case "GardenerStage": var66 = new GardenerStage(this, this.map, biome, "Gardener_outside"); case "Giant": var66 = new Cavern(this, this.map, biome); case "Greenhouse": var66 = new Greenhouse(this, this.map, biome, "Greenhouse_underground"); case "LighthouseBottom": var66 = new Lighthouse(this, this.map, biome, "LighthouseTop"); case "LighthouseTop": var66 = new Lighthouse(this, this.map, biome, "LighthouseTop"); case "Observatory": var66 = new Observatory(this, this.map); case "Ossuary": var66 = new Ossuary(this, this.map); case "PhotoRoom": var66 = new PhotoRoom(this, this.map, null); case "PrisonCorrupt": var66 = new Prison(this, this.map, biome); case "PrisonCourtyard": var66 = new PrisonCourtyard(this, this.map, biome); case "PrisonCourtyard2": var66 = new PrisonCourtyard(this, this.map, biome); case "PrisonDepths": var66 = new Prison(this, this.map, biome); case "PrisonHub": var66 = new Prison(this, this.map, biome); case "PrisonRoof": var66 = new PrisonRoof(this, this.map); case "PrisonRoofCorrupt": var66 = new PrisonRoof(this, this.map); case "PrisonStart": var66 = new Prison(this, this.map, biome); case "PurpleGarden": var66 = new PurpleGarden(this, this.map); case "QueenArena": var66 = new QueenArena(this, this.map, biome); case "RichterCastle": var66 = new RichterCastle(this, this.map); case "SecretRooms": var66 = new SecretRooms(this, this.map); case "Sewer": var66 = new Sewer(this, this.map); case "SewerOld": var66 = new Sewer(this, this.map, true); case "Shipwreck", "Shipwreck_underground": var66 = new Shipwreck(this, this.map, biome, "Shipwreck_underground"); case "SkinningBiome": var66 = new Prison(this, this.map, biome); case "StiltVillage", "StiltVillageInt": var66 = new StiltVillage(this, this.map); case "Swamp": var66 = new Swamp(this, this.map); case "SwampHeart": var66 = new SwampHeart(this, this.map); case "Template": var66 = new Template(this, this.map); case "Throne": var66 = new Throne(this, this.map); case "TopClockTower": var66 = new TopClockTower(this, this.map, biome); case "Tumulus", "TumulusInt": var66 = new Tumulus(this, this.map, biome); default: throw "no disp specified for this biome " + biome; } this.lDisp = var66; Boot.tryRender(); var qTreeBoundary: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(0, 0, Std.int(Math.max(this.map.wid, this.map.hei)), Std.int(Math.max(this.map.wid, this.map.hei))); var qTreeCapacity: Int = 4; var minSquareRangeSize: Int = 1; this.qTree = new tool.quadTree.QuadTree(qTreeBoundary, qTreeCapacity, minSquareRangeSize, this.lDisp.debug); var assetsGameElements5: SpriteLib = Assets.gameElements; if (assetsGameElements5.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbUi = this.createStandardBatch(assetsGameElements5.pages[0], Const.DP_CTX_UI); var assetsGameElements: SpriteLib = Assets.gameElements; if (assetsGameElements.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbCritters = this.createStandardBatch(assetsGameElements.pages[0], Const.DP_ROOM_BACK_FX); this.sbCritters.blendMode = h2d.BlendMode.None; this.lDisp.applyLayerConf(this.sbCritters, "MainFrontWalls"); var c: SplatterCont = new SplatterCont(null); this.scroller.addChildAt(c, Const.DP_ROOM_BACK_FX); var assetsGameElements2: SpriteLib = Assets.gameElements; if (assetsGameElements2.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbSplatters = new HSpriteBatch(assetsGameElements2.pages[0], null); this.sbSplatters.hasRotationScale = true; c.addChild(this.sbSplatters); var assetsGameElements3: SpriteLib = Assets.gameElements; if (assetsGameElements3.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbBodyPart = new HSpriteBatch(assetsGameElements3.pages[0], null); this.sbBodyPart.hasRotationScale = true; this.scroller.addChildAt(this.sbBodyPart, Const.DP_ROOM_BACK); var assetsGameElements4: SpriteLib = Assets.gameElements; if (assetsGameElements4.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbBodyPartFront = new HSpriteBatch(assetsGameElements4.pages[0], null); this.sbBodyPartFront.hasRotationScale = true; this.scroller.addChildAt(this.sbBodyPartFront, Const.DP_ROOM_FRONT_HERO); var slib2: SpriteLib = this.slib; if (slib2.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbPendulum_ChainBack = this.createStandardBatch(slib2.pages[0], Const.DP_ROOM_BACK); (cast this.sbPendulum_ChainBack.addShader(new NormalMap(this.norm)) : NormalMap); this.sbPendulum_ChainBack.blendMode = h2d.BlendMode.None; this.lDisp.applyLayerConf(this.sbPendulum_ChainBack, "MainAction"); var slib3: SpriteLib = this.slib; if (slib3.pages.length > 1) { throw "Cannot access tile when there is multiple pages"; } this.sbPendulum_ChainFront = this.createStandardBatch(slib3.pages[0], Const.DP_ROOM_FRONT); (cast this.sbPendulum_ChainFront.addShader(new NormalMap(this.norm)) : NormalMap); this.sbPendulum_ChainFront.blendMode = h2d.BlendMode.None; this.lDisp.applyLayerConf(this.sbPendulum_ChainBack, "MainBackProps"); var levelGlowColorData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(this.map.biome); if (levelGlowColorData.length > 0) { var glowShader: GlowKey = new GlowKey(levelGlowColorData); (cast this.sbPendulum_ChainBack.addShader(glowShader) : GlowKey); (cast this.sbPendulum_ChainFront.addShader(glowShader) : GlowKey); } this.mask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), null); var maskTile: h2d.Tile = this.mask.tile; maskTile.dx = -Std.int(0.5 * maskTile.width); maskTile.dy = -Std.int(0.5 * maskTile.height); this.bgDarkener = new h2d.Bitmap(h2d.Tile.fromColor(Main.ME.options.backgroundDarkenerColor, 1, 1, Main.ME.options.backgroundDarkenerAlpha, null), null); var bgDarkenerTile: h2d.Tile = this.bgDarkener.tile; bgDarkenerTile.dx = -Std.int(0.5 * bgDarkenerTile.width); bgDarkenerTile.dy = -Std.int(0.5 * bgDarkenerTile.height); this.scroller.addChildAt(this.bgDarkener, Const.DP_ROOM_BACK_DECO); this.critters = ([] : Array<Critter>); var var146: Null<Int> = 1; var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps; var var932: Bool; var var143: Null<Int> = null; var var144: Null<Int> = null; var var145: Null<Int> = null; var var146x: Null<Int> = null; if (var143 != null) { var932 = infosFlagsProps.genFlags & 1 << cast(var143, Int) != 0; } else if (var144 != null) { var932 = infosFlagsProps.lootFlags & 1 << cast(var144, Int) != 0; } else if (var145 != null) { var932 = infosFlagsProps.gameplayFlags & 1 << cast(var145, Int) != 0; } else if (var146x != null) { var932 = infosFlagsProps.metaFlags & 1 << cast(var146x, Int) != 0; } else { var932 = var146 == null || infosFlagsProps.visualFlags & 1 << cast(var146, Int) != 0; } if (!var932) { new CritterGen(this); } var rseed: Rand = new Rand(this.map.seed); for (r in this.map.rooms) { for (m1 in (cast r.markers : Array<Marker>)) { if (m1.kind != "Critters") { continue; } var m1CustomId: String; m1CustomId = m1.customId; if (m1CustomId != null) { var var988: Float; var n: Int; var i: Int; var cx: Int; var j: Int; var var1065: Float; switch (m1CustomId) { case "bats": var988 = m1.width / 10.0; if (var988 > 0.0) { var var992: Int; var992 = Std.int(var988 + 0.5); n = (var992 < var988 ? var992 + 1 : var992); } else { if (var988 < 0.0) { var var997: Int; var997 = Std.int(var988 - 0.5); n = (var997 < var988 ? var997 + 1 : var997); } else { n = 0; } } i = 0; while (i < n) { i++; var var1005: Int; var1005 = (m1.width : Int) - 2 - 1; var var1010: Float; var1010 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1010; cx = r.x + m1.cx + 2 + ((Std.int(var1010) & 1073741823) : Int) % ((var1005 - 2 + 1) : Int); j = 0; var var1023: Float; var1023 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1023; var var1030: Int; var1030 = 3 + ((Std.int(var1023) & 1073741823) : Int) % 5; while (j < var1030) { j++; var var1032: Null<Bool>; var1032 = true; if (var1032 == null) { var1032 = false; } var var1037: Float; var1037 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1037; var var1041: Int; var1041 = ((Std.int(var1037) & 1073741823) : Int) % 3; var var1054: Int; if (cast(var1032, Bool)) { var var1046: Float; var1046 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1046; var1054 = ((Std.int(var1046) & 1073741823) : Int) % 2 * 2 - 1; } else { var1054 = 1; } new Bat(this, cx + var1041 * var1054, r.y + m1.cy + 1); } } case "crow": var1065 = m1.width / 10.0; if (var1065 > 0.0) { var var1069: Int; var1069 = Std.int(var1065 + 0.5); n = (var1069 < var1065 ? var1069 + 1 : var1069); } else { if (var1065 < 0.0) { var var1076: Int; var1076 = Std.int(var1065 - 0.5); n = (var1076 < var1065 ? var1076 + 1 : var1076); } else { n = 0; } } i = 0; while (i < n) { i++; var var1086: Int; var1086 = (m1.width : Int) - 2 - 1; var var1091: Float; var1091 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1091; cx = r.x + m1.cx + 2 + ((Std.int(var1091) & 1073741823) : Int) % ((var1086 - 2 + 1) : Int); j = 0; var var1109: Float; var1109 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1109; var var1116: Int; var1116 = 3 + ((Std.int(var1109) & 1073741823) : Int) % 5; while (j < var1116) { j++; var var1118: Null<Bool>; var1118 = true; if (var1118 == null) { var1118 = false; } var var1125: Float; var1125 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1125; var var1130: Int; var1130 = ((Std.int(var1125) & 1073741823) : Int) % 3; var var1146: Int; if (cast(var1118, Bool)) { var var1136: Float; var1136 = (rseed.seed * 16807.0) % 2147483647.0; rseed.seed = var1136; var1146 = ((Std.int(var1136) & 1073741823) : Int) % 2 * 2 - 1; } else { var1146 = 1; } new Crow(this, cx + var1130 * var1146, r.y + m1.cy); } } default: continue; } } } Boot.tryRender(); } this.onResize(); this.onApplyOptions(); this.newViewportRect = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 }; }
 
     public function initRender(): Void {
         this.lDisp.render();
@@ -1784,6 +1352,7 @@ import ui.hud.MiniMap;
     }
 
     public function addTickLineAreaAffectS(fx: Float, fy: Float, tx: Float, ty: Float, a: Int, aDurationS: Float, aValue: Float): Void {
+        var level = this;
         var var10: Int = Std.int(fx / 24.0);
         var var13: Int = Std.int(fy / 24.0);
         var var14: Int = Std.int(tx / 24.0);
@@ -1791,9 +1360,8 @@ import ui.hud.MiniMap;
         var var16: Int = var15 - var13;
         var var17: Int = var14 - var10;
         var var18: Int = (var16 < 0 ? -var16 : var16);
-        var var38: Int = (var17 < 0 ? -var17 : var17);
-        var var19: Bool = var18 > var38;
-        if (var18 > var38) {
+        var var19: Bool = var18 > (var17 < 0 ? -var17 : var17);
+        if (var19) {
             var var39: Int = var10;
             var10 = var13;
             var13 = var39;
@@ -1817,11 +1385,10 @@ import ui.hud.MiniMap;
         var var24: Int = var13;
         var var25: Int = (var13 < var15 ? 1 : -1);
         if (var19) {
-            var var27: Int = var14 + 1;
-            for (var51 in var10...var27) {
-                this.addTickAreaAffectS(var24, var51 + -1, a, aDurationS, aValue);
-                this.addTickAreaAffectS(var24, var51, a, aDurationS, aValue);
-                this.addTickAreaAffectS(var24, var51 + 1, a, aDurationS, aValue);
+            for (var51 in var10...var14 + 1) {
+                level.addTickAreaAffectS(var24, var51 + -1, a, aDurationS, aValue);
+                level.addTickAreaAffectS(var24, var51, a, aDurationS, aValue);
+                level.addTickAreaAffectS(var24, var51 + 1, a, aDurationS, aValue);
                 var var29: Int;
                 var29 = var50 - var46;
                 var50 = var29;
@@ -1831,11 +1398,10 @@ import ui.hud.MiniMap;
                 }
             }
         } else {
-            var var59: Int = var14 + 1;
-            for (var60 in var10...var59) {
-                this.addTickAreaAffectS(var60, var24 + -1, a, aDurationS, aValue);
-                this.addTickAreaAffectS(var60, var24, a, aDurationS, aValue);
-                this.addTickAreaAffectS(var60, var24 + 1, a, aDurationS, aValue);
+            for (var60 in var10...var14 + 1) {
+                level.addTickAreaAffectS(var60, var24 + -1, a, aDurationS, aValue);
+                level.addTickAreaAffectS(var60, var24, a, aDurationS, aValue);
+                level.addTickAreaAffectS(var60, var24 + 1, a, aDurationS, aValue);
                 var var65: Int;
                 var65 = var50 - var46;
                 var50 = var65;
@@ -6558,33 +6124,24 @@ import ui.hud.MiniMap;
 
     public function resolveCircularCollisions(): Void {
         this.currentCirColEntitiesCount = 0;
-        var entityA: Entity;
-        var entityB: Entity;
+        var entityA: Entity = null;
+        var entityB: Entity = null;
         this.fillCircularCollisionEntitiesBuffer(this.entities);
         this.fillCircularCollisionEntitiesBuffer(this.listCurrentQuadElements);
-        var currentCirColEntitiesCount2: Int = this.currentCirColEntitiesCount;
-        for (i in 0...currentCirColEntitiesCount2) {
+        for (i in 0...this.currentCirColEntitiesCount) {
             entityA = this.cirColEntitiesBuffer[i];
-            var currentCirColEntitiesCount3: Int;
-            currentCirColEntitiesCount3 = this.currentCirColEntitiesCount;
-            for (j in i + 1...currentCirColEntitiesCount3) {
+            for (j in i + 1...this.currentCirColEntitiesCount) {
                 entityB = this.cirColEntitiesBuffer[j];
-                var collisionLayersDataCollisionLayers: haxe.ds.IntMap<Dynamic>;
-                collisionLayersDataCollisionLayers = CollisionLayersData.collisionLayers;
-                var entityBColLayer: Int;
-                entityBColLayer = entityB.colLayer;
-                if (!(entityA.colLayer & cast(collisionLayersDataCollisionLayers.get(entityB.colLayer), Int) != 0)) {
+                var var248: Bool = (entityA.colLayer & cast(CollisionLayersData.collisionLayers.get(entityB.colLayer), Int)) != 0;
+                if (!var248) {
                     continue;
                 }
                 var currentCollisionData2: { var combinedRadius: Float; var combinedSquareDistance: Float; var distX: Float; var distY: Float; var hasCollision: Bool; };
                 currentCollisionData2 = this.currentCollisionData;
-                var var21: Float;
-                var21 = 0.0;
-                var var22: Float;
-                var22 = 0.0;
-                var var24: Float;
-                var24 = 1.0;
-                var var206: Float;
+                var var21: Float = 0.0;
+                var var22: Float = 0.0;
+                var var206: Float = 3.0;
+                var var24: Float = 1.0;
                 if (entityA.useRectHitbox && (entityB.cx + entityB.xr) * 24.0 >= (entityA.cx + entityA.xr) * 24.0 - entityA.radius && (entityA.cx + entityA.xr) * 24.0 + entityA.radius >= (entityB.cx + entityB.xr) * 24.0 && (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 >= (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 - entityA.hei * 0.5 && (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 < (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 + entityA.hei * 0.5 || entityB.useRectHitbox && (entityA.cx + entityA.xr) * 24.0 >= (entityB.cx + entityB.xr) * 24.0 - entityB.radius && (entityB.cx + entityB.xr) * 24.0 + entityB.radius >= (entityA.cx + entityA.xr) * 24.0 && (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 >= (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 - entityB.hei * 0.5 && (entityA.cy + entityA.yr) * 24.0 - entityA.hei * 0.5 < (entityB.cy + entityB.yr) * 24.0 - entityB.hei * 0.5 + entityB.hei * 0.5) {
                     var206 = 0.0;
                 } else {
@@ -6593,7 +6150,6 @@ import ui.hud.MiniMap;
                     var206 = var21 * var21 + var22 * var22;
                     var24 = entityA.radius + entityB.radius;
                 }
-                var var248: Bool;
                 var248 = var206 <= var24 * var24;
                 if (currentCollisionData2 != null) {
                     currentCollisionData2.hasCollision = var248;
@@ -6606,18 +6162,12 @@ import ui.hud.MiniMap;
                     entityA.onTouch(entityB);
                     entityB.onTouch(entityA);
                     if (entityA.canApplyRepelling() && entityB.canApplyRepelling() && entityA.canHaveRepellingWith(entityB)) {
-                        var currentCollisionDataCombinedSquareDistance: Float;
-                        currentCollisionDataCombinedSquareDistance = this.currentCollisionData.combinedSquareDistance;
-                        var currentCollisionDataCombinedRadius: Float;
-                        currentCollisionDataCombinedRadius = this.currentCollisionData.combinedRadius;
-                        var var258: Float;
-                        var258 = Math.atan2(this.currentCollisionData.distY, this.currentCollisionData.distX);
-                        var var262: Float;
-                        var262 = entityA.circularRepel * (currentCollisionDataCombinedRadius - Math.sqrt(currentCollisionDataCombinedSquareDistance)) * 0.041666666666666664;
-                        var var264: Float;
-                        var264 = Math.cos(var258) * var262;
-                        var var269: Float;
-                        var269 = entityA.get_weight() * entityA.getAdjustedWeightFactor(entityB) / (entityB.get_weight() * entityB.getAdjustedWeightFactor(entityA));
+                        var currentCollisionDataCombinedSquareDistance: Float = this.currentCollisionData.combinedSquareDistance;
+                        var currentCollisionDataCombinedRadius: Float = this.currentCollisionData.combinedRadius;
+                        var var258: Float = Math.atan2(this.currentCollisionData.distY, this.currentCollisionData.distX);
+                        var var262: Float = entityA.circularRepel * (currentCollisionDataCombinedRadius - Math.sqrt(currentCollisionDataCombinedSquareDistance)) * 0.041666666666666664;
+                        var var264: Float = Math.cos(var258) * var262;
+                        var var269: Float = entityA.get_weight() * entityA.getAdjustedWeightFactor(entityB) / (entityB.get_weight() * entityB.getAdjustedWeightFactor(entityA));
                         if (var269 <= 0.2) {
                             var269 = 0.0;
                         }
@@ -6625,14 +6175,10 @@ import ui.hud.MiniMap;
                             var269 = 1.0;
                         }
                         entityB.dx += var264 * var269;
-                        var entityBCd: tool.Cooldown;
-                        entityBCd = entityB.cd;
-                        var var280: Int;
-                        var280 = 1709178880 | (entityA.__uid & 2097151);
-                        var var287: Float;
-                        var287 = Math.ffloor(0.1 * entityB.cd.baseFps * 1000.0) / 1000.0;
-                        var get2: tool.Cooldown.CdInst;
-                        get2 = entityBCd.fastCheck.get(var280);
+                        var entityBCd: tool.Cooldown = entityB.cd;
+                        var var280: Int = 1709178880 | (entityA.__uid & 2097151);
+                        var var287: Float = Math.ffloor(0.1 * entityB.cd.baseFps * 1000.0) / 1000.0;
+                        var get2: tool.Cooldown.CdInst = entityBCd.fastCheck.get(var280);
                         if (get2 != null && var287 < get2.frames && false) {
                             continue;
                         }
@@ -6646,8 +6192,7 @@ import ui.hud.MiniMap;
                             if (get2 != null) {
                                 get2.frames = var287;
                             } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(var280, var287);
+                                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(var280, var287);
                                 entityBCd.fastCheck.set(var280, cdInst);
                                 entityBCd.cdList.push(cdInst);
                             }
@@ -7151,147 +6696,51 @@ import ui.hud.MiniMap;
             variant = "DookuCastle";
         }
         if (m.kind == "AutoRetractableSpikes" || m.kind == "RetractableSpikes" || m.kind == "RetractableSpikesChallenge") {
-            var var14: Float = (m.customId != null ? Std.parseFloat(m.customId.split("-")[0]) : -1.0);
-            tIn = var14;
-            if (m.customId != null) {
-                var14 = Std.parseFloat(m.customId.split("-")[1]);
-            } else {
-                var14 = -1.0;
-            }
-            tOut = var14;
+            tIn = (m.customId != null ? Std.parseFloat(m.customId.split("-")[0]) : -1.0);
+            tOut = (m.customId != null ? Std.parseFloat(m.customId.split("-")[1]) : -1.0);
         }
         var spikeDirection: Int = 9;
         if (m.width == 1 && m.height == 1) {
-            var map5: LevelMap = this.map;
-            var var21: Bool = (cx >= 0 && cx < map5.wid && cy + 1 >= 0 && cy + 1 < map5.hei ? map5.collisions[cx + (cy + 1) * map5.wid] & 225 == 1 : true);
-            if (var21) {
+            if (this.map.hasCollEq(cx, cy + 1, 225, 1)) {
                 ang = 0.0;
+            } else if (this.map.hasCollEq(cx, cy - 1, 225, 1)) {
+                ang = -Math.PI;
+                spikeDirection = 1;
+            } else if (this.map.hasCollEq(cx - 1, cy, 225, 1)) {
+                ang = Math.PI * 0.5;
+                spikeDirection = 6;
+            } else if (this.map.hasCollEq(cx + 1, cy, 225, 1)) {
+                ang = -Math.PI * 0.5;
+                spikeDirection = 4;
             } else {
-                var map2: LevelMap;
-                map2 = this.map;
-                if (map2.hasCollEq(cx, cy - 1, 225, 1)) {
-                    ang = -Math.PI;
-                    spikeDirection = 1;
-                } else {
-                    var map3: LevelMap;
-                    map3 = this.map;
-                    if (map3.hasCollEq(cx - 1, cy, 225, 1)) {
-                        ang = Math.PI * 0.5;
-                        spikeDirection = 6;
-                    } else {
-                        var map4: LevelMap;
-                        map4 = this.map;
-                        var var164: Bool = (cx + 1 >= 0 && cx + 1 < map4.wid && cy >= 0 && cy < map4.hei ? map4.collisions[cx + 1 + cy * map4.wid] & 225 == 1 : true);
-                        if (var164) {
-                            ang = -Math.PI * 0.5;
-                            spikeDirection = 4;
-                        } else {
-                            return true;
-                        }
-                    }
-                }
+                return true;
+            }
+        } else if (m.width > m.height) {
+            if (this.map.hasCollEq(cx, cy + 1, 225, 1) && this.map.hasCollEq(cx + 1, cy + 1, 225, 1)) {
+                ang = 0.0;
+            } else if (this.map.hasCollEq(cx, cy - 1, 225, 1) && this.map.hasCollEq(cx + 1, cy - 1, 225, 1)) {
+                ang = -Math.PI;
+                spikeDirection = 1;
+            } else {
+                return true;
+            }
+        } else if (m.height > m.width) {
+            if (this.map.hasCollEq(cx + 1, cy, 225, 1) && this.map.hasCollEq(cx + 1, cy + 1, 225, 1)) {
+                ang = -Math.PI * 0.5;
+                spikeDirection = 4;
+            } else if (this.map.hasCollEq(cx - 1, cy, 225, 1) && this.map.hasCollEq(cx - 1, cy + 1, 225, 1)) {
+                ang = Math.PI * 0.5;
+                spikeDirection = 6;
+            } else {
+                return true;
             }
         } else {
-            if (m.height < m.width) {
-                var map6: LevelMap;
-                map6 = this.map;
-                var var189: Bool = (cx >= 0 && cx < map6.wid && cy + 1 >= 0 && cy + 1 < map6.hei ? map6.collisions[cx + (cy + 1) * map6.wid] & 225 == 1 : true);
-                var var34: Bool;
-                if (var189) {
-                    var map7: LevelMap;
-                    map7 = this.map;
-                    var var192: Int;
-                    var192 = cx + 1;
-                    var34 = map7.hasCollEq(var192, cy + 1, 225, 1);
-                } else {
-                    var34 = false;
-                }
-                if (var34) {
-                    ang = 0.0;
-                } else {
-                    var map8: LevelMap;
-                    map8 = this.map;
-                    var var35: Bool;
-                    if (map8.hasCollEq(cx, cy - 1, 225, 1)) {
-                        var map9: LevelMap;
-                        map9 = this.map;
-                        var var233: Int;
-                        var233 = cx + 1;
-                        if (var233 >= 0 && var233 < map9.wid && cy - 1 >= 0 && cy - 1 < map9.hei) {
-                            var35 = map9.collisions[var233 + (cy - 1) * map9.wid] & 225 == 1;
-                        } else {
-                            var35 = true;
-                        }
-                    } else {
-                        var35 = false;
-                    }
-                    if (var35) {
-                        ang = -Math.PI;
-                        spikeDirection = 1;
-                    } else {
-                        return true;
-                    }
-                }
-            } else {
-                var var276: Bool;
-                if (m.width < m.height) {
-                    var map10: LevelMap;
-                    map10 = this.map;
-                    if (cx + 1 >= 0 && cx + 1 < map10.wid && cy >= 0 && cy < map10.hei) {
-                        var276 = map10.collisions[cx + 1 + cy * map10.wid] & 225 == 1;
-                    } else {
-                        var276 = true;
-                    }
-                } else {
-                    tool.log.LogUtils.logError('Can\'t spawn spike at position $cx:$cy.', cast { fileName: "src/pr/Level.hx", lineNumber: 3180, className: "pr.Level", methodName: "spawnSpikes" });
-                    return false;
-                }
-                var var298: Bool;
-                if (var276) {
-                    var map11: LevelMap;
-                    map11 = this.map;
-                    var var279: Int;
-                    var279 = cx + 1;
-                    var298 = map11.hasCollEq(var279, cy + 1, 225, 1);
-                } else {
-                    var298 = false;
-                }
-                if (var298) {
-                    ang = -Math.PI * 0.5;
-                    spikeDirection = 4;
-                } else {
-                    var map12: LevelMap;
-                    map12 = this.map;
-                    var var342: Bool;
-                    if (map12.hasCollEq(cx - 1, cy, 225, 1)) {
-                        var map13: LevelMap;
-                        map13 = this.map;
-                        var var323: Int;
-                        var323 = cx - 1;
-                        if (var323 >= 0 && var323 < map13.wid && cy + 1 >= 0 && cy + 1 < map13.hei) {
-                            var342 = map13.collisions[var323 + (cy + 1) * map13.wid] & 225 == 1;
-                        } else {
-                            var342 = true;
-                        }
-                    } else {
-                        var342 = false;
-                    }
-                    if (var342) {
-                        ang = Math.PI * 0.5;
-                        spikeDirection = 6;
-                    } else {
-                        return true;
-                    }
-                }
-            }
+            tool.log.LogUtils.logError('Can\'t spawn spike at position $cx:$cy.', cast { fileName: "src/pr/Level.hx", lineNumber: 3180, className: "pr.Level", methodName: "spawnSpikes" });
+            return false;
         }
-        var mWidth: Int = m.width;
-        for (i in 0...mWidth) {
-            var mHeight: Int;
-            mHeight = m.height;
-            for (j in 0...mHeight) {
-                var mKind: String;
-                mKind = m.kind;
+        for (i in 0...m.width) {
+            for (j in 0...m.height) {
+                var mKind: String = m.kind;
                 var var41: Null<Bool>;
                 var var401: Null<Bool>;
                 var var408: Null<Bool>;
@@ -7334,8 +6783,7 @@ import ui.hud.MiniMap;
                         inGround = false;
                         customId = m.customId;
                         if (customId != null) {
-                            var startsWith2: Bool;
-                            startsWith2 = StringTools.startsWith(customId, "out");
+                            var startsWith2: Bool = StringTools.startsWith(customId, "out");
                             if (!startsWith2) {
                                 inGround = true;
                             } else {

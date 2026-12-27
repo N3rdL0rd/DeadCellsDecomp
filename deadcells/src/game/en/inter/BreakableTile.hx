@@ -622,35 +622,17 @@ class BreakableTile extends en.Interactive {
     public function destroyBreakableAbove(_source: Entity): Void {
         var attackedSecond: Bool = false;
         var waitingThirdToAttack: Entity = null;
-        var attackTile: ((Entity) -> Void) = (this_) -> {
-        var var31: Int;
-        var var17: en.Hero;
-        var var43: Float;
-        (cast this_ : en.inter.BreakableTile).shouldKillSurroundingBlocks = false;
-        if (_source != null) {
-            var var6: tool.Team = _source._team;
-            var var8: pr.Level = this._level;
-            if (var6 == var8.teamMob) {
-                if (Std.is(_source, en.Mob)) {
-                    var31 = Std.int((_source.brutalityTier + _source.survivalTier + _source.tacticTier) / 3.0);
-                    tool.atk.AttackUtils.createFromMobAndHit(_source, 1, var31, this_);
-                } else {
-                    var17 = this._level.game.hero;
-                    var43 = (var17.brutalityTier + var17.survivalTier + var17.tacticTier) / 3.0;
-                    tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(var43), this_);
-                }
+        var attackTile: ((Entity) -> Void) = (tile: Entity) -> {
+            (cast tile : en.inter.BreakableTile).shouldKillSurroundingBlocks = false;
+            if (_source != null && _source._team == this._level.teamMob && Std.is(_source, en.Mob)) {
+                tool.atk.AttackUtils.createFromMobAndHit(_source, 1, Std.int((_source.brutalityTier + _source.survivalTier + _source.tacticTier) / 3.0), tile);
             } else {
-                var17 = this._level.game.hero;
-                var43 = (var17.brutalityTier + var17.survivalTier + var17.tacticTier) / 3.0;
-                tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(var43), this_);
+                var hero: en.Hero = this._level.game.hero;
+                var tier: Float = (hero.brutalityTier + hero.survivalTier + hero.tacticTier) / 3.0;
+                tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(tier), tile);
             }
-        } else {
-            var17 = this._level.game.hero;
-            var43 = (var17.brutalityTier + var17.survivalTier + var17.tacticTier) / 3.0;
-            tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(var43), this_);
-        }
-        return;
-    };
+            return;
+        };
         for (entity in this._level.listCurrentQuadElements) {
             if (Std.is(entity, en.inter.BreakableTile)) {
                 if (entity.cx == this.cx && entity.cy == this.cy - 1) {

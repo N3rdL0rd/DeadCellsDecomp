@@ -32,7 +32,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-                bSpr.set(null, "smallArrow");
+        bSpr.set(null, "smallArrow");
         var bSpr2: HSprite = b.spr;
         bSpr2.posChanged = true;
         bSpr2.scaleX *= 0.5;
@@ -42,7 +42,15 @@ class CloseCombatBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         var var141: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor2, 1.2, 5.0 * var141, 0.35);
-        b.beforeHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> __anon_36315(__ClosureCtx_23332.Ctx(atk, b), __lam0, __lam1);
+        var atk2 = atk;
+        var b2 = b;
+        b.beforeHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> {
+            if (b2.getElapsedDistRatio() <= 0.35) {
+                atk2.addTag(2);
+            } else {
+                atk2.removeTag(2);
+            }
+        };
         b.onBulletHit = (e, a) -> atk.removeTag(2);
         if (bulletsOut != null) {
             bulletsOut.push(b);

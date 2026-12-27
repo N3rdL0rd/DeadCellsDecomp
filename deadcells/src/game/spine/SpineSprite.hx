@@ -78,10 +78,9 @@ class SpineSprite extends h2d.Drawable {
         super.sync(ctx);
         this.renderTriangles();
         var content2: SpineContent = this.content;
-        if (!(content2.verticesCount > content2.uploadedVertices) && !(content2.indexCount > content2.uploadedIndices) && content2.buffer != null && content2.indexes != null && !content2.buffer.isDisposed() && !content2.indexes.isDisposed()) {
-            content2.buffer.uploadVector(content2.vertex, 0, Std.int(content2.verticesCount / 8.0));
-            content2.indexes.upload(content2.index, 0, content2.indexCount);
-        } else {
+        var needVertices: Bool = content2.verticesCount > content2.uploadedVertices;
+        var needIndices: Bool = content2.indexCount > content2.uploadedIndices;
+        if (needVertices || needIndices || content2.buffer == null || content2.indexes == null || content2.buffer.isDisposed() || content2.indexes.isDisposed()) {
             if (content2.buffer != null && !content2.buffer.isDisposed()) {
                 content2.buffer.dispose();
             }
@@ -89,6 +88,9 @@ class SpineSprite extends h2d.Drawable {
                 content2.indexes.dispose();
             }
             content2.alloc(h3d.Engine.CURRENT);
+        } else {
+            content2.buffer.uploadVector(content2.vertex, 0, Std.int(content2.verticesCount / 8.0));
+            content2.indexes.upload(content2.index, 0, content2.indexCount);
         }
     }
 

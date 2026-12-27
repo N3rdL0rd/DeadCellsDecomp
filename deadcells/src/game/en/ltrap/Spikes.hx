@@ -193,7 +193,7 @@ class Spikes extends en.LevelTrap {
         if (instant) {
             this.sprScaleY = 0.25;
         } else {
-            var _tween: Tween = this.tw.create_(function():Dynamic { return this.sprScaleY; }, (_setV:Dynamic) -> this.sprScaleY = cast(_setV, Float), null, 0.25, TType.TBurnOut, 100.0);
+            var _tween: Tween = this.tw.create_(function():Dynamic { return this.sprScaleY; }, function(_setV:Dynamic):Void { this.sprScaleY = cast(_setV, Float); }, null, 0.25, TType.TBurnOut, 100.0);
         }
         this.inGround = true;
     }

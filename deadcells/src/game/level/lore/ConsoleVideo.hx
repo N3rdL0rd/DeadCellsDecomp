@@ -33,11 +33,8 @@ class ConsoleVideo extends LoreManager {
     }
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
-        var n: Int = 0;
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
-        var var88: tool.CPoint;
-        var var92: tool.CPoint;
         switch (id) {
             case "end":
                 h.visible = true;
@@ -48,21 +45,7 @@ class ConsoleVideo extends LoreManager {
                 h.visible = true;
                 h.resetHeadMode();
                 this.treasure.destroy();
-                var level2: pr.Level = this.level;
-                if (this._pt == null) {
-                    var88 = super.getMarkerPoint("treasure");
-                    this._pt = var88;
-                } else {
-                    var88 = this._pt;
-                }
-                var cx2: Int = var88.cx;
-                if (this._pt == null) {
-                    var92 = super.getMarkerPoint("treasure");
-                    this._pt = var92;
-                } else {
-                    var92 = this._pt;
-                }
-                var treasureChest: en.inter.TreasureChest = new en.inter.TreasureChest(level2, cx2, var92.cy, null);
+                var treasureChest: en.inter.TreasureChest = new en.inter.TreasureChest(this.level, (this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cx, (this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cy, null);
                 treasureChest.init();
                 this.treasure = treasureChest;
                 e = super.getExaminable("treas");
@@ -93,20 +76,21 @@ class ConsoleVideo extends LoreManager {
             case "rocks":
                 this.get_viewport().shakeS(0.2, 0.5, 2.0);
                 var y: Int = this.get_lMap().getCeilY(h.cx, h.cy, null, null);
+                var n: Int = 35;
                 for (i in 0...n) {
                     pr.Game.ME.delayer.addS(null, () -> {
         var e: en.GroundPart = new en.GroundPart(this.level, h.cx, y, null, false, false);
         e.init();
         this.level.scroller.addChildAt(e.spr, Const.DP_ROOM_FRONT_HERO);
         e.disableAllPhysics(true);
-        pr.Game.ME.delayer.addS(null, () -> e.collisionMode = CollisionMode.Normal, 0.5);
+        pr.Game.ME.delayer.addS(null, function() { e.collisionMode = CollisionMode.Normal; return; }, 0.5);
         var var48: Float = (h.cx + h.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
         var var51: Int = y * 24;
         var var55: Float = 1.0 + Math.random() * 9.0;
         e.setPosPixel(var48, var51 + var55);
         e.dy = 0.1 + Math.random() * 0.19999999999999998;
         return;
-    }, 0.2 * i / (35 - 1) + Math.random() * 0.06);
+    }, 0.2 * i / (n - 1) + Math.random() * 0.06);
                 }
         }
     }

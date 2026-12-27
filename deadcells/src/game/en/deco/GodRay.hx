@@ -69,7 +69,8 @@ class GodRay extends en.Deco {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        this.godRays.a = this.baseAlpha + this.offsetAlpha * Math.cos(pr.Game.ME.ftime * this.speedAlpha);
+        var gr: libs.heaps.slib.HSpriteBE = this.godRays;
+        gr.a = this.baseAlpha + this.offsetAlpha * Math.cos(pr.Game.ME.ftime * this.speedAlpha);
         var var9: Int = Type.enumIndex(this.dust);
         switch (var9) {
             case 0:

@@ -53,9 +53,10 @@ class Npc extends en.Interactive {
             }
             this.dir = var38;
         }
-        var rawMarkers: Array<Marker> = r.getMarkersOfType("Npc");
+        var rawMarkers = r.getMarkersOfType("Npc");
+        var markers: Array<Marker> = (rawMarkers : Array<Marker>);
         var all: Array<Marker> = ([] : Array<Marker>);
-        for (var16 in rawMarkers) {
+        for (var16 in markers) {
             if (npcMarkerId == null && var16.customId == null || npcMarkerId == var16.customId) {
                 all.push(var16);
             }
@@ -67,9 +68,7 @@ class Npc extends en.Interactive {
         if (m != null) {
             super.setPosCase(r.x + m.cx, r.y + m.cy, null, null);
             if (m.dir != 0) {
-                var var72: Int = (r.flags.value & 4 != 0 ? -m.dir : m.dir);
-                var var74: Int;
-                var74 = (var72 >= 0 ? 1 : -1);
+                var var74: Int = ((r.flags.value & 4 != 0 ? -m.dir : m.dir) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var74) {
                     this.onDirChange(var74);
                 }
@@ -82,23 +81,11 @@ class Npc extends en.Interactive {
                 if (pf.wid <= 3) {
                     continue;
                 }
-                var pfLeft: Int;
-                pfLeft = pf.left;
-                var rX: Int;
-                rX = r.x;
-                var var27: Int = (rX < pfLeft ? pfLeft : rX);
-                var var93: Int;
-                var93 = pf.left + pf.wid - 1;
-                var var95: Int;
-                var95 = r.x + r.wid;
-                var var96: Int = (var93 < var95 ? var93 : var95);
-                for (cx in var27...var96) {
-                    var var32: Int;
-                    var32 = cx - pf.left;
-                    var var101: Int;
-                    var101 = pf.left + pf.wid - 1 - cx;
-                    var var102: Int = (var32 < var101 ? var32 : var101);
-                    if (var102 == 0 || pf.occupations != null && pf.occupations.exists(cx - pf.left)) {
+                for (cx in (pf.left > r.x ? pf.left : r.x)...(pf.left + pf.wid - 1 < r.x + r.wid ? pf.left + pf.wid - 1 : r.x + r.wid)) {
+                    if ((cx - pf.left < pf.left + pf.wid - 1 - cx ? cx - pf.left : pf.left + pf.wid - 1 - cx) == 0) {
+                        continue;
+                    }
+                    if (pf.occupations != null && pf.occupations.exists(cx - pf.left)) {
                         continue;
                     }
                     spots.push(new tool.CPoint(cx, pf.walkY));

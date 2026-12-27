@@ -25,62 +25,7 @@ class ElevatorDoor extends en.inter.Door {
         this.locked = true;
     }
 
-    public override function init(): Void {
-        var var42: Int;
-        var var24: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var51: Int;
-        var var56: Int;
-        var var58: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var70: Int;
-        super.init();
-        this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound);
-        this.light = super.createLight(16711735, cast 0, cast 8, null);
-        var elevators: Array<en.inter.Elevator> = ([] : Array<en.inter.Elevator>);
-        for (var23 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) {
-            if (var23._level == null) {
-                var42 = -1;
-            } else {
-                if (var23._level == null) {
-                    var24 = null;
-                } else {
-                    var24 = var23._level.map;
-                }
-                cx2 = var23.cx;
-                cy2 = var23.cy;
-                if (cx2 >= 0 && cx2 < var24.wid && cy2 >= 0 && cy2 < var24.hei) {
-                    var51 = var24.cellToRoom[cx2 + cy2 * var24.wid];
-                } else {
-                    var51 = -1;
-                }
-                var42 = var51;
-            }
-            if (this._level == null) {
-                var56 = -1;
-            } else {
-                if (this._level == null) {
-                    var58 = null;
-                } else {
-                    var58 = this._level.map;
-                }
-                cx3 = this.cx;
-                cy3 = this.cy;
-                if (cx3 >= 0 && cx3 < var58.wid && cy3 >= 0 && cy3 < var58.hei) {
-                    var70 = var58.cellToRoom[cx3 + cy3 * var58.wid];
-                } else {
-                    var70 = -1;
-                }
-                var56 = var70;
-            }
-            if (var42 == var56) {
-                elevators.push(var23);
-            }
-        }
-        this.elevator = elevators[0];
-    }
+    public override function init(): Void { var door: en.inter.door.ElevatorDoor = this; super.init(); this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/inter/door_iron1.wav", hxd.res.Sound) : hxd.res.Sound); this.light = super.createLight(16711735, cast 0, cast 8, null); var elevators: Array<en.inter.Elevator> = ([] : Array<en.inter.Elevator>); for (var23 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) { var var42: Int; var var24: LevelMap; var cx2: Int; var cy2: Int; var var51: Int; var var56: Int; var var58: LevelMap; var cx3: Int; var cy3: Int; var var70: Int; if (var23._level == null) { var42 = -1; } else { if (var23._level == null) { var24 = null; } else { var24 = var23._level.map; } cx2 = var23.cx; cy2 = var23.cy; if (cx2 >= 0 && cx2 < var24.wid && cy2 >= 0 && cy2 < var24.hei) { var51 = var24.cellToRoom[cx2 + cy2 * var24.wid]; } else { var51 = -1; } var42 = var51; } if (door._level == null) { var56 = -1; } else { if (door._level == null) { var58 = null; } else { var58 = door._level.map; } cx3 = door.cx; cy3 = door.cy; if (cx3 >= 0 && cx3 < var58.wid && cy3 >= 0 && cy3 < var58.hei) { var70 = var58.cellToRoom[cx3 + cy3 * var58.wid]; } else { var70 = -1; } var56 = var70; } if (var42 == var56) { elevators.push(var23); } } this.elevator = elevators[0]; }
 
     public override function initGfx(): Void {
         super.initGfx();

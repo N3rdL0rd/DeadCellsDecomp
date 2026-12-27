@@ -495,97 +495,45 @@ class Const {
     public static var SCALE_FACTORS_CACHES: haxe.Constraints.IMap<Dynamic, Dynamic>;
 
     public static function initCache(): Void {
-        var var15: Array<Float>;
-        var var61: Array<Float>;
-        var lifeBonuses: Array<Float>;
-        var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var76: Float;
-        var var22: Array<Float>;
-        var delta: Float;
-        var lifeBonusesLength: Int;
-        var var23: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var96: Array<Float>;
-        var cap: Float;
-        var var30: Float;
-        var var28: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var111: Array<Float>;
-        var get3: Array<Float>;
-        var get4: Array<Float>;
-        var get5: Array<Float>;
-        var get2: Array<Float>;
-        var n: Int = Std.int(cast 75);
+        var n: Int = Std.int(75);
         Const.SCALE_FACTORS_CACHES = new haxe.ds.StringMap<Dynamic>();
         var idx: Int = 0;
-        var tid_src = ["Brutality", "Tactic", "Survival"];
-        var varArr0_631 = tid_src;
-        var varI0_631: Int = 0;
-        while (true) {
-            if (varI0_631 >= varArr0_631.length) break;
-            var tid = varArr0_631[varI0_631++];
-            var15 = ([] : Array<Float>);
+        for (tid in ["Brutality", "Tactic", "Survival"]) {
+            var var15: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
                 var15[n - 1] = cast(null, Float);
             }
             Const.SCALE_FACTORS_CACHES.set(tid, var15);
-            var61 = ([] : Array<Float>);
+            var var61: Array<Float> = ([] : Array<Float>);
             if (n > 0) {
                 var61[n - 1] = cast(null, Float);
             }
-            lifeBonuses = var61;
-            if (Data.truelle == null) {
-                var19 = null;
-            } else {
-                var19 = Data.truelle.byId.get("HeroLifeStartScale");
-            }
-            var76 = cast 0;
-            if (var19 == null) {
-                var22 = null;
-            } else {
-                var22 = var19.value0;
-            }
-            delta = var76 - var22[idx];
-            lifeBonusesLength = lifeBonuses.length;
-            for (t in 1...lifeBonusesLength) {
+            var lifeBonuses: Array<Float> = var61;
+            var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+            var var22: Array<Float> = (var19 == null ? null : cast var19.value0);
+            var delta: Float = 0 - var22[idx];
+            for (t in 1...lifeBonuses.length) {
                 if (t <= 1) {
                     lifeBonuses[t] = 0.0;
                 } else {
-                    if (Data.truelle == null) {
-                        var23 = null;
-                    } else {
-                        var23 = Data.truelle.byId.get("HeroLifeTierCap");
-                    }
-                    if (var23 == null) {
-                        var96 = null;
-                    } else {
-                        var96 = var23.value0;
-                    }
-                    cap = var96[idx];
+                    var var23: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
+                    var var96: Array<Float> = (var23 == null ? null : cast var23.value0);
+                    var cap: Float = var96[idx];
+                    var var30: Float;
                     if (cap < t - 1) {
-                        var30 = cast 0;
+                        var30 = 0;
                     } else {
-                        if (Data.truelle == null) {
-                            var28 = null;
-                        } else {
-                            var28 = Data.truelle.byId.get("HeroLifeStartScale");
-                        }
-                        if (var28 == null) {
-                            var111 = null;
-                        } else {
-                            var111 = var28.value0;
-                        }
+                        var var28: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+                        var var111: Array<Float> = (var28 == null ? null : cast var28.value0);
                         var30 = var111[idx] + (t - 2) / (cap - 1.0) * delta;
                     }
                     lifeBonuses[t] = var30;
                 }
             }
-            get3 = Const.SCALE_FACTORS_CACHES.get(tid);
-            get3[0] = 1.0;
-            get4 = Const.SCALE_FACTORS_CACHES.get(tid);
-            get4[1] = 1.0;
+            (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[0] = 1.0;
+            (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[1] = 1.0;
             for (t in 2...n) {
-                get5 = Const.SCALE_FACTORS_CACHES.get(tid);
-                get2 = Const.SCALE_FACTORS_CACHES.get(tid);
-                get5[t] = get2[t - 1] + lifeBonuses[t];
+                (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t] = (Const.SCALE_FACTORS_CACHES.get(tid) : Array<Float>)[t - 1] + lifeBonuses[t];
             }
             idx++;
         }

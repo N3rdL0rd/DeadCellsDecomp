@@ -234,7 +234,9 @@ class Tumulus extends BiomeDisp {
         if (infos.props.alpha != null) {
             maxAlpha = cast(infos.props.alpha, Float);
         }
-        e.onUpdate = (function(): Void { __anon_33419(infos, e, maxAlpha, this); });
+        e.onUpdate = function(): Void {
+            this.level.fx.godRays(this.godrayLayerSb, e, cast infos.color, maxAlpha);
+        };
         return e;
     }
 
@@ -1924,6 +1926,7 @@ class Tumulus extends BiomeDisp {
     }
 
     public function displayLittleTumulus(): Void {
+        var self: Tumulus = this;
         var roomAt: Room;
         var cx: Int;
         var cy: Int;
@@ -1937,7 +1940,7 @@ class Tumulus extends BiomeDisp {
         }
         var var49: Array<Rectangle> = ([] : Array<Rectangle>);
         for (var53 in rects1) {
-            roomAt = this.lmap.getRoomAt(var53.x, var53.y);
+            roomAt = self.lmap.getRoomAt(var53.x, var53.y);
             if (roomAt != null && roomAt.rGroup == 94) {
                 var49.push(var53);
             }

@@ -242,21 +242,8 @@ class LineSelector extends Process {
     }
 
     public function updateData(isCurrent: Bool, name: String, desc: String): Void {
-        var tw2: Tweenie = this.tw;
-        var var7: (Void -> Dynamic) = () -> this.currentText.alpha;
-        var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
-        var var9: ((Dynamic) -> Void) = (_setV) -> this.currentText.alpha = cast(_setV, Float);
-        var var10: ((Float) -> Void);
-        var10 = var9;
-        var var12: Float = (isCurrent ? 1.0 : 0.0);
-        var _tween: Tween = Tweenie.inlineL357(tw2, var8, var10, null, var12, 200.0);
-        var tw3: Tweenie = this.tw;
-        var var32: (Void -> Dynamic) = () -> this.nameText.alpha;
-        var var33: (Void -> Float) = (var32 == null ? null : () -> cast(var32(), Float));
-        var var34: ((Dynamic) -> Void) = (_setV) -> this.nameText.alpha = cast(_setV, Float);
-        var var35: ((Float) -> Void);
-        var35 = var34;
-        _tween = Tweenie.inlineL357(tw3, var33, var35, cast 0, 1.0, 200.0);
+        this.tw.create_(function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, null, (isCurrent ? 1.0 : 0.0), null, 200.0, false);
+        this.tw.create_(function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0, false);
         this.nameText.set_text(name);
         var nameText3: Text = this.nameText;
         var nameText2: Text = this.nameText;
@@ -267,13 +254,7 @@ class LineSelector extends Process {
         nameText3.posChanged = true;
         nameText3.y = var55;
         if (desc != null) {
-            var tw4: Tweenie = this.tw;
-            
-            
-            
-            
-
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+            this.tw.create_(function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 200.0, false);
             this.descText.set_text(desc);
             var descText2: Text = this.descText;
             var descText3: Text = this.descText;

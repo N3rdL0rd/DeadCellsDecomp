@@ -135,43 +135,25 @@ class GameCinematic extends Process {
 
     public function showGameTime(): Void {
         this.delayer.addS(null, function() {
-        var var47: Int;
-        var var64: Int;
-        var var33: (Void -> Float);
-        var var35: ((Float) -> Void);
         var var5: Null<Bool> = Main.ME.options.displayMilliseconds;
         if (var5 == null) {
             var5 = false;
         }
         this.timeText = Assets.makeText(GetText.inlineL113(Lang.t, "{Temps total de la partie@ST}\n::time::", { _time: Lang.ftime(pr.Game.ME.data.gameTimeS, false, var5) }), null, null, null);
-        var arg0TimeText: Text = this.timeText;
-        if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-            var47 = Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var47 = hxd.Window.getInstance().get_height();
-        }
-        var var49: Float = var47 * 0.95;
-        var var54: Int = Std.int(var49 - this.timeText.get_textHeight() * 0.5);
-        arg0TimeText.posChanged = true;
-        arg0TimeText.x = 0.0;
-        arg0TimeText.posChanged = true;
-        arg0TimeText.y = var54;
-        var arg0TimeText2: Text = this.timeText;
-        if (Process.CUSTOM_STAGE_WIDTH > 0) {
-            var64 = Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var64 = hxd.Window.getInstance().get_width();
-        }
-        arg0TimeText2.maxWidthWanted = var64;
-        arg0TimeText2.onResize();
+        var t: Text = this.timeText;
+        var h: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        var y: Float = Std.int(h * 0.95 - this.timeText.get_textHeight() * 0.5);
+        t.posChanged = true;
+        t.x = 0.0;
+        t.posChanged = true;
+        t.y = y;
+        var t2: Text = this.timeText;
+        var w: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+        t2.maxWidthWanted = w;
+        t2.onResize();
         this.timeText.set_textAlign(h2d.Align.Center);
         Main.ME.root.addChildAt(this.timeText, Const.ROOT_DP_MAX);
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        var var34: ((Dynamic) -> Void) = (_setV) -> this.timeText.alpha = cast(_setV, Float);
-        var35 = var34;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.timeText.alpha; }, var35, cast 0, 1.0, 200.0);
+        var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.timeText.alpha; }, function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
     }, 0.5);
     }
 

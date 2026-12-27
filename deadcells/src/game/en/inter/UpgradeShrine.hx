@@ -387,24 +387,11 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var12: String = "";
-        var var10: h2d.Tile = cast null;
-        var var20: String;
-        var var19: String = "";
-        var var73: String;
-        var var82: String;
-        var var91: String;
-        var var101: String;
-        var var110: String;
-        var var119: String;
-        var var128: String;
-        var var137: String;
-        var var146: String;
-        var var155: String;
-        var var164: String;
         super.minimapTracking();
         if (this.item != null) {
             var minimap2: MiniMap = HUD.ME.minimap;
+            var var12: String;
+            var var10: h2d.Tile;
             var itemKind: tool.InventItemKind = this.item.kind;
             switch (itemKind) {
                 case Weapon(var9):
@@ -448,9 +435,11 @@ class UpgradeShrine extends en.Interactive {
             }
             var item2: tool.InventItem = this.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var19: String;
             switch (kind2) {
                 case Weapon(_):
                     var12 = item2.getOnlyName(false);
+                    var var20: String;
                     if (item2.hasLevels()) {
                         var20 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -459,6 +448,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var20);
                 case Active(_):
                     var12 = item2.getOnlyName(false);
+                    var var73: String;
                     if (item2.hasLevels()) {
                         var73 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -467,6 +457,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var73);
                 case Talisman(_):
                     var12 = item2.getOnlyName(false);
+                    var var82: String;
                     if (item2.hasLevels()) {
                         var82 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -475,6 +466,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var82);
                 case BagItem(_):
                     var12 = item2.getOnlyName(false);
+                    var var91: String;
                     if (item2.hasLevels()) {
                         var91 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -486,6 +478,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = "";
                 case Consumable(_):
                     var12 = item2.getOnlyName(false);
+                    var var101: String;
                     if (item2.hasLevels()) {
                         var101 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -494,6 +487,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var101);
                 case PreciousLoot(_):
                     var12 = item2.getOnlyName(false);
+                    var var110: String;
                     if (item2.hasLevels()) {
                         var110 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -502,6 +496,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var110);
                 case Meta(_):
                     var12 = item2.getOnlyName(false);
+                    var var119: String;
                     if (item2.hasLevels()) {
                         var119 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -510,6 +505,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var119);
                 case Perk(_):
                     var12 = item2.getOnlyName(false);
+                    var var128: String;
                     if (item2.hasLevels()) {
                         var128 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -518,6 +514,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var128);
                 case Skin(_):
                     var12 = item2.getOnlyName(false);
+                    var var137: String;
                     if (item2.hasLevels()) {
                         var137 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -526,6 +523,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var137);
                 case Head(_):
                     var12 = item2.getOnlyName(false);
+                    var var146: String;
                     if (item2.hasLevels()) {
                         var146 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -534,6 +532,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var146);
                 case Aspect(_):
                     var12 = item2.getOnlyName(false);
+                    var var155: String;
                     if (item2.hasLevels()) {
                         var155 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -542,6 +541,7 @@ class UpgradeShrine extends en.Interactive {
                     var19 = (var12 : LocaleString).add(var155);
                 case BossRushStatueUnlock(_):
                     var12 = item2.getOnlyName(false);
+                    var var164: String;
                     if (item2.hasLevels()) {
                         var164 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
@@ -583,37 +583,14 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var onlyName: String;
-        var var16: String;
-        var var15: String;
-        var onlyName2: String;
-        var var49: String;
-        var onlyName3: String;
-        var var59: String;
-        var onlyName4: String;
-        var var69: String;
-        var onlyName5: String;
-        var var80: String;
-        var onlyName6: String;
-        var var90: String;
-        var onlyName7: String;
-        var var100: String;
-        var onlyName8: String;
-        var var110: String;
-        var onlyName9: String;
-        var var120: String;
-        var onlyName10: String;
-        var var130: String;
-        var onlyName11: String;
-        var var140: String;
-        var onlyName12: String;
-        var var150: String;
         super.onFocus();
         if (this.item != null) {
             var e: Tooltip = super.createLargeTip(cast 20);
             var item2: tool.InventItem = this.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
+            var onlyName: String;
+            var var16: String;
+            var var15: String;
+            switch (item2.kind) {
                 case Weapon(_):
                     onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
@@ -623,95 +600,95 @@ class UpgradeShrine extends en.Interactive {
                     }
                     var15 = (onlyName : LocaleString).add(var16);
                 case Active(_):
-                    onlyName2 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var49 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var49 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName2 : LocaleString).add(var49);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Talisman(_):
-                    onlyName3 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var59 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var59 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName3 : LocaleString).add(var59);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case BagItem(_):
-                    onlyName4 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var69 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var69 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName4 : LocaleString).add(var69);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case __D_Passive:
                     var15 = "";
                 case Consumable(_):
-                    onlyName5 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var80 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var80 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName5 : LocaleString).add(var80);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case PreciousLoot(_):
-                    onlyName6 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var90 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var90 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName6 : LocaleString).add(var90);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Meta(_):
-                    onlyName7 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var100 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var100 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName7 : LocaleString).add(var100);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Perk(_):
-                    onlyName8 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var110 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var110 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName8 : LocaleString).add(var110);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Skin(_):
-                    onlyName9 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var120 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var120 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName9 : LocaleString).add(var120);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Head(_):
-                    onlyName10 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var130 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var130 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName10 : LocaleString).add(var130);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case Aspect(_):
-                    onlyName11 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var140 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var140 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName11 : LocaleString).add(var140);
+                    var15 = (onlyName : LocaleString).add(var16);
                 case BossRushStatueUnlock(_):
-                    onlyName12 = item2.getOnlyName(false);
+                    onlyName = item2.getOnlyName(false);
                     if (item2.hasLevels()) {
-                        var150 = (" " : LocaleString).add(item2.getNameSuffix());
+                        var16 = (" " : LocaleString).add(item2.getNameSuffix());
                     } else {
-                        var150 = "";
+                        var16 = "";
                     }
-                    var15 = (onlyName12 : LocaleString).add(var150);
+                    var15 = (onlyName : LocaleString).add(var16);
             }
             e.title(var15);
             e.text(this.item.getGameplayDesc(null), null, null);

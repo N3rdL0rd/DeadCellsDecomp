@@ -38,7 +38,7 @@ class Scatter extends h3d.shader.ScreenShader {
         this.constBits = 0;
         var v: Int = this.numSamples__;
         if (v >>> 8 != 0) {
-            throw 'numSamples is out of range $v>${255}';
+            throw 'numSamples' + ' is out of range $v>${255}';
         }
         this.constBits = this.constBits | v;
         super.updateConstantsFinal(globals);

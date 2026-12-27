@@ -36,20 +36,14 @@ class Lava extends en.LevelTrap {
         }
     }
     public static function adjustLavaBounds(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>): Void {
-        var var4: ((Dynamic, Dynamic) -> Int) = (((a, b) -> -Reflect.compare(a.rect.cy, b.rect.cy)) == null ? null : (a, b) -> -Reflect.compare(a.rect.cy, b.rect.cy));
-        lavas.sort(var4);
+        lavas.sort((a, b) -> -Reflect.compare(a.rect.cy, b.rect.cy));
         for (a in lavas) {
-            var touchesLava: Bool;
-            touchesLava = false;
-            var b: { var e: en.ltrap.Lava; var rect: tool.CRect; } = null;
-            for (b_it in lavas) {
-                b = b_it;
+            var touchesLava: Bool = false;
+            for (b in lavas) {
                 var var17: Bool;
                 if (a != b) {
-                    var aRect: tool.CRect;
-                    aRect = a.rect;
-                    var bRect: tool.CRect;
-                    bRect = b.rect;
+                    var aRect: tool.CRect = a.rect;
+                    var bRect: tool.CRect = b.rect;
                     var17 = bRect.cx >= aRect.cx - (bRect.wid - 1) && aRect.cx + aRect.wid - 1 >= bRect.cx && bRect.cy >= aRect.cy - (bRect.hei - 1) && aRect.cy + aRect.hei - 1 >= bRect.cy;
                 } else {
                     var17 = false;
@@ -60,69 +54,19 @@ class Lava extends en.LevelTrap {
                 }
             }
             if (!touchesLava) {
-                var originCy: Int;
-                originCy = a.rect.cy;
-                var aRect2: tool.CRect;
-                aRect2 = a.rect;
-                var rectCy: Int;
-                rectCy = a.rect.cy;
-                aRect2.cy = rectCy + a.rect.hei - 1;
+                var originCy: Int = a.rect.cy;
+                a.rect.cy = a.rect.cy + a.rect.hei - 1;
                 a.rect.hei = 1;
-                while (true) {
-                    var var108: Bool;
-                    if (originCy < a.rect.cy) {
-                        var var69: Int;
-                        var69 = a.rect.cx - 1;
-                        var var73: Int;
-                        var73 = a.rect.cy - 1;
-                        if (!(map.hasColl(var69, var73))) {
-                            var rectCx: Int;
-                            rectCx = a.rect.cx;
-                            var var93: Int;
-                            var93 = a.rect.cy - 1;
-                            var108 = map.hasColl(rectCx, var93);
-                        } else {
-                            var108 = true;
-                        }
-                    } else {
-                        var108 = false;
-                    }
-                    var var25: Bool;
-                    if (var108) {
-                        var var113: Int;
-                        var113 = a.rect.cx + a.rect.wid;
-                        var var117: Int;
-                        var117 = a.rect.cy - 1;
-                        if (!(map.hasColl(var113, var117))) {
-                            var var141: Int;
-                            var141 = a.rect.cx + a.rect.wid - 1;
-                            var var145: Int;
-                            var145 = a.rect.cy - 1;
-                            var25 = map.hasColl(var141, var145);
-                        } else {
-                            var25 = true;
-                        }
-                    } else {
-                        var25 = false;
-                    }
-                    if (!var25) {
-                        break;
-                    }
-                    var aRect3: tool.CRect;
-                    aRect3 = a.rect;
-                    aRect3.cy--;
-                    var aRect4: tool.CRect;
-                    aRect4 = a.rect;
-                    aRect4.hei++;
+                while (originCy < a.rect.cy && (map.hasColl(a.rect.cx - 1, a.rect.cy - 1) || map.hasColl(a.rect.cx, a.rect.cy - 1)) && (map.hasColl(a.rect.cx + a.rect.wid, a.rect.cy - 1) || map.hasColl(a.rect.cx + a.rect.wid - 1, a.rect.cy - 1))) {
+                    a.rect.cy--;
+                    a.rect.hei++;
                 }
             }
             for (b in lavas) {
                 var var199: Bool;
                 if (a != b) {
-                    var aRect5: tool.CRect;
-                    aRect5 = a.rect;
-                    var bRect2: tool.CRect;
-                    bRect2 = b.rect;
+                    var aRect5: tool.CRect = a.rect;
+                    var bRect2: tool.CRect = b.rect;
                     var199 = bRect2.cx >= aRect5.cx - (bRect2.wid - 1) && aRect5.cx + aRect5.wid - 1 >= bRect2.cx && bRect2.cy >= aRect5.cy - (bRect2.hei - 1) && aRect5.cy + aRect5.hei - 1 >= bRect2.cy;
                 } else {
                     var199 = false;

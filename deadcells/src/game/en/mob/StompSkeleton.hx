@@ -266,14 +266,14 @@ class StompSkeleton extends en.Mob {
     public override function fixedUpdate(): Void {
         this.moveToStep();
         super.fixedUpdate();
-        var var61: Bool;
+        var dead: Bool;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            var61 = !(aTarget2.life > 0 && !aTarget2.destroyed);
+            dead = !(aTarget2.life > 0 && !aTarget2.destroyed);
         } else {
-            var61 = true;
+            dead = true;
         }
-        if (var61) {
+        if (dead) {
             if (this.cd.fastCheck.exists(142606336)) {
                 this.stopHellStomp();
             }
@@ -283,84 +283,66 @@ class StompSkeleton extends en.Mob {
             if (this.cd.fastCheck.exists(144703488)) {
                 this.dy += cast(this.hellStompInf.props.speed, Float);
                 if ((this.cy + this.yr) * 24.0 >= this.stompGroundY * 24) {
-                    var keepLeft: Bool;
-                    keepLeft = true;
-                    var keepRight: Bool;
-                    keepRight = true;
-                    var var85: Int;
-                    var85 = this.stompGroundXMax - this.stompGroundXMin;
-                    for (d in 0...var85) {
-                        var cxL: Int;
-                        cxL = this.cx + d * -1;
-                        var cxR: Int;
-                        cxR = this.cx + d;
-                        var var23: Bool;
+                    var keepLeft: Bool = true;
+                    var keepRight: Bool = true;
+                    for (d in 0...(this.stompGroundXMax - this.stompGroundXMin)) {
+                        var cxL: Int = this.cx + d * -1;
+                        var cxR: Int = this.cx + d;
+                        var hitL: Bool;
                         if (keepLeft) {
-                            var var20: LevelMap = (this._level == null ? null : this._level.map);
-                            var var89: Int;
-                            var89 = this.stompGroundY + 1;
-                            var23 = var20.hasColl(cxL, var89);
+                            hitL = (this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY + 1);
                         } else {
-                            var23 = false;
+                            hitL = false;
                         }
-                        var var123: Bool;
-                        if (var23) {
-                            var var103: LevelMap = (this._level == null ? null : this._level.map);
-                            var stompGroundY2: Int;
-                            stompGroundY2 = this.stompGroundY;
-                            var123 = !(var103.hasColl(cxL, stompGroundY2));
-                            keepLeft = var123;
+                        var edgeL: Bool;
+                        if (hitL) {
+                            edgeL = !(this._level == null ? null : this._level.map).hasColl(cxL, this.stompGroundY);
+                            keepLeft = edgeL;
                         } else {
-                            var123 = false;
+                            edgeL = false;
                             keepLeft = false;
                         }
-                        if (var123) {
-                            var var29: (Void -> Void);
-                            var29 = () -> __anon_28798(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
-                            this.delayer.addS(null, var29, d * 0.05);
+                        if (edgeL) {
+                            var fnL: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
+                            var xL: Float = (cxL + 0.5) * 24.0;
+                            var yL: Float = (this.stompGroundY + 1) * 24;
+                            var pL: Dynamic = this.hellStompInf.props.power2;
+                            this.delayer.addS(null, () -> fnL(xL, yL, pL), d * 0.05);
                         }
-                        var var35: Bool;
+                        var hitR: Bool;
                         if (keepRight) {
-                            var var139: LevelMap = (this._level == null ? null : this._level.map);
-                            var var143: Int;
-                            var143 = this.stompGroundY + 1;
-                            var35 = var139.hasColl(cxR, var143);
+                            hitR = (this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY + 1);
                         } else {
-                            var35 = false;
+                            hitR = false;
                         }
-                        var var181: Bool;
-                        if (var35) {
-                            var var161: LevelMap = (this._level == null ? null : this._level.map);
-                            var stompGroundY3: Int;
-                            stompGroundY3 = this.stompGroundY;
-                            var181 = !(var161.hasColl(cxR, stompGroundY3));
-                            keepRight = var181;
+                        var edgeR: Bool;
+                        if (hitR) {
+                            edgeR = !(this._level == null ? null : this._level.map).hasColl(cxR, this.stompGroundY);
+                            keepRight = edgeR;
                         } else {
-                            var181 = false;
+                            edgeR = false;
                             keepRight = false;
                         }
-                        if (var181) {
-                            var var198: (Void -> Void);
-                            var198 = () -> __anon_28799(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.stompGroundY + 1) * 24, this.hellStompInf.props.power2));
-                            this.delayer.addS(null, var198, d * 0.05);
+                        if (edgeR) {
+                            var fnR: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
+                            var xR: Float = (cxR + 0.5) * 24.0;
+                            var yR: Float = (this.stompGroundY + 1) * 24;
+                            var pR: Dynamic = this.hellStompInf.props.power2;
+                            this.delayer.addS(null, () -> fnR(xR, yR, pR), d * 0.05);
                         }
                     }
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
                     this._level.viewport.bumpAng(1.57, 2.0);
                     this.hellStomp.playHitSfx(null, null);
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    cd2._unsetK(144703488);
+                    this.cd._unsetK(144703488);
                     super.cancelVelocities();
                     this.consecutiveStompCount--;
-                    var play2: AnimManager;
-                    play2 = this.spr.get_anim().play("atkLand", null, null);
+                    var play2: AnimManager = this.spr.get_anim().play("atkLand", null, null);
                     if (!play2.destroyed && play2.stack.length > 0) {
-                        play2.stack[play2.stack.length - 1].speed = (this.consecutiveStompCount == 0 ? 1.0 : 3.0);
+                        play2.stack[play2.stack.length - 1].speed = this.consecutiveStompCount == 0 ? 1.0 : 3.0;
                     }
                     if (this.consecutiveStompCount > 0) {
-                        var anim: AnimManager;
-                        anim = this.spr.get_anim();
+                        var anim: AnimManager = this.spr.get_anim();
                         anim.play("atkLoad", 1, true);
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = 0.5;
@@ -370,21 +352,17 @@ class StompSkeleton extends en.Mob {
                 }
             } else {
                 if (this.consecutiveStompCount > 0) {
-                    var targetX: Float;
-                    targetX = this.stompGroundXStart * 24 + en.mob.StompSkeleton.STOMP_LEN * (en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS - this.consecutiveStompCount + 1) * this.dir;
-                    var chargeY: Float;
-                    chargeY = (this.stompGroundY - cast(this.hellStompInf.props.height, Float)) * 24.0;
+                    var targetX: Float = this.stompGroundXStart * 24 + en.mob.StompSkeleton.STOMP_LEN * (en.mob.StompSkeleton.N_CONSECUTIVE_STOMPS - this.consecutiveStompCount + 1) * this.dir;
+                    var chargeY: Float = (this.stompGroundY - cast(this.hellStompInf.props.height, Float)) * 24.0;
                     if (!(targetX < this.stompGroundXMin * 24) && !(this.stompGroundXMax * 24 < targetX)) {
                         this.moveTo(targetX, chargeY, 0.15);
-                        var var306: Float;
-                        var306 = (this.cx + this.xr) * 24.0;
-                        var var312: Float;
-                        var312 = (this.cy + this.yr) * 24.0;
-                        if (Math.sqrt((var306 - targetX) * (var306 - targetX) + (var312 - chargeY) * (var312 - chargeY)) < 2.0) {
+                        var px: Float = (this.cx + this.xr) * 24.0;
+                        var py: Float = (this.cy + this.yr) * 24.0;
+                        var ddx: Float = px - targetX;
+                        var ddy: Float = py - chargeY;
+                        if (Math.sqrt(ddx * ddx + ddy * ddy) < 2.0) {
                             this.stopMove();
-                            var cd3: tool.Cooldown;
-                            cd3 = this.cd;
-                            cd3._setF(144703488, 99999.0 * this.cd.baseFps, false);
+                            this.cd._setF(144703488, 99999.0 * this.cd.baseFps, false);
                             super.setAffectS(63, 99999.0);
                         }
                     } else {

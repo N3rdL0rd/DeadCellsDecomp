@@ -56,50 +56,23 @@ class Scarecrow extends en.Mob {
     }
 
     public function endDamageSession(): Void {
-        var var76: Float;
-        var var79: Int;
-        var dps: Float;
-        var var94: Float;
-        var var118: Float;
-        var var142: Float;
-        var onlyName: String;
-        var var53: String;
-        var var52: String;
-        var onlyName2: String;
-        var var191: String;
-        var onlyName3: String;
-        var var201: String;
-        var onlyName4: String;
-        var var211: String;
-        var onlyName5: String;
-        var var222: String;
-        var onlyName6: String;
-        var var232: String;
-        var onlyName7: String;
-        var var242: String;
-        var onlyName8: String;
-        var var252: String;
-        var onlyName9: String;
-        var var262: String;
-        var onlyName10: String;
-        var var272: String;
-        var onlyName11: String;
-        var var282: String;
-        var onlyName12: String;
-        var var292: String;
         var var72: Float = this.lastHit - this.firstHit;
+        var var76: Float;
         if (var72 > 0.0) {
             var var5: Int = Std.int(var72 + 0.5);
-            var76 = (var5 < var72 ? var5 + 1 : var5);
+            var var6: Int = (var5 < var72 ? var5 + 1 : var5);
+            var76 = var6;
         } else {
             if (var72 < 0.0) {
-                var79 = Std.int(var72 - 0.5);
-                var76 = (var79 < var72 ? var79 + 1 : var79);
+                var var79: Int = Std.int(var72 - 0.5);
+                var var80: Int = (var79 < var72 ? var79 + 1 : var79);
+                var76 = var80;
             } else {
                 var76 = 0.0;
             }
         }
         var t: Float = var76 / 60.0;
+        var dps: Float;
         if (t < 1.0) {
             dps = this.totalDmg;
         } else {
@@ -111,12 +84,13 @@ class Scarecrow extends en.Mob {
             var12 = 1;
         }
         var var87: Int = cast(var12, Int);
+        var var94: Float;
         if (var87 <= 0) {
             var94 = Std.int((dps > 0.0 ? dps + 0.5 : (dps < 0.0 ? dps - 0.5 : 0.0)));
         } else {
             var var97: Float = Math.pow(10.0, var87);
             var var98: Float = dps * var97;
-            var94 = Std.int((dps * var97 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) / var97;
+            var94 = Std.int((var98 > 0.0 ? var98 + 0.5 : (var98 < 0.0 ? var98 - 0.5 : 0.0))) / var97;
         }
         var dpsTxt: String = GetText.inlineL113(langT, "U34_DPS ::dps::", { _dps: var94 });
         var langT2: GetText = Lang.t;
@@ -126,12 +100,13 @@ class Scarecrow extends en.Mob {
             var108 = 1;
         }
         var var110: Int = cast(var108, Int);
+        var var118: Float;
         if (var110 <= 0) {
             var118 = Std.int((avg2 > 0.0 ? avg2 + 0.5 : (avg2 < 0.0 ? avg2 - 0.5 : 0.0)));
         } else {
             var var121: Float = Math.pow(10.0, var110);
             var var122: Float = avg2 * var121;
-            var118 = Std.int((avg2 * var121 > 0.0 ? var122 + 0.5 : (var122 < 0.0 ? var122 - 0.5 : 0.0))) / var121;
+            var118 = Std.int((var122 > 0.0 ? var122 + 0.5 : (var122 < 0.0 ? var122 - 0.5 : 0.0))) / var121;
         }
         var avgTxt: String = GetText.inlineL113(langT2, "U34_AVG ::avg::", { _avg: var118 });
         var langT3: GetText = Lang.t;
@@ -141,12 +116,13 @@ class Scarecrow extends en.Mob {
             var132 = 1;
         }
         var var134: Int = cast(var132, Int);
+        var var142: Float;
         if (var134 <= 0) {
             var142 = Std.int((highest2 > 0.0 ? highest2 + 0.5 : (highest2 < 0.0 ? highest2 - 0.5 : 0.0)));
         } else {
             var var145: Float = Math.pow(10.0, var134);
             var var146: Float = highest2 * var145;
-            var142 = Std.int((highest2 * var145 > 0.0 ? var146 + 0.5 : (var146 < 0.0 ? var146 - 0.5 : 0.0))) / var145;
+            var142 = Std.int((var146 > 0.0 ? var146 + 0.5 : (var146 < 0.0 ? var146 - 0.5 : 0.0))) / var145;
         }
         var highestTxt: String = GetText.inlineL113(langT3, "U34_HIGHEST ::highest::", { _highest: var142 });
         var langT4: GetText = Lang.t;
@@ -157,10 +133,12 @@ class Scarecrow extends en.Mob {
         var txt: String = dpsTxt + " | " + avgTxt + " | " + highestTxt + " | " + timeTxt + " | " + totalTxt;
         var stringBuf2: StringBuf = this.stringBuf;
         var var178: String = Std.string(Date.now()) + " - ";
+        var onlyName: String;
+        var var53: String;
+        var var52: String;
         if (this.lastWeaponHit != null) {
             var lastWeaponHit2: tool.InventItem = this.lastWeaponHit;
-            var kind2: tool.InventItemKind = lastWeaponHit2.kind;
-            switch (kind2) {
+            switch (lastWeaponHit2.kind) {
                 case Weapon(_):
                     onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
@@ -170,95 +148,95 @@ class Scarecrow extends en.Mob {
                     }
                     var52 = (onlyName : LocaleString).add(var53);
                 case Active(_):
-                    onlyName2 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var191 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var191 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName2 : LocaleString).add(var191);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Talisman(_):
-                    onlyName3 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var201 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var201 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName3 : LocaleString).add(var201);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case BagItem(_):
-                    onlyName4 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var211 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var211 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName4 : LocaleString).add(var211);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case __D_Passive:
                     var52 = "";
                 case Consumable(_):
-                    onlyName5 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var222 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var222 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName5 : LocaleString).add(var222);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case PreciousLoot(_):
-                    onlyName6 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var232 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var232 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName6 : LocaleString).add(var232);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Meta(_):
-                    onlyName7 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var242 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var242 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName7 : LocaleString).add(var242);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Perk(_):
-                    onlyName8 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var252 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var252 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName8 : LocaleString).add(var252);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Skin(_):
-                    onlyName9 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var262 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var262 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName9 : LocaleString).add(var262);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Head(_):
-                    onlyName10 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var272 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var272 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName10 : LocaleString).add(var272);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case Aspect(_):
-                    onlyName11 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var282 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var282 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName11 : LocaleString).add(var282);
+                    var52 = (onlyName : LocaleString).add(var53);
                 case BossRushStatueUnlock(_):
-                    onlyName12 = lastWeaponHit2.getOnlyName(false);
+                    onlyName = lastWeaponHit2.getOnlyName(false);
                     if (lastWeaponHit2.hasLevels()) {
-                        var292 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
+                        var53 = (" " : LocaleString).add(lastWeaponHit2.getNameSuffix());
                     } else {
-                        var292 = "";
+                        var53 = "";
                     }
-                    var52 = (onlyName12 : LocaleString).add(var292);
+                    var52 = (onlyName : LocaleString).add(var53);
             }
         } else {
             var52 = "";

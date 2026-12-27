@@ -262,7 +262,16 @@ class Spinner extends en.Mob {
         this.lookAt(this.aTarget);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28789(__ClosureCtx_14171.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            this.cd._setF(-2088763392, (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
+            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2088763392);
+            this.setAffectS(6, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
+            this.spr.get_anim().play("atk", null, null).loop(null);
+            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2088763392);
+            this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.2);
+            this.spinning = true;
+            atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
+        };
         this.hitArea = new tool.Area(inf.radius * 2.0 * 24.0, cast 48);
         this.hitArea.setRelativePos(this, 0.0, 0.0);
     }
