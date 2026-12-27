@@ -1,7 +1,15 @@
 diff --git a/cdb/Data.hx b/cdb/Data.hx
 --- a/cdb/Data.hx
 +++ b/cdb/Data.hx
-@@ -42,44 +42,44 @@
+@@ -34,6 +34,7 @@
+ 	TTileLayer;
+ 	TDynamic;
+ 	TProperties;
++	TPoint;
+ }
+ 
+ #if macro
+@@ -42,44 +43,44 @@
  #else
  @:enum
  abstract DisplayType(Int) {
@@ -68,7 +76,7 @@ diff --git a/cdb/Data.hx b/cdb/Data.hx
  		this = s;
  	}
  	public static function ofString( s : String ) {
-@@ -100,52 +100,52 @@
+@@ -100,52 +101,52 @@
  };
  
  typedef TilesetProps = {
@@ -167,12 +175,14 @@ diff --git a/cdb/Database.hx b/cdb/Database.hx
  
  
 -	function get_isMultifile() return data.format == MultifileLoadSave.MULTIFILE_FORMAT;
-+	public function get_isMultifile() return data.format == MultifileLoadSave.MULTIFILE_FORMAT;
- 
+-
 -	inline function get_compress() return data.compress;
-+	public inline function get_compress() return data.compress;
- 
+-
 -	function set_compress(b) {
++	public function get_isMultifile() return data.format == MultifileLoadSave.MULTIFILE_FORMAT;
++
++	public inline function get_compress() return data.compress;
++
 +	public function set_compress(b) {
  		if( data.compress == b )
  			return b;
@@ -213,7 +223,24 @@ diff --git a/cdb/Database.hx b/cdb/Database.hx
  		// process
  		for( s in sheets ) {
  			// clean props
-@@ -705,7 +705,7 @@
+@@ -341,6 +341,7 @@
+ 					}
+ 			}
+ 			obj;
++		case TPoint: { x: 0., y: 0. };
+ 		case TCustom(_), TTilePos, TTileLayer, TDynamic: null;
+ 		}
+ 	}
+@@ -696,7 +697,7 @@
+ 		case TColor:
+ 			var s = "#" + StringTools.hex(val, 6);
+ 			esc ? '"' + s + '"' : s;
+-		case TTileLayer, TDynamic, TTilePos:
++		case TTileLayer, TDynamic, TTilePos, TPoint:
+ 			if( esc )
+ 				return haxe.Json.stringify(val);
+ 			return valueToString(val);
+@@ -705,7 +706,7 @@
  		}
  	}
  
@@ -285,6 +312,15 @@ diff --git a/cdb/DiffFile.hx b/cdb/DiffFile.hx
  		var diff = null;
  		for( c1 in s1.columns ) {
  			var vnew = Reflect.field(obj1,c1.name);
+@@ -189,7 +189,7 @@
+ 			case TProperties:
+ 				d = diffObject(s1.getSub(c1), s2.getSub(c1), vnew, vold);
+ 				if( d == null ) continue;
+-			case TDynamic, TTilePos, TCustom(_):
++			case TDynamic, TTilePos, TPoint, TCustom(_):
+ 				if( haxe.Json.stringify(vnew) == haxe.Json.stringify(vold) )
+ 					continue;
+ 				d = copy(vnew);
 @@ -205,7 +205,7 @@
  		return diff;
  	}
@@ -459,7 +495,41 @@ diff --git a/cdb/Module.hx b/cdb/Module.hx
  		new Map<
  			String, // path to cdb file
  			{ cdbFileMTime : Float, types : Array<haxe.macro.Expr.TypeDefinition> }
-@@ -557,7 +557,7 @@
+@@ -189,6 +189,7 @@
+ 				case TDynamic:
+ 					var t = tname.toComplex();
+ 					s.props.level != null && c.name == "props" ? macro : cdb.Types.LevelPropsAccess<$t> : macro : Dynamic;
++				case TPoint: macro : { x : Float, y : Float };
+ 				case TProperties:
+ 					makeTypeName(s.name + "@" + c.name).toComplex();
+ 				}
+@@ -206,6 +207,7 @@
+ 				case TTilePos: macro : { file : String, size : Int, x : Int, y : Int, ?width : Int, ?height : Int };
+ 				case TTileLayer: macro : { file : String, stride : Int, size : Int, data : String };
+ 				case TDynamic: macro : Dynamic;
++				case TPoint: macro : { x : Float, y : Float };
+ 				case TProperties:
+ 					(makeTypeName(s.name+"@" + c.name) + "Def").toComplex();
+ 				};
+@@ -223,7 +225,7 @@
+ 				});
+ 
+ 				switch( c.type ) {
+-				case TInt, TFloat, TString, TBool, TImage, TColor, TFile, TTilePos, TDynamic:
++				case TInt, TFloat, TString, TBool, TImage, TColor, TFile, TTilePos, TDynamic, TPoint:
+ 					var cname = c.name;
+ 					fields.push({
+ 						name : "get_"+c.name,
+@@ -482,7 +484,7 @@
+ 				for( ai in 0...c.args.length ) {
+ 					var a = c.args[ai];
+ 					var econv = switch( a.type ) {
+-					case TId, TString, TBool, TInt, TFloat, TImage, TEnum(_), TFlags(_), TColor, TFile, TTileLayer, TDynamic:
++					case TId, TString, TBool, TInt, TFloat, TImage, TEnum(_), TFlags(_), TColor, TFile, TTileLayer, TDynamic, TPoint:
+ 						macro v[$v { ai + 1 } ];
+ 					case TCustom(id):
+ 						if( a.opt )
+@@ -557,7 +559,7 @@
  			pack : curMod,
  			kind : TDClass(),
  			fields : (macro class {
@@ -471,7 +541,7 @@ diff --git a/cdb/Module.hx b/cdb/Module.hx
 diff --git a/cdb/MultifileLoadSave.hx b/cdb/MultifileLoadSave.hx
 --- a/cdb/MultifileLoadSave.hx
 +++ b/cdb/MultifileLoadSave.hx
-@@ -8,8 +8,8 @@
+@@ -8,25 +8,25 @@
  class MultifileLoadSave {
  
  #if EDITOR
@@ -482,7 +552,18 @@ diff --git a/cdb/MultifileLoadSave.hx b/cdb/MultifileLoadSave.hx
  #end
  	
  	public static var MULTIFILE_CDB_DIR = "cdb";
-@@ -26,7 +26,7 @@
+ 	public static var MULTIFILE_FORMAT = "ee-multifile";
+ 	
+-#if (!macro && heaps && !cdbForceNativeFileAccess)
++#if (!macro && !cdbForceNativeFileAccess)
+ 	public static function getBaseDir(schemaPath: String) : String {
+ 		return MULTIFILE_CDB_DIR;
+ 	}
+ 
+ 	public static function readFile(fullPath : String) : String {
+-		return hxd.Res.loader.exists(fullPath)
++		return hxd.Res.get_loader().exists(fullPath)
+ 			? hxd.Res.load(fullPath).entry.getBytes().toString()
  			: null;
  	}
  #else
@@ -521,7 +602,32 @@ diff --git a/cdb/MultifileLoadSave.hx b/cdb/MultifileLoadSave.hx
 diff --git a/cdb/Parser.hx b/cdb/Parser.hx
 --- a/cdb/Parser.hx
 +++ b/cdb/Parser.hx
-@@ -119,7 +119,7 @@
+@@ -42,6 +42,7 @@
+ 				case TTileLayer	: "TileLayer";
+ 				case TDynamic	: "Dynamic";
+ 				case TProperties: "Properties";
++				case TPoint		: "Point";
+ 			}
+ 		}
+ 
+@@ -50,7 +51,7 @@
+ 				baseName + ":" + Type.enumParameters(t)[0];
+ 			case TEnum(values), TFlags(values):
+ 				baseName + ":" + values.join(",");
+-			case TId, TString, TList, TInt, TImage, TFloat, TBool, TColor, TFile, TTilePos, TTileLayer, TDynamic, TProperties:
++			case TId, TString, TList, TInt, TImage, TFloat, TBool, TColor, TFile, TTilePos, TTileLayer, TDynamic, TProperties, TPoint:
+ 				baseName;
+ 			};
+ 	}
+@@ -82,6 +83,7 @@
+ 		case "15","TileLayer"	: TTileLayer;
+ 		case "16","Dynamic"		: TDynamic;
+ 		case "17","Properties"	: TProperties;
++		case "18","Point"		: TPoint;
+ 		default: throw "Unknown type " + str;
+ 		}
+ 	}
+@@ -119,7 +121,7 @@
  		return postProcessParsedData(data, editMode);
  	}
  
