@@ -19,7 +19,7 @@ class DynamicBiomeDisp extends BiomeDisp {
     public var mainCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
     public var otherCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
 
-    public function new(level_: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; }, parallaxInfo: Array<Dynamic>) {
+    public function new(level_: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; }, parallaxInfo: Array<DynElem>) {
         this.config = blendConfiguration;
         super(level_, map, cast parallaxInfo);
         this.mainBiome = Data.biome.byId.get(mainBiomeKind);

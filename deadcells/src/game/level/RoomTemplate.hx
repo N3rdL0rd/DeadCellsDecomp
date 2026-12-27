@@ -284,16 +284,16 @@ class RoomTemplate {
             }
         }
         var var386: Int = this.wid * this.hei;
-        var var390: Array<Dynamic> = [];
+        var var390: Array<Bool> = [];
         if (var386 > 0) {
             var13 = cast(null, Bool);
-            var390[var386 - 1] = var13;
+            var390[var386 - 1] = cast var13;
         }
-        var tmpGrid: Array<Dynamic> = var390;
+        var tmpGrid: Array<Bool> = var390;
         var tmpGridLength: Int = tmpGrid.length;
         for (i in 0...tmpGridLength) {
             var13 = false;
-            tmpGrid[i] = var13;
+            tmpGrid[i] = cast var13;
         }
         if (cast(flip, Bool)) {
             var old: Array<Int> = lnkData.copy();
@@ -642,7 +642,7 @@ class RoomTemplate {
         }
     }
 
-    public function addHLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Void {
+    public function addHLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
         var lnk: RoomTemplateLink;
         var minY: Int;
         var maxY: Int;
@@ -704,7 +704,7 @@ class RoomTemplate {
         }
     }
 
-    public function addVLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Void {
+    public function addVLinks(ti: Int, dir: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
         var lnk: RoomTemplateLink;
         var minX: Int;
         var maxX: Int;
@@ -767,7 +767,7 @@ class RoomTemplate {
         }
     }
 
-    public function addRndBlocks(ti: Int, type: RndBlockType, grid: Array<Int>, tmpGrid: Array<Dynamic>): Void {
+    public function addRndBlocks(ti: Int, type: RndBlockType, grid: Array<Int>, tmpGrid: Array<Bool>): Void {
         var groups: Array<Array<tool.CPoint>> = this.getGroups(ti, grid, cast tmpGrid);
         for (g in groups) {
             var block: RndBlock = new RndBlock();
@@ -777,8 +777,9 @@ class RoomTemplate {
         }
     }
 
-    public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Array<Array<tool.CPoint>> {
+    public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Bool>): Array<Array<tool.CPoint>> {
         var groups: Array<Array<tool.CPoint>> = [];
+        var t = this;
         var hei2: Int = this.hei;
         for (y in 0...hei2) {
             var wid2: Int;
@@ -807,41 +808,41 @@ class RoomTemplate {
                         var pCy: Int;
                         pCy = p.cy;
                         if (pCx > 0) {
-                            if (!tmpGrid[pCx - 1 + pCy * this.wid]) {
-                                if (grid[pCx - 1 + pCy * this.wid] == ti) {
+                            if (!tmpGrid[pCx - 1 + pCy * t.wid]) {
+                                if (grid[pCx - 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx - 1, pCy));
                                     var var73: Int;
-                                    var73 = pCx - 1 + pCy * this.wid;
+                                    var73 = pCx - 1 + pCy * t.wid;
                                     tmpGrid[var73] = true;
                                 }
                             }
                         }
-                        if (pCx < this.wid - 1) {
-                            if (!tmpGrid[pCx + 1 + pCy * this.wid]) {
-                                if (grid[pCx + 1 + pCy * this.wid] == ti) {
+                        if (pCx < t.wid - 1) {
+                            if (!tmpGrid[pCx + 1 + pCy * t.wid]) {
+                                if (grid[pCx + 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx + 1, pCy));
                                     var var108: Int;
-                                    var108 = pCx + 1 + pCy * this.wid;
+                                    var108 = pCx + 1 + pCy * t.wid;
                                     tmpGrid[var108] = true;
                                 }
                             }
                         }
                         if (pCy > 1) {
-                            if (!tmpGrid[pCx + (pCy - 1) * this.wid]) {
-                                if (grid[pCx + (pCy - 1) * this.wid] == ti) {
+                            if (!tmpGrid[pCx + (pCy - 1) * t.wid]) {
+                                if (grid[pCx + (pCy - 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy - 1));
                                     var var141: Int;
-                                    var141 = pCx + (pCy - 1) * this.wid;
+                                    var141 = pCx + (pCy - 1) * t.wid;
                                     tmpGrid[var141] = true;
                                 }
                             }
                         }
-                        if (pCy < this.hei - 1) {
-                            if (!tmpGrid[pCx + (pCy + 1) * this.wid]) {
-                                if (grid[pCx + (pCy + 1) * this.wid] == ti) {
+                        if (pCy < t.hei - 1) {
+                            if (!tmpGrid[pCx + (pCy + 1) * t.wid]) {
+                                if (grid[pCx + (pCy + 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy + 1));
                                     var var176: Int;
-                                    var176 = pCx + (pCy + 1) * this.wid;
+                                    var176 = pCx + (pCy + 1) * t.wid;
                                     tmpGrid[var176] = true;
                                 }
                             }

@@ -159,7 +159,7 @@ class Mob extends Entity {
     public var darknessReductionOnKill: Float;
     public var wetStatusDuration: Float;
     public var isHitAddInfection: Bool;
-    public dynamic function onBodyPartCreated(bodyParts: Array<Dynamic>): Void {
+    public dynamic function onBodyPartCreated(bodyParts: Array<en.BodyPart>): Void {
     }
 
     public var breachDamage: Float;

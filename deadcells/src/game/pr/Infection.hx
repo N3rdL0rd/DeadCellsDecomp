@@ -7,7 +7,7 @@ import libs.StdUtils.ArrayStd;
 class Infection extends Process {
     public var game: pr.Game;
     public var infectionTier: Int;
-    public var rules: haxe.Constraints.IMap<Dynamic, Dynamic>;
+    public var rules: haxe.Constraints.IMap<String, pr.InfectionRule>;
     public var isLessThanTenPrctMobsLeft: Bool;
     public var gracePeriodSources: Array<en.Mob>;
     public var chargeTeleportationValue: { var isActive: Bool; var value: Float; };
@@ -83,7 +83,7 @@ class Infection extends Process {
     }
 
     public function initRuleProcess(): Void {
-        this.rules = new haxe.ds.StringMap<Dynamic>();
+        this.rules = new haxe.ds.StringMap<pr.InfectionRule>();
         var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
         var idx = 0;
         while (idx < all.length) {

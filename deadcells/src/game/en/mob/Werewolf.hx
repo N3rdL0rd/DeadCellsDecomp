@@ -38,7 +38,7 @@ class Werewolf extends en.mob.Rampager {
 
     public override function initSkills(): Void {
         super.initSkills();
-        this.teleJump.listAlikes = function(): Array<Dynamic> {
+        this.teleJump.listAlikes = function(): Array<Entity> {
         var var1: Array<Entity> = ([] : Array<Entity>);
         for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 28900) : Array<en.mob.Werewolf>)) {
             var1.push(var8);

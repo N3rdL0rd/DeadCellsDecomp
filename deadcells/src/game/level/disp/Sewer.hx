@@ -967,7 +967,7 @@ class Sewer extends BiomeDisp {
                 }
                 this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
                 var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>));
+                origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var var438: Int;
@@ -1751,7 +1751,7 @@ class Sewer extends BiomeDisp {
                 }
                 this.arPipes = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
                 var origin: { var childs: Array<DynElem>; var cx: Int; var cy: Int; };
-                origin = this.drawPipe(cx, cy, ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>));
+                origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
                 var var462: Int;
@@ -2319,7 +2319,7 @@ class Sewer extends BiomeDisp {
                 break;
             }
             var var34: Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }> = ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>);
-            var p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = this.drawPipe(cx, cy, var34);
+            var p: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = this.drawPipe(cx, cy, (cast var34 : Array<DynElem>));
             var lastChilds: Array<Dynamic> = last.childs;
             last.childs.push(p);
             last = p;
@@ -3070,7 +3070,7 @@ class Sewer extends BiomeDisp {
         }
     }
 
-    public function drawPipe(cx: Int, cy: Int, childs: Array<Dynamic>): { var childs: Array<DynElem>; var cx: Int; var cy: Int; } {
+    public function drawPipe(cx: Int, cy: Int, childs: Array<DynElem>): { var childs: Array<DynElem>; var cx: Int; var cy: Int; } {
         var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
         var lmap2: LevelMap = this.lmap;
         var var5: Int = cx + cy * lmap2.wid;

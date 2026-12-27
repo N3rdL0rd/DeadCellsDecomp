@@ -1806,7 +1806,113 @@ class Options {
     }
 
     public function ctrlBind(act: Int, padKeyA: Null<Int>, padKeyB: Null<Int>, padKeyC: Null<Int>, keyA: Null<Int>, keyB: Null<Int>, keyC: Null<Int>): Void {
-        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> __anon_8407(__ClosureCtx_5587.Ctx(act, padKeyA, padKeyB, padKeyC), __lam0, __lam1, __lam2);
+        var getConfKeys: ((Dynamic, Dynamic, { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> Void) = (__lam0: Dynamic, __lam1: Dynamic, __lam2: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; }) -> {
+            var var6: String = switch (act) {
+                case 0: "JUMP";
+                case 1: "DODGE";
+                case 2: "MAIN_WEAPON";
+                case 3: "SIDE_WEAPON";
+                case 4: "RIGHT_SKILL";
+                case 5: "LEFT_SKILL";
+                case 6: "ACTIVATE";
+                case 7: "HEAL";
+                case 8: "MENU";
+                case 9: "MAP";
+                case 10: "UP";
+                case 11: "LEFT";
+                case 12: "DOWN";
+                case 13: "RIGHT";
+                case 14: "VALIDATE";
+                case 15: "MENU_SECONDARY";
+                case 16: "CANCEL";
+                case 17: "MAP_ZOOM_IN";
+                case 18: "MAP_ZOOM_OUT";
+                case 19: "MAP_FOCUS";
+                case 20: "UI_SWAP";
+                case 21: "UI_SWAP_ALT";
+                case 22: "UI_PREV";
+                case 23: "UI_NEXT";
+                case 24: "MAP_LEFT";
+                case 25: "MAP_RIGHT";
+                case 26: "MAP_UP";
+                case 27: "MAP_DOWN";
+                case 28: "HOMUNCULUS";
+                case 29: "CAM_UP";
+                case 30: "CAM_LEFT";
+                case 31: "CAM_DOWN";
+                case 32: "CAM_RIGHT";
+                case 33: "MAP_SWITCH";
+                case 34: "UI_SWAP_BP";
+                case 35: "LONG_ACTIVATE";
+                case 36: "DIVE_ATTACK";
+                case 37: "JUMP_DOWN";
+                case 38: "LENGTH";
+                default: null;
+            };
+            var confPad: Array<Null<Int>> = cast Reflect.field(__lam0, var6.toLowerCase());
+            if (confPad != null) {
+                if (confPad[0] != null && confPad[0] != 29 && padKeyA != 29) {
+                    var val0: Int = cast(confPad[0], Int);
+                    __lam2.padKeyA = val0;
+                }
+                if (confPad[1] != null && confPad[1] != 29 && padKeyB != 29) {
+                    var val1: Int = cast(confPad[1], Int);
+                    __lam2.padKeyB = val1;
+                }
+                if (confPad[2] != null && confPad[2] != 29 && padKeyC != 29) {
+                    var val2: Int = cast(confPad[2], Int);
+                    __lam2.padKeyC = val2;
+                }
+            }
+            var var14: String = switch (act) {
+                case 0: "JUMP";
+                case 1: "DODGE";
+                case 2: "MAIN_WEAPON";
+                case 3: "SIDE_WEAPON";
+                case 4: "RIGHT_SKILL";
+                case 5: "LEFT_SKILL";
+                case 6: "ACTIVATE";
+                case 7: "HEAL";
+                case 8: "MENU";
+                case 9: "MAP";
+                case 10: "UP";
+                case 11: "LEFT";
+                case 12: "DOWN";
+                case 13: "RIGHT";
+                case 14: "VALIDATE";
+                case 15: "MENU_SECONDARY";
+                case 16: "CANCEL";
+                case 17: "MAP_ZOOM_IN";
+                case 18: "MAP_ZOOM_OUT";
+                case 19: "MAP_FOCUS";
+                case 20: "UI_SWAP";
+                case 21: "UI_SWAP_ALT";
+                case 22: "UI_PREV";
+                case 23: "UI_NEXT";
+                case 24: "MAP_LEFT";
+                case 25: "MAP_RIGHT";
+                case 26: "MAP_UP";
+                case 27: "MAP_DOWN";
+                case 28: "HOMUNCULUS";
+                case 29: "CAM_UP";
+                case 30: "CAM_LEFT";
+                case 31: "CAM_DOWN";
+                case 32: "CAM_RIGHT";
+                case 33: "MAP_SWITCH";
+                case 34: "UI_SWAP_BP";
+                case 35: "LONG_ACTIVATE";
+                case 36: "DIVE_ATTACK";
+                case 37: "JUMP_DOWN";
+                case 38: "LENGTH";
+                default: null;
+            };
+            var confKey: Array<Null<Int>> = cast Reflect.field(__lam1, var14.toLowerCase());
+            if (confKey != null) {
+                __lam2.first = confKey[0];
+                __lam2.second = confKey[1];
+                __lam2.third = confKey[2];
+            }
+        };
         var binding_normal: { @:optional var first: Null<Int>; @:optional var padKeyA: Null<Int>; @:optional var padKeyB: Null<Int>; @:optional var padKeyC: Null<Int>; @:optional var second: Null<Int>; @:optional var third: Null<Int>; } = { padKeyA: padKeyA, padKeyB: padKeyB, padKeyC: padKeyC, first: keyA, second: keyB, third: keyC };
         getConfKeys(this.gamepad_normal, this.keyboard_normal, binding_normal);
         Boot.ME.controller.bind(act, binding_normal.padKeyA, binding_normal.padKeyB, binding_normal.padKeyC, binding_normal.first, binding_normal.second, binding_normal.third, true);
