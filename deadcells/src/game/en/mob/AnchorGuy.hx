@@ -156,68 +156,29 @@ class AnchorGuy extends en.Mob {
         if (this.affects[8].length > 0 && super.getHighestAffectDurationS(8) > 0.15 || this.cd.fastCheck.exists(555745280)) {
             return true;
         }
-        var var23: Bool;
+        var var23: Bool = false;
         if (this._level != null) {
-            var var12: LevelMap;
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                var12 = this._level.map;
-            }
+            var var12: LevelMap = (this._level == null ? null : this._level.map);
             if (var12 != null) {
-                var var34: LevelMap;
-                if (this._level == null) {
-                    var34 = null;
-                } else {
-                    var34 = this._level.map;
-                }
-                var cx2: Int;
-                cx2 = this.cx;
-                var var38: Int;
-                var38 = this.cy + 1;
+                var var34: LevelMap = (this._level == null ? null : this._level.map);
+                var cx2: Int = this.cx;
+                var var38: Int = this.cy + 1;
                 var var63: LevelMap;
                 var var65: Int;
                 var var66: Int;
-                if (var34.hasColl(cx2, var38)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var15: LevelMap;
+                if (var34.hasColl(cx2, var38) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    var23 = true;
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     if (this._level == null) {
-                        var15 = null;
+                        var63 = null;
                     } else {
-                        var15 = this._level.map;
+                        var63 = this._level.map;
                     }
-                    var groundYr: Float;
-                    groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var23 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var63 = null;
-                            } else {
-                                var63 = this._level.map;
-                            }
-                            var65 = this.cx;
-                            var66 = this.cy;
-                            var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                        } else {
-                            var23 = false;
-                        }
-                    }
+                    var65 = this.cx;
+                    var66 = this.cy;
+                    var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
                 } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var63 = null;
-                        } else {
-                            var63 = this._level.map;
-                        }
-                        var65 = this.cx;
-                        var66 = this.cy;
-                        var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                    } else {
-                        var23 = false;
-                    }
+                    var23 = false;
                 }
             } else {
                 var23 = false;
@@ -1551,89 +1512,44 @@ class AnchorGuy extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.cd.fastCheck.exists(73400320)) {
-            return;
-        }
-        if (this.canRunToAnchorAmmo()) {
-            this.move.goto(this.anchorAmmo.cx, this.cy);
-            return;
-        }
-        var var23: Bool;
-        if (this._level != null) {
-            var var10: LevelMap;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var10 = this._level.map;
-            }
-            if (var10 != null) {
-                var var35: LevelMap;
-                if (this._level == null) {
-                    var35 = null;
-                } else {
-                    var35 = this._level.map;
-                }
-                var cx2: Int;
-                cx2 = this.cx;
-                var var39: Int;
-                var39 = this.cy + 1;
-                var var63: LevelMap;
-                var var65: Int;
-                var var66: Int;
-                if (var35.hasColl(cx2, var39)) {
-                    var yr2: Float;
-                    yr2 = this.yr;
-                    var var13: LevelMap;
-                    if (this._level == null) {
-                        var13 = null;
-                    } else {
-                        var13 = this._level.map;
-                    }
-                    var groundYr: Float;
-                    groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= groundYr && this.dy == 0.0) {
-                        var23 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var63 = null;
-                            } else {
-                                var63 = this._level.map;
-                            }
-                            var65 = this.cx;
-                            var66 = this.cy;
-                            var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                        } else {
-                            var23 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var63 = null;
-                        } else {
-                            var63 = this._level.map;
-                        }
-                        var65 = this.cx;
-                        var66 = this.cy;
-                        var23 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                    } else {
-                        var23 = false;
-                    }
-                }
-            } else {
-                var23 = false;
-            }
-        } else {
-            var23 = false;
-        }
-        if (var23 && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
-            super.setAttackTarget(this.anchorAmmo);
-            this.teleJump.prepare(null);
-            return;
-        }
-        super.behaviourAi();
-    }
+		if (this.cd.fastCheck.exists(73400320)) {
+			return;
+		}
+		if (this.canRunToAnchorAmmo()) {
+			this.move.goto(this.anchorAmmo.cx, this.cy);
+			return;
+		}
+		var canJump: Bool;
+		if (this._level != null) {
+			if ((this._level == null ? null : this._level.map) != null) {
+				if ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1)) {
+					if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+						canJump = true;
+					} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+						var map: LevelMap = (this._level == null ? null : this._level.map);
+						canJump = this.cx >= 0 && this.cx < map.wid && this.cy >= 0 && this.cy < map.hei && map.collisions[this.cx + this.cy * map.wid] & 512 != 0;
+					} else {
+						canJump = false;
+					}
+				} else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+					var map: LevelMap = (this._level == null ? null : this._level.map);
+					canJump = this.cx >= 0 && this.cx < map.wid && this.cy >= 0 && this.cy < map.hei && map.collisions[this.cx + this.cy * map.wid] & 512 != 0;
+				} else {
+					canJump = false;
+				}
+			} else {
+				canJump = false;
+			}
+		} else {
+			canJump = false;
+		}
+		if (canJump && this.anchorAmmo != null && this.anchorBullet == null && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+			super.setAttackTarget(this.anchorAmmo);
+			this.teleJump.prepare(null);
+			return;
+		}
+		super.behaviourAi();
+	}
 
     public function canRunToAnchorAmmo(): Bool {
         var var18: Bool;

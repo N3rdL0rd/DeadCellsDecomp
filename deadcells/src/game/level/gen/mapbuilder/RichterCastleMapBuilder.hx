@@ -19,7 +19,6 @@ class RichterCastleMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var cellValue: ColType = cast null;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
         if (rn.subTeleportTo != null) {
@@ -77,9 +76,8 @@ class RichterCastleMapBuilder extends MapBuilder {
             n = n.parent;
         }
         super.fillRoomCollisions(rn, dat, inRoomCells);
-        var m: Marker = null;
-        for (m_it in rn.template.markers) {
-            m = m_it;
+        var m: Marker;
+        for (m in rn.template.markers) {
             rd.markers.push(m);
         }
         for (lnk in rn.template.links) {
@@ -135,25 +133,18 @@ class RichterCastleMapBuilder extends MapBuilder {
                 default:
                     dir = null;
             }
-            var lnkDoorX: Int;
-            lnkDoorX = lnk.doorX;
-            var lnkDoorY: Int;
-            lnkDoorY = lnk.doorY;
-            var peerNodeId: Int;
-            peerNodeId = peerNode.id;
-            rd.links.push(new RoomLink(lnkDoorX, lnkDoorY, t, drooms[peerNode.id], dir));
+            rd.links.push(new RoomLink(lnk.doorX, lnk.doorY, t, drooms[peerNode.id], dir));
         }
-        for (m1 in rn.template.mobs) {
-            rd.mobs.push(m1);
+        for (m in rn.template.mobs) {
+            rd.mobs.push(m);
         }
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
-            var var192: Int;
-            var192 = Type.enumIndex(b.type);
-            switch (var192) {
-                case 0:
+            var cellValue: ColType;
+            switch (b.type) {
+                case level.RndBlockType.Add:
                     cellValue = ColType.Plain;
-                case 1:
+                case level.RndBlockType.Del:
                     cellValue = ColType.Empty;
             }
             for (p in b.cells) {

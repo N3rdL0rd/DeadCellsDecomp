@@ -45,15 +45,14 @@ class RotatingAxes extends en.LevelTrap {
         this.secondLastTail.tailTime = var73 - 99.0;
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         var var82: Float = this.radius / Assets.gameElements.getTile("stick").width;
-        var var11: Int;
         var var23: Int;
         if (var82 > 0.0) {
-            var11 = Std.int(var82 + 0.5);
-            var23 = (var11 < var82 ? var11 + 1 : var11);
+            var var52: Int = Std.int(var82 + 0.5);
+            var23 = (var52 < var82 ? var52 + 1 : var52);
         } else {
             if (var82 < 0.0) {
-                var11 = Std.int(var82 - 0.5);
-                var23 = (var11 < var82 ? var11 + 1 : var11);
+                var var57: Int = Std.int(var82 - 0.5);
+                var23 = (var57 < var82 ? var57 + 1 : var57);
             } else {
                 var23 = 0;
             }
@@ -63,40 +62,38 @@ class RotatingAxes extends en.LevelTrap {
             var26[var23 - 1] = cast null;
         }
         this.chains0 = var26;
-        var chains0Length: Int = this.chains0.length;
-        for (i in 0...chains0Length) {
-            var var96: Null<Int>;
-            var96 = 0;
-            var var98: Null<Float>;
-            var98 = cast 0;
-            var var100: Null<Float>;
-            var100 = 0.5;
-            if (var100 == null) {
-                var100 = 0.0;
+        for (i in 0...this.chains0.length) {
+            var var24: Null<Int> = 0;
+            var var25: Null<Float> = cast 0;
+            var var26f: Null<Float> = 0.5;
+            var __dcNs: Null<Bool> = null;
+            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            if (var26f == null) {
+                var26f = 0.0;
             }
-            if (var98 == null) {
-                var98 = 0.0;
+            if (var25 == null) {
+                var25 = 0.0;
             }
-            if (var96 == null) {
-                var96 = 0;
+            if (var24 == null) {
+                var24 = 0;
             }
             var e: HSprite;
-            e = new HSprite(Assets.gameElements, "stick", var96);
-            if (null != null) {
-                null.addChild(e);
+            e = new HSprite(Assets.gameElements, "stick", var24);
+            if (__dcNp != null) {
+                __dcNp.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
-            ePivot.centerFactorX = cast(var98, Float);
-            ePivot.centerFactorY = cast(var100, Float);
+            ePivot.centerFactorX = cast(var25, Float);
+            ePivot.centerFactorY = cast(var26f, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (__dcNs != null) {
+                e.smooth = __dcNs;
             }
             var var116: Float;
             var116 = this.radius / this.chains0.length;
-            var var48: h2d.col.IPoint;
+            var var41: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
                 var eFrameData: FrameData;
                 eFrameData = e.frameData;
@@ -110,14 +107,14 @@ class RotatingAxes extends en.LevelTrap {
                 realWid2 = eFrameData.realWid;
                 var realHei2: Float;
                 realHei2 = eFrameData.realHei;
-                var48 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                    var48.x = -Std.int(e.pivot.coordX + realX2);
-                    var48.y = -Std.int(e.pivot.coordY + realY2);
+                var41 = new h2d.col.IPoint();
+                if (e.pivot.isUsingCoord()) {
+                    var41.x = -Std.int(e.pivot.coordX + realX2);
+                    var41.y = -Std.int(e.pivot.coordY + realY2);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                        var48.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
-                        var48.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
+                    if (e.pivot.isUsingFactor()) {
+                        var41.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
+                        var41.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                     }
                 }
             } else {
@@ -125,43 +122,37 @@ class RotatingAxes extends en.LevelTrap {
                 rawTileWidth = e.rawTile.width;
                 var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
-                var48 = new h2d.col.IPoint();
-                if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                    var48.x = -Std.int(e.pivot.coordX);
-                    var48.y = -Std.int(e.pivot.coordY);
+                var41 = new h2d.col.IPoint();
+                if (e.pivot.isUsingCoord()) {
+                    var41.x = -Std.int(e.pivot.coordX);
+                    var41.y = -Std.int(e.pivot.coordY);
                 } else {
-                    if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                        var48.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
-                        var48.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
+                    if (e.pivot.isUsingFactor()) {
+                        var41.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
+                        var41.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                     }
                 }
             }
-            var eRawTile: h2d.Tile;
-            eRawTile = e.rawTile;
-            e.rawTile.dx = var48.x;
-            var eRawTile2: h2d.Tile;
-            eRawTile2 = e.rawTile;
-            e.rawTile.dy = var48.y;
-            var eRawTile3: h2d.Tile;
-            eRawTile3 = e.rawTile;
-            var var193: Float;
-            var193 = var116 / e.rawTile.width;
+            e.rawTile.dx = var41.x;
+            e.rawTile.dy = var41.y;
+            var var163: Float;
+            var163 = var116 / e.rawTile.width;
             e.posChanged = true;
-            e.scaleX = var193;
+            e.scaleX = var163;
             e.posChanged = true;
-            e.scaleY = var193;
+            e.scaleY = var163;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains0[i] = e;
         }
         var var209: Float = this.radius / Assets.gameElements.getTile("stick").width;
         var var215: Int;
         if (var209 > 0.0) {
-            var11 = Std.int(var209 + 0.5);
-            var215 = (var11 < var209 ? var11 + 1 : var11);
+            var var62: Int = Std.int(var209 + 0.5);
+            var215 = (var62 < var209 ? var62 + 1 : var62);
         } else {
             if (var209 < 0.0) {
-                var11 = Std.int(var209 - 0.5);
-                var215 = (var11 < var209 ? var11 + 1 : var11);
+                var var67: Int = Std.int(var209 - 0.5);
+                var215 = (var67 < var209 ? var67 + 1 : var67);
             } else {
                 var215 = 0;
             }
@@ -171,14 +162,12 @@ class RotatingAxes extends en.LevelTrap {
             var223[var215 - 1] = cast null;
         }
         this.chains1 = var223;
-        var chains1Length: Int = this.chains1.length;
-        for (i in 0...chains1Length) {
-            var var227: Null<Int>;
-            var227 = 0;
-            var var229: Null<Float>;
-            var229 = cast 0;
-            var var231: Null<Float>;
-            var231 = 0.5;
+        for (i in 0...this.chains1.length) {
+            var var227: Null<Int> = 0;
+            var var229: Null<Float> = cast 0;
+            var var231: Null<Float> = 0.5;
+            var __dcNs2: Null<Bool> = null;
+            var __dcNp2: Null<h2d.Object<Dynamic>> = null;
             if (var231 == null) {
                 var231 = 0.0;
             }
@@ -190,8 +179,8 @@ class RotatingAxes extends en.LevelTrap {
             }
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "stick", var227);
-            if (null != null) {
-                null.addChild(e1);
+            if (__dcNp2 != null) {
+                __dcNp2.addChild(e1);
             }
             var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
@@ -199,8 +188,8 @@ class RotatingAxes extends en.LevelTrap {
             e1Pivot.centerFactorY = cast(var231, Float);
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
-            if (null != null) {
-                e1.smooth = null;
+            if (__dcNs2 != null) {
+                e1.smooth = __dcNs2;
             }
             var var252: Float;
             var252 = this.radius / this.chains1.length;
@@ -219,11 +208,11 @@ class RotatingAxes extends en.LevelTrap {
                 var realHei3: Float;
                 realHei3 = e1FrameData.realHei;
                 var271 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                if (e1.pivot.isUsingCoord()) {
                     var271.x = -Std.int(e1.pivot.coordX + realX3);
                     var271.y = -Std.int(e1.pivot.coordY + realY3);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    if (e1.pivot.isUsingFactor()) {
                         var271.x = -Std.int(realWid3 * e1.pivot.centerFactorX + realX3);
                         var271.y = -Std.int(realHei3 * e1.pivot.centerFactorY + realY3);
                     }
@@ -234,24 +223,18 @@ class RotatingAxes extends en.LevelTrap {
                 var rawTileHeight2: Float;
                 rawTileHeight2 = e1.rawTile.height;
                 var271 = new h2d.col.IPoint();
-                if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
+                if (e1.pivot.isUsingCoord()) {
                     var271.x = -Std.int(e1.pivot.coordX);
                     var271.y = -Std.int(e1.pivot.coordY);
                 } else {
-                    if (!e1.pivot.isUndefined && e1.pivot.usingFactor) {
+                    if (e1.pivot.isUsingFactor()) {
                         var271.x = -Std.int(rawTileWidth2 * e1.pivot.centerFactorX);
                         var271.y = -Std.int(rawTileHeight2 * e1.pivot.centerFactorY);
                     }
                 }
             }
-            var e1RawTile: h2d.Tile;
-            e1RawTile = e1.rawTile;
             e1.rawTile.dx = var271.x;
-            var e1RawTile2: h2d.Tile;
-            e1RawTile2 = e1.rawTile;
             e1.rawTile.dy = var271.y;
-            var e1RawTile3: h2d.Tile;
-            e1RawTile3 = e1.rawTile;
             var var340: Float;
             var340 = var252 / e1.rawTile.width;
             e1.posChanged = true;
@@ -264,6 +247,8 @@ class RotatingAxes extends en.LevelTrap {
         var var349: Null<Int> = 0;
         var var351: Null<Float> = 0.5;
         var var353: Null<Float> = 0.5;
+        var __dcNs3: Null<Bool> = null;
+        var __dcNp3: Null<h2d.Object<Dynamic>> = null;
         if (var353 == null) {
             var353 = 0.0;
         }
@@ -274,16 +259,16 @@ class RotatingAxes extends en.LevelTrap {
             var349 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.gameElements, "axeBall", var349);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (__dcNp3 != null) {
+            __dcNp3.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var351, Float);
         pivot2.centerFactorY = cast(var353, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (__dcNs3 != null) {
+            hSprite.smooth = __dcNs3;
         }
         this.axe0 = hSprite;
         this._level.scroller.addChildAt(this.axe0, this.curLayer);
@@ -300,11 +285,11 @@ class RotatingAxes extends en.LevelTrap {
             var realWid4: Float = frameData2.realWid;
             var realHei4: Float = frameData2.realHei;
             var391 = new h2d.col.IPoint();
-            if (!axe02.pivot.isUndefined && !axe02.pivot.usingFactor) {
+            if (axe02.pivot.isUsingCoord()) {
                 var391.x = -Std.int(axe02.pivot.coordX + realX4);
                 var391.y = -Std.int(axe02.pivot.coordY + realY4);
             } else {
-                if (!axe02.pivot.isUndefined && axe02.pivot.usingFactor) {
+                if (axe02.pivot.isUsingFactor()) {
                     var391.x = -Std.int(realWid4 * axe02.pivot.centerFactorX + realX4);
                     var391.y = -Std.int(realHei4 * axe02.pivot.centerFactorY + realY4);
                 }
@@ -313,11 +298,11 @@ class RotatingAxes extends en.LevelTrap {
             var rawTileWidth3: Float = axe02.rawTile.width;
             var rawTileHeight3: Float = axe02.rawTile.height;
             var391 = new h2d.col.IPoint();
-            if (!axe02.pivot.isUndefined && !axe02.pivot.usingFactor) {
+            if (axe02.pivot.isUsingCoord()) {
                 var391.x = -Std.int(axe02.pivot.coordX);
                 var391.y = -Std.int(axe02.pivot.coordY);
             } else {
-                if (!axe02.pivot.isUndefined && axe02.pivot.usingFactor) {
+                if (axe02.pivot.isUsingFactor()) {
                     var391.x = -Std.int(rawTileWidth3 * axe02.pivot.centerFactorX);
                     var391.y = -Std.int(rawTileHeight3 * axe02.pivot.centerFactorY);
                 }
@@ -333,6 +318,8 @@ class RotatingAxes extends en.LevelTrap {
         var var445: Null<Int> = 0;
         var var447: Null<Float> = 0.5;
         var var61: Null<Float> = 0.5;
+        var __dcNs4: Null<Bool> = null;
+        var __dcNp4: Null<h2d.Object<Dynamic>> = null;
         if (var61 == null) {
             var61 = 0.0;
         }
@@ -343,16 +330,16 @@ class RotatingAxes extends en.LevelTrap {
             var445 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "axeBall", var445);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (__dcNp4 != null) {
+            __dcNp4.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var447, Float);
         pivot3.centerFactorY = cast(var61, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (__dcNs4 != null) {
+            hSprite2.smooth = __dcNs4;
         }
         this.axe1 = hSprite2;
         this._level.scroller.addChildAt(this.axe1, this.curLayer);
@@ -369,11 +356,11 @@ class RotatingAxes extends en.LevelTrap {
             var realWid5: Float = frameData3.realWid;
             var realHei5: Float = frameData3.realHei;
             var490 = new h2d.col.IPoint();
-            if (!axe12.pivot.isUndefined && !axe12.pivot.usingFactor) {
+            if (axe12.pivot.isUsingCoord()) {
                 var490.x = -Std.int(axe12.pivot.coordX + realX5);
                 var490.y = -Std.int(axe12.pivot.coordY + realY5);
             } else {
-                if (!axe12.pivot.isUndefined && axe12.pivot.usingFactor) {
+                if (axe12.pivot.isUsingFactor()) {
                     var490.x = -Std.int(realWid5 * axe12.pivot.centerFactorX + realX5);
                     var490.y = -Std.int(realHei5 * axe12.pivot.centerFactorY + realY5);
                 }
@@ -382,11 +369,11 @@ class RotatingAxes extends en.LevelTrap {
             var rawTileWidth4: Float = axe12.rawTile.width;
             var rawTileHeight4: Float = axe12.rawTile.height;
             var490 = new h2d.col.IPoint();
-            if (!axe12.pivot.isUndefined && !axe12.pivot.usingFactor) {
+            if (axe12.pivot.isUsingCoord()) {
                 var490.x = -Std.int(axe12.pivot.coordX);
                 var490.y = -Std.int(axe12.pivot.coordY);
             } else {
-                if (!axe12.pivot.isUndefined && axe12.pivot.usingFactor) {
+                if (axe12.pivot.isUsingFactor()) {
                     var490.x = -Std.int(rawTileWidth4 * axe12.pivot.centerFactorX);
                     var490.y = -Std.int(rawTileHeight4 * axe12.pivot.centerFactorY);
                 }

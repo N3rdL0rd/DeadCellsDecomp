@@ -721,7 +721,8 @@ class Cavern extends BiomeDisp {
     public function addMushroom(px: Int, py: Int, inverted: Bool = false): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("glowingMushroom") || (levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length <= 0) {
+        var var10: Int = 0;
+        if (var10 < 0 || !levelSlib.groups.exists("glowingMushroom") || (levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "glowingMushroom";
         }
         var f: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("glowingMushroom") : LibGroup).frames.length);

@@ -136,7 +136,7 @@ class ComboCount extends h2d.Flow {
     public function setValue(v: Int, mult: Float): Int {
         super.set_visible(true);
         this.value = v;
-        if (this.maxCombo < this.value) {
+        if (this.value > this.maxCombo) {
             this.setText(this.maxCombo + "+");
         } else {
             this.setText(this.value + "");
@@ -147,35 +147,15 @@ class ComboCount extends h2d.Flow {
             return 0;
         }
         this.alpha = 0.0;
-        if ((this.value : Int) % 10 == 0) {
+        if (this.value % 10 == 0) {
             this.playFx("fxCombo");
         }
         var var53: Float = this.sizePopLerp + this.sizePop;
         var var57: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.baseSize;
-        var var58: Float;
-        if (var53 < 0.0) {
-            var58 = 0.0;
-        } else {
-            if (var57 < var53) {
-                var58 = var57;
-            } else {
-                var58 = var53;
-            }
-        }
-        this.sizePopLerp = var58;
+        this.sizePopLerp = var53 < 0.0 ? 0.0 : (var57 < var53 ? var57 : var53);
         var var62: Float = this.multSizePopLerp + this.sizePop / 2.0;
         var var67: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.multTextBaseSize;
-        var var68: Float;
-        if (var62 < 0.0) {
-            var68 = 0.0;
-        } else {
-            if (var67 < var62) {
-                var68 = var67;
-            } else {
-                var68 = var62;
-            }
-        }
-        this.multSizePopLerp = var68;
+        this.multSizePopLerp = var62 < 0.0 ? 0.0 : (var67 < var62 ? var67 : var62);
         var var72: Float = this.value / this.colorlerpSpeed;
         var lerpPos: Float = (var72 < 0.0 ? 0.0 : (var72 > 1.0 ? 1.0 : var72));
         this.text.set_textColor(this.startColor);
@@ -192,45 +172,27 @@ class ComboCount extends h2d.Flow {
             this.text.set_textColor(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0))) << 16 | Std.int((var24 > 0.0 ? var24 + 0.5 : (var24 < 0.0 ? var24 - 0.5 : 0.0))) << 8 | Std.int((var26 > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0))));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
-                var endColorS13: Int;
-                endColorS13 = this.endColorS1;
-                var endColorS22: Int;
-                endColorS22 = this.endColorS2;
-                var var136: Float;
-                var136 = (lerpPos - 0.33) * 3.0;
-                var var139: Float;
-                var139 = (endColorS13 >>> 16);
-                var var145: Float;
-                var145 = var139 + (((endColorS22 >>> 16)) - var139) * var136;
-                var var150: Float;
-                var150 = (endColorS13 >>> 8 & 255);
-                var var158: Float;
-                var158 = var150 + (((endColorS22 >>> 8 & 255)) - var150) * var136;
-                var var161: Float;
-                var161 = (endColorS13 & 255 : UInt);
-                var var167: Float;
-                var167 = var161 + (((endColorS22 & 255 : UInt)) - var161) * var136;
+                var endColorS13: Int = this.endColorS1;
+                var endColorS22: Int = this.endColorS2;
+                var var136: Float = (lerpPos - 0.33) * 3.0;
+                var var139: Float = ((endColorS13 >>> 16 : UInt));
+                var var145: Float = var139 + ((((endColorS22 >>> 16 : UInt))) - var139) * var136;
+                var var150: Float = ((endColorS13 >>> 8 & 255 : UInt));
+                var var158: Float = var150 + ((((endColorS22 >>> 8 & 255 : UInt))) - var150) * var136;
+                var var161: Float = (endColorS13 & 255 : UInt);
+                var var167: Float = var161 + (((endColorS22 & 255 : UInt)) - var161) * var136;
                 this.text.set_textColor(Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) << 16 | Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))));
             } else {
                 if (lerpPos > 0.66) {
-                    var endColorS23: Int;
-                    endColorS23 = this.endColorS2;
-                    var endColorS32: Int;
-                    endColorS32 = this.endColorS3;
-                    var var200: Float;
-                    var200 = (lerpPos - 0.66) * 3.0;
-                    var var203: Float;
-                    var203 = (endColorS23 >>> 16);
-                    var var209: Float;
-                    var209 = var203 + (((endColorS32 >>> 16)) - var203) * var200;
-                    var var214: Float;
-                    var214 = (endColorS23 >>> 8 & 255);
-                    var var222: Float;
-                    var222 = var214 + (((endColorS32 >>> 8 & 255)) - var214) * var200;
-                    var var225: Float;
-                    var225 = (endColorS23 & 255 : UInt);
-                    var var231: Float;
-                    var231 = var225 + (((endColorS32 & 255 : UInt)) - var225) * var200;
+                    var endColorS23: Int = this.endColorS2;
+                    var endColorS32: Int = this.endColorS3;
+                    var var200: Float = (lerpPos - 0.66) * 3.0;
+                    var var203: Float = ((endColorS23 >>> 16 : UInt));
+                    var var209: Float = var203 + ((((endColorS32 >>> 16 : UInt))) - var203) * var200;
+                    var var214: Float = ((endColorS23 >>> 8 & 255 : UInt));
+                    var var222: Float = var214 + ((((endColorS32 >>> 8 & 255 : UInt))) - var214) * var200;
+                    var var225: Float = (endColorS23 & 255 : UInt);
+                    var var231: Float = var225 + (((endColorS32 & 255 : UInt)) - var225) * var200;
                     this.text.set_textColor(Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) << 16 | Std.int((var222 > 0.0 ? var222 + 0.5 : (var222 < 0.0 ? var222 - 0.5 : 0.0))) << 8 | Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))));
                 }
             }

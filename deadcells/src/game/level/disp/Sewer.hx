@@ -33,16 +33,9 @@ class Sewer extends BiomeDisp {
         this.old = old;
         this.arTunnel = ([] : Array<{ var end: Int; var start: Int; var wid: Int; var y: Int; }>);
         this.cacheArTunnel = [];
-        var lmapWid: Int = this.lmap.wid;
-        for (x in 0...lmapWid) {
-            var lmapHei: Int;
-            lmapHei = this.lmap.hei;
-            for (y in 0...lmapHei) {
-                var cacheArTunnel2: Array<Bool>;
-                cacheArTunnel2 = this.cacheArTunnel;
-                var var17: Int;
-                var17 = x + y * this.lmap.wid;
-                cacheArTunnel2[var17] = false;
+        for (x in 0...this.lmap.wid) {
+            for (y in 0...this.lmap.hei) {
+                this.cacheArTunnel[x + y * this.lmap.wid] = false;
             }
         }
         if (old) {
@@ -56,7 +49,7 @@ class Sewer extends BiomeDisp {
         }
         if (old) {
             var var51: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var51[0] = cast { inner: 13466880, outer: 5515264, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+            var51[0] = cast { inner: 13466880, outer: (5515264 : Null<Int>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var51);
             this.groupMainProps.addShader(new GlowKey(colorsData));
         }
@@ -212,9 +205,7 @@ class Sewer extends BiomeDisp {
     public function createAlcoveHole(r: Room, dp: DecoPlatform, wid: Int, hei: Int, cx: Int, cy: Int, rgrid: Array<Bool>): Void {
         for (i in 0...wid) {
             for (j in 0...hei) {
-                var var51: Int;
-                var51 = cx + i + (cy - j) * r.wid;
-                rgrid[var51] = true;
+                rgrid[cx + i + (cy - j) * r.wid] = true;
             }
         }
         var lmap2: LevelMap = this.lmap;
@@ -229,7 +220,9 @@ class Sewer extends BiomeDisp {
                 decoGrid2 = lmap2.decoGrid;
                 var var68: Int;
                 var68 = 1 << Type.enumIndex(var22);
-                decoGrid2[var65] = decoGrid2[var65] | var68;
+                var varrmw: Int;
+                varrmw = decoGrid2[var65];
+                decoGrid2[var65] = varrmw | var68;
             }
         }
         if (dp.wid == 6) {

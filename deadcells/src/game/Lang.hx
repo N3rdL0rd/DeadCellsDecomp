@@ -1026,33 +1026,11 @@ class Lang {
     }
 
     public static function getBestCharset(str: String): String {
-        var font: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
-        var font122: hxd.res.BitmapFont;
-        var c: Null<Int>;
-        var length2: Int;
-        var var1: Array<h2d.Font> = ([] : Array<h2d.Font>);
-        for (var11 in Lang.CHARS) {
-            font = Assets.getFont(var11, "classic");
-            font122 = font.font12;
-            var1.push(font.font12.toFont());
-        }
-        var fonts: Array<h2d.Font> = var1;
-        var var17: Array<Int> = ([] : Array<Int>);
-        var var34: Int = 0;
-        var var10: Array<String> = cast Lang.CHARS;
-        while (var34 < var10.length) {
-            if (!((var34 : UInt) >= (var10.length : UInt))) {
-                var10[var34];
-            }
-            var34++;
-            var17.push(0);
-        }
-        var matchCounts: Array<Int> = var17;
-        var strLength: Int = str.length;
-        for (si in 0...strLength) {
-            c = str.charCodeAt(si);
-            length2 = Lang.CHARS.length;
-            for (i in 0...length2) {
+        var fonts: Array<h2d.Font> = [for (chars in Lang.CHARS) Assets.getFont(chars, "classic").font12.toFont()];
+        var matchCounts: Array<Int> = [for (i in Lang.CHARS) 0];
+        for (si in 0...str.length) {
+            var c: Null<Int> = str.charCodeAt(si);
+            for (i in 0...Lang.CHARS.length) {
                 if (fonts[i].hasChar(cast(c, Int))) {
                     matchCounts[i]++;
                 }
@@ -1060,14 +1038,13 @@ class Lang {
         }
         var bestMatch: Int = 0;
         var bestMatchIndex: Int = 0;
-        var length3: Int = Lang.CHARS.length;
-        for (i1 in 0...length3) {
-            if (matchCounts[i1] == str.length) {
-                return Lang.CHARS[i1];
+        for (i in 0...Lang.CHARS.length) {
+            if (matchCounts[i] == str.length) {
+                return Lang.CHARS[i];
             }
-            if (bestMatch < matchCounts[i1]) {
-                bestMatch = matchCounts[i1];
-                bestMatchIndex = i1;
+            if (bestMatch < matchCounts[i]) {
+                bestMatch = matchCounts[i];
+                bestMatchIndex = i;
             }
         }
         return Lang.CHARS[bestMatchIndex];

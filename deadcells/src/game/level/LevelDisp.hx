@@ -1767,10 +1767,9 @@ class LevelDisp extends Process {
     public function hfill(group: StaticGeometryGroup, deck: RandDeck, cx: Int, cy: Int, cwid: Int, density: Float = 1.0): Void {
         var targetWid: Int = cwid * 24;
         var curWid: Int = 0;
-        var t: h2d.Tile;
         var tiles: Array<{ var t: h2d.Tile; var w: Int; }> = ([] : Array<{ var t: h2d.Tile; var w: Int; }>);
         while (true) {
-            t = deck.peek();
+            var t: h2d.Tile = deck.peek();
             if (targetWid < curWid + t.width) {
                 break;
             }
@@ -1778,8 +1777,7 @@ class LevelDisp extends Process {
             var rng2: Rand = this.rng;
             var var35: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var35;
-            var var19: h2d.Tile = (density >= ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 ? deck.pop() : null);
-            tiles.push({ t: var19, w: t.width });
+            tiles.push({ t: (density >= ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 ? deck.pop() : null), w: t.width });
             var lt: { var t: h2d.Tile; var w: Int; };
             lt = tiles[tiles.length - 1];
             if (lt.t != null && lt.t != t) {
@@ -1789,11 +1787,11 @@ class LevelDisp extends Process {
         var offset: Int = Std.int((targetWid - curWid) * 0.5);
         var tx: Int = cx * 24 + offset;
         var ty: Int = (cy + 1) * 24;
-        for (t1 in tiles) {
-            if (t1.t != null) {
-                group.add(tx, ty, t1.t);
+        for (t in tiles) {
+            if (t.t != null) {
+                group.add(tx, ty, t.t);
             }
-            tx += t1.w;
+            tx += t.w;
         }
     }
 

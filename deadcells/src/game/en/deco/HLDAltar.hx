@@ -96,31 +96,10 @@ class HLDAltar extends en.Deco {
         this.onTime = onTime;
         this.volume = cast(volume, Float);
         var cd2: tool.Cooldown = this.cd;
-        var var31: Float = Math.ffloor(1.0 * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 847249408 #else 845152256 #end);
-        if (get2 == null || !(var31 < get2.frames) || !false) {
-            if (var31 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var31;
-                } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var31);
-                    cd2.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
+        cd2._setF(#if deadcells_windows 847249408 #else 845152256 #end, 1.0, false);
         this.playSound = true;
         if (snd != null) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var var9: Null<Float> = (volume == null ? 1.0 : this.volume);
-            var loop: Event = lAudio2.playEventOn(snd, this, var9, 1.0, null);
+            var loop: Event = this._level.lAudio.playEventOn(snd, this, volume == null ? 1.0 : this.volume, 1.0, null);
             loop.holdWhile(() -> this.playSound, true, fadeTime, null);
         }
     }

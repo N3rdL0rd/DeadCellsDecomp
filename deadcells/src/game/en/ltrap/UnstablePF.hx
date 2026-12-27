@@ -123,36 +123,15 @@ class UnstablePF extends en.LevelTrap {
     }
 
     public function closeGfx(): Void {
-        var var2: Int = Type.enumIndex(this.mode);
-        
-        var var18: ((Float) -> Void);
-        
-        var var51: ((Float) -> Void);
-        switch (var2) {
+        switch (Type.enumIndex(this.mode)) {
             case 0:
                 this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
-        var pivot2: SpritePivot;
-        var var49: LibGroup;
-        var var51: LibGroup;
-        var var54: FrameData;
-        var arg0Spr: HSprite = this.spr;
-        var arg0TIdle: String = this.tIdle;
-                arg0Spr.set(null, arg0TIdle, 0);
-    });
+                    this.spr.set(null, this.tIdle);
+                });
             case 1:
                 this.sprOffsetY = (8 + Std.random(17)) * (Std.random(2) * 2 - 1);
-                var tw2: Tweenie = this.tw;
-                
-                
-                
-
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
-                var tw3: Tweenie = this.tw;
-                
-                
-                
-
-                _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
+                var _tween: Tween = this.tw.create_(function(): Dynamic { return this.sprOffsetY; }, function(_setV: Dynamic): Void { this.sprOffsetY = cast(_setV, Float); }, null, 0.0, TType.TElasticEnd, 300.0);
+                _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
                 this.visible = true;
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();

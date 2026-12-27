@@ -1160,144 +1160,83 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function get_pf(): Platform {
-        if (this.initDone && !this.destroyed && this.cd != null && this._level != null) {
-            var var5: LevelMap = (this._level == null ? null : this._level.map);
-            if (var5 != null) {
-                var var90: Bool;
-                if (this.cd.fastCheck.exists(37748736)) {
-                    var var23: Bool;
-                    if (this._level != null) {
-                        var var42: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var42 != null) {
-                            var var45: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx2: Int;
-                            cx2 = this.cx;
-                            var var48: Int;
-                            var48 = this.cy + 1;
-                            var var71: LevelMap;
-                            var var73: Int;
-                            var var74: Int;
-                            if (var45.hasColl(cx2, var48)) {
-                                var yr2: Float;
-                                yr2 = this.yr;
-                                var var13: LevelMap = (this._level == null ? null : this._level.map);
-                                var groundYr: Float;
-                                groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr2 >= groundYr && this.dy == 0.0) {
-                                    var23 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var71 = null;
-                                        } else {
-                                            var71 = this._level.map;
-                                        }
-                                        var73 = this.cx;
-                                        var74 = this.cy;
-                                        var23 = var73 >= 0 && var73 < var71.wid && var74 >= 0 && var74 < var71.hei && var71.collisions[var73 + var74 * var71.wid] & 512 != 0;
-                                    } else {
-                                        var23 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var71 = null;
-                                    } else {
-                                        var71 = this._level.map;
-                                    }
-                                    var73 = this.cx;
-                                    var74 = this.cy;
-                                    var23 = var73 >= 0 && var73 < var71.wid && var74 >= 0 && var74 < var71.hei && var71.collisions[var73 + var74 * var71.wid] & 512 != 0;
-                                } else {
-                                    var23 = false;
-                                }
-                            }
+    if (this.initDone && !this.destroyed && this.cd != null && this._level != null) {
+        var var5: LevelMap = (this._level == null ? null : this._level.map);
+        if (var5 == null) {
+            return null;
+        }
+        var var90: Bool;
+        if (this.cd.fastCheck.exists(37748736)) {
+            var var23: Bool;
+            if (this._level != null) {
+                var var42: LevelMap = (this._level == null ? null : this._level.map);
+                if (var42 != null) {
+                    var var45: LevelMap = (this._level == null ? null : this._level.map);
+                    if (var45.hasColl(this.cx, this.cy + 1)) {
+                        if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                            var23 = true;
+                        } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                            var var71: LevelMap = (this._level == null ? null : this._level.map);
+                            var23 = this.cx >= 0 && this.cx < var71.wid && this.cy >= 0 && this.cy < var71.hei && var71.collisions[this.cx + this.cy * var71.wid] & 512 != 0;
                         } else {
                             var23 = false;
                         }
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var135: LevelMap = (this._level == null ? null : this._level.map);
+                        var23 = this.cx >= 0 && this.cx < var135.wid && this.cy >= 0 && this.cy < var135.hei && var135.collisions[this.cx + this.cy * var135.wid] & 512 != 0;
                     } else {
                         var23 = false;
                     }
-                    var90 = var23 || this.distToGroundCase() <= 2.0;
                 } else {
-                    var90 = false;
+                    var23 = false;
                 }
-                if (var90) {
-                    return this._pfCache;
-                }
-                var var155: Bool;
-                if (this._level != null) {
-                    var var95: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var95 != null) {
-                        var var98: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var var103: Int;
-                        var103 = this.cy + 1;
-                        var var135: LevelMap;
-                        var var137: Int;
-                        var var138: Int;
-                        if (var98.hasColl(cx3, var103)) {
-                            var yr3: Float;
-                            yr3 = this.yr;
-                            var var123: LevelMap = (this._level == null ? null : this._level.map);
-                            var groundYr2: Float;
-                            groundYr2 = var123.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr3 >= groundYr2 && this.dy == 0.0) {
-                                var155 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var135 = null;
-                                    } else {
-                                        var135 = this._level.map;
-                                    }
-                                    var137 = this.cx;
-                                    var138 = this.cy;
-                                    var155 = var137 >= 0 && var137 < var135.wid && var138 >= 0 && var138 < var135.hei && var135.collisions[var137 + var138 * var135.wid] & 512 != 0;
-                                } else {
-                                    var155 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var135 = null;
-                                } else {
-                                    var135 = this._level.map;
-                                }
-                                var137 = this.cx;
-                                var138 = this.cy;
-                                var155 = var137 >= 0 && var137 < var135.wid && var138 >= 0 && var138 < var135.hei && var135.collisions[var137 + var138 * var135.wid] & 512 != 0;
-                            } else {
-                                var155 = false;
-                            }
-                        }
+            } else {
+                var23 = false;
+            }
+            var90 = var23 || this.distToGroundCase() <= 2.0;
+        } else {
+            var90 = false;
+        }
+        if (var90) {
+            return this._pfCache;
+        }
+        var var155: Bool;
+        if (this._level != null) {
+            var var95: LevelMap = (this._level == null ? null : this._level.map);
+            if (var95 != null) {
+                var var98: LevelMap = (this._level == null ? null : this._level.map);
+                if (var98.hasColl(this.cx, this.cy + 1)) {
+                    if (this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                        var155 = true;
+                    } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                        var var136: LevelMap = (this._level == null ? null : this._level.map);
+                        var155 = this.cx >= 0 && this.cx < var136.wid && this.cy >= 0 && this.cy < var136.hei && var136.collisions[this.cx + this.cy * var136.wid] & 512 != 0;
                     } else {
                         var155 = false;
                     }
+                } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
+                    var var137: LevelMap = (this._level == null ? null : this._level.map);
+                    var155 = this.cx >= 0 && this.cx < var137.wid && this.cy >= 0 && this.cy < var137.hei && var137.collisions[this.cx + this.cy * var137.wid] & 512 != 0;
                 } else {
                     var155 = false;
                 }
-                if (!var155 && !(2.0 >= this.distToGroundCase())) {
-                    return null;
-                }
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
-                var var165: Float;
-                cd2._setF(37748736, 0.5 * this.cd.baseFps, false);
-                var var182: LevelMap = (this._level == null ? null : this._level.map);
-                var cx4: Int;
-                cx4 = this.cx;
-                var groundY: Int;
-                groundY = var182.getGroundY(cx4, this.cy);
-                this._pfCache = var182.platformGrid[cx4 + groundY * var182.wid];
-                return this._pfCache;
+            } else {
+                var155 = false;
             }
+        } else {
+            var155 = false;
         }
-        return null;
+        if (var155 || this.distToGroundCase() <= 2.0) {
+            this.cd._setF(37748736, 0.5 * this.cd.baseFps, false);
+            var var182: LevelMap = (this._level == null ? null : this._level.map);
+            var cx4: Int = this.cx;
+            var groundY: Int = var182.getGroundY(cx4, this.cy);
+            this._pfCache = var182.platformGrid[cx4 + groundY * var182.wid];
+            return this._pfCache;
+        }
     }
+    return null;
+}
 
     public function updateDiminishingReturns(tmod: Float): Void {
         var var2: Int = 0;
@@ -1774,36 +1713,32 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function isPositionEmptyWithoutOneWay(x: Int, y: Int): Bool {
-        var var6: LevelMap;
         if (!this.isPositionEmpty(x, y)) {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
-        } else {
-            return true;
-        }
-        var var19: Int;
-        if (x >= 0 && x < var6.wid && y >= 0 && y < var6.hei) {
-            var19 = var6.collisions[x + y * var6.wid];
-        } else {
-            return false;
-        }
-        var var42: Bool;
-        if (var19 & 8 != 0) {
-            var42 = var6.hasColl(x, y + 1);
-        } else {
-            return false;
-        }
-        if (var42) {
-            var var53: Int;
-            if (x >= 0 && x < var6.wid && y - 1 >= 0 && y - 1 < var6.hei) {
-                var53 = var6.collisions[x + (y - 1) * var6.wid];
+            if (x >= 0 && x < var6.wid && y >= 0 && y < var6.hei) {
+                var var19: Int = var6.collisions[x + y * var6.wid];
+                if (var19 & 8 != 0) {
+                    if (var6.hasColl(x, y + 1)) {
+                        var var54: Int = y - 1;
+                        if (x >= 0 && x < var6.wid && var54 >= 0 && var54 < var6.hei) {
+                            return var6.collisions[x + var54 * var6.wid] & 512 != 0;
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
             } else {
                 return false;
             }
-            return var53 & 512 != 0;
         }
         return true;
     }
@@ -2896,40 +2831,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var prevLife: Int = this.life;
         if (this.affects[27].length <= 0) {
-            var inflictedDmg: Int;
             if (this.affects[26].length > 0) {
                 this.life--;
                 a.inflictedDmg = 1;
             } else {
-                inflictedDmg = 0;
-                var dmgToInflict: Int;
-                dmgToInflict = a.finalDmg;
-                while (true) {
-                    if (this.affects[125].length > 0 || dmgToInflict > 0) {
-                        break;
-                    }
-                    var shortestAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                    shortestAffect = this.getShortestAffect(125, null);
-                    var shortestAffectVal: Float;
-                    shortestAffectVal = shortestAffect.val;
-                    var var56: Float;
-                    var56 = (shortestAffectVal < 0.0 ? 0.0 : shortestAffectVal);
-                    var var20: Float;
-                    var20 = dmgToInflict;
-                    var var19: Float = (var56 < var20 ? var56 : dmgToInflict);
+                var inflictedDmg: Int = 0;
+                var dmgToInflict: Int = a.finalDmg;
+                while (this.affects[125].length > 0 && dmgToInflict > 0) {
+                    var shortestAffect: Affect = this.getShortestAffect(125, null);
+                    var shortestAffectVal: Float = shortestAffect.val;
+                    var var56: Float = (shortestAffectVal < 0.0 ? 0.0 : shortestAffectVal);
+                    var var19: Float = (var56 < dmgToInflict ? var56 : dmgToInflict);
                     var tankedDmg: Int;
                     if (var19 > 0.0) {
-                        var var59: Int;
-                        var59 = Std.int(var19 + 0.5);
+                        var var59: Int = Std.int(var19 + 0.5);
                         tankedDmg = (var59 < var19 ? var59 + 1 : var59);
+                    } else if (var19 < 0.0) {
+                        var var64: Int = Std.int(var19 - 0.5);
+                        tankedDmg = (var64 < var19 ? var64 + 1 : var64);
                     } else {
-                        if (var19 < 0.0) {
-                            var var64: Int;
-                            var64 = Std.int(var19 - 0.5);
-                            tankedDmg = (var64 < var19 ? var64 + 1 : var64);
-                        } else {
-                            tankedDmg = 0;
-                        }
+                        tankedDmg = 0;
                     }
                     dmgToInflict -= tankedDmg;
                     shortestAffect.val -= tankedDmg;
@@ -2940,37 +2861,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 this.updateBonusLife();
                 if (dmgToInflict > 0) {
-                    var dmgToCap: Int;
-                    dmgToCap = dmgToInflict;
-                    var addedVolley: Bool;
-                    addedVolley = false;
-                    if (!Math.isNaN(this.dmgSoftCapMax) && this.dmgSoftCapMax >= 0.0 && this.dmgSoftCapMax * this.maxLife < dmgToInflict + a.volleyDmg) {
+                    var dmgToCap: Int = dmgToInflict;
+                    var addedVolley: Bool = false;
+                    if (!Math.isNaN(this.dmgSoftCapMax) && this.dmgSoftCapMax >= 0.0 && dmgToInflict + a.volleyDmg > this.dmgSoftCapMax * this.maxLife) {
                         dmgToCap = dmgToInflict + a.volleyDmg;
                         addedVolley = true;
                     }
-                    if (!this.cd.fastCheck.exists(419430400) && this.dmgSoftCapMin >= 0.0 && this.dmgSoftCapMax >= 0.0 && !Math.isNaN(this.dmgSoftCapMin) && !Math.isNaN(this.dmgSoftCapMax) && this.dmgSoftCapMin * this.maxLife < dmgToCap) {
-                        var cappedFinalDamage: Int;
-                        cappedFinalDamage = this.getCappedFinalDamage(dmgToCap);
-                        var var106: Int = (addedVolley ? a.volleyDmg : 0);
-                        dmgToInflict = cappedFinalDamage - var106;
-                        var life2: Int;
-                        life2 = this.life;
-                        var var109: Int;
-                        if (dmgToInflict < 0) {
-                            var109 = 0;
-                        } else {
-                            if (life2 < dmgToInflict) {
-                                var109 = life2;
-                            } else {
-                                var109 = dmgToInflict;
-                            }
-                        }
-                        inflictedDmg += var109;
+                    if (!this.cd.fastCheck.exists(419430400) && this.dmgSoftCapMin >= 0.0 && this.dmgSoftCapMax >= 0.0 && !Math.isNaN(this.dmgSoftCapMin) && !Math.isNaN(this.dmgSoftCapMax) && dmgToCap > this.dmgSoftCapMin * this.maxLife) {
+                        dmgToInflict = this.getCappedFinalDamage(dmgToCap) - (addedVolley ? a.volleyDmg : 0);
+                        var life: Int = this.life;
+                        inflictedDmg += dmgToInflict < 0 ? 0 : (life < dmgToInflict ? life : dmgToInflict);
                     } else {
-                        var life3: Int;
-                        life3 = this.life;
-                        var var112: Int = (life3 < dmgToInflict ? life3 : dmgToInflict);
-                        inflictedDmg += var112;
+                        var life2: Int = this.life;
+                        inflictedDmg += life2 < dmgToInflict ? life2 : dmgToInflict;
                     }
                     this.life -= dmgToInflict;
                 }
@@ -3488,138 +3391,91 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        if (this.life > 0 && !this.destroyed) {
-            if (x == 137) {
+        if (this.life <= 0 || this.destroyed) {
+            return;
+        }
+        if (x == 137) {
+            return;
+        }
+        if (x == 133) {
+            if (this.affects[23].length > 0) {
                 return;
             }
+        }
+        var var56: Float = 60.0 * sec;
+        var var14: Float = (cast(ignoreResist, Bool) ? 1.0 : 1.0 - this.getAffectResist(x));
+        var t: Float = (var56 < 0.0 ? 0.0 : var56) * var14;
+        if (this.life <= 0 || this.destroyed || Math.isNaN(t) || t <= 0.0) {
+            return;
+        }
+        if (x == 88 && this.cd.fastCheck.exists(10485760)) {
+            this._level.fx.fireWatered(this);
+            return;
+        }
+        if (x == 119) {
+            this.setAffectS(89, sec, val, ignoreResist);
+            this.setAffectS(90, sec, val, ignoreResist);
+            return;
+        }
+        var var97: Bool = x == 93 && !this.cd._hasSetF(12582912, 7.0 * this.cd.baseFps, false);
+        if (var97) {
+            this.setAffectS(8, 2.0 + Math.random() * 2.0);
+        }
+        if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
+            var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
+            inf = Data.affix.byId.get("BleedPoison");
+            this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
+        }
+        if (x == 28) {
+            if (sec > 1.5) {
+                this.cd._setF(14680064, sec * this.cd.baseFps, false);
+            } else {
+                this.cd._unsetK(14680064);
+            }
+        }
+        var stackingType: AffectStacking = switch (x) {
+            case 88, 89, 90, 93, 103, 115, 118, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135: AffectStacking.Always;
+            case 91: AffectStacking.None(AffectKeepChoice.KeepHighestProduct);
+            default: AffectStacking.DifferentValue;
+        };
+        var var149: Null<Float> = (stackingType == AffectStacking.DifferentValue ? val : null);
+        var old = this.getAffect(x, var149);
+        if (stackingType == AffectStacking.Always || old == null) {
+            (cast this.affects[x] : Array<Affect>).push({ a: x, t: t, val: val, uniqId: this.lastUniqId++ });
             if (x == 133) {
-                if (this.affects[23].length > 0) {
-                    return;
+                var count: Int = 0;
+                var var162: Int = Std.int(val) - 1;
+                while (count < var162) {
+                    count++;
+                    (cast this.affects[x] : Array<Affect>).push({ a: x, t: t, val: val, uniqId: this.lastUniqId++ });
                 }
             }
-            var var56: Float = 60.0 * sec;
-            var var14: Float = (cast(ignoreResist, Bool) ? 1.0 : 1.0 - this.getAffectResist(x));
-            var t: Float = (var56 < 0.0 ? 0.0 : var56) * var14;
-            if (this.life > 0 && !this.destroyed && !Math.isNaN(t) && !(0.0 >= t)) {
-                if (x == 88 && this.cd.fastCheck.exists(10485760)) {
-                    this._level.fx.fireWatered(this);
-                    return;
-                }
-                var var97: Bool;
-                var cd2: tool.Cooldown;
-                var var73: Float;
-                var var27: Bool;
-                switch (x) {
-                    case 119:
-                        this.setAffectS(89, sec, val, ignoreResist);
-                        this.setAffectS(90, sec, val, ignoreResist);
-                        return;
-                    case 93:
-                        cd2 = this.cd;
-                        var73 = 7.0 * this.cd.baseFps;
-                        if (cd2.fastCheck.exists(12582912)) {
-                            var27 = true;
-                        } else {
-                            var var79: Float;
-                            cd2._setF(12582912, var73, false);
-                            var27 = false;
-                        }
-                        var97 = !var27;
-                    default:
-                        var97 = false;
-                }
-                if (var97) {
-                    var var102: Float;
-                    var102 = 2.0 + Math.random() * 2.0;
-                    this.setAffectS(8, var102);
-                }
-                if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
-                    var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-                    inf = Data.affix.byId.get("BleedPoison");
-                    this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
-                }
-                if (x == 28) {
-                    if (sec > 1.5) {
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var var118: Float;
-                        cd3._setF(14680064, sec * this.cd.baseFps, false);
-                    } else {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        cd4._unsetK(14680064);
-                    }
-                }
-                var stackingType: AffectStacking;
-                stackingType = switch (x) {
-                    case 88, 89, 90, 93, 103, 115, 118, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135: AffectStacking.Always;
-                    case 91: AffectStacking.None(AffectKeepChoice.KeepHighestProduct);
-                    default: AffectStacking.DifferentValue;
-                }
-                var var149: Null<Float> = (stackingType == AffectStacking.DifferentValue ? val : null);
-                var old: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                old = this.getAffect(x, var149);
-                if (stackingType != AffectStacking.Always && old != null) {
-                    var var174: Int;
-                    var oldT: Float;
-                    switch (stackingType) {
-                        case None(enumParam186):
-                            var174 = Type.enumIndex(enumParam186);
-                            switch (var174) {
-                                case 0:
-                                    if (old.val < val) {
-                                        old.val = val;
-                                    }
-                                case 1:
-                                    if (t >= old.t) {
-                                        old.t = t;
-                                    }
-                                case 2:
-                                    oldT = old.t;
-                                    if (oldT * old.val < t * val) {
-                                        old.t = t;
-                                        old.val = val;
-                                    }
+            this.onAffectChange(x, true);
+        } else {
+            switch (stackingType) {
+                case AffectStacking.None(keep):
+                    var var174: Int = Type.enumIndex(keep);
+                    switch (var174) {
+                        case 0:
+                            if (old.val < val) {
+                                old.val = val;
                             }
-                        case DifferentValue:
+                        case 1:
                             if (t >= old.t) {
                                 old.t = t;
                             }
-                        default:
+                        case 2:
+                            if (t * val > old.t * old.val) {
+                                old.t = t;
+                                old.val = val;
+                            }
                     }
-                } else {
-                    var var153: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-                    var153 = cast this.affects[x];
-                    var var44: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                    var44 = cast {};
-                    var44.a = x;
-                    var44.t = t;
-                    var44.val = val;
-                    var44.uniqId = this.lastUniqId++;
-                    var153.push(var44);
-                    if (x == 133) {
-                        var count: Int;
-                        count = 0;
-                        var var162: Int;
-                        var162 = Std.int(val) - 1;
-                        while (count < var162) {
-                            count++;
-                            var var164: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-                            var164 = cast this.affects[x];
-                            var var167: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                            var167 = cast {};
-                            var167.a = x;
-                            var167.t = t;
-                            var167.val = val;
-                            var167.uniqId = this.lastUniqId++;
-                            var164.push(var167);
-                        }
+                case AffectStacking.DifferentValue:
+                    if (t >= old.t) {
+                        old.t = t;
                     }
-                    this.onAffectChange(x, true);
-                }
-                return;
+                default:
             }
-            return;
         }
     }
 
@@ -3648,19 +3504,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.icons = ([] : Array<StatusIcon>);
         var dmgUps: Int = 0;
-        var var6: Int = 0;
-        while (var6 < Entity.maxAffects) {
-            var i: Int = var6;
-            var6++;
+        for (i in 0...Entity.maxAffects) {
             var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[i];
             var count: Int;
             count = aff.length;
             if (count > 0) {
-                var a2: Int = aff[0].a;
                 var iconName: String;
-                var lifeRatio: Float;
-                var propsPrct: Float;
-                switch (a2) {
+                switch (aff[0].a) {
                     case 8:
                         iconName = "affectStun";
                     case 15:
@@ -3685,8 +3535,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     case 53:
                         iconName = "affectDef";
                     case 60:
-                        lifeRatio = this.getLifeRatio();
-                        propsPrct = cast((cast Data.item.byId.get("Pokecharge") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct, Float);
+                        var lifeRatio: Float = this.getLifeRatio();
+                        var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct, Float);
                         if (propsPrct < lifeRatio) {
                             continue;
                         }
@@ -3818,7 +3668,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.icons.push(s1);
         }
         if (Std.is(this, en.Hero) && (cast this : en.Hero).hasAnySpeedBuff() && (cast this : en.Hero).inventory.hasItem("P_SpeedHeal")) {
-            var icons2: Array<StatusIcon> = cast this.icons;
+            var icons2: Array<StatusIcon> = this.icons;
             var assetsGameElements4: SpriteLib = Assets.gameElements;
             var sbUi5: HSpriteBatch = this._level.sbUi;
             if (sbUi5.tile.isDisposed() && assetsGameElements4.pages.length == 1) {

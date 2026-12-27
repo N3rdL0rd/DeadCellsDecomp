@@ -584,54 +584,20 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         }
         if (atk.isSuccess()) {
             var var27: Bool;
-            if (atk.hitResult != HitResult.Partial && !atk.hasTag(6) && atk.source != null) {
-                if (atk.source.affects[115].length > 0) {
-                    var parent3: en.Hero;
-                    parent3 = this.parent;
-                    var27 = !(parent3._level.game.data.heroInfection >= parent3.getInfectionMax());
-                } else {
-                    var27 = false;
-                }
+            if (atk.hitResult != HitResult.Partial && !atk.hasTag(6) && atk.source != null && atk.source.affects[115].length > 0) {
+                var parent3: en.Hero;
+                parent3 = this.parent;
+                var27 = !(parent3._level.game.data.heroInfection >= parent3.getInfectionMax());
             } else {
                 var27 = false;
             }
-            var cdInst: tool.Cooldown.CdInst;
             var var112: Bool;
             if (var27) {
                 var cd2: tool.Cooldown;
                 cd2 = this.parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.parent.cd;
-                var var90: Float;
-                var90 = cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps;
-                var var34: Bool;
-                if (cd2.fastCheck.exists(-1761607680)) {
-                    var34 = true;
-                } else {
-                    var var94: Float;
-                    var94 = Math.ffloor(var90 * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = cd2.fastCheck.get(-1761607680);
-                    if (get2 == null || !(var94 < get2.frames) || !false) {
-                        if (var94 <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
-                            }
-                        } else {
-                            if (get2 != null) {
-                                get2.frames = var94;
-                            } else {
-                                cdInst = new tool.Cooldown.CdInst(-1761607680, var94);
-                                cd2.fastCheck.set(-1761607680, cdInst);
-                                cd2.cdList.push(cdInst);
-                            }
-                        }
-                    }
-                    var34 = false;
-                }
-                var112 = !var34;
+                var112 = !cd2._hasSetF(-1761607680, cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
             } else {
                 var112 = false;
             }
@@ -654,12 +620,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 var tacticTier3: Int;
                 tacticTier3 = parent4.tacticTier;
                 var var43: Int = (tacticTier3 < survivalTier3 ? survivalTier3 : tacticTier3);
-                var var156: Float;
-                var156 = cast(propsDuration2, Float);
-                var var45: Int = (var43 < brutalityTier3 ? brutalityTier3 : var43);
-                var scaleHeroValueToTier2: Float;
-                scaleHeroValueToTier2 = Const.scaleHeroValueToTier(propsDps2, var45);
-                atkSource.setAffectS(90, var156, scaleHeroValueToTier2, null);
+                atkSource.setAffectS(90, cast(propsDuration2, Float), Const.scaleHeroValueToTier(propsDps2, (var43 < brutalityTier3 ? brutalityTier3 : var43)), null);
             }
             if (this.parent.inventory.hasEquipedAffix("PoisonSkinArea")) {
                 var inf1: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
@@ -679,15 +640,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
             } else {
                 var17 = tacticTier2;
             }
-            var cdInst: Float = var30 * cast(inf1.props.aoeDuration, Float);
-            var propsDuration: Float = cast(inf1.props.duration, Float);
-            var propsDps: Null<Int> = inf1.props.dps;
-            if (var17 < brutalityTier2) {
-                var23 = brutalityTier2;
-            } else {
-                var23 = var17;
-            }
-            var12.addAreaAffectS(this_, x, cdInst, 90, propsDuration, Const.scaleHeroValueToTier(propsDps, var23), null);
+            var12.addAreaAffectS(this_, x, var30 * cast(inf1.props.aoeDuration, Float), 90, cast(inf1.props.duration, Float), Const.scaleHeroValueToTier(inf1.props.dps, (var17 < brutalityTier2 ? brutalityTier2 : var17)), null);
         }
         return;
     });

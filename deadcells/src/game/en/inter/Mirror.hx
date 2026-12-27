@@ -244,19 +244,8 @@ class Mirror extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
-        var var10: User;
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var29: Float;
         super.onActivate(by, longPress);
-        var gameUser: User = this._level.game.user;
-        if (this._level == null) {
-            var10 = null;
-        } else {
-            var10 = this._level.game.user;
-        }
-        var mobs: Array<String> = gameUser.listLootableMonstersOnDifficulty(var10.br_numActivated(), cast by.blueprints);
+        var mobs: Array<String> = this._level.game.user.listLootableMonstersOnDifficulty((this._level == null ? null : this._level.game.user).br_numActivated(), by.blueprints);
         var rseed: Rand = new Rand(this._level.game.user.userId);
         this.mobId = rseed.arrayPick((cast mobs : Array<Dynamic>));
         if (this.mobId != null) {
@@ -266,14 +255,10 @@ class Mirror extends en.Interactive {
             if (by.life > 0 && !by.destroyed) {
                 by.say(var45, null, null, null);
                 if (by.lastSay != null) {
-                    byCd = by.cd;
-                    byCd2 = by.cd;
-                    get2 = by.cd.fastCheck.get(226492416);
-                    if (get2 == null) {
-                        var29 = 0.0;
-                    } else {
-                        var29 = get2.frames;
-                    }
+                    var byCd: tool.Cooldown = by.cd;
+                    var byCd2: tool.Cooldown = by.cd;
+                    var get2: tool.Cooldown.CdInst = by.cd.fastCheck.get(226492416);
+                    var var29: Float = (get2 == null ? 0.0 : get2.frames);
                     byCd._setF(226492416, var29 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);

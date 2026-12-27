@@ -236,13 +236,7 @@ class PrisonStart extends level.LevelStruct {
     public override function finalize(): Void {
         super.finalize();
         var userStory: tool.StoryManager = this.user.story;
-        var var5: Null<Int>;
-        if (userStory.counters.exists("kickedBackByBerserk")) {
-            var5 = userStory.counters.get("kickedBackByBerserk");
-        } else {
-            var5 = 0;
-        }
-        var glitching: Bool = var5 == 1;
+        var glitching: Bool = (userStory.counters.exists("kickedBackByBerserk") ? cast(userStory.counters.get("kickedBackByBerserk"), Null<Int>) : 0) == 1;
         if (glitching) {
             super.getId("start").npcs.push(NpcId.GlitchedKnight);
         } else {
@@ -280,18 +274,11 @@ class PrisonStart extends level.LevelStruct {
                 var12 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var12 = tool.DLC.installMask & 16 != 0;
-        
         }
         var var129: Bool;
         if (var12 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var userStory2: tool.StoryManager = this.user.story;
-            var var125: Null<Int>;
-            if (userStory2.counters.exists("killedDookuBeast")) {
-                var125 = userStory2.counters.get("killedDookuBeast");
-            } else {
-                var125 = 0;
-            }
-            var129 = var125 != 1;
+            var129 = (userStory2.counters.exists("killedDookuBeast") ? cast(userStory2.counters.get("killedDookuBeast"), Null<Int>) : 0) != 1;
         } else {
             var129 = false;
         }
@@ -312,19 +299,7 @@ class PrisonStart extends level.LevelStruct {
         if (cast(this.user.story.getNpcProgress(NpcId.Knight), Int) >= 3 || this.ldTool) {
             var door: RoomNode = super.createNode(null, "PrisonMonsterDoor", null, "monster").addAfter(null, "start");
             var userStory3: tool.StoryManager = this.user.story;
-            var var203: Null<Int>;
-            if (userStory3.counters.exists("cavernDoorOpened")) {
-                var203 = userStory3.counters.get("cavernDoorOpened");
-            } else {
-                var203 = 0;
-            }
-            var var30: RoomNode;
-            if (var203 == 1) {
-                var30 = super.createNode(null, "GiantEscapedEmpty", null, null);
-            } else {
-                var30 = super.createNode(null, "GiantEscaped", null, null);
-            }
-            door.addZChild(var30, null);
+            door.addZChild((userStory3.counters.exists("cavernDoorOpened") ? cast(userStory3.counters.get("cavernDoorOpened"), Null<Int>) : 0) == 1 ? super.createNode(null, "GiantEscapedEmpty", null, null) : super.createNode(null, "GiantEscaped", null, null), null);
         }
         if (this.user.itemMeta.hasUnlockedItem("PokebombUnlock") && (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked("PokebombUnlock"))) {
             var minRoom: String = (this.nodes.exists("monster") ? "monster" : "start");

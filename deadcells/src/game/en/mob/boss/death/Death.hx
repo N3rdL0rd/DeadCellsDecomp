@@ -1580,139 +1580,110 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        super.tryToPreventDeath(a, prevLife);
-        this.life = 1;
-        super.stopOverrideMusic();
-        this.setAffectS(5, 99999.0);
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.nextAction = en.mob.boss.death.DeathAction.None;
-        this.forcedAction = en.mob.boss.death.DeathAction.None;
-        this.resetSoulLevel();
-        if (this.scythe != null) {
-            this.scythe.destroy();
-            this.scythe = null;
-        }
-        var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(184549376);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(186646528);
-        this.sicklesEnabled = false;
-        this.destroySickles();
-        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 3370) : Array<en.bu.HomingSoul>)) {
-            e.destroy();
-        }
-        if (this.scytheComboFx != null) {
-            this.scytheComboFx.kill();
-            this.scytheComboFx = null;
-        }
-        this._level.viewport.track(this, null);
-        this.lockAiS(99999.0);
-        var cd4: tool.Cooldown = this.cd;
-        cd4._setF(748683264, 99999.0 * this.cd.baseFps, false);
-        var cd5: tool.Cooldown = this.cd;
-        cd5._setF(1595932672, 99999.0 * this.cd.baseFps, false);
-        this.resetMove();
-        var var32: String;
-        var bossSpot: Marker = this.bossRoom.getMarker("BossSpot", null, false);
-        var moveDestX: Int = this.bossRoom.x + bossSpot.cx;
-        var moveDestY: Int = this.bossRoom.y + bossSpot.cy - 3;
-        var destroyForceFields: (Void -> Void) = function() {
+    super.tryToPreventDeath(a, prevLife);
+    this.life = 1;
+    super.stopOverrideMusic();
+    this.setAffectS(5, 99999.0);
+    this.currentAction = en.mob.boss.death.DeathAction.None;
+    this.nextAction = en.mob.boss.death.DeathAction.None;
+    this.forcedAction = en.mob.boss.death.DeathAction.None;
+    this.resetSoulLevel();
+    if (this.scythe != null) {
+        this.scythe.destroy();
+        this.scythe = null;
+    }
+    this.cd._unsetK(184549376);
+    this.cd._unsetK(186646528);
+    this.sicklesEnabled = false;
+    this.destroySickles();
+    for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 3370) : Array<en.bu.HomingSoul>)) {
+        e.destroy();
+    }
+    if (this.scytheComboFx != null) {
+        this.scytheComboFx.kill();
+        this.scytheComboFx = null;
+    }
+    this._level.viewport.track(this, null);
+    this.lockAiS(99999.0);
+    this.cd._setF(748683264, 99999.0 * this.cd.baseFps, false);
+    this.cd._setF(1595932672, 99999.0 * this.cd.baseFps, false);
+    this.resetMove();
+    var bossSpot: Marker = this.bossRoom.getMarker("BossSpot", null, false);
+    var moveDestX: Int = this.bossRoom.x + bossSpot.cx;
+    var moveDestY: Int = this.bossRoom.y + bossSpot.cy - 3;
+    var destroyForceFields: (Void -> Void) = function() {
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47407) : Array<en.inter.ForceField>)) {
             e.open();
         }
     };
-        if (this.isChokingHero) {
-            this.endHeroChoke();
+    if (this.isChokingHero) {
+        this.endHeroChoke();
+    }
+    for (chain in this.ultiChains) {
+        chain.destroy();
+    }
+    var ultiChains2: Array<DeathChain> = cast this.ultiChains;
+    ultiChains2.splice(0, ultiChains2.length);
+    var var45: Bool;
+    if (a != null && a.sourceItem != null) {
+        var var32: String;
+        switch (a.sourceItem.kind) {
+            case Weapon(enumParam273): var32 = enumParam273;
+            case Active(enumParam274): var32 = enumParam274;
+            case Talisman(enumParam275): var32 = enumParam275;
+            case BagItem(enumParam276): var32 = enumParam276;
+            case __D_Passive: var32 = null;
+            case Consumable(enumParam277): var32 = enumParam277;
+            case PreciousLoot(enumParam278): var32 = enumParam278;
+            case Meta(enumParam279): var32 = enumParam279;
+            case Perk(enumParam280): var32 = enumParam280;
+            case Skin(enumParam281): var32 = enumParam281;
+            case Head(enumParam282): var32 = enumParam282;
+            case Aspect(enumParam283): var32 = enumParam283;
+            case BossRushStatueUnlock(enumParam284): var32 = enumParam284;
         }
-        for (chain in this.ultiChains) {
-            chain.destroy();
-        }
-        var ultiChains2: Array<DeathChain> = cast this.ultiChains;
-        ultiChains2.splice(0, ultiChains2.length);
-        var var45: Bool;
-        if (a != null && a.sourceItem != null) {
-            var sourceItemKind: tool.InventItemKind = a.sourceItem.kind;
-            switch (sourceItemKind) {
-                case Weapon(enumParam273):
-                    var32 = enumParam273;
-                case Active(enumParam274):
-                    var32 = enumParam274;
-                case Talisman(enumParam275):
-                    var32 = enumParam275;
-                case BagItem(enumParam276):
-                    var32 = enumParam276;
-                case __D_Passive:
-                    var32 = null;
-                case Consumable(enumParam277):
-                    var32 = enumParam277;
-                case PreciousLoot(enumParam278):
-                    var32 = enumParam278;
-                case Meta(enumParam279):
-                    var32 = enumParam279;
-                case Perk(enumParam280):
-                    var32 = enumParam280;
-                case Skin(enumParam281):
-                    var32 = enumParam281;
-                case Head(enumParam282):
-                    var32 = enumParam282;
-                case Aspect(enumParam283):
-                    var32 = enumParam283;
-                case BossRushStatueUnlock(enumParam284):
-                    var32 = enumParam284;
-            }
-            var var43: String = "SpawnCat";
-            if (var32 != "SpawnCat") {
-                var sourceItemKind2: tool.InventItemKind;
-                sourceItemKind2 = a.sourceItem.kind;
-                switch (sourceItemKind2) {
-                    case Weapon(enumParam285):
-                        var43 = enumParam285;
-                    case Active(enumParam286):
-                        var43 = enumParam286;
-                    case Talisman(enumParam287):
-                        var43 = enumParam287;
-                    case BagItem(enumParam288):
-                        var43 = enumParam288;
-                    case __D_Passive:
-                        var43 = null;
-                    case Consumable(enumParam289):
-                        var43 = enumParam289;
-                    case PreciousLoot(enumParam290):
-                        var43 = enumParam290;
-                    case Meta(enumParam291):
-                        var43 = enumParam291;
-                    case Perk(enumParam292):
-                        var43 = enumParam292;
-                    case Skin(enumParam293):
-                        var43 = enumParam293;
-                    case Head(enumParam294):
-                        var43 = enumParam294;
-                    case Aspect(enumParam295):
-                        var43 = enumParam295;
-                    case BossRushStatueUnlock(enumParam296):
-                        var43 = enumParam296;
-                }
-                var45 = var43 == "CatAttack";
-            } else {
-                var45 = true;
-            }
+        if (var32 == "SpawnCat") {
+            var45 = true;
         } else {
-            var45 = false;
+            var var43: String;
+            switch (a.sourceItem.kind) {
+                case Weapon(enumParam285): var43 = enumParam285;
+                case Active(enumParam286): var43 = enumParam286;
+                case Talisman(enumParam287): var43 = enumParam287;
+                case BagItem(enumParam288): var43 = enumParam288;
+                case __D_Passive: var43 = null;
+                case Consumable(enumParam289): var43 = enumParam289;
+                case PreciousLoot(enumParam290): var43 = enumParam290;
+                case Meta(enumParam291): var43 = enumParam291;
+                case Perk(enumParam292): var43 = enumParam292;
+                case Skin(enumParam293): var43 = enumParam293;
+                case Head(enumParam294): var43 = enumParam294;
+                case Aspect(enumParam295): var43 = enumParam295;
+                case BossRushStatueUnlock(enumParam296): var43 = enumParam296;
+            }
+            var45 = var43 == "CatAttack";
         }
-        if (var45 && !this._level.game.isBossRush() && !this._level.game.isTraining()) {
-            Achievements.setAchievement(EAchievement.FEAT_CAT_KILL_DEATH);
-        }
-        var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_death_die1.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1, null, null), 0, null);
-        gc.cm.__add(function() {
+    } else {
+        var45 = false;
+    }
+    if (var45 && !this._level.game.isBossRush() && !this._level.game.isTraining()) {
+        Achievements.setAchievement(EAchievement.FEAT_CAT_KILL_DEATH);
+    }
+    var gc: GameCinematic = new GameCinematic();
+    gc.cm.__beginNewQueue();
+    gc.cm.__add(function() {
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_death_die1.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+    gc.cm.__add(function() {
         var play2: AnimManager = this.spr.get_anim().play("implosion", null, null);
         play2.play("implosion_loop", 99999, true);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
     }, 0, null);
-        gc.cm.__add(() -> {
+    gc.cm.__add(function() {
         var cx2: Int = this.cx;
         var var6: Int = (moveDestX < cx2 ? -1 : 1);
         var var8: Int = (var6 >= 0 ? 1 : -1);
@@ -1720,55 +1691,79 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var8);
         }
         this.dir = var8;
-        return;
     }, 0, null);
-        gc.cm.__add(function() {
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1598029824, 99999.0 * this.cd.baseFps, false);
+    gc.cm.__add(function() {
+        this.cd._setF(1598029824, 99999.0 * this.cd.baseFps, false);
     }, 0, null);
-        gc.cm.__add(() -> __anon_30162(__ClosureCtx_15302.Ctx(this, gc)), 0, null);
-        gc.cm.__add(() -> this.move.gotoPixel(moveDestX * 24, moveDestY * 24, true), 0, null);
-        gc.cm.__add(() -> this.move.speed = 0.17, 0, null);
-        gc.cm.__add(__anon_30166, 0, "targetReached");
-        gc.cm.__add(__anon_30167, 500, null);
-        gc.cm.__add(() -> destroyForceFields(), 0, null);
-        gc.cm.__add(function() {
+    gc.cm.__add(function() {
+        this.get_mvFly().onTargetReached = function() {
+            gc.cm.signal("targetReached");
+            this.cd._unsetK(1598029824);
+        };
+    }, 0, null);
+    gc.cm.__add(function() {
+        this.move.gotoPixel(moveDestX * 24, moveDestY * 24, true);
+    }, 0, null);
+    gc.cm.__add(function() {
+        this.move.speed = 0.17;
+    }, 0, null);
+    gc.cm.__add(function() {
+    }, 0, "targetReached");
+    gc.cm.__add(function() {
+    }, 500, null);
+    gc.cm.__add(function() {
+        destroyForceFields();
+    }, 0, null);
+    gc.cm.__add(function() {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
         this.dir = 1;
     }, 0, null);
-        gc.cm.__add(() -> this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true), 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_death_die2.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1, null, null), 0, null);
-        gc.cm.__add(function() {
-        var var9: ((Float) -> Void);
+    gc.cm.__add(function() {
+        this.spr.get_anim().play("death_start", null, null).play("death_loop", 99999, true);
+    }, 0, null);
+    gc.cm.__add(function() {
+        var audioTmp2 = this._level.lAudio;
+        var loaderTmp2 = hxd.Res.get_loader();
+        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_death_die2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+    }, 0, null);
+    gc.cm.__add(function() {
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var6: (Void -> Dynamic) = () -> viewport2.zoom;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        var var8: ((Dynamic) -> Void) = (__anon_30174).bind(viewport2, _);
-        var9 = var8;
-        tw2.create_(var7, var9, null, 0.85, null, 4000.0).update(viewport2.updateSizes);
+        viewport2.tw.create_(function(): Dynamic {
+            return viewport2.zoom;
+        }, function(var1: Dynamic): Void {
+            viewport2.set_zoom(cast(var1, Float));
+        }, null, 0.85, null, 4000.0).update(viewport2.updateSizes);
     }, 0, null);
-        gc.cm.__add(__anon_30175, 4000, null);
-        gc.cm.__add(() -> this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fx_adeleDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir), 0, null);
-        gc.cm.__add(__anon_30177, 1000, null);
-        gc.cm.__add(() -> this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0 + 96.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 192.0), 0, null);
-        gc.cm.__add(function() {
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this._level.tw;
-        var var4: (Void -> Dynamic) = () -> this._level.scroller.lightningAmount;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (_setV) -> this._level.scroller.lightningAmount = cast(_setV, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 1, 0.0, TType.TEaseIn, 1000.0);
+    gc.cm.__add(function() {
+    }, 4000, null);
+    gc.cm.__add(function() {
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fx_adeleDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
     }, 0, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(__anon_30183, 500, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
-        super.notifyHeroOfDeath();
-        return true;
-    }
+    gc.cm.__add(function() {
+    }, 1000, null);
+    gc.cm.__add(function() {
+        this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0 + 96.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 192.0);
+    }, 0, null);
+    gc.cm.__add(function() {
+        var _tween: Tween = this._level.tw.create_(function(): Dynamic {
+            return this._level.scroller.lightningAmount;
+        }, function(_setV: Dynamic): Void {
+            this._level.scroller.lightningAmount = cast(_setV, Float);
+        }, cast 1, 0.0, TType.TEaseIn, 1000.0);
+    }, 0, null);
+    gc.cm.__add(function() {
+        this.kill();
+    }, 0, null);
+    gc.cm.__add(function() {
+    }, 500, null);
+    gc.cm.__add(function() {
+        gc.destroyed = true;
+    }, 0, null);
+    super.notifyHeroOfDeath();
+    return true;
+}
 
     public override function onDie(): Void {
         if (this._level.game.isBossRush()) {

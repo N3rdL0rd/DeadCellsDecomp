@@ -1408,18 +1408,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
             if (owner2.get_pf() == null) {
                 var58 = 0.0;
             } else {
-                var var62: Float;
-                var62 = owner2.cx + owner2.xr;
+                var var62: Float = owner2.cx + owner2.xr;
                 var var64: Int;
                 if (var48 == -1) {
                     var64 = owner2.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner2.get_pf();
+                    var pf: Platform = owner2.get_pf();
                     var64 = pf.left + pf.wid - 1 + 1;
                 }
-                var var71: Float;
-                var71 = var62 - var64;
+                var var71: Float = var62 - var64;
                 var58 = (var71 < 0.0 ? -var71 : var71);
             }
             if (var56 < var58) {
@@ -1436,8 +1433,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
             e = var76.opponentsIterator.reset(var76);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
                 anyHit = true;
@@ -1445,9 +1441,9 @@ class BaseballBat extends tool.Cooldown.Weapon {
         }
         var var81: Float = (this.skills == null ? 0.0 : this.skills.length - 2);
         if (var81 == super.get_cycle()) {
-            var owner4: en.Hero = this.owner;
-            var var93: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-            owner4.tryToKickGrenades(var93, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, () -> this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null));
+            this.owner.tryToKickGrenades(this.areas != null ? this.areas[super.get_cycle()] : null, this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(this.itemInf.props.speed, Float), this.owner.getRelevantTierFor(this.item), null, function():Void {
+                this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_bumphield_block.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
+            });
         }
         return anyHit;
     }

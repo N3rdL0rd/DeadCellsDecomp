@@ -224,24 +224,12 @@ class Controller {
                 b = this.customBindings;
             }
         }
-        var bPadA: Array<Int> = b.padA;
-        var var13: Int = (padKeyA == null ? -1 : cast(padKeyA, Int));
-        bPadA[k] = var13;
-        var bPadB: Array<Int> = b.padB;
-        var var19: Int = (padKeyB == null ? -1 : cast(padKeyB, Int));
-        bPadB[k] = var19;
-        var bPadC: Array<Int> = b.padC;
-        var var25: Int = (padKeyC == null ? -1 : cast(padKeyC, Int));
-        bPadC[k] = var25;
-        var bPrimary: Array<Int> = b.primary;
-        var var31: Int = (keyboardKey == null ? -1 : cast(keyboardKey, Int));
-        bPrimary[k] = var31;
-        var bSecondary: Array<Int> = b.secondary;
-        var var37: Int = (alternate1 == null ? -1 : cast(alternate1, Int));
-        bSecondary[k] = var37;
-        var bThird: Array<Int> = b.third;
-        var var43: Int = (alternate2 == null ? -1 : cast(alternate2, Int));
-        bThird[k] = var43;
+        b.padA[k] = (padKeyA == null ? -1 : cast(padKeyA, Int));
+        b.padB[k] = (padKeyB == null ? -1 : cast(padKeyB, Int));
+        b.padC[k] = (padKeyC == null ? -1 : cast(padKeyC, Int));
+        b.primary[k] = (keyboardKey == null ? -1 : cast(keyboardKey, Int));
+        b.secondary[k] = (alternate1 == null ? -1 : cast(alternate1, Int));
+        b.third[k] = (alternate2 == null ? -1 : cast(alternate2, Int));
     }
 
     public function lock(): Void {
@@ -402,27 +390,18 @@ class Controller {
                 act = idx;
                 act = idx;
                 var110++;
-                var var115: Int;
-                var115 = this.get_bindings().padA[idx];
-                var padIsPressed3: Bool;
-                padIsPressed3 = this.padIsPressed(var115);
-                var var123: Int;
-                if (!padIsPressed3) {
-                    var123 = this.get_bindings().padB[idx];
+                if (!this.padIsPressed(this.get_bindings().padA[idx])) {
+                    if (!this.padIsPressed(this.get_bindings().padB[idx])) {
+                        if (!this.padIsPressed(this.get_bindings().padC[idx])) {
+                        } else {
+                            this.onActPressed(idx, false);
+                            return;
+                        }
+                    } else {
+                        this.onActPressed(idx, false);
+                        return;
+                    }
                 } else {
-                    this.onActPressed(idx, false);
-                    return;
-                }
-                var padIsPressed4: Bool;
-                padIsPressed4 = this.padIsPressed(var123);
-                var var131: Int;
-                if (!padIsPressed4) {
-                    var131 = this.get_bindings().padC[idx];
-                } else {
-                    this.onActPressed(idx, false);
-                    return;
-                }
-                if (this.padIsPressed(var131)) {
                     this.onActPressed(idx, false);
                     return;
                 }

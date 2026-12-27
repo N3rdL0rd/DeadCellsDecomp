@@ -89,6 +89,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                 var21 = true;
                 var ownerSpr: h2d.Object<Dynamic>;
                 ownerSpr = this.owner.spr;
+                var smooth: Null<Bool> = null;
                 if (var21 == null) {
                     var21 = false;
                 }
@@ -96,7 +97,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                     var20 = 99999;
                 }
                 var p: HSprite;
-                p = new HSprite(Assets.fxWeapon, var58);
+                p = new HSprite(Assets.fxWeapon, var58, 0);
                 if (ownerSpr != null) {
                     ownerSpr.addChild(p);
                 }
@@ -106,8 +107,8 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
                 pPivot.centerFactorY = 0.0;
                 pPivot.usingFactor = true;
                 pPivot.isUndefined = false;
-                if (null != null) {
-                    p.smooth = null;
+                if (smooth != null) {
+                    p.smooth = smooth;
                 }
                 p.get_anim().play(var58, var20, null);
                 if (cast(var21, Bool)) {

@@ -164,186 +164,24 @@ class PerkShop extends LoreManager {
 
     public override function postUpdate(dt: Float): Void {
         super.postUpdate(dt);
-        if (!this.cd._hasSetS(417333248, 0.06, false)) {
-            var size2: Int = this.size;
-            var fx: Fx;
-            var var50: tool.CPoint;
-            var var67: Float;
-            var var70: tool.CPoint;
-            var var75: Int;
-            var var80: Float;
-            var fx2: Fx;
-            var var96: tool.CPoint;
-            var var114: Float;
-            var var117: tool.CPoint;
-            var var122: Int;
-            var var130: Float;
-            var fx3: Fx;
-            var var147: tool.CPoint;
-            var var165: Float;
-            var var168: tool.CPoint;
-            var var173: Int;
-            var var181: Float;
-            switch (size2) {
+        if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
+            switch (this.size) {
                 case 0:
-                    fx = this.get_fx();
-                    if (this._pile == null) {
-                        var50 = super.getMarkerPoint("pile");
-                        this._pile = var50;
-                    } else {
-                        var50 = this._pile;
-                    }
-                    var67 = (var50.cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var70 = super.getMarkerPoint("pile");
-                        this._pile = var70;
-                    } else {
-                        var70 = this._pile;
-                    }
-                    var75 = (var70.cy + 1) * 24;
-                    var80 = 24.0 * (0.5 + Math.random() * 1.5);
-                    fx.smellSmokeXY(var67, var75 - var80, 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random() * 1.5), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
                 case 1:
-                    fx2 = this.get_fx();
-                    if (this._pile == null) {
-                        var96 = super.getMarkerPoint("pile");
-                        this._pile = var96;
-                    } else {
-                        var96 = this._pile;
-                    }
-                    var114 = (var96.cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var117 = super.getMarkerPoint("pile");
-                        this._pile = var117;
-                    } else {
-                        var117 = this._pile;
-                    }
-                    var122 = (var117.cy + 1) * 24;
-                    var130 = 24.0 * (2.0 + Math.random() * 2.0);
-                    fx2.smellSmokeXY(var114, var122 - var130, 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
                 case 2:
-                    fx3 = this.get_fx();
-                    if (this._pile == null) {
-                        var147 = super.getMarkerPoint("pile");
-                        this._pile = var147;
-                    } else {
-                        var147 = this._pile;
-                    }
-                    var165 = (var147.cx + 0.5) * 24.0 + Math.random() * 65.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var168 = super.getMarkerPoint("pile");
-                        this._pile = var168;
-                    } else {
-                        var168 = this._pile;
-                    }
-                    var173 = (var168.cy + 1) * 24;
-                    var181 = 24.0 * (2.0 + Math.random() * 2.0);
-                    fx3.smellSmokeXY(var165, var173 - var181, 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    this.get_fx().smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 65.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (2.0 + Math.random() * 2.0), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
             }
         }
-        var cd3: tool.Cooldown = this.cd;
-        var var197: Float = 0.03 * this.cd.baseFps;
-        var var27: Bool;
-        if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
-            var27 = true;
-        } else {
-            var var205: Float = Math.ffloor(var197 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
-            if (get3 == null || !(var205 < get3.frames) || !false) {
-                if (var205 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var205;
-                    } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var205);
-                        cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
-            var27 = false;
-        }
-        if (!var27) {
-            var size3: Int = this.size;
-            var fx4: Fx;
-            var var230: tool.CPoint;
-            var var248: Float;
-            var var251: tool.CPoint;
-            var var256: Int;
-            var var262: Float;
-            var fx5: Fx;
-            var var269: tool.CPoint;
-            var var287: Float;
-            var var290: tool.CPoint;
-            var var295: Int;
-            var var302: Float;
-            var fx6: Fx;
-            var var310: tool.CPoint;
-            var var328: Float;
-            var var331: tool.CPoint;
-            var var336: Int;
-            var var344: Float;
-            switch (size3) {
+        if (!this.cd._hasSetF(#if deadcells_windows 843055104 #else 849346560 #end, 0.03 * this.cd.baseFps, false)) {
+            switch (this.size) {
                 case 0:
-                    fx4 = this.get_fx();
-                    if (this._pile == null) {
-                        var230 = super.getMarkerPoint("pile");
-                        this._pile = var230;
-                    } else {
-                        var230 = this._pile;
-                    }
-                    var248 = (var230.cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var251 = super.getMarkerPoint("pile");
-                        this._pile = var251;
-                    } else {
-                        var251 = this._pile;
-                    }
-                    var256 = (var251.cy + 1) * 24;
-                    var262 = 24.0 * (0.5 + Math.random());
-                    fx4.flies(var248, var256 - var262, null, null);
+                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (0.5 + Math.random()), null, null);
                 case 1:
-                    fx5 = this.get_fx();
-                    if (this._pile == null) {
-                        var269 = super.getMarkerPoint("pile");
-                        this._pile = var269;
-                    } else {
-                        var269 = this._pile;
-                    }
-                    var287 = (var269.cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var290 = super.getMarkerPoint("pile");
-                        this._pile = var290;
-                    } else {
-                        var290 = this._pile;
-                    }
-                    var295 = (var290.cy + 1) * 24;
-                    var302 = 24.0 * (1.0 + Math.random() * 3.0);
-                    fx5.flies(var287, var295 - var302, null, null);
+                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
                 case 2:
-                    fx6 = this.get_fx();
-                    if (this._pile == null) {
-                        var310 = super.getMarkerPoint("pile");
-                        this._pile = var310;
-                    } else {
-                        var310 = this._pile;
-                    }
-                    var328 = (var310.cx + 0.5) * 24.0 + Math.random() * 60.0 * (Std.random(2) * 2 - 1);
-                    if (this._pile == null) {
-                        var331 = super.getMarkerPoint("pile");
-                        this._pile = var331;
-                    } else {
-                        var331 = this._pile;
-                    }
-                    var336 = (var331.cy + 1) * 24;
-                    var344 = 24.0 * (1.0 + Math.random() * 3.0);
-                    fx6.flies(var328, var336 - var344, null, null);
+                    this.get_fx().flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 60.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - 24.0 * (1.0 + Math.random() * 3.0), null, null);
             }
         }
     }

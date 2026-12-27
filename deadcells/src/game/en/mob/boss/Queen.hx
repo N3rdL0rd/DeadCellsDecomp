@@ -5008,8 +5008,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var assetsFx2: SpriteLib = Assets.fx;
             var var82: String = spriteName + "_left";
             var var14: LibGroup = (var82 == null ? assetsFx2.currentGroup : assetsFx2.groups.get(var82));
-            var var85: FrameData = (var14 == null ? null : var14.frames[0]);
-            var20 = var85 == null;
+            var13 = (var14 == null ? null : var14.frames[0]);
+            var20 = var13 == null;
         } else {
             var20 = true;
         }
@@ -5024,10 +5024,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var pow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -5035,7 +5036,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -5056,25 +5057,19 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var leftTile: tool.FxTileCache.FxTile = fx.getTile(leftTileName, 0.5, 0.5);
-        var p: HParticle = fx.allocTopNormal(leftTile, centerX, centerY, (null : { var __alloc: Int; }));
-        var var69: Float = rnd(5.0, 10.0);
-        var69 = -var69;
-        p.dx = var69;
-        var69 = rnd(8.0, 12.0);
-        var69 = -var69;
-        p.dy = var69;
-        p.setScale(1.0);
+        var leftTile = fx.getTile(leftTileName, 0.5, 0.5);
+        var p: HParticle = fx.allocTopNormal(leftTile, centerX, centerY);
+        p.dx = -rnd(5.0, 10.0);
+        p.dy = -rnd(8.0, 12.0);
+        p.scaleX = p.scaleY = 1.0;
         p.dr = rnd(0.0, 0.1, true);
-        var69 = rnd(0.88, 0.95);
-        p.frictY = var69;
-        p.frictX = var69;
+        p.frictX = p.frictY = rnd(0.88, 0.95);
         p.gy = rnd(1.55, 1.65);
         p.setFadeS(1.0, 0.0, 1.75);
         p.set_lifeS(2.0);
         p.onUpdate = fx._physics;
-        var rightTile: tool.FxTileCache.FxTile = fx.getTile(rightTileName, 0.5, 0.5);
-        p = fx.allocTopNormal(rightTile, centerX, centerY, (null : { var __alloc: Int; }));
+        var rightTile = fx.getTile(rightTileName, 0.5, 0.5);
+        p = fx.allocTopNormal(rightTile, centerX, centerY);
         p.dx = rnd(5.0, 10.0);
         p.dy = -rnd(8.0, 12.0);
         p.scaleX = p.scaleY = 1.0;
@@ -7646,7 +7641,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
@@ -7658,7 +7653,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -7671,6 +7666,8 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var fxTile: tool.FxTileCache = Assets.fxTile;
         var handX2: Float = this.get_handX();
         var handY2: Float = this.get_handY();
+        var lastRatio2: Float = this.lastChargeRatio;
+        var followFunction2: ((HParticle) -> Void) = this._trackHand;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -7684,9 +7681,9 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var handX: Float = handX2;
         var handY: Float = handY2;
         var ratio1: Float = ratio;
-        var lastRatio: Float = this.lastChargeRatio;
+        var lastRatio: Float = lastRatio2;
         var totalChargeDuration1: Float = totalChargeDuration;
-        var followFunction: ((HParticle) -> Void) = this._trackHand;
+        var followFunction: ((HParticle) -> Void) = followFunction2;
         var tracked: en.mob.boss.Queen = this;
         var color1: Int = 1114163;
         var color2: Int = 12299007;
@@ -7757,7 +7754,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.userData = tracked;
             p.onUpdate = followFunction;
         }
-        tracked.lastChargeRatio = ratio;
+        this.lastChargeRatio = ratio;
     }
 
     public function fxChargeEntity(e: Entity, ratio: Float, totalChargeDuration: Float): Void {
@@ -9667,32 +9664,33 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function fxSplitScreen(line: { var angle: Float; var centerX: Float; var centerY: Float; var isActive: Bool; }): Void {
         var fxQueen: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxQueen);
         if (fxQueen != null) {
-            var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
-            var sqrt: ((Float) -> Float) = Math.sqrt;
-            var sin: ((Float) -> Float) = Math.sin;
-            var signMod: ((Float, Float) -> Float) = MLib.hMod;
-            var sign: ((Float) -> Int) = MLib.sign;
-            var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
-            var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
-            var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
-            var rad: ((Float) -> Float) = MLib.toRad;
-            var mod: ((Float, Float) -> Float) = MLib.sMod;
-            var min: ((Float, Float) -> Float) = MLib.fmin;
-            var max: ((Float, Float) -> Float) = MLib.fmax;
-            var lerpColor: ((Int, Int, Float) -> Int) = Color.interpolateInt;
-            var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
-            var isNaN: ((Float) -> Bool) = Math.isNaN;
-            var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var wrap = MLib.fwrap;
+            var sqrt = Math.sqrt;
+            var sin = Math.sin;
+            var signMod = MLib.hMod;
+            var sign = MLib.sign;
+            var round = MLib.round;
+            var rnd = Lib.rnd;
+            var randRange = MLib.frandRange;
+            var rand = MLib.rand;
+            var rad = MLib.toRad;
+            var pow = Math.pow;
+            var mod = MLib.sMod;
+            var min = MLib.fmin;
+            var max = MLib.fmax;
+            var lerpColor = Color.interpolateInt;
+            var lerp = MLib.lerp;
+            var isNaN = Math.isNaN;
+            var isEven = MLib.isEven;
+            var irnd = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
-            var imin: ((Int, Int) -> Int) = MLib.min;
-            var floor: ((Float) -> Int) = MLib.floor;
-            var distGx: ((Float, Float, Float, Float) -> Float) = MathEx.dist;
-            var distBetween: ((Float, Float, Float, Float) -> Float) = Lib.distance;
-            var dist: ((Float, Float) -> Float) = MLib.dist2Sq;
-            var deg: ((Float) -> Float) = MLib.toDeg;
-            var cos: ((Float) -> Float) = Math.cos;
+            var imin = MLib.min;
+            var floor = MLib.floor;
+            var distGx = MathEx.dist;
+            var distBetween = Lib.distance;
+            var dist = MLib.dist2Sq;
+            var deg = MLib.toDeg;
+            var cos = Math.cos;
             var fx: Fx = this._level.fx;
             var fxTile: tool.FxTileCache = Assets.fxTile;
             var sbQueenFx: HSpriteBatch = this.sbQueenFx;
@@ -9700,11 +9698,11 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var x: Float = line.centerX;
             var y: Float = line.centerY;
             var angle: Float = line.angle;
-            var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
-            var ceil: ((Float) -> Int) = MLib.ceil;
-            var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
-            var atan2: ((Float, Float) -> Float) = Math.atan2;
-            var abs: ((Float) -> Float) = MLib.fabs;
+            var clamp = MLib.fclamp;
+            var ceil = MLib.ceil;
+            var brightnessInt = Color.brightnessInt;
+            var atan2 = Math.atan2;
+            var abs = MLib.fabs;
             var PIHALF: Float = 1.5707963267948966;
             var PI2: Float = 6.283185307179586;
             var PI: Float = 3.141592653589793;
@@ -9744,7 +9742,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.g = 1.0 - greenValue;
             p.b = 0.5;
             p.set_lifeS(duration);
-            var tile: tool.FxTileCache.FxTile = fx.makeFxTile(fxQueen.getTileRandom("fxMassiveCut", 0.0, 0.0, null, null), null);
+            var tile: tool.FxTileCache.FxTile = fx.makeFxTile(fxQueen.getTileRandom("fxMassiveCut", (null : Null<Float>), (null : Null<Float>), null, null), null);
             p = fx.allocExternal(sbQueenFx, tile, x, y, true, null);
             var pT3: h2d.Tile = p.t;
             pT3.dx = -Std.int(0.5 * pT3.width);

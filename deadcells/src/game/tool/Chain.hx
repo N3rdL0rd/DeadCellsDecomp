@@ -107,36 +107,26 @@ class Chain {
     }
 
     public function updateNbSegments(nbSegments: Int, lastSegmentLength: Int = 0): Void {
-        var var33: Int;
-        var chainSegments2: Array<tool.Chain.ChainSegment>;
-        var createSegment2: tool.Chain.ChainSegment;
-        var chainSegments3: Array<tool.Chain.ChainSegment>;
-        var lastSegmentIndex2: Int;
-        var createSegment3: tool.Chain.ChainSegment;
+        var previousLastIndex: Int = this.lastSegmentIndex;
         if (tool.Chain.maxSegmentCount < nbSegments) {
             nbSegments = tool.Chain.maxSegmentCount;
         }
         var trueTargetLength: Int = nbSegments + (lastSegmentLength > 0 ? 1 : 0);
         var wantedLastIndex: Int = nbSegments - 1;
-        var previousLastIndex: Int = this.lastSegmentIndex;
         if (wantedLastIndex < 0) {
             wantedLastIndex = 0;
         }
         if (this.lastSegmentIndex >= trueTargetLength && this.lastSegmentIndex > 0) {
-            var var27: Int = this.lastSegmentIndex + 1;
-            for (i in wantedLastIndex...var27) {
+            for (i in wantedLastIndex...this.lastSegmentIndex + 1) {
                 this.chainSegments[i].set_visible(false);
             }
             this.lastSegmentIndex = wantedLastIndex;
         } else {
             if (this.lastSegmentIndex < trueTargetLength) {
                 this.lastSegmentIndex = wantedLastIndex;
-                var33 = this.lastSegmentIndex + 1;
-                for (i in 0...var33) {
+                for (i in 0...this.lastSegmentIndex + 1) {
                     if (this.chainSegments[i] == null) {
-                        chainSegments2 = cast this.chainSegments;
-                        createSegment2 = this.createSegment(null);
-                        chainSegments2[i] = createSegment2;
+                        this.chainSegments[i] = this.createSegment(null);
                     } else {
                         if (!this.chainSegments[i].visible) {
                             this.chainSegments[i].set_visible(true);
@@ -145,10 +135,7 @@ class Chain {
                 }
                 if (lastSegmentLength != 0) {
                     this.lastSegmentIndex++;
-                    chainSegments3 = cast this.chainSegments;
-                    lastSegmentIndex2 = this.lastSegmentIndex;
-                    createSegment3 = this.createSegment(null);
-                    chainSegments3[lastSegmentIndex2] = createSegment3;
+                    this.chainSegments[this.lastSegmentIndex] = this.createSegment(null);
                 }
             }
         }

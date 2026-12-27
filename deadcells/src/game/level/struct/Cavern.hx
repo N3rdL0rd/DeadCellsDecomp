@@ -236,6 +236,7 @@ class Cavern extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
+        var self = this;
         var var4: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var12 in this.all) {
             if (var12.group == 1 && var12.children.length > 1 && (var12.rType == "Corridor" || var12.rType == "Teleport")) {
@@ -243,8 +244,7 @@ class Cavern extends level.LevelStruct {
             }
         }
         var r: RoomNode = null;
-        for (r_it in var4) {
-            r = r_it;
+        for (r in var4) {
             if (r.calcDistanceCond((r) -> r.group == 64, true) <= 1) {
                 continue;
             }
@@ -253,7 +253,7 @@ class Cavern extends level.LevelStruct {
         }
         var var43: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var48 in this.all) {
-            if (!var48.isInZBranch() && var48.children.length == 0 && var48 != this.endNode) {
+            if (!var48.isInZBranch() && var48.children.length == 0 && var48 != self.endNode) {
                 var43.push(var48);
             }
         }

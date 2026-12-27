@@ -89,6 +89,7 @@ class Tooltip extends Window {
         var var8: Null<Float> = 0.5;
         var var9: Null<Float> = cast 1;
         var win2: Wrapper = this.win;
+        var zzSmooth0: Null<Bool> = null;
         if (var9 == null) {
             var9 = 0.0;
         }
@@ -107,7 +108,6 @@ class Tooltip extends Window {
         pivot2.centerFactorY = cast(var9, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }

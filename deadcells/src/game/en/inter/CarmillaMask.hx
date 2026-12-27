@@ -178,7 +178,8 @@ class CarmillaMask extends en.Interactive {
             if (Main.ME != null && Main.ME.options.noBlood == false) {
                 var51 = false;
             } else {
-                if (0 >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood")) {
+                var zero: Int = 0;
+                if (zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood")) {
                     var get2: LibGroup;
                     get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
                     var51 = get2.frames.length > 0 && get2.frames[0] != null;
@@ -190,7 +191,9 @@ class CarmillaMask extends en.Interactive {
             if (var51) {
                 var spr2: h2d.Object<Dynamic>;
                 spr2 = this.spr;
-                blood = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
+                var smooth: Null<Bool> = null;
+                var b: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
+                blood = b;
                 if (spr2 != null) {
                     spr2.addChild(blood);
                 }
@@ -200,13 +203,15 @@ class CarmillaMask extends en.Interactive {
                 bloodPivot.centerFactorY = 0.0;
                 bloodPivot.usingFactor = true;
                 bloodPivot.isUndefined = false;
-                if (null != null) {
-                    blood.smooth = null;
+                if (smooth != null) {
+                    blood.smooth = smooth;
                 }
             } else {
                 var spr3: h2d.Object<Dynamic>;
                 spr3 = this.spr;
-                blood = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
+                var smooth2: Null<Bool> = null;
+                var b2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
+                blood = b2;
                 if (spr3 != null) {
                     spr3.addChild(blood);
                 }
@@ -216,8 +221,8 @@ class CarmillaMask extends en.Interactive {
                 bloodPivot2.centerFactorY = 0.0;
                 bloodPivot2.usingFactor = true;
                 bloodPivot2.isUndefined = false;
-                if (null != null) {
-                    blood.smooth = null;
+                if (smooth2 != null) {
+                    blood.smooth = smooth2;
                 }
             }
             var bloodPivot3: SpritePivot = blood.pivot;
@@ -227,11 +232,9 @@ class CarmillaMask extends en.Interactive {
             bloodPivot3.isUndefined = false;
             blood.setFrame(blood.group.frames.length - 1);
             blood.posChanged = true;
-            var var86: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            blood.x = var86;
+            blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
             blood.posChanged = true;
-            var var94: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            blood.y = var94;
+            blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
             this.startBloodLoop(loreAtlas);
         }

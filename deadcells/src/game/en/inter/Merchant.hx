@@ -233,10 +233,9 @@ class Merchant extends en.Interactive {
     }
 
     public function talk(): Void {
-        var t: String;
         if (this.panFire != null && !this._level.game.hero.hasBlueprint("Pan") && !this._level.game.user.itemMeta.hasUnlockedItem("Pan") && !this._level.game.user.itemMeta.hasRevealedItem("Pan")) {
-            var sid2: Int = this.sid;
-            switch (sid2) {
+            var t: String;
+            switch (this.sid) {
                 case 0:
                     t = GetText.inlineL113(Lang.t, "Pff... Pas moyen de trouver un bon morceau ici...", null);
                 case 1:
@@ -249,33 +248,23 @@ class Merchant extends en.Interactive {
             if (this.life > 0 && !this.destroyed) {
                 super.say(t, null, null, null);
                 if (this.lastSay != null) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = this.cd.fastCheck.get(226492416);
-                    var var25: Float;
-                    if (get2 == null) {
-                        var25 = 0.0;
-                    } else {
-                        var25 = get2.frames;
-                    }
-                    cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var cd2: tool.Cooldown = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
+                    var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                    cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
             }
         } else {
-            if (this._level != null && ((this._level.entitiesByClass.get(65409) : Array<Dynamic>).length > 0 || (this._level.entitiesByClass.get(26073) : Array<Dynamic>).length > 0 || (this._level.entitiesByClass.get(56343) : Array<Dynamic>).length > 0)) {
+            if (this._level != null && ((this._level.entitiesByClass.get(65409) : Array<Entity>).length > 0 || (this._level.entitiesByClass.get(26073) : Array<Entity>).length > 0 || (this._level.entitiesByClass.get(56343) : Array<Entity>).length > 0)) {
+                var t: String;
                 if (!this.hasSaidEasterEgg && this._level.game.hero.inventory.countItemKind("Pan") > 0 && this._level.game.hero.inventory.countItemKind("TentacleWhip") > 0) {
                     this.hasSaidEasterEgg = true;
                     this.sid--;
                     t = GetText.inlineL113(Lang.t, "Tentacule grillée ! Très bon choix !", null);
                 } else {
-                    var sid3: Int;
-                    sid3 = this.sid;
-                    switch (sid3) {
+                    switch (this.sid) {
                         case 0:
                             t = GetText.inlineL113(Lang.t, "Tout est à vendre !", null);
                         case 1:
@@ -299,42 +288,23 @@ class Merchant extends en.Interactive {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(t, null, null, null);
                     if (this.lastSay != null) {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
-                        get4 = this.cd.fastCheck.get(226492416);
-                        var var181: Float;
-                        if (get4 == null) {
-                            var181 = 0.0;
-                        } else {
-                            var181 = get4.frames;
-                        }
-                        cd4._setF(226492416, var181 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var cd4: tool.Cooldown = this.cd;
+                        var cd5: tool.Cooldown = this.cd;
+                        var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
             } else {
-                var var222: String;
-                var222 = GetText.inlineL113(Lang.t, "Je n'ai rien à vous vendre, dégagez !", null);
+                var var222: String = GetText.inlineL113(Lang.t, "Je n'ai rien à vous vendre, dégagez !", null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var222, null, null, null);
                     if (this.lastSay != null) {
-                        var cd6: tool.Cooldown;
-                        cd6 = this.cd;
-                        var cd7: tool.Cooldown;
-                        cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
-                        get6 = this.cd.fastCheck.get(226492416);
-                        var var237: Float;
-                        if (get6 == null) {
-                            var237 = 0.0;
-                        } else {
-                            var237 = get6.frames;
-                        }
-                        cd6._setF(226492416, var237 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var cd6: tool.Cooldown = this.cd;
+                        var cd7: tool.Cooldown = this.cd;
+                        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        cd6._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }

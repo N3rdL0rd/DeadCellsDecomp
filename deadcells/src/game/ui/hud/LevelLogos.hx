@@ -90,11 +90,7 @@ class LevelLogos {
     public function getLevelBannerPixels(levelId: String): hxd.Pixels {
         var texturePath: String = "textures/loadingScreens/" + levelId + ".png";
         if (hxd.Res.get_loader().exists(texturePath)) {
-            var var8 = hxd.res.Image;
-            var var10: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(1);
-            var load2: hxd.res.Any = hxd.Res.load(texturePath);
-            var10[0] = load2.entry;
-            var loadedImage: hxd.res.Image = (cast Type.createInstance(var8, cast hl.types.ArrayDyn.alloc((@:privateAccess (cast cast hl.types.ArrayObj.alloc(var10) : hl.types.ArrayDyn).array), true)) : hxd.res.Image);
+            var loadedImage: hxd.res.Image = (cast Type.createInstance(hxd.res.Image, [hxd.Res.load(texturePath).entry]) : hxd.res.Image);
             return loadedImage.getPixels(hxd.PixelFormat.RGBA, null);
         }
         tool.log.LogUtils.logError("Could not find texture at location : " + texturePath + ".", cast { fileName: "src/ui/hud/LevelLogos.hx", lineNumber: 92, className: "ui.hud.LevelLogos", methodName: "getLevelBannerPixels" });

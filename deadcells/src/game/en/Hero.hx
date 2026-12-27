@@ -1564,9 +1564,11 @@ class Hero extends Entity {
     }
 
     public function tryToSubstractMoney(v: Int, noStats: Bool = false): Int {
-        var var5: Bool = v > this._level.game.data.money;
-        if (var5) {
-            v = this._level.game.data.money;
+        {
+            var var5: Bool = v > this._level.game.data.money;
+            if (var5) {
+                v = this._level.game.data.money;
+            }
         }
         this.substractMoney(v, noStats);
         return v;
@@ -6000,15 +6002,12 @@ this.applyHudLockFade();
         if (a.dmgType == DamageType.Poison) {
             this.life = 1;
             super.removeAllAffects(90);
-            var var48: Array<Dynamic>;
             if (prevLife != 1.0) {
-                var48 = this.affects[32];
-            } else {
-                return true;
+                return !(this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword"));
             }
-            return !(var48.length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword"));
+            return true;
         }
-        if (this.inventory.hasItem("ASP_Berzerker") && this.curRally >= 2.0 && this.life < this.curRally) {
+        if (this.inventory.hasItem("ASP_Berzerker") && this.curRally >= 2.0 && this.curRally > this.life) {
             this.life = 1;
             return true;
         }
@@ -6018,13 +6017,11 @@ this.applyHudLockFade();
                 return true;
             }
             var var120: Bool;
-            if (!(prevLife >= this.maxLife * 0.25) && !this.cd.fastCheck.exists(-1759510528)) {
-                var120 = false;
-            } else {
+            if (prevLife >= this.maxLife * 0.25 || this.cd.fastCheck.exists(-1759510528)) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var var95: Float;
-                var95 = (cast 45) * this.cd.baseFps;
+                var95 = 45 * this.cd.baseFps;
                 var var21: Bool;
                 if (cd2.fastCheck.exists(765460480)) {
                     var21 = true;
@@ -6033,6 +6030,8 @@ this.applyHudLockFade();
                     var21 = false;
                 }
                 var120 = !var21;
+            } else {
+                var120 = false;
             }
             if (var120 && (this._level.game.data.cgData == null || !this._level.game.data.cgData.oneShotProtectionDisabled)) {
                 this.life = 1;
@@ -6051,8 +6050,7 @@ this.applyHudLockFade();
             var141 = false;
         }
         if (var141 && Std.is(this._level.boss, en.mob.boss.Queen)) {
-            var lifeRatio: Float = this._level.boss.getLifeRatio();
-            if (this._level.boss.getLifeRatioForStep(3) < lifeRatio) {
+            if (this._level.boss.getLifeRatio() > this._level.boss.getLifeRatioForStep(3)) {
                 this.life = 1;
                 this.clearFocus();
                 super.cleanDOT();
@@ -6083,11 +6081,11 @@ this.applyHudLockFade();
         if (this.checkContinueMode(a)) {
             return true;
         }
-        if (!this._level.game.isTraining() && !this._level.game.isBossRush()) {
-            return super.tryToPreventDeath(a, prevLife);
+        if (this._level.game.isTraining() || this._level.game.isBossRush()) {
+            this.deathRespawn();
+            return true;
         }
-        this.deathRespawn();
-        return true;
+        return super.tryToPreventDeath(a, prevLife);
     }
 
     public function deathRespawn(): Void {
@@ -27751,157 +27749,71 @@ this.applyHudLockFade();
     }
 
     public function hudUpdatePerkStock(): Void {
-        var var23: String;
-        var var22: String;
-        var kind4: tool.InventItemKind;
-        var createItemIcon2: Icon;
-        var kind3: tool.InventItemKind;
-        var var27: Bool;
-        var var28: Float;
-        var var29: Null<Int>;
         var var1: HUD = HUD.ME;
+        var var22: String;
+        var var23: String;
         var1.perkStock.removeChildren();
-        for (var12 in var1.game.hero.inventory.items) {
-            if (var12._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = var12.kind;
-                switch (kind2) {
-                    case Weapon(var21):
-                        var23 = var21;
-                        var22 = var21;
-                    case Active(var33):
-                        var23 = var33;
-                        var22 = var33;
-                    case Talisman(var34):
-                        var23 = var34;
-                        var22 = var34;
-                    case BagItem(var35):
-                        var23 = var35;
-                        var22 = var35;
-                    case __D_Passive:
-                        var22 = null;
-                    case Consumable(var37):
-                        var23 = var37;
-                        var22 = var37;
-                    case PreciousLoot(var38):
-                        var23 = var38;
-                        var22 = var38;
-                    case Meta(var39):
-                        var23 = var39;
-                        var22 = var39;
-                    case Perk(var40):
-                        var23 = var40;
-                        var22 = var40;
-                    case Skin(var41):
-                        var23 = var41;
-                        var22 = var41;
-                    case Head(var42):
-                        var23 = var42;
-                        var22 = var42;
-                    case Aspect(var43):
-                        var23 = var43;
-                        var22 = var43;
-                    case BossRushStatueUnlock(var44):
-                        var23 = var44;
-                        var22 = var44;
+        for (item in var1.game.hero.inventory.items) {
+            if (item._itemData == null) {
+                switch (item.kind) {
+                    case Weapon(s): var23 = s; var22 = s;
+                    case Active(s): var23 = s; var22 = s;
+                    case Talisman(s): var23 = s; var22 = s;
+                    case BagItem(s): var23 = s; var22 = s;
+                    case __D_Passive: var22 = null;
+                    case Consumable(s): var23 = s; var22 = s;
+                    case PreciousLoot(s): var23 = s; var22 = s;
+                    case Meta(s): var23 = s; var22 = s;
+                    case Perk(s): var23 = s; var22 = s;
+                    case Skin(s): var23 = s; var22 = s;
+                    case Head(s): var23 = s; var22 = s;
+                    case Aspect(s): var23 = s; var22 = s;
+                    case BossRushStatueUnlock(s): var23 = s; var22 = s;
                 }
-                var12._itemData = dataItem.byId.get(var22);
+                item._itemData = Data.item.byId.get(var22);
             }
-            if (var12._itemData.group == 12) {
-                kind4 = var12.kind;
-                switch (kind4) {
-                    case Weapon(var52):
-                        var23 = var52;
-                        var22 = var52;
-                    case Active(var53):
-                        var23 = var53;
-                        var22 = var53;
-                    case Talisman(var54):
-                        var23 = var54;
-                        var22 = var54;
-                    case BagItem(var55):
-                        var23 = var55;
-                        var22 = var55;
-                    case __D_Passive:
-                        var22 = null;
-                    case Consumable(var57):
-                        var23 = var57;
-                        var22 = var57;
-                    case PreciousLoot(var58):
-                        var23 = var58;
-                        var22 = var58;
-                    case Meta(var59):
-                        var23 = var59;
-                        var22 = var59;
-                    case Perk(var60):
-                        var23 = var60;
-                        var22 = var60;
-                    case Skin(var61):
-                        var23 = var61;
-                        var22 = var61;
-                    case Head(var62):
-                        var23 = var62;
-                        var22 = var62;
-                    case Aspect(var63):
-                        var23 = var63;
-                        var22 = var63;
-                    case BossRushStatueUnlock(var64):
-                        var23 = var64;
-                        var22 = var64;
+            if (item._itemData.group == 12) {
+                switch (item.kind) {
+                    case Weapon(s): var23 = s; var22 = s;
+                    case Active(s): var23 = s; var22 = s;
+                    case Talisman(s): var23 = s; var22 = s;
+                    case BagItem(s): var23 = s; var22 = s;
+                    case __D_Passive: var22 = null;
+                    case Consumable(s): var23 = s; var22 = s;
+                    case PreciousLoot(s): var23 = s; var22 = s;
+                    case Meta(s): var23 = s; var22 = s;
+                    case Perk(s): var23 = s; var22 = s;
+                    case Skin(s): var23 = s; var22 = s;
+                    case Head(s): var23 = s; var22 = s;
+                    case Aspect(s): var23 = s; var22 = s;
+                    case BossRushStatueUnlock(s): var23 = s; var22 = s;
                 }
-                createItemIcon2 = Icon.createItemIcon(var22, var1.perkStock);
+                var createItemIcon2: Icon = Icon.createItemIcon(var22, var1.perkStock);
+                var var27: Bool;
                 if (var1.game != null && var1.game.hero != null && !var1.game.hero.destroyed) {
-                    kind3 = var12.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam97):
-                            var23 = enumParam97;
-                        case Active(enumParam98):
-                            var23 = enumParam98;
-                        case Talisman(enumParam99):
-                            var23 = enumParam99;
-                        case BagItem(enumParam100):
-                            var23 = enumParam100;
-                        case __D_Passive:
-                            var23 = null;
-                        case Consumable(enumParam101):
-                            var23 = enumParam101;
-                        case PreciousLoot(enumParam102):
-                            var23 = enumParam102;
-                        case Meta(enumParam103):
-                            var23 = enumParam103;
-                        case Perk(enumParam104):
-                            var23 = enumParam104;
-                        case Skin(enumParam105):
-                            var23 = enumParam105;
-                        case Head(enumParam106):
-                            var23 = enumParam106;
-                        case Aspect(enumParam107):
-                            var23 = enumParam107;
-                        case BossRushStatueUnlock(enumParam108):
-                            var23 = enumParam108;
+                    switch (item.kind) {
+                        case Weapon(s): var23 = s;
+                        case Active(s): var23 = s;
+                        case Talisman(s): var23 = s;
+                        case BagItem(s): var23 = s;
+                        case __D_Passive: var23 = null;
+                        case Consumable(s): var23 = s;
+                        case PreciousLoot(s): var23 = s;
+                        case Meta(s): var23 = s;
+                        case Perk(s): var23 = s;
+                        case Skin(s): var23 = s;
+                        case Head(s): var23 = s;
+                        case Aspect(s): var23 = s;
+                        case BossRushStatueUnlock(s): var23 = s;
                     }
                     var27 = var1.game.hero.hasPerkCooldownFor(null, var23);
                 } else {
                     var27 = false;
                 }
-                if (var27) {
-                    var28 = 0.25;
-                } else {
-                    var28 = var1.get_maxAlpha();
-                }
-                createItemIcon2.alpha = var28;
+                createItemIcon2.alpha = var27 ? 0.25 : var1.get_maxAlpha();
             }
         }
-        var perkStock3: h2d.Flow = var1.perkStock;
-        var perkStock2: h2d.Flow = var1.perkStock;
-        if (var1.game.hero.inventory.hasPerk()) {
-            var29 = 24;
-        } else {
-            var29 = 0;
-        }
-        perkStock3.set_minWidth(perkStock2.set_minHeight(var29));
+        var1.perkStock.set_minWidth(var1.perkStock.set_minHeight(var1.game.hero.inventory.hasPerk() ? 24 : 0));
         var1.updateLifeSize(null);
         var1.onResize();
     }

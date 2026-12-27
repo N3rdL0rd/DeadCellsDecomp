@@ -71,8 +71,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
     }
 
     public function triggerHeal(): Void {
-        var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(819986432);
+        this.hero.cd._unsetK(819986432);
         this.hero._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/hero/use_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
             if (!this.cd._hasSetF(1245708288, 1.5 * this.cd.baseFps, false)) {
@@ -90,7 +89,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             }
         }
         if (this.hero.inventory.hasItem("P_Health")) {
-            pct = cast 0;
+            pct = 0;
         }
         var v: Int = Std.int(cast(pct, Float) * this.hero.maxLife);
         var d: Float = 1.0;
@@ -102,7 +101,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
             }
         }
         new pow.Heal(this.hero, v, d, null);
-        super.set_healings(super.get_healings() - 1);
+        (cast this : tool.mainSkills.Heal).set_healings((cast this : tool.mainSkills.Heal).get_healings() - 1);
         this.healCalls = 0;
         HUD.ME.setHealings(super.get_healings(), super.get_maxHealings());
         this.hero._level.game.data.corruptedHealingKillCount = 0;

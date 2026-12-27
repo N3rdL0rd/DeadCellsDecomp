@@ -23,7 +23,8 @@ class BrambleLigament {
         this.oscilSpd = 0.01 + Math.random() * 0.01;
         var e: HSpriteBE;
         var i: Int = 0;
-        while (i < n) {
+        var max: Int = n;
+        while (i < max) {
             i++;
             var rand: Int = 1 + Std.random(5);
             var ind: Int = 1;
@@ -41,11 +42,14 @@ class BrambleLigament {
                         ind = 1;
                     }
                 case 3:
-                    ind = switch (rand) {
-                        case 1: 3;
-                        case 2: 4;
-                        case 3: 5;
-                        default: 6;
+                    if (rand == 1) {
+                        ind = 3;
+                    } else if (rand == 2) {
+                        ind = 4;
+                    } else if (rand == 3) {
+                        ind = 5;
+                    } else {
+                        ind = 6;
                     }
             }
             var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -66,16 +70,16 @@ class BrambleLigament {
             if (sb.tile.isDisposed() && assetsGameElements.pages.length == 1) {
                 sb.tile.setTexture(assetsGameElements.pages[0].innerTex);
             }
-            e = new HSpriteBE(sb, assetsGameElements, var57, var25);
-            var ePivot: SpritePivot = e.pivot;
+            var e2: HSpriteBE = new HSpriteBE(sb, assetsGameElements, var57, var25);
+            var ePivot: SpritePivot = e2.pivot;
             ePivot.centerFactorX = cast(var26, Float);
             ePivot.centerFactorY = cast(var27, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            e.updateTile();
-            e.a = alpha;
-            e.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
-            this.parts.push(e);
+            e2.updateTile();
+            e2.a = alpha;
+            e2.scaleY = (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1);
+            this.parts.push(e2);
         }
         this.visible = true;
         for (var34 in this.parts) {

@@ -301,47 +301,45 @@ class SoreLooser extends en.Mob {
     }
 
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
-        var var5: Array<{ var x: Int; var y: Int; }>;
-        var points: Array<tool.CPoint>;
+        var mob: en.mob.SoreLooser = this;
         if (this.aTarget.get_pf() != null) {
-            var5 = ([] : Array<{ var x: Int; var y: Int; }>);
-            points = this.aTarget.get_pf().getPoints();
-        } else {
-            return null;
-        }
-        for (var12 in points) {
-            var5.push({ x: var12.cx, y: var12.cy });
-        }
-        var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
-        for (var35 in 0...(dh.elementsCount)) {
-            var var57: Bool;
-            if (!dh.all[var35].out) {
-                var item2: { var x: Int; var y: Int; };
-                item2 = dh.all[var35].item;
-                var57 = !(Math.abs(this.aTarget.cx - item2.x) <= 6.0 && Math.abs(this.aTarget.cx - item2.x) > 1.0);
-            } else {
-                var57 = false;
+            var var5: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
+            for (var12 in this.aTarget.get_pf().getPoints()) {
+                var5.push({ x: var12.cx, y: var12.cy });
             }
-            if (var57) {
-                dh.all[var35].out = true;
+            var dh: tool.DecisionHelper = new tool.DecisionHelper((cast var5 : Array<Dynamic>));
+            for (var35 in 0...(dh.elementsCount)) {
+                var var57: Bool;
+                if (!dh.all[var35].out) {
+                    var item2: { var x: Int; var y: Int; };
+                    item2 = dh.all[var35].item;
+                    var57 = !(Math.abs(mob.aTarget.cx - item2.x) <= 6.0 && Math.abs(mob.aTarget.cx - item2.x) > 1.0);
+                } else {
+                    var57 = false;
+                }
+                if (var57) {
+                    dh.all[var35].out = true;
+                }
             }
-        }
-        for (var66 in 0...(dh.elementsCount)) {
-            if (!dh.all[var66].out) {
-                var var75: tool.DecisionHelper.DecisionElement;
-                var75 = dh.all[var66];
-                var75.score += (((cast dh.all[var66].item : { var x: Int; var y: Int; }).x < this.aTarget.cx ? -1 : 1) == this.aTarget.dir ? 5.0 : 0.0);
+            for (var66 in 0...(dh.elementsCount)) {
+                if (!dh.all[var66].out) {
+                    var var75: tool.DecisionHelper.DecisionElement;
+                    var75 = dh.all[var66];
+                    var75.score += (((mob.aTarget.cx > (cast dh.all[var66].item : { var x: Int; var y: Int; }).x ? -1 : 1) == mob.aTarget.dir ? 5.0 : 0.0));
+                }
             }
-        }
-        for (var94 in 0...(dh.elementsCount)) {
-            if (!dh.all[var94].out) {
-                dh.all[var94].item;
-                var var110: tool.DecisionHelper.DecisionElement;
-                var110 = dh.all[var94];
-                var110.score += Math.random();
+            for (var94 in 0...(dh.elementsCount)) {
+                if (!dh.all[var94].out) {
+                    var item3: { var x: Int; var y: Int; };
+                    item3 = dh.all[var94].item;
+                    var var110: tool.DecisionHelper.DecisionElement;
+                    var110 = dh.all[var94];
+                    var110.score += Math.random();
+                }
             }
+            return cast dh.getBest();
         }
-        return cast dh.getBest();
+        return null;
     }
 
     public override function behaviourAi(): Void {

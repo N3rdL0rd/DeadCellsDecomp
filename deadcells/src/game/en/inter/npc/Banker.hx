@@ -131,115 +131,111 @@ class Banker extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        if (!this._level.game.hasCinematic() && cast(this.bankVisitCount, Int) >= 2 && this.bankVisitCount != null) {
-            super.onGreet(h);
-            var random2: Int = Std.random(3);
-            var var44: String;
-            var var85: String;
-            var var141: String;
-            var var197: String;
-            switch (random2) {
-                case 0:
-                    var85 = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(var85, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd4: tool.Cooldown;
-                            cd4 = this.cd;
-                            var cd5: tool.Cooldown;
-                            cd5 = this.cd;
-                            var get4: tool.Cooldown.CdInst;
-                            get4 = this.cd.fastCheck.get(226492416);
-                            var var100: Float;
-                            if (get4 == null) {
-                                var100 = 0.0;
-                            } else {
-                                var100 = get4.frames;
-                            }
-                            cd4._setF(226492416, var100 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
-                case 1:
-                    var141 = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_2", null);
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(var141, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd6: tool.Cooldown;
-                            cd6 = this.cd;
-                            var cd7: tool.Cooldown;
-                            cd7 = this.cd;
-                            var get6: tool.Cooldown.CdInst;
-                            get6 = this.cd.fastCheck.get(226492416);
-                            var var156: Float;
-                            if (get6 == null) {
-                                var156 = 0.0;
-                            } else {
-                                var156 = get6.frames;
-                            }
-                            cd6._setF(226492416, var156 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
-                case 2:
-                    var197 = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_3", null);
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(var197, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd8: tool.Cooldown;
-                            cd8 = this.cd;
-                            var cd9: tool.Cooldown;
-                            cd9 = this.cd;
-                            var get8: tool.Cooldown.CdInst;
-                            get8 = this.cd.fastCheck.get(226492416);
-                            var var212: Float;
-                            if (get8 == null) {
-                                var212 = 0.0;
-                            } else {
-                                var212 = get8.frames;
-                            }
-                            cd8._setF(226492416, var212 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
-                default:
-                    var44 = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
-                    if (this.life > 0 && !this.destroyed) {
-                        super.say(var44, null, null, null);
-                        if (this.lastSay != null) {
-                            var cd2: tool.Cooldown;
-                            cd2 = this.cd;
-                            var cd3: tool.Cooldown;
-                            cd3 = this.cd;
-                            var get2: tool.Cooldown.CdInst;
-                            get2 = this.cd.fastCheck.get(226492416);
-                            var var21: Float;
-                            if (get2 == null) {
-                                var21 = 0.0;
-                            } else {
-                                var21 = get2.frames;
-                            }
-                            cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
-                            this.lastSay.hideBg();
-                            this.lastSay.tf.set_textColor(16777215);
-                        }
-                    }
-                    return;
-            }
-            if (!this.dropKeyOnCine) {
-                var key: en.inter.ItemDrop;
-                key = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
-                key.init();
-                key.dx = 0.56;
-                key.dy = -0.6;
-                var audioRecv = this._level.lAudio;
-                var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
-            }
+        if (this._level.game.hasCinematic() || cast(this.bankVisitCount, Int) < 2 || this.bankVisitCount == null) {
             return;
+        }
+        super.onGreet(h);
+        var s: String;
+        switch (Std.random(3)) {
+            case 0:
+                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
+                if (this.life > 0 && !this.destroyed) {
+                    super.say(s, null, null, null);
+                    if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
+                        cd4 = this.cd;
+                        var cd5: tool.Cooldown;
+                        cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
+                        get4 = this.cd.fastCheck.get(226492416);
+                        var var100: Float;
+                        if (get4 == null) {
+                            var100 = 0.0;
+                        } else {
+                            var100 = get4.frames;
+                        }
+                        cd4._setF(226492416, var100 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        this.lastSay.hideBg();
+                        this.lastSay.tf.set_textColor(16777215);
+                    }
+                }
+            case 1:
+                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_2", null);
+                if (this.life > 0 && !this.destroyed) {
+                    super.say(s, null, null, null);
+                    if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
+                        cd6 = this.cd;
+                        var cd7: tool.Cooldown;
+                        cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
+                        get6 = this.cd.fastCheck.get(226492416);
+                        var var156: Float;
+                        if (get6 == null) {
+                            var156 = 0.0;
+                        } else {
+                            var156 = get6.frames;
+                        }
+                        cd6._setF(226492416, var156 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        this.lastSay.hideBg();
+                        this.lastSay.tf.set_textColor(16777215);
+                    }
+                }
+            case 2:
+                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_3", null);
+                if (this.life > 0 && !this.destroyed) {
+                    super.say(s, null, null, null);
+                    if (this.lastSay != null) {
+                        var cd8: tool.Cooldown;
+                        cd8 = this.cd;
+                        var cd9: tool.Cooldown;
+                        cd9 = this.cd;
+                        var get8: tool.Cooldown.CdInst;
+                        get8 = this.cd.fastCheck.get(226492416);
+                        var var212: Float;
+                        if (get8 == null) {
+                            var212 = 0.0;
+                        } else {
+                            var212 = get8.frames;
+                        }
+                        cd8._setF(226492416, var212 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
+                        this.lastSay.hideBg();
+                        this.lastSay.tf.set_textColor(16777215);
+                    }
+                }
+            default:
+                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
+                if (this.life > 0 && !this.destroyed) {
+                    super.say(s, null, null, null);
+                    if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
+                        cd2 = this.cd;
+                        var cd3: tool.Cooldown;
+                        cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
+                        get2 = this.cd.fastCheck.get(226492416);
+                        var var21: Float;
+                        if (get2 == null) {
+                            var21 = 0.0;
+                        } else {
+                            var21 = get2.frames;
+                        }
+                        cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        this.lastSay.hideBg();
+                        this.lastSay.tf.set_textColor(16777215);
+                    }
+                }
+                return;
+        }
+        if (!this.dropKeyOnCine) {
+            var key: en.inter.ItemDrop;
+            key = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
+            key.init();
+            key.dx = 0.56;
+            key.dy = -0.6;
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEventAt((cast loader.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
         }
     }
 

@@ -238,49 +238,22 @@ class Revealed extends GameCinematic {
                     cx2 = hero2.cx;
                     var var55: Int;
                     var55 = hero2.cy + 1;
-                    var var80: LevelMap;
-                    var var82: Int;
-                    var var83: Int;
-                    if (var50.hasColl(cx2, var55)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var22: LevelMap;
+                    if (var50.hasColl(cx2, var55) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var30 = true;
+                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
+                        var var80: LevelMap;
                         if (hero2._level == null) {
-                            var22 = null;
+                            var80 = null;
                         } else {
-                            var22 = hero2._level.map;
+                            var80 = hero2._level.map;
                         }
-                        var groundYr: Float;
-                        groundYr = var22.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= groundYr && hero2.dy == 0.0) {
-                            var30 = true;
-                        } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var80 = null;
-                                } else {
-                                    var80 = hero2._level.map;
-                                }
-                                var82 = hero2.cx;
-                                var83 = hero2.cy;
-                                var30 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
-                            } else {
-                                var30 = false;
-                            }
-                        }
+                        var var82: Int;
+                        var82 = hero2.cx;
+                        var var83: Int;
+                        var83 = hero2.cy;
+                        var30 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
                     } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var80 = null;
-                            } else {
-                                var80 = hero2._level.map;
-                            }
-                            var82 = hero2.cx;
-                            var83 = hero2.cy;
-                            var30 = var82 >= 0 && var82 < var80.wid && var83 >= 0 && var83 < var80.hei && var80.collisions[var82 + var83 * var80.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
+                        var30 = false;
                     }
                 } else {
                     var30 = false;

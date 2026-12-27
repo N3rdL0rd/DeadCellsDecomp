@@ -983,8 +983,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         var frames: Array<Float> = this.frames;
         var vertexAttachment: spine.attachments.VertexAttachment;
         var vertices: Array<Float>;
-        var setupVertices: Array<Float>;
-        var i: Int;
+        var prev: Float;
         if (time < frames[0]) {
             vertexAttachment = (cast slotAttachment : spine.attachments.VertexAttachment);
             var _continueAfterSwitch6: Bool = false;
@@ -998,36 +997,31 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                         (cast verticesArray.splice(0, verticesArray.length) : Array<Float>);
                         return;
                     }
-                    var var62: Int;
-                    var62 = verticesArray.length;
-                    if (vertexCount < var62) {
-                        (cast verticesArray.splice(vertexCount, vertexCount - var62) : Array<Float>);
+                    var len1: Int = verticesArray.length;
+                    if (vertexCount < len1) {
+                        (cast verticesArray.splice(vertexCount, vertexCount - len1) : Array<Float>);
                     } else {
-                        if (var62 < vertexCount) {
-                            while (var62 < vertexCount) {
+                        if (len1 < vertexCount) {
+                            while (len1 < vertexCount) {
                                 verticesArray.push(0.0);
-                                var62++;
+                                len1++;
                             }
                         }
                     }
                     vertices = verticesArray;
                     if (vertexAttachment.bones == null) {
-                        setupVertices = vertexAttachment.vertices;
-                        i = 0;
-                        while (i < vertexCount) {
-                            var varrmw0: Float;
-                            varrmw0 = vertices[i];
-                            vertices[i] = varrmw0 + (setupVertices[i] - vertices[i]) * alpha;
-                            i++;
+                        var setupVertices1: Array<Float> = vertexAttachment.vertices;
+                        var i1: Int = 0;
+                        while (i1 < vertexCount) {
+                            vertices[i1] = vertices[i1] + (setupVertices1[i1] - vertices[i1]) * alpha;
+                            i1++;
                         }
                     } else {
                         alpha = 1.0 - alpha;
-                        i = 0;
-                        while (i < vertexCount) {
-                            var var87: Float;
-                            var87 = vertices[i];
-                            vertices[i] = vertices[i] * alpha;
-                            i++;
+                        var i2: Int = 0;
+                        while (i2 < vertexCount) {
+                            vertices[i2] = vertices[i2] * alpha;
+                            i2++;
                         }
                     }
                 }
@@ -1035,19 +1029,18 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
             }
             return;
         }
-        var var89: Int = verticesArray.length;
-        if (vertexCount < var89) {
-            (cast verticesArray.splice(vertexCount, vertexCount - var89) : Array<Float>);
+        var len2: Int = verticesArray.length;
+        if (vertexCount < len2) {
+            (cast verticesArray.splice(vertexCount, vertexCount - len2) : Array<Float>);
         } else {
-            if (var89 < vertexCount) {
-                while (var89 < vertexCount) {
+            if (len2 < vertexCount) {
+                while (len2 < vertexCount) {
                     verticesArray.push(0.0);
-                    var89++;
+                    len2++;
                 }
             }
         }
         vertices = verticesArray;
-        var setup: Float;
         if (time >= frames[frames.length - 1]) {
             var lastVertices: Array<Float> = frameVertices[frames.length - 1];
             if (alpha == 1.0) {
@@ -1056,27 +1049,25 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                 if (pose == 0) {
                     vertexAttachment = (cast slotAttachment : spine.attachments.VertexAttachment);
                     if (vertexAttachment.bones == null) {
-                        setupVertices = vertexAttachment.vertices;
-                        i = 0;
-                        while (i < vertexCount) {
-                            setup = setupVertices[i];
-                            vertices[i] = setup + (lastVertices[i] - setup) * alpha;
-                            i++;
+                        var setupVertices2: Array<Float> = vertexAttachment.vertices;
+                        var i3: Int = 0;
+                        while (i3 < vertexCount) {
+                            var setup1: Float = setupVertices2[i3];
+                            vertices[i3] = setup1 + (lastVertices[i3] - setup1) * alpha;
+                            i3++;
                         }
                     } else {
-                        i = 0;
-                        while (i < vertexCount) {
-                            vertices[i] = lastVertices[i] * alpha;
-                            i++;
+                        var i4: Int = 0;
+                        while (i4 < vertexCount) {
+                            vertices[i4] = lastVertices[i4] * alpha;
+                            i4++;
                         }
                     }
                 } else {
-                    i = 0;
-                    while (i < vertexCount) {
-                        var varrmw0: Float;
-                        varrmw0 = vertices[i];
-                        vertices[i] = varrmw0 + (lastVertices[i] - vertices[i]) * alpha;
-                        i++;
+                    var i5: Int = 0;
+                    while (i5 < vertexCount) {
+                        vertices[i5] = vertices[i5] + (lastVertices[i5] - vertices[i5]) * alpha;
+                        i5++;
                     }
                 }
             }
@@ -1087,42 +1078,39 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         var nextVertices: Array<Float> = frameVertices[frame];
         var frameTime: Float = frames[frame];
         var percent: Float = super.getCurvePercent(frame - 1, 1.0 - (time - frameTime) / (frames[frame - 1] - frameTime));
-        var prev: Float;
         if (alpha == 1.0) {
-            i = 0;
-            while (i < vertexCount) {
-                prev = prevVertices[i];
-                vertices[i] = prev + (nextVertices[i] - prev) * percent;
-                i++;
+            var i6: Int = 0;
+            while (i6 < vertexCount) {
+                prev = prevVertices[i6];
+                vertices[i6] = prev + (nextVertices[i6] - prev) * percent;
+                i6++;
             }
         } else {
             if (pose == 0) {
                 vertexAttachment = (cast slotAttachment : spine.attachments.VertexAttachment);
                 if (vertexAttachment.bones == null) {
-                    setupVertices = vertexAttachment.vertices;
-                    i = 0;
-                    while (i < vertexCount) {
-                        prev = prevVertices[i];
-                        setup = setupVertices[i];
-                        vertices[i] = setup + (prev + (nextVertices[i] - prev) * percent - setup) * alpha;
-                        i++;
+                    var setupVertices3: Array<Float> = vertexAttachment.vertices;
+                    var i7: Int = 0;
+                    while (i7 < vertexCount) {
+                        prev = prevVertices[i7];
+                        var setup2: Float = setupVertices3[i7];
+                        vertices[i7] = setup2 + (prev + (nextVertices[i7] - prev) * percent - setup2) * alpha;
+                        i7++;
                     }
                 } else {
-                    i = 0;
-                    while (i < vertexCount) {
-                        prev = prevVertices[i];
-                        vertices[i] = (prev + (nextVertices[i] - prev) * percent) * alpha;
-                        i++;
+                    var i8: Int = 0;
+                    while (i8 < vertexCount) {
+                        prev = prevVertices[i8];
+                        vertices[i8] = (prev + (nextVertices[i8] - prev) * percent) * alpha;
+                        i8++;
                     }
                 }
             } else {
-                i = 0;
-                while (i < vertexCount) {
-                    prev = prevVertices[i];
-                    var varrmw0: Float;
-                    varrmw0 = vertices[i];
-                    vertices[i] = varrmw0 + (prev + (nextVertices[i] - prev) * percent - vertices[i]) * alpha;
-                    i++;
+                var i9: Int = 0;
+                while (i9 < vertexCount) {
+                    prev = prevVertices[i9];
+                    vertices[i9] = vertices[i9] + (prev + (nextVertices[i9] - prev) * percent - vertices[i9]) * alpha;
+                    i9++;
                 }
             }
         }

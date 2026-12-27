@@ -22,11 +22,12 @@ class ShopStall extends en.Deco {
         }
         this.dir = var7;
         if (type == MerchantType.Heals) {
-            var var17: Int = (this.dir * -1 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var17) {
-                this.onDirChange(var17);
+            var e: Entity = this;
+            var var17: Int = (e.dir * -1 >= 0 ? 1 : -1);
+            if (e.onDirChange != null && e.dir != var17) {
+                e.onDirChange(var17);
             }
-            this.dir = var17;
+            e.dir = var17;
         }
         this.onScreenPadding = 300;
     }

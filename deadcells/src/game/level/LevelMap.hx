@@ -3907,51 +3907,21 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initPlatformOccupation(): Void {
-        for (r in this.rooms) {
-            if (r == null) {
-                continue;
-            }
-            for (m in (cast r.markers : Array<Marker>)) {
-                var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataRoomMarker = Data.roomMarker;
-                var byId2: haxe.ds.StringMap<Dynamic>;
-                byId2 = dataRoomMarker.byId;
-                var get2: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-                get2 = dataRoomMarker.byId.get(m.kind);
-                if (get2.pfOccupationDist != null) {
-                    var var47: Int;
-                    var47 = m.width + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int);
-                    for (dx in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...var47) {
-                        var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataRoomMarker2 = Data.roomMarker;
-                        var byId3: haxe.ds.StringMap<Dynamic>;
-                        byId3 = dataRoomMarker2.byId;
-                        var get3: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-                        get3 = dataRoomMarker2.byId.get(m.kind);
-                        var pfOccupationDist3: Null<Int>;
-                        pfOccupationDist3 = get3.pfOccupationDist;
-                        var pfOccupationDist2: Int;
-                        pfOccupationDist2 = cast(get3.pfOccupationDist, Int);
-                        var mHeight: Int;
-                        mHeight = m.height;
-                        var dataRoomMarker3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataRoomMarker3 = Data.roomMarker;
-                        var byId4: haxe.ds.StringMap<Dynamic>;
-                        byId4 = dataRoomMarker3.byId;
-                        var get4: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-                        get4 = dataRoomMarker3.byId.get(m.kind);
-                        var pfOccupationDist4: Null<Int>;
-                        pfOccupationDist4 = get4.pfOccupationDist;
-                        var var63: Int;
-                        var63 = mHeight + cast(get4.pfOccupationDist, Int);
-                        for (dy in -pfOccupationDist2...var63) {
-                            this.addPlatformOccupation(m.cx + r.x + dx, m.cy + r.y + dy, 0);
-                        }
-                    }
-                }
-            }
-        }
-    }
+		for (r in this.rooms) {
+			if (r == null) {
+				continue;
+			}
+			for (m in (cast r.markers : Array<Marker>)) {
+				if ((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist != null) {
+					for (dx in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...m.width + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)) {
+						for (dy in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...m.height + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)) {
+							this.addPlatformOccupation(m.cx + r.x + dx, m.cy + r.y + dy, 0);
+						}
+					}
+				}
+			}
+		}
+	}
 
     public function addPlatformOccupation(cx: Int, cy: Int, dist: Null<Int> = 1): Void {
         if (cast(dist, Int) < 0) {
@@ -4314,67 +4284,57 @@ class LevelMap implements hxbit.Serializable {
         var maxArea: Int = 0;
         var i: Int = 0;
         while (i < row.length) {
-            if (stack.length != 0) {
-                if (row[i] < row[stack.v[stack.length - 1]]) {
-                    stack.length--;
-                    var var81: Int;
-                    var81 = row[stack.v[stack.length]];
-                    var var85: Int;
-                    var85 = 0;
-                    var var86: Int;
-                    var86 = i;
-                    if (stack.length != 0) {
-                        var var99: Int;
-                        var99 = stack.v[stack.length - 1] + 1;
-                        var85 = var99;
-                        var86 = i - var99;
+            if (stack.length == 0 || row[stack.v[stack.length - 1]] <= row[i]) {
+                var var38: Int = i;
+                i++;
+                if (stack.length + 1 > stack.v.length) {
+                    var var48: Int = stack.v.length * 3 >> 1;
+                    var var53: Array<Int> = ([] : Array<Int>);
+                    if (var48 > 0) {
+                        var53[var48 - 1] = cast(null, Int);
                     }
-                    if (maxArea < var81 * var86) {
-                        maxArea = var81 * var86;
-                        var var18: Float;
-                        var18 = -var81 + 1;
-                        rect.xMin = var85;
-                        rect.yMin = var18;
-                        rect.xMax = var85 + var86;
-                        rect.yMax = var18 + var81;
-                        continue;
-                    }
-                    continue;
+                    (cast var53 : hl.types.ArrayBase).blit(0, cast stack.v, 0, stack.length);
+                    stack.v = var53;
+                }
+                stack.v[stack.length++] = var38;
+            } else {
+                stack.length--;
+                var var81: Int = row[stack.v[stack.length]];
+                var var85: Int = 0;
+                var var86: Int = i;
+                if (stack.length != 0) {
+                    var var99: Int = stack.v[stack.length - 1] + 1;
+                    var85 = var99;
+                    var86 = i - var99;
+                }
+                var varArea: Int = var81 * var86;
+                if (maxArea < varArea) {
+                    maxArea = varArea;
+                    var var18: Float = -var81 + 1;
+                    rect.xMin = var85;
+                    rect.yMin = var18;
+                    rect.xMax = (var85 : Float) + var86;
+                    rect.yMax = var18 + var81;
                 }
             }
-            var var38: Int = i;
-            i++;
-            if (stack.v.length < stack.length + 1) {
-                var var48: Int = stack.v.length * 3 >> 1;
-                var var53: Array<Int> = ([] : Array<Int>);
-                if (var48 > 0) {
-                    var53[var48 - 1] = cast(null, Int);
-                }
-                (cast var53 : hl.types.ArrayBase).blit(0, cast stack.v, 0, stack.length);
-                stack.v = var53;
-            }
-            var stackV: Array<Int> = stack.v;
-            var stackLength: Int = stack.length++;
-            stackV[stackLength] = var38;
         }
         while (stack.length != 0) {
             stack.length--;
-            var var120: Int;
-            var120 = row[stack.v[stack.length]];
+            var var120: Int = row[stack.v[stack.length]];
             var var124: Int = 0;
-            var var125: Int;
-            var125 = i;
+            var var125: Int = i;
             if (stack.length != 0) {
                 var var138: Int = stack.v[stack.length - 1] + 1;
                 var124 = var138;
                 var125 = i - var138;
             }
-            if (maxArea < var120 * var125) {
-                maxArea = var120 * var125;
+            var varArea2: Int = var120 * var125;
+            if (maxArea < varArea2) {
+                maxArea = varArea2;
                 var var144: Float = -var120 + 1;
                 rect.xMin = var124;
                 rect.yMin = var144;
-                rect.xMax = var124 + var125;
+                rect.xMax = (var124 : Float) + var125;
                 rect.yMax = var144 + var120;
             }
         }

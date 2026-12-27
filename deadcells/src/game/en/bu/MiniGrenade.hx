@@ -44,11 +44,14 @@ class MiniGrenade extends en.Bullet {
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
+        var random = Std.random;
         var lib2: SpriteLib = spr2.lib;
-        if (0 < 0 || !lib2.groups.exists("miniGrenade") || (lib2.groups.get("miniGrenade") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "miniGrenade";
+        var i: Int = 0;
+        var g: String = "miniGrenade";
+        if (i < 0 || !lib2.groups.exists(g) || !(i < (lib2.groups.get(g) : LibGroup).frames.length)) {
+            throw "Unknown group " + g;
         }
-        var var54: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("miniGrenade") : LibGroup).frames.length);
+        var var54: Int = (random == null ? Std.random : random)((lib2.groups.get(g) : LibGroup).frames.length);
         if (assetsGameElements != null) {
             if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";

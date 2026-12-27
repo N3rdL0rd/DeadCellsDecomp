@@ -44,167 +44,74 @@ class VoteWindowManager extends Process {
     }
 
     public function onVoteChange(): Void {
-        var tw2: Tweenie;
-        var var107: Int;
-        var var111: Int;
-        var windowBox: UIBox;
-        var var122: Int;
-        var get4: tool.Cooldown.CdInst;
-        var var40: (Void -> Dynamic);
-        var var128: (Void -> Float);
-        var var41: ((Dynamic) -> Void);
-        var var42: ((Float) -> Void);
-        var var43: Null<Float>;
-        var var130: Float;
-        var var44: TType;
-        var var45: Float;
-        var _tween: Tween;
-        var tw3: Tweenie;
-        var windowBox2: UIBox;
-        var var147: Int;
-        var pixelScale: Int;
-        var get5: tool.Cooldown.CdInst;
-        var var157: (Void -> Dynamic);
-        var var158: (Void -> Float);
-        var var159: ((Dynamic) -> Void);
-        var var160: ((Float) -> Void);
-        var var162: Null<Float>;
-        var var163: Float;
-        var var164: TType;
-        var var165: Float;
-        var vWindow2: FlowBox;
-        var var175: Float;
-        var vWindow3: FlowBox;
-        var var190: Int;
-        var windowBox3: UIBox;
-        var var209: Float;
-        var tw4: Tweenie;
-        var var216: (Void -> Dynamic);
-        var var217: (Void -> Float);
-        var var218: ((Dynamic) -> Void);
-        var var219: ((Float) -> Void);
-        var vWindow4: FlowBox;
-        var var229: Float;
-        var game: pr.Game = pr.Game.ME;
-        if (game == null || game.destroyed || this.destroyed) {
-            return;
-        }
-        var y: Float = 0.0;
-        var gameTwitchVotes: Array<tool.Cooldown.TwitchVote> = cast game.twitchVotes;
-        for (v in gameTwitchVotes) {
-            if (!v.isSuspended() && v.visible) {
-                v.onResize();
-                if (!v.cd._hasSetS(161480704, 99999.0, false)) {
-                    v.cd._setS(163577856, 0.45, false);
-                    if (Main.ME.options.twitchUIIsOnRight) {
-                        tw2 = this.tw;
-                        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                            var107 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var107 = hxd.Window.getInstance().get_width();
-                        }
-                        if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                            var111 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var111 = hxd.Window.getInstance().get_width();
-                        }
-                        windowBox = v.window.box;
-                        var122 = var111 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
-                        get4 = v.cd.fastCheck.get(163577856);
-                        var40 = () -> v.window.x;
-                        if (var40 == null) {
-                            var128 = null;
-                        } else {
-                            var128 = () -> cast(var40(), Float);
-                        }
-                        var41 = function(_setV: Dynamic) {
-        var vWindow: FlowBox = v.window;
-        vWindow.posChanged = true;
-        vWindow.x = cast(_setV, Float);
-    };
-                        var42 = var41;
-                        var43 = (var107 : Float);
-                        var130 = var122;
-                        var44 = TType.TElasticEnd;
-                        if (get4 == null) {
-                            var45 = 0.0;
-                        } else {
-                            var45 = get4.frames;
-                        }
-                        _tween = tw2.create_(var128, var42, var43, var130, var44, var45 / v.cd.baseFps * 1000.0);
-                    } else {
-                        tw3 = this.tw;
-                        windowBox2 = v.window.box;
-                        var147 = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
-                        pixelScale = Std.int(this.get_pixelScale());
-                        get5 = v.cd.fastCheck.get(163577856);
-                        var157 = () -> v.window.x;
-                        if (var157 == null) {
-                            var158 = null;
-                        } else {
-                            var158 = () -> cast(var157(), Float);
-                        }
-                        var159 = function(_setV: Dynamic) {
-        var vWindow: FlowBox = v.window;
-        vWindow.posChanged = true;
-        vWindow.x = cast(_setV, Float);
-    };
-                        var160 = var159;
-                        var162 = (-var147 : Float);
-                        var163 = pixelScale;
-                        var164 = TType.TElasticEnd;
-                        if (get5 == null) {
-                            var165 = 0.0;
-                        } else {
-                            var165 = get5.frames;
-                        }
-                        _tween = tw3.create_(var158, var160, var162, var163, var164, var165 / v.cd.baseFps * 1000.0);
-                    }
-                    vWindow2 = v.window;
-                    var175 = Std.int(y);
-                    vWindow2.posChanged = true;
-                    vWindow2.y = var175;
+    var game: pr.Game = pr.Game.ME;
+    if (game == null || game.destroyed || this.destroyed) {
+        return;
+    }
+    var y: Float = 0.0;
+    for (v in game.twitchVotes) {
+        if (!v.isSuspended() && v.visible) {
+            v.onResize();
+            if (!v.cd._hasSetS(161480704, 99999.0, false)) {
+                v.cd._setS(163577856, 0.45, false);
+                var var122: Int;
+                var get4: tool.Cooldown.CdInst;
+                if (Main.ME.options.twitchUIIsOnRight) {
+                    var tw2: Tweenie = this.tw;
+                    var var107: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+                    var var111: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+                    var windowBox: UIBox = v.window.box;
+                    var122 = var111 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
+                    get4 = v.cd.fastCheck.get(163577856);
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
+                        var vWindow: FlowBox = v.window;
+                        vWindow.posChanged = true;
+                        vWindow.x = cast(_setV, Float);
+                    }, (var107 : Float), var122, TType.TElasticEnd, (get4 == null ? 0.0 : get4.frames) / v.cd.baseFps * 1000.0);
                 } else {
-                    if (!v.cd.fastCheck.exists(163577856)) {
-                        vWindow3 = v.window;
-                        if (Main.ME.options.twitchUIIsOnRight) {
-                            if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
-                                var190 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                            } else {
-                                var190 = hxd.Window.getInstance().get_width();
-                            }
-                            windowBox3 = v.window.box;
-                            var209 = var190 - (windowBox3.wid + Std.int(windowBox3.padH * windowBox3.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
-                        } else {
-                            var209 = Std.int(this.get_pixelScale());
-                        }
-                        vWindow3.posChanged = true;
-                        vWindow3.x = var209;
-                        tw4 = this.tw;
-                        var216 = () -> v.window.y;
-                        if (var216 == null) {
-                            var217 = null;
-                        } else {
-                            var217 = () -> cast(var216(), Float);
-                        }
-                        var218 = function(_setV: Dynamic) {
-        var vWindow: FlowBox = v.window;
-        vWindow.posChanged = true;
-        vWindow.y = cast(_setV, Float);
-    };
-                        var219 = var218;
-                        _tween = tw4.create_(var217, var219, null, Std.int(y), TType.TEaseIn, 200.0);
-                    } else {
-                        vWindow4 = v.window;
-                        var229 = Std.int(y);
-                        vWindow4.posChanged = true;
-                        vWindow4.y = var229;
-                    }
+                    var tw3: Tweenie = this.tw;
+                    var windowBox2: UIBox = v.window.box;
+                    var var147: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
+                    var pixelScale: Int = Std.int(this.get_pixelScale());
+                    var get5: tool.Cooldown.CdInst = v.cd.fastCheck.get(163577856);
+                    var _tween2: Tween = tw3.create_(function(): Dynamic { return v.window.x; }, function(_setV: Dynamic): Void {
+                        var vWindow: FlowBox = v.window;
+                        vWindow.posChanged = true;
+                        vWindow.x = cast(_setV, Float);
+                    }, (-var147 : Float), pixelScale, TType.TElasticEnd, (get5 == null ? 0.0 : get5.frames) / v.cd.baseFps * 1000.0);
                 }
-                y += v.window.get_outerHeight() + Std.int(this.get_pixelScale());
+                var vWindow2: FlowBox = v.window;
+                vWindow2.posChanged = true;
+                vWindow2.y = Std.int(y);
+            } else {
+                if (!v.cd.fastCheck.exists(163577856)) {
+                    var vWindow3: FlowBox = v.window;
+                    var var209: Float;
+                    if (Main.ME.options.twitchUIIsOnRight) {
+                        var var190: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
+                        var windowBox3: UIBox = v.window.box;
+                        var209 = var190 - (windowBox3.wid + Std.int(windowBox3.padH * windowBox3.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
+                    } else {
+                        var209 = Std.int(this.get_pixelScale());
+                    }
+                    vWindow3.posChanged = true;
+                    vWindow3.x = var209;
+                    var tw4: Tweenie = this.tw;
+                    var _tween3: Tween = tw4.create_(function(): Dynamic { return v.window.y; }, function(_setV: Dynamic): Void {
+                        var vWindow: FlowBox = v.window;
+                        vWindow.posChanged = true;
+                        vWindow.y = cast(_setV, Float);
+                    }, null, Std.int(y), TType.TEaseIn, 200.0);
+                } else {
+                    var vWindow4: FlowBox = v.window;
+                    vWindow4.posChanged = true;
+                    vWindow4.y = Std.int(y);
+                }
             }
+            y += v.window.get_outerHeight() + Std.int(this.get_pixelScale());
         }
     }
+}
 
     public override function onResize(): Void {
         super.onResize();

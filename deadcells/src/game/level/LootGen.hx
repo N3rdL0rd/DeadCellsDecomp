@@ -172,7 +172,9 @@ class LootGen {
 
     public static function isDualWeapon(item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }): Bool {
         var tags: Array<{ var tag: String; }> = untyped item.tags;
-        for (tag in tags) {
+        var i = 0;
+        while (i < tags.length) {
+            var tag: { var tag: String; } = tags[i++];
             if (tag.tag == "DualWeaponBase" || tag.tag == "DualWeaponOffhand") {
                 return true;
             }
@@ -8563,23 +8565,22 @@ class LootGen {
                 s.pf.addOccupation(s.pt.cx + dir, null);
                 r.loots.push(RoomLoot.HiddenBlock(s.pt.cx, y, dir, i));
                 var tmp: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
-                for (var15 in this.hiddenBlockSpots) {
+                for (spot in this.hiddenBlockSpots) {
                     var var59: Bool;
-                    if (var15 != s) {
-                        var pt2: tool.CPoint;
-                        pt2 = var15.pt;
-                        var ptCx: Null<Float>;
-                        ptCx = (s.pt.cx : Float);
+                    if (spot != s) {
+                        var pt2: tool.CPoint = spot.pt;
+                        var otherPt: tool.CPoint = null;
+                        var ptCx: Null<Float> = (s.pt.cx : Float);
                         var var209: Float;
-                        if (null != null) {
+                        if (otherPt != null) {
                             var cx2: Float;
                             cx2 = pt2.cx;
                             var cy3: Float;
                             cy3 = pt2.cy;
                             var cx3: Float;
-                            cx3 = null.cx;
+                            cx3 = otherPt.cx;
                             var cy2: Float;
-                            cy2 = null.cy;
+                            cy2 = otherPt.cy;
                             var209 = Math.sqrt((cx2 - cx3) * (cx2 - cx3) + (cy3 - cy2) * (cy3 - cy2));
                         } else {
                             var cx4: Float;
@@ -8597,30 +8598,29 @@ class LootGen {
                         var59 = false;
                     }
                     if (var59) {
-                        tmp.push(var15);
+                        tmp.push(spot);
                     }
                 }
                 if (tmp.length >= 10) {
                     this.hiddenBlockSpots = tmp;
                 } else {
-                    tmp = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
-                    for (var233 in this.hiddenBlockSpots) {
+                    var tmp2: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+                    for (spot2 in this.hiddenBlockSpots) {
                         var var272: Bool;
-                        if (var233 != s) {
-                            var pt3: tool.CPoint;
-                            pt3 = var233.pt;
-                            var ptCx3: Null<Float>;
-                            ptCx3 = (s.pt.cx : Float);
+                        if (spot2 != s) {
+                            var pt3: tool.CPoint = spot2.pt;
+                            var otherPt2: tool.CPoint = null;
+                            var ptCx3: Null<Float> = (s.pt.cx : Float);
                             var var257: Float;
-                            if (null != null) {
+                            if (otherPt2 != null) {
                                 var cx5: Float;
                                 cx5 = pt3.cx;
                                 var cy5: Float;
                                 cy5 = pt3.cy;
                                 var cx6: Float;
-                                cx6 = null.cx;
+                                cx6 = otherPt2.cx;
                                 var cy6: Float;
-                                cy6 = null.cy;
+                                cy6 = otherPt2.cy;
                                 var257 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
                             } else {
                                 var cx7: Float;
@@ -8638,28 +8638,23 @@ class LootGen {
                             var272 = false;
                         }
                         if (var272) {
-                            tmp.push(var233);
+                            tmp2.push(spot2);
                         }
                     }
-                    if (tmp.length >= 10) {
-                        this.hiddenBlockSpots = tmp;
+                    if (tmp2.length >= 10) {
+                        this.hiddenBlockSpots = tmp2;
                     }
                 }
                 return r;
             }
         }
-        var var277: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = cast level.LootGen.LAST_LOG;
-        var var278: { var c: Int; var icon: h2d.Tile; var str: String; } = cast {};
-        var278.icon = null;
-        var278.str = " >>> WARNING: " + Std.string("no more hiddenBlockSpot available" + (hasForcedSubset ? " (using forced spot subset)" : ""));
-        var278.c = 12658701;
-        var277.push(var278);
+        level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string("no more hiddenBlockSpot available" + (hasForcedSubset ? " (using forced spot subset)" : "")), c: 12658701 });
         level.LootGen.LAST_LOG.push({ icon: null, str: " >>> ERROR: " + "ERROR: no room for it anywhere :(", c: 16711680 });
         if (null == null) {
             level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
         } else {
             level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-            level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
+            level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================" , c: 16777215 });
             level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
         }
         return null;
@@ -10704,10 +10699,7 @@ class LootGen {
     }
 
     public function randomGemOnMobs(): Int {
-        var var36: String = "";
-        var var155: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
-        var var156: { var c: Int; var icon: h2d.Tile; var str: String; };
-        var var159: String;
+        var var36: String;
         this.rseed = new Rand(this.baseSeed + 1);
         var rlist: RandList = new RandList(this.rseed.random, cast null);
         rlist.add(1, 200);
@@ -10728,8 +10720,7 @@ class LootGen {
                 }
             }
             var arrayPick2: Dynamic = rseed2.arrayPick((cast var15 : Array<Dynamic>));
-            var e: { var m: Mob; var r: Room; };
-            e = arrayPick2;
+            var e: { var m: Mob; var r: Room; } = arrayPick2;
             if (e != null) {
                 var gems: RandList = new RandList(this.rseed.random, cast null);
                 if (this.lInfos.group == 4) {
@@ -10747,37 +10738,22 @@ class LootGen {
                 switch (iKind) {
                     case PreciousLoot(_):
                         if (i._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem = Data.item;
-                            var iKind2: tool.InventItemKind;
-                            iKind2 = i.kind;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var iKind2: tool.InventItemKind = i.kind;
                             switch (iKind2) {
-                                case Weapon(enumParam176):
-                                    var36 = enumParam176;
-                                case Active(enumParam177):
-                                    var36 = enumParam177;
-                                case Talisman(enumParam178):
-                                    var36 = enumParam178;
-                                case BagItem(enumParam179):
-                                    var36 = enumParam179;
-                                case __D_Passive:
-                                    var36 = null;
-                                case Consumable(enumParam180):
-                                    var36 = enumParam180;
-                                case PreciousLoot(enumParam181):
-                                    var36 = enumParam181;
-                                case Meta(enumParam182):
-                                    var36 = enumParam182;
-                                case Perk(enumParam183):
-                                    var36 = enumParam183;
-                                case Skin(enumParam184):
-                                    var36 = enumParam184;
-                                case Head(enumParam185):
-                                    var36 = enumParam185;
-                                case Aspect(enumParam186):
-                                    var36 = enumParam186;
-                                case BossRushStatueUnlock(enumParam187):
-                                    var36 = enumParam187;
+                                case Weapon(enumParam176): var36 = enumParam176;
+                                case Active(enumParam177): var36 = enumParam177;
+                                case Talisman(enumParam178): var36 = enumParam178;
+                                case BagItem(enumParam179): var36 = enumParam179;
+                                case __D_Passive: var36 = null;
+                                case Consumable(enumParam180): var36 = enumParam180;
+                                case PreciousLoot(enumParam181): var36 = enumParam181;
+                                case Meta(enumParam182): var36 = enumParam182;
+                                case Perk(enumParam183): var36 = enumParam183;
+                                case Skin(enumParam184): var36 = enumParam184;
+                                case Head(enumParam185): var36 = enumParam185;
+                                case Aspect(enumParam186): var36 = enumParam186;
+                                case BossRushStatueUnlock(enumParam187): var36 = enumParam187;
                             }
                             i._itemData = dataItem.byId.get(var36);
                         }
@@ -10792,14 +10768,7 @@ class LootGen {
                     level.LootGen.LAST_LOG.push({ icon: null, str: "------------------------------------------------------", c: 4935796 });
                 } else {
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
-                    var155 = cast level.LootGen.LAST_LOG;
-                    var156 = cast {};
-                    var156.icon = null;
-                    var159 = "====== " + null;
-                    var36 = " ============================================================";
-                    var156.str = var159 + " ============================================================";
-                    var156.c = 16777215;
-                    var155.push(var156);
+                    level.LootGen.LAST_LOG.push({ icon: null, str: "====== " + null + " ============================================================", c: 16777215 });
                     level.LootGen.LAST_LOG.push({ icon: null, str: " ", c: 16777215 });
                 }
             }

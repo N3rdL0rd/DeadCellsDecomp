@@ -38,14 +38,16 @@ class Skinner extends en.Interactive {
         this._level.viewport.track(this._level.game.hero, null);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        var audioRecv = this._level.lAudio;
-        var loader: hxd.res.Loader = hxd.Res.get_loader();
-        gc.cm.__add(() -> audioRecv.playEvent((cast loader.loadCache("sfx/npc/skinner_exit.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(function(): Void {
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/npc/skinner_exit.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+        }, 0, null);
         gc.cm.__add(() -> gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0 - 72.0, null, 2.0, null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.disableBars();
-        (pr.Level.inlineL41(this._level.entitiesByClass, 21542) : Array<Dynamic>)[0].dance();
+        (pr.Level.inlineL41(this._level.entitiesByClass, 21542) : Array<en.inter.npc.Tailor>)[0].dance();
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

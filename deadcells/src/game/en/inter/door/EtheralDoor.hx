@@ -341,17 +341,12 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var28: Entity;
         var var4: Int;
-        var cd3: tool.Cooldown;
+        var var28: Entity;
         if (this.shouldOneShot(a)) {
             super.disableBar();
             if (a.carrier != null) {
-                if (a.carrier != null) {
-                    var28 = a.carrier;
-                } else {
-                    var28 = a.source;
-                }
+                var28 = (a.carrier != null ? a.carrier : a.source);
                 var4 = var28.dir;
             } else {
                 var4 = a.dirSourceToTarget();
@@ -361,8 +356,9 @@ class EtheralDoor extends en.inter.Door {
         } else {
             if (this._closed && !this.cd._hasSetF(-1535115264, 1.0, false)) {
                 if (this.item.hasAffix("ArmoredDoor")) {
-                    cd3 = this.cd;
-                    cd3._setF(413138944, (0.06 + Math.random() * 0.06) * this.cd.baseFps, false);
+                    var cd3: tool.Cooldown = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
+                    cd3._setF(413138944, (0.06 + Math.random() * 0.06) * cd4.baseFps, false);
                     this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.lastHitDir, 9220541, null);
                     if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
                         a.source.bump(this.lastHitDir * 0.03, 0.0, null);

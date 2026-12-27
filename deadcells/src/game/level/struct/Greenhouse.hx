@@ -202,15 +202,16 @@ class Greenhouse extends level.LevelStruct {
             rng3.seed = var66;
             exitH = ((Std.int(var66) & 1073741823) : Int) % ((height - 1 + 1) : Int);
         }
-        var var23: hl.Bytes = new hl.Bytes(8);
-        var23.setI32(0 << 2, (fromRight ? width - 1 : 0));
-        var23.setI32(0 + 1 << 2, startH);
-        var startPoint: Array<Int> = cast hl.types.ArrayBase.allocI32(var23, 2);
-        var var87: hl.Bytes = new hl.Bytes(8);
-        var87.setI32(0 << 2, (toLeft ? 0 : width - 1));
-        var87.setI32(0 + 1 << 2, exitH);
-        var exitPoint: Array<Int> = cast hl.types.ArrayBase.allocI32(var87, 2);
-        var isValid: ((tool.Labyrinth) -> Bool) = __anon_33540;
+        var startPoint: Array<Int> = [fromRight ? width - 1 : 0, startH];
+        var exitPoint: Array<Int> = [toLeft ? 0 : width - 1, exitH];
+        var isValid: (tool.Labyrinth -> Bool) = function(maze: tool.Labyrinth): Bool {
+            for (n in maze.nodes) {
+                if (n.children.length > 2 || (maze.endNode == n && n.children.length >= 2)) {
+                    return false;
+                }
+            }
+            return true;
+        };
         var maze: tool.Labyrinth = new tool.Labyrinth(width, height, startPoint, exitPoint);
         while (true) {
             maze.buildGraph(this.rng);
@@ -218,14 +219,7 @@ class Greenhouse extends level.LevelStruct {
                 break;
             }
         }
-        var createNode2: RoomNode = super.createNode("Combat", null, 75, null);
-        var var33: LinkConstraint;
-        if (fromRight) {
-            var33 = LinkConstraint.LeftOnly;
-        } else {
-            var33 = LinkConstraint.RightOnly;
-        }
-        var startRoom: RoomNode = createNode2.setConstraint(var33);
+        var startRoom: RoomNode = super.createNode("Combat", null, 75, null).setConstraint(fromRight ? LinkConstraint.LeftOnly : LinkConstraint.RightOnly);
         startRoom.set_parent(super.getId(enter));
         var objectMap: haxe.ds.ObjectMap<Dynamic,RoomNode> = new haxe.ds.ObjectMap<Dynamic,RoomNode>();
         objectMap.set(maze.startNode, startRoom);
@@ -234,74 +228,21 @@ class Greenhouse extends level.LevelStruct {
         while (toConnect.length > 0) {
             var origin: tool.Labyrinth.LabyrinthNode = toConnect[0];
             for (dest in origin.children) {
-                var roomOrigin: RoomNode;
-                roomOrigin = roomCorrespondance.get(origin);
-                var var115: Int;
-                var115 = Type.enumIndex(dest.get_direction());
-                var roomDest: RoomNode;
+                var roomOrigin: RoomNode = roomCorrespondance.get(origin);
                 var dir: LinkConstraint;
-                switch (var115) {
-                    case 0:
+                switch (dest.get_direction()) {
+                    case tool.NodeDirection.None:
                         throw "NO PATH";
-                    case 1:
-                    case 2:
+                    case tool.NodeDirection.Up:
+                        dir = LinkConstraint.UpOnly;
+                    case tool.NodeDirection.Down:
                         dir = LinkConstraint.DownOnly;
-                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
-                        roomDest.set_parent(roomOrigin);
-                        roomCorrespondance.set(dest, roomDest);
-                        if (dest.children.length == 0 && dest != maze.endNode) {
-                            if (addDeadends) {
-                                this.deadends.push(roomDest);
-                                continue;
-                            }
-                            continue;
-                        }
-                        toConnect.push(dest);
-                        continue;
-                    case 3:
+                    case tool.NodeDirection.Right:
                         dir = LinkConstraint.RightOnly;
-                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
-                        roomDest.set_parent(roomOrigin);
-                        roomCorrespondance.set(dest, roomDest);
-                        if (dest.children.length == 0 && dest != maze.endNode) {
-                            if (addDeadends) {
-                                this.deadends.push(roomDest);
-                                continue;
-                            }
-                            continue;
-                        }
-                        toConnect.push(dest);
-                        continue;
-                    case 4:
+                    case tool.NodeDirection.Left:
                         dir = LinkConstraint.LeftOnly;
-                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
-                        roomDest.set_parent(roomOrigin);
-                        roomCorrespondance.set(dest, roomDest);
-                        if (dest.children.length == 0 && dest != maze.endNode) {
-                            if (addDeadends) {
-                                this.deadends.push(roomDest);
-                                continue;
-                            }
-                            continue;
-                        }
-                        toConnect.push(dest);
-                        continue;
-                    default:
-                        roomDest = super.createNode("Combat", null, 75, null).setConstraint(var33);
-                        roomDest.set_parent(roomOrigin);
-                        roomCorrespondance.set(dest, roomDest);
-                        if (dest.children.length == 0 && dest != maze.endNode) {
-                            if (addDeadends) {
-                                this.deadends.push(roomDest);
-                                continue;
-                            }
-                            continue;
-                        }
-                        toConnect.push(dest);
-                        continue;
                 }
-                dir = LinkConstraint.UpOnly;
-                roomDest = super.createNode("Combat", null, 75, null).setConstraint(dir);
+                var roomDest: RoomNode = super.createNode("Combat", null, 75, null).setConstraint(dir);
                 roomDest.set_parent(roomOrigin);
                 roomCorrespondance.set(dest, roomDest);
                 if (dest.children.length == 0 && dest != maze.endNode) {

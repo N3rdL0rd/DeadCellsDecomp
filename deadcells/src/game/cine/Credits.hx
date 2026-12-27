@@ -65,13 +65,12 @@ class Section extends h2d.Flow {
 
     public function addRole(str: String, big: Bool): Void {
         this.removeRole();
-        var title: Text = new Text(null, true, false, 1.0, null, null);
+        var title: Text = new Text(null, true, false, null, null, null);
         this.texts.push(title);
         title.set_text(str);
         if (big || this.lastWasBig) {
             new h2d.Bitmap(Section.BIG_SPACER_TILE, this);
         }
-        var mainFlow: h2d.Flow;
         if (big) {
             var leftFlow: h2d.Flow = new h2d.Flow(null);
             leftFlow.set_isVertical(true);
@@ -85,7 +84,7 @@ class Section extends h2d.Flow {
             rightFlow.set_verticalAlign(h2d.FlowAlign.Top);
             this.nameFlows.push(rightFlow);
             rightFlow.set_minWidth(rightFlow.set_maxWidth(512));
-            mainFlow = new h2d.Flow(null);
+            var mainFlow: h2d.Flow = new h2d.Flow(null);
             mainFlow.set_isVertical(false);
             mainFlow.set_verticalAlign(h2d.FlowAlign.Top);
             mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
@@ -110,15 +109,15 @@ class Section extends h2d.Flow {
             nameFlow.set_verticalAlign(h2d.FlowAlign.Top);
             this.nameFlows.push(nameFlow);
             nameFlow.set_minWidth(nameFlow.set_maxWidth(512));
-            mainFlow = new h2d.Flow(null);
-            mainFlow.set_isVertical(false);
-            mainFlow.set_verticalAlign(h2d.FlowAlign.Top);
-            mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-            this.splitFlows.push(mainFlow);
+            var mainFlow2: h2d.Flow = new h2d.Flow(null);
+            mainFlow2.set_isVertical(false);
+            mainFlow2.set_verticalAlign(h2d.FlowAlign.Top);
+            mainFlow2.set_horizontalAlign(h2d.FlowAlign.Middle);
+            this.splitFlows.push(mainFlow2);
             titleFlow.addChild(title);
-            mainFlow.addChild(titleFlow);
-            mainFlow.addChild(nameFlow);
-            super.addChild(mainFlow);
+            mainFlow2.addChild(titleFlow);
+            mainFlow2.addChild(nameFlow);
+            super.addChild(mainFlow2);
             this.lastNameFlow = nameFlow;
         }
         this.lastWasBig = big;
@@ -130,10 +129,9 @@ class Section extends h2d.Flow {
     }
 
     public function addName(str: String, validateStr: String): Void {
-        var t: Text = new Text(null, true, false, 1.0, null, null);
+        var t: Text = new Text(null, true, false, null, null, null);
         this.texts.push(t);
-        var var14: String = (str == null ? validateStr : str);
-        t.set_text(var14);
+        t.set_text(str == null ? validateStr : str);
         var tColor: h3d.Vector = t.color;
         tColor.x = 0.7333333333333333;
         tColor.y = 0.7333333333333333;

@@ -381,10 +381,14 @@ class MapGenerator {
 
     public function chooseTemplate(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } {
         this.setTemplatesScore(validTemplates, context);
-        var var6: ((Dynamic, Dynamic) -> Int) = (((a, b) -> b.score - a.score) == null ? null : (a, b) -> b.score - a.score);
+        var var6: ((Dynamic, Dynamic) -> Int) = (((a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score) == null ? null : (a: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }, b: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }) -> b.score - a.score);
         validTemplates.sort(var6);
         var var4: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>);
-        for (var13 in validTemplates) {
+        var i: Int = 0;
+        var arr: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }> = validTemplates;
+        while (i < arr.length) {
+            var var13: { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } = arr[i];
+            i++;
             if (var13.useCount == 0) {
                 var4.push(var13);
             }
@@ -398,9 +402,7 @@ class MapGenerator {
         var validTemplatesLength: Int = validTemplates.length;
         var var41: Float = (rnd2.seed * 16807.0) % 2147483647.0;
         rnd2.seed = var41;
-        var var43: Int = Std.int(var41) & 1073741823;
-        var var44: Int = (b < validTemplatesLength ? b : validTemplatesLength);
-        return cast validTemplates[var43 % var44];
+        return cast validTemplates[((Std.int(var41) & 1073741823) : Int) % (b < validTemplatesLength ? b : validTemplatesLength)];
     }
 
     public function setTemplatesScore(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
@@ -460,37 +462,30 @@ class MapGenerator {
     }
 
     public function checkLinkConstraint(childRoom: RoomNode, parentLink: RoomTemplateLink): Bool {
-        var var3: Int = Type.enumIndex(childRoom.parentLinkConstraint);
-        var var25: Bool;
-        switch (var3) {
-            case 0:
+        switch (childRoom.parentLinkConstraint) {
+            case All:
                 return true;
-            case 1:
+            case NeverDown:
                 return parentLink.dir != LinkDirection.Down;
-            case 2:
+            case NeverUp:
                 return parentLink.dir != LinkDirection.Up;
-            case 3:
+            case NeverRight:
                 return parentLink.dir != LinkDirection.Right;
-            case 4:
+            case NeverLeft:
                 return parentLink.dir != LinkDirection.Left;
-            case 5:
+            case HorizontalOnly:
                 return !parentLink.vert;
-            case 6:
+            case VerticalOnly:
                 return parentLink.vert;
-            case 7:
-                if (!parentLink.vert) {
-                    var25 = parentLink.doorX > 0;
-                } else {
-                    return false;
-                }
-                return var25 == this.get_levelLeftToRight();
-            case 8:
+            case HorizontalLevelDirOnly:
+                return !parentLink.vert && parentLink.doorX > 0 == this.get_levelLeftToRight();
+            case RightOnly:
                 return parentLink.dir == LinkDirection.Right;
-            case 9:
+            case LeftOnly:
                 return parentLink.dir == LinkDirection.Left;
-            case 10:
+            case UpOnly:
                 return parentLink.dir == LinkDirection.Up;
-            case 11:
+            case DownOnly:
                 return parentLink.dir == LinkDirection.Down;
             default:
                 return false;

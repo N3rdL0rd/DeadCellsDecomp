@@ -301,47 +301,36 @@ class SeedErrorException {
         var room: { function hasNext(): Bool; function next(): String; } = this.roomErrors.keys();
         while (room.hasNext()) {
             var room11: String = room.next();
-            var var7: String = room11 + " => ";
-            var get2: Null<Int>;
-            get2 = this.roomErrors.get(room11);
-            var var24: String = (get2 == null ? null : Std.string(get2));
-            ret = ret + var7 + var24 + "\n";
+            ret += room11 + " => " + this.roomErrors.get(room11) + "\n";
         }
-        ret = ret + "\nStructure:\n";
+        ret += "\nStructure:\n";
         var zStack: Array<RoomNode> = [this.root];
         while (zStack.length > 0) {
             var stack: Array<RoomNode> = [zStack.shift()];
-            var var48: String = ret + "digraph " + stack[0].uid + "Root {\n";
-            ret = var48;
+            ret += "digraph " + stack[0].uid + "Root {\n";
             while (stack.length > 0) {
                 var room1: RoomNode = stack.shift();
                 var roomDesc: String = Std.string(room1) + "";
                 if (room1.parentLinkConstraint != LinkConstraint.All) {
-                    roomDesc = roomDesc + "\n" + Std.string(room1.parentLinkConstraint);
+                    roomDesc += "\n" + Std.string(room1.parentLinkConstraint);
                 }
                 if (cast(this.roomErrors.get(room1.uid), Int) > 0) {
-                    var get3: Null<Int> = this.roomErrors.get(room1.uid);
-                    var var70: String = (get3 == null ? null : Std.string(get3));
-                    roomDesc = roomDesc + "\nErrors: " + var70;
+                    roomDesc += "\nErrors: " + this.roomErrors.get(room1.uid);
                 }
-                var var81: String = ret + "\t" + room1.uid + "[label=\"" + roomDesc + "\"";
-                ret = var81;
+                ret += "\t" + room1.uid + "[label=\"" + roomDesc + "\"";
                 if (cast(this.roomErrors.get(room1.uid), Int) > 0) {
-                    ret = ret + ", color=red";
+                    ret += ", color=red";
                 }
-                var var91: String = ret + "];\n";
-                ret = var91;
-                var child: RoomNode = null;
-                for (child_it in room1.children) {
-                    child = child_it;
+                ret += "];\n";
+                for (child in room1.children) {
                     stack.push(child);
-                    ret = ret + "\t" + room1.uid + " -> " + child.uid + ";\n";
+                    ret += "\t" + room1.uid + " -> " + child.uid + ";\n";
                 }
                 for (child in room1.zChildren) {
                     zStack.push(child);
                 }
             }
-            ret = ret + "}\n";
+            ret += "}\n";
         }
         return ret;
     }

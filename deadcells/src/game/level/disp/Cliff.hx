@@ -2245,85 +2245,19 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function thunder(index: Int, lowPitch: Bool): Void {
-        var cd2: Cooldown = this.cd;
-        var var42: Int = 427819008 | (index & 4194303);
-        var var47: Float = (index + 1) * 0.33 * this.cd.baseFps;
-        var var11: (Void -> Void) = () -> {
-        var var21: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var25: Array<Float>;
+    this.cd._setCd(427819008 | (index & 4194303), (index + 1) * 0.33 * this.cd.baseFps, false, () -> {
         var ratio: Float = this.getCurrentNearBorderRatio();
         var volume: Float = ratio * (1.0 - index * 0.1);
         if (volume > 0.0) {
             var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
             var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
-            if (Data.truelle == null) {
-                var21 = null;
-            } else {
-                var21 = Data.truelle.byId.get("CliffParallaxThunderLowPass");
-            }
-            if (var21 == null) {
-                var25 = null;
-            } else {
-                var25 = var21.value0;
-            }
-            var lowPassGain: Float = var25[index];
+            var inf: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxThunderLowPass"));
+            var arr: Array<Float> = (inf == null ? null : inf.value0);
+            var lowPassGain: Float = arr[index];
             event.lowPass = lowPassGain;
         }
-        return;
-    };
-        var var51: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
-        var var52: Float = var51;
-        var var14: CdInst = cd2._getCdObject(var42);
-        if (var14 == null || !(var51 < var14.frames) || !false) {
-            if (var51 <= 0.0) {
-                if (var14 != null) {
-                    cd2.cdList.remove(var14);
-                    var14.frames = 0.0;
-                    var14.cb = null;
-                    cd2.fastCheck.remove(var14.k);
-                }
-            } else {
-                cd2.fastCheck.set(var42, true);
-                if (var14 != null) {
-                    var14.frames = var51;
-                } else {
-                    cd2.cdList.push(new CdInst(var42, var51));
-                }
-            }
-            if (var11 != null) {
-                if (var52 <= 0.0) {
-                    var var67: Float;
-                    var67 = this.getCurrentNearBorderRatio() * (1.0 - index * 0.1);
-                    if (var67 > 0.0) {
-                        var arrayPick2: hxd.res.Sound;
-                        arrayPick2 = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
-                        var playEvent2: Event;
-                        playEvent2 = this.level.lAudio.playEvent(arrayPick2, var67, null, null);
-                        var var34: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                        if (Data.truelle == null) {
-                            var34 = null;
-                        } else {
-                            var34 = Data.truelle.byId.get("CliffParallaxThunderLowPass");
-                        }
-                        var var38: Array<Float>;
-                        if (var34 == null) {
-                            var38 = null;
-                        } else {
-                            var38 = var34.value0;
-                        }
-                        playEvent2.lowPass = var38[index];
-                    }
-                } else {
-                    var var81: CdInst;
-                    var81 = cd2._getCdObject(var42);
-                    if (var81 == null) {
-                        throw 'cannot bind onComplete($var42): cooldown $var42 isn\'t running';
-                    }
-                    var81.cb = var11;
-                }
-            }
-        }
-    }
+    });
+}
 
     public function parallaxFlash(index: Int): Void {
         for (parallax_ in this.lightningParallaxes) {
@@ -2563,73 +2497,7 @@ class Cliff extends DynamicBiomeDisp {
             var var73: Float;
             var camFogBufferZone: Float;
             var var94: Float;
-            if (this.lmap != null) {
-                if (this.lmap.rooms[0] != null) {
-                    if (this.lmap.rooms[0].isInZBranch()) {
-                        if (this.level.map.rooms[1].flags.value & 8 != 0) {
-                            camY = Std.int(py * 0.041666666666666664);
-                            camRy = py % 24.0 * 0.041666666666666664 * 2.0;
-                            if (camRy > 0.0) {
-                                var59 = this.cliffXperY[camY - 1];
-                                cliffX = var59 + (this.cliffXperY[camY] - var59) * (camRy - 1.0);
-                            } else {
-                                var73 = this.cliffXperY[camY + 1];
-                                cliffX = var73 + (this.cliffXperY[camY] - var73) * (camRy + 1.0);
-                            }
-                            cliffX *= 24.0;
-                            camFogBufferZone = cast(this.lmap.biome.camEffects.ambianceChangeBufferSize, Float) * 24.0;
-                            var94 = (px - cliffX + camFogBufferZone) / camFogBufferZone;
-                            if (clamped) {
-                                if (var94 < 0.0) {
-                                    return 0.0;
-                                }
-                                return (var94 > 1.0 ? 1.0 : var94);
-                            }
-                            return var94;
-                        }
-                    } else {
-                        camY = Std.int(py * 0.041666666666666664);
-                        camRy = py % 24.0 * 0.041666666666666664 * 2.0;
-                        if (camRy > 0.0) {
-                            var59 = this.cliffXperY[camY - 1];
-                            cliffX = var59 + (this.cliffXperY[camY] - var59) * (camRy - 1.0);
-                        } else {
-                            var73 = this.cliffXperY[camY + 1];
-                            cliffX = var73 + (this.cliffXperY[camY] - var73) * (camRy + 1.0);
-                        }
-                        cliffX *= 24.0;
-                        camFogBufferZone = cast(this.lmap.biome.camEffects.ambianceChangeBufferSize, Float) * 24.0;
-                        var94 = (px - cliffX + camFogBufferZone) / camFogBufferZone;
-                        if (clamped) {
-                            if (var94 < 0.0) {
-                                return 0.0;
-                            }
-                            return (var94 > 1.0 ? 1.0 : var94);
-                        }
-                        return var94;
-                    }
-                } else {
-                    camY = Std.int(py * 0.041666666666666664);
-                    camRy = py % 24.0 * 0.041666666666666664 * 2.0;
-                    if (camRy > 0.0) {
-                        var59 = this.cliffXperY[camY - 1];
-                        cliffX = var59 + (this.cliffXperY[camY] - var59) * (camRy - 1.0);
-                    } else {
-                        var73 = this.cliffXperY[camY + 1];
-                        cliffX = var73 + (this.cliffXperY[camY] - var73) * (camRy + 1.0);
-                    }
-                    cliffX *= 24.0;
-                    camFogBufferZone = cast(this.lmap.biome.camEffects.ambianceChangeBufferSize, Float) * 24.0;
-                    var94 = (px - cliffX + camFogBufferZone) / camFogBufferZone;
-                    if (clamped) {
-                        if (var94 < 0.0) {
-                            return 0.0;
-                        }
-                        return (var94 > 1.0 ? 1.0 : var94);
-                    }
-                    return var94;
-                }
-            } else {
+            if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || this.level.map.rooms[1].flags.value & 8 != 0) {
                 camY = Std.int(py * 0.041666666666666664);
                 camRy = py % 24.0 * 0.041666666666666664 * 2.0;
                 if (camRy > 0.0) {

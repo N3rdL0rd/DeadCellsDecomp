@@ -984,26 +984,22 @@ class BiomeDisp extends LevelDisp {
 
     public function computeDirtTileBoundaries(dirtPresenceByPositionId: haxe.ds.IntMap<Bool>): Void {
         var pendingTileBoundaries: Array<hxd.clipper.Rect> = ([] : Array<hxd.clipper.Rect>);
-        var currentTileBoundary: hxd.clipper.Rect;
-        var hasDirt: Bool;
+        var currentTileBoundary: hxd.clipper.Rect = null;
+        var hasDirt: Bool = false;
         this.dirtTileBoundaries = ([] : Array<hxd.clipper.Rect>);
         var getCurrentTileData: ((Int, Int) -> hxd.clipper.Rect) = function(cx: Int, cy: Int): hxd.clipper.Rect {
-        var pendingTileBoundariesLength: Int = pendingTileBoundaries.length;
-        for (i in 0...pendingTileBoundariesLength) {
-            if (cx >= pendingTileBoundaries[i].left && pendingTileBoundaries[i].right >= cx) {
-                return pendingTileBoundaries[i];
+            for (i in 0...pendingTileBoundaries.length) {
+                if (cx >= pendingTileBoundaries[i].left && pendingTileBoundaries[i].right >= cx) {
+                    return pendingTileBoundaries[i];
+                }
+                if (cx - 1 >= pendingTileBoundaries[i].left && pendingTileBoundaries[i].right >= cx - 1 && cy == pendingTileBoundaries[i].top) {
+                    return pendingTileBoundaries[i];
+                }
             }
-            if (cx - 1 >= pendingTileBoundaries[i].left && pendingTileBoundaries[i].right >= cx - 1 && cy == pendingTileBoundaries[i].top) {
-                return pendingTileBoundaries[i];
-            }
-        }
-        return null;
-    };
-        var lmapHei: Int = this.lmap.hei;
-        for (cy in 0...lmapHei) {
-            var lmapWid: Int;
-            lmapWid = this.lmap.wid;
-            for (cx in 0...lmapWid) {
+            return null;
+        };
+        for (cy in 0...this.lmap.hei) {
+            for (cx in 0...this.lmap.wid) {
                 var var18: hxd.clipper.Rect;
                 var18 = getCurrentTileData(cx, cy);
                 currentTileBoundary = var18;
@@ -1023,14 +1019,9 @@ class BiomeDisp extends LevelDisp {
                     if (var18 != null && var18.top != cy) {
                         var18.bottom = cy;
                         pendingTileBoundaries.remove(var18);
-                        var var30: Int;
-                        var30 = var18.right;
-                        var30 = var18.right + 1;
-                        var18.right = var30;
+                        var18.right += 1;
                         this.dirtTileBoundaries.push(var18);
-                        var left2: Int;
-                        left2 = var18.left;
-                        if (left2 < cx && var18.right >= cx) {
+                        if (var18.left < cx && var18.right >= cx) {
                             pendingTileBoundaries.push(new hxd.clipper.Rect(currentTileBoundary.left, cy, cx - 1, cy));
                         }
                     }

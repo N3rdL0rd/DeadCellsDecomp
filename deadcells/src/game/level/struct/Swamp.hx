@@ -44,8 +44,7 @@ class Swamp extends level.LevelStruct {
     };
         buildBigTree(1);
         var var26: Array<Int> = ([] : Array<Int>);
-        var treesLength: Int = this.trees.length;
-        for (i in 0...treesLength) {
+        for (i in 0...this.trees.length) {
             var26.push(i);
         }
         this.treeIds = var26;
@@ -55,9 +54,7 @@ class Swamp extends level.LevelStruct {
         rng2.seed = var98;
         this.exitTreeId = ((Std.int(var98) & 1073741823) : Int) % 2;
         this.createBranch(super.createExit("T_SwampHeart", null, null, "exit"), this.exitTreeId);
-        var node: RoomNode = null;
-        for (node_it in super.createCursedChestNodes(1.0)) {
-            node = node_it;
+        for (node in super.createCursedChestNodes(1.0)) {
             this.createBranch(node);
         }
         this.createBranch(super.createNode("Shop", null, null, null));

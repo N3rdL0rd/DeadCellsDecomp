@@ -132,23 +132,17 @@ class CarnivorousPlant extends en.LevelTrap {
     }
 
     public function setOpenSprites(): Void {
-        var rootSprite2: HSprite = this.rootSprite;
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-                rootSprite2.set(assetsGameElements, "flytrapOpen_Plants");
+        this.rootSprite.set(Assets.gameElements, "flytrapOpen_Plants");
         this.backSprite.set_visible(true);
-        var frontSprite2: HSprite = this.frontSprite;
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-                frontSprite2.set(assetsGameElements2, "flytrapOpen_MouthFront");
+        this.frontSprite.set(Assets.gameElements, "flytrapOpen_MouthFront");
+        return;
     }
 
     public function setClosedSprites(): Void {
-        var rootSprite2: HSprite = this.rootSprite;
-        var assetsGameElements: SpriteLib = Assets.gameElements;
-                rootSprite2.set(assetsGameElements, "flytrapClosed_Plants");
+        this.rootSprite.set(Assets.gameElements, "flytrapClosed_Plants");
         this.backSprite.set_visible(false);
-        var frontSprite2: HSprite = this.frontSprite;
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-                frontSprite2.set(assetsGameElements2, "flytrapClosed_Mouth");
+        this.frontSprite.set(Assets.gameElements, "flytrapClosed_Mouth");
+        var x: Int = 0;
     }
 
     public function open(): Void {

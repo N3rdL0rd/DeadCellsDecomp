@@ -54,7 +54,7 @@ class TombstoneEntity extends Entity {
             this.etheral = true;
             super.disableAllPhysics();
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1426063360, cast(this.get_itemInf().props.duration, Float) * this.cd.baseFps, false);
+            cd2._setF(1426063360, cast(this.get_itemInf().props.duration, Float) * cd2.baseFps, false);
             super.setAffectS(5, cast(this.get_itemInf().props.duration, Float) + cast(this.get_itemInf().props.duration2, Float));
         } else {
             super.setAffectS(5, 0.5);

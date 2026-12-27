@@ -59,31 +59,13 @@ class CollectorTransform extends KeyframesCinematic {
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
-            var endMask2: h2d.Graphics = this.endMask;
-            var var9: Int = Process.CUSTOM_STAGE_WIDTH;
-            if (var9 > 0) {
-                var9 = Process.CUSTOM_STAGE_WIDTH;
-            } else {
-                var9 = hxd.Window.getInstance().get_width();
-            }
-            var var13: Float = var9;
-            var9 = Process.CUSTOM_STAGE_HEIGHT;
-            if (var9 > 0) {
-                var9 = Process.CUSTOM_STAGE_HEIGHT;
-            } else {
-                var9 = hxd.Window.getInstance().get_height();
-            }
-            endMask2.drawRect(0.0, 0.0, var13, var9);
+            this.endMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
             this.endMask.endFill();
         }
         if (this.startMask != null) {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
-            var startMask2: h2d.Graphics = this.startMask;
-            var var38: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var40: Float = var38;
-            var var45: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            startMask2.drawRect(0.0, 0.0, var40, var45);
+            this.startMask.drawRect(0.0, 0.0, cast (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), cast (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
             this.startMask.endFill();
         }
     }

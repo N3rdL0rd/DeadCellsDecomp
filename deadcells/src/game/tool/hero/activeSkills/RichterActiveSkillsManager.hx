@@ -85,8 +85,8 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
         super.useSkillItem(id, i);
         var hero2: en.Hero = this.hero;
-        var game = hero2._level == null ? null : hero2._level.game;
-        if (game.user.tutorial.complete("RichterSkill") && hero2.tutoTip != null) {
+        var user = hero2._level == null ? null : hero2._level.game.user;
+        if (user.tutorial.complete("RichterSkill") && hero2.tutoTip != null) {
             hero2.tutoTip.hide();
         }
         if (i._itemData == null) {
@@ -124,7 +124,8 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
             i._itemData = dataItem.byId.get(var18);
         }
         var neededHearts: Int = Std.int(i._itemData.castCD / 3.0);
-        this.set_hearts(this.hearts - neededHearts);
+        var mgr: tool.hero.activeSkills.RichterActiveSkillsManager = this;
+        mgr.set_hearts(mgr.hearts - neededHearts);
         this.hudSetHearts(this.hearts, tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS, false);
     }
 

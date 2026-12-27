@@ -55,7 +55,7 @@ class MobThrowingAxe extends en.Bullet {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         super.initSprite(assetsGameElements, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
-                spr2.set(null, "axe");
+        spr2.set(null, "axe");
         this.rot = this.spr.rotation;
         var m: en.Mob = (cast this.parent : en.Mob);
         if (m._infos == null) {
@@ -69,8 +69,7 @@ class MobThrowingAxe extends en.Bullet {
         var var142: Array<HSprite> = ([] : Array<HSprite>);
         var142[2] = cast null;
         this.retinas = var142;
-        var retinasLength: Int = this.retinas.length;
-        for (i in 0...retinasLength) {
+        for (i in 0...this.retinas.length) {
             var var148: Null<Int>;
             var148 = 0;
             var var150: Null<Float>;
@@ -86,10 +85,12 @@ class MobThrowingAxe extends en.Bullet {
             if (var148 == null) {
                 var148 = 0;
             }
+            var parent: Dynamic = null;
+            var smooth: Null<Bool> = null;
             var e: HSprite;
             e = new HSprite(Assets.gameElements, "axe", var148);
-            if (null != null) {
-                null.addChild(e);
+            if (parent != null) {
+                parent.addChild(e);
             }
             var ePivot: SpritePivot;
             ePivot = e.pivot;
@@ -97,8 +98,8 @@ class MobThrowingAxe extends en.Bullet {
             ePivot.centerFactorY = cast(var152, Float);
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (smooth != null) {
+                e.smooth = smooth;
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
             this.retinas[i] = e;

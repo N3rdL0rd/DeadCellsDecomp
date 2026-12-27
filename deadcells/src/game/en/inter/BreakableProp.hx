@@ -87,17 +87,12 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var96: Int;
         var stackVal: Int;
-        var var101: Int;
         var cval: Int;
         var e: en.Loot;
         var var109: Float;
         var fx2: Fx = this._level.fx;
-        var var32: Float = this.cx + this.xr;
-        var var43: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
-        var var11: Null<Int> = (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0);
-        fx2.jarExplosion(var32 * 24.0, var43, 15704666, 8859423, var11);
+        fx2.jarExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0), 15704666, 8859423, (this.lastAtkData != null ? this.lastAtkData.dirSourceToTarget() : 0));
         var lAudio2: LevelAudio = this._level.lAudio;
         var random2: Int = Std.random(4);
         var var19: hxd.res.Sound = switch (random2) {
@@ -111,12 +106,12 @@ class BreakableProp extends en.Interactive {
             var n: Int = 18 + Std.random(8);
             var var92: Float = this.value / n;
             if (var92 > 0.0) {
-                var96 = Std.int(var92 + 0.5);
-                stackVal = (var96 < var92 ? var96 + 1 : var96);
+                var t: Int = Std.int(var92 + 0.5);
+                stackVal = (t < var92 ? t + 1 : t);
             } else {
                 if (var92 < 0.0) {
-                    var101 = Std.int(var92 - 0.5);
-                    stackVal = (var101 < var92 ? var101 + 1 : var101);
+                    var t2: Int = Std.int(var92 - 0.5);
+                    stackVal = (t2 < var92 ? t2 + 1 : t2);
                 } else {
                     stackVal = 0;
                 }

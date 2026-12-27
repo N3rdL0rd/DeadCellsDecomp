@@ -2967,16 +2967,14 @@ class FlyingSword extends en.Pet {
         switch (k) {
             case "aiLocked":
                 this.spr.get_anim().stopWithStateAnims();
-                return;
             case "despawnCD":
                 this.depop();
-                return;
             case "noCombatCD":
                 if (this.cd == null || !this.cd.fastCheck.exists(230686720)) {
                     this.swordSay(this.disappearDeck);
                     var parent2: en.Hero;
                     parent2 = (cast this.parent : en.Hero);
-                    var var80: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var var80: Int = (parent2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (parent2.cx + parent2.xr) * 24.0 ? -1 : 1));
                     var var91: Int;
                     var91 = (var80 >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var91) {
@@ -2984,14 +2982,9 @@ class FlyingSword extends en.Pet {
                     }
                     this.dir = var91;
                     this.move.stop();
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    cd2._setF(1549795328, 1.5 * this.cd.baseFps, false);
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    cd3._setF(486539264, 1.5 * this.cd.baseFps, false);
+                    this.cd._setF(1549795328, 1.5 * this.cd.baseFps, false);
+                    this.cd._setF(486539264, 1.5 * this.cd.baseFps, false);
                 }
-                return;
             case "petDie":
                 if (this.currentPetToKill.destroyed) {
                     return;
@@ -3058,7 +3051,6 @@ class FlyingSword extends en.Pet {
                     }
                 }
                 new FlyingSwordJealous(this._level.game.hero, this);
-                return;
             default:
                 return;
         }

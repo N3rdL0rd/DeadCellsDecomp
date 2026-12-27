@@ -291,10 +291,10 @@ class U28_VacuumCleaner extends en.Mob {
             return;
         }
         this.elite = true;
-        var var42: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + 1;
-        super.setBrutalityTier(var42);
-        super.setSurvivalTier(var42);
-        super.setTacticTier(var42);
+        var tier: Int = Std.int(((this : en.Mob).brutalityTier + (this : en.Mob).survivalTier + (this : en.Mob).tacticTier) / 3.0) + 1;
+        super.setBrutalityTier(tier);
+        super.setSurvivalTier(tier);
+        super.setTacticTier(tier);
         if (disableEliteSkill) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(102760448, 99999.0 * this.cd.baseFps, false);

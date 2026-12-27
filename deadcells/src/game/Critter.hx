@@ -62,11 +62,12 @@ class Critter {
         cd2.cdList = new Array();
         cd2.fastCheck = new haxe.ds.IntMap<Dynamic>();
         var levelViewport: Viewport = this.level.viewport;
+        var pad: Int = 100;
         var var28: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
         var var13: Bool;
-        if (((levelViewport.wid >> 1) + 100 : Float) >= (var28 < 0.0 ? -var28 : var28)) {
+        if ((var28 < 0.0 ? -var28 : var28) <= ((levelViewport.wid >> 1) + pad : Float)) {
             var var41: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var13 = (var41 < 0.0 ? -var41 : var41) <= ((levelViewport.hei >> 1) + 100 : Float);
+            var13 = (var41 < 0.0 ? -var41 : var41) <= ((levelViewport.hei >> 1) + pad : Float);
         } else {
             var13 = false;
         }
@@ -80,17 +81,7 @@ class Critter {
         this.invalidateBounds = true;
         this.radius = 6.0;
         var var62: Int = Std.random(2) * 2 - 1;
-        var var63: Int;
-        if (var62 > 0) {
-            var63 = 1;
-        } else {
-            if (var62 < 0) {
-                var63 = -1;
-            } else {
-                var63 = this.dir;
-            }
-        }
-        this.dir = var63;
+        this.dir = var62 > 0 ? 1 : (var62 < 0 ? -1 : this.dir);
         this.scale = 1.0;
         this.frict = 0.7;
         this.onScreenPersistenceS = 0.0;

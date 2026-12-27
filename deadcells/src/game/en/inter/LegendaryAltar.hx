@@ -1155,43 +1155,7 @@ class LegendaryAltar extends en.Interactive {
             var2 = var10.itemMeta.canRecycle();
         }
         this.needsLongPress = var2;
-        var var18: Float;
-        var var69: Bool;
-        if (this.item != null) {
-            var cd2: tool.Cooldown = this.cd;
-            var var51: Float = 0.12 * this.cd.baseFps;
-            var var17: Bool;
-            if (cd2.fastCheck.exists(614465536)) {
-                var17 = true;
-            } else {
-                var18 = Math.ffloor(var51 * 1000.0);
-                var18 /= 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(614465536);
-                if (get2 == null || !(var18 < get2.frames) || !false) {
-                    if (var18 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var18;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(614465536, var18);
-                            cd2.fastCheck.set(614465536, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var17 = false;
-            }
-            var69 = !var17;
-        } else {
-            var69 = false;
-        }
+        var var69: Bool = this.item != null && !this.cd._hasSetF(614465536, 0.12 * this.cd.baseFps, false);
         if (var69) {
             this.locked = false;
             var d2: Float = cast 14;
@@ -1215,13 +1179,7 @@ class LegendaryAltar extends en.Interactive {
                 }
                 if (var113) {
                     this.locked = true;
-                    var fx2: Fx;
-                    fx2 = this._level.fx;
-                    var headX: Float;
-                    headX = super.get_headX();
-                    var18 = super.get_headY();
-                    var18 -= 8.0;
-                    fx2.legendaryAltarLink(headX, var18, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 0.2, 15695888, 2107752);
+                    this._level.fx.legendaryAltarLink(super.get_headX(), super.get_headY() - 8.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 0.2, 15695888, 2107752);
                     e.setAffectS(120, 0.4, 0.33, null);
                 }
             }

@@ -299,56 +299,39 @@ class BossRushDoor extends en.Interactive {
         if (this.isCustomBossRushUIOpen) {
             return;
         }
-        var viewport2: Viewport;
-        var tw2: Tweenie;
-        var var13: (Void -> Float);
         if (this.bossRushType == "custom") {
-            viewport2 = this._level.viewport;
-            tw2 = viewport2.tw;
-            var var12: (Void -> Dynamic) = () -> viewport2.zoom;
-            if (var12 == null) {
-                var13 = null;
-            } else {
-                var13 = () -> cast(var12(), Float);
-            }
-        } else {
-            Audio.ME.stopMusic(cast 1);
-            (new UseBRDoor(by, this, function() {})).onDisposeCb = function() {
-        Main.ME.writeSave();
-        var length: tool.bossRush.BossRushModeLength = tool.bossRush.BossRushModeLength.Short;
-        var difficulty: tool.bossRush.BossRushModeDifficulty = tool.bossRush.BossRushModeDifficulty.Simple;
-        var arg0BossRushType: String = this.bossRushType;
-        switch (arg0BossRushType) {
-            case "longHard":
-                length = tool.bossRush.BossRushModeLength.Long;
-                difficulty = tool.bossRush.BossRushModeDifficulty.Hard;
-            case "longSimple":
-                length = tool.bossRush.BossRushModeLength.Long;
-            case "shortHard":
-                difficulty = tool.bossRush.BossRushModeDifficulty.Hard;
-        }
-        tool.log.LogUtils.logInformation("Launch boss rush from door " + this.bossRushType, cast { fileName: "src/en/inter/door/BossRushDoor.hx", lineNumber: 220, className: "en.inter.door.BossRushDoor", methodName: "onActivate" });
-        Main.ME.launchGame(LaunchMode.NewBossRushGame(this._level.game.data.cgData != null, length, difficulty, null), null, null);
-    };
+            var viewport: Viewport = this._level.viewport;
+            var tw: Tweenie = viewport.tw;
+            tw.create_(function(): Dynamic { return viewport.zoom; }, function(value: Dynamic): Void { viewport.set_zoom(cast(value, Float)); }, null, 1.25, null, 250.0).update(viewport.updateSizes);
+            this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
+            var viewport2: Viewport = this._level.viewport;
+            var var68: Float = (this.cx + this.xr) * 24.0;
+            var var80: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, var68, null, 500.0);
+            viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, var80, null, 500.0);
+            viewport2.cd._setCd(155189248, 0.5 * viewport2.cd.baseFps, false, null);
+            viewport2.goTo(var68, var80, true);
+            this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
+            this.isCustomBossRushUIOpen = true;
             return;
         }
-        
-        
-
-        tw2.create_(var13, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);
-        this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
-        var viewport3: Viewport = this._level.viewport;
-        var var68: Float = (this.cx + this.xr) * 24.0;
-        var var80: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-        var tw3: Tweenie = viewport3.tw;
-        tw3.create_(function(): Dynamic { return viewport3.realX; }, function(var1: Dynamic): Void { viewport3.realX = cast(var1, Float); }, null, var68, null, 500.0);
-        var tw4: Tweenie = viewport3.tw;
-        tw4.create_(function(): Dynamic { return viewport3.realY; }, function(var1: Dynamic): Void { viewport3.realY = cast(var1, Float); }, null, var80, null, 500.0);
-        var cd2: Cooldown = viewport3.cd;
-        cd2._setCd(155189248, 0.5 * viewport3.cd.baseFps, false, null);
-        viewport3.goTo(var68, var80, true);
-        this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
-        this.isCustomBossRushUIOpen = true;
+        Audio.ME.stopMusic(cast 1);
+        (new UseBRDoor(by, this, function() {})).onDisposeCb = function() {
+            Main.ME.writeSave();
+            var length: tool.bossRush.BossRushModeLength = tool.bossRush.BossRushModeLength.Short;
+            var difficulty: tool.bossRush.BossRushModeDifficulty = tool.bossRush.BossRushModeDifficulty.Simple;
+            switch (this.bossRushType) {
+                case "longHard":
+                    length = tool.bossRush.BossRushModeLength.Long;
+                    difficulty = tool.bossRush.BossRushModeDifficulty.Hard;
+                case "longSimple":
+                    length = tool.bossRush.BossRushModeLength.Long;
+                case "shortHard":
+                    difficulty = tool.bossRush.BossRushModeDifficulty.Hard;
+            }
+            tool.log.LogUtils.logInformation("Launch boss rush from door " + this.bossRushType, cast { fileName: "src/en/inter/door/BossRushDoor.hx", lineNumber: 220, className: "en.inter.door.BossRushDoor", methodName: "onActivate" });
+            Main.ME.launchGame(LaunchMode.NewBossRushGame(this._level.game.data.cgData != null, length, difficulty, null), null, null);
+        };
     }
 
     public function launchClosedDoorCine(by: en.Hero): Void {

@@ -42,22 +42,10 @@ class BiomeDifficultySelector extends BiomeSelector {
     public override function updateRightFlow(): Void {
         super.updateRightFlow();
         var locked: Bool = super.isEntryLocked(super.getEntryAt(this.curX, this.curY).i);
-        var depthText2: Text = this.depthText;
-        var langT: GetText = Lang.t;
-        var var15: Int = (locked ? 0 : super.get_curBiome().level.mapDepth);
-        depthText2.set_text(GetText.inlineL113(langT, "U34_MAP_DEPTH : ::v::", { _v: var15 }));
-        var difficultyText2: Text = this.difficultyText;
-        var langT2: GetText = Lang.t;
-        var var23: Int = (locked ? 0 : super.get_curBiome().mobTier);
-        difficultyText2.set_text(GetText.inlineL113(langT2, "U34_MOBS_DIFFICULTY : ::v::", { _v: var23 }));
-        var recommendedScrollsText2: Text = this.recommendedScrollsText;
-        var langT3: GetText = Lang.t;
-        var var32: Int = (locked ? 0 : super.get_curBiome().scrollUps);
-        recommendedScrollsText2.set_text(GetText.inlineL113(langT3, "U34_RECOMMENDED_SCROLLS : ::v::", { _v: var32 }));
-        var gearLevelText2: Text = this.gearLevelText;
-        var langT4: GetText = Lang.t;
-        var var41: Int = (locked ? 0 : super.get_curBiome().gearLevel);
-        gearLevelText2.set_text(GetText.inlineL113(langT4, "U34_GEAR_LEVEL : ::v::", { _v: var41 }));
+        this.depthText.set_text(Lang.t.get("U34_MAP_DEPTH : ::v::", { _v: locked ? 0 : super.get_curBiome().level.mapDepth }));
+        this.difficultyText.set_text(Lang.t.get("U34_MOBS_DIFFICULTY : ::v::", { _v: locked ? 0 : super.get_curBiome().mobTier }));
+        this.recommendedScrollsText.set_text(Lang.t.get("U34_RECOMMENDED_SCROLLS : ::v::", { _v: locked ? 0 : super.get_curBiome().scrollUps }));
+        this.gearLevelText.set_text(Lang.t.get("U34_GEAR_LEVEL : ::v::", { _v: locked ? 0 : super.get_curBiome().gearLevel }));
         this.updateTextsPosition();
     }
 

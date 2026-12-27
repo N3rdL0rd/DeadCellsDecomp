@@ -38,9 +38,7 @@ class Button extends en.Interactive {
         super.initGfx();
         super.initSprite(this.getSpriteLib(), this.spriteReady, null, null, null, null, null, null);
         if (this.activated) {
-            var spr2: HSprite = this.spr;
-            var spriteActivated2: String = this.spriteActivated;
-                        spr2.set(null, spriteActivated2, 0);
+            this.spr.set(null, this.spriteActivated);
         }
     }
 
@@ -69,11 +67,9 @@ class Button extends en.Interactive {
     }
 
     public function setActivated(): Void {
-        this.activated = true;
-        var spr2: HSprite = this.spr;
-        var spriteActivated2: String = this.spriteActivated;
-                spr2.set(null, spriteActivated2, 0);
-    }
+    this.activated = true;
+    this.spr.set(null, this.spriteActivated);
+}
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);

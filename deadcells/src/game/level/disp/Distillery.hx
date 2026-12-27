@@ -502,10 +502,9 @@ class Distillery extends BiomeDisp {
             if (group1.indexOf("floorWallJunk/", null) < 0) {
                 continue;
             }
-            var frames: Array<Dynamic> = (groups.get(group1) : LibGroup).frames;
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(group1) : LibGroup).frames;
             var framesLength2: Int = frames.length;
             for (i in 0...framesLength2) {
-                framesLength = frames.length;
                 if (frames[i] != null) {
                     tile = this.level.slib.getTile(group1, i, 0.5, cast 1, null);
                     tiles.push(tile);
@@ -923,42 +922,42 @@ class Distillery extends BiomeDisp {
     }
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
-        var suffix: String;
-        var t: h2d.Tile = cast null;
-        var rng2: Rand = this.rng;
-        var var41: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var41;
-        if (((Std.int(var41) & 1073741823) : Int) % 10007 / 10007.0 > 0.75) {
-            return;
-        }
-        switch (type) {
-            case TopLeft:
-                suffix = "TR";
-            case TopRight:
-                suffix = "TL";
-            case BotRight:
-                suffix = "BL";
-            case BotLeft:
-                suffix = "BR";
-        }
-        var size: String = (wid >= 2 && hei >= 2 ? "Big" : (wid >= 2 && hei >= 1 ? "Medium" : "Small"));
-        var name: String = 'web$size$suffix';
-        switch (type) {
-            case TopLeft:
-                t = this.level.slib.getTile(name);
-            case TopRight:
-                t = this.level.slib.getTile(name, 0, 1.0, 0.0, null);
-                cx++;
-            case BotRight:
-                t = this.level.slib.getTile(name, 0, 1.0, 1.0, null);
-                cx++;
-                cy++;
-            case BotLeft:
-                t = this.level.slib.getTile(name, 0, 0.0, 1.0, null);
-                cy++;
-        }
-        super.addPixelTile(this.groupBackWallProps, t, cx * 24, cy * 24, null, null, null, null, null, null);
-    }
+	var rng: Rand = this.rng;
+	var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
+	rng.seed = seed;
+	if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 > 0.75) {
+		return;
+	}
+	var suffix: String;
+	var t: h2d.Tile;
+	switch (type) {
+		case TopLeft:
+			suffix = "TR";
+		case TopRight:
+			suffix = "TL";
+		case BotRight:
+			suffix = "BL";
+		case BotLeft:
+			suffix = "BR";
+	}
+	var size: String = (wid >= 2 && hei >= 2 ? "Big" : (wid >= 2 && hei >= 1 ? "Medium" : "Small"));
+	var name: String = 'web$size$suffix';
+	switch (type) {
+		case TopLeft:
+			t = this.level.slib.getTile(name, (null : Null<Int>), 0.0, 0.0, null);
+		case TopRight:
+			t = this.level.slib.getTile(name, (null : Null<Int>), 1.0, 0.0, null);
+			cx++;
+		case BotRight:
+			t = this.level.slib.getTile(name, (null : Null<Int>), 1.0, 1.0, null);
+			cx++;
+			cy++;
+		case BotLeft:
+			t = this.level.slib.getTile(name, (null : Null<Int>), 0.0, 1.0, null);
+			cy++;
+	}
+	super.addPixelTile(this.groupBackWallProps, t, cx * 24, cy * 24, null, null, null, null, null, null);
+}
 
     public function addFXLight(group: String, frame: Int, x: Float, y: Float, pivotX: Float, pivotY: Float, front: Bool = false): Void {
         var lightTile: h2d.Tile = null;

@@ -661,14 +661,16 @@ class LoreDeco {
 
     public function getAtlas(): SpriteLib {
         var atlas: SpriteLib = (this.customAtlas != null ? Assets.lib.get("atlas/" + this.customAtlas + ".atlas") : this.lDisp.level.slib);
-        if (this.spriteName != null && 0 >= 0 && atlas.groups.exists(this.spriteName) && (atlas.groups.get(this.spriteName) : LibGroup).frames.length > 0) {
+        var spriteName2: String = this.spriteName;
+        var zero: Int = 0;
+        if (spriteName2 != null && zero >= 0 && atlas.groups.exists(spriteName2) && (atlas.groups.get(spriteName2) : LibGroup).frames.length > zero) {
             return atlas;
         }
         atlas = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         var var34: Bool;
         if (atlas != null) {
-            var spriteName2: String = this.spriteName;
-            var34 = spriteName2 != null && 0 >= 0 && atlas.groups.exists(spriteName2) && (atlas.groups.get(spriteName2) : LibGroup).frames.length > 0;
+            var spriteName3: String = this.spriteName;
+            var34 = spriteName3 != null && zero >= 0 && atlas.groups.exists(spriteName3) && (atlas.groups.get(spriteName3) : LibGroup).frames.length > zero;
         } else {
             var34 = false;
         }

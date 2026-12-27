@@ -818,35 +818,31 @@ class StiltVillage extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var t: h2d.Tile = atlas.pages[0];
+        var self: StiltVillage = this;
         var levelSlib: SpriteLib = this.level.slib;
-        var var64: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var var64: Array<h2d.Tile> = [];
         for (var68 in (levelSlib.groups.get("waterRock") : LibGroup).anim) {
-            var64.push(this.level.slib.getTile("waterRock", var68, 0.0, 1.0, null));
+            var64.push(self.level.slib.getTile("waterRock", var68, 0.0, 1.0, null));
         }
         var rocks: Array<h2d.Tile> = var64;
+        var self2: StiltVillage = this;
         var levelSlib2: SpriteLib = this.level.slib;
-        var var29: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var var29: Array<h2d.Tile> = [];
         for (var82 in (levelSlib2.groups.get("boat") : LibGroup).anim) {
-            var29.push(this.level.slib.getTile("boat", var82, 0.0, 1.0, null));
+            var29.push(self2.level.slib.getTile("boat", var82, 0.0, 1.0, null));
         }
         var rocksAndBoats: Array<h2d.Tile> = cast rocks.concat(var29);
         var nlayers: Int = 3;
         for (i in 0...nlayers) {
-            var y: Float;
-            y = this.reflectY + (i + 1) * 24;
-            var p: ParallaxBatch;
-            p = super.createParallaxBatch(t, Const.DP_FOREGROUND);
+            var y: Float = this.reflectY + (i + 1) * 24;
+            var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_FOREGROUND);
             (cast p.addShader(new Reflected(y)) : Reflected);
             p.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p, "MainFrontWalls");
-            var sx: Float;
-            sx = 1.0 + i * 0.1;
-            var onAdd: ((ParallaxElement, Int) -> Void);
-            onAdd = __anon_33326;
-            var l: ParallaxLayer;
-            l = p.createLayer(0, sx, 1.0);
-            var var35: Array<h2d.Tile> = (i > 0 ? rocksAndBoats : rocks);
-            l.hfill(var35, y + 3.0, null, null, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, onAdd);
+            var sx: Float = 1.0 + i * 0.1;
+            var onAdd: ((ParallaxElement, Int) -> Void) = (e, j) -> {};
+            var l: ParallaxLayer = p.createLayer(0, sx, 1.0);
+            l.hfill(i > 0 ? rocksAndBoats : rocks, y + 3.0, null, null, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, onAdd);
         }
     }
 

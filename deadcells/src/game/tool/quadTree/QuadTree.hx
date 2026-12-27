@@ -43,18 +43,17 @@ class QuadTree {
             var46 = 1.0;
         }
         var var17: { var h: Float; var l: Float; var s: Float; } = cast { h: var39 / 100.0, s: var46, l: var13 };
-        var var21: Float = var17.s;
         var var23: Int;
         var var55: Int;
         var var56: Int;
         var var57: Int;
-        if (var21 == 0.0) {
+        if (var17.s == 0.0) {
             var23 = Math.round(var17.l * 255.0);
             var55 = var23;
             var56 = var23;
             var57 = var23;
         } else {
-            var21 = var17.h * 6.0;
+            var var21: Float = var17.h * 6.0;
             var23 = Math.floor(var21);
             var var61: Float = var17.l * (1.0 - var17.s);
             var var66: Float = var17.l * (1.0 - var17.s * (var21 - var23));
@@ -62,33 +61,30 @@ class QuadTree {
             var var77: Float;
             var var78: Float;
             var var79: Float;
-            if (var23 != 0 && var23 != 6) {
-                switch (var23) {
-                    case 1:
-                        var77 = var66;
-                        var78 = var17.l;
-                        var79 = var61;
-                    case 2:
-                        var77 = var61;
-                        var78 = var17.l;
-                        var79 = var74;
-                    case 3:
-                        var77 = var61;
-                        var78 = var66;
-                        var79 = var17.l;
-                    case 4:
-                        var77 = var74;
-                        var78 = var61;
-                        var79 = var17.l;
-                    default:
-                        var77 = var17.l;
-                        var78 = var61;
-                        var79 = var66;
-                }
-            } else {
+            if (var23 == 0 || var23 == 6) {
                 var77 = var17.l;
                 var78 = var74;
                 var79 = var61;
+            } else if (var23 == 1) {
+                var77 = var66;
+                var78 = var17.l;
+                var79 = var61;
+            } else if (var23 == 2) {
+                var77 = var61;
+                var78 = var17.l;
+                var79 = var74;
+            } else if (var23 == 3) {
+                var77 = var61;
+                var78 = var66;
+                var79 = var17.l;
+            } else if (var23 == 4) {
+                var77 = var74;
+                var78 = var61;
+                var79 = var17.l;
+            } else {
+                var77 = var17.l;
+                var78 = var61;
+                var79 = var66;
             }
             var57 = Math.round(var77 * 255.0);
             var56 = Math.round(var78 * 255.0);

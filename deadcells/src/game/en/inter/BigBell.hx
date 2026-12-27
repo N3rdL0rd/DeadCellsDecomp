@@ -247,13 +247,11 @@ class BigBell extends en.Interactive {
             this.bAng = this.spr.rotation + en.inter.BigBell.MAX_BALL_ANG;
             if (this.lastHitSide != 1) {
                 this.lastHitSide = 1;
-                var var121: Float;
-                var121 = Math.abs(this.dr - this.bdr) * 20.0;
-                this.ring(false, (var121 < 0.1 ? 0.1 : (var121 > 1.0 ? 1.0 : var121)));
-                var bdr2: Float;
-                bdr2 = this.bdr;
-                var var128: Float;
-                var128 = (bdr2 < 0.0 ? -bdr2 : bdr2) * 0.7;
+                var var121: Float = Math.abs(this.dr - this.bdr) * 20.0;
+                var vol: Float = (var121 < 0.1 ? 0.1 : (var121 > 1.0 ? 1.0 : var121));
+                this.ring(false, vol);
+                var bdr2: Float = this.bdr;
+                var var128: Float = (bdr2 < 0.0 ? -bdr2 : bdr2) * 0.7;
                 this.bdr = -(var128 < 0.005 ? 0.005 : var128);
             }
         } else {
@@ -283,13 +281,11 @@ class BigBell extends en.Interactive {
                 this.bAng = this.spr.rotation - en.inter.BigBell.MAX_BALL_ANG;
                 if (this.lastHitSide != -1) {
                     this.lastHitSide = -1;
-                    var var170: Float;
-                    var170 = Math.abs(this.dr - this.bdr) * 20.0;
-                    this.ring(false, (var170 < 0.1 ? 0.1 : (var170 > 1.0 ? 1.0 : var170)));
-                    var bdr3: Float;
-                    bdr3 = this.bdr;
-                    var var178: Float;
-                    var178 = (bdr3 < 0.0 ? -bdr3 : bdr3) * 0.7;
+                    var var170: Float = Math.abs(this.dr - this.bdr) * 20.0;
+                    var vol2: Float = (var170 < 0.1 ? 0.1 : (var170 > 1.0 ? 1.0 : var170));
+                    this.ring(false, vol2);
+                    var bdr3: Float = this.bdr;
+                    var var178: Float = (bdr3 < 0.0 ? -bdr3 : bdr3) * 0.7;
                     this.bdr = (var178 < 0.005 ? 0.005 : var178);
                 }
             }

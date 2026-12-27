@@ -2354,43 +2354,28 @@ class CollectorPanel extends Process {
     }
 
     public function close(): Void {
-        if (this.controller != null) {
-            this.controller.dispose();
-        }
-        this.controller = null;
-        var tw2: Tweenie = this.tw;
-        var var6: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, var7, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, 100.0);
-        var tw3: Tweenie = this.tw;
-        var var39: (Void -> Dynamic) = () -> this.mainFlow.y;
-        var var40: (Void -> Float) = (var39 == null ? null : () -> cast(var39(), Float));
-        var var41: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+    if (this.controller != null) {
+        this.controller.dispose();
+    }
+    this.controller = null;
+    Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, 100.0);
+    this.mainFlowTween = this.tw.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic): Void {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.posChanged = true;
         arg0MainFlow.y = cast(_setV, Float);
-    };
-        var var42: ((Float) -> Void);
-        var42 = var41;
-        var mainFlowY: Float = this.mainFlow.y;
-        var var46: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        _tween = tw3.create_(var40, var42, null, mainFlowY - var46, TType.TBurnIn, 150.0);
-        this.mainFlowTween = _tween;
-        this.mainFlowTween.onEnd = function() {
+    }, null, this.mainFlow.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+    this.mainFlowTween.onEnd = function() {
         this.mainFlowTween = null;
         this.destroyed = true;
     };
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
-            pr.Game.ME.resume();
-        }
-        if (this.collectorNpc != null) {
-            this.collectorNpc.onPanelClose();
-        }
+    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+    if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
+        pr.Game.ME.resume();
     }
+    if (this.collectorNpc != null) {
+        this.collectorNpc.onPanelClose();
+    }
+}
 
     public function onValidate(): Void {
         if (this.investAutoFire()) {

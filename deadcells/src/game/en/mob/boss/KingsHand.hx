@@ -1244,51 +1244,21 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.viewport.bumpAng(-1.57, cast 8);
         this._level.viewport.shakeS(0.2, 2.0, 2.5);
         var x: Int = cx;
-        var var17: LevelMap = (this._level == null ? null : this._level.map);
-        var y: Int = var17.getGroundY(cx, cy);
-        while (true) {
-            var var48: LevelMap = (this._level == null ? null : this._level.map);
-            var var26: Bool;
-            if (!(x - 1 < 0 || x - 1 >= var48.wid || y < 0 || y >= var48.hei || var48.collisions[x - 1 + y * var48.wid] & 1 != 0)) {
-                var var22: LevelMap = (this._level == null ? null : this._level.map);
-                var var66: Int = x - 1;
-                if (var66 >= 0 && var66 < var22.wid && y + 1 >= 0 && y + 1 < var22.hei) {
-                    var26 = var22.collisions[var66 + (y + 1) * var22.wid] & 1 != 0;
-                } else {
-                    var26 = true;
-                }
-            } else {
-                var26 = false;
-            }
-            if (!var26) {
-                break;
-            }
+        var m: LevelMap = this._level == null ? null : this._level.map;
+        var y: Int = m.getGroundY(cx, cy);
+        while (!(this._level == null ? null : this._level.map).hasColl(x - 1, y) && (this._level == null ? null : this._level.map).hasColl(x - 1, y + 1)) {
             x--;
         }
         var xs: Array<Float> = ([] : Array<Float>);
-        while (true) {
-            var var89: LevelMap = (this._level == null ? null : this._level.map);
-            var var107: Bool = (x >= 0 && x < var89.wid && y >= 0 && y < var89.hei ? var89.collisions[x + y * var89.wid] & 1 != 0 : true);
-            var var129: Bool;
-            if (!var107) {
-                var var109: LevelMap = (this._level == null ? null : this._level.map);
-                var129 = x < 0 || x >= var109.wid || y + 1 < 0 || y + 1 >= var109.hei || var109.collisions[x + (y + 1) * var109.wid] & 1 != 0;
-            } else {
-                var129 = false;
-            }
-            if (!var129) {
-                break;
-            }
+        while (!(this._level == null ? null : this._level.map).hasColl(x, y) && (this._level == null ? null : this._level.map).hasColl(x, y + 1)) {
             if (x % 2 == 0) {
                 xs.push(x + 0.5);
             }
             x++;
         }
-        var propsCount: Null<Int> = inf.props.count;
-        for (j in 0...cast(propsCount, Int)) {
+        for (j in 0...cast(inf.props.count, Int)) {
             Lib.shuffleArray((cast xs : Array<Dynamic>), Std.random);
-            var xsLength: Int;
-            xsLength = xs.length;
+            var xsLength: Int = xs.length;
             for (i in 0...xsLength) {
                 this.delayer.addS(null, () -> this.stompHit(inf, xs[i], y), j * cast(inf.props.duration, Float) * 0.8 + cast(inf.props.duration, Float) * i / (xs.length - 1));
             }

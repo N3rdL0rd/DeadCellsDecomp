@@ -324,7 +324,7 @@ class NecromantForceField extends en.Interactive {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
@@ -336,7 +336,7 @@ class NecromantForceField extends en.Interactive {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -361,13 +361,13 @@ class NecromantForceField extends en.Interactive {
             var colorMain: Int = 54783;
             var _assetsTile: tool.FxTileCache = assetsFxTile;
             var ConstGRID: Int = 24;
-            var hei: Int = this.cHei * ConstGRID;
+            var self: en.inter.NecromantForceField = this;
+            var hei: Int = self.cHei * ConstGRID;
             var w: Float = 0.3 * ConstGRID;
-            var x: Float = (this.cx + this.xr) * 24.0;
-            var y: Float = (this.cy + this.yr) * 24.0;
+            var x: Float = (self.cx + self.xr) * 24.0;
+            var y: Float = (self.cy + self.yr) * 24.0;
             var topY: Float = y - hei;
-            var var72: Int = floor(hei / ConstGRID);
-            for (i in 0...var72) {
+            for (i in 0...floor(hei / ConstGRID)) {
                 var teta: Int;
                 teta = 0;
                 while (teta < 3) {

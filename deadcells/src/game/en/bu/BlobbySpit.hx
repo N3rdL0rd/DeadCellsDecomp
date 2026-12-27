@@ -177,17 +177,15 @@ class BlobbySpit extends en.Bullet {
         spr2.rotation = this.rotation;
         for (sub in this.subSpr) {
             sub.posChanged = true;
-            var var34: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            sub.x = var34;
+            sub.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
             sub.posChanged = true;
-            var var42: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            sub.y = var42;
-            var var56: Float;
-            var56 = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
+            sub.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
+            var var56: Float = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
             sub.posChanged = true;
             sub.rotation = var56;
         }
-        if (!this.cd._hasSetF(1526726656, (0.03 + Math.random() * 0.03) * this.cd.baseFps, false)) {
+        var cd: tool.Cooldown = this.cd;
+        if (!cd._hasSetF(1526726656, (0.03 + Math.random() * 0.03) * cd.baseFps, false)) {
             this._level.fx.slimeTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, this.trailColor1, this.trailColor2);
         }
     }

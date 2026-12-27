@@ -360,18 +360,9 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: haxe.ds.StringMap<{ var c: Int; var t: String; }>;
-        var var36: Int;
-        var k0: String;
-        var var53: Int;
-        var v0: { var c: Int; var t: String; };
-        var var16: String;
-        var var66: Int;
-        var var79: Int;
-        var var21: String;
-        var v01: String;
         super.unserialize(__ctx);
-                var var23: Int = __ctx.input.get(__ctx.inPos++);
+        var var8: haxe.ds.StringMap<{ var c: Int; var t: String; }>;
+        var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -381,47 +372,49 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
             var8 = null;
         } else {
             var8 = new haxe.ds.StringMap<{ var c: Int; var t: String; }>();
-            while (true) {
-                var30--;
-                if (var30 <= 0) {
-                    break;
-                }
-                                var36 = __ctx.input.get(__ctx.inPos++);
+            while (--var30 > 0) {
+                var var36: Int = __ctx.input.get(__ctx.inPos++);
                 if (var36 == 128) {
                     var36 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var36 == 0) {
                     k0 = null;
                 } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var36 - 1, null);
-                    __ctx.inPos += var36 - 1;
+                    var36--;
+                    k0 = __ctx.input.getString(__ctx.inPos, var36, null);
+                    __ctx.inPos += var36;
                 }
-                                var53 = __ctx.input.get(__ctx.inPos++);
+                var var53: Int = __ctx.input.get(__ctx.inPos++);
                 if (var53 == 128) {
                     var53 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var v0: { var c: Int; var t: String; };
                 if (var53 == 0) {
                     v0 = null;
                 } else {
-                    var16 = null;
-                                        var66 = __ctx.input.get(__ctx.inPos++);
+                    var53--;
+                    var var16: String = null;
+                    var var66: Int = __ctx.input.get(__ctx.inPos++);
                     if (var66 == 128) {
                         var66 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    if (var53 - 1 & 1 != 0) {
-                                                var79 = __ctx.input.get(__ctx.inPos++);
+                    if ((var53 & 1) != 0) {
+                        var var79: Int = __ctx.input.get(__ctx.inPos++);
                         if (var79 == 128) {
                             var79 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var21: String;
                         if (var79 == 0) {
                             var21 = null;
                         } else {
-                            var21 = __ctx.input.getString(__ctx.inPos, var79 - 1, null);
-                            __ctx.inPos += var79 - 1;
+                            var79--;
+                            var21 = __ctx.input.getString(__ctx.inPos, var79, null);
+                            __ctx.inPos += var79;
                         }
                         var16 = var21;
                     }
@@ -431,16 +424,18 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
             }
         }
         this.words = var8;
-                var var97: Int = __ctx.input.get(__ctx.inPos++);
+        var var97: Int = __ctx.input.get(__ctx.inPos++);
         if (var97 == 128) {
             var97 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v01: String;
         if (var97 == 0) {
             v01 = null;
         } else {
-            v01 = __ctx.input.getString(__ctx.inPos, var97 - 1, null);
-            __ctx.inPos += var97 - 1;
+            var97--;
+            v01 = __ctx.input.getString(__ctx.inPos, var97, null);
+            __ctx.inPos += var97;
         }
         this.reason = v01;
     }

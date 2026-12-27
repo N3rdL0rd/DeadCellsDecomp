@@ -7940,8 +7940,6 @@ class CustomItemChooser extends Process {
         var kind2: tool.InventItemKind;
         var var29: String;
         var var91: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var var129: Bool;
         var otherWeaponSkill: Skill;
         var var170: Float;
@@ -7951,13 +7949,11 @@ class CustomItemChooser extends Process {
             var curSkillArrow2: HSprite = this.curSkillArrow;
             var curSkillSelectedX: Float = this.curSkillSelected.x;
             var curSkillSelected2: Skill = this.curSkillSelected;
-            var var7: Int = Skill.ICONBG_SIZE;
-            var var9: Int = (curSkillSelected2.mainBg == null ? 0 : 2);
-            var var14: Float = curSkillSelectedX + (Std.int(curSkillSelected2.get_pixelScale() * (var7 + var9)) >> 1);
-            var var50: Int = Std.int(this.get_pixelScale() * 5.0);
+            var var7: Float = Skill.ICONBG_SIZE + (curSkillSelected2.mainBg == null ? 0 : 2);
+            var var14: Float = curSkillSelectedX + (Std.int(curSkillSelected2.get_pixelScale() * var7) >> 1);
+            var var50: Int = -Std.int(this.get_pixelScale() * 5.0);
             var var54: Float = Math.cos(this.ftime / 10.0);
-            var var59: Int = Std.int(this.get_pixelScale() * 3.0);
-            var var60: Float = -var50 + var54 * var59;
+            var var60: Float = var50 + var54 * Std.int(this.get_pixelScale() * 3.0);
             curSkillArrow2.posChanged = true;
             curSkillArrow2.x = var14;
             curSkillArrow2.posChanged = true;
@@ -8008,9 +8004,9 @@ class CustomItemChooser extends Process {
         if (this.curSkillSelected != null) {
             var ii3: tool.InventItem = this.getItemAt(this.curX, this.curY).ii;
             if (ii3._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = ii3.kind;
-                switch (kind3) {
+                dataItem = Data.item;
+                kind2 = ii3.kind;
+                switch (kind2) {
                     case Weapon(enumParam202):
                         var29 = enumParam202;
                     case Active(enumParam203):
@@ -8038,7 +8034,7 @@ class CustomItemChooser extends Process {
                     case BossRushStatueUnlock(enumParam213):
                         var29 = enumParam213;
                 }
-                ii3._itemData = dataItem2.byId.get(var29);
+                ii3._itemData = dataItem.byId.get(var29);
             }
             var var119: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii3._itemData);
             var129 = (var119.group == 4 || var119.group == 5 || var119.group == 6) && (ii3.hasTag("DualWeaponBase") || ii3.hasTag("DualWeaponOffhand"));
@@ -8052,13 +8048,12 @@ class CustomItemChooser extends Process {
                 otherWeaponSkill = this.rWeapon;
             }
             var dualSkillArrow2: HSprite = this.dualSkillArrow;
-            var var134: Int = Skill.ICONBG_SIZE;
-            var var136: Int = (otherWeaponSkill.mainBg == null ? 0 : 2);
-            var var146: Float = otherWeaponSkill.x + (Std.int(otherWeaponSkill.get_pixelScale() * (var134 + var136)) >> 1);
-            var var151: Int = Std.int(this.get_pixelScale() * 5.0);
+            var otherWeaponSkillX: Float = otherWeaponSkill.x;
+            var var134: Float = Skill.ICONBG_SIZE + (otherWeaponSkill.mainBg == null ? 0 : 2);
+            var var146: Float = otherWeaponSkillX + (Std.int(otherWeaponSkill.get_pixelScale() * var134) >> 1);
+            var var151: Int = -Std.int(this.get_pixelScale() * 5.0);
             var var156: Float = Math.cos(this.ftime / 10.0);
-            var var162: Int = Std.int(this.get_pixelScale() * 3.0);
-            var var165: Float = -var151 + var156 * var162;
+            var var165: Float = var151 + var156 * Std.int(this.get_pixelScale() * 3.0);
             dualSkillArrow2.posChanged = true;
             dualSkillArrow2.x = var146;
             dualSkillArrow2.posChanged = true;
@@ -8068,9 +8063,10 @@ class CustomItemChooser extends Process {
             var170 = 1.0;
         } else {
             var var173: Float = this.ftime * 0.1;
-            var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var var174: String = "co_blinkCursorSpeed";
+            var v02: Null<Float> = (cast Data.gui.byId.get(var174) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "co_blinkCursorSpeed";
+                throw "Castle - GUI : there is no float value for " + var174;
             }
             var170 = 0.8 + 0.2 * Math.cos(var173 * cast(v02, Float));
         }

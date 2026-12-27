@@ -453,46 +453,18 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function updateLightning(): Void {
-        var var81: Int;
-        var var85: Int;
-        var var25: LevelMap;
-        var var124: Float;
-        var var132: Bool;
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetS(954204160, 0.03, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
-            var var62: Float = this.cx + this.xr;
-            var var74: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var endBallX2: Float = this.endBallX;
-            var endBallY2: Float = this.endBallY;
-            if (this.cd.fastCheck.exists(952107008)) {
-                var81 = 16776960;
-            } else {
-                var81 = this.lightningMainColor;
-            }
-            if (this.cd.fastCheck.exists(952107008)) {
-                var85 = 16721408;
-            } else {
-                var85 = this.lightningSecColor;
-            }
-            fx2.lightningWall(var62 * 24.0, var74, endBallX2, endBallY2, 0.0, 0.0, var81, var85, true, null);
-            if (this._level == null) {
-                var25 = null;
-            } else {
-                var25 = this._level.map;
-            }
-            var var92: Int = Std.int(this.endBallX / 24.0);
-            var var96: Int = Std.int(this.endBallY / 24.0);
-            if (var25.hasColl(var92, var96)) {
+            fx2.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.endBallX, this.endBallY, 0.0, 0.0, this.cd.fastCheck.exists(952107008) ? 16776960 : this.lightningMainColor, this.cd.fastCheck.exists(952107008) ? 16721408 : this.lightningSecColor, true, null);
+            var var25: LevelMap = this._level == null ? null : this._level.map;
+            if (var25.hasColl(Std.int(this.endBallX / 24.0), Std.int(this.endBallY / 24.0))) {
                 this._level.fx.lightningWallEnd(this.endBallX, this.endBallY, this.getWallAng(), 7169732);
             }
         }
+        var var132: Bool;
         if (this.cd.fastCheck.exists(134217728)) {
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
-            if (get3 == null) {
-                var124 = 0.0;
-            } else {
-                var124 = get3.frames;
-            }
+            var var124: Float = get3 == null ? 0.0 : get3.frames;
             var132 = var124 / this.cd.baseFps <= (cast 0) * 0.5;
         } else {
             var132 = false;

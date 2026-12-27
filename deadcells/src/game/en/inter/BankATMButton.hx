@@ -111,119 +111,75 @@ class BankATMButton extends en.Interactive {
     }
 
     public function giveMoney(): Void {
-        var var57: String;
-        var cd4: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
-        var var65: Float;
-        var var104: String;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
-        var var119: Float;
-        var var160: String;
-        var cd7: tool.Cooldown;
-        var cd8: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
-        var var175: Float;
-        var var216: String;
-        var cd9: tool.Cooldown;
-        var cd10: tool.Cooldown;
-        var get9: tool.Cooldown.CdInst;
-        var var231: Float;
-        var var272: String;
-        var cd11: tool.Cooldown;
-        var cd12: tool.Cooldown;
-        var get11: tool.Cooldown.CdInst;
-        var var287: Float;
-        if (!this.cd._hasSetS(618659840, 0.3, false)) {
+        if (this.cd._hasSetF(618659840, 0.3 * this.cd.baseFps, false)) {
+        } else {
             var random2: Int = Std.random(4);
             switch (random2) {
                 case 0:
-                    var104 = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
+                    var var104: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var104, null, null, null);
+                        this.say(var104, null, null, null);
                         if (this.lastSay != null) {
-                            cd5 = this.cd;
-                            cd6 = this.cd;
-                            get5 = this.cd.fastCheck.get(226492416);
-                            if (get5 == null) {
-                                var119 = 0.0;
-                            } else {
-                                var119 = get5.frames;
-                            }
+                            var cd5: tool.Cooldown = this.cd;
+                            var cd6: tool.Cooldown = this.cd;
+                            var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var119: Float = get5 == null ? 0.0 : get5.frames;
                             cd5._setF(226492416, var119 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 case 1:
-                    var160 = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_2", null);
+                    var var160: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_2", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var160, null, null, null);
+                        this.say(var160, null, null, null);
                         if (this.lastSay != null) {
-                            cd7 = this.cd;
-                            cd8 = this.cd;
-                            get7 = this.cd.fastCheck.get(226492416);
-                            if (get7 == null) {
-                                var175 = 0.0;
-                            } else {
-                                var175 = get7.frames;
-                            }
+                            var cd7: tool.Cooldown = this.cd;
+                            var cd8: tool.Cooldown = this.cd;
+                            var get7: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var175: Float = get7 == null ? 0.0 : get7.frames;
                             cd7._setF(226492416, var175 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 case 2:
-                    var216 = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_3", null);
+                    var var216: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_3", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var216, null, null, null);
+                        this.say(var216, null, null, null);
                         if (this.lastSay != null) {
-                            cd9 = this.cd;
-                            cd10 = this.cd;
-                            get9 = this.cd.fastCheck.get(226492416);
-                            if (get9 == null) {
-                                var231 = 0.0;
-                            } else {
-                                var231 = get9.frames;
-                            }
+                            var cd9: tool.Cooldown = this.cd;
+                            var cd10: tool.Cooldown = this.cd;
+                            var get9: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var231: Float = get9 == null ? 0.0 : get9.frames;
                             cd9._setF(226492416, var231 / this.cd.baseFps * 0.7 * cd10.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 case 3:
-                    var272 = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_4", null);
+                    var var272: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_4", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var272, null, null, null);
+                        this.say(var272, null, null, null);
                         if (this.lastSay != null) {
-                            cd11 = this.cd;
-                            cd12 = this.cd;
-                            get11 = this.cd.fastCheck.get(226492416);
-                            if (get11 == null) {
-                                var287 = 0.0;
-                            } else {
-                                var287 = get11.frames;
-                            }
+                            var cd11: tool.Cooldown = this.cd;
+                            var cd12: tool.Cooldown = this.cd;
+                            var get11: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var287: Float = get11 == null ? 0.0 : get11.frames;
                             cd11._setF(226492416, var287 / this.cd.baseFps * 0.7 * cd12.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
                         }
                     }
                 default:
-                    var57 = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
+                    var var57: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
                     if (this.life > 0 && !this.destroyed) {
-                        super.say(var57, null, null, null);
+                        this.say(var57, null, null, null);
                         if (this.lastSay != null) {
-                            cd4 = this.cd;
-                            cd3 = this.cd;
-                            get3 = this.cd.fastCheck.get(226492416);
-                            if (get3 == null) {
-                                var65 = 0.0;
-                            } else {
-                                var65 = get3.frames;
-                            }
+                            var cd4: tool.Cooldown = this.cd;
+                            var cd3: tool.Cooldown = this.cd;
+                            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var var65: Float = get3 == null ? 0.0 : get3.frames;
                             cd4._setF(226492416, var65 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -236,8 +192,7 @@ class BankATMButton extends en.Interactive {
         this._level.game.hero.addMoney(this.baseMoneyValue);
         if (!this.cd.fastCheck.exists(620756992)) {
             this.spr.get_anim().play("givingMachineActive", null, null);
-            var cd13: tool.Cooldown = this.cd;
-            cd13._setF(620756992, this.spr.get_anim().getDurationF(), false);
+            this.cd._setF(620756992, this.spr.get_anim().getDurationF(), false);
         }
     }
 

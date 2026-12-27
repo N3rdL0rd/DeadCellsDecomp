@@ -63,23 +63,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public function close(delayMs: Null<Int> = 2000): Void {
         this.state = 2;
         this.lockFactor = 1.0;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
-        var lockFactor2: Float = this.lockFactor;
-        var var12: TType = TType.TLinear;
-        var var14: Null<Float>;
-        if (delayMs != null) {
-            var14 = (cast(delayMs, Int) : Float);
-        } else {
-            var14 = null;
-        }
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxLockFactor; }, function(_setV: Dynamic): Void { this.fxLockFactor = cast(_setV, Float); }, null, lockFactor2, var12, var14);
-        var openTw: Tween = _tween;
+        var openTw: Tween = this.tw.create_(function(): Dynamic { return this.fxLockFactor; }, function(v: Dynamic): Void { this.fxLockFactor = cast(v, Float); }, null, this.lockFactor, TType.TLinear, delayMs != null ? (cast(delayMs, Int) : Float) : null);
         if (cast(delayMs, Int) > 0) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();

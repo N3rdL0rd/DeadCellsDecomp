@@ -104,50 +104,17 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     } else {
                         var37 = e._level.map;
                     }
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var var39: Int;
-                    var39 = e.cy + 1;
-                    var var63: LevelMap;
-                    var var65: Int;
-                    var var66: Int;
-                    if (var37.hasColl(eCx, var39)) {
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var var15: LevelMap;
-                        if (e._level == null) {
-                            var15 = null;
-                        } else {
-                            var15 = e._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var15.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= groundYr && e.dy == 0.0) {
-                            var25 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var63 = null;
-                                } else {
-                                    var63 = e._level.map;
-                                }
-                                var65 = e.cx;
-                                var66 = e.cy;
-                                var25 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
-                            } else {
-                                var25 = false;
-                            }
-                        }
+                    if (var37.hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                        var25 = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
+                            var var63: LevelMap;
                             if (e._level == null) {
                                 var63 = null;
                             } else {
                                 var63 = e._level.map;
                             }
-                            var65 = e.cx;
-                            var66 = e.cy;
-                            var25 = var65 >= 0 && var65 < var63.wid && var66 >= 0 && var66 < var63.hei && var63.collisions[var65 + var66 * var63.wid] & 512 != 0;
+                            var25 = e.cx >= 0 && e.cx < var63.wid && e.cy >= 0 && e.cy < var63.hei && var63.collisions[e.cx + e.cy * var63.wid] & 512 != 0;
                         } else {
                             var25 = false;
                         }

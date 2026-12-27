@@ -195,28 +195,22 @@ class ItemGen {
         i.removeAllAffixes("BrutalityUp");
         i.removeAllAffixes("TacticUp");
         i.removeAllAffixes("SurvivalUp");
-        var var7: String;
         var affKind: String;
         if (tierKind == null) {
-            var7 = "SurvivalUp";
             affKind = "SurvivalUp";
         } else {
             switch (tierKind) {
                 case "Brutality":
-                    var7 = "BrutalityUp";
                     affKind = "BrutalityUp";
                 case "Survival":
-                    var7 = "SurvivalUp";
                     affKind = "SurvivalUp";
                 case "Tactic":
-                    var7 = "TacticUp";
                     affKind = "TacticUp";
                 default:
-                    var7 = "SurvivalUp";
                     affKind = "SurvivalUp";
             }
         }
-        if (!i.canReceiveAffix(var7)) {
+        if (!i.canReceiveAffix(affKind)) {
             return false;
         }
         var n: Int = 0;

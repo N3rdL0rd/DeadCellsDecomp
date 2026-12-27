@@ -874,105 +874,20 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public function updateProgress(): Void {
-        var var3: User;
-        if (this._level == null) {
-            var3 = null;
+        this.progress = cast((this._level == null ? null : this._level.game.user).story.getNpcProgress(this.npcId), Int);
+        if (this.progress >= 2 && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).parent.rType == "Entrance" && this.talkDone) {
+            this.leave();
         } else {
-            var3 = this._level.game.user;
-        }
-        this.progress = cast(var3.story.getNpcProgress(this.npcId), Int);
-        var var27: Room;
-        var var29: LevelMap;
-        var var39: User;
-        var var47: User;
-        if (this.progress >= 2) {
-            var var11: Room;
-            if (this._level == null) {
-                var11 = null;
-            } else {
-                var var12: LevelMap;
-                if (this._level == null) {
-                    var12 = null;
-                } else {
-                    var12 = this._level.map;
-                }
-                var11 = var12.getRoomAt(this.cx, this.cy);
-            }
-            var parentRType: String = var11.parent.rType;
-            if (parentRType == "Entrance" && this.talkDone) {
-                this.leave();
-            } else {
-                if (this._level == null) {
-                    var27 = null;
-                } else {
-                    if (this._level == null) {
-                        var29 = null;
-                    } else {
-                        var29 = this._level.map;
-                    }
-                    var27 = var29.getRoomAt(this.cx, this.cy);
-                }
-                if (var27.rType == "MetaTeleportKey") {
-                    this.show(true);
-                    if (this.progress >= 2) {
-                        this.talkDone = true;
-                    }
-                    if (this._level == null) {
-                        var39 = null;
-                    } else {
-                        var39 = this._level.game.user;
-                    }
-                    if (var39.itemMeta.hasPermanentItem("TeleportKey")) {
-                        this.leave();
-                    }
-                } else {
-                    if (this.progress == 2) {
-                        if (this._level == null) {
-                            var47 = null;
-                        } else {
-                            var47 = this._level.game.user;
-                        }
-                        if (var47.itemMeta.hasPermanentItem("TeleportKey")) {
-                            this.show(true);
-                        }
-                    }
-                }
-            }
-        } else {
-            if (this._level == null) {
-                var27 = null;
-            } else {
-                if (this._level == null) {
-                    var29 = null;
-                } else {
-                    var29 = this._level.map;
-                }
-                var27 = var29.getRoomAt(this.cx, this.cy);
-            }
-            if (var27.rType == "MetaTeleportKey") {
+            if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "MetaTeleportKey") {
                 this.show(true);
                 if (this.progress >= 2) {
                     this.talkDone = true;
                 }
-                if (this._level == null) {
-                    var39 = null;
-                } else {
-                    var39 = this._level.game.user;
-                }
-                if (var39.itemMeta.hasPermanentItem("TeleportKey")) {
+                if ((this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")) {
                     this.leave();
                 }
-            } else {
-                if (this.progress == 2) {
-                    if (this._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = this._level.game.user;
-                    }
-                    if (var47.itemMeta.hasPermanentItem("TeleportKey")) {
-                        this.show(true);
-                    }
-                }
+            } else if (this.progress == 2 && (this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")) {
+                this.show(true);
             }
         }
     }

@@ -31,10 +31,7 @@ class FireBomb extends en.gr.GrenadeSkill {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fx2: Fx = this._level.fx;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var var29: Float = var4 + this.radius * this.dir;
-        var var32: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        fx2.sparkBomb(var29, var32 - this.hei, 16745984);
+        fx2.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
             var cd2: tool.Cooldown = this.cd;

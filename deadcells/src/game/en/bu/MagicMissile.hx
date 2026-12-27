@@ -69,7 +69,7 @@ class MagicMissile extends en.Bullet {
         if (this.hasSound) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var loader = hxd.Res.get_loader();
-            lAudio2.playEventAt((cast loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
+            lAudio2.playEventAt(loader.loadCache("sfx/env/magic_arrow_hit.wav", hxd.res.Sound), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
         }
     }
 

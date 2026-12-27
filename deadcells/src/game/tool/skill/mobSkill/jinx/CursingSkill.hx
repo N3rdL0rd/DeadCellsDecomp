@@ -9,37 +9,34 @@ class CursingSkill extends tool.skill.MobSkill {
     }
 
     public override function tryHitEntities(skillArea: tool.skill.SkillArea, targets: Array<Entity>, triggerOnHitEvent: Bool = true): Void {
-        var cd2: Cooldown;
-        var var21: Bool;
-        var var82: Bool;
-        var hero: en.Hero;
-        var var96: Int;
-        var var97: Int;
         super.tryHitEntities(skillArea, targets, triggerOnHitEvent);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.owner, 0, null);
         for (target in targets) {
+            var hit: Bool;
             if (Std.is(target, en.Hero)) {
-                cd2 = this.cd;
+                var cd2: Cooldown = this.cd;
+                var var21: Bool;
                 if (cd2.fastCheck.exists(222298112)) {
                     var21 = true;
                 } else {
                     cd2._setCd(222298112, 1.0, false, null);
                     var21 = false;
                 }
-                var82 = !var21;
+                var21 = !var21;
+                hit = var21;
             } else {
-                var82 = false;
+                hit = false;
             }
-            if (var82) {
-                hero = (cast target : en.Hero);
+            if (hit) {
+                var hero: en.Hero = cast target;
                 if (hero.curseCounter >= cast(this.infos.props.max, Int)) {
                     atk.overrideBaseDamage(99999);
                 }
                 tool.atk.AttackUtils.hit(atk, target);
                 if (atk.hitResult != HitResult.Miss && atk.hitResult != HitResult.Block) {
                     (cast target : en.Hero).curse(cast(this.infos.props.count, Int), null, true);
-                    var96 = -1;
-                    var97 = -1;
+                    var var96 = -1;
+                    var var97 = -1;
                     for (var17 in this.hitEntities) {
                         var97++;
                         if (var17 == target) {

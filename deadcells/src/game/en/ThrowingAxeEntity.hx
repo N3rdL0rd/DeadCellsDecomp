@@ -95,26 +95,9 @@ class ThrowingAxeEntity extends Entity {
     }
 
     public function set_canTouch(v: Bool): Bool {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var53: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var55: LibGroup;
-        var var58: FrameData;
-        var var33: h2d.BlendMode;
         if (v != this.canTouch && this.spr != null) {
-            var spr2: HSprite = this.spr;
-            var var7: String = (v ? "throwingAxe" : "throwingAxeOff");
-                        spr2.set(null, var7, 0);
-            var spr3: HSprite = this.spr;
-            if (v) {
-                var33 = h2d.BlendMode.None;
-            } else {
-                var33 = h2d.BlendMode.Add;
-            }
-            spr3.blendMode = var33;
+            this.spr.set(null, v ? "throwingAxe" : "throwingAxeOff");
+            this.spr.blendMode = v ? h2d.BlendMode.None : h2d.BlendMode.Add;
         }
         this.canTouch = v;
         return v;

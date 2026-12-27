@@ -567,7 +567,8 @@ class BeholderPit extends BiomeDisp {
     public function addPillar(z: DecoZone): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("pillar") || (levelSlib.groups.get("pillar") : LibGroup).frames.length <= 0) {
+        var i: Int = 0;
+        if (i < 0 || !levelSlib.groups.exists("pillar") || (levelSlib.groups.get("pillar") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "pillar";
         }
         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("pillar") : LibGroup).frames.length);
@@ -627,7 +628,7 @@ class BeholderPit extends BiomeDisp {
     public function addVault(z: DecoZone): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("vault") || (levelSlib.groups.get("vault") : LibGroup).frames.length <= 0) {
+        if ((0:Int) < (0:Int) || !levelSlib.groups.exists("vault") || (levelSlib.groups.get("vault") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "vault";
         }
         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("vault") : LibGroup).frames.length);
@@ -706,38 +707,6 @@ class BeholderPit extends BiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var levelSlib: SpriteLib;
-        var rngRandom: ((Int) -> Int);
-        var var36: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var frame: Int;
-        var zXmin: Int;
-        var var41: Int;
-        var var102: Int;
-        var var39: Float;
-        var tileWidth: Int;
-        var var42: Float;
-        var var104: Int;
-        var var107: Float;
-        var tileWidth2: Int;
-        var var110: Float;
-        var px: Int;
-        var groupBackWallProps2: StaticGeometryGroup;
-        var var45: Null<Int>;
-        var t: h2d.Tile;
-        var sbAlcovesTorches2: HSpriteBatch;
-        var var116: hl.Ref<Int>;
-        var var52: hl.Bytes;
-        var var118: String;
-        var tile2: h2d.Tile;
-        var fxLevelCandlePages: Array<h2d.Tile>;
-        var var55: h2d.Tile;
-        var fx: HSpriteBE;
-        var fxPivot: SpritePivot;
-        var fxPivot2: SpritePivot;
-        var var156: AnimManager;
         var size: Int = 7;
         var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
         if (nalcoves == 0) {
@@ -748,53 +717,27 @@ class BeholderPit extends BiomeDisp {
         var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
         var floorY: Int = z.ymax * 24;
         for (i in 0...nalcoves) {
-            levelSlib = this.level.slib;
-            rngRandom = this.rng.random;
-            if (0 < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
+            var levelSlib: SpriteLib = this.level.slib;
+            var rngRandom: ((Int) -> Int) = this.rng.random;
+            if ((0:Int) < (0:Int) || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "alcove";
             }
-            var36 = (rngRandom == null ? Std.random : rngRandom);
-            groups2 = levelSlib.groups;
-            get2 = levelSlib.groups.get("alcove");
-            frames2 = get2.frames;
-            frame = var36(get2.frames.length);
+            var var36: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
+            var frame: Int = var36((levelSlib.groups.get("alcove") : LibGroup).frames.length);
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            zXmin = z.xmin;
-            var41 = 24;
-            var102 = zXmin * var41;
-            var39 = var102;
-            tileWidth = tile.width;
-            var42 = margin + tile.width;
-            var41 = 1;
-            var104 = i + var41;
-            var107 = var39 + var42 * var104;
-            tileWidth2 = tile.width;
-            var41 = 1;
-            var110 = tileWidth2 >> 1;
-            px = Std.int(var107 - var110);
-            groupBackWallProps2 = this.groupBackWallProps;
-            var41 = 786432;
-            var45 = var41;
-            t = super.addPixelTile(groupBackWallProps2, tile, px, floorY, var45, null, null, null, null, null);
+            var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
             if (t == null) {
                 continue;
             }
             if (fxLevelCandle != null) {
-                sbAlcovesTorches2 = this.sbAlcovesTorches;
-                var41 = frame;
-                var116 = new hl.Ref(var41);
-                var52 = Native.n6267_itos(var41, var116);
-                var118 = "fxCandleAlcoveMedium_" + (@:privateAccess String.__alloc__(var52, var41));
+                var sbAlcovesTorches2: HSpriteBatch = this.sbAlcovesTorches;
+                var fxName: String = "fxCandleAlcoveMedium_" + frame;
                 if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                    tile2 = sbAlcovesTorches2.tile;
-                    fxLevelCandlePages = cast fxLevelCandle.pages;
-                    var41 = 0;
-                    var55 = fxLevelCandlePages[var41];
-                    tile2.setTexture(var55.innerTex);
+                    sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                 }
-                var41 = 0;
-                fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var118, var41);
-                fxPivot = fx.pivot;
+                var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, fxName, 0);
+                var fxPivot: SpritePivot = fx.pivot;
                 fxPivot.centerFactorX = 0.0;
                 fxPivot.centerFactorY = 0.0;
                 fxPivot.usingFactor = true;
@@ -809,12 +752,12 @@ class BeholderPit extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                fx._animManager.play(var118, 99999, null);
-                fxPivot2 = fx.pivot;
-                fxPivot2.centerFactorX = 0.5;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
+                fx._animManager.play(fxName, 99999, null);
+                fxPivot = fx.pivot;
+                fxPivot.centerFactorX = 0.5;
+                fxPivot.centerFactorY = 1.0;
+                fxPivot.usingFactor = true;
+                fxPivot.isUndefined = false;
                 fx.updateTile();
                 fx.x = px;
                 fx.y = floorY;
@@ -827,9 +770,9 @@ class BeholderPit extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var156 = fx._animManager;
-                if (!var156.destroyed && var156.stack.length > 0) {
-                    var156.stack[var156.stack.length - 1].speed = 0.25;
+                var am: AnimManager = fx._animManager;
+                if (!am.destroyed && am.stack.length > 0) {
+                    am.stack[am.stack.length - 1].speed = 0.25;
                 }
             }
             super.addDecoLight(px, floorY - 24, "Lantern");

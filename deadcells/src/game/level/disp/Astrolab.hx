@@ -49,21 +49,15 @@ class Astrolab extends BiomeDisp {
         this.groupBackStructures = new StaticGeometryGroup([this.level.slib], null);
         this.groupBackStructures.setBlendMode(h2d.BlendMode.None);
         super.applyGroupLayerConf(this.groupBackStructures, "MainBackWalls");
-        var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        var var87: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var87[0] = cast { inner: 54015, outer: 1282546, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var87);
+        var glowAnimationMask: h3d.mat.Texture = hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image).toTexture();
+        var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         var backWallsGlowShader: GlowKey = new GlowKey(colorsData1);
         this.groupBackWalls.addShader(backWallsGlowShader);
-        var var96: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var96[0] = cast { inner: 65412, outer: 1816985 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var96);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 65412, outer: (1816985 : Null<Int>) }];
         var backStructuresGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupBackStructures.addShader(backStructuresGlowShader);
         super.addGroupToScroller(this.groupBackStructures, Const.DP_ROOM_WALLS_BG);
-        var var107: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var107[0] = cast { inner: 65412, outer: 1816985, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        colorsData = cast hl.types.ArrayObj.alloc(var107);
+        colorsData = [{ inner: 65412, outer: (1816985 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         var posterGlowShader: GlowKey = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(posterGlowShader);
         var assetsFx2: SpriteLib = Assets.fx;
@@ -79,12 +73,12 @@ class Astrolab extends BiomeDisp {
         this.bgParticles.blendMode = h2d.BlendMode.Add;
         this.bgParticles.hasRotationScale = true;
         this.shelfDeck = new RandDeck(this.rng.random);
-        var groups: haxe.ds.StringMap<Dynamic> = this.level.slib.groups;
+        var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            var frames: Array<Dynamic> = (groups.get(k1) : LibGroup).frames;
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k1) : LibGroup).frames;
             if (k1 == "shelf") {
                 var framesLength: Int = frames.length;
                 for (i in 0...framesLength) {

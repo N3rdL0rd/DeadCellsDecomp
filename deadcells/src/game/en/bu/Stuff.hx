@@ -185,15 +185,13 @@ class Stuff extends en.Bullet {
         var oDir: Int = (ox - tx > 0.0 ? 1 : -1);
         while (travDist < Math.abs(ox - tx)) {
             var eSpr: HSprite = e.spr;
-            var var7: Float;
-            var var9: Float;
             var var21: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
                 var frameData2: FrameData = eSpr.frameData;
                 eSpr.rawTile.setPosition(frameData2.x, frameData2.y);
                 eSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var7 = frameData2.realX;
-                var9 = frameData2.realY;
+                var var7: Float = frameData2.realX;
+                var var9: Float = frameData2.realY;
                 var realWid2: Float = frameData2.realWid;
                 var realHei2: Float = frameData2.realHei;
                 var21 = new h2d.col.IPoint();
@@ -202,21 +200,23 @@ class Stuff extends en.Bullet {
                     var21.x = -Std.int(eSpr.pivot.coordX + var7);
                     var21.y = -Std.int(eSpr.pivot.coordY + var9);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var pivot3: SpritePivot = eSpr.pivot;
+                    if (!pivot3.isUndefined && pivot3.usingFactor) {
                         var21.x = -Std.int(realWid2 * eSpr.pivot.centerFactorX + var7);
                         var21.y = -Std.int(realHei2 * eSpr.pivot.centerFactorY + var9);
                     }
                 }
             } else {
-                var7 = eSpr.rawTile.width;
-                var9 = eSpr.rawTile.height;
+                var var7: Float = eSpr.rawTile.width;
+                var var9: Float = eSpr.rawTile.height;
                 var21 = new h2d.col.IPoint();
-                var pivot3: SpritePivot = eSpr.pivot;
-                if (!pivot3.isUndefined && !pivot3.usingFactor) {
+                var pivot4: SpritePivot = eSpr.pivot;
+                if (!pivot4.isUndefined && !pivot4.usingFactor) {
                     var21.x = -Std.int(eSpr.pivot.coordX);
                     var21.y = -Std.int(eSpr.pivot.coordY);
                 } else {
-                    if (!eSpr.pivot.isUndefined && eSpr.pivot.usingFactor) {
+                    var pivot5: SpritePivot = eSpr.pivot;
+                    if (!pivot5.isUndefined && pivot5.usingFactor) {
                         var21.x = -Std.int(var7 * eSpr.pivot.centerFactorX);
                         var21.y = -Std.int(var9 * eSpr.pivot.centerFactorY);
                     }
@@ -226,17 +226,16 @@ class Stuff extends en.Bullet {
             eSpr.rawTile.dy = var21.y;
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
             var parent2: Entity = this.parent;
-            var var100: Int = (e == null ? parent2.dir : ((e.cx + e.xr) * 24.0 < (parent2.cx + parent2.xr) * 24.0 ? -1 : 1));
-            o.dx = var100;
+            o.dx = cast(e == null ? parent2.dir : ((parent2.cx + parent2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), Int);
             o.posChanged = true;
             o.x = ox + (oDir == 1 ? travDist : -travDist);
             o.posChanged = true;
             o.y = (e.cy + e.yr) * 24.0;
             o.onKill = function() {
-        o.posChanged = true;
-        o.rotation = 0.0;
-        o.dx = 0.0;
-    };
+                o.posChanged = true;
+                o.rotation = 0.0;
+                o.dx = 0.0;
+            };
             travDist += onionDist;
         }
     }
@@ -281,61 +280,21 @@ class Stuff extends en.Bullet {
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {
-        var var54: Int;
-        var parent5: Entity;
-        var eCx: Int;
-        var var29: Int;
-        var var80: Int;
-        var parent6: Entity;
-        var var91: Float;
-        var var97: Int;
         if (atk.isSuccess() && Std.is(e, en.Mob)) {
             this._level.viewport.shakeS(3.0, 3.0, 0.5);
             var parent2: Entity = this.parent;
             var parent3: Entity = this.parent;
             var parent4: Entity = this.parent;
-            var fx2: Fx = this._level.fx;
-            var var9: Float = (parent2.cx + parent2.xr) * 24.0;
-            var var53: Float = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
-            if (e == null) {
-                var54 = parent4.dir;
-            } else {
-                var54 = ((e.cx + e.xr) * 24.0 < (parent4.cx + parent4.xr) * 24.0 ? -1 : 1);
-            }
-            fx2.katanaZeroHitLine(var9, var53, var54, this.ang);
-            var var19: en.Mob = (cast e : en.Mob);
+            this._level.fx.katanaZeroHitLine((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5, e == null ? parent4.dir : (parent4.cx + parent4.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1, this.ang);
+            var var19: en.Mob = cast e;
             if (var19._infos == null) {
                 var19._infos = Data.mob.byId.get(var19.type);
             }
-            var9 = cast(var19._infos.props.bumpResistance, Float);
-            if (!(var9 >= 1.0)) {
-                parent5 = this.parent;
-                eCx = e.cx;
-                if (e == null) {
-                    var29 = parent5.dir;
-                } else {
-                    var29 = ((e.cx + e.xr) * 24.0 < (parent5.cx + parent5.xr) * 24.0 ? -1 : 1);
-                }
-                var80 = eCx + var29;
-                var9 = e.xr;
-                e.safeTpTo(var80, e.cy, var9, e.yr, false);
-                parent6 = this.parent;
-                if (e.spr != null) {
-                    var9 = e.spr.x;
-                } else {
-                    var9 = (e.cx + e.xr) * 24.0;
-                }
-                if (e.spr != null) {
-                    var91 = e.spr.x;
-                } else {
-                    var91 = (e.cx + e.xr) * 24.0;
-                }
-                if (e == null) {
-                    var97 = parent6.dir;
-                } else {
-                    var97 = ((e.cx + e.xr) * 24.0 < (parent6.cx + parent6.xr) * 24.0 ? -1 : 1);
-                }
-                this.generateOnionSkinBetween(e, var9, var91 + var97 * 3 * 24, 10.0);
+            if (!(cast(var19._infos.props.bumpResistance, Float) >= 1.0)) {
+                var parent5: Entity = this.parent;
+                e.safeTpTo(e.cx + (e == null ? parent5.dir : (parent5.cx + parent5.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), e.cy, e.xr, e.yr, false);
+                var parent6: Entity = this.parent;
+                this.generateOnionSkinBetween(e, e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0, (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0) + (e == null ? parent6.dir : (parent6.cx + parent6.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1) * 3 * 24, 10.0);
             }
             e.setAffectS(8, this.stunTime);
             Splatter.directionalLarge(this._level, (e.cx + e.xr) * 24.0 + Math.random() * 10.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (-10.0 + Math.random() * 20.0), this.ang, 100.0 + Math.random() * 100.0);

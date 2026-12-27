@@ -252,23 +252,12 @@ class GreenhouseFountainBig extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var var2: Float;
-        var var18: h2d.col.IPoint;
-        var var132: Float;
-        var var161: h2d.col.IPoint;
-        var var34: pr.Game;
-        var ftime2: Float;
-        var widFx: Float;
-        var nb: Int;
-        var x: Float;
         super.postUpdate();
-        if (this.spr != null) {
-            var2 = this.spr.x;
-        } else {
-            var2 = (this.cx + this.xr) * 24.0;
-        }
+        var x: Float;
+        var var2: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var pivotCenterFactorX: Float = this.spr.pivot.centerFactorX;
         var spr2: HSprite = this.spr;
+        var var18: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -278,11 +267,13 @@ class GreenhouseFountainBig extends en.Deco {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var18 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot1 = spr2.pivot;
+            if (!pivot1.isUndefined && !pivot1.usingFactor) {
                 var18.x = -Std.int(spr2.pivot.coordX + realX2);
                 var18.y = -Std.int(spr2.pivot.coordY + realY2);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot2 = spr2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var18.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
                     var18.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
                 }
@@ -291,11 +282,13 @@ class GreenhouseFountainBig extends en.Deco {
             var rawTileWidth: Float = spr2.rawTile.width;
             var rawTileHeight: Float = spr2.rawTile.height;
             var18 = new h2d.col.IPoint();
-            if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
+            var pivot3 = spr2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var18.x = -Std.int(spr2.pivot.coordX);
                 var18.y = -Std.int(spr2.pivot.coordY);
             } else {
-                if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
+                var pivot4 = spr2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var18.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
                     var18.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
                 }
@@ -304,13 +297,10 @@ class GreenhouseFountainBig extends en.Deco {
         spr2.rawTile.dx = var18.x;
         spr2.rawTile.dy = var18.y;
         var baseX: Float = var2 - pivotCenterFactorX * spr2.rawTile.width;
-        if (this.spr != null) {
-            var132 = this.spr.y;
-        } else {
-            var132 = (this.cy + this.yr) * 24.0;
-        }
+        var var132: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var pivotCenterFactorY: Float = this.spr.pivot.centerFactorY;
         var spr3: HSprite = this.spr;
+        var var161: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData3: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -320,11 +310,13 @@ class GreenhouseFountainBig extends en.Deco {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var161 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot5 = spr3.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
                 var161.x = -Std.int(spr3.pivot.coordX + realX3);
                 var161.y = -Std.int(spr3.pivot.coordY + realY3);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot6 = spr3.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
                     var161.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
                     var161.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
                 }
@@ -333,11 +325,13 @@ class GreenhouseFountainBig extends en.Deco {
             var rawTileWidth2: Float = spr3.rawTile.width;
             var rawTileHeight2: Float = spr3.rawTile.height;
             var161 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
+            var pivot7 = spr3.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
                 var161.x = -Std.int(spr3.pivot.coordX);
                 var161.y = -Std.int(spr3.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
+                var pivot8 = spr3.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
                     var161.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
                     var161.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
                 }
@@ -349,7 +343,9 @@ class GreenhouseFountainBig extends en.Deco {
         var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = null;
         for (w_it in this.waterfalls) {
             w = w_it;
+            var var34: pr.Game;
             var34 = pr.Game.ME;
+            var ftime2: Float;
             ftime2 = var34.ftime;
             w.water.tile.setPosition(0, Std.int(var34.ftime * -w.speed));
         }
@@ -358,7 +354,9 @@ class GreenhouseFountainBig extends en.Deco {
                 this._level.fx.waterFoutainSurface(baseX + l[0], baseX + l[1] - 20.0, baseY + l[2], true);
             }
             for (w in this.waterfalls) {
+                var widFx: Float;
                 widFx = 15.0;
+                var nb: Int;
                 nb = Math.ceil(w.wid / widFx);
                 for (j in 0...nb) {
                     x = baseX + w.x + j * (w.wid / nb);

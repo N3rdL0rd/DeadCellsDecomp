@@ -27,9 +27,7 @@ class PurpleElevatorButton extends en.Interactive {
 
     public function set_isActivated(v: Bool): Bool {
         if (v != this.isActivated && this.spr != null) {
-            var spr2: HSprite = this.spr;
-            var var7: String = (v ? "switchPurpleDown" : "switchPurpleUp");
-                        spr2.set(null, var7, 0);
+            this.spr.set(null, v ? "switchPurpleDown" : "switchPurpleUp");
         }
         this.isActivated = v;
         return v;

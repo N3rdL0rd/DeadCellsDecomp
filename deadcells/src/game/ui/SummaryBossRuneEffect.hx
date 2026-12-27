@@ -74,80 +74,72 @@ class SummaryBossRuneEffect extends h2d.Layers {
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
-        var var13: Int = user.br_getCellMultiplier();
-        var b1: h2d.Bitmap;
-        if (var13 > 1) {
-            var13 = user.br_getCellMultiplier();
-            var var25: h2d.Tile;
-            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            switch (var13) {
+        if (user.br_getCellMultiplier() > 1) {
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var sub: h2d.Tile;
+            switch (user.br_getCellMultiplier()) {
                 case 2:
-                    get2 = Data.truelle.byId.get("Cell2");
-                    var25 = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
+                    get = Data.truelle.byId.get("Cell2");
+                    sub = Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size);
                 case 3:
-                    get3 = Data.truelle.byId.get("Cell3");
-                    var25 = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
+                    get = Data.truelle.byId.get("Cell3");
+                    sub = Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size);
                 default:
-                    var25 = null;
+                    sub = null;
             }
-            b1 = new h2d.Bitmap(var25, null);
-            var pixelScale2: Float = this.get_pixelScale();
-            b1.posChanged = true;
-            b1.scaleX = pixelScale2;
-            b1.posChanged = true;
-            b1.scaleY = pixelScale2;
-            flowIcons.addChild(b1);
+            var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
+            var pixelScale: Float = this.get_pixelScale();
+            b.posChanged = true;
+            b.scaleX = pixelScale;
+            b.posChanged = true;
+            b.scaleY = pixelScale;
+            flowIcons.addChild(b);
         }
-        var13 = user.br_healFountainLockLevel();
-        if (var13 > 0) {
-            var13 = user.br_healFountainLockLevel();
-            var var100: h2d.Tile;
-            var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-            switch (var13) {
+        if (user.br_healFountainLockLevel() > 0) {
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var sub: h2d.Tile;
+            switch (user.br_healFountainLockLevel()) {
                 case 1:
-                    get4 = Data.truelle.byId.get("BrokenFountain1");
-                    var100 = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
+                    get = Data.truelle.byId.get("BrokenFountain1");
+                    sub = Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size);
                 case 2:
-                    var100 = Assets.getItem("FlaskRefill");
+                    sub = Assets.getItem("FlaskRefill");
                 case 3:
-                    get5 = Data.truelle.byId.get("BrokenFountain2");
-                    var100 = Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
+                    get = Data.truelle.byId.get("BrokenFountain2");
+                    sub = Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size);
                 case 4:
-                    get6 = Data.truelle.byId.get("BrokenFountain2");
-                    var100 = Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
+                    get = Data.truelle.byId.get("BrokenFountain2");
+                    sub = Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size);
                 default:
-                    var100 = null;
+                    sub = null;
             }
-            b1 = new h2d.Bitmap(var100, null);
-            var pixelScale3: Float = this.get_pixelScale();
-            b1.posChanged = true;
-            b1.scaleX = pixelScale3;
-            b1.posChanged = true;
-            b1.scaleY = pixelScale3;
-            flowIcons.addChild(b1);
+            var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
+            var pixelScale: Float = this.get_pixelScale();
+            b.posChanged = true;
+            b.scaleX = pixelScale;
+            b.posChanged = true;
+            b.scaleY = pixelScale;
+            flowIcons.addChild(b);
         }
         if (user.br_hasAnyActivated()) {
-            var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Forge");
-            b1 = new h2d.Bitmap(Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size), null);
-            var pixelScale4: Float = this.get_pixelScale();
-            b1.posChanged = true;
-            b1.scaleX = pixelScale4;
-            b1.posChanged = true;
-            b1.scaleY = pixelScale4;
-            flowIcons.addChild(b1);
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Forge");
+            var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size), null);
+            var pixelScale: Float = this.get_pixelScale();
+            b.posChanged = true;
+            b.scaleX = pixelScale;
+            b.posChanged = true;
+            b.scaleY = pixelScale;
+            flowIcons.addChild(b);
         }
         if (user.br_hasInfection()) {
-            var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
-            b1 = new h2d.Bitmap(Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size), null);
-            var pixelScale5: Float = this.get_pixelScale();
-            b1.posChanged = true;
-            b1.scaleX = pixelScale5;
-            b1.posChanged = true;
-            b1.scaleY = pixelScale5;
-            flowIcons.addChild(b1);
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+            var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size), null);
+            var pixelScale: Float = this.get_pixelScale();
+            b.posChanged = true;
+            b.scaleX = pixelScale;
+            b.posChanged = true;
+            b.scaleY = pixelScale;
+            flowIcons.addChild(b);
         }
         flow.set_padding(Std.int(10.0 * this.get_pixelScale()));
         flow.reflow();

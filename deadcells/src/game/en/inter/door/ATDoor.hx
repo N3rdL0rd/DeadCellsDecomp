@@ -48,19 +48,13 @@ class ATDoor extends en.inter.Door {
 
     public override function updateDoorSkin(): Void {
         if (this.isBlue) {
-            var face2: HSprite = this.face;
-                        face2.set(null, "orangeDoor");
-            var side2: HSprite = this.side;
-                        side2.set(null, "orangeDoorSide");
-            var hinge2: HSprite = this.hinge;
-                        hinge2.set(null, "hingeBigDoors");
+            this.face.set(null, "orangeDoor");
+            this.side.set(null, "orangeDoorSide");
+            this.hinge.set(null, "hingeBigDoors");
         } else {
-            var face3: HSprite = this.face;
-                        face3.set(null, "blueDoor");
-            var side3: HSprite = this.side;
-                        side3.set(null, "blueDoorSide");
-            var hinge3: HSprite = this.hinge;
-                        hinge3.set(null, "hingeBigDoors");
+            this.face.set(null, "blueDoor");
+            this.side.set(null, "blueDoorSide");
+            this.hinge.set(null, "hingeBigDoors");
         }
         super.updateDoorSkin();
     }

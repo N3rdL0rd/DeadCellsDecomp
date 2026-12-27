@@ -143,74 +143,19 @@ class RedTeleporter extends en.Interactive {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        var var3: LevelMap;
-        if (this._level == null) {
-            var3 = null;
-        } else {
-            var3 = this._level.map;
-        }
-        var hasMarker2: Bool = var3.hasMarker("NoMinimap", this.cx, this.cy);
-        if (!hasMarker2) {
-            var var9: User;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var9 = this._level.game.user;
-            }
-            if (var9.itemMeta.hasPermanentItem("TeleportKey")) {
+        if (!(this._level == null ? null : this._level.map).hasMarker("NoMinimap", this.cx, this.cy)) {
+            if ((this._level == null ? null : this._level.game.user).itemMeta.hasPermanentItem("TeleportKey")) {
                 HUD.ME.minimap.track(this, 15540223, "minimapRune", null, null, null, null, null);
             }
             if (this.hasBeenUsed) {
-                var var21: Room;
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var var40: LevelMap;
-                    if (this._level == null) {
-                        var40 = null;
-                    } else {
-                        var40 = this._level.map;
-                    }
-                    var21 = var40.getRoomAt(this.cx, this.cy);
-                }
-                for (m in var21.getMarkersOfType("RedTeleporter")) {
-                    var var47: Room;
-                    if (this._level == null) {
-                        var47 = null;
-                    } else {
-                        var var49: LevelMap;
-                        if (this._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = this._level.map;
-                        }
-                        var47 = var49.getRoomAt(this.cx, this.cy);
-                    }
-                    var var55: Int;
-                    var55 = var47.x + m.cx;
-                    var var57: Room;
-                    if (this._level == null) {
-                        var57 = null;
-                    } else {
-                        var var59: LevelMap;
-                        if (this._level == null) {
-                            var59 = null;
-                        } else {
-                            var59 = this._level.map;
-                        }
-                        var57 = var59.getRoomAt(this.cx, this.cy);
-                    }
-                    var cPoint: tool.CPoint;
-                    cPoint = new tool.CPoint(var55, var57.y + m.cy);
-                    if (cPoint != null && cPoint.cx == this.cx && cPoint.cy == this.cy) {
+                var room: Room = this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy);
+                for (m in room.getMarkersOfType("RedTeleporter")) {
+                    var t: tool.CPoint = new tool.CPoint((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + m.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + m.cy);
+                    if (t != null && t.cx == this.cx && t.cy == this.cy) {
                         continue;
                     }
                     this.hasBeenUsed = true;
-                    var minimap2: MiniMap;
-                    minimap2 = HUD.ME.minimap;
-                    var cy2: Int;
-                    cy2 = cPoint.cy;
-                    minimap2.linkBetween(this.cx, this.cy, cPoint.cx, cPoint.cy);
+                    HUD.ME.minimap.linkBetween(this.cx, this.cy, t.cx, t.cy);
                     break;
                 }
             }

@@ -696,7 +696,7 @@ class HomunculusAnal extends GameCinematic {
             var6 = "PrisonerDefault";
         }
         try {
-            var get2: Dynamic = Data.item.byId.get(var6);
+            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(var6);
             if (get2 == null) {
                 var6 = "PrisonerDefault";
             }
@@ -714,53 +714,13 @@ class HomunculusAnal extends GameCinematic {
         this.hero.setPosCase(this.body.cx, this.body.cy, this.body.xr, this.body.yr);
         var hero2: Entity = this.hero;
         var lColor: h3d.Vector = this.hero.cachedLights[0].l.color;
-        var w2: Float = lColor.w;
-        var var35: Float;
-        if (w2 < 0.0) {
-            var35 = 0.0;
-        } else {
-            if (w2 > 1.0) {
-                var35 = 1.0;
-            } else {
-                var35 = w2;
-            }
-        }
+        var var35: Float = if (lColor.w < 0.0) 0.0 else if (lColor.w > 1.0) 1.0 else lColor.w;
         var var93: Int = Std.int(var35 * 255.0 + 0.499) << 24;
-        var x2: Float = lColor.x;
-        var var39: Float;
-        if (x2 < 0.0) {
-            var39 = 0.0;
-        } else {
-            if (x2 > 1.0) {
-                var39 = 1.0;
-            } else {
-                var39 = x2;
-            }
-        }
+        var var39: Float = if (lColor.x < 0.0) 0.0 else if (lColor.x > 1.0) 1.0 else lColor.x;
         var var99: Int = var93 | Std.int(var39 * 255.0 + 0.499) << 16;
-        var y2: Float = lColor.y;
-        var var45: Float;
-        if (y2 < 0.0) {
-            var45 = 0.0;
-        } else {
-            if (y2 > 1.0) {
-                var45 = 1.0;
-            } else {
-                var45 = y2;
-            }
-        }
+        var var45: Float = if (lColor.y < 0.0) 0.0 else if (lColor.y > 1.0) 1.0 else lColor.y;
         var var106: Int = var99 | Std.int(var45 * 255.0 + 0.499) << 8;
-        var z2: Float = lColor.z;
-        var var50: Float;
-        if (z2 < 0.0) {
-            var50 = 0.0;
-        } else {
-            if (z2 > 1.0) {
-                var50 = 1.0;
-            } else {
-                var50 = z2;
-            }
-        }
+        var var50: Float = if (lColor.z < 0.0) 0.0 else if (lColor.z > 1.0) 1.0 else lColor.z;
         var var114: Int = var106 | Std.int(var50 * 255.0 + 0.499) & 16777215;
         var var116: Null<Float> = 1.6;
         if (var116 == null) {

@@ -214,10 +214,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 this.nextIsTPBool = true;
                 return;
             }
-            var9 = super.hasSkillCharging();
-            if (!var9 && !this.spinning && !this.dashPhase) {
-                this.tpAwayFromHero(0.1, true, false);
-            } else {
+            if (super.hasSkillCharging() || this.spinning || this.dashPhase) {
                 if (this.spinning || this.dashPhase) {
                     this.nextIsTPBool = true;
                 }
@@ -237,6 +234,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     remainingCharge1 *= cd2.baseFps;
                     cd3._setF(1046478848, remainingCharge1, false);
                 }
+            } else {
+                this.tpAwayFromHero(0.1, true, false);
             }
         }
     }

@@ -296,37 +296,61 @@ class Archer extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
-        atk.dynOnAttackAnim = () -> {
+    super.initSkills();
+    var inf = super.getOldSkillInfos("shoot");
+    var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+    atk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
+    atk.dynOnAttackAnim = () -> {
         atk.playChargeSfx(null, null);
         this.spr.get_anim().play(inf.execAnim, null, null);
         this.lookAt(this.aTarget);
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_27349(__ClosureCtx_12219.Ctx(inf, atk, this), __lam0); };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swap");
-        this.swap = new OldSkill(inf1.id, this, function(_arg: Float) {
+    atk.dynOnExecute = function(__lam0: Float): Void {
+        atk.playReleaseSfx(null, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+        a.onHit = function(e1: Entity, e2: Entity): Void {
+            e2.cd._setF(1690304512 | (this.__uid & 2097151), e2.cd.baseFps, false);
+        };
+        var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
+        for (i in 0...(this.elite ? 2 : 1)) {
+            var var41: Null<Float> = 0.5;
+            if (var41 == null) var41 = 1.0;
+            var b: en.Bullet = new en.Bullet(this, a, ang, var41, "smallArrow");
+            b.init();
+            var diffHeight: Float = i * 22 - (this.elite ? 8.0 * (1.0 + (this.sprScaleY - 1.0) * 4.0) : 0.0);
+            b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            b.maxDist = (cast 11) * 2.0 * 24.0;
+            b.tail = en.BulletTail.Line(16711680, 1.0, null);
+            b.sprScaleX = b.sprScaleY = 1.0;
+            b.canHit = function(t: Entity): Bool {
+                return !t.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+            };
+            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+        }
+        return;
+    };
+    var inf1 = super.getOldSkillInfos("swap");
+    this.swap = new OldSkill(inf1.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swap.data, Int), 7628951);
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
         this.swap.playReleaseSfx(null, null);
     });
-        this.swap.useSoundsFromMob(inf1);
-        this.swap.setTimers(inf1.charge, inf1.coolDown, null);
-        this.swap.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 7628951); };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
-        this.dodge = new OldSkill(inf2.id, this, function(_arg: Float) {
+    this.swap.useSoundsFromMob(inf1);
+    this.swap.setTimers(inf1.charge, inf1.coolDown, null);
+    this.swap.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 7628951); };
+    var inf2 = super.getOldSkillInfos("dodge");
+    this.dodge = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         this.get_mvWalk().hJump((cast(this.dodge.data, Int) : Int) * 3, 0.5, 2.0, false);
         this.dodge.playReleaseSfx(null, null);
     });
-        this.dodge.useSoundsFromMob(inf2);
-        this.dodge.setTimers(inf2.charge, inf2.coolDown, null);
-    }
+    this.dodge.useSoundsFromMob(inf2);
+    this.dodge.setTimers(inf2.charge, inf2.coolDown, null);
+}
 
     public override function inDetectArea(e: Entity): Bool {
         var var3: Float;

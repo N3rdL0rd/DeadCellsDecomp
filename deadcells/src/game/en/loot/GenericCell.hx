@@ -75,9 +75,12 @@ class GenericCell extends en.Loot {
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_FRONT, null, null, null);
         this.cell = new UpgradeCell(this._level.game, null, (this.sprScaleX + this.sprScaleY) * 0.5, this.colorOverride);
         var cellOutColor: Int = this.cell.outColor;
-        var var70: Float = (cellOutColor >> 16 & 255) / 255.0;
-        var var72: Float = (cellOutColor >> 8 & 255) / 255.0;
-        var var74: Float = (cellOutColor & 255) / 255.0;
+        var var70i: Int = (cellOutColor >> 16) & 255;
+        var var72i: Int = (cellOutColor >> 8) & 255;
+        var var74i: Int = cellOutColor & 255;
+        var var70: Float = var70i / 255.0;
+        var var72: Float = var72i / 255.0;
+        var var74: Float = var74i / 255.0;
         var var75: Float;
         if (var72 >= var70 && var74 >= var70) {
             var75 = var70;
@@ -101,6 +104,7 @@ class GenericCell extends en.Loot {
         var var26: Float = var25 - var75;
         var var27: Float = 0.0;
         var var28: Float = 0.0;
+        var var30: Float = 0.0;
         if (var26 != 0.0) {
             var28 = var26 / var25;
             var var81: Float = ((var25 - var70) / 6.0 + var26 / 2.0) / var26;
@@ -124,50 +128,48 @@ class GenericCell extends en.Loot {
                 var27 -= 1.0;
             }
         }
-        var var114: Int;
-        var var115: Int;
-        var var116: Int;
+        var30 = 0.08;
+        var var114: Int = 0;
+        var var115: Int = 0;
+        var var116: Int = 0;
+        var var131: Float = 0.0;
+        var var132: Float = 0.0;
+        var var133: Float = 0.0;
         if (var28 == 0.0) {
-            var var37: Int = Math.round(0.08 * 255.0);
+            var var37: Int = Math.round(var30 * 255.0);
             var114 = var37;
             var115 = var37;
             var116 = var37;
         } else {
             var var118: Float = var27 * 6.0;
-            var var119: Int = Math.floor(var27 * 6.0);
-            var var121: Float = 0.08 * (1.0 - var28);
-            var var123: Float = 0.08 * (1.0 - var28 * (var118 - var119));
-            var var129: Float = 0.08 * (1.0 - var28 * (1.0 - (var118 - var119)));
-            var var131: Float;
-            var var132: Float;
-            var var133: Float;
-            if (var119 != 0 && var119 != 6) {
-                switch (var119) {
-                    case 1:
-                        var131 = var123;
-                        var132 = 0.08;
-                        var133 = var121;
-                    case 2:
-                        var131 = var121;
-                        var132 = 0.08;
-                        var133 = var129;
-                    case 3:
-                        var131 = var121;
-                        var132 = var123;
-                        var133 = 0.08;
-                    case 4:
-                        var131 = var129;
-                        var132 = var121;
-                        var133 = 0.08;
-                    default:
-                        var131 = 0.08;
-                        var132 = var121;
-                        var133 = var123;
-                }
-            } else {
-                var131 = 0.08;
+            var var119: Int = Math.floor(var118);
+            var var121: Float = var30 * (1.0 - var28);
+            var var123: Float = var30 * (1.0 - var28 * (var118 - var119));
+            var var129: Float = var30 * (1.0 - var28 * (1.0 - (var118 - var119)));
+            if (var119 == 0 || var119 == 6) {
+                var131 = var30;
                 var132 = var129;
                 var133 = var121;
+            } else if (var119 == 1) {
+                var131 = var123;
+                var132 = var30;
+                var133 = var121;
+            } else if (var119 == 2) {
+                var131 = var121;
+                var132 = var30;
+                var133 = var129;
+            } else if (var119 == 3) {
+                var131 = var121;
+                var132 = var123;
+                var133 = var30;
+            } else if (var119 == 4) {
+                var131 = var129;
+                var132 = var121;
+                var133 = var30;
+            } else {
+                var131 = var30;
+                var132 = var121;
+                var133 = var123;
             }
             var116 = Math.round(var131 * 255.0);
             var115 = Math.round(var132 * 255.0);

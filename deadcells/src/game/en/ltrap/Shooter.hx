@@ -109,38 +109,37 @@ class Shooter extends en.LevelTrap {
     }
 
     public override function _isOnScreen(): Bool {
-        if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
-            if (this.cx < this.cPointCheck.cx) {
-                var viewport2: Viewport;
-                viewport2 = this._level.viewport;
-                var var24: Float;
-                var24 = (this.cx + this.xr) * 24.0;
-                var var34: Float;
-                var34 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
-                if (!(viewport2.x + (viewport2.wid >> 1) + (cast 100) < var24) && !(var24 + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - (cast 100))) {
-                    if (!(viewport2.y + (viewport2.hei >> 1) + (cast 100) < var34) && !(var34 + 24.0 < viewport2.y - (viewport2.hei >> 1) - (cast 100))) {
-                        return true;
+        if (pr.Game.ME.curLevel == this._level) {
+            if (this._level.viewport != null) {
+                if (this.cPointCheck.cx > this.cx) {
+                    var viewport2: Viewport = this._level.viewport;
+                    var var24: Float = (this.cx + this.xr) * 24.0;
+                    var var34: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var padding2: Int = 100;
+                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < var24) && !(var24 + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
+                        if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < var34) && !(var34 + 24.0 < viewport2.y - (viewport2.hei >> 1) - padding2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                } else {
+                    var viewport3: Viewport = this._level.viewport;
+                    var var91: Float = (this.cPointCheck.cx + 0.5) * 24.0;
+                    var var103: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
+                    var padding3: Int = 100;
+                    if (!(viewport3.x + (viewport3.wid >> 1) + padding3 < var91) && !(var91 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - padding3)) {
+                        if (!(viewport3.y + (viewport3.hei >> 1) + padding3 < var103) && !(var103 + 24.0 < viewport3.y - (viewport3.hei >> 1) - padding3)) {
+                            return true;
+                        }
+                        return false;
                     }
                     return false;
                 }
-                return false;
             }
-            var viewport3: Viewport;
-            viewport3 = this._level.viewport;
-            var var91: Float;
-            var91 = (this.cPointCheck.cx + 0.5) * 24.0;
-            var var103: Float;
-            var103 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
-            if (!(viewport3.x + (viewport3.wid >> 1) + (cast 100) < var91) && !(var91 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - (cast 100))) {
-                if (!(viewport3.y + (viewport3.hei >> 1) + (cast 100) < var103) && !(var103 + 24.0 < viewport3.y - (viewport3.hei >> 1) - (cast 100))) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        } else {
             return false;
         }
+        return false;
     }
 
     public override function fixedUpdate(): Void {

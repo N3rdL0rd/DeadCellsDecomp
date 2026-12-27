@@ -1206,16 +1206,16 @@ class AsyncHttp {
                 try {
                     len = this.sock.input.readBytes(this.buf, 0, this.bufsize);
                     this.output.writeBytes(this.buf, 0, len);
-                } catch (var10:haxe.io.Eof) {
+                } catch (e: haxe.io.Eof) {
                     return true;
                 }
             } else {
-                if (cast(this.size, Int) > 0) {
-                    len = this.sock.input.readBytes(this.buf, 0, this.bufsize >= cast(this.size, Int) ? cast(this.size, Int) : this.bufsize);
+                if (this.size > 0) {
+                    len = this.sock.input.readBytes(this.buf, 0, this.size <= this.bufsize ? this.size : this.bufsize);
                     this.output.writeBytes(this.buf, 0, len);
-                    this.size = cast(this.size, Int) - len;
+                    this.size = this.size - len;
                 }
-                if (cast(this.size, Int) <= 0) {
+                if (this.size <= 0) {
                     return true;
                 }
             }
@@ -1264,30 +1264,28 @@ class AsyncHttp {
             this.chunk_buf = buf.sub(0, len);
             return true;
         }
-        if (len < cast(this.chunk_size, Int)) {
-            var chunk_size2: Int = cast(this.chunk_size, Int);
-            this.chunk_size = chunk_size2 - len;
+        if (len < this.chunk_size) {
+            this.chunk_size = this.chunk_size - len;
             api.writeBytes(buf, 0, len);
             return true;
         }
-        var var69: Int = cast(this.chunk_size, Int) + 2;
-        if (len >= var69) {
-            if (cast(this.chunk_size, Int) > 0) {
-                api.writeBytes(buf, 0, cast(this.chunk_size, Int));
+        var end: Int = this.chunk_size + 2;
+        if (len >= end) {
+            if (this.chunk_size > 0) {
+                api.writeBytes(buf, 0, this.chunk_size);
             }
-            var var77: Int = len - var69;
+            var var77: Int = len - end;
             len = var77;
             this.chunk_size = null;
             if (var77 == 0) {
                 return true;
             }
-            return this.readChunk(chunk_re, api, buf.sub(var69, len), len);
+            return this.readChunk(chunk_re, api, buf.sub(end, len), len);
         }
-        if (cast(this.chunk_size, Int) > 0) {
-            api.writeBytes(buf, 0, cast(this.chunk_size, Int));
+        if (this.chunk_size > 0) {
+            api.writeBytes(buf, 0, this.chunk_size);
         }
-        var chunk_size3: Int = cast(this.chunk_size, Int);
-        this.chunk_size = chunk_size3 - len;
+        this.chunk_size = this.chunk_size - len;
         return true;
     }
 

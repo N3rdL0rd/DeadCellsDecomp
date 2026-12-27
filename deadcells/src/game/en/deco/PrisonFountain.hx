@@ -53,34 +53,19 @@ class PrisonFountain extends en.Deco {
         super.initGfx();
         var bmp: h2d.Bitmap;
         var var2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }> = ([] : Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>);
-        var2[2] = null;
+        var2[2] = cast null;
         this.waters = var2;
-        var watersLength: Int = this.waters.length;
-        for (i in 0...watersLength) {
+        for (i in 0...this.waters.length) {
             var t: h2d.Tile;
             t = (cast hxd.Res.get_loader().loadCache("prisonFountainWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
-            var tWidth: Int;
-            tWidth = t.width;
             t.dx = -Std.int(0.5 * t.width);
-            var tHeight: Int;
-            tHeight = t.height;
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
             bmp = new h2d.Bitmap(t, null);
             bmp.set_tileWrap(true);
             bmp.alpha = (i == 0 ? 0.7 : 0.5);
             this._level.scroller.addChildAt(bmp, Const.DP_ROOM_MAIN);
-            var waters2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
-            waters2 = cast this.waters;
-            var var72: { var bmp: h2d.Bitmap; var off: Float; var spd: Float; };
-            var72 = cast {};
-            var72.bmp = bmp;
-            var var85: Float;
-            var85 = (this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0 ? 1.5 : 1.0);
-            var var88: Float = (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5);
-            var72.spd = var85 * var88;
-            var72.off = i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-            waters2[i] = var72;
+            this.waters[i] = { bmp: bmp, spd: (this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0 ? 1.5 : 1.0) * (i == 0 ? 1.5 + Math.random() : 1.5 + Math.random() * 0.5), off: i * 20 + Math.random() * 5.0 * (Std.random(2) * 2 - 1) };
         }
         super.initSprite(this._level.slib, "prisonFountain", cast 0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;

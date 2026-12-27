@@ -82,9 +82,7 @@ class MapPainter {
             }
         }
         this.waterMarkers = var1;
-        var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }> = cast this.waterMarkers;
-        var var20: ((Dynamic, Dynamic) -> Int) = (((m1, m2) -> m1.right - m2.right) == null ? null : (m1, m2) -> m1.right - m2.right);
-        waterMarkers2.sort(var20);
+        (cast this.waterMarkers : Array<{ var cy: Int; var left: Int; var right: Int; }>).sort((m1, m2) -> m1.right - m2.right);
         var i: Int = 1;
         while (i < this.waterMarkers.length) {
             var cur: { var cy: Int; var left: Int; var right: Int; };
@@ -99,8 +97,7 @@ class MapPainter {
             }
         }
         if (this.level.map.id == "Swamp") {
-            var waterMarkersLength: Int = this.waterMarkers.length;
-            for (i in 0...waterMarkersLength) {
+            for (i in 0...this.waterMarkers.length) {
                 if (i > 0) {
                     var var73: { var cy: Int; var left: Int; var right: Int; };
                     var73 = this.waterMarkers[i];
@@ -113,22 +110,20 @@ class MapPainter {
         }
         if (this.waterMarkers.length > 0) {
             var var92: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[0];
-            var var106: Int = (this.level.map.id == "Swamp" ? this.waterMarkers[0].left + 51 : 0);
-            var92.left = var106;
+            var92.left = this.level.map.id == "Swamp" ? this.waterMarkers[0].left + 51 : 0;
             var var113: { var cy: Int; var left: Int; var right: Int; } = this.waterMarkers[this.waterMarkers.length - 1];
-            var var131: Int = (this.level.map.id == "Swamp" ? this.waterMarkers[this.waterMarkers.length - 1].right - 9 : this.level.map.wid + 1);
-            var113.right = var131;
+            var113.right = this.level.map.id == "Swamp" ? this.waterMarkers[this.waterMarkers.length - 1].right - 9 : this.level.map.wid + 1;
         }
     }
 
     public function computeHorizon(): Void {
         this.horizonY = this.level.map.hei + 1;
-        var var10: Null<Int> = 2;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
         var zzShiftGen2: Null<Int> = null;
         var zzShiftLoot2: Null<Int> = null;
         var zzShiftGameplay2: Null<Int> = null;
         var zzShiftMeta2: Null<Int> = null;
+        var var10: Null<Int> = 2;
+        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
         var var13: Bool;
         if (zzShiftGen2 != null) {
             var13 = infosFlagsProps.genFlags & 1 << cast(zzShiftGen2, Int) != 0;
@@ -149,30 +144,17 @@ class MapPainter {
         }
         if (var13) {
             var mapId: String = this.level.map.id;
-            var entranceRooms: Array<Room>;
-            var var78: Int;
-            var mapRooms: Array<Room>;
             switch (mapId) {
                 case "Greenhouse":
-                    entranceRooms = ([] : Array<Room>);
-                    var78 = 0;
-                    mapRooms = cast this.level.map.rooms;
-                    while (true) {
-                        if (var78 >= mapRooms.length) {
-                            break;
-                        }
-                        var var22: Room;
-                        var22 = mapRooms[var78];
-                        var78++;
-                        if (var22.name == "start") {
-                            entranceRooms.push(var22);
+                    var entranceRooms: Array<Room> = [];
+                    for (room in (cast this.level.map.rooms : Array<Room>)) {
+                        if (room.name == "start") {
+                            entranceRooms.push(room);
                         }
                     }
                     if (entranceRooms.length > 0) {
-                        var entranceRoom: Room;
-                        entranceRoom = entranceRooms[0];
-                        var entrance: Marker;
-                        entrance = entranceRoom.getMarker("SpecialEquipment", null);
+                        var entranceRoom: Room = entranceRooms[0];
+                        var entrance: Marker = entranceRoom.getMarker("SpecialEquipment", null);
                         this.horizonY = this.level.map.getGroundY(entranceRoom.x + entrance.cx, entranceRoom.y + entrance.cy) + 1;
                     } else {
                         this.horizonY = 0;
@@ -192,31 +174,25 @@ class MapPainter {
             var5[mapWid - 1] = cast null;
         }
         this.currentColorGrid = var5;
-        var mapWid2: Int = this.level.map.wid;
-        for (x in 0...mapWid2) {
-            var mapHei: Int;
-            mapHei = this.level.map.hei;
-            var var34: Array<Int>;
-            var34 = ([] : Array<Int>);
+        for (x in 0...this.level.map.wid) {
+            var mapHei: Int = this.level.map.hei;
+            var var34: Array<Int> = ([] : Array<Int>);
             if (mapHei > 0) {
                 var34[mapHei - 1] = cast(null, Int);
             }
             this.currentColorGrid[x] = var34;
         }
         var mapWid3: Int = this.level.map.wid;
-        var var50: Array<Array<{ var alpha: Float; var color: Int; }>> = [];
+        var var50: Array<Array<{ var alpha: Float; var color: Int; }>> = ([] : Array<Array<{ var alpha: Float; var color: Int; }>>);
         if (mapWid3 > 0) {
             var50[mapWid3 - 1] = cast null;
         }
         this.currentAltColorGrid = var50;
-        var mapWid4: Int = this.level.map.wid;
-        for (x in 0...mapWid4) {
-            var mapHei2: Int;
-            mapHei2 = this.level.map.hei;
-            var var19: Array<{ var alpha: Float; var color: Int; }>;
-            var19 = ([] : Array<{ var alpha: Float; var color: Int; }>);
+        for (x in 0...this.level.map.wid) {
+            var mapHei2: Int = this.level.map.hei;
+            var var19: Array<{ var alpha: Float; var color: Int; }> = ([] : Array<{ var alpha: Float; var color: Int; }>);
             if (mapHei2 > 0) {
-                var19[mapHei2 - 1] = null;
+                var19[mapHei2 - 1] = cast null;
             }
             this.currentAltColorGrid[x] = var19;
         }

@@ -90,10 +90,10 @@ class HiddenBlock extends en.Interactive {
         var var49: String = "override_" + var2;
         var var8: LibGroup = (var49 == null ? slib2.currentGroup : slib2.groups.get(var49));
         var frontSpriteName: String = (var8 != null ? "override_" + var2 : var2);
-        if (frontSpriteName != "wallSecret" && frontSpriteName != "wallSecretBroken") {
-            this.initSprite(this._level.slib, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
-        } else {
+        if (frontSpriteName == "wallSecret" || frontSpriteName == "wallSecretBroken") {
             this.initSprite(Assets.common, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
+        } else {
+            this.initSprite(this._level.slib, frontSpriteName, 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         }
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
         this.spr.blendMode = h2d.BlendMode.None;
@@ -105,6 +105,8 @@ class HiddenBlock extends en.Interactive {
             var var74: Null<Int> = 0;
             var var76: Null<Float> = 0.5;
             var var78: Null<Float> = 0.5;
+            var smooth: Null<Bool> = null;
+            var parent: h2d.Object<Dynamic> = null;
             if (var78 == null) {
                 var78 = 0.0;
             }
@@ -115,22 +117,24 @@ class HiddenBlock extends en.Interactive {
                 var74 = 0;
             }
             var hSprite: HSprite = new HSprite(Assets.common, backSpriteName, var74);
-            if (null != null) {
-                null.addChild(hSprite);
+            if (parent != null) {
+                parent.addChild(hSprite);
             }
             var pivot2: SpritePivot = hSprite.pivot;
             pivot2.centerFactorX = cast(var76, Float);
             pivot2.centerFactorY = cast(var78, Float);
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                hSprite.smooth = null;
+            if (smooth != null) {
+                hSprite.smooth = smooth;
             }
             this.back = hSprite;
         } else {
             var var89: Null<Int> = 0;
             var var91: Null<Float> = 0.5;
             var var93: Null<Float> = 0.5;
+            var smooth2: Null<Bool> = null;
+            var parent2: h2d.Object<Dynamic> = null;
             if (var93 == null) {
                 var93 = 0.0;
             }
@@ -141,16 +145,16 @@ class HiddenBlock extends en.Interactive {
                 var89 = 0;
             }
             var hSprite2: HSprite = new HSprite(this._level.slib, backSpriteName, var89);
-            if (null != null) {
-                null.addChild(hSprite2);
+            if (parent2 != null) {
+                parent2.addChild(hSprite2);
             }
             var pivot3: SpritePivot = hSprite2.pivot;
             pivot3.centerFactorX = cast(var91, Float);
             pivot3.centerFactorY = cast(var93, Float);
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                hSprite2.smooth = null;
+            if (smooth2 != null) {
+                hSprite2.smooth = smooth2;
             }
             this.back = hSprite2;
         }
@@ -160,6 +164,8 @@ class HiddenBlock extends en.Interactive {
         var var122: Null<Int> = 0;
         var var124: Null<Float> = 0.5;
         var var126: Null<Float> = 0.5;
+        var smooth3: Null<Bool> = null;
+        var parent3: h2d.Object<Dynamic> = null;
         if (var126 == null) {
             var126 = 0.0;
         }
@@ -170,16 +176,16 @@ class HiddenBlock extends en.Interactive {
             var122 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.common, "wallSecretRune", var122);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (parent3 != null) {
+            parent3.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var124, Float);
         pivot4.centerFactorY = cast(var126, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (smooth3 != null) {
+            hSprite3.smooth = smooth3;
         }
         this.rune = hSprite3;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
@@ -623,62 +629,12 @@ class HiddenBlock extends en.Interactive {
         if (by == null) {
             return super.canBeHitBy(by);
         }
-        var var3: Int;
-        if (by == null) {
-            var3 = this.dir;
-        } else {
-            var3 = ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        if (var3 != this.dir) {
-            var var8: LevelMap;
-            if (this._level == null) {
-                var8 = null;
-            } else {
-                var8 = this._level.map;
-            }
-            var var31: Int = this.cx - this.dir;
-            var cy2: Int = this.cy;
-            if (var8.hasColl(var31, cy2)) {
+        if ((by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) != this.dir) {
+            if ((this._level == null ? null : this._level.map).hasColl(this.cx - this.dir, this.cy)) {
                 return false;
             }
         }
-        var var47: LevelMap;
-        if (this._level == null) {
-            var47 = null;
-        } else {
-            var47 = this._level.map;
-        }
-        var cx2: Int = this.cx;
-        var var50: Int;
-        if (by == null) {
-            var50 = this.dir;
-        } else {
-            var50 = ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-        }
-        var var63: Int = cx2 + var50;
-        var var66: Int = this.cy + 1;
-        var var118: Bool;
-        if (!(var47.hasColl(var63, var66))) {
-            var var12: LevelMap;
-            if (this._level == null) {
-                var12 = null;
-            } else {
-                var12 = this._level.map;
-            }
-            var cx3: Int = this.cx;
-            var var87: Int;
-            if (by == null) {
-                var87 = this.dir;
-            } else {
-                var87 = ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var var100: Int = cx3 + var87;
-            var var103: Int = this.cy + 2;
-            var118 = !(var12.hasColl(var100, var103));
-        } else {
-            var118 = false;
-        }
-        if (var118) {
+        if (!(this._level == null ? null : this._level.map).hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 1) && !(this._level == null ? null : this._level.map).hasColl(this.cx + (by == null ? this.dir : ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)), this.cy + 2)) {
             return false;
         }
         return super.canBeHitBy(by) && by.cy >= this.cy;

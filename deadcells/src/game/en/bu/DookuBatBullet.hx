@@ -73,22 +73,12 @@ class DookuBatBullet extends en.Bullet {
         super.setTacticTier(var57);
         this.parent = from;
         super.set_team(from._team);
-        var var61: Float = Math.cos(ang) * 0.9;
-        this.cleanDx = this.dx = var61 * spd;
-        var var65: Float = Math.sin(ang) * 0.9;
-        this.cleanDy = this.dy = var65 * spd;
+        this.cleanDx = this.dx = Math.cos(ang) * 0.9 * spd;
+        this.cleanDy = this.dy = Math.sin(ang) * 0.9 * spd;
         this.sprite.visible = true;
         this.activated = true;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var var28: Null<Float> = cast 0;
-        var var31: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprite.a; }, function(_setV: Dynamic): Void { this.sprite.a = cast(_setV, Float); }, var28, 1.0, (0.25 + 0.09999999999999998 * var31) * 1000.0);
-        this.alphaTween = _tween;
+        var rand: Null<() -> Float> = null;
+        this.alphaTween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sprite.a; }, function(_setV: Dynamic): Void { this.sprite.a = cast(_setV, Float); }, cast 0, 1.0, (0.25 + 0.09999999999999998 * (rand == null ? Math.random() : rand())) * 1000.0);
         this.detectsWater = false;
         var sprite2: HSpriteBE = this.sprite;
         if (sprite2._animManager == null) {

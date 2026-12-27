@@ -259,135 +259,77 @@ class TopClockTower extends BiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var levelSlib: SpriteLib;
-        var rngRandom: ((Int) -> Int);
-        var var36: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var frame: Int;
-        var zXmin: Int;
-        var var41: Int;
-        var var102: Int;
-        var var39: Float;
-        var tileWidth: Int;
-        var var42: Float;
-        var var104: Int;
-        var var107: Float;
-        var tileWidth2: Int;
-        var var110: Float;
-        var px: Int;
-        var groupBackWallProps2: StaticGeometryGroup;
-        var var45: Null<Int>;
-        var t: h2d.Tile;
-        var sbAlcovesTorches2: HSpriteBatch;
-        var var117: hl.Ref<Int>;
-        var var53: hl.Bytes;
-        var var119: String;
-        var tile2: h2d.Tile;
-        var fxLevelCandlePages: Array<h2d.Tile>;
-        var var55: h2d.Tile;
-        var fx: HSpriteBE;
-        var fxPivot: SpritePivot;
-        var fxPivot2: SpritePivot;
-        var var158: AnimManager;
-        var size: Int = 7;
-        var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
-        if (nalcoves == 0) {
-            return;
-        }
-        var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
-        var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
-        var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
-        var floorY: Int = z.ymax * 24;
-        for (i in 0...nalcoves) {
-            levelSlib = this.level.slib;
-            rngRandom = this.rng.random;
-            if (0 < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= 0) {
-                throw "Unknown group " + "alcove";
-            }
-            var36 = (rngRandom == null ? Std.random : rngRandom);
-            groups2 = levelSlib.groups;
-            get2 = levelSlib.groups.get("alcove");
-            frames2 = get2.frames;
-            frame = var36(get2.frames.length);
-            tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            zXmin = z.xmin;
-            var41 = 24;
-            var102 = zXmin * var41;
-            var39 = var102;
-            tileWidth = tile.width;
-            var42 = margin + tile.width;
-            var41 = 1;
-            var104 = i + var41;
-            var107 = var39 + var42 * var104;
-            tileWidth2 = tile.width;
-            var41 = 1;
-            var110 = tileWidth2 >> 1;
-            px = Std.int(var107 - var110);
-            groupBackWallProps2 = this.groupBackWallProps;
-            var41 = 786432;
-            var45 = var41;
-            t = super.addPixelTile(groupBackWallProps2, tile, px, floorY, var45, null, null, null, null, null);
-            if (t == null) {
-                continue;
-            }
-            if (fxLevelCandle != null) {
-                sbAlcovesTorches2 = this.sbAlcovesTorches;
-                var41 = (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
-                var117 = new hl.Ref(var41);
-                var53 = Native.n6267_itos(var41, var117);
-                var119 = "fxCandleAlcove_" + (@:privateAccess String.__alloc__(var53, var41));
-                if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
-                    tile2 = sbAlcovesTorches2.tile;
-                    fxLevelCandlePages = cast fxLevelCandle.pages;
-                    var41 = 0;
-                    var55 = fxLevelCandlePages[var41];
-                    tile2.setTexture(var55.innerTex);
-                }
-                var41 = 0;
-                fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var119, var41);
-                fxPivot = fx.pivot;
-                fxPivot.centerFactorX = 0.0;
-                fxPivot.centerFactorY = 0.0;
-                fxPivot.usingFactor = true;
-                fxPivot.isUndefined = false;
-                fx.updateTile();
-                if (fx._animManager == null) {
-                    fx._animManager = new AnimManager(fx);
-                    if (fx.batch != null) {
-                        fx.batch.hasUpdate = true;
-                    }
-                    if (fx.onAnimManAlloc != null) {
-                        fx.onAnimManAlloc(fx._animManager);
-                    }
-                }
-                fx._animManager.play(var119, 99999, null);
-                fxPivot2 = fx.pivot;
-                fxPivot2.centerFactorX = 0.5;
-                fxPivot2.centerFactorY = 1.0;
-                fxPivot2.usingFactor = true;
-                fxPivot2.isUndefined = false;
-                fx.updateTile();
-                fx.x = px;
-                fx.y = floorY;
-                if (fx._animManager == null) {
-                    fx._animManager = new AnimManager(fx);
-                    if (fx.batch != null) {
-                        fx.batch.hasUpdate = true;
-                    }
-                    if (fx.onAnimManAlloc != null) {
-                        fx.onAnimManAlloc(fx._animManager);
-                    }
-                }
-                var158 = fx._animManager;
-                if (!var158.destroyed && var158.stack.length > 0) {
-                    var158.stack[var158.stack.length - 1].speed = (frame != 2 && frame != 3 ? 0.25 : 0.5);
-                }
-            }
-            super.addDecoLight(px, floorY - 24, "Lantern");
-        }
-    }
+	var size: Int = 7;
+	var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
+	if (nalcoves == 0) {
+		return;
+	}
+	var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
+	var tile: h2d.Tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
+	var margin: Float = ((z.xmax - z.xmin) * 24 - nalcoves * tile.width) / (nalcoves + 1);
+	var floorY: Int = z.ymax * 24;
+	for (i in 0...nalcoves) {
+		var levelSlib: SpriteLib = this.level.slib;
+		var rngRandom: ((Int) -> Int) = this.rng.random;
+		var zero: Int = 0;
+		if (zero < 0 || !levelSlib.groups.exists("alcove") || (levelSlib.groups.get("alcove") : LibGroup).frames.length <= zero) {
+			throw "Unknown group " + "alcove";
+		}
+		var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
+		tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
+		var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+		var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+		if (t == null) {
+			continue;
+		}
+		if (fxLevelCandle != null) {
+			var sbAlcovesTorches2: HSpriteBatch = this.sbAlcovesTorches;
+			var var119: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
+			if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
+				sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
+			}
+			var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, var119, 0);
+			var fxPivot: SpritePivot = fx.pivot;
+			fxPivot.centerFactorX = 0.0;
+			fxPivot.centerFactorY = 0.0;
+			fxPivot.usingFactor = true;
+			fxPivot.isUndefined = false;
+			fx.updateTile();
+			if (fx._animManager == null) {
+				fx._animManager = new AnimManager(fx);
+				if (fx.batch != null) {
+					fx.batch.hasUpdate = true;
+				}
+				if (fx.onAnimManAlloc != null) {
+					fx.onAnimManAlloc(fx._animManager);
+				}
+			}
+			fx._animManager.play(var119, 99999, null);
+			var fxPivot2: SpritePivot = fx.pivot;
+			fxPivot2.centerFactorX = 0.5;
+			fxPivot2.centerFactorY = 1.0;
+			fxPivot2.usingFactor = true;
+			fxPivot2.isUndefined = false;
+			fx.updateTile();
+			fx.x = px;
+			fx.y = floorY;
+			if (fx._animManager == null) {
+				fx._animManager = new AnimManager(fx);
+				if (fx.batch != null) {
+					fx.batch.hasUpdate = true;
+				}
+				if (fx.onAnimManAlloc != null) {
+					fx.onAnimManAlloc(fx._animManager);
+				}
+			}
+			var var158: AnimManager = fx._animManager;
+			if (!var158.destroyed && var158.stack.length > 0) {
+				var158.stack[var158.stack.length - 1].speed = (frame == 2 || frame == 3 ? 0.5 : 0.25);
+			}
+		}
+		super.addDecoLight(px, floorY - 24, "Lantern");
+	}
+}
 
     public override function renderBackWalls(): Void {
         super.renderBackWalls();

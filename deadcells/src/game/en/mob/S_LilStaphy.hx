@@ -72,85 +72,80 @@ class S_LilStaphy extends en.pet.PetMob {
     }
 
     public function get_isGrownUp(): Bool {
-        var var15: String = "";
-        var var18: Bool;
-        var rawItemLevel: Int;
         if (this.get_evoCounterItem() != null && this.get_mainItem() != null) {
-            rawItemLevel = this.get_evoCounterItem().getRawItemLevel();
+            var rawItemLevel: Int = this.get_evoCounterItem().getRawItemLevel();
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-        } else {
-            return false;
-        }
-        if (!(rawItemLevel >= cast(this._infos.props.bloodGauge, Float))) {
-            var kind2: tool.InventItemKind = this.get_mainItem().kind;
-            switch (kind2) {
-                case Weapon(enumParam56):
-                    var15 = enumParam56;
-                case Active(enumParam57):
-                    var15 = enumParam57;
-                case Talisman(enumParam58):
-                    var15 = enumParam58;
-                case BagItem(enumParam59):
-                    var15 = enumParam59;
-                case __D_Passive:
-                    var15 = null;
-                case Consumable(enumParam60):
-                    var15 = enumParam60;
-                case PreciousLoot(enumParam61):
-                    var15 = enumParam61;
-                case Meta(enumParam62):
-                    var15 = enumParam62;
-                case Perk(enumParam63):
-                    var15 = enumParam63;
-                case Skin(enumParam64):
-                    var15 = enumParam64;
-                case Head(enumParam65):
-                    var15 = enumParam65;
-                case Aspect(enumParam66):
-                    var15 = enumParam66;
-                case BossRushStatueUnlock(enumParam67):
-                    var15 = enumParam67;
+            var var15: String;
+            var var18: Bool;
+            if (!(rawItemLevel >= cast(this._infos.props.bloodGauge, Float))) {
+                switch (this.get_mainItem().kind) {
+                    case Weapon(enumParam56):
+                        var15 = enumParam56;
+                    case Active(enumParam57):
+                        var15 = enumParam57;
+                    case Talisman(enumParam58):
+                        var15 = enumParam58;
+                    case BagItem(enumParam59):
+                        var15 = enumParam59;
+                    case __D_Passive:
+                        var15 = null;
+                    case Consumable(enumParam60):
+                        var15 = enumParam60;
+                    case PreciousLoot(enumParam61):
+                        var15 = enumParam61;
+                    case Meta(enumParam62):
+                        var15 = enumParam62;
+                    case Perk(enumParam63):
+                        var15 = enumParam63;
+                    case Skin(enumParam64):
+                        var15 = enumParam64;
+                    case Head(enumParam65):
+                        var15 = enumParam65;
+                    case Aspect(enumParam66):
+                        var15 = enumParam66;
+                    case BossRushStatueUnlock(enumParam67):
+                        var15 = enumParam67;
+                }
+                var18 = var15 == "SpawnAdultLilStaphy";
+            } else {
+                var18 = true;
             }
-            var18 = var15 == "SpawnAdultLilStaphy";
-        } else {
-            var18 = true;
-        }
-        if (!var18) {
-            var kind3: tool.InventItemKind = this.get_mainItem().kind;
-            switch (kind3) {
-                case Weapon(enumParam68):
-                    var15 = enumParam68;
-                case Active(enumParam69):
-                    var15 = enumParam69;
-                case Talisman(enumParam70):
-                    var15 = enumParam70;
-                case BagItem(enumParam71):
-                    var15 = enumParam71;
-                case __D_Passive:
-                    var15 = null;
-                case Consumable(enumParam72):
-                    var15 = enumParam72;
-                case PreciousLoot(enumParam73):
-                    var15 = enumParam73;
-                case Meta(enumParam74):
-                    var15 = enumParam74;
-                case Perk(enumParam75):
-                    var15 = enumParam75;
-                case Skin(enumParam76):
-                    var15 = enumParam76;
-                case Head(enumParam77):
-                    var15 = enumParam77;
-                case Aspect(enumParam78):
-                    var15 = enumParam78;
-                case BossRushStatueUnlock(enumParam79):
-                    var15 = enumParam79;
+            if (!var18) {
+                switch (this.get_mainItem().kind) {
+                    case Weapon(enumParam68):
+                        var15 = enumParam68;
+                    case Active(enumParam69):
+                        var15 = enumParam69;
+                    case Talisman(enumParam70):
+                        var15 = enumParam70;
+                    case BagItem(enumParam71):
+                        var15 = enumParam71;
+                    case __D_Passive:
+                        var15 = null;
+                    case Consumable(enumParam72):
+                        var15 = enumParam72;
+                    case PreciousLoot(enumParam73):
+                        var15 = enumParam73;
+                    case Meta(enumParam74):
+                        var15 = enumParam74;
+                    case Perk(enumParam75):
+                        var15 = enumParam75;
+                    case Skin(enumParam76):
+                        var15 = enumParam76;
+                    case Head(enumParam77):
+                        var15 = enumParam77;
+                    case Aspect(enumParam78):
+                        var15 = enumParam78;
+                    case BossRushStatueUnlock(enumParam79):
+                        var15 = enumParam79;
+                }
+                return var15 == "AdultLilStaphyStab";
             }
-        } else {
             return true;
         }
-        return var15 == "AdultLilStaphyStab";
+        return false;
     }
 
     public override function get_targetSprPosX(): Float {

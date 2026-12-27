@@ -36,10 +36,7 @@ class InternMerchant extends en.inter.Npc {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
-        var chatId2: Int = this.chatId;
-        var var6: Int = chatId2;
-        this.chatId = chatId2 + 1;
-        switch (chatId2) {
+        switch (this.chatId++) {
             case 0:
                 var var68: String = GetText.inlineL113(Lang.t, "Euh. Bonjour, j'imagine ?", null);
                 if (this.life > 0 && !this.destroyed) {

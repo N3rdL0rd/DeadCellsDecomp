@@ -762,26 +762,8 @@ class LineSelector extends Process {
         }
         this.curId = newId;
         var tw2: Tweenie = this.tw;
-        var var9: (Void -> Dynamic) = () -> this.wrapperSkin.x;
-        var var10: (Void -> Float);
-        if (var9 == null) {
-            var10 = null;
-        } else {
-            var10 = () -> cast(var9(), Float);
-        }
-        var var11: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0WrapperSkin: h2d.Object<Dynamic> = this.wrapperSkin;
-        arg0WrapperSkin.posChanged = true;
-        arg0WrapperSkin.x = cast(_setV, Float);
-    };
-        var var12: ((Float) -> Void);
-        var12 = var11;
-        var var33: Int = this.get_widBox() >> 1;
-        var var15: Float = this.curId * this.offsetX;
-        var wrapperSkinScaleX: Float = this.wrapperSkin.scaleX;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, var33 - var15 * wrapperSkinScaleX, 0.2 * speedMult * 1000.0);
-        var itemNumber: Int = this.getItemNumber();
-        for (i in 0...itemNumber) {
+        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperSkin.x; }, function(_setV: Dynamic) { var ws: h2d.Object<Dynamic> = this.wrapperSkin; ws.posChanged = true; ws.x = cast(_setV, Float); }, null, (this.get_widBox() >> 1) - this.curId * this.offsetX * this.wrapperSkin.scaleX, 0.2 * speedMult * 1000.0);
+        for (i in 0...this.getItemNumber()) {
             var item: { var name: String; var object: h2d.Object<Dynamic>; };
             item = this.getItem(i);
             this.updateItemScale(item, i);

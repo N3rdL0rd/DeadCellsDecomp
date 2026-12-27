@@ -255,79 +255,49 @@ class LifeBar {
     }
 
     public function init(max: Float, subBarSize: Null<Int> = -1): Void {
-        var e: HSpriteBE;
-        var assetsGameElements: SpriteLib;
-        var sb2: HSpriteBatch;
-        var tile2: h2d.Tile;
-        var isDisposed2: Bool;
-        var ePivot: SpritePivot;
-        var lineCol2: Int;
-        var var68: Float;
-        var var31: Float;
-        var var30: Float;
-        var var86: Float;
-        var var33: Float;
-        var var93: Float;
-        var var105: Float;
-        var var35: Float;
-        var var110: Float;
-        var eT: h2d.Tile;
-        var hei2: Float;
-        var eT2: h2d.Tile;
-        this.max = max;
-        var e: HSpriteBE;
-        for (e_it in this.lines) {
-            e = e_it;
-            e.remove();
-        }
-        this.lines = ([] : Array<HSpriteBE>);
-        if (cast(subBarSize, Int) > 0) {
-            var var4: Float = max / cast(subBarSize, Int);
-            var var50: Int = Std.int((var4 > 0.0 ? var4 + 0.5 : (var4 < 0.0 ? var4 - 0.5 : 0.0))) - 1;
-            var n: Int = (var50 > 4 ? 4 : var50);
-            if (n <= 0) {
-                return;
-            }
-            var i: Int = 0;
-            while (i < n) {
-                i++;
-                assetsGameElements = Assets.gameElements;
-                sb2 = this.sb;
-                tile2 = sb2.tile;
-                isDisposed2 = sb2.tile.isDisposed();
-                if (isDisposed2 && assetsGameElements.pages.length == 1) {
-                    sb2.tile.setTexture(assetsGameElements.pages[0].innerTex);
-                }
-                e = new HSpriteBE(sb2, assetsGameElements, "white", 0);
-                ePivot = e.pivot;
-                ePivot.centerFactorX = 0.0;
-                ePivot.centerFactorY = 0.0;
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
-                e.updateTile();
-                lineCol2 = this.lineCol;
-                var68 = 16777215 >>> 16;
-                var31 = (lineCol2 >>> 16);
-                var30 = var68 + (var31 - var68) * 1.0;
-                e.r = Std.int((var68 + (var31 - var68) * 1.0 > 0.0 ? var30 + 0.5 : (var30 < 0.0 ? var30 - 0.5 : 0.0))) / 255.0;
-                var86 = 16777215 >>> 8 & 255;
-                var33 = (lineCol2 >>> 8 & 255);
-                var93 = var86 + (var33 - var86) * 1.0;
-                e.g = Std.int((var86 + (var33 - var86) * 1.0 > 0.0 ? var93 + 0.5 : (var93 < 0.0 ? var93 - 0.5 : 0.0))) / 255.0;
-                var105 = 16777215 & 255;
-                var35 = (lineCol2 & 255 : UInt);
-                var110 = var105 + (var35 - var105) * 1.0;
-                e.b = Std.int((var105 + (var35 - var105) * 1.0 > 0.0 ? var110 + 0.5 : (var110 < 0.0 ? var110 - 0.5 : 0.0))) / 255.0;
-                eT = e.t;
-                e.scaleX = 1.0 / e.t.width;
-                hei2 = this.hei;
-                eT2 = e.t;
-                e.scaleY = hei2 / e.t.height;
-                e.a = this.lineAlpha;
-                this.lines.push(e);
-            }
-        }
-    }
+		this.max = max;
+		for (e in this.lines)
+			e.remove();
+		this.lines = ([] : Array<HSpriteBE>);
+		if (cast(subBarSize, Int) > 0) {
+			var var4: Float = max / cast(subBarSize, Int);
+			var var50: Int = Std.int((var4 > 0.0 ? var4 + 0.5 : (var4 < 0.0 ? var4 - 0.5 : 0.0))) - 1;
+			var n: Int = (var50 > 4 ? 4 : var50);
+			if (n <= 0)
+				return;
+			for (i in 0...n) {
+				var assetsGameElements: SpriteLib = Assets.gameElements;
+				var sb2: HSpriteBatch = this.sb;
+				if (sb2.tile.isDisposed() && assetsGameElements.pages.length == 1)
+					sb2.tile.setTexture(assetsGameElements.pages[0].innerTex);
+				var e: HSpriteBE = new HSpriteBE(sb2, assetsGameElements, "white", 0);
+				var p: SpritePivot = e.pivot;
+				p.centerFactorX = 0.0;
+				p.centerFactorY = 0.0;
+				p.usingFactor = true;
+				p.isUndefined = false;
+				e.updateTile();
+				var c: Int = this.lineCol;
+				var t: Float = 1.0;
+				var v1: Float = ((16777215 : UInt) >>> 16 : Float);
+				var v2: Float = ((c >>> 16 : UInt) : Float);
+				var v3: Float = v1 + (v2 - v1) * t;
+				e.r = Std.int((v3 > 0.0 ? v3 + 0.5 : (v3 < 0.0 ? v3 - 0.5 : 0.0))) / 255.0;
+				var v4: Float = (((16777215 : UInt) >>> 8) & 255 : Float);
+				var v5: Float = ((c >>> 8 & 255 : UInt) : Float);
+				var v6: Float = v4 + (v5 - v4) * t;
+				e.g = Std.int((v6 > 0.0 ? v6 + 0.5 : (v6 < 0.0 ? v6 - 0.5 : 0.0))) / 255.0;
+				var v7: Float = ((16777215 : UInt) & 255 : Float);
+				var v8: Float = ((c & 255 : UInt) : Float);
+				var v9: Float = v7 + (v8 - v7) * t;
+				e.b = Std.int((v9 > 0.0 ? v9 + 0.5 : (v9 < 0.0 ? v9 - 0.5 : 0.0))) / 255.0;
+				e.scaleX = 1.0 / e.t.width;
+				e.scaleY = (this.hei : Float) / e.t.height;
+				e.a = this.lineAlpha;
+				this.lines.push(e);
+			}
+		}
+	}
 
     public function destroy(): Void {
         this.outline.remove();

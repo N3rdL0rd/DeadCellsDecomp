@@ -208,54 +208,16 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initSquares(): Void {
-        var var4: Room;
-        if (this._level == null) {
-            var4 = null;
-        } else {
-            var var6: LevelMap = (this._level == null ? null : this._level.map);
-            var4 = var6.getRoomAt(this.cx, this.cy);
-        }
-        for (m in var4.getMarkersOfType("CustomSpot")) {
+        var room: Room = this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy);
+        for (m in room.getMarkersOfType("CustomSpot")) {
             if (m.customId != "bossZone") {
                 continue;
             }
-            var var29: Int;
-            var29 = 0;
-            var mWidth: Int;
-            mWidth = m.width;
-            while (var29 < mWidth) {
-                var x: Int;
-                x = var29;
-                var29++;
-                var var16: Int;
-                var16 = 0;
-                var mHeight: Int;
-                mHeight = m.height;
-                while (var16 < mHeight) {
-                    var y: Int;
-                    y = var16;
-                    var16++;
-                    var var31: Int;
-                    var31 = m.cx + x;
-                    var var33: Room;
-                    if (this._level == null) {
-                        var33 = null;
-                    } else {
-                        var var35: LevelMap = (this._level == null ? null : this._level.map);
-                        var33 = var35.getRoomAt(this.cx, this.cy);
-                    }
-                    x = var31 + var33.x;
-                    var var39: Int;
-                    var39 = m.cy + y;
-                    var var41: Room;
-                    if (this._level == null) {
-                        var41 = null;
-                    } else {
-                        var var43: LevelMap = (this._level == null ? null : this._level.map);
-                        var41 = var43.getRoomAt(this.cx, this.cy);
-                    }
-                    y = var39 + var41.y;
-                    this.availableSquares.push(new tool.CPoint(x, y));
+            for (x in 0...m.width) {
+                for (y in 0...m.height) {
+                    var px: Int = m.cx + x + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x;
+                    var py: Int = m.cy + y + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y;
+                    this.availableSquares.push(new tool.CPoint(px, py));
                 }
             }
         }
@@ -1005,61 +967,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }
 
-    public function onStun(): Void {
-        var eye2: HSprite = this.eye;
-                eye2.set(null, null, 0);
-        if (this.dashAtk != null) {
-            this.dashAtk.interrupt();
-        }
-        if (this.speedDash != null) {
-            this.endDash(true);
-        }
-        if (this.shootSpikesAtk != null) {
-            this.shootSpikesAtk.interrupt();
-        }
-        if (this.cd.fastCheck.exists(-1660944384)) {
-            var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(-1660944384);
-            this.isAttacking = false;
-            var eye3: HSprite = this.eye;
-                        eye3.set(null, null, 0);
-            this.shootSpikesAtk.startCooldown(null);
-            this.setGlobalCD();
-        }
-        if (this.megaShootSpikesAtk != null) {
-            this.megaShootSpikesAtk.interrupt();
-        }
-        if (this.cd.fastCheck.exists(-1671430144)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-1671430144);
-            this.megaShootSpikesAtk.startCooldown(null);
-            this.isAttacking = false;
-            var eye4: HSprite = this.eye;
-                        eye4.set(null, null, 0);
-            this.setGlobalCD();
-            this.setPlatformsState(false);
-            this._level.viewport.track(this._level.game.hero, null);
-            var viewport2: Viewport = this._level.viewport;
-            var defaultZoom2: Float = this.defaultZoom;
-            var tw2: Tweenie = viewport2.tw;
-            tw2.create_(function(): Dynamic {
-                return viewport2.zoom;
-            }, function(eye2: Dynamic): Void {
-                viewport2.set_zoom(cast(eye2, Float));
-            }, null, defaultZoom2, null, 500.0).update(viewport2.updateSizes);
-        }
-        if (this.shockAtk != null) {
-            this.shockAtk.interrupt();
-        }
-        var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(-1654652928);
-        for (s in this.oldSkills) {
-            if (s.isReady()) {
-                s.startCooldown(null);
-            }
-        }
-        this.setGlobalCD();
-    }
+    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.fastCheck.exists(-1660944384)) { this.cd._unsetK(-1660944384); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.fastCheck.exists(-1671430144)) { this.cd._unsetK(-1671430144); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(var1: Dynamic): Void { viewport.set_zoom(cast(var1, Float)); }, null, this.defaultZoom, null, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd._unsetK(-1654652928); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
 
     public override function set_sprAlpha(v: Float): Float {
         if (this.cont != null) {

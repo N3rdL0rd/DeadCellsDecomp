@@ -480,46 +480,26 @@ class PurpleBridge extends en.Interactive {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var20: Float;
         super.onCooldownEnd(k, idx);
         if (k == "bridgeMoveStart") {
             var tw2: Tweenie = this.tw;
-            var var7: (Void -> Dynamic) = () -> this.bridgeSpr.rotation;
-            if (var7 == null) {
-                var8 = null;
-            } else {
-                var8 = () -> cast(var7(), Float);
-            }
-            var var9: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0BridgeSpr: HSprite = this.bridgeSpr;
-        arg0BridgeSpr.posChanged = true;
-        arg0BridgeSpr.rotation = cast(_setV, Float);
-    };
-            var10 = var9;
-            if (this.isBridgeUp) {
-                var20 = Math.PI / 2.0;
-            } else {
-                var20 = 0.0;
-            }
-            var _tween: Tween = tw2.create_(var8, var10, null, var20, TType.TEaseIn, 2000.0);
-            var bridgeMovementTw: Tween = _tween;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.bridgeSpr.rotation; }, function(_setV: Dynamic): Void {
+                var spr2: HSprite = this.bridgeSpr;
+                spr2.posChanged = true;
+                spr2.rotation = cast(_setV, Float);
+            }, null, (this.isBridgeUp ? Math.PI / 2.0 : 0.0), TType.TEaseIn, 2000.0);
             _tween.onEnd = function() {
-        var cdInst: tool.Cooldown.CdInst;
-        this._level.viewport.shakeS(0.0, 3.0, 0.6);
-        var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;
-        this._level.fx.bridgeSmoke(endPosX, (this.cy + this.yr) * 24.0 - 2.4000000000000004, 48.0, 12434877, this.dir, null);
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1140850688, this.cd.baseFps, false);
-    };
-            _tween.onUpdateT = function(t: Float) {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        if (!this.cd._hasSetF(1147142144, (t < 0.1 ? 10 : (t < 0.3 ? 4 : (t < 0.6 ? 2 : 1))), false)) {
-            this._level.fx.bridgeSparks(this.bridgeSpr.x, this.bridgeSpr.y, 36.0, 16732416);
-        }
-    };
+                this._level.viewport.shakeS(0.0, 3.0, 0.6);
+                var endPosX: Float = this.bridgeSpr.x + this.dir * this.gapLength * 24;
+                this._level.fx.bridgeSmoke(endPosX, (this.cy + this.yr) * 24.0 - 2.4000000000000004, 48.0, 12434877, this.dir, null);
+                this.cd._setF(1140850688, this.cd.baseFps, false);
+            };
+            _tween.onUpdateT = function(t: Float): Void {
+                var sparksDelay: Int = (t < 0.1 ? 10 : (t < 0.3 ? 4 : (t < 0.6 ? 2 : 1)));
+                if (!this.cd._hasSetF(1147142144, sparksDelay, false)) {
+                    this._level.fx.bridgeSparks(this.bridgeSpr.x, this.bridgeSpr.y, 36.0, 16732416);
+                }
+            };
         }
     }
 

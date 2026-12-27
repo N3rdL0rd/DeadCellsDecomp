@@ -26,7 +26,7 @@ class Castle extends level.LevelStruct {
         super.createExit("T_Throne", "CastleExit", null, "end").set_parent(addGenData2);
         this.numHallway = cast(this.lInfos.props.numHallway, Int);
         var var52: Array<String> = ([] : Array<String>);
-        for (b in this.lInfos.specificSubBiome.copy()) {
+        for (b in (cast this.lInfos.specificSubBiome : Array<{ var biome: String; var zDoorColor: Int; }>).copy()) {
             var52.push(b.biome);
         }
         Castle.hallwayBiome = var52;
@@ -40,8 +40,8 @@ class Castle extends level.LevelStruct {
         }
         var n: RoomNode = super.createNode("Treasure", null, null, null).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
         super.createNode("WallJumpGate", null, null, null).addBefore(n, null);
-        var n1: RoomNode = super.createNode("Treasure", null, null, null).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
-        super.createNode("BreakableGroundGate", null, null, null).addBefore(n1, null);
+        n = super.createNode("Treasure", null, null, null).branchBetween("start", this.branches, null, null).addToList(null, cast this.branches);
+        super.createNode("BreakableGroundGate", null, null, null).addBefore(n, null);
         this.buildHallways();
         var id: RoomNode = super.getId("end");
         super.createNode(null, "CastleExitLoot", null, null).set_parent(id);

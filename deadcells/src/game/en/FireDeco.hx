@@ -59,155 +59,152 @@ class FireDeco extends en.LoreDeco {
             return;
         }
         var spriteX: Float = this.sprite.x;
-        var sprite4: HSprite = this.sprite;
-        var var17: h2d.col.IPoint;
-        if (!sprite4.destroyed && sprite4.lib != null && sprite4.groupName != null && sprite4.frameData != null) {
-            var frameData2: FrameData = sprite4.frameData;
-            sprite4.rawTile.setPosition(frameData2.x, frameData2.y);
-            sprite4.rawTile.setSize(frameData2.wid, frameData2.hei);
+        var sprite: HSprite = this.sprite;
+        var offset: h2d.col.IPoint;
+        if (!sprite.destroyed && sprite.lib != null && sprite.groupName != null && sprite.frameData != null) {
+            var frameData: FrameData = sprite.frameData;
+            sprite.rawTile.setPosition(frameData.x, frameData.y);
+            sprite.rawTile.setSize(frameData.wid, frameData.hei);
+            var realX: Float = frameData.realX;
+            var realY: Float = frameData.realY;
+            var realWid: Float = frameData.realWid;
+            var realHei: Float = frameData.realHei;
+            offset = new h2d.col.IPoint();
+            if (sprite.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite.pivot.coordX + realX);
+                offset.y = -Std.int(sprite.pivot.coordY + realY);
+            } else {
+                if (sprite.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid * sprite.pivot.centerFactorX + realX);
+                    offset.y = -Std.int(realHei * sprite.pivot.centerFactorY + realY);
+                }
+            }
+        } else {
+            var rawTileWidth: Float = sprite.rawTile.width;
+            var rawTileHeight: Float = sprite.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (sprite.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite.pivot.coordX);
+                offset.y = -Std.int(sprite.pivot.coordY);
+            } else {
+                if (sprite.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth * sprite.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * sprite.pivot.centerFactorY);
+                }
+            }
+        }
+        sprite.rawTile.dx = offset.x;
+        sprite.rawTile.dy = offset.y;
+        var var108: Float = spriteX + sprite.rawTile.width / 2.0;
+        var sprite2: HSprite = this.sprite;
+        if (!sprite2.destroyed && sprite2.lib != null && sprite2.groupName != null && sprite2.frameData != null) {
+            var frameData2: FrameData = sprite2.frameData;
+            sprite2.rawTile.setPosition(frameData2.x, frameData2.y);
+            sprite2.rawTile.setSize(frameData2.wid, frameData2.hei);
             var realX2: Float = frameData2.realX;
             var realY2: Float = frameData2.realY;
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
-            var17 = new h2d.col.IPoint();
-            if (!sprite4.pivot.isUndefined && !sprite4.pivot.usingFactor) {
-                var17.x = -Std.int(sprite4.pivot.coordX + realX2);
-                var17.y = -Std.int(sprite4.pivot.coordY + realY2);
+            offset = new h2d.col.IPoint();
+            if (sprite2.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite2.pivot.coordX + realX2);
+                offset.y = -Std.int(sprite2.pivot.coordY + realY2);
             } else {
-                if (!sprite4.pivot.isUndefined && sprite4.pivot.usingFactor) {
-                    var17.x = -Std.int(realWid2 * sprite4.pivot.centerFactorX + realX2);
-                    var17.y = -Std.int(realHei2 * sprite4.pivot.centerFactorY + realY2);
-                }
-            }
-        } else {
-            var rawTileWidth: Float = sprite4.rawTile.width;
-            var rawTileHeight: Float = sprite4.rawTile.height;
-            var17 = new h2d.col.IPoint();
-            if (!sprite4.pivot.isUndefined && !sprite4.pivot.usingFactor) {
-                var17.x = -Std.int(sprite4.pivot.coordX);
-                var17.y = -Std.int(sprite4.pivot.coordY);
-            } else {
-                if (!sprite4.pivot.isUndefined && sprite4.pivot.usingFactor) {
-                    var17.x = -Std.int(rawTileWidth * sprite4.pivot.centerFactorX);
-                    var17.y = -Std.int(rawTileHeight * sprite4.pivot.centerFactorY);
-                }
-            }
-        }
-        sprite4.rawTile.dx = var17.x;
-        sprite4.rawTile.dy = var17.y;
-        var var108: Float = spriteX + sprite4.rawTile.width / 2.0;
-        var sprite2: HSprite = this.sprite;
-        var var128: h2d.col.IPoint;
-        if (!sprite2.destroyed && sprite2.lib != null && sprite2.groupName != null && sprite2.frameData != null) {
-            var frameData3: FrameData = sprite2.frameData;
-            sprite2.rawTile.setPosition(frameData3.x, frameData3.y);
-            sprite2.rawTile.setSize(frameData3.wid, frameData3.hei);
-            var realX3: Float = frameData3.realX;
-            var realY3: Float = frameData3.realY;
-            var realWid3: Float = frameData3.realWid;
-            var realHei3: Float = frameData3.realHei;
-            var128 = new h2d.col.IPoint();
-            if (!sprite2.pivot.isUndefined && !sprite2.pivot.usingFactor) {
-                var128.x = -Std.int(sprite2.pivot.coordX + realX3);
-                var128.y = -Std.int(sprite2.pivot.coordY + realY3);
-            } else {
-                if (!sprite2.pivot.isUndefined && sprite2.pivot.usingFactor) {
-                    var128.x = -Std.int(realWid3 * sprite2.pivot.centerFactorX + realX3);
-                    var128.y = -Std.int(realHei3 * sprite2.pivot.centerFactorY + realY3);
+                if (sprite2.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid2 * sprite2.pivot.centerFactorX + realX2);
+                    offset.y = -Std.int(realHei2 * sprite2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
             var rawTileWidth2: Float = sprite2.rawTile.width;
             var rawTileHeight2: Float = sprite2.rawTile.height;
-            var128 = new h2d.col.IPoint();
-            if (!sprite2.pivot.isUndefined && !sprite2.pivot.usingFactor) {
-                var128.x = -Std.int(sprite2.pivot.coordX);
-                var128.y = -Std.int(sprite2.pivot.coordY);
+            offset = new h2d.col.IPoint();
+            if (sprite2.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite2.pivot.coordX);
+                offset.y = -Std.int(sprite2.pivot.coordY);
             } else {
-                if (!sprite2.pivot.isUndefined && sprite2.pivot.usingFactor) {
-                    var128.x = -Std.int(rawTileWidth2 * sprite2.pivot.centerFactorX);
-                    var128.y = -Std.int(rawTileHeight2 * sprite2.pivot.centerFactorY);
+                if (sprite2.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth2 * sprite2.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight2 * sprite2.pivot.centerFactorY);
                 }
             }
         }
-        sprite2.rawTile.dx = var128.x;
-        sprite2.rawTile.dy = var128.y;
+        sprite2.rawTile.dx = offset.x;
+        sprite2.rawTile.dy = offset.y;
         var lightX: Float = var108 + sprite2.rawTile.dx;
         var spriteY: Float = this.sprite.y;
-        var sprite5: HSprite = this.sprite;
-        var var218: h2d.col.IPoint;
-        if (!sprite5.destroyed && sprite5.lib != null && sprite5.groupName != null && sprite5.frameData != null) {
-            var frameData4: FrameData = sprite5.frameData;
-            sprite5.rawTile.setPosition(frameData4.x, frameData4.y);
-            sprite5.rawTile.setSize(frameData4.wid, frameData4.hei);
+        var sprite3: HSprite = this.sprite;
+        if (!sprite3.destroyed && sprite3.lib != null && sprite3.groupName != null && sprite3.frameData != null) {
+            var frameData3: FrameData = sprite3.frameData;
+            sprite3.rawTile.setPosition(frameData3.x, frameData3.y);
+            sprite3.rawTile.setSize(frameData3.wid, frameData3.hei);
+            var realX3: Float = frameData3.realX;
+            var realY3: Float = frameData3.realY;
+            var realWid3: Float = frameData3.realWid;
+            var realHei3: Float = frameData3.realHei;
+            offset = new h2d.col.IPoint();
+            if (sprite3.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite3.pivot.coordX + realX3);
+                offset.y = -Std.int(sprite3.pivot.coordY + realY3);
+            } else {
+                if (sprite3.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid3 * sprite3.pivot.centerFactorX + realX3);
+                    offset.y = -Std.int(realHei3 * sprite3.pivot.centerFactorY + realY3);
+                }
+            }
+        } else {
+            var rawTileWidth3: Float = sprite3.rawTile.width;
+            var rawTileHeight3: Float = sprite3.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (sprite3.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite3.pivot.coordX);
+                offset.y = -Std.int(sprite3.pivot.coordY);
+            } else {
+                if (sprite3.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth3 * sprite3.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight3 * sprite3.pivot.centerFactorY);
+                }
+            }
+        }
+        sprite3.rawTile.dx = offset.x;
+        sprite3.rawTile.dy = offset.y;
+        var var288: Float = spriteY + sprite3.rawTile.height / 2.0;
+        var sprite4: HSprite = this.sprite;
+        if (!sprite4.destroyed && sprite4.lib != null && sprite4.groupName != null && sprite4.frameData != null) {
+            var frameData4: FrameData = sprite4.frameData;
+            sprite4.rawTile.setPosition(frameData4.x, frameData4.y);
+            sprite4.rawTile.setSize(frameData4.wid, frameData4.hei);
             var realX4: Float = frameData4.realX;
             var realY4: Float = frameData4.realY;
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
-            var218 = new h2d.col.IPoint();
-            if (!sprite5.pivot.isUndefined && !sprite5.pivot.usingFactor) {
-                var218.x = -Std.int(sprite5.pivot.coordX + realX4);
-                var218.y = -Std.int(sprite5.pivot.coordY + realY4);
+            offset = new h2d.col.IPoint();
+            if (sprite4.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite4.pivot.coordX + realX4);
+                offset.y = -Std.int(sprite4.pivot.coordY + realY4);
             } else {
-                if (!sprite5.pivot.isUndefined && sprite5.pivot.usingFactor) {
-                    var218.x = -Std.int(realWid4 * sprite5.pivot.centerFactorX + realX4);
-                    var218.y = -Std.int(realHei4 * sprite5.pivot.centerFactorY + realY4);
+                if (sprite4.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid4 * sprite4.pivot.centerFactorX + realX4);
+                    offset.y = -Std.int(realHei4 * sprite4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
-            var rawTileWidth3: Float = sprite5.rawTile.width;
-            var rawTileHeight3: Float = sprite5.rawTile.height;
-            var218 = new h2d.col.IPoint();
-            if (!sprite5.pivot.isUndefined && !sprite5.pivot.usingFactor) {
-                var218.x = -Std.int(sprite5.pivot.coordX);
-                var218.y = -Std.int(sprite5.pivot.coordY);
+            var rawTileWidth4: Float = sprite4.rawTile.width;
+            var rawTileHeight4: Float = sprite4.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (sprite4.pivot.isUsingCoord()) {
+                offset.x = -Std.int(sprite4.pivot.coordX);
+                offset.y = -Std.int(sprite4.pivot.coordY);
             } else {
-                if (!sprite5.pivot.isUndefined && sprite5.pivot.usingFactor) {
-                    var218.x = -Std.int(rawTileWidth3 * sprite5.pivot.centerFactorX);
-                    var218.y = -Std.int(rawTileHeight3 * sprite5.pivot.centerFactorY);
+                if (sprite4.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth4 * sprite4.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight4 * sprite4.pivot.centerFactorY);
                 }
             }
         }
-        sprite5.rawTile.dx = var218.x;
-        sprite5.rawTile.dy = var218.y;
-        var var288: Float = spriteY + sprite5.rawTile.height / 2.0;
-        var sprite3: HSprite = this.sprite;
-        var var308: h2d.col.IPoint;
-        if (!sprite3.destroyed && sprite3.lib != null && sprite3.groupName != null && sprite3.frameData != null) {
-            var frameData5: FrameData = sprite3.frameData;
-            sprite3.rawTile.setPosition(frameData5.x, frameData5.y);
-            sprite3.rawTile.setSize(frameData5.wid, frameData5.hei);
-            var realX5: Float = frameData5.realX;
-            var realY5: Float = frameData5.realY;
-            var realWid5: Float = frameData5.realWid;
-            var realHei5: Float = frameData5.realHei;
-            var308 = new h2d.col.IPoint();
-            if (!sprite3.pivot.isUndefined && !sprite3.pivot.usingFactor) {
-                var308.x = -Std.int(sprite3.pivot.coordX + realX5);
-                var308.y = -Std.int(sprite3.pivot.coordY + realY5);
-            } else {
-                if (!sprite3.pivot.isUndefined && sprite3.pivot.usingFactor) {
-                    var308.x = -Std.int(realWid5 * sprite3.pivot.centerFactorX + realX5);
-                    var308.y = -Std.int(realHei5 * sprite3.pivot.centerFactorY + realY5);
-                }
-            }
-        } else {
-            var rawTileWidth4: Float = sprite3.rawTile.width;
-            var rawTileHeight4: Float = sprite3.rawTile.height;
-            var308 = new h2d.col.IPoint();
-            if (!sprite3.pivot.isUndefined && !sprite3.pivot.usingFactor) {
-                var308.x = -Std.int(sprite3.pivot.coordX);
-                var308.y = -Std.int(sprite3.pivot.coordY);
-            } else {
-                if (!sprite3.pivot.isUndefined && sprite3.pivot.usingFactor) {
-                    var308.x = -Std.int(rawTileWidth4 * sprite3.pivot.centerFactorX);
-                    var308.y = -Std.int(rawTileHeight4 * sprite3.pivot.centerFactorY);
-                }
-            }
-        }
-        sprite3.rawTile.dx = var308.x;
-        sprite3.rawTile.dy = var308.y;
-        var lightY: Float = var288 + sprite3.rawTile.dy;
+        sprite4.rawTile.dx = offset.x;
+        sprite4.rawTile.dy = offset.y;
+        var lightY: Float = var288 + sprite4.rawTile.dy;
         this.light = this.lDisp.addDecoLight(lightX, lightY, this.m.lightId);
     }
 

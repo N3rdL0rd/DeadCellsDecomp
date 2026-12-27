@@ -928,41 +928,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         if (Main.ME.options.stopDodgeOnCliff && this.hero.get_pf() != null && this.stopDodgeOnCliff) {
             var pf: Platform = this.hero.get_pf();
             if (this.hero.dir == -1) {
-                var lMap2: LevelMap;
-                lMap2 = pf.lMap;
-                var var46: Int;
-                var46 = pf.left - 1;
-                var walkY2: Int;
-                walkY2 = pf.walkY;
-                if (!(lMap2.hasColl(var46, walkY2))) {
-                    var lMap3: LevelMap;
-                    lMap3 = pf.lMap;
-                    var var62: Int;
-                    var62 = pf.left - 1;
-                    var var65: Int;
-                    var65 = pf.walkY + 1;
-                    var80 = !(lMap3.hasColl(var62, var65));
-                } else {
-                    var80 = false;
-                }
+                var80 = !pf.lMap.hasColl(pf.left - 1, pf.walkY) && !pf.lMap.hasColl(pf.left - 1, pf.walkY + 1);
             } else {
-                var lMap4: LevelMap;
-                lMap4 = pf.lMap;
-                var var88: Int;
-                var88 = pf.left + pf.wid - 1 + 1;
-                var walkY3: Int;
-                walkY3 = pf.walkY;
-                if (!(lMap4.hasColl(var88, walkY3))) {
-                    var lMap5: LevelMap;
-                    lMap5 = pf.lMap;
-                    var var114: Int;
-                    var114 = pf.left + pf.wid - 1 + 1;
-                    var var117: Int;
-                    var117 = pf.walkY + 1;
-                    var80 = !(lMap5.hasColl(var114, var117));
-                } else {
-                    var80 = false;
-                }
+                var80 = !pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY) && !pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY + 1);
             }
         } else {
             var80 = false;
@@ -978,53 +946,30 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         }
         if (var20) {
             super.cancel();
-            var hero2: en.Hero = this.hero;
-            hero2.dx *= 0.5;
+            this.hero.dx *= 0.5;
             var hero3: en.Hero = this.hero;
             var var29: Bool;
             if (hero3._level != null) {
-                var var154: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                if (var154 != null) {
-                    var var157: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                    var cx2: Int;
-                    cx2 = hero3.cx;
-                    var var162: Int;
-                    var162 = hero3.cy + 1;
-                    var var192: LevelMap;
-                    var var194: Int;
-                    var var195: Int;
-                    if (var157.hasColl(cx2, var162)) {
-                        var yr2: Float;
-                        yr2 = hero3.yr;
-                        var var182: LevelMap = (hero3._level == null ? null : hero3._level.map);
-                        var groundYr: Float;
-                        groundYr = var182.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
-                        if (yr2 >= groundYr && hero3.dy == 0.0) {
+                if ((hero3._level == null ? null : hero3._level.map) != null) {
+                    if ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1)) {
+                        if (hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0) {
                             var29 = true;
                         } else {
                             if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                                if (hero3._level == null) {
-                                    var192 = null;
-                                } else {
-                                    var192 = hero3._level.map;
-                                }
-                                var194 = hero3.cx;
-                                var195 = hero3.cy;
-                                var29 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
+                                var lmap2: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                                var cx2: Int = hero3.cx;
+                                var cy2: Int = hero3.cy;
+                                var29 = cx2 >= 0 && cx2 < lmap2.wid && cy2 >= 0 && cy2 < lmap2.hei && lmap2.collisions[cx2 + cy2 * lmap2.wid] & 512 != 0;
                             } else {
                                 var29 = false;
                             }
                         }
                     } else {
                         if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
-                            if (hero3._level == null) {
-                                var192 = null;
-                            } else {
-                                var192 = hero3._level.map;
-                            }
-                            var194 = hero3.cx;
-                            var195 = hero3.cy;
-                            var29 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
+                            var lmap3: LevelMap = (hero3._level == null ? null : hero3._level.map);
+                            var cx3: Int = hero3.cx;
+                            var cy3: Int = hero3.cy;
+                            var29 = cx3 >= 0 && cx3 < lmap3.wid && cy3 >= 0 && cy3 < lmap3.hei && lmap3.collisions[cx3 + cy3 * lmap3.wid] & 512 != 0;
                         } else {
                             var29 = false;
                         }
@@ -1036,8 +981,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var29 = false;
             }
             if (var29) {
-                var play2: AnimManager;
-                play2 = this.hero.spr.get_anim().play("rollIdle", null, null);
+                var play2: AnimManager = this.hero.spr.get_anim().play("rollIdle", null, null);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = 0.6;
                 }

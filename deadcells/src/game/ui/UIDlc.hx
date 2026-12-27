@@ -821,21 +821,12 @@ class UIDlc extends Process {
 
     public function onCancel(): Void {
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        var tw2: Tweenie = this.tw;
-        tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-        var tw3: Tweenie = this.tw;
-        var var33: (Void -> Dynamic) = () -> this.fb.y;
-        var var34: (Void -> Float) = (var33 == null ? null : () -> cast(var33(), Float));
-        var var35: ((Dynamic) -> Void) = function(var1: Dynamic) {
-        var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
-        arg0Fb.y = cast(var1, Float);
-    };
-        var var36: ((Float) -> Void);
-        var36 = var35;
-        var fbY: Float = this.fb.y;
-        var var40: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        tw3.create_(var34, var36, null, fbY - var40, TType.TBurnIn, 150.0).onEnd = () -> this.destroyed = true;
+        this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
+        this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic): Void {
+            var fb3: FlowBox = this.fb;
+            fb3.posChanged = true;
+            fb3.y = cast(var1, Float);
+        }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
         }

@@ -479,172 +479,116 @@ class TreasureChest extends en.Interactive {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var25: String;
-        var e1: en.loot.GenericCell;
-        var e2: en.inter.ItemDrop;
-        var maxVel: Int;
-        var var149: Float;
-        var spwnPos: Float;
-        var var203: Float;
-        var var39: Null<Float>;
-        var var212: Int;
-        var var220: Float;
-        var cd4: tool.Cooldown;
-        var var271: pr.Level;
-        var cx2: Int;
-        var var275: Int;
-        var var44: LevelMap;
-        var mobDmgTier2: Int;
-        var var279: LevelMap;
-        var s_Fly: en.mob.S_Fly;
-        var var305: pr.Level;
-        var cx3: Int;
-        var var309: Int;
-        var var311: LevelMap;
-        var mobDmgTier3: Int;
-        var var315: LevelMap;
-        var zombie: en.mob.Zombie;
-        var cd5: tool.Cooldown;
-        super.onCooldownEnd(k, idx);
-        switch (k) {
-            case "dropBlueprint":
-                var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy - 1, this.blueprint);
-                e.init();
-                e.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
-                e.dy = -0.15;
-                e.hitDistort = 1.0;
-                e.onDropAsLoot();
-                var cd2: tool.Cooldown = this.cd;
-                var cd3: tool.Cooldown = this.cd;
-                var var12: Float = 0.04 + Math.random() * 0.04;
-                var12 *= cd3.baseFps;
-                cd2._setF(859832320, var12, false);
-                this.popIdx++;
-            case "dropContent":
-                var hasMultipleItem: Bool = this.hasMultipleInvItem();
-                var c: tool.InventItem = this.contents.shift();
-                if (c != null) {
-                    var cKind: tool.InventItemKind;
-                    cKind = c.kind;
-                    switch (cKind) {
-                        case Weapon(enumParam378):
-                            var25 = enumParam378;
-                        case Active(enumParam379):
-                            var25 = enumParam379;
-                        case Talisman(enumParam380):
-                            var25 = enumParam380;
-                        case BagItem(enumParam381):
-                            var25 = enumParam381;
-                        case __D_Passive:
-                            var25 = null;
-                        case Consumable(enumParam382):
-                            var25 = enumParam382;
-                        case PreciousLoot(enumParam383):
-                            var25 = enumParam383;
-                        case Meta(enumParam384):
-                            var25 = enumParam384;
-                        case Perk(enumParam385):
-                            var25 = enumParam385;
-                        case Skin(enumParam386):
-                            var25 = enumParam386;
-                        case Head(enumParam387):
-                            var25 = enumParam387;
-                        case Aspect(enumParam388):
-                            var25 = enumParam388;
-                        case BossRushStatueUnlock(enumParam389):
-                            var25 = enumParam389;
-                    }
-                    if (var25 == "Cell") {
-                        e1 = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
-                        e1.init();
-                        e1.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-                        e1.dy = -(0.3 + Math.random() * 0.3);
+    super.onCooldownEnd(k, idx);
+    switch (k) {
+        case "dropBlueprint":
+            var e: en.loot.Blueprint = new en.loot.Blueprint(this._level, this.cx, this.cy - 1, this.blueprint);
+            e.init();
+            e.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+            e.dy = -0.15;
+            e.hitDistort = 1.0;
+            e.onDropAsLoot();
+            var cd2: tool.Cooldown = this.cd;
+            var cd3: tool.Cooldown = this.cd;
+            var var12: Float = 0.04 + Math.random() * 0.04;
+            var12 *= cd3.baseFps;
+            cd2._setF(859832320, var12, false);
+            this.popIdx++;
+        case "dropContent":
+            var hasMultipleItem: Bool = this.hasMultipleInvItem();
+            var c: tool.InventItem = this.contents.shift();
+            if (c != null) {
+                var cKind: tool.InventItemKind = c.kind;
+                var var25: String;
+                switch (cKind) {
+                    case Weapon(enumParam378):
+                        var25 = enumParam378;
+                    case Active(enumParam379):
+                        var25 = enumParam379;
+                    case Talisman(enumParam380):
+                        var25 = enumParam380;
+                    case BagItem(enumParam381):
+                        var25 = enumParam381;
+                    case __D_Passive:
+                        var25 = null;
+                    case Consumable(enumParam382):
+                        var25 = enumParam382;
+                    case PreciousLoot(enumParam383):
+                        var25 = enumParam383;
+                    case Meta(enumParam384):
+                        var25 = enumParam384;
+                    case Perk(enumParam385):
+                        var25 = enumParam385;
+                    case Skin(enumParam386):
+                        var25 = enumParam386;
+                    case Head(enumParam387):
+                        var25 = enumParam387;
+                    case Aspect(enumParam388):
+                        var25 = enumParam388;
+                    case BossRushStatueUnlock(enumParam389):
+                        var25 = enumParam389;
+                }
+                if (var25 == "Cell") {
+                    var e1: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
+                    e1.init();
+                    e1.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+                    e1.dy = -(0.3 + Math.random() * 0.3);
+                } else {
+                    var e2: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
+                    e2.init();
+                    if (hasMultipleItem) {
+                        var maxVel: Int = 50;
+                        var var149: Float = -maxVel;
+                        var spwnPos: Float = var149 + Math.random() * (maxVel - var149);
+                        e2.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+                        e2.dy = -(0.3 + Math.random() * 0.3);
                     } else {
-                        e2 = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
-                        e2.init();
-                        if (hasMultipleItem) {
-                            maxVel = 50;
-                            var149 = -maxVel;
-                            spwnPos = var149 + Math.random() * (maxVel - var149);
-                            e2.setPosPixel((this.cx + this.xr) * 24.0 + spwnPos, (this.cy + this.yr) * 24.0 - 30.0);
-                            e2.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-                            e2.dy = -(0.3 + Math.random() * 0.3);
-                        } else {
-                            e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
-                            e2.dy = -0.15;
-                            var203 = (this.popIdx == 0 ? 1.0 : 0.1);
-                            if (this.popIdx == 0) {
-                                var39 = cast 0;
-                            } else {
-                                var212 = ((this.popIdx : Int) % 2 == 0 ? 1 : -1);
-                                var220 = this.popIdx * (0.02 + Math.random() * 0.030000000000000002);
-                                var39 = var212 * (0.35 + var220);
-                            }
-                            e2.floatForS(var203, var39, -(0.07 + Math.random() * 0.04999999999999999));
-                        }
-                        e2.hitDistort = 1.0;
-                        e2.onDropAsLoot();
-                        this.popIdx++;
+                        e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.dy = -0.15;
+                        e2.floatForS((this.popIdx == 0 ? 1.0 : 0.1), (this.popIdx == 0 ? cast 0 : (((this.popIdx : Int) % 2 == 0 ? 1 : -1) * (0.35 + this.popIdx * (0.02 + Math.random() * 0.030000000000000002)))), -(0.07 + Math.random() * 0.04999999999999999));
                     }
+                    e2.hitDistort = 1.0;
+                    e2.onDropAsLoot();
+                    this.popIdx++;
                 }
-                if (this.contents.length > 0) {
-                    cd4 = this.cd;
-                    cd4._setF(859832320, (0.04 + Math.random() * 0.04) * this.cd.baseFps, false);
+            }
+            if (this.contents.length > 0) {
+                var cd4: tool.Cooldown = this.cd;
+                var cd5: tool.Cooldown = this.cd;
+                var v: Float = 0.04 + Math.random() * 0.04;
+                v *= cd5.baseFps;
+                cd4._setF(859832320, v, false);
+            }
+        case "dropMob":
+            k = this.mobContent.shift();
+            if (k != null) {
+                if (k == "S_Fly") {
+                    var e: en.mob.S_Fly = new en.mob.S_Fly(this._level, this.cx, this.cy - 2, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
+                    e.init();
+                    e.dy = -(0.45 + Math.random() * 0.10000000000000003);
+                    e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+                    e.addThreat(this._level.game.hero, 9999.0);
+                    e.setNemesisTarget(this._level.game.hero);
+                } else {
+                    var e: en.mob.Zombie = new en.mob.Zombie(this._level, this.cx, this.cy - 2, (this._level == null ? null : this._level.map).mobDmgTier, (this._level == null ? null : this._level.map).mobLifeTier);
+                    e.init();
+                    e.setAffectS(8, 0.3 + Math.random() * 0.10000000000000003);
+                    e.dx = (0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
+                    e.dy = -(0.3 + Math.random() * 0.10000000000000003);
+                    e.addThreat(this._level.game.hero, 9999.0);
+                    e.setNemesisTarget(this._level.game.hero);
                 }
-            case "dropMob":
-                k = this.mobContent.shift();
-                if (k != null) {
-                    if (k == "S_Fly") {
-                        var271 = this._level;
-                        cx2 = this.cx;
-                        var275 = this.cy - 2;
-                        if (this._level == null) {
-                            var44 = null;
-                        } else {
-                            var44 = this._level.map;
-                        }
-                        mobDmgTier2 = var44.mobDmgTier;
-                        if (this._level == null) {
-                            var279 = null;
-                        } else {
-                            var279 = this._level.map;
-                        }
-                        s_Fly = new en.mob.S_Fly(var271, cx2, var275, mobDmgTier2, var279.mobLifeTier);
-                        s_Fly.init();
-                        s_Fly.dy = -(0.45 + Math.random() * 0.10000000000000003);
-                        s_Fly.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-                        s_Fly.addThreat(this._level.game.hero, 9999.0);
-                        s_Fly.setNemesisTarget(this._level.game.hero);
-                    } else {
-                        var305 = this._level;
-                        cx3 = this.cx;
-                        var309 = this.cy - 2;
-                        if (this._level == null) {
-                            var311 = null;
-                        } else {
-                            var311 = this._level.map;
-                        }
-                        mobDmgTier3 = var311.mobDmgTier;
-                        if (this._level == null) {
-                            var315 = null;
-                        } else {
-                            var315 = this._level.map;
-                        }
-                        zombie = new en.mob.Zombie(var305, cx3, var309, mobDmgTier3, var315.mobLifeTier);
-                        zombie.init();
-                        zombie.setAffectS(8, 0.3 + Math.random() * 0.10000000000000003);
-                        zombie.dx = (0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
-                        zombie.dy = -(0.3 + Math.random() * 0.10000000000000003);
-                        zombie.addThreat(this._level.game.hero, 9999.0);
-                        zombie.setNemesisTarget(this._level.game.hero);
-                    }
-                }
-                if (this.mobContent.length > 0) {
-                    cd5 = this.cd;
-                    cd5._setF(861929472, (0.1 + Math.random() * 0.1) * this.cd.baseFps, false);
-                }
-        }
+            }
+            if (this.mobContent.length > 0) {
+                var cd6: tool.Cooldown = this.cd;
+                var cd7: tool.Cooldown = this.cd;
+                var v: Float = 0.1 + Math.random() * 0.1;
+                v *= cd7.baseFps;
+                cd6._setF(861929472, v, false);
+            }
     }
+}
 
     public override function onFocus(): Void {
         super.onFocus();

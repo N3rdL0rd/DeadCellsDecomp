@@ -367,24 +367,7 @@ class MassGrave1 extends LoreManager {
         super.postUpdate(dt);
         if (!this.cd._hasSetS(417333248, 0.06, false)) {
             var fx: Fx = this.get_fx();
-            var var49: tool.CPoint;
-            if (this._pile == null) {
-                var49 = super.getMarkerPoint("pile");
-                this._pile = var49;
-            } else {
-                var49 = this._pile;
-            }
-            var var66: Float = (var49.cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
-            var var69: tool.CPoint;
-            if (this._pile == null) {
-                var69 = super.getMarkerPoint("pile");
-                this._pile = var69;
-            } else {
-                var69 = this._pile;
-            }
-            var var74: Int = (var69.cy + 1) * 24;
-            var var79: Float = 24.0 * (3.0 + Math.random() * 3.0);
-            fx.smellSmokeXY(var66, var74 - var79, 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+            fx.smellSmokeXY(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (3.0 + Math.random() * 3.0)), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         }
         var cd3: tool.Cooldown = this.cd;
         var var94: Float = 0.03 * this.cd.baseFps;
@@ -416,24 +399,7 @@ class MassGrave1 extends LoreManager {
         }
         if (!var27) {
             var fx2: Fx = this.get_fx();
-            var var126: tool.CPoint;
-            if (this._pile == null) {
-                var126 = super.getMarkerPoint("pile");
-                this._pile = var126;
-            } else {
-                var126 = this._pile;
-            }
-            var var144: Float = (var126.cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1);
-            var var147: tool.CPoint;
-            if (this._pile == null) {
-                var147 = super.getMarkerPoint("pile");
-                this._pile = var147;
-            } else {
-                var147 = this._pile;
-            }
-            var var152: Int = (var147.cy + 1) * 24;
-            var var159: Float = 24.0 * (1.0 + Math.random() * 2.0);
-            fx2.flies(var144, var152 - var159, null, null);
+            fx2.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (1.0 + Math.random() * 2.0)), null, null);
         }
     }
 

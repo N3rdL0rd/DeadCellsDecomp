@@ -1353,12 +1353,8 @@ class AmazonManager extends Entity {
         if (this.activeAmazon.length > 1) {
             if (this.cd.fastCheck.exists(-1711276032)) {
                 if (this.inFightAmazon == 0) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    cd2._unsetK(-1711276032);
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    cd3._setF(-1709178880, this.timeBossRest[this.phase] * this.cd.baseFps, false);
+                    this.cd._unsetK(-1711276032);
+                    this.cd._setF(-1709178880, this.timeBossRest[this.phase] * this.cd.baseFps, false);
                 } else {
                     for (a in this.activeAmazon) {
                         if (a.amazon.insideRoom() && !a.amazon.cd.fastCheck.exists(1044381696) && !a.amazon.cd.fastCheck.exists(1046478848) && !a.amazon.cd.fastCheck.exists(1061158912)) {
@@ -1372,111 +1368,50 @@ class AmazonManager extends Entity {
             if (this.cd.fastCheck.exists(-1709178880)) {
                 return;
             }
-            var var123: Int;
-            if (this.activeAmazon[this.fightAmazonIndex] != null) {
-                var var114: { var amazon: en.mob.AmazonBase; var name: String; };
-                var114 = this.activeAmazon[this.fightAmazonIndex];
-                if (var114.amazon == null) {
-                    if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                        var123 = 0;
-                    } else {
-                        var123 = this.fightAmazonIndex + 1;
-                    }
-                    this.fightAmazonIndex = var123;
-                }
-            } else {
-                if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                    var123 = 0;
-                } else {
-                    var123 = this.fightAmazonIndex + 1;
-                }
-                this.fightAmazonIndex = var123;
+            if (this.activeAmazon[this.fightAmazonIndex] == null || this.activeAmazon[this.fightAmazonIndex].amazon == null) {
+                this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
             }
-            var amazon2: en.mob.AmazonBase = this.activeAmazon[this.fightAmazonIndex].amazon;
-            if (!amazon2.hasFight && !this.cd.fastCheck.exists(1052770304)) {
-                var exists2: Bool;
-                exists2 = this.activeAmazon[this.fightAmazonIndex].amazon.cd.fastCheck.exists(-1707081728);
-                if (!exists2) {
-                    if (this.restCycle > 0) {
-                        this.restCycle--;
-                        var cd5: tool.Cooldown;
-                        cd5 = this.cd;
-                        cd5._setF(1052770304, (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
-                        var amazonCd3: tool.Cooldown;
-                        amazonCd3 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        amazonCd3._setF(1050673152, fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
-                        this.activeAmazon[this.fightAmazonIndex].amazon.tpAwayFromHeroBool = false;
-                        var amazonCd4: tool.Cooldown;
-                        amazonCd4 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        amazonCd4._unsetK(1042284544);
-                        var amazonCd5: tool.Cooldown;
-                        amazonCd5 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        amazonCd5._unsetK(-1746927616);
-                        var amazonCd6: tool.Cooldown;
-                        amazonCd6 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        amazonCd6._unsetK(1048576000);
-                        var amazonCd7: tool.Cooldown;
-                        amazonCd7 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                        amazonCd7._unsetK(-1744830464);
-                        this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
-                        this.activeAmazon[this.fightAmazonIndex].amazon.tpInsideBossRoom(0.1);
-                        var var411: Int = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
-                        this.fightAmazonIndex = var411;
-                    } else {
-                        var cd4: tool.Cooldown;
-                        cd4 = this.cd;
-                        cd4._setF(-1711276032, 99999.0 * this.cd.baseFps, false);
-                        for (a in this.activeAmazon) {
-                            a.amazon.hasFight = false;
-                            var amazonCd: tool.Cooldown;
-                            amazonCd = a.amazon.cd;
-                            var amazonCd2: tool.Cooldown;
-                            amazonCd2 = a.amazon.cd;
-                            var baseFps2: Float;
-                            baseFps2 = amazonCd2.baseFps;
-                            amazonCd._setF(1042284544, 99999.0 * amazonCd2.baseFps, false);
-                            if (a.amazon.insideRoom()) {
-                                a.amazon.nextIsTp();
-                                a.amazon.tpAwayFromHeroBool = true;
-                            }
+            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.fastCheck.exists(1052770304) && !this.activeAmazon[this.fightAmazonIndex].amazon.cd.fastCheck.exists(-1707081728)) {
+                if (this.restCycle > 0) {
+                    this.restCycle--;
+                } else {
+                    this.cd._setF(-1711276032, 99999.0 * this.cd.baseFps, false);
+                    for (a in this.activeAmazon) {
+                        a.amazon.hasFight = false;
+                        a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
+                        if (a.amazon.insideRoom()) {
+                            a.amazon.nextIsTp();
+                            a.amazon.tpAwayFromHeroBool = true;
                         }
-                        this.restCycle = this.bossRestCycleCount[this.phase];
-                        return;
                     }
+                    this.restCycle = this.bossRestCycleCount[this.phase];
+                    return;
                 }
+                this.cd._setF(1052770304, (fightTime - fightTime * (deactivatedFactor / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, fightTime * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.tpAwayFromHeroBool = false;
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(-1746927616);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1048576000);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(-1744830464);
+                this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
+                this.activeAmazon[this.fightAmazonIndex].amazon.tpInsideBossRoom(0.1);
+                this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
             }
             for (a in this.activeAmazon) {
                 if (a.amazon.hasFight && !a.amazon.cd.fastCheck.exists(1050673152) && !a.amazon.cd.fastCheck.exists(-1704984576) && !a.amazon.spinning) {
                     a.amazon.hasFight = false;
-                    var amazonCd8: tool.Cooldown;
-                    amazonCd8 = a.amazon.cd;
-                    amazonCd8._setF(-1707081728, a.amazon.cd.baseFps, false);
-                    var amazonCd9: tool.Cooldown;
-                    amazonCd9 = a.amazon.cd;
-                    amazonCd9._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
+                    a.amazon.cd._setF(-1707081728, a.amazon.cd.baseFps, false);
+                    a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
                     a.amazon.nextIsTp();
                     a.amazon.tpAwayFromHeroBool = true;
                 }
             }
         } else {
             if (this.activeAmazon.length > 0) {
-                var var533: tool.Cooldown;
-                if (this.activeAmazon[0].amazon.insideRoom()) {
-                    if (!this.activeAmazon[0].amazon.hasFight) {
-                        this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
-                        var533 = this.activeAmazon[0].amazon.cd;
-                        var533._unsetK(1042284544);
-                        this.activeAmazon[0].amazon.hasFight = true;
-                        if (!this.activeAmazon[0].amazon.insideRoom()) {
-                            this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
-                            this.activeAmazon[0].amazon.tpInsideBossRoom(0.1);
-                        }
-                        return;
-                    }
-                } else {
+                if (!this.activeAmazon[0].amazon.insideRoom() || !this.activeAmazon[0].amazon.hasFight) {
                     this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
-                    var533 = this.activeAmazon[0].amazon.cd;
-                    var533._unsetK(1042284544);
+                    this.activeAmazon[0].amazon.cd._unsetK(1042284544);
                     this.activeAmazon[0].amazon.hasFight = true;
                     if (!this.activeAmazon[0].amazon.insideRoom()) {
                         this.activeAmazon[0].amazon.tpAwayFromHeroBool = false;
@@ -1491,77 +1426,26 @@ class AmazonManager extends Entity {
     public function activateDeactivateAmazons(): Void {
         var prctAscenssionTower: Float = this.checkPrctTowerAscent();
         if (this.activeAmazon.length > 1) {
-            var var36: Int;
-            if (this.activeAmazon[this.fightAmazonIndex] != null) {
-                var var28: { var amazon: en.mob.AmazonBase; var name: String; };
-                var28 = this.activeAmazon[this.fightAmazonIndex];
-                if (var28.amazon == null) {
-                    if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                        var36 = 0;
-                    } else {
-                        var36 = this.fightAmazonIndex + 1;
-                    }
-                    this.fightAmazonIndex = var36;
-                }
-            } else {
-                if (this.fightAmazonIndex + 1 >= this.activeAmazon.length) {
-                    var36 = 0;
-                } else {
-                    var36 = this.fightAmazonIndex + 1;
-                }
-                this.fightAmazonIndex = var36;
+            if (this.activeAmazon[this.fightAmazonIndex] == null || this.activeAmazon[this.fightAmazonIndex].amazon == null) {
+                this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length) ? 0 : this.fightAmazonIndex + 1;
             }
-            var amazon2: en.mob.AmazonBase = this.activeAmazon[this.fightAmazonIndex].amazon;
-            if (!amazon2.hasFight && !this.cd.fastCheck.exists(1052770304)) {
-                this.cd._setS(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))), false);
-                var amazonCd: tool.Cooldown;
-                amazonCd = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                amazonCd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
-                var amazonCd2: tool.Cooldown;
-                amazonCd2 = this.activeAmazon[this.fightAmazonIndex].amazon.cd;
-                amazonCd2._unsetK(1042284544);
+            if (!this.activeAmazon[this.fightAmazonIndex].amazon.hasFight && !this.cd.fastCheck.exists(1052770304)) {
+                this.cd._setF(1052770304, (this.timeInAscension + prctAscenssionTower * 2.0 - (this.timeInAscension + prctAscenssionTower * 2.0) * (this.factorBossdeactivatedAsc / (3 - this.activeAmazon.length + 1))) * this.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._setF(1050673152, (2.5 + 2.0 * prctAscenssionTower) * this.activeAmazon[this.fightAmazonIndex].amazon.cd.baseFps, false);
+                this.activeAmazon[this.fightAmazonIndex].amazon.cd._unsetK(1042284544);
                 this.activeAmazon[this.fightAmazonIndex].amazon.hasFight = true;
-                var var165: Int = (this.fightAmazonIndex + 1 >= this.activeAmazon.length ? 0 : this.fightAmazonIndex + 1);
-                this.fightAmazonIndex = var165;
+                this.fightAmazonIndex = (this.fightAmazonIndex + 1 >= this.activeAmazon.length) ? 0 : this.fightAmazonIndex + 1;
             }
             for (a in this.activeAmazon) {
                 if (a.amazon.hasFight && !a.amazon.cd.fastCheck.exists(1050673152)) {
                     a.amazon.hasFight = false;
-                    var amazonCd3: tool.Cooldown;
-                    amazonCd3 = a.amazon.cd;
-                    var var193: Float;
-                    var193 = Math.ffloor(99999.0 * a.amazon.cd.baseFps * 1000.0) / 1000.0;
-                    var get5: tool.Cooldown.CdInst;
-                    get5 = amazonCd3.fastCheck.get(1042284544);
-                    if (get5 != null && var193 < get5.frames && false) {
-                        continue;
-                    }
-                    if (var193 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            amazonCd3.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            amazonCd3.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var193;
-                        } else {
-                            var cdInst3: tool.Cooldown.CdInst;
-                            cdInst3 = new tool.Cooldown.CdInst(1042284544, var193);
-                            amazonCd3.fastCheck.set(1042284544, cdInst3);
-                            amazonCd3.cdList.push(cdInst3);
-                        }
-                    }
+                    a.amazon.cd._setF(1042284544, 99999.0 * a.amazon.cd.baseFps, false);
                 }
             }
         } else {
             if (this.activeAmazon.length > 0 && !this.activeAmazon[0].amazon.cd.fastCheck.exists(-1700790272)) {
-                var amazonCd4: tool.Cooldown;
-                amazonCd4 = this.activeAmazon[0].amazon.cd;
-                amazonCd4._setF(-1700790272, this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps, false);
-                var amazonCd5: tool.Cooldown;
-                amazonCd5 = this.activeAmazon[0].amazon.cd;
-                amazonCd5._unsetK(1042284544);
+                this.activeAmazon[0].amazon.cd._setF(-1700790272, this.timeInAscension * this.activeAmazon[0].amazon.cd.baseFps, false);
+                this.activeAmazon[0].amazon.cd._unsetK(1042284544);
                 return;
             }
         }

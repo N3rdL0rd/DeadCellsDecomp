@@ -713,12 +713,6 @@ class Blueprint extends en.Loot {
     }
 
     public override function pickUp(h: en.Hero): Void {
-        var var29: Room;
-        var var30: LevelMap;
-        var var70: Bool;
-        var var84: Room;
-        var var86: LevelMap;
-        var gameCd: Cooldown;
         super.pickUp(h);
         h.setHeadMode(tool.HeadMode.Electric(15834369, 2462669), 0.5, null);
         this._level.fx.pickUpUpgrade(h, 15834369, null);
@@ -728,44 +722,12 @@ class Blueprint extends en.Loot {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playUIEvent((cast loader.loadCache("sfx/inter/pick_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
             var ii: tool.InventItem = tool.InventItem.fromItem(this.itemId, null);
-            var gameLog: LogManager = this._level.game.log;
-            var itemId2: String = this.itemId;
-            var rarity2: String = this.rarity;
-            var hasTag2: Bool = ii.hasTag("InstantBlueprint");
-            if (this._level.game.isScoring()) {
-                if (this._level == null) {
-                    var29 = null;
-                } else {
-                    if (this._level == null) {
-                        var30 = null;
-                    } else {
-                        var30 = this._level.map;
-                    }
-                    var29 = var30.getRoomAt(this.cx, this.cy);
-                }
-                var70 = var29.rType == "Boss";
-            } else {
-                var70 = false;
-            }
-            gameLog.blueprint(itemId2, rarity2, hasTag2, var70);
+            this._level.game.log.blueprint(this.itemId, this.rarity, ii.hasTag("InstantBlueprint"), this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss");
         } else {
             h.popError(GetText.inlineL113(Lang.t, "Schéma déjà obtenu (::name::)", { _name: Lang.t.get((cast Data.item.byId.get(this.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).name, null) }), null);
         }
-        if (this._level.game.isScoring()) {
-            if (this._level == null) {
-                var84 = null;
-            } else {
-                if (this._level == null) {
-                    var86 = null;
-                } else {
-                    var86 = this._level.map;
-                }
-                var84 = var86.getRoomAt(this.cx, this.cy);
-            }
-            if (var84.rType == "Boss") {
-                gameCd = this._level.game.cd;
-                gameCd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, false, null);
-            }
+        if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
+            this._level.game.cd._setCd(125829120, 3.0 * this._level.game.cd.baseFps, false, null);
         }
         super.destroy();
     }

@@ -841,8 +841,7 @@ class ForgeUnderground extends Process {
         if (this.currentIdx < 0) {
             this.currentIdx = this.choices.length - 1;
         }
-        var currentIdx2: Int = this.currentIdx;
-        if (currentIdx2 >= this.choices.length) {
+        if (this.currentIdx >= this.choices.length) {
             this.currentIdx = 0;
         }
         this.tw.completeAll();
@@ -874,14 +873,11 @@ class ForgeUnderground extends Process {
             var ptY: Float = this.choicesFlow.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null)).y;
             var _tween: Tween;
             if (scroll) {
-                var fBox3: UIBox;
-                fBox3 = this.choices[this.currentIdx].f.box;
-                var var234: Float;
-                var234 = newY + ptY + fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2;
+                var fBox3: UIBox = this.choices[this.currentIdx].f.box;
+                var var234: Float = newY + ptY + (fBox3.hei + Std.int(fBox3.padV * fBox3.get_pixelScale()) * 2);
                 if (this.choiceMask.height * 0.75 < var234 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
-                    var fBox4: UIBox;
-                    fBox4 = this.choices[this.currentIdx].f.box;
-                    newY = -(ptY + fBox4.hei + Std.int(fBox4.padV * fBox4.get_pixelScale()) * 2 - this.choiceMask.height * 0.75);
+                    var fBox4: UIBox = this.choices[this.currentIdx].f.box;
+                    newY = -(ptY + (fBox4.hei + Std.int(fBox4.padV * fBox4.get_pixelScale()) * 2) - this.choiceMask.height * 0.75);
                 } else {
                     if (newY + ptY < this.choiceMask.height * 0.15 && newY < 0.0) {
                         newY = -(ptY - this.choiceMask.height * 0.15);
@@ -894,25 +890,15 @@ class ForgeUnderground extends Process {
                     newY = 0.0;
                 }
                 if (instant) {
-                    var choicesFlow2: h2d.Flow;
-                    choicesFlow2 = this.choicesFlow;
+                    var choicesFlow2: h2d.Flow = this.choicesFlow;
                     choicesFlow2.posChanged = true;
                     choicesFlow2.y = newY;
                 } else {
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
-                    var v02: Null<Float>;
-                    v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var tw2: Tweenie = this.tw;
+                    var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                     }
-                    
-
-                    
-                    
-
-                    
-
                     _tween = tw2.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
         arg0ChoicesFlow.posChanged = true;
@@ -920,55 +906,36 @@ class ForgeUnderground extends Process {
     }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
                 }
             } else {
-                var fBox5: UIBox;
-                fBox5 = this.choices[this.currentIdx].f.box;
-                var var333: Float;
-                var333 = newY + ptY + fBox5.hei + Std.int(fBox5.padV * fBox5.get_pixelScale()) * 2;
+                var fBox5: UIBox = this.choices[this.currentIdx].f.box;
+                var var333: Float = newY + ptY + (fBox5.hei + Std.int(fBox5.padV * fBox5.get_pixelScale()) * 2);
                 if (this.choiceMask.height < var333 && -(this.choicesFlow.get_outerHeight() - this.choiceMask.height) < newY) {
-                    var fBox6: UIBox;
-                    fBox6 = this.choices[this.currentIdx].f.box;
-                    newY = -(ptY + fBox6.hei + Std.int(fBox6.padV * fBox6.get_pixelScale()) * 2 - this.choiceMask.height);
-                    var tw3: Tweenie;
-                    tw3 = this.tw;
-                    var v03: Null<Float>;
-                    v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var fBox6: UIBox = this.choices[this.currentIdx].f.box;
+                    var targetY: Float = -(ptY + (fBox6.hei + Std.int(fBox6.padV * fBox6.get_pixelScale()) * 2) - this.choiceMask.height);
+                    newY = targetY;
+                    var tw3: Tweenie = this.tw;
+                    var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v03 == null) {
                         throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                     }
-                    
-
-                    
-                    
-
-                    
-
                     _tween = tw3.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
         arg0ChoicesFlow.posChanged = true;
         arg0ChoicesFlow.y = cast(_setV, Float);
-    }, null, newY, TType.TEaseOut, cast(v03, Float) * 1000.0);
+    }, null, targetY, TType.TEaseOut, cast(v03, Float) * 1000.0);
                 } else {
                     if (newY + ptY < 0.0 && newY < 0.0) {
-                        newY = -ptY;
-                        var tw4: Tweenie;
-                        tw4 = this.tw;
-                        var v04: Null<Float>;
-                        v04 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        var targetY2: Float = -ptY;
+                        newY = targetY2;
+                        var tw4: Tweenie = this.tw;
+                        var v04: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                         if (v04 == null) {
                             throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                         }
-                        
-
-                        
-                        
-
-                        
-
                         _tween = tw4.create_(function(): Dynamic { return this.choicesFlow.y; }, function(_setV: Dynamic) {
         var arg0ChoicesFlow: h2d.Flow = this.choicesFlow;
         arg0ChoicesFlow.posChanged = true;
         arg0ChoicesFlow.y = cast(_setV, Float);
-    }, null, -ptY, TType.TEaseOut, cast(v04, Float) * 1000.0);
+    }, null, targetY2, TType.TEaseOut, cast(v04, Float) * 1000.0);
                     }
                 }
             }
@@ -977,11 +944,6 @@ class ForgeUnderground extends Process {
             var boxScroller2: UIBox = this.boxScroller;
             var hei2: Int = boxScroller2.hei;
             var var422: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-            
-            
-            
-            
-
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;

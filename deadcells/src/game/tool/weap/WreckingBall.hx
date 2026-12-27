@@ -253,78 +253,50 @@ class WreckingBall extends tool.Cooldown.Weapon {
 
     public override function onExecute(): Bool {
         super.onExecute();
-        var var3: Int = super.get_cycle();
-        if (var3 == 0) {
-            var owner3: en.Hero = this.owner;
-            var3 = this.owner.cx;
-            var ownerDir: Int = this.owner.dir;
-            var propsOffsetX: Float = cast(super.get_curSkillInf().props.offsetX, Float);
-            owner3.breakBreakableGround(var3 + Std.int(ownerDir * propsOffsetX), this.owner.cy);
-        } else {
-            var3 = super.get_cycle();
-            if (var3 == 2) {
-                var ratio: Float;
-                ratio = this.owner.spr.get_anim().getPlayRatio();
-                var play2: AnimManager;
-                play2 = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
-                var animSpd2: Float;
-                animSpd2 = cast(super.get_curSkillInf().animSpd, Float);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = animSpd2;
-                }
-                play2.stopOnLastFrame();
-                this.owner.spr.get_anim().setPlayRatio(ratio);
-                var atk: tool.atk.AttackData;
-                atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                atk.addTag(7);
-                var bu: en.bu.WreckingBallHero;
-                bu = new en.bu.WreckingBallHero(this.owner, atk, this, cast(super.get_curSkillInf().props.scale, Float), false, cast(this.itemInf.props.color, Int), cast(this.itemInf.props.color2, Int));
-                bu.init();
-                bu.onBulletHit = this.countSwingKills;
-                var var96: Float;
-                var96 = (this.owner.dir == 1 ? 0.0 : 3.14);
-                var3 = this.owner.dir;
-                var var101: Float;
-                var angle: Float;
-                var101 = cast(super.get_curSkillInf().props.angle, Float) * 0.017453292519943295;
-                angle = var96 - var3 * var101;
-                var owner4: en.Hero;
-                owner4 = this.owner;
-                var var106: Float;
-                var106 = owner4.cx + owner4.xr;
-                var3 = this.owner.dir;
-                var propsOffsetX2: Float;
-                propsOffsetX2 = cast(super.get_curSkillInf().props.offsetX, Float);
-                var x: Float;
-                x = var106 * 24.0 + var3 * propsOffsetX2 * 24.0;
-                var owner5: en.Hero;
-                owner5 = this.owner;
-                var y: Float;
-                y = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
-                bu.tail = en.BulletTail.Line(16755200, 1.0, 2.0);
-                bu.shootFromWeapon(this, true);
-                bu.shootAtAngle(x, y, angle, cast(super.get_curSkillInf().props.speed, Float));
-                bu.canHit = (this_) -> {
-        var var13: Bool;
-        if (!bu.destroyed && this_.canBeHitBy(bu)) {
-            var owner2: en.Hero = this.owner;
-            var13 = owner2.life > 0 && !owner2.destroyed;
-        } else {
-            var13 = false;
-        }
-        if (var13) {
-            return !this_.cd.fastCheck.exists(1392508928);
-        }
-        return false;
-    };
-                this.chainedEntity = bu;
+        if (super.get_cycle() == 0) {
+            this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float)), this.owner.cy);
+        } else if (super.get_cycle() == 2) {
+            var ratio: Float = this.owner.spr.get_anim().getPlayRatio();
+            var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
+            var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
+            if (!play.destroyed && play.stack.length > 0) {
+                play.stack[play.stack.length - 1].speed = animSpd;
             }
+            play.stopOnLastFrame();
+            this.owner.spr.get_anim().setPlayRatio(ratio);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+            atk.addTag(7);
+            var bu: en.bu.WreckingBallHero = new en.bu.WreckingBallHero(this.owner, atk, this, cast(super.get_curSkillInf().props.scale, Float), false, cast(this.itemInf.props.color, Int), cast(this.itemInf.props.color2, Int));
+            bu.init();
+            bu.onBulletHit = this.countSwingKills;
+            var angle: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (cast(super.get_curSkillInf().props.angle, Float) * 0.017453292519943295);
+            var owner4: en.Hero = this.owner;
+            var x: Float = (owner4.cx + owner4.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
+            var owner5: en.Hero = this.owner;
+            var y: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
+            bu.tail = en.BulletTail.Line(16755200, 1.0, 2.0);
+            bu.shootFromWeapon(this, true);
+            bu.shootAtAngle(x, y, angle, cast(super.get_curSkillInf().props.speed, Float));
+            bu.canHit = (this_) -> {
+                var var13: Bool;
+                if (!bu.destroyed && this_.canBeHitBy(bu)) {
+                    var owner2: en.Hero = this.owner;
+                    var13 = owner2.life > 0 && !owner2.destroyed;
+                } else {
+                    var13 = false;
+                }
+                if (var13) {
+                    return !this_.cd.fastCheck.exists(1392508928);
+                }
+                return false;
+            };
+            this.chainedEntity = bu;
         }
-        var propsLimit: Float = cast(super.get_curSkillInf().props.limit, Float);
-        if (propsLimit > 0.0 && !this.item.hasAffix("SpeedBall")) {
+        if (cast(super.get_curSkillInf().props.limit, Float) > 0.0 && !this.item.hasAffix("SpeedBall")) {
             this.owner.weaponsManager.addWeaponLock("wreckingBall", this.item.posID);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(1394606080, cast(super.get_curSkillInf().props.limit, Float) * this.cd.baseFps, false);
+            var cd3: tool.Cooldown = this.cd;
+            cd2._setF(1394606080, cast(super.get_curSkillInf().props.limit, Float) * cd3.baseFps, false);
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
@@ -332,12 +304,11 @@ class WreckingBall extends tool.Cooldown.Weapon {
         if (owner6._team == null) {
             e = null;
         } else {
-            var var177: tool.Team = owner6._team;
-            e = var177.opponentsIterator.reset(var177);
+            var team: tool.Team = owner6._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
                 anyHit = true;

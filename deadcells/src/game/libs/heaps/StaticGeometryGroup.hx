@@ -53,17 +53,12 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
 
     public function getTile(spriteName: String, frame: Int, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: Null<TileFlipMode> = TileFlipMode.None, useNoBloodIfExist: Bool = false): h2d.Tile {
         var var11: Int = 0;
-        var spriteLibs2: Array<SpriteLib> = cast this.spriteLibs;
-        while (var11 < spriteLibs2.length) {
-            var length2: Int = spriteLibs2.length;
-            var spriteLib: SpriteLib;
-            spriteLib = spriteLibs2[var11];
-            var11++;
+        for (spriteLib in this.spriteLibs) {
             if (useNoBloodIfExist) {
                 var noBloodSpriteName: String = "" + spriteName + "_noblood";
-
+                var zero: Int = 0;
                 var var25: Bool;
-                if (noBloodSpriteName != null && 0 >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
+                if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
                     var get2: LibGroup;
                     get2 = spriteLib.groups.get(noBloodSpriteName);
                     var25 = get2.frames.length > 0 && get2.frames[0] != null;

@@ -500,7 +500,11 @@ class OptionsBase extends Process {
             this.boxScroller.destroy();
             this.boxScroller = null;
             this.tw.terminate_(function(): Dynamic return this.sliderScroller.y,
-                function(value: Dynamic): Void { this.sliderScroller.y = cast(value, Float); }, false);
+                function(value: Dynamic): Void {
+                    var sliderScroller2: HSprite = this.sliderScroller;
+                    sliderScroller2.posChanged = true;
+                    sliderScroller2.y = cast(value, Float);
+                }, false);
             var sliderScroller2: HSprite = this.sliderScroller;
             if (sliderScroller2 != null && sliderScroller2.parent != null) {
                 sliderScroller2.parent.removeChild(sliderScroller2);
@@ -2705,17 +2709,7 @@ class OptionsBase extends Process {
             var var40: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2 >> 1);
             sliderScroller2.posChanged = true;
             sliderScroller2.x = var40;
-            var tw2: Tweenie = this.tw;
-            var var19: (Void -> Dynamic) = () -> this.sliderScroller.y;
-            var var42: (Void -> Float) = (var19 == null ? null : () -> cast(var19(), Float));
-            var var20: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-    };
-            var var21: ((Float) -> Void);
-            var21 = var20;
-            tw2.terminate_(var42, var21, false);
+            this.tw.terminate_(function(): Dynamic return this.sliderScroller.y, function(value: Dynamic): Void { var arg0SliderScroller: HSprite = this.sliderScroller; arg0SliderScroller.posChanged = true; arg0SliderScroller.y = cast(value, Float); }, false);
             var sliderScroller3: HSprite = this.sliderScroller;
             var boxScrollerY: Float = this.boxScroller.y;
             var boxScroller3: UIBox = this.boxScroller;

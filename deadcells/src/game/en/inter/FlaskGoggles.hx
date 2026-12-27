@@ -46,38 +46,18 @@ class FlaskGoggles extends en.Interactive {
         if (this.isActivated) {
             this.controller = Boot.ME.controller.createAccess("flaskGoggles", true);
         }
-        var flaskMarkers2: Array<Marker> = cast this.flaskMarkers;
-        var var11: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.cx, b.cx)) == null ? null : (a, b) -> Reflect.compare(a.cx, b.cx));
-        flaskMarkers2.sort(var11);
+        this.flaskMarkers.sort((a: Marker, b: Marker) -> Reflect.compare(a.cx, b.cx));
         var topLeftX: Int = this.flaskMarkers[0].cx;
-        var flaskMarkers6: Array<Marker> = cast this.flaskMarkers;
-        var flaskMarkers3: Array<Marker> = cast this.flaskMarkers;
-        var bottomRightX: Int = flaskMarkers6[flaskMarkers6.length - 1].cx + flaskMarkers3[flaskMarkers3.length - 1].width - 1;
-        var flaskMarkers4: Array<Marker> = cast this.flaskMarkers;
-        var var54: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.cy, b.cy)) == null ? null : (a, b) -> Reflect.compare(a.cy, b.cy));
-        flaskMarkers4.sort(var54);
+        var arrA: Array<Marker> = this.flaskMarkers;
+        var arrB: Array<Marker> = this.flaskMarkers;
+        var bottomRightX: Int = arrA[arrA.length - 1].cx + arrB[arrB.length - 1].width - 1;
+        this.flaskMarkers.sort((a: Marker, b: Marker) -> Reflect.compare(a.cy, b.cy));
         var topLeftY: Int = this.flaskMarkers[0].cy;
-        var flaskMarkers7: Array<Marker> = cast this.flaskMarkers;
-        var flaskMarkers5: Array<Marker> = cast this.flaskMarkers;
-        var bottomRightY: Int = flaskMarkers7[flaskMarkers7.length - 1].cy + flaskMarkers5[flaskMarkers5.length - 1].height - 1;
-        var var81: Float = (topLeftX + bottomRightX) / 2.0 * 24.0;
-        var var26: Room;
-        if (this._level == null) {
-            var26 = null;
-        } else {
-            var var28: LevelMap = (this._level == null ? null : this._level.map);
-            var26 = var28.getRoomAt(this.cx, this.cy);
-        }
-        var centerX: Float = var81 + var26.x * 24;
-        var var94: Float = (topLeftY + bottomRightY) / 2.0 * 24.0;
-        var var96: Room;
-        if (this._level == null) {
-            var96 = null;
-        } else {
-            var var98: LevelMap = (this._level == null ? null : this._level.map);
-            var96 = var98.getRoomAt(this.cx, this.cy);
-        }
-        var centerY: Float = var94 + var96.y * 24;
+        var arrC: Array<Marker> = this.flaskMarkers;
+        var arrD: Array<Marker> = this.flaskMarkers;
+        var bottomRightY: Int = arrC[arrC.length - 1].cy + arrD[arrD.length - 1].height - 1;
+        var centerX: Float = (topLeftX + bottomRightX) / 2.0 * 24.0 + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x * 24;
+        var centerY: Float = (topLeftY + bottomRightY) / 2.0 * 24.0 + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y * 24;
         var widPx: Int = (bottomRightX - topLeftX) * 24;
         var heiPx: Int = (bottomRightY - topLeftY) * 24;
         this.camBounds = new tool.Area(widPx, (heiPx : Float));

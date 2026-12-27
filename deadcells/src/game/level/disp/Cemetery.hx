@@ -307,7 +307,8 @@ class Cemetery extends BiomeDisp {
     public function addPillar(z: DecoZone): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("pillar") || (levelSlib.groups.get("pillar") : LibGroup).frames.length <= 0) {
+        var i: Int = 0;
+        if (i < 0 || !levelSlib.groups.exists("pillar") || (levelSlib.groups.get("pillar") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "pillar";
         }
         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("pillar") : LibGroup).frames.length);

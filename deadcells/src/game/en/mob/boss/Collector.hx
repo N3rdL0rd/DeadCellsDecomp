@@ -3093,44 +3093,37 @@ class Collector extends en.mob.Boss {
     }
 
     public function stopSpin(): Void {
-        var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(25165824);
+        this.cd._unsetK(25165824);
         super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
         this.diminishingReturns[2] = 0;
         this.diminishingReturnsTimers[2] = 0.0;
         if (this.phase == 4) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(528482304, this.cd.baseFps, false);
+            this.cd._setF(528482304, this.cd.baseFps, false);
         } else {
             if (this.numAtkBeforePause > 0) {
-                this.cd._setS(528482304, 1.5, false);
+                this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
             } else {
                 if (this.phase == 1) {
-                    this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                    this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 2) {
-                        this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 3) {
-                            this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         }
                     }
                 }
-                var cd8: tool.Cooldown;
-                cd8 = this.cd;
-                var cd9: tool.Cooldown;
-                cd9 = this.cd;
-                var get8: tool.Cooldown.CdInst;
-                get8 = this.cd.fastCheck.get(528482304);
+                var cd8: tool.Cooldown = this.cd;
+                var cd9: tool.Cooldown = this.cd;
+                var get8: tool.Cooldown.CdInst = this.cd.fastCheck.get(528482304);
                 var var214: Float = (get8 == null ? 0.0 : get8.frames);
                 cd8._setF(31457280, var214 / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
-                var currentSay2: Int;
-                currentSay2 = this.currentSay;
-                if (currentSay2 >= this.randomSay.length) {
+                if (this.currentSay >= this.randomSay.length) {
                     this.currentSay = 0;
                 }
                 this.numAtkBeforePause = (this.phase == 3 ? 2 : 3);
@@ -3275,8 +3268,7 @@ class Collector extends en.mob.Boss {
         super.setAffectS(63, 3.0);
         this.spr.get_anim().stopWithStateAnims();
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic {
+        viewport2.tw.create_(function(): Dynamic {
             return viewport2.zoom;
         }, function(var1: Dynamic): Void {
             viewport2.set_zoom(cast(var1, Float));
@@ -3287,24 +3279,22 @@ class Collector extends en.mob.Boss {
                 var52 = cast -1;
             }
             if (cast(var52, Float) >= 0.0) {
-                this.cd._setS(528482304, cast(var52, Float), false);
+                this.cd._setF(528482304, cast(var52, Float) * this.cd.baseFps, false);
             } else {
                 if (this.phase == 4) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
-                    cd3._setF(528482304, this.cd.baseFps, false);
+                    this.cd._setF(528482304, this.cd.baseFps, false);
                 } else {
                     if (this.numAtkBeforePause > 0) {
-                        this.cd._setS(528482304, 1.5, false);
+                        this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 1) {
-                            this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 2) {
-                                this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                                this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             } else {
                                 if (this.phase == 3) {
-                                    this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                    this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                                 }
                             }
                         }
@@ -3329,21 +3319,19 @@ class Collector extends en.mob.Boss {
             }
         } else {
             if (this.phase == 4) {
-                var cd10: tool.Cooldown;
-                cd10 = this.cd;
-                cd10._setF(528482304, this.cd.baseFps, false);
+                this.cd._setF(528482304, this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    this.cd._setS(528482304, 1.5, false);
+                    this.cd._setF(528482304, 1.5 * this.cd.baseFps, false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd._setS(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)), false);
+                        this.cd._setF(528482304, (this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd._setS(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)), false);
+                            this.cd._setF(528482304, (this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd._setS(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)), false);
+                                this.cd._setF(528482304, (this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0)) * this.cd.baseFps, false);
                             }
                         }
                     }
@@ -4123,21 +4111,7 @@ class Collector extends en.mob.Boss {
 
     public function spawnBomb(): Void {
         var x: Null<Int> = this.rseed.arrayPick((cast this.cxsBomb : Array<Dynamic>));
-        new en.mob.boss.collector.CollectorBomb(this, {
-            var var9: Room;
-            if (this._level == null) {
-                var9 = null;
-            } else {
-                var var11: LevelMap;
-                var11 = this._level == null ? null : this._level.map;
-                var9 = var11.getRoomAt(this.cx, this.cy);
-            }
-            var9.x + cast(x, Int);
-        }, {
-            var var22: LevelMap;
-            var22 = this._level == null ? null : this._level.map;
-            var22.getCeilY(cast(x, Int), this.cyBomb);
-        }).init();
+        new en.mob.boss.collector.CollectorBomb(this, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + cast(x, Int), (this._level == null ? null : this._level.map).getCeilY(cast(x, Int), this.cyBomb)).init();
     }
 
     public function mobsAreDead(): Bool {

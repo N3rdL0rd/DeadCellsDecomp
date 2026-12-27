@@ -654,12 +654,7 @@ class Bank extends BiomeDisp {
                     var th: Int;
                     if (0 >= 0 && levelSlib2.groups.exists("columnTileTop") && (levelSlib2.groups.get("columnTileTop") : LibGroup).frames.length > 0) {
                         t = this.level.slib.getTileRandom("column/columnTileTop", 0.0, 0.0, this.rng.random, null);
-                        var tHeight: Int;
-                        tHeight = t.height;
-                        var var47: Float;
-                        var47 = t.height;
-                        var47 /= 24.0;
-                        th = Std.int(var47);
+                        th = Std.int(t.height / 24.0);
                         if (hei >= th) {
                             this.groupBackWallProps2.add(cx * 24, cy * 24, t);
                             cy += th;
@@ -668,12 +663,7 @@ class Bank extends BiomeDisp {
                     }
                     while (remainingHei > 1) {
                         t = this.level.slib.getTileRandom("column/columnTile", 0.0, 0.0, this.rng.random, null);
-                        var tHeight2: Int;
-                        tHeight2 = t.height;
-                        var var50: Float;
-                        var50 = t.height;
-                        var50 /= 24.0;
-                        th = Std.int(var50);
+                        th = Std.int(t.height / 24.0);
                         if (th < remainingHei) {
                             this.groupBackWallProps2.add(cx * 24, cy * 24, t);
                             cy += th;
@@ -754,14 +744,12 @@ class Bank extends BiomeDisp {
         var canBePlaced: Bool = false;
         for (i in 0...size) {
             for (j in 0...size) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var var13: Int;
-                var13 = cx + i;
-                var df: Int = (var13 >= 0 && var13 < lmap2.wid && cy + j >= 0 && cy + j < lmap2.hei ? lmap2.decoGrid[var13 + (cy + j) * lmap2.wid] : 0);
-                var var21: Bool = (!canBePlaced ? this.canStampOnAlt(df) : canBePlaced);
-                canBePlaced = var21;
-                var21 = this.canStampOnAlt(df, var21);
+                var lmap2: LevelMap = this.lmap;
+                var xx: Int = cx + i;
+                var yy: Int = cy + j;
+                var df: Int = (xx >= 0 && xx < lmap2.wid && yy >= 0 && yy < lmap2.hei ? lmap2.decoGrid[xx + yy * lmap2.wid] : 0);
+                canBePlaced = (!canBePlaced ? this.canStampOnAlt(df) : canBePlaced);
+                var var21: Bool = this.canStampOnAlt(df, canBePlaced);
                 if (!var21) {
                     return false;
                 }
@@ -770,17 +758,11 @@ class Bank extends BiomeDisp {
         super.addTile(this.groupBackWalls, id, cx, cy, null, null, null, null, null, null, null, null, null, null);
         for (i in 0...size) {
             for (j in 0...size) {
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var wid2: Int;
-                wid2 = lmap3.wid;
-                var var53: Int;
-                var53 = cx + i + (cy + j) * lmap3.wid;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap3.decoGrid;
-                var varrmw0: Int;
-                varrmw0 = decoGrid2[var53];
-                decoGrid2[var53] = varrmw0 | 8388608;
+                var lmap3: LevelMap = this.lmap;
+                var idx: Int = cx + i + (cy + j) * lmap3.wid;
+                var decoGrid2: Array<Int> = lmap3.decoGrid;
+                var varrmw0: Int = decoGrid2[idx];
+                decoGrid2[idx] = varrmw0 | 8388608;
             }
         }
         return true;

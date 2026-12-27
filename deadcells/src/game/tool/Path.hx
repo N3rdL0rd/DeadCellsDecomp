@@ -23,23 +23,16 @@ class Path implements hxbit.Serializable {
     public function grow(): Void {
         var end: Int = this.data.length;
         var var4: Int = end * 2;
-        var var19: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
+        var ndata: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         if (var4 > 0) {
-            var19[var4 - 1] = cast null;
+            ndata[var4 - 1] = cast null;
         }
-        var ndata: Array<tool.CPoint> = var19;
-        var ndataLength: Int = ndata.length;
-        for (i in 0...ndataLength) {
-            var cPoint: tool.CPoint;
-            cPoint = new tool.CPoint(0, 0);
-            ndata[i] = cPoint;
+        for (i in 0...ndata.length) {
+            ndata[i] = new tool.CPoint(0, 0);
         }
-        var dataLength: Int = this.data.length;
-        var op: tool.CPoint;
-        var np: tool.CPoint;
-        for (i in 0...dataLength) {
-            op = this.data[i];
-            np = ndata[i];
+        for (i in 0...this.data.length) {
+            var op: tool.CPoint = this.data[i];
+            var np: tool.CPoint = ndata[i];
             np.cx = op.cx;
             np.cy = op.cy;
         }
@@ -47,10 +40,10 @@ class Path implements hxbit.Serializable {
         if (end < this.offset + this.length) {
             var endItems: Int = end - this.offset;
             for (i in 0...endItems) {
-                np = this.data[this.data.length - endItems + i];
-                op = this.data[this.offset + i];
-                np.cx = op.cx;
-                np.cy = op.cy;
+                var np2: tool.CPoint = this.data[this.data.length - endItems + i];
+                var op2: tool.CPoint = this.data[this.offset + i];
+                np2.cx = op2.cx;
+                np2.cy = op2.cy;
             }
             this.offset += this.data.length - end;
         }
@@ -180,13 +173,13 @@ class Path implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: Array<tool.CPoint>;
-                var var23: Int = __ctx.input.get(__ctx.inPos++);
+        var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
         this.length = var23;
-                var var34: Int = __ctx.input.get(__ctx.inPos++);
+        var var34: Int = __ctx.input.get(__ctx.inPos++);
         if (var34 == 128) {
             var34 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
@@ -200,15 +193,16 @@ class Path implements hxbit.Serializable {
             if (var42 > 0) {
                 var44[var42 - 1] = cast null;
             }
-            var9 = var44;
+            var var45: Array<tool.CPoint> = var44;
             for (var16 in 0...var42) {
                 var e0: tool.CPoint;
                 e0 = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-                var9[var16] = e0;
+                var45[var16] = e0;
             }
+            var9 = var45;
         }
         this.data = var9;
-                var var58: Int = __ctx.input.get(__ctx.inPos++);
+        var var58: Int = __ctx.input.get(__ctx.inPos++);
         if (var58 == 128) {
             var58 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;

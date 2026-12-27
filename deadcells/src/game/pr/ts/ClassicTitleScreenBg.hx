@@ -23,32 +23,33 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public var crowWrapper: h2d.Object<Dynamic>;
 
     public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib) {
-        var __dcNs: Null<Bool> = null;
         super(wrapper, titleLib);
-        var hSprite: HSprite = new HSprite(titleLib, "titleScreen");
+        var smooth1: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(titleLib, "titleScreen", 0, null);
         if (wrapper != null) {
             wrapper.addChild(hSprite);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot: SpritePivot = hSprite.pivot;
+        pivot.centerFactorX = 0.0;
+        pivot.centerFactorY = 0.0;
+        pivot.usingFactor = true;
+        pivot.isUndefined = false;
+        if (smooth1 != null) {
+            hSprite.smooth = smooth1;
+        }
+        this.bg = hSprite;
+        var smooth2: Null<Bool> = null;
+        var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand", 0, null);
+        if (wrapper != null) {
+            wrapper.addChild(hSprite2);
+        }
+        var pivot2: SpritePivot = hSprite2.pivot;
         pivot2.centerFactorX = 0.0;
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite.smooth = __dcNs;
-        }
-        this.bg = hSprite;
-        var hSprite2: HSprite = new HSprite(titleLib, "titleFrontLand");
-        if (wrapper != null) {
-            wrapper.addChild(hSprite2);
-        }
-        var pivot3: SpritePivot = hSprite2.pivot;
-        pivot3.centerFactorX = 0.0;
-        pivot3.centerFactorY = 0.0;
-        pivot3.usingFactor = true;
-        pivot3.isUndefined = false;
-        if (__dcNs != null) {
-            hSprite2.smooth = __dcNs;
+        if (smooth2 != null) {
+            hSprite2.smooth = smooth2;
         }
         this.front = hSprite2;
         var frontPivot: SpritePivot = this.front.pivot;
@@ -56,8 +57,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         frontPivot.centerFactorY = 1.0;
         frontPivot.usingFactor = true;
         frontPivot.isUndefined = false;
-        var cd2: Cooldown = this.cd;
-        cd2._setCd(264241152, (1.0 + Math.random() * 2.0) * this.cd.baseFps, false, null);
+        var cdA: Cooldown = this.cd;
+        var cdB: Cooldown = this.cd;
+        cdA._setCd(264241152, (1.0 + Math.random() * 2.0) * cdB.baseFps, false, null);
         this.initTitleScreen();
         super.onResize();
     }
@@ -1059,11 +1061,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot: SpritePivot = bg2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX + realX2);
                 var15.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot2: SpritePivot = bg2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -1072,11 +1076,13 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot3: SpritePivot = bg2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX);
                 var15.y = -Std.int(bg2.pivot.coordY);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot4: SpritePivot = bg2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -1092,14 +1098,15 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleY = 4.0 + Math.random() * 2.0;
         p.scaleMul = 0.97 + Math.random() * 0.040000000000000036;
         p.rotation = 3.14 - 0.35 * (0.8 + Math.random() * 0.3999999999999999);
-        var var158: Float = 16777215 >>> 16;
-        var var165: Float = var158 + ((15118660 >>> 16) - var158) * 1.0;
+        var ratio: Float = 1.0;
+        var var158: Float = (16777215 >>> 16 : UInt);
+        var var165: Float = var158 + (((15118660 >>> 16 : UInt)) - var158) * ratio;
         p.r = Std.int((var165 > 0.0 ? var165 + 0.5 : (var165 < 0.0 ? var165 - 0.5 : 0.0))) / 255.0;
-        var var180: Float = 16777215 >>> 8 & 255;
-        var var188: Float = var180 + ((15118660 >>> 8 & 255) - var180) * 1.0;
+        var var180: Float = ((16777215 >>> 8 & 255) : UInt);
+        var var188: Float = var180 + (((15118660 >>> 8 & 255 : UInt)) - var180) * ratio;
         p.g = Std.int((var188 > 0.0 ? var188 + 0.5 : (var188 < 0.0 ? var188 - 0.5 : 0.0))) / 255.0;
-        var var200: Float = 16777215 & 255;
-        var var206: Float = var200 + ((15118660 & 255) - var200) * 1.0;
+        var var200: Float = ((16777215 & 255) : UInt);
+        var var206: Float = var200 + (((15118660 & 255 : UInt)) - var200) * ratio;
         p.b = Std.int((var206 > 0.0 ? var206 + 0.5 : (var206 < 0.0 ? var206 - 0.5 : 0.0))) / 255.0;
         p.set_lifeS(0.6 + Math.random() * 0.4);
     }

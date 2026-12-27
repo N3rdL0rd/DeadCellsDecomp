@@ -1198,37 +1198,9 @@ if (var109 <= 0.0) {
 
     public function playBlockSound(): Void {
         if (this.blockSound != null) {
-            var lAudio2: LevelAudio = this._level.lAudio;
-            var blockSound2: hxd.res.Sound = this.blockSound;
-            var var6: Float;
-            if (this.spr != null) {
-                var6 = this.spr.x;
-            } else {
-                var6 = (this.cx + this.xr) * 24.0;
-            }
-            var var24: Float;
-            if (this.spr != null) {
-                var24 = this.spr.y;
-            } else {
-                var24 = (this.cy + this.yr) * 24.0;
-            }
-            lAudio2.playEventAt(blockSound2, var6, var24, null, null, null);
+            this._level.lAudio.playEventAt(this.blockSound, this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
         } else {
-            var lAudio3: LevelAudio = this._level.lAudio;
-            var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
-            var var35: Float;
-            if (this.spr != null) {
-                var35 = this.spr.x;
-            } else {
-                var35 = (this.cx + this.xr) * 24.0;
-            }
-            var var43: Float;
-            if (this.spr != null) {
-                var43 = this.spr.y;
-            } else {
-                var43 = (this.cy + this.yr) * 24.0;
-            }
-            lAudio3.playEventAt(loadCache2, var35, var43, null, null, null);
+            this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
         }
     }
 

@@ -289,26 +289,27 @@ class Eye extends en.Mob {
         } else {
             orig = this.giant.leftEyePoint;
         }
-        var nerve3: HSprite = this.nerve;
-        nerve3.posChanged = true;
-        nerve3.x = orig.x;
-        nerve3.posChanged = true;
-        nerve3.y = orig.y;
+        var nerve: HSprite = this.nerve;
+        nerve.posChanged = true;
+        nerve.x = orig.x;
+        nerve.posChanged = true;
+        nerve.y = orig.y;
         var a: Float = Math.atan2(this.spr.y - orig.y, this.spr.x - orig.x);
-        var nerve4: HSprite = this.nerve;
-        nerve4.posChanged = true;
-        nerve4.rotation = a - Math.PI * 0.5;
+        nerve = this.nerve;
+        nerve.posChanged = true;
+        nerve.rotation = a - Math.PI * 0.5;
+        var orig2: h2d.col.Point;
         if (this.right) {
-            orig = this.giant.rightEyePoint;
+            orig2 = this.giant.rightEyePoint;
         } else {
-            orig = this.giant.leftEyePoint;
+            orig2 = this.giant.leftEyePoint;
         }
-        var origX: Float = orig.x;
-        var origY: Float = orig.y;
+        var origX: Float = orig2.x;
+        var origY: Float = orig2.y;
         var var93: Float = (this.cx + this.xr) * 24.0;
         var var101: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var d: Float = Math.sqrt((var93 - origX) * (var93 - origX) + (var101 - origY) * (var101 - origY));
-        var nerve5: HSprite = this.nerve;
+        nerve = this.nerve;
         var nerve2: HSprite = this.nerve;
         var var35: h2d.col.IPoint;
         if (!nerve2.destroyed && nerve2.lib != null && nerve2.groupName != null && nerve2.frameData != null) {
@@ -320,11 +321,13 @@ class Eye extends en.Mob {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var35 = new h2d.col.IPoint();
-            if (!nerve2.pivot.isUndefined && !nerve2.pivot.usingFactor) {
+            var piv: libs.heaps.slib.SpritePivot = nerve2.pivot;
+            if (!piv.isUndefined && !piv.usingFactor) {
                 var35.x = -Std.int(nerve2.pivot.coordX + realX2);
                 var35.y = -Std.int(nerve2.pivot.coordY + realY2);
             } else {
-                if (!nerve2.pivot.isUndefined && nerve2.pivot.usingFactor) {
+                var piv2: libs.heaps.slib.SpritePivot = nerve2.pivot;
+                if (!piv2.isUndefined && piv2.usingFactor) {
                     var35.x = -Std.int(realWid2 * nerve2.pivot.centerFactorX + realX2);
                     var35.y = -Std.int(realHei2 * nerve2.pivot.centerFactorY + realY2);
                 }
@@ -333,11 +336,13 @@ class Eye extends en.Mob {
             var rawTileWidth: Float = nerve2.rawTile.width;
             var rawTileHeight: Float = nerve2.rawTile.height;
             var35 = new h2d.col.IPoint();
-            if (!nerve2.pivot.isUndefined && !nerve2.pivot.usingFactor) {
+            var piv3: libs.heaps.slib.SpritePivot = nerve2.pivot;
+            if (!piv3.isUndefined && !piv3.usingFactor) {
                 var35.x = -Std.int(nerve2.pivot.coordX);
                 var35.y = -Std.int(nerve2.pivot.coordY);
             } else {
-                if (!nerve2.pivot.isUndefined && nerve2.pivot.usingFactor) {
+                var piv4: libs.heaps.slib.SpritePivot = nerve2.pivot;
+                if (!piv4.isUndefined && piv4.usingFactor) {
                     var35.x = -Std.int(rawTileWidth * nerve2.pivot.centerFactorX);
                     var35.y = -Std.int(rawTileHeight * nerve2.pivot.centerFactorY);
                 }
@@ -345,11 +350,11 @@ class Eye extends en.Mob {
         }
         nerve2.rawTile.dx = var35.x;
         nerve2.rawTile.dy = var35.y;
-        nerve5.posChanged = true;
-        nerve5.scaleY = d / nerve2.rawTile.height;
-        var nerve6: HSprite = this.nerve;
-        nerve6.posChanged = true;
-        nerve6.scaleX = this.spr.scaleX;
+        nerve.posChanged = true;
+        nerve.scaleY = d / nerve2.rawTile.height;
+        nerve = this.nerve;
+        nerve.posChanged = true;
+        nerve.scaleX = this.spr.scaleX;
         if (this.poppedOut && !this.poppingIn && !this.cd._hasSetF(-1629487104, 0.03 * this.cd.baseFps, false)) {
             this.giant.fxEyeSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12847369);
         }

@@ -323,54 +323,11 @@ class Hurler extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         if (!super.inDetectArea(e)) {
-            var var5: Room;
-            if (this.hurl.getTouchingAreaFor(e) != null) {
-                if (e._level == null) {
-                    var5 = null;
-                } else {
-                    var var7: LevelMap = (e._level == null ? null : e._level.map);
-                    var5 = var7.getRoomAt(e.cx, e.cy);
-                }
-            } else {
-                return false;
-            }
-            var var14: Room;
-            if (var5 != null) {
-                if (e._level == null) {
-                    var14 = null;
-                } else {
-                    var var16: LevelMap = (e._level == null ? null : e._level.map);
-                    var14 = var16.getRoomAt(e.cx, e.cy);
-                }
-            } else {
-                return false;
-            }
-            var var10: Room;
-            if (this._level == null) {
-                var10 = null;
-            } else {
-                var var22: LevelMap = (this._level == null ? null : this._level.map);
-                var10 = var22.getRoomAt(this.cx, this.cy);
-            }
-            var var27: Room;
-            if (var14 != var10) {
-                if (e._level == null) {
-                    var27 = null;
-                } else {
-                    var var29: LevelMap = (e._level == null ? null : e._level.map);
-                    var27 = var29.getRoomAt(e.cx, e.cy);
-                }
-            } else {
-                return true;
-            }
-            var var34: Room;
-            if (this._level == null) {
-                var34 = null;
-            } else {
-                var var36: LevelMap = (this._level == null ? null : this._level.map);
-                var34 = var36.getRoomAt(this.cx, this.cy);
-            }
-            return var27.isConnected(var34);
+            return this.hurl.getTouchingAreaFor(e) != null
+                && (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) != null
+                && ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) != (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))
+                    ? (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)).isConnected(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))
+                    : true);
         }
         return true;
     }

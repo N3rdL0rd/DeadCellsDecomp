@@ -1388,18 +1388,16 @@ class DookuCastle extends BiomeDisp {
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
         bounds.xMin = roomX;
         bounds.yMin = roomY;
-        bounds.xMax = roomX + roomWidth;
-        bounds.yMax = roomY + roomHeight;
+        bounds.xMax = (roomX : Float) + roomWidth;
+        bounds.yMax = (roomY : Float) + roomHeight;
         var roomBounds: h2d.col.Bounds = bounds;
         var bg: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/dookuCastle/wallWindowScroller.png", hxd.res.Image) : hxd.res.Image).toTile(), BG_SPEED_X, BG_SPEED_Y, true, null, null);
-        bg.adjustColor(cast { saturation: BG_SATURATION, lightness: BG_LIGHTNESS, contrast: BG_CONTRAST, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA } });
+        bg.adjustColor({ saturation: BG_SATURATION, lightness: BG_LIGHTNESS, contrast: BG_CONTRAST, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA } });
         var curStatueX: Int = xmin;
-        var speedX: Float;
-        var speedY: Float;
         while (curStatueX < xmax) {
             var lerpVal: Float = 0.25;
-            speedX = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
-            speedY = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
+            var speedX: Float = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
+            var speedY: Float = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
             var statueParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = this.addCustomParallaxElement("statue", curStatueX * 24, ymax * 24, speedX, speedY);
             var spritePivot: SpritePivot = statueParallax.sprite.pivot;
             spritePivot.centerFactorX = 0.5;
@@ -1419,17 +1417,12 @@ class DookuCastle extends BiomeDisp {
             var columnName: String;
             columnName = (i == 1 ? "columnFullMid" : "columnFull");
             while (curColumnX < xmax) {
-                var var122: Float;
-                var122 = i / columnLayerCount;
-                speedX = BG_SPEED_X + (1.0 - BG_SPEED_X) * var122;
-                speedY = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * var122;
-                var columnParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; };
-                columnParallax = this.addCustomParallaxElement(columnName, Std.int(curColumnX * 24.0), ymin * 24, speedX, speedY);
-                var columnParallaxSprite: HSprite;
-                columnParallaxSprite = columnParallax.sprite;
-                var var153: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
-                var153 = cast { saturation: BG_SATURATION + (0.0 - BG_SATURATION) * var122, lightness: BG_LIGHTNESS + (0.0 - BG_LIGHTNESS) * var122, contrast: BG_CONTRAST + (0.0 - BG_CONTRAST) * var122, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA + (0.0 - BG_COLOR_ALPHA) * var122 } };
-                columnParallaxSprite.adjustColor(var153);
+                var lerpVal: Float = i / columnLayerCount;
+                var speedX: Float = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
+                var speedY: Float = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * lerpVal;
+                var columnParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } = this.addCustomParallaxElement(columnName, Std.int(curColumnX * 24.0), ymin * 24, speedX, speedY);
+                var columnParallaxSprite: HSprite = columnParallax.sprite;
+                columnParallaxSprite.adjustColor({ saturation: BG_SATURATION + (0.0 - BG_SATURATION) * lerpVal, lightness: BG_LIGHTNESS + (0.0 - BG_LIGHTNESS) * lerpVal, contrast: BG_CONTRAST + (0.0 - BG_CONTRAST) * lerpVal, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA + (0.0 - BG_COLOR_ALPHA) * lerpVal } });
                 curColumnX += 9.0;
             }
             curColumnX = xmin - 4;

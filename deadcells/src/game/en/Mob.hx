@@ -609,38 +609,27 @@ class Mob extends Entity {
     }
 
     public override function initLife(v: Float, max: Null<Int>): Void {
-        var var15: User;
         var mul: Float;
-        var var29: User;
-        var var20: Null<Int>;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         if (this._infos.genTags & 1 << 2 != 0) {
-            if (this._level == null) {
-                var15 = null;
-            } else {
-                var15 = this._level.game.user;
-            }
-            mul = 1.0 + var15.br_getBossExtraLife();
+            mul = 1.0 + (this._level == null ? null : this._level.game.user).br_getBossExtraLife();
         } else {
             if (this.elite) {
-                if (this._level == null) {
-                    var29 = null;
-                } else {
-                    var29 = this._level.game.user;
-                }
-                mul = 1.0 + var29.br_getEliteExtraLife();
+                mul = 1.0 + (this._level == null ? null : this._level.game.user).br_getEliteExtraLife();
             } else {
                 mul = 1.0;
             }
         }
+        var v2: Float = v * mul;
+        var var20: Null<Int>;
         if (max == null) {
             var20 = null;
         } else {
             var20 = Std.int(cast(max, Int) * mul);
         }
-        super.initLife(v * mul, var20);
+        super.initLife(v2, var20);
     }
 
     public override function init(): Void {

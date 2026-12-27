@@ -70,14 +70,15 @@ class Billboard extends en.inter.Exit {
             gadd.x = px;
             gadd.y = (this.cy + this.yr) * 24.0;
             var destColor3: Int = cast(this.destColor, Int);
-            var var117: Float = 16777215 >>> 16;
-            var var42: Float = var117 + ((destColor3 >>> 16) - var117) * 1.0;
+            var ratio: Float = 1.0;
+            var var117: Float = (16777215 >>> 16 : UInt);
+            var var42: Float = var117 + ((destColor3 >>> 16 : UInt) - var117) * ratio;
             gadd.r = Std.int((var42 > 0.0 ? var42 + 0.5 : (var42 < 0.0 ? var42 - 0.5 : 0.0))) / 255.0;
-            var var135: Float = 16777215 >>> 8 & 255;
-            var var142: Float = var135 + ((destColor3 >>> 8 & 255) - var135) * 1.0;
+            var var135: Float = ((16777215 >>> 8 & 255) : UInt);
+            var var142: Float = var135 + ((destColor3 >>> 8 & 255 : UInt) - var135) * ratio;
             gadd.g = Std.int((var142 > 0.0 ? var142 + 0.5 : (var142 < 0.0 ? var142 - 0.5 : 0.0))) / 255.0;
-            var var154: Float = 16777215 & 255;
-            var var159: Float = var154 + ((destColor3 & 255) - var154) * 1.0;
+            var var154: Float = ((16777215 & 255) : UInt);
+            var var159: Float = var154 + ((destColor3 & 255 : UInt) - var154) * ratio;
             gadd.b = Std.int((var159 > 0.0 ? var159 + 0.5 : (var159 < 0.0 ? var159 - 0.5 : 0.0))) / 255.0;
             gadd.a = 1.0;
         }

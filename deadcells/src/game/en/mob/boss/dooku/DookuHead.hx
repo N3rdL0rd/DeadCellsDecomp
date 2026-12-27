@@ -171,11 +171,9 @@ class DookuHead extends Entity {
     public function changeSpr(openMouthSpr: String, newSpr: String): Void {
         var lastSpr: String = this.spr.groupName;
         if (this.get_shouldOpen()) {
-            var spr2: HSprite = this.spr;
-                        spr2.set(null, openMouthSpr, 0);
+            this.spr.set(null, openMouthSpr);
         } else {
-            var spr3: HSprite = this.spr;
-                        spr3.set(null, newSpr, 0);
+            this.spr.set(null, newSpr);
         }
         if (lastSpr != this.spr.groupName) {
             this.onChangeSpr();
@@ -240,7 +238,7 @@ class DookuHead extends Entity {
             this.targetAngle = cast(forcedTargetAngle, Float);
         }
         var spr2: HSprite = this.spr;
-                spr2.set(null, newSpr, 0);
+        spr2.set(null, newSpr);
         this.holdCond = cond;
         this.lock();
     }

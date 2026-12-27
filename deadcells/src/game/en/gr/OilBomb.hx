@@ -29,15 +29,10 @@ class OilBomb extends en.gr.GrenadeSkill {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var fx2: Fx = this._level.fx;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var var29: Float = var4 + this.radius * this.dir;
-        var var32: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        fx2.sparkBomb(var29, var32 - this.hei, 16745984);
+        this._level.fx.sparkBomb((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.radius * this.dir, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.hei, 16745984);
         if (this.prevDir != this.dir) {
             this.prevDir = this.dir;
-            var cd2: tool.Cooldown = this.cd;
-            cd2._setF(364904448, 0.05 * this.cd.baseFps, false);
+            this.cd._setF(364904448, 0.05 * this.cd.baseFps, false);
         }
         if (!this.cd.fastCheck.exists(364904448)) {
             this._level.fx.tailLine(this, 11380222, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);

@@ -1207,11 +1207,11 @@ class Teleport extends en.Interactive {
         if (this.opened) {
             return;
         }
-        var var4: Room;
+        var var4:Room;
         if (this._level == null) {
             var4 = null;
         } else {
-            var var6: LevelMap;
+            var var6:LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
@@ -1219,19 +1219,18 @@ class Teleport extends en.Interactive {
             }
             var4 = var6.getRoomAt(this.cx, this.cy);
         }
-        var rGroup2: Int = var4.rGroup;
-        var verticalOffset: Int;
-        var var41: LevelMap;
-        switch (rGroup2) {
+        var verticalOffset:Int;
+        switch (var4.rGroup) {
             case 47, 73:
+                verticalOffset = 4;
             case 95:
-                var hero: en.Hero = this._level.game.hero;
+                var hero:en.Hero = this._level.game.hero;
                 if (hero != null) {
-                    var var16: Room;
+                    var var16:Room;
                     if (hero._level == null) {
                         var16 = null;
                     } else {
-                        var var18: LevelMap;
+                        var var18:LevelMap;
                         if (hero._level == null) {
                             var18 = null;
                         } else {
@@ -1240,11 +1239,11 @@ class Teleport extends en.Interactive {
                         var16 = var18.getRoomAt(hero.cx, hero.cy);
                     }
                     if (var16 != null) {
-                        var var22: Room;
+                        var var22:Room;
                         if (hero._level == null) {
                             var22 = null;
                         } else {
-                            var var24: LevelMap;
+                            var var24:LevelMap;
                             if (hero._level == null) {
                                 var24 = null;
                             } else {
@@ -1253,11 +1252,11 @@ class Teleport extends en.Interactive {
                             var22 = var24.getRoomAt(hero.cx, hero.cy);
                         }
                         if (var22.rGroup != 87) {
-                            var var31: Room;
+                            var var31:Room;
                             if (hero._level == null) {
                                 var31 = null;
                             } else {
-                                var var33: LevelMap;
+                                var var33:LevelMap;
                                 if (hero._level == null) {
                                     var33 = null;
                                 } else {
@@ -1272,22 +1271,12 @@ class Teleport extends en.Interactive {
                     }
                 }
                 verticalOffset = 20;
-                if (this.isHeroShouldRevealTeleporter(verticalOffset)) {
-                    this.open();
-                    if (this._level == null) {
-                        var41 = null;
-                    } else {
-                        var41 = this._level.map;
-                    }
-                    var41.revealRoomAt(this.cx, this.cy);
-                }
-                return;
             default:
                 return;
         }
-        verticalOffset = 4;
         if (this.isHeroShouldRevealTeleporter(verticalOffset)) {
             this.open();
+            var var41:LevelMap;
             if (this._level == null) {
                 var41 = null;
             } else {

@@ -285,78 +285,78 @@ class GroundSaw extends en.Active {
     }
 
     public override function postUpdate(): Void {
-        super.postUpdate();
-        var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        spr2.x = this.left * 24;
-        var spr4: HSprite = this.spr;
-        var var42: Int = (this.right - this.left + 1) * 24;
-        var spr3: HSprite = this.spr;
-        var var17: h2d.col.IPoint;
-        if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-            var frameData2: FrameData = spr3.frameData;
-            spr3.rawTile.setPosition(frameData2.x, frameData2.y);
-            spr3.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
-                var17.x = -Std.int(spr3.pivot.coordX + realX2);
-                var17.y = -Std.int(spr3.pivot.coordY + realY2);
-            } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                    var17.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
-                    var17.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
-                }
-            }
-        } else {
-            var rawTileWidth: Float = spr3.rawTile.width;
-            var rawTileHeight: Float = spr3.rawTile.height;
-            var17 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
-                var17.x = -Std.int(spr3.pivot.coordX);
-                var17.y = -Std.int(spr3.pivot.coordY);
-            } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                    var17.x = -Std.int(rawTileWidth * spr3.pivot.centerFactorX);
-                    var17.y = -Std.int(rawTileHeight * spr3.pivot.centerFactorY);
-                }
-            }
-        }
-        spr3.rawTile.dx = var17.x;
-        spr3.rawTile.dy = var17.y;
-        spr4.posChanged = true;
-        spr4.scaleX = var42 / spr3.rawTile.width;
-        var i: Int = 0;
-        for (s in this.saws) {
-            var sp: HSprite;
-            sp = this.sawSprites[i];
-            if (this.affects[37].length > 0) {
-                sp.posChanged = true;
-                sp.x = s.x;
-                sp.posChanged = true;
-                sp.y = this.spr.y - 4.0;
-            } else {
-                var sX: Float;
-                sX = s.x;
-                var var150: Float;
-                var150 = this.spr.y - 4.0 + 2.0 * Math.cos(i + pr.Game.ME.ftime * 0.2);
-                sp.posChanged = true;
-                sp.x = sX;
-                sp.posChanged = true;
-                sp.y = var150;
-                var var157: Float;
-                var157 = sp.rotation + s.dr * super.get_tmod();
-                sp.posChanged = true;
-                sp.rotation = var157;
-            }
-            sp.set_visible(this.spr.visible);
-            sp.alpha = this.spr.alpha;
-            i++;
-        }
-    }
+		super.postUpdate();
+		var spr2: HSprite = this.spr;
+		spr2.posChanged = true;
+		spr2.x = this.left * 24;
+		var spr4: HSprite = this.spr;
+		var var42: Int = (this.right - this.left + 1) * 24;
+		var spr3: HSprite = this.spr;
+		var var17: h2d.col.IPoint;
+		if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
+			var frameData2: FrameData = spr3.frameData;
+			spr3.rawTile.setPosition(frameData2.x, frameData2.y);
+			spr3.rawTile.setSize(frameData2.wid, frameData2.hei);
+			var realX2: Float = frameData2.realX;
+			var realY2: Float = frameData2.realY;
+			var realWid2: Float = frameData2.realWid;
+			var realHei2: Float = frameData2.realHei;
+			var17 = new h2d.col.IPoint();
+			var pivot1: libs.heaps.slib.SpritePivot = spr3.pivot;
+			if (!pivot1.isUndefined && !pivot1.usingFactor) {
+				var17.x = -Std.int(spr3.pivot.coordX + realX2);
+				var17.y = -Std.int(spr3.pivot.coordY + realY2);
+			} else {
+				var pivot2: libs.heaps.slib.SpritePivot = spr3.pivot;
+				if (!pivot2.isUndefined && pivot2.usingFactor) {
+					var17.x = -Std.int(realWid2 * spr3.pivot.centerFactorX + realX2);
+					var17.y = -Std.int(realHei2 * spr3.pivot.centerFactorY + realY2);
+				}
+			}
+		} else {
+			var rawTileWidth: Float = spr3.rawTile.width;
+			var rawTileHeight: Float = spr3.rawTile.height;
+			var17 = new h2d.col.IPoint();
+			var pivot3: libs.heaps.slib.SpritePivot = spr3.pivot;
+			if (!pivot3.isUndefined && !pivot3.usingFactor) {
+				var17.x = -Std.int(spr3.pivot.coordX);
+				var17.y = -Std.int(spr3.pivot.coordY);
+			} else {
+				var pivot4: libs.heaps.slib.SpritePivot = spr3.pivot;
+				if (!pivot4.isUndefined && pivot4.usingFactor) {
+					var17.x = -Std.int(rawTileWidth * spr3.pivot.centerFactorX);
+					var17.y = -Std.int(rawTileHeight * spr3.pivot.centerFactorY);
+				}
+			}
+		}
+		spr3.rawTile.dx = var17.x;
+		spr3.rawTile.dy = var17.y;
+		spr4.posChanged = true;
+		spr4.scaleX = var42 / spr3.rawTile.width;
+		var i: Int = 0;
+		for (s in this.saws) {
+			var sp: HSprite = this.sawSprites[i];
+			if (this.affects[37].length > 0) {
+				sp.posChanged = true;
+				sp.x = s.x;
+				sp.posChanged = true;
+				sp.y = this.spr.y - 4.0;
+			} else {
+				var sX: Float = s.x;
+				var var150: Float = this.spr.y - 4.0 + 2.0 * Math.cos(i + pr.Game.ME.ftime * 0.2);
+				sp.posChanged = true;
+				sp.x = sX;
+				sp.posChanged = true;
+				sp.y = var150;
+				var var157: Float = sp.rotation + s.dr * super.get_tmod();
+				sp.posChanged = true;
+				sp.rotation = var157;
+			}
+			sp.set_visible(this.spr.visible);
+			sp.alpha = this.spr.alpha;
+			i++;
+		}
+	}
 
     public function checkFallHit(e: en.Mob, floors: Float): Bool {
         if (!this.activeCells.exists(Const.coordId(e.cx - this.cx, e.cy - this.cy))) {

@@ -2914,7 +2914,6 @@ class AggressiveZombie extends en.Mob {
         if (this.cd.fastCheck.exists(-2021654528) && !this.cd._hasSetS(-2019557376, 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
-        var var11: Float;
         var var118: Bool;
         if (this.cd.fastCheck.exists(1226833920)) {
             var cd3: tool.Cooldown = this.cd;
@@ -2923,28 +2922,7 @@ class AggressiveZombie extends en.Mob {
             if (cd3.fastCheck.exists(2111832064)) {
                 var101 = true;
             } else {
-                var11 = Math.ffloor(var7 * 1000.0);
-                var11 /= 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(2111832064);
-                if (get3 == null || !(var11 < get3.frames) || !false) {
-                    if (var11 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var11;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(2111832064, var11);
-                            cd3.fastCheck.set(2111832064, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                cd3._setF(2111832064, var7, false);
                 var101 = false;
             }
             var118 = !var101;
@@ -2966,47 +2944,20 @@ class AggressiveZombie extends en.Mob {
                 var var47: LevelMap = (hero2._level == null ? null : hero2._level.map);
                 if (var47 != null) {
                     var var161: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                    var cx2: Int;
-                    cx2 = hero2.cx;
                     var var165: Int;
                     var165 = hero2.cy + 1;
-                    var var192: LevelMap;
-                    var var194: Int;
-                    var var195: Int;
-                    if (var161.hasColl(cx2, var165)) {
-                        var yr2: Float;
-                        yr2 = hero2.yr;
-                        var var50: LevelMap = (hero2._level == null ? null : hero2._level.map);
-                        var11 = var50.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
-                        if (yr2 >= var11 && hero2.dy == 0.0) {
-                            var210 = true;
+                    if (var161.hasColl(hero2.cx, var165) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        var210 = true;
+                    } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
+                        var var192: LevelMap;
+                        if (hero2._level == null) {
+                            var192 = null;
                         } else {
-                            if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                                if (hero2._level == null) {
-                                    var192 = null;
-                                } else {
-                                    var192 = hero2._level.map;
-                                }
-                                var194 = hero2.cx;
-                                var195 = hero2.cy;
-                                var210 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
-                            } else {
-                                var210 = false;
-                            }
+                            var192 = hero2._level.map;
                         }
+                        var210 = hero2.cx >= 0 && hero2.cx < var192.wid && hero2.cy >= 0 && hero2.cy < var192.hei && var192.collisions[hero2.cx + hero2.cy * var192.wid] & 512 != 0;
                     } else {
-                        if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
-                            if (hero2._level == null) {
-                                var192 = null;
-                            } else {
-                                var192 = hero2._level.map;
-                            }
-                            var194 = hero2.cx;
-                            var195 = hero2.cy;
-                            var210 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
-                        } else {
-                            var210 = false;
-                        }
+                        var210 = false;
                     }
                 } else {
                     var210 = false;

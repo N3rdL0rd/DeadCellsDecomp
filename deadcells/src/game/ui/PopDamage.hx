@@ -27,64 +27,53 @@ class PopDamage extends Process {
         this.startIGX = this.tracked.get_headX();
         this.startIGY = this.tracked.get_headY();
         this.flow = new h2d.Flow(this.root);
-        var var11: Int = Type.enumIndex(ad.dmgType);
-        var var1110: Int;
-        switch (var11) {
-            case 0, 1, 4:
-                var col: Int = (Std.is(e, en.Hero) ? 16711680 : 13490656);
-                var1110 = col;
-            case 2:
-                var1110 = 9118538;
-            case 3:
-                var1110 = 2929779;
-            case 5:
-                var1110 = 16739108;
-            case 6, 7:
-                var1110 = 11962345;
-            case 8:
-                var1110 = 6317211;
-            case 9:
-                var1110 = 16767232;
-            case 10:
-                var1110 = 4431062;
-            case 11:
-                var1110 = 14373706;
+        var col:Int = Type.enumIndex(ad.dmgType);
+        switch (col) {
+            case 2: col = 9118538;
+            case 3: col = 2929779;
+            case 0, 1, 4: col = Std.is(e, en.Hero) ? 16711680 : 13490656;
+            case 5: col = 16739108;
+            case 6, 7: col = 11962345;
+            case 8: col = 6317211;
+            case 9: col = 16767232;
+            case 10: col = 4431062;
+            case 11: col = 14373706;
             default:
-                var1110 = var11;
         }
-        var var1111: Int = (ad.hitResult == HitResult.Critical ? 16760576 : var1110);
-        this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, 1.0, null, customFont);
+        if (ad.hitResult == HitResult.Critical) {
+            col = 16760576;
+        }
+        this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, null, null, customFont);
         this.text.set_textAlign(h2d.Align.Center);
-        this.text.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
-        this.text.set_textColor(var1111);
+        this.text.set_text(Std.string(ad.finalDmg) + ((1.0 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? "+" : ""));
+        this.text.set_textColor(col);
         this.text.canHaveBackground = false;
-        var flow2: h2d.Flow = this.flow;
+        var flow2:h2d.Flow = this.flow;
         flow2.posChanged = true;
         flow2.x = 0.0;
-        var d: Int = Std.int(this.get_pixelScale() * 9.0);
-        var flow3: h2d.Flow = this.flow;
+        var d:Int = Std.int(this.get_pixelScale() * 9.0);
+        var flow3:h2d.Flow = this.flow;
         flow3.posChanged = true;
-        var var36: Float = switch (dmgIdx) {
+        flow3.y = switch (dmgIdx) {
             case 0: 0.0;
             case 1: d;
             case 2: -d;
             case 3: 2 * d;
             case 4: -2 * d;
             default: 0.0;
-        }
-        flow3.y = var36;
+        };
         this.doMovement(e, ad);
-        var tMul: Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.fastCheck.exists(356515840) ? 0.6 : 1.0));
-        var _tween: Tween;
+        var tMul:Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.fastCheck.exists(356515840) ? 0.6 : 1.0));
+        var _tween:Tween;
         if (Std.is(e, en.Hero)) {
-            var tw2: Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.flow.alpha; }, function(_setV: Dynamic): Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 600.0);
-            _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 600 : 1000));
+            var tw2:Tweenie = this.tw;
+            _tween = Tweenie.inlineL357(tw2, function():Dynamic { return this.flow.alpha; }, function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 600.0);
+            _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 1000 : 600));
             _tween.end(this.destroy);
         } else {
-            var tw3: Tweenie = this.tw;
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.flow.alpha; }, function(_setV: Dynamic): Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 450.0);
-            _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 350 : 700));
+            var tw3:Tweenie = this.tw;
+            _tween = Tweenie.inlineL357(tw3, function():Dynamic { return this.flow.alpha; }, function(_setV:Dynamic):Void { this.flow.alpha = cast(_setV, Float); }, cast 1, 0.0, tMul * 450.0);
+            _tween.delayMs(tMul * ((1.33 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? 700 : 350));
             _tween.end(this.destroy);
         }
         if (e._level.isBlur) {

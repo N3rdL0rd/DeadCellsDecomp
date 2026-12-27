@@ -4225,11 +4225,6 @@ class CustomGame extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var wid2: Int = boxScroller2.wid;
         var var88: Float = boxScroller2.padH * boxScroller2.get_pixelScale();
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
@@ -4240,17 +4235,11 @@ class CustomGame extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var var110: Int = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
         var var118: Float = -(this.mainFlow.y / (this.mainFlow.get_outerHeight() - this.mask.height));
-        
-        
-        
-        
-
-        var var34: Float = (var118 < 0.0 ? 0.0 : (var118 > 1.0 ? 1.0 : var118));
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
-    }, null, boxScrollerY + var110 * var34, 200.0);
+    }, null, boxScrollerY + var110 * (var118 < 0.0 ? 0.0 : (var118 > 1.0 ? 1.0 : var118)), 200.0);
         this.fControlLabel.reflow();
         if (this.waitingForSeed) {
             this.selection.set_visible(this.selectionSG.set_visible(false));

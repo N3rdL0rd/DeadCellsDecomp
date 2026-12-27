@@ -48,104 +48,111 @@ class VaniaTorch extends Entity {
         super.initSprite(Assets.common, "torch", 0.5, 1.0, Const.DP_ROOM_WALLS, null, null, null);
         var bd: BiomeDisp = (cast this._level.lDisp : BiomeDisp);
         var var5: Float;
+        var varY: Float;
+        var spr: HSprite;
+        var frameData: FrameData;
+        var offset: h2d.col.IPoint;
+        var realX: Float;
+        var realY: Float;
+        var realWid: Float;
+        var realHei: Float;
+        var rawTileWidth: Float;
+        var rawTileHeight: Float;
         if (bd.useTorchEmitter) {
             var fx: Fx = this._level.fx;
+            var varA: Null<Float> = null;
+            var varB: Null<Float> = null;
+            var varC: Null<Float> = null;
             var emitter: Emitter = new Emitter("torch", 60);
-            if (null != null) {
-                emitter.x = cast(null, Float);
+            if (varA != null) {
+                emitter.x = cast(varA, Float);
             }
-            if (null != null) {
-                emitter.y = cast(null, Float);
+            if (varB != null) {
+                emitter.y = cast(varB, Float);
             }
-            if (null != null) {
-                emitter.tickS = cast(null, Float);
+            if (varC != null) {
+                emitter.tickS = cast(varC, Float);
             }
             emitter.padding = 100;
             fx.emitters.push(emitter);
             emitter.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = fx.viewport;
         var x2: Float = emitter.x;
         var y2: Float = emitter.y;
         var padding2: Int = emitter.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = emitter.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = emitter.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+        if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) {
+            return false;
         }
-        return false;
+        if (x2 + emitter.wid < viewport2.x - (viewport2.wid >> 1) - padding2) {
+            return false;
+        }
+        if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) {
+            return false;
+        }
+        if (y2 + emitter.hei < viewport2.y - (viewport2.hei >> 1) - padding2) {
+            return false;
+        }
+        return true;
     };
             this.fxEmitter = emitter;
             var fxEmitter2: Emitter = this.fxEmitter;
             var5 = (this.cx + this.xr) * 24.0;
-            var var72: Float = this.cy + this.yr;
-            var spr2: HSprite = this.spr;
-            var var34: h2d.col.IPoint;
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
-                var frameData2: FrameData;
-                frameData2 = spr2.frameData;
-                spr2.rawTile.setPosition(frameData2.x, frameData2.y);
-                spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float;
-                realX2 = frameData2.realX;
-                var realY2: Float;
-                realY2 = frameData2.realY;
-                var realWid2: Float;
-                realWid2 = frameData2.realWid;
-                var realHei2: Float;
-                realHei2 = frameData2.realHei;
-                var34 = new h2d.col.IPoint();
-                if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
-                    var34.x = -Std.int(spr2.pivot.coordX + realX2);
-                    var34.y = -Std.int(spr2.pivot.coordY + realY2);
+            varY = (this.cy + this.yr) * 24.0;
+            spr = this.spr;
+            if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+                frameData = spr.frameData;
+                spr.rawTile.setPosition(frameData.x, frameData.y);
+                spr.rawTile.setSize(frameData.wid, frameData.hei);
+                realX = frameData.realX;
+                realY = frameData.realY;
+                realWid = frameData.realWid;
+                realHei = frameData.realHei;
+                offset = new h2d.col.IPoint();
+                if (spr.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(spr.pivot.coordX + realX);
+                    offset.y = -Std.int(spr.pivot.coordY + realY);
                 } else {
-                    if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
-                        var34.x = -Std.int(realWid2 * spr2.pivot.centerFactorX + realX2);
-                        var34.y = -Std.int(realHei2 * spr2.pivot.centerFactorY + realY2);
+                    if (spr.pivot.isUsingFactor()) {
+                        offset.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                        offset.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
                     }
                 }
             } else {
-                var rawTileWidth: Float;
-                rawTileWidth = spr2.rawTile.width;
-                var rawTileHeight: Float;
-                rawTileHeight = spr2.rawTile.height;
-                var34 = new h2d.col.IPoint();
-                if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
-                    var34.x = -Std.int(spr2.pivot.coordX);
-                    var34.y = -Std.int(spr2.pivot.coordY);
+                rawTileWidth = spr.rawTile.width;
+                rawTileHeight = spr.rawTile.height;
+                offset = new h2d.col.IPoint();
+                if (spr.pivot.isUsingCoord()) {
+                    offset.x = -Std.int(spr.pivot.coordX);
+                    offset.y = -Std.int(spr.pivot.coordY);
                 } else {
-                    if (!spr2.pivot.isUndefined && spr2.pivot.usingFactor) {
-                        var34.x = -Std.int(rawTileWidth * spr2.pivot.centerFactorX);
-                        var34.y = -Std.int(rawTileHeight * spr2.pivot.centerFactorY);
+                    if (spr.pivot.isUsingFactor()) {
+                        offset.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                        offset.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                     }
                 }
             }
-            spr2.rawTile.dx = var34.x;
-            spr2.rawTile.dy = var34.y;
+            spr.rawTile.dx = offset.x;
+            spr.rawTile.dy = offset.y;
+            var varW: Null<Float> = null;
+            var varH: Null<Float> = null;
             fxEmitter2.x = var5;
-            fxEmitter2.y = var72 * 24.0 - spr2.rawTile.height - 2.0;
-            if (null != null) {
-                fxEmitter2.wid = cast(null, Float);
+            fxEmitter2.y = varY - spr.rawTile.height - 2.0;
+            if (varW != null) {
+                fxEmitter2.wid = cast(varW, Float);
             }
-            if (null != null) {
-                fxEmitter2.hei = cast(null, Float);
+            if (varH != null) {
+                fxEmitter2.hei = cast(varH, Float);
             }
-            if (null == null && null != null) {
-                fxEmitter2.hei = cast(null, Float);
+            if (varH == null && varW != null) {
+                fxEmitter2.hei = cast(varW, Float);
             }
             this.fxEmitter.padding = 50;
             this.fxEmitter.tickS = 0.3;
-            var var45: (Void -> Void) = () -> __anon_21583(__ClosureCtx_8229.Ctx(fx.torchFlame, this.fxEmitter.x, this.fxEmitter.y, bd.fxTorchEmitterColor));
+            var flame: (Float, Float, Int) -> Void = fx.torchFlame;
+            var ex: Float = this.fxEmitter.x;
+            var ey: Float = this.fxEmitter.y;
+            var ec: Int = bd.fxTorchEmitterColor;
+            var var45: (Void -> Void) = () -> flame(ex, ey, ec);
             this.fxEmitter.onUpdate = var45;
         }
         this.lightSpr = bd.addLightFX(bd.fxTorch);
@@ -158,45 +165,44 @@ class VaniaTorch extends Entity {
         lightSpr2.updateTile();
         var lightSpr3: HSpriteBE = this.lightSpr;
         var5 = (this.cx + this.xr) * 24.0;
-        var var175: Float = this.cy + this.yr;
-        var spr3: HSprite = this.spr;
-        var var198: h2d.col.IPoint;
-        if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
-            var frameData3: FrameData = spr3.frameData;
-            spr3.rawTile.setPosition(frameData3.x, frameData3.y);
-            spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
-            var realX3: Float = frameData3.realX;
-            var realY3: Float = frameData3.realY;
-            var realWid3: Float = frameData3.realWid;
-            var realHei3: Float = frameData3.realHei;
-            var198 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
-                var198.x = -Std.int(spr3.pivot.coordX + realX3);
-                var198.y = -Std.int(spr3.pivot.coordY + realY3);
+        varY = (this.cy + this.yr) * 24.0;
+        spr = this.spr;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+            frameData = spr.frameData;
+            spr.rawTile.setPosition(frameData.x, frameData.y);
+            spr.rawTile.setSize(frameData.wid, frameData.hei);
+            realX = frameData.realX;
+            realY = frameData.realY;
+            realWid = frameData.realWid;
+            realHei = frameData.realHei;
+            offset = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                offset.x = -Std.int(spr.pivot.coordX + realX);
+                offset.y = -Std.int(spr.pivot.coordY + realY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                    var198.x = -Std.int(realWid3 * spr3.pivot.centerFactorX + realX3);
-                    var198.y = -Std.int(realHei3 * spr3.pivot.centerFactorY + realY3);
+                if (spr.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                    offset.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
                 }
             }
         } else {
-            var rawTileWidth2: Float = spr3.rawTile.width;
-            var rawTileHeight2: Float = spr3.rawTile.height;
-            var198 = new h2d.col.IPoint();
-            if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
-                var198.x = -Std.int(spr3.pivot.coordX);
-                var198.y = -Std.int(spr3.pivot.coordY);
+            rawTileWidth = spr.rawTile.width;
+            rawTileHeight = spr.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                offset.x = -Std.int(spr.pivot.coordX);
+                offset.y = -Std.int(spr.pivot.coordY);
             } else {
-                if (!spr3.pivot.isUndefined && spr3.pivot.usingFactor) {
-                    var198.x = -Std.int(rawTileWidth2 * spr3.pivot.centerFactorX);
-                    var198.y = -Std.int(rawTileHeight2 * spr3.pivot.centerFactorY);
+                if (spr.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                 }
             }
         }
-        spr3.rawTile.dx = var198.x;
-        spr3.rawTile.dy = var198.y;
+        spr.rawTile.dx = offset.x;
+        spr.rawTile.dy = offset.y;
         lightSpr3.x = var5;
-        lightSpr3.y = var175 * 24.0 - spr3.rawTile.height;
+        lightSpr3.y = varY - spr.rawTile.height;
         var lightSpr4: HSpriteBE = this.lightSpr;
         if (lightSpr4._animManager == null) {
             lightSpr4._animManager = new AnimManager(lightSpr4);
@@ -227,47 +233,46 @@ class VaniaTorch extends Entity {
         this._level.scroller.addChildAt(this.light, Const.DP_ROOM_BACK_FX);
         var light2: PointLight = this.light;
         var5 = (this.cx + this.xr) * 24.0;
-        var var309: Float = this.cy + this.yr;
-        var spr4: HSprite = this.spr;
-        var var332: h2d.col.IPoint;
-        if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
-            var frameData4: FrameData = spr4.frameData;
-            spr4.rawTile.setPosition(frameData4.x, frameData4.y);
-            spr4.rawTile.setSize(frameData4.wid, frameData4.hei);
-            var realX4: Float = frameData4.realX;
-            var realY4: Float = frameData4.realY;
-            var realWid4: Float = frameData4.realWid;
-            var realHei4: Float = frameData4.realHei;
-            var332 = new h2d.col.IPoint();
-            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
-                var332.x = -Std.int(spr4.pivot.coordX + realX4);
-                var332.y = -Std.int(spr4.pivot.coordY + realY4);
+        varY = (this.cy + this.yr) * 24.0;
+        spr = this.spr;
+        if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+            frameData = spr.frameData;
+            spr.rawTile.setPosition(frameData.x, frameData.y);
+            spr.rawTile.setSize(frameData.wid, frameData.hei);
+            realX = frameData.realX;
+            realY = frameData.realY;
+            realWid = frameData.realWid;
+            realHei = frameData.realHei;
+            offset = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                offset.x = -Std.int(spr.pivot.coordX + realX);
+                offset.y = -Std.int(spr.pivot.coordY + realY);
             } else {
-                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
-                    var332.x = -Std.int(realWid4 * spr4.pivot.centerFactorX + realX4);
-                    var332.y = -Std.int(realHei4 * spr4.pivot.centerFactorY + realY4);
+                if (spr.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(realWid * spr.pivot.centerFactorX + realX);
+                    offset.y = -Std.int(realHei * spr.pivot.centerFactorY + realY);
                 }
             }
         } else {
-            var rawTileWidth3: Float = spr4.rawTile.width;
-            var rawTileHeight3: Float = spr4.rawTile.height;
-            var332 = new h2d.col.IPoint();
-            if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
-                var332.x = -Std.int(spr4.pivot.coordX);
-                var332.y = -Std.int(spr4.pivot.coordY);
+            rawTileWidth = spr.rawTile.width;
+            rawTileHeight = spr.rawTile.height;
+            offset = new h2d.col.IPoint();
+            if (spr.pivot.isUsingCoord()) {
+                offset.x = -Std.int(spr.pivot.coordX);
+                offset.y = -Std.int(spr.pivot.coordY);
             } else {
-                if (!spr4.pivot.isUndefined && spr4.pivot.usingFactor) {
-                    var332.x = -Std.int(rawTileWidth3 * spr4.pivot.centerFactorX);
-                    var332.y = -Std.int(rawTileHeight3 * spr4.pivot.centerFactorY);
+                if (spr.pivot.isUsingFactor()) {
+                    offset.x = -Std.int(rawTileWidth * spr.pivot.centerFactorX);
+                    offset.y = -Std.int(rawTileHeight * spr.pivot.centerFactorY);
                 }
             }
         }
-        spr4.rawTile.dx = var332.x;
-        spr4.rawTile.dy = var332.y;
+        spr.rawTile.dx = offset.x;
+        spr.rawTile.dy = offset.y;
         light2.posChanged = true;
         light2.x = var5;
         light2.posChanged = true;
-        light2.y = var309 * 24.0 - spr4.rawTile.height;
+        light2.y = varY - spr.rawTile.height;
         this._level.lDisp.applyLightConf(this.light, "DookuCastleTorch", -1.0);
     }
 

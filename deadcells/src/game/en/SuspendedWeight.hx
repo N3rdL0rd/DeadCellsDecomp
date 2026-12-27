@@ -118,6 +118,7 @@ class SuspendedWeight extends Entity {
             if (e._team == this._level.teamMob && Std.is(e, en.Mob)) {
                 var var19: Array<Float>;
                 var19 = [30.0];
+                var rand: libs.Rand = null;
                 var var60: Float;
                 if (var19.length == 1) {
                     if (Cdb.NO_RANDOM) {
@@ -126,12 +127,12 @@ class SuspendedWeight extends Entity {
                         var var63: Float;
                         var63 = var19[0];
                         var var24: Float;
-                        if (null == null) {
+                        if (rand == null) {
                             var24 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
                             var var73: Float;
-                            var73 = (null.seed * 16807.0) % 2147483647.0;
-                            null.seed = var73;
+                            var73 = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = var73;
                             var24 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
                         var var85: Float;
@@ -140,17 +141,19 @@ class SuspendedWeight extends Entity {
                         var60 = var98;
                     }
                 } else {
-                    if (null == null) {
+                    if (rand == null) {
                         var var101: Float;
                         var101 = var19[0];
-                        var60 = var101 + Math.random() * (var19[1] - var101);
+                        var var120: Float;
+                        var120 = var19[1];
+                        var60 = var101 + Math.random() * (var120 - var101);
                     } else {
                         var var117: Float;
                         var117 = var19[0];
                         var var125: Float;
-                        var125 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var125;
-                        var60 = var117 + ((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var117);
+                        var125 = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = var125;
+                        var60 = var117 + (((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0) * (var19[1] - var117);
                     }
                 }
                 a = tool.atk.AttackUtils.createFromHeroAndHit(this, var60, null, e);
@@ -161,6 +164,7 @@ class SuspendedWeight extends Entity {
                 if (this.source != null && Std.is(this.source, en.Mob) && Std.is(e, en.Hero)) {
                     var var160: Array<Float>;
                     var160 = [10.0];
+                    var rand: libs.Rand = null;
                     var var172: Float;
                     if (var160.length == 1) {
                         if (Cdb.NO_RANDOM) {
@@ -169,12 +173,12 @@ class SuspendedWeight extends Entity {
                             var var175: Float;
                             var175 = var160[0];
                             var var184: Float;
-                            if (null == null) {
+                            if (rand == null) {
                                 var184 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
                                 var var189: Float;
-                                var189 = (null.seed * 16807.0) % 2147483647.0;
-                                null.seed = var189;
+                                var189 = (rand.seed * 16807.0) % 2147483647.0;
+                                rand.seed = var189;
                                 var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
                             var var202: Float;
@@ -183,17 +187,19 @@ class SuspendedWeight extends Entity {
                             var172 = var218;
                         }
                     } else {
-                        if (null == null) {
+                        if (rand == null) {
                             var var221: Float;
                             var221 = var160[0];
-                            var172 = var221 + Math.random() * (var160[1] - var221);
+                            var var240: Float;
+                            var240 = var160[1];
+                            var172 = var221 + Math.random() * (var240 - var221);
                         } else {
                             var var237: Float;
                             var237 = var160[0];
                             var var245: Float;
-                            var245 = (null.seed * 16807.0) % 2147483647.0;
-                            null.seed = var245;
-                            var172 = var237 + ((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0 * (var160[1] - var237);
+                            var245 = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = var245;
+                            var172 = var237 + (((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0) * (var160[1] - var237);
                         }
                     }
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, var172, null, e);
@@ -202,6 +208,7 @@ class SuspendedWeight extends Entity {
             if (Std.is(e, en.inter.BreakableTile)) {
                 var var274: Array<Float>;
                 var274 = [30.0];
+                var rand: libs.Rand = null;
                 var var286: Float;
                 if (var274.length == 1) {
                     if (Cdb.NO_RANDOM) {
@@ -210,12 +217,12 @@ class SuspendedWeight extends Entity {
                         var var289: Float;
                         var289 = var274[0];
                         var var298: Float;
-                        if (null == null) {
+                        if (rand == null) {
                             var298 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
                             var var303: Float;
-                            var303 = (null.seed * 16807.0) % 2147483647.0;
-                            null.seed = var303;
+                            var303 = (rand.seed * 16807.0) % 2147483647.0;
+                            rand.seed = var303;
                             var298 = 0.9 + ((Std.int(var303) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
                         var var316: Float;
@@ -224,17 +231,19 @@ class SuspendedWeight extends Entity {
                         var286 = var332;
                     }
                 } else {
-                    if (null == null) {
+                    if (rand == null) {
                         var var335: Float;
                         var335 = var274[0];
-                        var286 = var335 + Math.random() * (var274[1] - var335);
+                        var var354: Float;
+                        var354 = var274[1];
+                        var286 = var335 + Math.random() * (var354 - var335);
                     } else {
                         var var351: Float;
                         var351 = var274[0];
                         var var359: Float;
-                        var359 = (null.seed * 16807.0) % 2147483647.0;
-                        null.seed = var359;
-                        var286 = var351 + ((Std.int(var359) & 1073741823) : Int) % 10007 / 10007.0 * (var274[1] - var351);
+                        var359 = (rand.seed * 16807.0) % 2147483647.0;
+                        rand.seed = var359;
+                        var286 = var351 + (((Std.int(var359) & 1073741823) : Int) % 10007 / 10007.0) * (var274[1] - var351);
                     }
                 }
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, var286, null, e);
@@ -242,7 +251,7 @@ class SuspendedWeight extends Entity {
                 this._level.fx.simpleSmoke((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1447446);
             }
             if (this.alreadyHitEntities == null) {
-                this.alreadyHitEntities = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+                this.alreadyHitEntities = ([] : Array<Int>);
             }
             this.alreadyHitEntities.push(e.__uid);
         }

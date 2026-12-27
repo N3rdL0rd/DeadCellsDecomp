@@ -167,10 +167,11 @@ class QueenRapier extends tool.Cooldown.Weapon {
             var signMod: ((Float, Float) -> Float) = MLib.hMod;
             var sign: ((Float) -> Int) = MLib.sign;
             var round: ((Float) -> Int) = MLib.round;
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+            var rnd = Lib.rnd;
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
+            var pow: ((Float, Float) -> Float) = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -178,7 +179,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
             var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
             var isNaN: ((Float) -> Bool) = Math.isNaN;
             var isEven: ((Int) -> Bool) = MLib.isEven;
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+            var irnd = Lib.irnd;
             var int: ((Int) -> Int) = (v) -> v;
             var imin: ((Int, Int) -> Int) = MLib.min;
             var floor: ((Float) -> Int) = MLib.floor;
@@ -206,7 +207,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
             var colorLine: Int = 16753413;
             var alpha: Int = 1;
             var duration: Float = 0.5;
-            var tile: tool.FxTileCache.FxTile = fx.makeFxTile(fxWeapon.getTileRandom("fxQueenRapierCut", 0.0, 0.0, null, null), null);
+            var tile: tool.FxTileCache.FxTile = fx.makeFxTile(fxWeapon.getTileRandom("fxQueenRapierCut", (null : Null<Float>), (null : Null<Float>), null, null), null);
             var p: HParticle = fx.allocMultiBatch(sb, tile, x, y, true, null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.5 * pT.width);

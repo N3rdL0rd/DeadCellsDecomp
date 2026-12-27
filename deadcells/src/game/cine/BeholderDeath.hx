@@ -26,9 +26,8 @@ class BeholderDeath extends GameCinematic {
         this.explode = false;
         super();
         this.b = b;
-        var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw3: Tweenie = curLevelViewport2.tw;
-        tw3.create_(function(): Dynamic { return curLevelViewport2.zoom; }, function(var1: Dynamic): Void { curLevelViewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport2.updateSizes);
+        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         pr.Game.ME.curLevel.viewport.track(b, null);
         Boot.ME.slowMo(0.8, 0.3, true, false);
         b._level.scroller.decalAlpha = 0.15;
@@ -281,23 +280,13 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
-
-        tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
-        }, 0, null);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+    }, 0, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
         this.onSkip = () -> {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         if (!b.destroyed) {
             b.kill();
         }
@@ -305,28 +294,7 @@ class BeholderDeath extends GameCinematic {
         this.bodyPartExplosion();
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        var tw2: Tweenie = curLevelViewport.tw;
-        var var13: (Void -> Dynamic) = () -> curLevelViewport.zoom;
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = function(): Float {
-
-        return cast((var13)(), Float);
-    
-        };
-        }
-        var var15: ((Dynamic) -> Void) = (var1) -> curLevelViewport.set_zoom(cast(var1, Float));
-        if (var15 == null) {
-            var16 = null;
-        } else {
-            var16 = function(var1: Float): Void {
-
-        (var15)(var1);
-    
-        };
-        }
-        tw2.create_(var14, var16, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
+        curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         this.destroyed = true;
         return;
     };

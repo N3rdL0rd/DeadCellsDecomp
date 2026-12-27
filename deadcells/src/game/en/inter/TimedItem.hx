@@ -1128,88 +1128,23 @@ class TimedItem extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var10: Bool;
-        var _createMoney: ((Int) -> Void);
-        var v: Int;
-        var stacks: Int;
-        var var131: Float;
-        var stack: Int;
-        var var49: Int;
-        var var138: Int;
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var65: Float;
-        super.onActivate(by, lp);
-        if (this.frozenTime == null) {
-            var var52: Float = this.limitS - this._level.game.data.gameTimeS;
-            var10 = (var52 < 0.0 ? 0.0 : var52) > 0.0;
-        } else {
-            var10 = true;
-        }
-        if (var10 && this.item != null) {
-            if (lp) {
-                if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
-                    var audioRecv = this._level.lAudio;
-                    var loader: hxd.res.Loader = hxd.Res.get_loader();
-                    audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
-                    this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                    _createMoney = (this_) -> {
-        var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
-        e.allocateTo(by);
-        e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
-        e.dy = -(0.2 + Math.random() * 0.39999999999999997);
-        return;
-    };
-                    v = this.item.getSellValue(null);
-                    stacks = (v < 6 ? v : 6);
-                    var131 = v / stacks;
-                    stack = Const.getIdealMobTier(Std.int((var131 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))));
-                    while (v > 0) {
-                        if (v < stack) {
-                            var49 = v;
-                        } else {
-                            var49 = stack;
-                        }
-                        _createMoney(var49);
-                        var138 = v - stack;
-                        v = var138;
-                        if (var138 <= 0) {
-                            break;
-                        }
-                    }
-                    by.onItemRecycling(this.item);
-                    super.destroy();
-                } else {
-                    super.popError(GetText.inlineL113(Lang.t, "Impossible de vendre cet objet.", null), null);
-                }
-            } else {
-                if (!this.item.isUsefulFor(by)) {
-                    super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
-                } else {
-                    by.pickItem(this, this.item, function(ok: Bool) {
-        if (ok) {
-            this.removeAllAffects(31);
-            this.item = null;
-            var arg0Icon: Icon = this.icon;
-            if (arg0Icon != null && arg0Icon.parent != null) {
-                arg0Icon.parent.removeChild(arg0Icon);
-            }
-            this.icon = null;
-            this.updateRender();
-        }
-    });
-                }
-            }
-            return;
-        }
+    var var10: Bool;
+    super.onActivate(by, lp);
+    if (this.frozenTime == null) {
+        var var52: Float = this.limitS - this._level.game.data.gameTimeS;
+        var10 = (var52 < 0.0 ? 0.0 : var52) > 0.0;
+    } else {
+        var10 = true;
+    }
+    if (!(var10 && this.item != null)) {
         var var62: String = GetText.inlineL113(Lang.t, "Ce qui se trouvait sur cet autel a disparu il y a ::t::...", { _t: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
         if (by.life > 0 && !by.destroyed) {
             by.say(var62, null, null, null);
             if (by.lastSay != null) {
-                byCd = by.cd;
-                byCd2 = by.cd;
-                get2 = by.cd.fastCheck.get(226492416);
+                var byCd: tool.Cooldown = by.cd;
+                var byCd2: tool.Cooldown = by.cd;
+                var get2: tool.Cooldown.CdInst = by.cd.fastCheck.get(226492416);
+                var var65: Float;
                 if (get2 == null) {
                     var65 = 0.0;
                 } else {
@@ -1220,7 +1155,57 @@ class TimedItem extends en.Interactive {
                 by.lastSay.tf.set_textColor(16777215);
             }
         }
+        return;
     }
+    if (lp) {
+        if (this.item != null && this.item.canBeSold(null) && !this._level.game.isScoring()) {
+            var audioRecv = this._level.lAudio;
+            var loader: hxd.res.Loader = hxd.Res.get_loader();
+            audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+            this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            var _createMoney: ((Int) -> Void);
+            _createMoney = (this_) -> {
+                var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
+                e.allocateTo(by);
+                e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
+                e.dy = -(0.2 + Math.random() * 0.39999999999999997);
+                return;
+            };
+            var v: Int = this.item.getSellValue(null);
+            var stacks: Int = (v < 6 ? v : 6);
+            var var131: Float = v / stacks;
+            var stack: Int = Const.getIdealMobTier(Std.int((var131 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))));
+            while (v > 0) {
+                _createMoney(v < stack ? v : stack);
+                v -= stack;
+                if (v <= 0) {
+                    break;
+                }
+            }
+            by.onItemRecycling(this.item);
+            super.destroy();
+        } else {
+            super.popError(GetText.inlineL113(Lang.t, "Impossible de vendre cet objet.", null), null);
+        }
+    } else {
+        if (!this.item.isUsefulFor(by)) {
+            super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
+        } else {
+            by.pickItem(this, this.item, function(ok: Bool) {
+                if (ok) {
+                    this.removeAllAffects(31);
+                    this.item = null;
+                    var arg0Icon: Icon = this.icon;
+                    if (arg0Icon != null && arg0Icon.parent != null) {
+                        arg0Icon.parent.removeChild(arg0Icon);
+                    }
+                    this.icon = null;
+                    this.updateRender();
+                }
+            });
+        }
+    }
+}
 
     public override function onOutOfGameChange(): Void {
         super.onOutOfGameChange();

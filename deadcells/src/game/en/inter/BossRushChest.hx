@@ -446,9 +446,7 @@ class BossRushChest extends en.Interactive {
         var data: tool.bossRush.BossRushData = pr.Game.ME.user.userStats.bossRushData;
         var length: tool.bossRush.BossRushModeLength = mode.getLength();
         var diff: tool.bossRush.BossRushModeDifficulty = mode.getDifficulty();
-        var var39: User = (this._level == null ? null : this._level.game.user);
-        var br_numActivated2: Int = var39.br_numActivated();
-        var step: Int = switch (br_numActivated2) {
+        var step: Int = switch ((this._level == null ? null : this._level.game.user).br_numActivated()) {
             case 0, 1, 2: 1;
             case 3, 4: 2;
             case 5: 3;
@@ -481,11 +479,10 @@ class BossRushChest extends en.Interactive {
                         }
                         if (step >= 1) {
                             this.tryAddBlueprint("BRS_Top", step);
-                            switch (step) {
-                                case 1:
-                                    this.tryAddBlueprint("Mentor");
-                                case 2:
-                                    this.tryAddBlueprint("Mentor2");
+                            if (step == 1) {
+                                this.tryAddBlueprint("Mentor");
+                            } else if (step == 2) {
+                                this.tryAddBlueprint("Mentor2");
                             }
                             return;
                         }
@@ -520,11 +517,10 @@ class BossRushChest extends en.Interactive {
                         }
                         if (step >= 1) {
                             this.tryAddBlueprint("BRS_Weapon", step);
-                            switch (step) {
-                                case 1:
-                                    this.tryAddBlueprint("VictoriusBeheaded");
-                                case 2:
-                                    this.tryAddBlueprint("VictoriusBeheaded1");
+                            if (step == 1) {
+                                this.tryAddBlueprint("VictoriusBeheaded");
+                            } else if (step == 2) {
+                                this.tryAddBlueprint("VictoriusBeheaded1");
                             }
                             return;
                         }

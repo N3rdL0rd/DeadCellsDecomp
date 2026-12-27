@@ -124,12 +124,10 @@ class Boomerang extends Entity {
     public function updateSkin(): Void {
         if (this.isPowerful) {
             var spr2: HSprite = this.spr;
-            var var5: String = (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBloodPower" : "boomerangPower");
-                        spr2.set(null, var5, 0);
+            spr2.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBloodPower" : "boomerangPower"));
         } else {
             var spr3: HSprite = this.spr;
-            var var114: String = (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBlood" : "boomerang");
-                        spr3.set(null, var114, 0);
+            spr3.set(null, (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBlood" : "boomerang"));
         }
     }
 

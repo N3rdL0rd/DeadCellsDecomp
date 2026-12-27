@@ -657,13 +657,7 @@ class SwitchBossRune extends en.Interactive {
     public function close(): Void {
         this.isActivated = false;
         var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-        
-
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this._level.viewport.closeFocus();
         this._level.viewport.track(pr.Game.ME.hero, null);
         this._level.game.hero.spr.get_anim().stopWithStateAnims();
@@ -672,65 +666,19 @@ class SwitchBossRune extends en.Interactive {
         if (this.controller != null) {
             this.controller.dispose();
         }
-        var previousBossRuneActivated2: Int = this.previousBossRuneActivated;
-        var var30: User = (this._level == null ? null : this._level.game.user);
-        var br_numActivated2: Int = var30.br_numActivated();
-        if (previousBossRuneActivated2 != br_numActivated2) {
+        if (this.previousBossRuneActivated != (this._level == null ? null : this._level.game.user).br_numActivated()) {
             var userStory: tool.StoryManager = this._level.game.user.story;
             var var32: Null<Int> = (userStory.counters.exists("1BCPopUp") ? userStory.counters.get("1BCPopUp") : 0);
             if (var32 == 1) {
-                var var69: User = (this._level == null ? null : this._level.game.user);
-                if (var69.br_numActivated() >= 1) {
+                if ((this._level == null ? null : this._level.game.user).br_numActivated() >= 1) {
                     this._level.game.user.story.counters.set("1BCPopUp", 0);
                 }
             }
             var lt: cine.LevelTransition;
             if (this._level.game.user.activeMods != null && this._level.game.user.activeMods.length > 0) {
-                var mapId: String;
-                mapId = this._level.map.id;
-                var heroCx: Int;
-                heroCx = this._level.game.hero.cx;
-                var var41: Room;
-                if (this._level == null) {
-                    var41 = null;
-                } else {
-                    var var98: LevelMap = (this._level == null ? null : this._level.map);
-                    var41 = var98.getRoomAt(this.cx, this.cy);
-                }
-                var var102: Int;
-                var102 = heroCx - var41.x;
-                var heroCy: Int;
-                heroCy = this._level.game.hero.cy;
-                var var108: Room;
-                if (this._level == null) {
-                    var108 = null;
-                } else {
-                    var var110: LevelMap = (this._level == null ? null : this._level.map);
-                    var108 = var110.getRoomAt(this.cx, this.cy);
-                }
-                lt = cine.LevelTransition.reloadAfterBossRuneModif(mapId, var102, heroCy - var108.y);
+                lt = cine.LevelTransition.reloadAfterBossRuneModif(this._level.map.id, this._level.game.hero.cx - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x, this._level.game.hero.cy - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y);
             } else {
-                var heroCx2: Int;
-                heroCx2 = this._level.game.hero.cx;
-                var var121: Room;
-                if (this._level == null) {
-                    var121 = null;
-                } else {
-                    var var123: LevelMap = (this._level == null ? null : this._level.map);
-                    var121 = var123.getRoomAt(this.cx, this.cy);
-                }
-                var var128: Int;
-                var128 = heroCx2 - var121.x;
-                var heroCy2: Int;
-                heroCy2 = this._level.game.hero.cy;
-                var var134: Room;
-                if (this._level == null) {
-                    var134 = null;
-                } else {
-                    var var136: LevelMap = (this._level == null ? null : this._level.map);
-                    var134 = var136.getRoomAt(this.cx, this.cy);
-                }
-                lt = cine.LevelTransition.reloadAfterBossRuneModif("PrisonStart", var128, heroCy2 - var134.y);
+                lt = cine.LevelTransition.reloadAfterBossRuneModif("PrisonStart", this._level.game.hero.cx - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x, this._level.game.hero.cy - (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y);
             }
         }
         if (this.ttbr != null) {

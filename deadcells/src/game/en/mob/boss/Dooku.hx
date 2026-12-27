@@ -1311,38 +1311,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
         this.bossRushModifiers.enabled = true;
-        var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        var var4: Float;
-        if (bossRushProps.cd != null) {
-            var4 = cast(bossRushProps.cd, Float);
-        } else {
-            var4 = 0.0;
-        }
-        bossRushModifiers2.magmaBallCd = var4;
-        var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        var var25: Float;
-        if (bossRushProps.delay != null) {
-            var25 = cast(bossRushProps.delay, Float);
-        } else {
-            var25 = 0.0;
-        }
-        bossRushModifiers3.magmaBallDelay = var25;
-        var bossRushModifiers4: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        var var29: Float;
-        if (bossRushProps.speed != null) {
-            var29 = cast(bossRushProps.speed, Float);
-        } else {
-            var29 = 0.0;
-        }
-        bossRushModifiers4.magmaBallSpeed = var29;
-        var bossRushModifiers5: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        var var33: Float;
-        if (bossRushProps.lock != null) {
-            var33 = cast(bossRushProps.lock, Float);
-        } else {
-            var33 = 0.0;
-        }
-        bossRushModifiers5.fireBallAdditionalDelay = var33;
+        this.bossRushModifiers.magmaBallCd = bossRushProps.cd != null ? cast(bossRushProps.cd, Float) : 0.0;
+        this.bossRushModifiers.magmaBallDelay = bossRushProps.delay != null ? cast(bossRushProps.delay, Float) : 0.0;
+        this.bossRushModifiers.magmaBallSpeed = bossRushProps.speed != null ? cast(bossRushProps.speed, Float) : 0.0;
+        this.bossRushModifiers.fireBallAdditionalDelay = bossRushProps.lock != null ? cast(bossRushProps.lock, Float) : 0.0;
         super.setColorMap("DookuHumanoid", "bossRushHard", null);
         this.phaseActions[1].remove(en.mob.boss.DookuAction.ShootAng);
         this.phaseActions[1].push(en.mob.boss.DookuAction.ShootGrid);
@@ -2929,13 +2901,14 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var12: Array<Null<Bool>>;
+        var var12: Array<Bool>;
         var e0: Bool;
         if (var87 == 0) {
             var12 = null;
         } else {
+            var var98: Int = var87;
+            var98--;
             var12 = [];
-            var var98: Int = var87 - 1;
             for (var15 in 0...var98) {
                 e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var12[var15] = e0;
@@ -2979,12 +2952,13 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var171 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
-        var var181: Array<Null<Bool>>;
+        var var181: Array<Bool>;
         if (var171 == 0) {
             var181 = null;
         } else {
+            var var187: Int = var171;
+            var187--;
             var181 = [];
-            var var187: Int = var171 - 1;
             for (var23 in 0...var187) {
                 e0 = __ctx.input.get(__ctx.inPos++) != 0;
                 var181[var23] = e0;
@@ -3020,28 +2994,21 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             fbits--;
             var projectileTags: Array<Int> = null;
-            var float8: Float = __ctx.input.getFloat(__ctx.inPos);
+            var batSpeedMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var batSpeedMul: Float = float8;
             var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var float2: Float = __ctx.input.getFloat(__ctx.inPos);
+            var fireBallAdditionalDelay: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var fireBallAdditionalDelay: Float = float2;
-            var float3: Float = __ctx.input.getFloat(__ctx.inPos);
+            var lockMul: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var lockMul: Float = float3;
-            var float4: Float = __ctx.input.getFloat(__ctx.inPos);
+            var magmaBallCd: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var magmaBallCd: Float = float4;
-            var float5: Float = __ctx.input.getFloat(__ctx.inPos);
+            var magmaBallDelay: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var magmaBallDelay: Float = float5;
-            var float6: Float = __ctx.input.getFloat(__ctx.inPos);
+            var magmaBallSpeed: Float = __ctx.input.getFloat(__ctx.inPos);
             __ctx.inPos += 4;
-            var magmaBallSpeed: Float = float6;
             if (fbits & 1 != 0) {
-                var var276: Int;
-                var276 = __ctx.input.get(__ctx.inPos++);
+                var var276: Int = __ctx.input.get(__ctx.inPos++);
                 if (var276 == 128) {
                     var276 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
@@ -3050,18 +3017,16 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var276 == 0) {
                     var40 = null;
                 } else {
-                    var40 = ([] : Array<Int>);
-                    var var290: Int;
-                    var290 = var276 - 1;
+                    var var290: Int = var276;
+                    var290--;
+                    var40 = [];
                     for (var42 in 0...var290) {
-                        var var293: Int;
-                        var293 = __ctx.input.get(__ctx.inPos++);
+                        var var293: Int = __ctx.input.get(__ctx.inPos++);
                         if (var293 == 128) {
                             var293 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
-                        var e1: Int;
-                        e1 = var293;
+                        var e1: Int = var293;
                         var40[var42] = e1;
                     }
                 }

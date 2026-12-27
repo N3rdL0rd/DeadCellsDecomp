@@ -62,9 +62,7 @@ class Tumulus extends BiomeDisp {
         this.fxTorch = "fxTorchGreen";
         this.fxCauldron = "fxTorchBlue";
         this.fxBrasero = "fxTorchYellow";
-        var var88: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var88[0] = cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var88);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [ cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow } ];
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
         this.godrayLayer = new h2d.Object<Dynamic>(null);
@@ -104,132 +102,27 @@ class Tumulus extends BiomeDisp {
         this.level.scroller.addChildAt(this.sbNormalProps, Const.DP_ROOM_BACK_FX);
         this.bigFrontCornerMinHei = 15;
         if (this.lmap.id == "Tumulus") {
-            var rainSound: hxd.res.Sound;
-            var var215: Array<Room>;
-            var startRoom: Room;
-            var var232: Array<Room>;
-            var endRoom: Room;
-            var cxMin: Int;
-            var cxMax: Int;
-            var cyMin: Int;
-            if (this.lmap != null) {
-                if (this.lmap.rooms[0] != null) {
-                    if (this.lmap.rooms[0].genData.specificBiome != null) {
-                        if (this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
-                            rainSound = tool.MusicManager.get("tumulus_rain", null);
-                            var215 = ([] : Array<Room>);
-                            for (var219 in this.lmap.rooms) {
-                                if (var219.rTemplate == "TU_BasicEntrance") {
-                                    var215.push(var219);
-                                }
-                            }
-                            startRoom = var215[0];
-                            var232 = ([] : Array<Room>);
-                            for (var48 in this.lmap.rooms) {
-                                if (var48.rTemplate == "TU_LastTeleport") {
-                                    var232.push(var48);
-                                }
-                            }
-                            endRoom = var232[0];
-                            if (startRoom != null) {
-                                cxMin = startRoom.x + startRoom.wid - 20;
-                            } else {
-                                cxMin = 0;
-                            }
-                            if (endRoom != null) {
-                                cxMax = endRoom.x + endRoom.wid;
-                            } else {
-                                cxMax = this.lmap.wid;
-                            }
-                            cyMin = 0;
-                            this.level.lAudio.addAmbientZone(rainSound, cxMin, cyMin, cxMax, this.lmap.hei, null);
-                        }
-                    } else {
-                        rainSound = tool.MusicManager.get("tumulus_rain", null);
-                        var215 = ([] : Array<Room>);
-                        for (var219 in this.lmap.rooms) {
-                            if (var219.rTemplate == "TU_BasicEntrance") {
-                                var215.push(var219);
-                            }
-                        }
-                        startRoom = var215[0];
-                        var232 = ([] : Array<Room>);
-                        for (var48 in this.lmap.rooms) {
-                            if (var48.rTemplate == "TU_LastTeleport") {
-                                var232.push(var48);
-                            }
-                        }
-                        endRoom = var232[0];
-                        if (startRoom != null) {
-                            cxMin = startRoom.x + startRoom.wid - 20;
-                        } else {
-                            cxMin = 0;
-                        }
-                        if (endRoom != null) {
-                            cxMax = endRoom.x + endRoom.wid;
-                        } else {
-                            cxMax = this.lmap.wid;
-                        }
-                        cyMin = 0;
-                        this.level.lAudio.addAmbientZone(rainSound, cxMin, cyMin, cxMax, this.lmap.hei, null);
-                    }
-                } else {
-                    rainSound = tool.MusicManager.get("tumulus_rain", null);
-                    var215 = ([] : Array<Room>);
-                    for (var219 in this.lmap.rooms) {
-                        if (var219.rTemplate == "TU_BasicEntrance") {
-                            var215.push(var219);
-                        }
-                    }
-                    startRoom = var215[0];
-                    var232 = ([] : Array<Room>);
-                    for (var48 in this.lmap.rooms) {
-                        if (var48.rTemplate == "TU_LastTeleport") {
-                            var232.push(var48);
-                        }
-                    }
-                    endRoom = var232[0];
-                    if (startRoom != null) {
-                        cxMin = startRoom.x + startRoom.wid - 20;
-                    } else {
-                        cxMin = 0;
-                    }
-                    if (endRoom != null) {
-                        cxMax = endRoom.x + endRoom.wid;
-                    } else {
-                        cxMax = this.lmap.wid;
-                    }
-                    cyMin = 0;
-                    this.level.lAudio.addAmbientZone(rainSound, cxMin, cyMin, cxMax, this.lmap.hei, null);
-                }
-            } else {
-                rainSound = tool.MusicManager.get("tumulus_rain", null);
-                var215 = ([] : Array<Room>);
-                for (var219 in this.lmap.rooms) {
-                    if (var219.rTemplate == "TU_BasicEntrance") {
-                        var215.push(var219);
+            if (this.lmap == null || this.lmap.rooms[0] == null || this.lmap.rooms[0].genData.specificBiome == null || this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
+                var rainSound: hxd.res.Sound = tool.MusicManager.get("tumulus_rain", null);
+                var entranceRooms: Array<Room> = ([] : Array<Room>);
+                for (room in this.lmap.rooms) {
+                    if (room.rTemplate == "TU_BasicEntrance") {
+                        entranceRooms.push(room);
                     }
                 }
-                startRoom = var215[0];
-                var232 = ([] : Array<Room>);
-                for (var48 in this.lmap.rooms) {
-                    if (var48.rTemplate == "TU_LastTeleport") {
-                        var232.push(var48);
+                var startRoom: Room = entranceRooms[0];
+                var exitRooms: Array<Room> = ([] : Array<Room>);
+                for (room in this.lmap.rooms) {
+                    if (room.rTemplate == "TU_LastTeleport") {
+                        exitRooms.push(room);
                     }
                 }
-                endRoom = var232[0];
-                if (startRoom != null) {
-                    cxMin = startRoom.x + startRoom.wid - 20;
-                } else {
-                    cxMin = 0;
-                }
-                if (endRoom != null) {
-                    cxMax = endRoom.x + endRoom.wid;
-                } else {
-                    cxMax = this.lmap.wid;
-                }
-                cyMin = 0;
-                this.level.lAudio.addAmbientZone(rainSound, cxMin, cyMin, cxMax, this.lmap.hei, null);
+                var endRoom: Room = exitRooms[0];
+                var cxMin: Int = startRoom != null ? startRoom.x + startRoom.wid - 20 : 0;
+                var cxMax: Int = endRoom != null ? endRoom.x + endRoom.wid : this.lmap.wid;
+                var cyMin: Int = 0;
+                var cyMax: Int = this.lmap.hei;
+                this.level.lAudio.addAmbientZone(rainSound, cxMin, cyMin, cxMax, cyMax, null);
             }
         }
     }
@@ -1573,65 +1466,51 @@ class Tumulus extends BiomeDisp {
 
     public function createRainDropEmitter(rect: Rectangle, isHorizontal: Bool, tick: Float = 2.0): Void {
         var levelFx: Fx = this.level.fx;
+        var nx: Null<Float> = null;
+        var ny: Null<Float> = null;
+        var nt: Null<Float> = null;
         var e: Emitter = new Emitter("rainDrop", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
+        if (nx != null) {
+            e.x = nx;
         }
-        if (null != null) {
-            e.y = cast(null, Float);
+        if (ny != null) {
+            e.y = ny;
         }
-        if (null != null) {
-            e.tickS = cast(null, Float);
+        if (nt != null) {
+            e.tickS = nt;
         }
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+            var viewport: Viewport = levelFx.viewport;
+            var x: Float = e.x;
+            var y: Float = e.y;
+            var padding: Int = e.padding;
+            if (viewport.x + (viewport.wid >> 1) + padding < x) return false;
+            if (x + e.wid < viewport.x - (viewport.wid >> 1) - padding) return false;
+            if (viewport.y + (viewport.hei >> 1) + padding < y) return false;
+            if (y + e.hei < viewport.y - (viewport.hei >> 1) - padding) return false;
+            return true;
+        };
+        var rw: Null<Float> = null;
+        var rh: Null<Float> = null;
+        e.x = rect.x * 24;
+        e.y = rect.y * 24;
+        if (rw != null) {
+            e.wid = rw;
         }
-        return false;
-    };
-        var var37: Int = rect.x * 24;
-        e.x = var37;
-        var var41: Int = rect.y * 24;
-        e.y = var41;
-        if (null != null) {
-            e.wid = cast(null, Float);
+        if (rh != null) {
+            e.hei = rh;
         }
-        if (null != null) {
-            e.hei = cast(null, Float);
+        if (rh == null && rw != null) {
+            e.hei = rw;
         }
-        if (null == null && null != null) {
-            e.hei = cast(null, Float);
-        }
-        var var48: Int = rect.wid * 24;
-        e.wid = var48;
-        var var52: Int = rect.hei * 24;
-        e.hei = var52;
+        e.wid = rect.wid * 24;
+        e.hei = rect.hei * 24;
         e.padding = 50;
-        var var56: Float = (isHorizontal ? tick / rect.wid : tick / rect.hei);
-        e.tickS = var56;
+        e.tickS = isHorizontal ? tick / rect.wid : tick / rect.hei;
         e.tickS += 0.3 * (e.y / (this.lmap.hei * 24));
-        var fxWaterRainDrop: ((Emitter, Int, Bool) -> Void) = this.level.fx.waterRainDrop;
-        var var75: Null<Int> = (this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight);
-        e.onUpdate = fxWaterRainDrop.bind(e, cast(var75, Int), isHorizontal);
+        e.onUpdate = this.level.fx.waterRainDrop.bind(e, cast((this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight), Int), isHorizontal);
     }
 
     public function disposeAlcove(rects: Array<Rectangle>, spriteName: String, spriteWidth: Int): Void {
@@ -2481,123 +2360,51 @@ class Tumulus extends BiomeDisp {
         lastRectCandidate.type = DirtExtRectangleType.TumulusBottom;
         var newTopRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = { rectangle: new Rectangle(lastRectCandidate.rectangle.x, lastRectCandidate.rectangle.y - 2, 2, 2), cornerType: lastRectCandidate.cornerType, type: DirtExtRectangleType.ExtCorner };
         if (lastRectCandidate.cornerType == CornerType.BotRight) {
-            var newTopRectRectangle: Rectangle = newTopRect.rectangle;
-            var rectangleX: Int = lastRectCandidate.rectangle.x;
-            newTopRectRectangle.x = rectangleX + lastRectCandidate.rectangle.wid - 2;
+            newTopRect.rectangle.x = lastRectCandidate.rectangle.x + lastRectCandidate.rectangle.wid - 2;
             if (lastRectCandidate.rectangle.wid > 6) {
-                var lastRectCandidateRectangle: Rectangle;
-                lastRectCandidateRectangle = lastRectCandidate.rectangle;
-                lastRectCandidateRectangle.x += lastRectCandidate.rectangle.wid - 6;
+                lastRectCandidate.rectangle.x += lastRectCandidate.rectangle.wid - 6;
             }
         }
         topExtCornerRect.push(newTopRect);
-        var var78: Int = rectCandidates.length - 1;
-        for (i in 0...var78) {
-            var dirtExtRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; };
-            dirtExtRect = rectCandidates[i];
-            var dirtExtRectRectangle: Rectangle;
-            dirtExtRectRectangle = dirtExtRect.rectangle;
-            var rect: Rectangle;
-            rect = dirtExtRectRectangle;
+        for (i in 0...rectCandidates.length - 1) {
+            var dirtExtRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = rectCandidates[i];
+            var dirtExtRectRectangle: Rectangle = dirtExtRect.rectangle;
+            var rect: Rectangle = dirtExtRectRectangle;
             dirtExtRect.type = DirtExtRectangleType.Vertical;
-            var var29: Int;
-            var29 = rect.wid;
-            var var35: Int;
-            if (var29 > 2) {
-                var29 = dirtExtRectRectangle.wid;
-                var horizontalWid: Int;
-                horizontalWid = dirtExtRectRectangle.wid - 2;
-                var rectWid: Int;
-                rectWid = rect.wid;
-                var newHorizontalRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; };
-                newHorizontalRect = { rectangle: new Rectangle(0, 0, rect.wid - 2, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.Horizontal };
+            if (dirtExtRectRectangle.wid > 2) {
+                var horizontalWid: Int = dirtExtRectRectangle.wid - 2;
+                var newHorizontalRect: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = { rectangle: new Rectangle(0, 0, rect.wid - 2, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.Horizontal };
                 if (dirtExtRect.cornerType == CornerType.BotRight) {
                     newHorizontalRect.rectangle.x = rect.x;
-                    var35 = rect.x;
                     rect.x += horizontalWid;
                 } else {
-                    var newHorizontalRectRectangle: Rectangle;
-                    newHorizontalRectRectangle = newHorizontalRect.rectangle;
-                    var35 = rect.x;
-                    var35 = rect.x + 2;
-                    newHorizontalRectRectangle.x = var35;
+                    newHorizontalRect.rectangle.x = rect.x + 2;
                 }
                 rect.wid = 2;
-                var newHorizontalRectRectangle2: Rectangle;
-                newHorizontalRectRectangle2 = newHorizontalRect.rectangle;
-                var35 = rect.y;
-                var35 = rect.y + rect.hei;
-                var35 -= 2;
-                var35 -= 1;
-                newHorizontalRectRectangle2.y = var35;
+                newHorizontalRect.rectangle.y = rect.y + rect.hei - 2 - 1;
                 horizontalDirtExtRect.push(newHorizontalRect);
             }
-            var29 = rect.hei;
-            if (var29 > 2) {
-                var29 = rect.hei;
-                var29 = rect.hei - 2;
-                rect.hei = var29;
+            if (rect.hei > 2) {
+                rect.hei = rect.hei - 2;
             }
-            var29 = rect.x;
-            var35 = rect.y;
-            var rectangle2: Rectangle;
-            rectangle2 = new Rectangle(var29, rect.y + rect.hei, rect.wid, 2);
-            var var96: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; };
-            var96 = cast {};
-            var96.rectangle = rectangle2;
-            var dirtExtRectCornerType: CornerType;
-            dirtExtRectCornerType = dirtExtRect.cornerType;
-            var96.cornerType = dirtExtRect.cornerType;
-            var96.type = DirtExtRectangleType.IntCorner;
-            bottomIntCornerRect.push(var96);
+            bottomIntCornerRect.push({ rectangle: new Rectangle(rect.x, rect.y + rect.hei, rect.wid, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.IntCorner });
             if (i != 0) {
-                var rectX: Int;
-                rectX = rect.x;
-                var rectY: Int;
-                rectY = rect.y;
-                var rectangle3: Rectangle;
-                rectangle3 = new Rectangle(rectX, rect.y - 2, rect.wid, 2);
-                topExtCornerRect.push({ rectangle: rectangle3, cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.ExtCorner });
+                topExtCornerRect.push({ rectangle: new Rectangle(rect.x, rect.y - 2, rect.wid, 2), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.ExtCorner });
             } else {
-                var horizontalOffset: Int;
-                horizontalOffset = (dirtExtRect.cornerType == CornerType.BotLeft ? 5 : 0);
-                var var43: Int;
-                var43 = rect.x;
-                var43 = rect.x - horizontalOffset;
-                var var44: Int;
-                var44 = rect.y;
-                var44 = rect.y - 5;
-                var rectWid2: Int;
-                rectWid2 = rect.wid;
-                var rectangle4: Rectangle;
-                rectangle4 = new Rectangle(var43, var44, rect.wid + 5, 5);
-                topExtCornerRect.push({ rectangle: rectangle4, cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.TumulusTopCorner });
+                var horizontalOffset: Int = (dirtExtRect.cornerType == CornerType.BotLeft ? 5 : 0);
+                topExtCornerRect.push({ rectangle: new Rectangle(rect.x - horizontalOffset, rect.y - 5, rect.wid + 5, 5), cornerType: dirtExtRect.cornerType, type: DirtExtRectangleType.TumulusTopCorner });
                 if (dirtExtRect.cornerType == CornerType.BotRight) {
-                    var startingRectTopOutlineTumulus2: Array<Rectangle>;
-                    startingRectTopOutlineTumulus2 = cast this.startingRectTopOutlineTumulus;
-                    var var47: Int;
-                    var47 = rect.x;
-                    var47 = rect.x - horizontalOffset;
-                    var47 += 7;
-                    var rectY2: Int;
-                    rectY2 = rect.y;
-                    startingRectTopOutlineTumulus2.push(new Rectangle(var47, rect.y - 5, 1, 5));
+                    this.startingRectTopOutlineTumulus.push(new Rectangle(rect.x - horizontalOffset + 7, rect.y - 5, 1, 5));
                 }
             }
             if (dirtExtRect.cornerType == CornerType.BotRight) {
-                var dirtExtRectRectangle2: Rectangle;
-                dirtExtRectRectangle2 = dirtExtRect.rectangle;
-                dirtExtRectRectangle2.x--;
+                dirtExtRect.rectangle.x--;
             }
         }
-        var rect1: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = null;
-        for (rect1_it in topExtCornerRect) {
-            rect1 = rect1_it;
+        for (rect1 in topExtCornerRect) {
             rectCandidates.push(rect1);
         }
-        var rect1: { var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; } = null;
-        for (rect1_it in bottomIntCornerRect) {
-            rect1 = rect1_it;
+        for (rect1 in bottomIntCornerRect) {
             rectCandidates.push(rect1);
         }
         for (rect1 in horizontalDirtExtRect) {

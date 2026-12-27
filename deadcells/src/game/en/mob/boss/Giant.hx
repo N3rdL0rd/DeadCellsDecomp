@@ -1690,65 +1690,24 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function updateSlotsGfx(right: Bool, level_: Int): Void {
-        if (right) {
-            if (this.rightSuperCharges == 0) {
-                var rightShoulderSlots2: HSprite;
-                rightShoulderSlots2 = this.rightShoulderSlots;
-                var assetsGameElements: SpriteLib;
-                assetsGameElements = Assets.gameElements;
-                                rightShoulderSlots2.set(assetsGameElements, "empty");
-                var rightShoulderFx2: HSprite;
-                rightShoulderFx2 = this.rightShoulderFx;
-                var assetsGameElements2: SpriteLib;
-                assetsGameElements2 = Assets.gameElements;
-                                rightShoulderFx2.set(assetsGameElements2, "empty");
-            } else {
-                var rightShoulderSlots3: HSprite;
-                rightShoulderSlots3 = this.rightShoulderSlots;
-                var get2: SpriteLib;
-                get2 = Assets.lib.get("atlas/giant.atlas");
-                var var189: String;
-                var189 = "rightShoulderCharge" + this.rightSuperCharges;
-                                rightShoulderSlots3.set(get2, var189);
-                var rightShoulderFx3: HSprite;
-                rightShoulderFx3 = this.rightShoulderFx;
-                var get3: SpriteLib;
-                get3 = Assets.lib.get("atlas/giant.atlas");
-                var var285: String;
-                var285 = "rightShoulderCharge" + this.rightSuperCharges + "Glow";
-                                rightShoulderFx3.set(get3, var285);
-            }
-        } else {
-            if (this.leftSuperCharges == 0) {
-                var leftShoulderSlots2: HSprite;
-                leftShoulderSlots2 = this.leftShoulderSlots;
-                var assetsGameElements3: SpriteLib;
-                assetsGameElements3 = Assets.gameElements;
-                                leftShoulderSlots2.set(assetsGameElements3, "empty");
-                var leftShoulderFx2: HSprite;
-                leftShoulderFx2 = this.leftShoulderFx;
-                var assetsGameElements4: SpriteLib;
-                assetsGameElements4 = Assets.gameElements;
-                                leftShoulderFx2.set(assetsGameElements4, "empty");
-            } else {
-                var leftShoulderSlots3: HSprite;
-                leftShoulderSlots3 = this.leftShoulderSlots;
-                var get4: SpriteLib;
-                get4 = Assets.lib.get("atlas/giant.atlas");
-                var var554: String;
-                var554 = "leftShoulderCharge" + this.leftSuperCharges;
-                                leftShoulderSlots3.set(get4, var554);
-                var leftShoulderFx3: HSprite;
-                leftShoulderFx3 = this.leftShoulderFx;
-                var get5: SpriteLib;
-                get5 = Assets.lib.get("atlas/giant.atlas");
-                var var651: String;
-                var651 = "leftShoulderCharge" + this.leftSuperCharges + "Glow";
-                                leftShoulderFx3.set(get5, var651);
-            }
-        }
-    }
+    public function updateSlotsGfx(right: Bool, level_: Int): Void { if (right) {
+		if (this.rightSuperCharges == 0) {
+			this.rightShoulderSlots.set(Assets.gameElements, "empty");
+			this.rightShoulderFx.set(Assets.gameElements, "empty");
+		} else {
+			this.rightShoulderSlots.set(Assets.lib.get("atlas/giant.atlas"), "rightShoulderCharge" + this.rightSuperCharges);
+			this.rightShoulderFx.set(Assets.lib.get("atlas/giant.atlas"), "rightShoulderCharge" + this.rightSuperCharges + "Glow");
+		}
+	} else {
+		if (this.leftSuperCharges == 0) {
+			this.leftShoulderSlots.set(Assets.gameElements, "empty");
+			this.leftShoulderFx.set(Assets.gameElements, "empty");
+		} else {
+			this.leftShoulderSlots.set(Assets.lib.get("atlas/giant.atlas"), "leftShoulderCharge" + this.leftSuperCharges);
+			this.leftShoulderFx.set(Assets.lib.get("atlas/giant.atlas"), "leftShoulderCharge" + this.leftSuperCharges + "Glow");
+		}
+	}
+}
 
     public function fxSlot(pt: h2d.col.Point, spr: HSprite, nparts: Int, glowAlpha: Float): Void {
         var tmpPoint: h2d.col.Point = new h2d.col.Point();

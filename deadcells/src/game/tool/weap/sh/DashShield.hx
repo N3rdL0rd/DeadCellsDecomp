@@ -26,15 +26,11 @@ class DashShield extends tool.weap.BaseShield {
     public override function onShieldStartParry(): Void {
         super.onShieldStartParry();
         this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
-        var owner2: en.Hero = this.owner;
-        var ownerDir: Int = this.owner.dir;
-        var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-        (cast owner2 : Entity).bump(ownerDir * propsBump * this.dashMul, 0.0, null);
+        this.owner.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float) * this.dashMul, 0.0, null);
         this.owner.ignoreGround = null;
         this.owner.unlockControls();
         this.owner.lockControlsS(0.3);
-        var var36: Float = (this.owner.moveBlocked() ? 0.0 : 60.0 * cast(super.get_curSkillInf().props.duration, Float));
-        this.dashingF = var36;
+        this.dashingF = this.owner.moveBlocked() ? 0.0 : 60.0 * cast(super.get_curSkillInf().props.duration, Float);
         this.owner._level.fx.dash(this.owner, this.owner.dir, this.fxColor);
         this.dashMul = 1.0;
         this.hasDashCharged = false;

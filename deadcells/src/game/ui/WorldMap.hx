@@ -248,62 +248,31 @@ class WorldMap {
             }
         }
         if (dir != null) {
-            var curSelectRow: Int;
-            var var68: Int;
-            var var82: { var column: Int; var row: Int; var special: Int; };
-            var curSelectColumn: Int;
-            var curSelectColumn2: Int;
             switch (dir) {
                 case Up:
-                    curSelectRow = this.curSelect.row;
-                    if (curSelectRow > 0 && this.curSelect.special == -1) {
-                        var curSelect2: { var column: Int; var row: Int; var special: Int; };
-                        curSelect2 = this.curSelect;
-                        curSelect2.row--;
+                    if (this.curSelect.row > 0 && this.curSelect.special == -1) {
+                        this.curSelect.row--;
                     }
                     this.curSelect.special = -1;
                 case Down:
-                    if (tool.BankTool.hasGeneratedBank() && this.curSelect.column == tool.BankTool.getBankDepth()) {
-                        if (this.curSelect.row == this.levelObjects[this.curSelect.column].length - 1) {
-                            this.curSelect.special = 0;
-                        } else {
-                            var68 = this.curSelect.row;
-                            if (var68 < this.levelObjects[this.curSelect.column].length - 1 && this.curSelect.special == -1) {
-                                var82 = this.curSelect;
-                                var82.row++;
-                            }
-                            this.curSelect.special = -1;
-                        }
+                    if (tool.BankTool.hasGeneratedBank() && this.curSelect.column == tool.BankTool.getBankDepth() && this.curSelect.row == this.levelObjects[this.curSelect.column].length - 1) {
+                        this.curSelect.special = 0;
                     } else {
-                        var68 = this.curSelect.row;
-                        if (var68 < this.levelObjects[this.curSelect.column].length - 1 && this.curSelect.special == -1) {
-                            var82 = this.curSelect;
-                            var82.row++;
+                        if (this.curSelect.row < this.levelObjects[this.curSelect.column].length - 1 && this.curSelect.special == -1) {
+                            this.curSelect.row++;
                         }
                         this.curSelect.special = -1;
                     }
                 case Left:
-                    curSelectColumn = this.curSelect.column;
-                    if (curSelectColumn > 0) {
-                        var curSelect3: { var column: Int; var row: Int; var special: Int; };
-                        curSelect3 = this.curSelect;
-                        curSelect3.column--;
-                        var curSelect4: { var column: Int; var row: Int; var special: Int; };
-                        curSelect4 = this.curSelect;
-                        posPct *= this.levelObjects[this.curSelect.column].length - 1;
-                        curSelect4.row = Math.floor(posPct);
+                    if (this.curSelect.column > 0) {
+                        this.curSelect.column--;
+                        this.curSelect.row = Math.floor(posPct * (this.levelObjects[this.curSelect.column].length - 1));
                         this.curSelect.special = -1;
                     }
                 case Right:
-                    curSelectColumn2 = this.curSelect.column;
-                    if (curSelectColumn2 < this.levelObjects.length - 1) {
-                        var curSelect5: { var column: Int; var row: Int; var special: Int; };
-                        curSelect5 = this.curSelect;
-                        curSelect5.column++;
-                        var curSelect6: { var column: Int; var row: Int; var special: Int; };
-                        curSelect6 = this.curSelect;
-                        posPct *= this.levelObjects[this.curSelect.column].length - 1;
-                        curSelect6.row = Math.ceil(posPct);
+                    if (this.curSelect.column < this.levelObjects.length - 1) {
+                        this.curSelect.column++;
+                        this.curSelect.row = Math.ceil(posPct * (this.levelObjects[this.curSelect.column].length - 1));
                         this.curSelect.special = -1;
                     }
             }
@@ -395,8 +364,7 @@ class WorldMap {
         }
         levelCard.posChanged = true;
         levelCard.x = x;
-        var var61: Float = this.get_bannerHeight() * 0.5;
-        var var62: Float = y - var61;
+        var var62: Float = y - this.get_bannerHeight() * 0.5;
         levelCard.posChanged = true;
         levelCard.y = var62;
         levelCard.name = level_.id;
@@ -404,31 +372,13 @@ class WorldMap {
         var showFlame: Bool = level_.id == this.curLevel.map.id;
         var showBossIcon: Bool;
         if (visible) {
-            var var25: Null<Int> = 0;
-            var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
             var zzShiftGen0: Null<Int> = null;
             var zzShiftLoot0: Null<Int> = null;
             var zzShiftGameplay0: Null<Int> = null;
+            var zzShiftMeta0: Null<Int> = 0;
             var zzShiftVisual0: Null<Int> = null;
-            var var29: Bool;
-            if (zzShiftGen0 != null) {
-                var29 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
-            } else {
-                if (zzShiftLoot0 != null) {
-                    var29 = levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
-                } else {
-                    if (zzShiftGameplay0 != null) {
-                        var29 = levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0;
-                    } else {
-                        if (var25 != null) {
-                            var29 = levelFlagsProps.metaFlags & 1 << cast(var25, Int) != 0;
-                        } else {
-                            var29 = zzShiftVisual0 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
-                        }
-                    }
-                }
-            }
-            showBossIcon = var29;
+            var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
+            showBossIcon = zzShiftGen0 != null ? levelFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0 : zzShiftLoot0 != null ? levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0 : zzShiftGameplay0 != null ? levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay0, Int) != 0 : zzShiftMeta0 != null ? levelFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0 : zzShiftVisual0 == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
         } else {
             showBossIcon = false;
         }
@@ -436,6 +386,7 @@ class WorldMap {
             var var70: Null<Int> = 0;
             var var31: Null<Float> = 0.5;
             var var32: Null<Float> = 0.5;
+            var zzSmooth1: Null<Bool> = null;
             if (var32 == null) {
                 var32 = 0.0;
             }
@@ -455,7 +406,6 @@ class WorldMap {
             beheadedFlamePivot.centerFactorY = cast(var32, Float);
             beheadedFlamePivot.usingFactor = true;
             beheadedFlamePivot.isUndefined = false;
-            var zzSmooth1: Null<Bool> = null;
             if (zzSmooth1 != null) {
                 beheadedFlame.smooth = zzSmooth1;
             }
@@ -481,6 +431,7 @@ class WorldMap {
             var var109: Null<Int> = 0;
             var var111: Null<Float> = 0.5;
             var var113: Null<Float> = 0.5;
+            var zzSmooth2: Null<Bool> = null;
             if (var113 == null) {
                 var113 = 0.0;
             }
@@ -500,7 +451,6 @@ class WorldMap {
             bossIconPivot.centerFactorY = cast(var113, Float);
             bossIconPivot.usingFactor = true;
             bossIconPivot.isUndefined = false;
-            var zzSmooth2: Null<Bool> = null;
             if (zzSmooth2 != null) {
                 bossIcon.smooth = zzSmooth2;
             }

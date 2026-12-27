@@ -327,7 +327,8 @@ class Crypt extends BiomeDisp {
     public function addVault(z: DecoZone): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var rngRandom: ((Int) -> Int) = this.rng.random;
-        if (0 < 0 || !levelSlib.groups.exists("vault") || (levelSlib.groups.get("vault") : LibGroup).frames.length <= 0) {
+        var i: Int = 0;
+        if (i < 0 || !levelSlib.groups.exists("vault") || (levelSlib.groups.get("vault") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "vault";
         }
         var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("vault") : LibGroup).frames.length);
@@ -377,7 +378,12 @@ class Crypt extends BiomeDisp {
             }
             var var111: AnimManager = fx._animManager;
             if (!var111.destroyed && var111.stack.length > 0) {
-                var111.stack[var111.stack.length - 1].speed = 0.25;
+                var stack2: Array<AnimInstance>;
+                stack2 = cast var111.stack;
+                var var48: Int;
+                var48 = var111.stack.length;
+                var48 = var111.stack.length - 1;
+                stack2[var48].speed = 0.25;
             }
             super.addDecoLight(px, py - 24, "Lantern");
         }

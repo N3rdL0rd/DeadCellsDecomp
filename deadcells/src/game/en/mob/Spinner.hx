@@ -51,15 +51,11 @@ class Spinner extends en.Mob {
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var71: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -73,9 +69,7 @@ class Spinner extends en.Mob {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -92,9 +86,7 @@ class Spinner extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -106,9 +98,7 @@ class Spinner extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -129,13 +119,9 @@ class Spinner extends en.Mob {
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var loader: LevelMap;
         var var25: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var10: LevelMap;
         var var52: LevelMap;
-        var arg0Cx2: Int;
-        var arg0Cy: Int;
         var var63: Int;
         if (this.cd.fastCheck.exists(65011712)) {
             if (this._level != null) {
@@ -150,9 +136,7 @@ class Spinner extends en.Mob {
                     } else {
                         var25 = this._level.map;
                     }
-                    arg0Cx = this.cx;
-                    var28 = this.cy + 1;
-                    if (var25.hasColl(arg0Cx, var28)) {
+                    if (var25.hasColl(this.cx, this.cy + 1)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             var10 = null;
@@ -172,10 +156,8 @@ class Spinner extends en.Mob {
                     } else {
                         return false;
                     }
-                    arg0Cx2 = this.cx;
-                    arg0Cy = this.cy;
-                    if (arg0Cx2 >= 0 && arg0Cx2 < var52.wid && arg0Cy >= 0 && arg0Cy < var52.hei) {
-                        var63 = var52.collisions[arg0Cx2 + arg0Cy * var52.wid];
+                    if (this.cx >= 0 && this.cx < var52.wid && this.cy >= 0 && this.cy < var52.hei) {
+                        var63 = var52.collisions[this.cx + this.cy * var52.wid];
                     } else {
                         return false;
                     }
@@ -189,15 +171,11 @@ class Spinner extends en.Mob {
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         var get2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         var var21: Bool;
         if (this._level != null) {
             if (this._level == null) {
@@ -211,9 +189,7 @@ class Spinner extends en.Mob {
                 } else {
                     var26 = this._level.map;
                 }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         var8 = null;
@@ -230,9 +206,7 @@ class Spinner extends en.Mob {
                             } else {
                                 var51 = this._level.map;
                             }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
@@ -244,9 +218,7 @@ class Spinner extends en.Mob {
                         } else {
                             var51 = this._level.map;
                         }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }

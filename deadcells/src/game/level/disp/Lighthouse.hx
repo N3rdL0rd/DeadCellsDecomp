@@ -1065,33 +1065,13 @@ class Lighthouse extends DynamicBiomeDisp {
         var _tween: Tween;
         if (inBossFight) {
             var tw2: Tweenie = this.tw;
-            var var9: (Void -> Dynamic) = () -> this.smogGradientSB.alpha;
-            var var10: (Void -> Float) = (var9 == null ? null : () -> cast(var9(), Float));
-            
-            
-
-            _tween = tw2.create_(var10, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
+            _tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * this.smogGradiengBossRoomAlpha, TType.TEaseIn, 1500.0);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-
             _tween = tw3.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth * this.smogGradiengBossRoomScale, TType.TEaseIn, 1500.0);
         } else {
             var tw4: Tweenie = this.tw;
-            
-            
-            
-            
-
             _tween = tw4.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha, TType.TEaseIn, 1500.0);
             var tw5: Tweenie = this.tw;
-            
-            
-            
-            
-
             _tween = tw5.create_(function(): Dynamic { return this.smogGradient.scaleX; }, function(_setV: Dynamic): Void { this.smogGradient.scaleX = cast(_setV, Float); }, null, this.smogGradientHeight / this.smogGradientImageWidth, TType.TEaseIn, 1500.0);
         }
     }

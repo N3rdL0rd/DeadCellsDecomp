@@ -32,20 +32,22 @@ class GroundPart extends Entity {
         this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         this.dy = -0.1 + Math.random() * 0.4;
         this.frict = 0.85 + Math.random() * 0.07000000000000006;
-        var var50: Float = Math.random() * 0.30000000000000004;
-        this.sprScaleX = this.sprScaleY = 0.8 + var50;
+        this.sprScaleX = this.sprScaleY = 0.8 + Math.random() * 0.30000000000000004;
         this.rot = (0.1 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
         this.isWood = _isWood;
         this.source = _source;
         this.scaleFade = 0.98 + Math.random() * 0.0050000000000000044;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(400556032, Math.random() * 0.3 * this.cd.baseFps, false);
+        var cd3: tool.Cooldown = this.cd;
+        cd2._setF(400556032, Math.random() * 0.3 * cd3.baseFps, false);
         if (!cast(fastDestroy, Bool)) {
-            var cd3: tool.Cooldown = this.cd;
-            cd3._setF(132120576, (10.0 + Math.random() * 5.0) * this.cd.baseFps, false);
-        } else {
             var cd4: tool.Cooldown = this.cd;
-            cd4._setF(132120576, (0.5 + Math.random() * 0.5) * this.cd.baseFps, false);
+            var cd5: tool.Cooldown = this.cd;
+            cd4._setF(132120576, (10.0 + Math.random() * 5.0) * cd5.baseFps, false);
+        } else {
+            var cd6: tool.Cooldown = this.cd;
+            var cd7: tool.Cooldown = this.cd;
+            cd6._setF(132120576, (0.5 + Math.random() * 0.5) * cd7.baseFps, false);
         }
         this.detectsWater = false;
         this.hasGravity = true;

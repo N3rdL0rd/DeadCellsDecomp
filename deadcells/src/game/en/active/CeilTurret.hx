@@ -320,13 +320,12 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function getAttackTarget(): Entity {
-        if ((this.snapped || this.floating) && this.affects[37].length > 0) {
+        if (!(this.snapped || this.floating) || this.affects[37].length > 0) {
             return null;
         }
         var t = this._team.get_targetHelper().init(this);
         t.filterByDeltaCells(this.activeCells);
-        var noOneWay: Null<Bool> = null;
-        t.filterBySight(null, noOneWay, null);
+        t.filterBySight(null, null, null);
         t.filterInCollisions();
         t.filterUntargetables();
         t.filterByClass(en.Mob);

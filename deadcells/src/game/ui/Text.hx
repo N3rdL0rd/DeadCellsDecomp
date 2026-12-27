@@ -462,6 +462,7 @@ class Text extends h2d.HtmlText {
             this.background.set_visible(true);
             this.background.drawRec(ctx);
             this.background.set_visible(false);
+            this.background.parentContainer = this.background.parentContainer;
         }
         super.draw(ctx);
     }

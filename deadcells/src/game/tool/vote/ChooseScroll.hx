@@ -58,13 +58,6 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
     }
 
     public override function onExpire(): Void {
-        var var24: String;
-        var var25: String;
-        var var23: String;
-        var var46: h2d.Tile = cast null;
-        var c: Int;
-        var e: en.inter.ItemDrop;
-        var iKind5: tool.InventItemKind;
         super.onExpire();
         var b: Int = super.getVoteCount("brut");
         var t: Int = super.getVoteCount("tact");
@@ -73,6 +66,9 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         var log2: LogManager = pr.Game.ME.log;
         var langT: GetText = Lang.t;
+        var var23: String;
+        var var24: String;
+        var var25: String;
         var iKind: tool.InventItemKind = i.kind;
         switch (iKind) {
             case Weapon(_):
@@ -82,8 +78,7 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
                 } else {
                     var24 = "";
                 }
-                var25 = (onlyName : LocaleString).add(var24);
-                var23 = var25;
+                var23 = (onlyName : LocaleString).add(var24);
             case Active(_):
                 var onlyName2: String = i.getOnlyName(false);
                 if (i.hasLevels()) {
@@ -178,107 +173,94 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         var var173: Int = Std.int(100.0 * super.getVotePct("brut"));
         var var7: Int = Std.int(100.0 * super.getVotePct("tact"));
         var var181: String = GetText.inlineL113(langT, "Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)", { _item: var23, _b: var173, _t: var7, _s: Std.int(100.0 * super.getVotePct("surv")) });
-        var iKind2: tool.InventItemKind = i.kind;
-        switch (iKind2) {
-            case Weapon(enumParam309):
-                var46 = Assets.getItem(enumParam309);
-            case Active(enumParam310):
-                var46 = Assets.getItem(enumParam310);
-            case Talisman(enumParam311):
-                var46 = Assets.getItem(enumParam311);
-            case BagItem(enumParam312):
-                var46 = Assets.getItem(enumParam312);
-            case __D_Passive:
-                var46 = null;
-            case Consumable(enumParam313):
-                var46 = Assets.getItem(enumParam313);
-            case PreciousLoot(enumParam314):
-                var46 = Assets.getItem(enumParam314);
-            case Meta(enumParam315):
-                var46 = Assets.getItem(enumParam315);
-            case Perk(enumParam316):
-                var46 = Assets.getItem(enumParam316);
-            case Skin(enumParam317):
-                var46 = Assets.getItem(enumParam317);
-            case Head(enumParam318):
-                var46 = Assets.getItem(enumParam318);
-            case Aspect(enumParam319):
-                var46 = Assets.getItem(enumParam319);
-            case BossRushStatueUnlock(enumParam320):
-                var46 = Assets.getItem(enumParam320);
-        }
+        log2.twitch(var181, null, 11388623, switch (i.kind) {
+            case Weapon(id): Assets.getItem(id);
+            case Active(id): Assets.getItem(id);
+            case Talisman(id): Assets.getItem(id);
+            case BagItem(id): Assets.getItem(id);
+            case __D_Passive: null;
+            case Consumable(id): Assets.getItem(id);
+            case PreciousLoot(id): Assets.getItem(id);
+            case Meta(id): Assets.getItem(id);
+            case Perk(id): Assets.getItem(id);
+            case Skin(id): Assets.getItem(id);
+            case Head(id): Assets.getItem(id);
+            case Aspect(id): Assets.getItem(id);
+            case BossRushStatueUnlock(id): Assets.getItem(id);
+        });
         var var207: String;
-        log2.twitch(var181, null, 11388623, var46);
         var iKind3: tool.InventItemKind = i.kind;
         switch (iKind3) {
-            case Weapon(var211):
-                var25 = var211;
-                var207 = var211;
-            case Active(var212):
-                var25 = var212;
-                var207 = var212;
-            case Talisman(var213):
-                var25 = var213;
-                var207 = var213;
-            case BagItem(var214):
-                var25 = var214;
-                var207 = var214;
+            case Weapon(v):
+                var25 = v;
+                var207 = v;
+            case Active(v):
+                var25 = v;
+                var207 = v;
+            case Talisman(v):
+                var25 = v;
+                var207 = v;
+            case BagItem(v):
+                var25 = v;
+                var207 = v;
             case __D_Passive:
                 var207 = null;
-            case Consumable(var216):
-                var25 = var216;
-                var207 = var216;
-            case PreciousLoot(var217):
-                var25 = var217;
-                var207 = var217;
-            case Meta(var218):
-                var25 = var218;
-                var207 = var218;
-            case Perk(var219):
-                var25 = var219;
-                var207 = var219;
-            case Skin(var220):
-                var25 = var220;
-                var207 = var220;
-            case Head(var221):
-                var25 = var221;
-                var207 = var221;
-            case Aspect(var222):
-                var25 = var222;
-                var207 = var222;
-            case BossRushStatueUnlock(var223):
-                var25 = var223;
-                var207 = var223;
+            case Consumable(v):
+                var25 = v;
+                var207 = v;
+            case PreciousLoot(v):
+                var25 = v;
+                var207 = v;
+            case Meta(v):
+                var25 = v;
+                var207 = v;
+            case Perk(v):
+                var25 = v;
+                var207 = v;
+            case Skin(v):
+                var25 = v;
+                var207 = v;
+            case Head(v):
+                var25 = v;
+                var207 = v;
+            case Aspect(v):
+                var25 = v;
+                var207 = v;
+            case BossRushStatueUnlock(v):
+                var25 = v;
+                var207 = v;
         }
+        var c: Int;
+        var e: en.inter.ItemDrop;
         if (var207 == null) {
             var iKind4: tool.InventItemKind = i.kind;
             switch (iKind4) {
-                case Weapon(enumParam321):
-                    var25 = enumParam321;
-                case Active(enumParam322):
-                    var25 = enumParam322;
-                case Talisman(enumParam323):
-                    var25 = enumParam323;
-                case BagItem(enumParam324):
-                    var25 = enumParam324;
+                case Weapon(v):
+                    var25 = v;
+                case Active(v):
+                    var25 = v;
+                case Talisman(v):
+                    var25 = v;
+                case BagItem(v):
+                    var25 = v;
                 case __D_Passive:
                     var25 = null;
-                case Consumable(enumParam325):
-                    var25 = enumParam325;
-                case PreciousLoot(enumParam326):
-                    var25 = enumParam326;
-                case Meta(enumParam327):
-                    var25 = enumParam327;
-                case Perk(enumParam328):
-                    var25 = enumParam328;
-                case Skin(enumParam329):
-                    var25 = enumParam329;
-                case Head(enumParam330):
-                    var25 = enumParam330;
-                case Aspect(enumParam331):
-                    var25 = enumParam331;
-                case BossRushStatueUnlock(enumParam332):
-                    var25 = enumParam332;
+                case Consumable(v):
+                    var25 = v;
+                case PreciousLoot(v):
+                    var25 = v;
+                case Meta(v):
+                    var25 = v;
+                case Perk(v):
+                    var25 = v;
+                case Skin(v):
+                    var25 = v;
+                case Head(v):
+                    var25 = v;
+                case Aspect(v):
+                    var25 = v;
+                case BossRushStatueUnlock(v):
+                    var25 = v;
             }
             if (var25 == null) {
                 c = 16757504;
@@ -299,34 +281,34 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
                 case "BrutalityUp", "SurvivalUp", "TacticUp":
                     pr.Game.ME.hero.applyItemPickEffect(pr.Game.ME.hero, i);
                 default:
-                    iKind5 = i.kind;
+                    var iKind5: tool.InventItemKind = i.kind;
                     switch (iKind5) {
-                        case Weapon(enumParam333):
-                            var25 = enumParam333;
-                        case Active(enumParam334):
-                            var25 = enumParam334;
-                        case Talisman(enumParam335):
-                            var25 = enumParam335;
-                        case BagItem(enumParam336):
-                            var25 = enumParam336;
+                        case Weapon(v):
+                            var25 = v;
+                        case Active(v):
+                            var25 = v;
+                        case Talisman(v):
+                            var25 = v;
+                        case BagItem(v):
+                            var25 = v;
                         case __D_Passive:
                             var25 = null;
-                        case Consumable(enumParam337):
-                            var25 = enumParam337;
-                        case PreciousLoot(enumParam338):
-                            var25 = enumParam338;
-                        case Meta(enumParam339):
-                            var25 = enumParam339;
-                        case Perk(enumParam340):
-                            var25 = enumParam340;
-                        case Skin(enumParam341):
-                            var25 = enumParam341;
-                        case Head(enumParam342):
-                            var25 = enumParam342;
-                        case Aspect(enumParam343):
-                            var25 = enumParam343;
-                        case BossRushStatueUnlock(enumParam344):
-                            var25 = enumParam344;
+                        case Consumable(v):
+                            var25 = v;
+                        case PreciousLoot(v):
+                            var25 = v;
+                        case Meta(v):
+                            var25 = v;
+                        case Perk(v):
+                            var25 = v;
+                        case Skin(v):
+                            var25 = v;
+                        case Head(v):
+                            var25 = v;
+                        case Aspect(v):
+                            var25 = v;
+                        case BossRushStatueUnlock(v):
+                            var25 = v;
                     }
                     if (var25 == null) {
                         c = 16757504;

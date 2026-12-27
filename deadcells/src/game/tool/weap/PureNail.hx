@@ -14,8 +14,11 @@ class PureNail extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         this.jumpStreakCount = 0;
         super(o, i);
-        this.hitObjectSounds = (cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0) : Array<hxd.res.Sound>);
-        for (cinf in this.wInfos.strikeChain) {
+        this.hitObjectSounds = ([] : Array<hxd.res.Sound>);
+        var strikeChain = this.wInfos.strikeChain;
+        var j = 0;
+        while (j < strikeChain.length) {
+            var cinf = strikeChain[j++];
             this.hitObjectSounds.push(hxd.Res.load(cinf.props.hitFx).toSound());
         }
         for (s in this.skills) {
@@ -112,44 +115,20 @@ class PureNail extends tool.Cooldown.Weapon {
                 var var4: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 if (var4 != null) {
                     var var27: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                    var cx2: Int;
-                    cx2 = owner2.cx;
-                    var var29: Int;
-                    var29 = owner2.cy + 1;
-                    var var52: LevelMap;
-                    var var54: Int;
-                    var var55: Int;
-                    if (cx2 < 0 || cx2 >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[cx2 + var29 * var27.wid] & 1 != 0) {
-                        var yr2: Float;
-                        yr2 = owner2.yr;
-                        var var10: LevelMap = (owner2._level == null ? null : owner2._level.map);
-                        var groundYr: Float;
-                        groundYr = var10.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
-                        if (yr2 >= groundYr && owner2.dy == 0.0) {
-                            var20 = true;
-                        } else {
-                            if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
-                                if (owner2._level == null) {
-                                    var52 = null;
-                                } else {
-                                    var52 = owner2._level.map;
-                                }
-                                var54 = owner2.cx;
-                                var55 = owner2.cy;
-                                var20 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
-                            } else {
-                                var20 = false;
-                            }
-                        }
+                    var cx2: Int = owner2.cx;
+                    var var29: Int = owner2.cy + 1;
+                    if (var27.hasColl(cx2, var29) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                        var20 = true;
                     } else {
                         if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
+                            var var52: LevelMap;
                             if (owner2._level == null) {
                                 var52 = null;
                             } else {
                                 var52 = owner2._level.map;
                             }
-                            var54 = owner2.cx;
-                            var55 = owner2.cy;
+                            var var54: Int = owner2.cx;
+                            var var55: Int = owner2.cy;
                             var20 = var54 >= 0 && var54 < var52.wid && var55 >= 0 && var55 < var52.hei && var52.collisions[var54 + var55 * var52.wid] & 512 != 0;
                         } else {
                             var20 = false;

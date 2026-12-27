@@ -35,14 +35,8 @@ class AncientTemple extends BiomeDisp {
         super(p, m, null);
         this.biome = biome;
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        var var58: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var58[0] = cast { inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask };
-        var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var58);
-        this.glowShader = new GlowKey(colorsData1);
-        var var64: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var64[0] = cast { inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var64);
-        this.bgGlowShader = new GlowKey(colorsData);
+        this.glowShader = new GlowKey([{ inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask }]);
+        this.bgGlowShader = new GlowKey([{ inner: 15554833, outer: 15026451, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }]);
         this.groupBackWalls.addShader(this.glowShader);
         this.groupBackWallProps.addShader(this.glowShader);
         this.groupBackProps.addShader(this.glowShader);
@@ -57,10 +51,9 @@ class AncientTemple extends BiomeDisp {
         while (k.hasNext()) {
             var k1: String;
             k1 = k.next();
-            var frames: Array<FrameData> = cast (groups.get(k1) : LibGroup).frames;
+            var frames: Array<FrameData> = (groups.get(k1) : LibGroup).frames;
             if (k1.indexOf("foliageGround", null) == 0) {
-                var framesLength: Int = frames.length;
-                for (i in 0...framesLength) {
+                for (i in 0...frames.length) {
                     if (frames[i] != null) {
                         this.groundFoliageDeck.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
                     }
@@ -213,7 +206,7 @@ class AncientTemple extends BiomeDisp {
                 var var18: Bool;
                 if (min2 >= 2) {
                     var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    lmap2 = (this : level.LevelDisp).lmap;
                     var zXmin: Int;
                     zXmin = z.xmin;
                     var var72: Int;
@@ -226,7 +219,7 @@ class AncientTemple extends BiomeDisp {
                 var var23: Bool;
                 if (var18) {
                     var lmap3: LevelMap;
-                    lmap3 = this.lmap;
+                    lmap3 = (this : level.LevelDisp).lmap;
                     var zXmin2: Int;
                     zXmin2 = z.xmin;
                     var var88: Int;
@@ -239,7 +232,7 @@ class AncientTemple extends BiomeDisp {
                 if (var23) {
                     var var112: String;
                     var112 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
-                    super.addTile(this.groupBackProps, var112, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    super.addTile((this : level.LevelDisp).groupBackProps, var112, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmin1: Int;
                     xmin1 = xmin + min2;
@@ -250,7 +243,7 @@ class AncientTemple extends BiomeDisp {
                 var var163: Bool;
                 if (min3 >= 2) {
                     var lmap4: LevelMap;
-                    lmap4 = this.lmap;
+                    lmap4 = (this : level.LevelDisp).lmap;
                     var var144: Int;
                     var144 = z.xmax - 1;
                     var var146: Int;
@@ -263,7 +256,7 @@ class AncientTemple extends BiomeDisp {
                 var var187: Bool;
                 if (var163) {
                     var lmap5: LevelMap;
-                    lmap5 = this.lmap;
+                    lmap5 = (this : level.LevelDisp).lmap;
                     var var167: Int;
                     var167 = z.xmax - 1;
                     var var170: Int;
@@ -276,7 +269,7 @@ class AncientTemple extends BiomeDisp {
                 if (var187) {
                     var var197: String;
                     var197 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
-                    super.addTile(this.groupBackProps, var197, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                    super.addTile((this : level.LevelDisp).groupBackProps, var197, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     var xmax1: Int;
                     xmax1 = xmax - min3;
@@ -288,7 +281,7 @@ class AncientTemple extends BiomeDisp {
                 var var265: Bool;
                 if (min4 >= 2) {
                     var lmap6: LevelMap;
-                    lmap6 = this.lmap;
+                    lmap6 = (this : level.LevelDisp).lmap;
                     var var246: Int;
                     var246 = z.xmax - 1;
                     var var248: Int;
@@ -301,7 +294,7 @@ class AncientTemple extends BiomeDisp {
                 var var289: Bool;
                 if (var265) {
                     var lmap7: LevelMap;
-                    lmap7 = this.lmap;
+                    lmap7 = (this : level.LevelDisp).lmap;
                     var var269: Int;
                     var269 = z.xmax - 1;
                     var var272: Int;
@@ -314,7 +307,7 @@ class AncientTemple extends BiomeDisp {
                 if (var289) {
                     var var299: String;
                     var299 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
-                    super.addTile(this.groupBackProps, var299, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                    super.addTile((this : level.LevelDisp).groupBackProps, var299, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min4;
                     remainingWid -= min4 + 1;
@@ -324,7 +317,7 @@ class AncientTemple extends BiomeDisp {
                 var var365: Bool;
                 if (min5 >= 2) {
                     var lmap8: LevelMap;
-                    lmap8 = this.lmap;
+                    lmap8 = (this : level.LevelDisp).lmap;
                     var zXmin3: Int;
                     zXmin3 = z.xmin;
                     var var348: Int;
@@ -337,7 +330,7 @@ class AncientTemple extends BiomeDisp {
                 var var387: Bool;
                 if (var365) {
                     var lmap9: LevelMap;
-                    lmap9 = this.lmap;
+                    lmap9 = (this : level.LevelDisp).lmap;
                     var zXmin4: Int;
                     zXmin4 = z.xmin;
                     var var370: Int;
@@ -350,7 +343,7 @@ class AncientTemple extends BiomeDisp {
                 if (var387) {
                     var var397: String;
                     var397 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
-                    super.addTile(this.groupBackProps, var397, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    super.addTile((this : level.LevelDisp).groupBackProps, var397, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmin += min5;
                     remainingWid -= min5 + 1;

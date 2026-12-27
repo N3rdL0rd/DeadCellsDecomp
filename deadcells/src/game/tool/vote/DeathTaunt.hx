@@ -378,88 +378,87 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: haxe.ds.StringMap<{ var c: Int; var s: String; }>;
-        var var36: Int;
-        var k0: String;
-        var var53: Int;
-        var v0: { var c: Int; var s: String; };
-        var var16: String;
-        var var66: Int;
-        var var79: Int;
-        var var21: String;
-        var v01: String;
-        super.unserialize(__ctx);
-                var var23: Int = __ctx.input.get(__ctx.inPos++);
-        if (var23 == 128) {
-            var23 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var30: Int = var23;
-        if (var23 == 0) {
-            var8 = null;
-        } else {
-            var8 = new haxe.ds.StringMap<{ var c: Int; var s: String; }>();
-            while (true) {
-                var30--;
-                if (var30 <= 0) {
-                    break;
-                }
-                                var36 = __ctx.input.get(__ctx.inPos++);
-                if (var36 == 128) {
-                    var36 = __ctx.input.getInt32(__ctx.inPos);
+    var var8: haxe.ds.StringMap<{ var c: Int; var s: String; }>;
+    var k0: String;
+    var var53: Int;
+    var v0: { var c: Int; var s: String; };
+    var var16: String;
+    var var66: Int;
+    var var79: Int;
+    var var21: String;
+    var v01: String;
+    super.unserialize(__ctx);
+    var var23: Int = __ctx.input.get(__ctx.inPos++);
+    if (var23 == 128) {
+        var23 = __ctx.input.getInt32(__ctx.inPos);
+        __ctx.inPos += 4;
+    }
+    var i: Int = var23;
+    if (var23 == 0) {
+        var8 = null;
+    } else {
+        var8 = new haxe.ds.StringMap<{ var c: Int; var s: String; }>();
+        while (--i > 0) {
+            var var36: Int = __ctx.input.get(__ctx.inPos++);
+            if (var36 == 128) {
+                var36 = __ctx.input.getInt32(__ctx.inPos);
+                __ctx.inPos += 4;
+            }
+            if (var36 == 0) {
+                k0 = null;
+            } else {
+                var l: Int = var36 - 1;
+                k0 = __ctx.input.getString(__ctx.inPos, l, null);
+                __ctx.inPos += l;
+            }
+            var53 = __ctx.input.get(__ctx.inPos++);
+            if (var53 == 128) {
+                var53 = __ctx.input.getInt32(__ctx.inPos);
+                __ctx.inPos += 4;
+            }
+            if (var53 == 0) {
+                v0 = null;
+            } else {
+                var flags: Int = var53 - 1;
+                var16 = null;
+                var66 = __ctx.input.get(__ctx.inPos++);
+                if (var66 == 128) {
+                    var66 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
-                if (var36 == 0) {
-                    k0 = null;
-                } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var36 - 1, null);
-                    __ctx.inPos += var36 - 1;
-                }
-                                var53 = __ctx.input.get(__ctx.inPos++);
-                if (var53 == 128) {
-                    var53 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var53 == 0) {
-                    v0 = null;
-                } else {
-                    var16 = null;
-                                        var66 = __ctx.input.get(__ctx.inPos++);
-                    if (var66 == 128) {
-                        var66 = __ctx.input.getInt32(__ctx.inPos);
+                if (flags & 1 != 0) {
+                    var79 = __ctx.input.get(__ctx.inPos++);
+                    if (var79 == 128) {
+                        var79 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
-                    if (var53 - 1 & 1 != 0) {
-                                                var79 = __ctx.input.get(__ctx.inPos++);
-                        if (var79 == 128) {
-                            var79 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        if (var79 == 0) {
-                            var21 = null;
-                        } else {
-                            var21 = __ctx.input.getString(__ctx.inPos, var79 - 1, null);
-                            __ctx.inPos += var79 - 1;
-                        }
-                        var16 = var21;
+                    if (var79 == 0) {
+                        var21 = null;
+                    } else {
+                        var l2: Int = var79 - 1;
+                        var21 = __ctx.input.getString(__ctx.inPos, l2, null);
+                        __ctx.inPos += l2;
                     }
-                    v0 = { c: var66, s: var16 };
+                    var16 = var21;
                 }
-                var8.set(k0, v0);
+                v0 = { c: var66, s: var16 };
             }
+            var8.set(k0, v0);
         }
-        this.words = var8;
-                var var97: Int = __ctx.input.get(__ctx.inPos++);
-        if (var97 == 128) {
-            var97 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var97 == 0) {
-            v01 = null;
-        } else {
-            v01 = __ctx.input.getString(__ctx.inPos, var97 - 1, null);
-            __ctx.inPos += var97 - 1;
-        }
-        this.reason = v01;
     }
+    this.words = var8;
+    var var97: Int = __ctx.input.get(__ctx.inPos++);
+    if (var97 == 128) {
+        var97 = __ctx.input.getInt32(__ctx.inPos);
+        __ctx.inPos += 4;
+    }
+    if (var97 == 0) {
+        v01 = null;
+    } else {
+        var l3: Int = var97 - 1;
+        v01 = __ctx.input.getString(__ctx.inPos, l3, null);
+        __ctx.inPos += l3;
+    }
+    this.reason = v01;
+}
 }

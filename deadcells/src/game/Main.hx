@@ -596,9 +596,7 @@ class Main extends Process {
             this.onSecondFrame();
         }
         if (this.waitToExit > 0) {
-            var var16: Int = this.waitToExit - 1;
-            this.waitToExit = var16;
-            if (var16 == 0 && Boot.exit()) {
+            if (--this.waitToExit == 0 && Boot.exit()) {
                 return;
             }
         }
@@ -607,8 +605,7 @@ class Main extends Process {
             this.writeSave();
         }
         if (pr.Game.ME != null && pr.Game.ME.isGameTimeRunning()) {
-            var data2: tool.GameData = pr.Game.ME.data;
-            data2.gameTimeS += this.tmod / 60.0;
+            pr.Game.ME.data.gameTimeS += this.tmod / 60.0;
         }
         if (pr.Game.ME != null && !pr.Game.ME.destroyed && pr.Game.ME.curLevel != null && !pr.Game.ME.curLevel.destroyed) {
             pr.Game.ME.curLevel.permanentTW.update(this.tmod);

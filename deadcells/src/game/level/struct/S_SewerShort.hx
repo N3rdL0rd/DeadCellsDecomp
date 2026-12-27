@@ -29,16 +29,16 @@ class S_SewerShort extends Scoring {
 
     public override function addTeleports(): Void {
         super.addTeleports();
-        var all2: Array<RoomNode> = cast this.all;
-        var var4: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
-        all2.sort(var4);
+        this.all.sort((a: RoomNode, b: RoomNode) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         for (n in this.all) {
-            if (n.parent != null && n.spawnDistance > 1) {
-                if (n.parent.group == 19 && n.parent.calcTypeDistance("Teleport", true) > 1) {
-                    super.createNode("Teleport", null, null, null).addBefore(n, null);
-                }
-                if (n.group == 19 && n.parent.calcTypeDistance("Teleport", true) > 1) {
-                    super.createNode("Teleport", null, null, null).addBefore(n, null);
+            if (n.parent != null) {
+                if (n.spawnDistance > 1) {
+                    if (n.parent.group == 19 && n.parent.calcTypeDistance("Teleport", true) > 1) {
+                        super.createNode("Teleport", null, null, null).addBefore(n, null);
+                    }
+                    if (n.group == 19 && n.parent.calcTypeDistance("Teleport", true) > 1) {
+                        super.createNode("Teleport", null, null, null).addBefore(n, null);
+                    }
                 }
             }
         }

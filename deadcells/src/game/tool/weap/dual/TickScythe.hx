@@ -38,11 +38,7 @@ class CombinedTickScythe extends tool.Cooldown.Weapon {
 
     public override function setWeaponGlow(): Void {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = this.owner.getGlowColorsData();
-        var var5: { var inner: Int; @:optional var key: Null<Int>; } = cast {};
-        var5.key = tool.Cooldown.Weapon.WEAPON_GLOW_KEY;
-        var var12: Int = (this.lastWeap.get_curSkillInf().glowColor == null ? 16777215 : cast(this.lastWeap.get_curSkillInf().glowColor, Int));
-        var5.inner = var12;
-        colorsData.push(cast var5);
+        colorsData.push({ key: tool.Cooldown.Weapon.WEAPON_GLOW_KEY, inner: (this.lastWeap.get_curSkillInf().glowColor == null ? 16777215 : cast(this.lastWeap.get_curSkillInf().glowColor, Int)) });
         this.owner.setGlowDatas(colorsData, null);
     }
 

@@ -3669,22 +3669,18 @@ class TwitchVote implements hxbit.Serializable {
         this.voteTexts = ([] : Array<Text>);
         var best: Int = 0;
         var visibleVotes: Int = 0;
-        var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; } = null;
-        for (v_it in this.votes) {
-            v = v_it;
+        var v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; };
+        for (v in this.votes) {
             if (v.aliasOf == null) {
                 visibleVotes++;
             }
-            var vCount: Int;
-            vCount = v.count;
-            var var54: Int = (vCount < best ? best : vCount);
-            best = var54;
+            best = (v.count < best ? best : v.count);
         }
         var longestWidth: Int = 0;
         var tf: Text;
         if (this.longVoteLabels) {
             for (v in this.votes) {
-                tf = new Text(null, null, null, 1.0, null, null);
+                tf = new Text(null, null, null, null, null, null);
                 tf.set_text(v.cmdId);
                 if (longestWidth < tf.get_textWidth()) {
                     longestWidth = tf.get_textWidth();
@@ -3705,144 +3701,76 @@ class TwitchVote implements hxbit.Serializable {
             vw = new h2d.Flow(this.voteFlow);
             vws.push(vw);
             vw.set_isVertical(true);
-            var c: Int;
-            c = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : 16777215);
+            var c: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : 16777215);
             var tf1: Text;
             if (v.label != null) {
                 if (this.longVoteLabels) {
                     vw.set_isVertical(false);
                     vw.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-                    tf1 = new Text(vw, null, null, 1.0, null, null);
+                    tf1 = new Text(vw, null, null, null, null, null);
                     this.voteTexts.push(tf1);
                     tf1.set_textColor(16777215);
                     tf1.set_text(v.cmdId);
                     vw.getProperties(tf1).minWidth = longestWidth;
-                    tf = new Text(vw, null, null, 1.0, null, null);
+                    tf = new Text(vw, null, null, null, null, null);
                     this.voteTexts.push(tf);
                     tf.set_text("{=>@MI}");
-                    tf = new Text(vw, null, null, 1.0, null, null);
+                    tf = new Text(vw, null, null, null, null, null);
                     this.voteTexts.push(tf);
-                    var var128: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
-                    tf.set_textColor(var128);
-                    var vLabel: String;
-                    vLabel = v.label;
-                    var var41: String;
+                    tf.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
+                    var vLabel: String = v.label;
+                    var pctStr: String;
                     if (this.showPct) {
-                        var var132: Int;
-                        var132 = 0;
-                        var var133: Int;
-                        if (total == 0) {
-                            var133 = 0;
-                        } else {
-                            var var134: Int;
-                            var134 = 100;
-                            var var135: Int;
-                            var135 = 100 * (v.count : Int);
-                            var var136: Float;
-                            var136 = var135;
-                            var133 = Std.int(var136 / total);
-                        }
-                        var var43: hl.Ref<Int>;
-                        var43 = new hl.Ref(var133);
-                        var var44: hl.Bytes;
-                        var44 = Native.n6267_itos(var133, var43);
-                        var var138: String;
-                        var138 = " (" + (@:privateAccess String.__alloc__(var44, var133));
-                        var41 = var138 + "%)";
+                        var pct: Int = (total == 0 ? 0 : Std.int(100 * v.count / total));
+                        pctStr = " (" + pct + "%)";
                     } else {
-                        var41 = "";
+                        pctStr = "";
                     }
-                    tf.set_text(vLabel + var41);
+                    tf.set_text(vLabel + pctStr);
                 } else {
-                    tf1 = new Text(vw, null, null, 1.0, null, null);
+                    tf1 = new Text(vw, null, null, null, null, null);
                     this.voteTexts.push(tf1);
-                    var var160: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int));
-                    tf1.set_textColor(var160);
-                    var vLabel2: String;
-                    vLabel2 = v.label;
-                    var var179: String;
+                    tf1.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
+                    var vLabel2: String = v.label;
+                    var pctStr2: String;
                     if (this.showPct) {
-                        var var164: Int;
-                        var164 = 0;
-                        var var165: Int;
-                        if (total == 0) {
-                            var165 = 0;
-                        } else {
-                            var var166: Int;
-                            var166 = 100;
-                            var var168: Int;
-                            var168 = 100 * (v.count : Int);
-                            var var169: Float;
-                            var169 = var168;
-                            var165 = Std.int(var169 / total);
-                        }
-                        var var173: hl.Ref<Int>;
-                        var173 = new hl.Ref(var165);
-                        var var174: hl.Bytes;
-                        var174 = Native.n6267_itos(var165, var173);
-                        var var176: String;
-                        var176 = " (" + (@:privateAccess String.__alloc__(var174, var165));
-                        var179 = var176 + "%)";
+                        var pct2: Int = (total == 0 ? 0 : Std.int(100 * v.count / total));
+                        pctStr2 = " (" + pct2 + "%)";
                     } else {
-                        var179 = "";
+                        pctStr2 = "";
                     }
-                    tf1.set_text(vLabel2 + var179);
-                    tf = new Text(vw, null, null, 1.0, null, null);
+                    tf1.set_text(vLabel2 + pctStr2);
+                    tf = new Text(vw, null, null, null, null, null);
                     this.voteTexts.push(tf);
                     tf.set_text(v.cmdId);
                     tf.set_textColor(16777215);
                 }
             } else {
-                tf1 = new Text(vw, null, null, 1.0, null, null);
+                tf1 = new Text(vw, null, null, null, null, null);
                 this.voteTexts.push(tf1);
-                var vCmdId: String;
-                vCmdId = v.cmdId;
-                var var218: String;
+                var vCmdId: String = v.cmdId;
+                var pctStr3: String;
                 if (this.showPct) {
-                    var var203: Int;
-                    var203 = 0;
-                    var var204: Int;
-                    if (total == 0) {
-                        var204 = 0;
-                    } else {
-                        var var205: Int;
-                        var205 = 100;
-                        var var207: Int;
-                        var207 = 100 * (v.count : Int);
-                        var var208: Float;
-                        var208 = var207;
-                        var204 = Std.int(var208 / total);
-                    }
-                    var var212: hl.Ref<Int>;
-                    var212 = new hl.Ref(var204);
-                    var var213: hl.Bytes;
-                    var213 = Native.n6267_itos(var204, var212);
-                    var var215: String;
-                    var215 = " (" + (@:privateAccess String.__alloc__(var213, var204));
-                    var218 = var215 + "%)";
+                    var pct3: Int = (total == 0 ? 0 : Std.int(100 * v.count / total));
+                    pctStr3 = " (" + pct3 + "%)";
                 } else {
-                    var218 = "";
+                    pctStr3 = "";
                 }
-                tf1.set_text(vCmdId + var218);
+                tf1.set_text(vCmdId + pctStr3);
                 tf1.set_textColor(c);
             }
         }
         this.voteFlow.onBeforeReflow = () -> {
-        for (tf in this.voteTexts) {
-            tf.onResize();
-        }
-        var var11: Int = 0;
-        while (true) {
-            var length2: Int = vws.length;
-            if (var11 >= length2) {
-                break;
+            for (tf in this.voteTexts) {
+                tf.onResize();
             }
-            var vw: h2d.Flow = vws[var11];
-            var11++;
-            vw.reflow();
-        }
-        return;
-    };
+            var var11: Int = 0;
+            while (var11 < vws.length) {
+                var vw2: h2d.Flow = vws[var11];
+                var11++;
+                vw2.reflow();
+            }
+        };
     }
 
     public function isSuspended(): Bool {

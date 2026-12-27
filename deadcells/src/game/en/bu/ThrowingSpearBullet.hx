@@ -48,21 +48,15 @@ class ThrowingSpearBullet extends en.Bullet {
         var var40: Float = (this.cd.fastCheck.exists(1512046592) ? 0.5 : cast((cast Data.item.byId.get("ThrowingSpear") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.duration, Float));
         a.lockFor(var40);
         a.allowManualRecovery = true;
-        var aCd2: tool.Cooldown = a.cd;
-        aCd2._setF(1954545664, 0.2 * a.cd.baseFps, false);
+        a.cd._setF(1954545664, 0.2 * a.cd.baseFps, false);
         a.doCustomFx = function() {
-        var var29: Float;
-        var var15: Bool;
         var fx2: Fx = a._level.fx;
         var var4: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        if (a.spr != null) {
-            var29 = a.spr.y;
-        } else {
-            var29 = (a.cy + a.yr) * 24.0;
-        }
+        var var29: Float = (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0);
         var var36: Float = a.spr.rotation + 3.14;
         var aCd: tool.Cooldown = a.cd;
         var var38: Float = 0.33 * a.cd.baseFps;
+        var var15: Bool;
         if (aCd.fastCheck.exists(1514143744)) {
             var15 = true;
         } else {
@@ -72,15 +66,8 @@ class ThrowingSpearBullet extends en.Bullet {
         fx2.spearShine(var4, var29, var36, 40.0, 5728667, !var15);
     };
         a.onManualPickUp = () -> {
-        var var32: Float;
         var fx2: Fx = this._level.fx;
-        var var5: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        if (a.spr != null) {
-            var32 = a.spr.y;
-        } else {
-            var32 = (a.cy + a.yr) * 24.0;
-        }
-        fx2.pickUpSpear(var5, var32, a.spr.rotation + 3.14, 40.0, 5728667);
+        fx2.pickUpSpear((a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0), (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0), a.spr.rotation + 3.14, 40.0, 5728667);
         var audioRecv = a._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound), (a.cx + a.xr) * 24.0, (a.cy + a.yr) * 24.0 - a.hei * 0.5, null, null, null);
@@ -89,20 +76,12 @@ class ThrowingSpearBullet extends en.Bullet {
         a.doCustomUpdate = () -> {
         var var4: LevelMap;
         var var11: LevelMap;
-        var var54: Int;
         var var17: Bool;
         var var18: SpotFlags;
-        var var59: Int;
-        var var66: LevelMap;
-        var var76: Int;
         var var21: Bool;
         var var81: SpotFlags;
-        var var85: Int;
-        var var92: LevelMap;
-        var var102: Int;
         var var105: Bool;
         var var108: SpotFlags;
-        var var112: Int;
         var var117: Bool;
         if (!a.magneting) {
             if (this._level == null) {
@@ -118,7 +97,7 @@ class ThrowingSpearBullet extends en.Bullet {
                 } else {
                     var11 = this._level.map;
                 }
-                var54 = a.cx - a.dir + a.cy * var11.wid;
+                var var54: Int = a.cx - a.dir + a.cy * var11.wid;
                 if (var54 >= var11.fastSpots.length) {
                     var17 = false;
                 } else {
@@ -131,15 +110,15 @@ class ThrowingSpearBullet extends en.Bullet {
             }
             if (!var17) {
                 if (this._level == null) {
-                    var66 = null;
+                    var11 = null;
                 } else {
-                    var66 = this._level.map;
+                    var11 = this._level.map;
                 }
-                var76 = a.cx + a.cy * var66.wid;
-                if (var76 >= var66.fastSpots.length) {
+                var var76: Int = a.cx + a.cy * var11.wid;
+                if (var76 >= var11.fastSpots.length) {
                     var21 = false;
                 } else {
-                    var81 = var66.fastSpots[var76];
+                    var81 = var11.fastSpots[var76];
                     var spotK2: Int = 17;
                     if (var81 != null && (spotK2 > 31 ? var81.high : var81.low) & 1 << spotK2 != 0) { var21 = true; } else { var21 = false; }
                 }
@@ -148,15 +127,15 @@ class ThrowingSpearBullet extends en.Bullet {
             }
             if (!var21) {
                 if (this._level == null) {
-                    var92 = null;
+                    var11 = null;
                 } else {
-                    var92 = this._level.map;
+                    var11 = this._level.map;
                 }
-                var102 = a.cx + a.cy * var92.wid;
-                if (var102 >= var92.fastSpots.length) {
+                var var102: Int = a.cx + a.cy * var11.wid;
+                if (var102 >= var11.fastSpots.length) {
                     var105 = false;
                 } else {
-                    var108 = var92.fastSpots[var102];
+                    var108 = var11.fastSpots[var102];
                     var spotK3: Int = 27;
                     if (var108 != null && (spotK3 > 31 ? var108.high : var108.low) & 1 << spotK3 != 0) { var117 = true; } else { var117 = false; }
                     var105 = var117;

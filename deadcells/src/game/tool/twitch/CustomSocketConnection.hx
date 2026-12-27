@@ -174,35 +174,26 @@ class CustomSocketConnection {
     }
 
     public function update(): Void {
-        var buffer2: String;
-        var bufferLength: Int;
-        var var13: haxe.io.Error = cast null;
         if (this.destroyed || !this.connected && !this.connecting) {
             return;
         }
         try {
             while (true) {
                 try {
-                    buffer2 = this.buffer;
-                    this.buffer = buffer2 + Std.string(this.socket.input.read(1));
-                    bufferLength = this.buffer.length;
-                    if (bufferLength >= 2 && this.buffer.substring(this.buffer.length - 2, null) == "\r\n") {
+                    this.buffer += Std.string(this.socket.input.read(1));
+                    if (this.buffer.length >= 2 && this.buffer.substring(this.buffer.length - 2, null) == "\r\n") {
                         this.analyse(StringTools.trim(this.buffer));
                         this.buffer = "";
                     }
-                    continue;
-                } catch (var3:Dynamic) {
-                    if (Std.is(var3, haxe.io.Error)) {
-                        var13 = var3;
-                        if (var13 == haxe.io.Error.Blocked) {
-                            break;
-                        }
-                        throw var13;
+                } catch (var3:haxe.io.Error) {
+                    if (var3 == haxe.io.Error.Blocked) {
+                        break;
+                    } else {
+                        throw var3;
                     }
-                    throw var3;
                 }
             }
-        } catch (var3:Dynamic) {
+        } catch (e:Dynamic) {
             this.disconnect();
         }
     }

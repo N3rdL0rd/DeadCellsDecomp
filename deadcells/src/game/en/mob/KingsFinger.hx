@@ -48,65 +48,35 @@ class KingsFinger extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 8, null, function(): Bool {
-        var get2: LevelMap;
+        var var2: LevelMap;
         var var26: LevelMap;
-        var arg0Cx: Int;
-        var var28: Int;
         var arg0Yr: Float;
         var var8: LevelMap;
         var groundYr: Float;
         var var18: Bool;
         var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         if (this._level != null) {
-            if (this._level == null) {
-                get2 = null;
-            } else {
-                get2 = this._level.map;
-            }
-            if (get2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
+            var2 = (this._level == null ? null : this._level.map);
+            if (var2 != null) {
+                var26 = (this._level == null ? null : this._level.map);
+                if (var26.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
+                    var8 = (this._level == null ? null : this._level.map);
                     groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (arg0Yr >= groundYr && this.dy == 0.0) {
                         var18 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                            var51 = (this._level == null ? null : this._level.map);
+                            var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                         } else {
                             var18 = false;
                         }
                     }
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
+                        var51 = (this._level == null ? null : this._level.map);
+                        var18 = this.cx >= 0 && this.cx < var51.wid && this.cy >= 0 && this.cy < var51.hei && var51.collisions[this.cx + this.cy * var51.wid] & 512 != 0;
                     } else {
                         var18 = false;
                     }
@@ -125,36 +95,44 @@ class KingsFinger extends en.Mob {
         this.spr.get_anim().registerStateAnim("runShieldLoad", 2, null, () -> this.cd.fastCheck.exists(1845493760));
         this.spr.get_anim().registerStateAnim("walk", 1, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        var var92_src = ["stomp"];
-        var var28: Array<String> = ["idle", "walk"];
-        for (var92 in var92_src) {
-            for (var95 in var28) {
-                anim.registerTransition(var92, var95, "stompIdle", 1.0, false, null);
+        {
+            var anim: AnimManager = this.spr.get_anim();
+            var var92_src: Array<String> = ["stomp"];
+            var var28: Array<String> = ["idle", "walk"];
+            for (var92 in var92_src) {
+                for (var95 in var28) {
+                    anim.registerTransition(var92, var95, "stompIdle", 1.0, false, null);
+                }
             }
         }
-        var anim2: AnimManager = this.spr.get_anim();
-        var var122_src = ["runShield"];
-        var var118: Array<String> = ["idle", "walk"];
-        for (var122 in var122_src) {
-            for (var128 in var118) {
-                anim2.registerTransition(var122, var128, "runShieldIdle", 1.0, false, null);
+        {
+            var anim: AnimManager = this.spr.get_anim();
+            var var122_src: Array<String> = ["runShield"];
+            var var118: Array<String> = ["idle", "walk"];
+            for (var122 in var122_src) {
+                for (var128 in var118) {
+                    anim.registerTransition(var122, var128, "runShieldIdle", 1.0, false, null);
+                }
             }
         }
-        var anim3: AnimManager = this.spr.get_anim();
-        var var156_src = ["jump"];
-        var var152: Array<String> = ["idle", "walk"];
-        for (var156 in var156_src) {
-            for (var162 in var152) {
-                anim3.registerTransition(var156, var162, "jumpIdle", 1.0, false, null);
+        {
+            var anim: AnimManager = this.spr.get_anim();
+            var var156_src: Array<String> = ["jump"];
+            var var152: Array<String> = ["idle", "walk"];
+            for (var156 in var156_src) {
+                for (var162 in var152) {
+                    anim.registerTransition(var156, var162, "jumpIdle", 1.0, false, null);
+                }
             }
         }
-        var anim4: AnimManager = this.spr.get_anim();
-        var var190_src = ["stun"];
-        var var186: Array<String> = ["idle", "walk"];
-        for (var190 in var190_src) {
-            for (var196 in var186) {
-                anim4.registerTransition(var190, var196, "stunIdle", 1.0, false, null);
+        {
+            var anim: AnimManager = this.spr.get_anim();
+            var var190_src: Array<String> = ["stun"];
+            var var186: Array<String> = ["idle", "walk"];
+            for (var190 in var190_src) {
+                for (var196 in var186) {
+                    anim.registerTransition(var190, var196, "stunIdle", 1.0, false, null);
+                }
             }
         }
     }

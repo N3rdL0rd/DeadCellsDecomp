@@ -37,7 +37,7 @@ class CollectorSaying extends Pkg_ui_Process {
         this.bgColor = Color.capInt(2237002, 1.0, 0.32);
         this.shake = 0.0;
         super.createRootInLayers(p.root, Const.ROOT_DP_CTX_UI);
-        this.tf = new Text(null, null, null, 1.0, null, null);
+        this.tf = new Text(null, null, null, null, null, null);
         this.uMaxWid = 150;
         this.root.addChildAt(this.tf, 1);
         this.box = UIBox.drawBoxCollector(0.0, 0.0, this.padding, this.padding, this.bgColor);
@@ -59,13 +59,8 @@ class CollectorSaying extends Pkg_ui_Process {
         var stringBuf: StringBuf = new StringBuf();
         var stringBuf2: StringBuf = new StringBuf();
         var var82: String = this.text;
-        while (var82.length > 0) {
-            var match2: Bool = Text.REG_TAG.match(var82);
-            if (!match2) {
-                break;
-            }
-            var var89: Bool;
-            var89 = Text.REG_TAG.matched(2) == "img";
+        while (var82.length > 0 && Text.REG_TAG.match(var82)) {
+            var var89: Bool = Text.REG_TAG.matched(2) == "img";
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
             if (!var89) {
@@ -85,8 +80,7 @@ class CollectorSaying extends Pkg_ui_Process {
         this.cleanedText = this.tf.splitText(stringBuf.toString());
         this.charId = 0.0;
         var var43: Array<Int> = ([] : Array<Int>);
-        var cleanedTextLength: Int = this.cleanedText.length;
-        for (var45 in 0...cleanedTextLength) {
+        for (var45 in 0...this.cleanedText.length) {
             var43.push(cast(this.cleanedText.charCodeAt(var45), Int));
         }
         this.chars = var43;

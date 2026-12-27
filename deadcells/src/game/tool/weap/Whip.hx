@@ -16,48 +16,28 @@ class Whip extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
-        var owner2: en.Hero = this.owner;
-        var var36: Float = (owner2.cx + owner2.xr) * 24.0;
-        var ownerDir: Float = this.owner.dir;
-        var var12: tool.Area;
-        if (this.areas != null) {
-            var12 = this.areas[super.get_cycle()];
-        } else {
-            var12 = null;
-        }
-        var hitX: Float = var36 + ownerDir * var12.widPx;
-        var owner3: en.Hero = this.owner;
-        var hitY: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+        var owner2:en.Hero = this.owner;
+        var var36:Float = (owner2.cx + owner2.xr) * 24.0;
+        var ownerDir:Float = this.owner.dir;
+        var var12:tool.Area = this.areas != null ? this.areas[super.get_cycle()] : null;
+        var hitX:Float = var36 + ownerDir * var12.widPx;
+        var owner3:en.Hero = this.owner;
+        var hitY:Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
         if (!this.hasBelmontSkin()) {
             this.owner._level.fx.whipHit(hitX, hitY, cast(super.get_curSkillInf().glowColor, Int));
         }
         this.r = 24.0 * cast(super.get_curSkillInf().props.range, Float);
         this.perfectArea = new tool.Area(this.r, null);
-        var perfectArea2: tool.Area = this.perfectArea;
-        var owner4: en.Hero = this.owner;
-        var var23: tool.Area;
-        if (this.areas != null) {
-            var23 = this.areas[super.get_cycle()];
-        } else {
-            var23 = null;
-        }
-        perfectArea2.setRelativePos(owner4, var23.widPx, 0.0);
-        var anyHit: Bool = false;
-        var owner5: en.Hero = this.owner;
-        var e: tool.Team.TeamIterator;
-        if (owner5._team == null) {
-            e = null;
-        } else {
-            var var73: tool.Team = owner5._team;
-            e = var73.opponentsIterator.reset(var73);
-        }
+        this.perfectArea.setRelativePos(this.owner, (this.areas != null ? this.areas[super.get_cycle()] : null).widPx, 0.0);
+        var anyHit:Bool = false;
+        var owner5:en.Hero = this.owner;
+        var e:tool.Team.TeamIterator = owner5._team == null ? null : owner5._team.opponentsIterator.reset(owner5._team);
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!super.canHit(e1, null) && !this.canHitWith(e1, this.perfectArea)) {
-                continue;
+            var e1:Entity = e.next();
+            if (super.canHit(e1, null) || this.canHitWith(e1, this.perfectArea)) {
+                this.hitFromWeapon(e1);
+                anyHit = true;
             }
-            this.hitFromWeapon(e1);
-            anyHit = true;
         }
         return anyHit;
     }

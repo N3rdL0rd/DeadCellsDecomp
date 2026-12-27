@@ -496,10 +496,6 @@ class ReplaceItem extends Process {
     public function onSwap(): Void {
         var var19: String;
         var var135: NewItemDesc;
-        var var148: (Void -> Float);
-        var var150: ((Float) -> Void);
-        var var169: (Void -> Float);
-        var var171: ((Float) -> Void);
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
         var leftIsSelected: Bool = this.curDesc == this.liDesc;
@@ -508,30 +504,16 @@ class ReplaceItem extends Process {
         var t: NewItemDesc = this.liDesc;
         this.liDesc = this.riDesc;
         this.riDesc = t;
-        var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.liDesc.x; }, function(_setV: Dynamic) {
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return this.liDesc.x; }, function(_setV: Dynamic) {
         var arg0LiDesc: NewItemDesc = this.liDesc;
         arg0LiDesc.posChanged = true;
         arg0LiDesc.x = cast(_setV, Float);
-    }, null, xLeft, 200.0);
-        var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
-
-        _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.riDesc.x; }, function(_setV: Dynamic) {
+    }, null, xLeft, null, 200.0);
+        _tween = this.tw.create_(function(): Dynamic { return this.riDesc.x; }, function(_setV: Dynamic) {
         var arg0RiDesc: NewItemDesc = this.riDesc;
         arg0RiDesc.posChanged = true;
         arg0RiDesc.x = cast(_setV, Float);
-    }, null, xRight, 200.0);
+    }, null, xRight, null, 200.0);
         var heroInventory: tool.Inventory = pr.Game.ME.hero.inventory;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -584,22 +566,14 @@ class ReplaceItem extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            
-            
-            var var149: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
-            var150 = var149;
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, var150, null, var138, cast(v02, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var138, cast(v02, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
             var var158: Float = (this.riDesc == this.curDesc ? 0.5 : 1.0);
             var v03: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            
-            
-            var var170: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
-            var171 = var170;
-            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, var171, null, var158, cast(v03, Float) * 1000.0);
+            _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var158, cast(v03, Float) * 1000.0);
         }
     }
 

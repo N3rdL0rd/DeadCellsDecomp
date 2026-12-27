@@ -75,21 +75,14 @@ class Blowgun extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.removeIf(function(e: Entity): Bool {
-        var dir2: Int;
-        var var7: Int;
-        if (!Std.is(e, en.inter.Door) && !Std.is(e, en.inter.HiddenBlock)) {
-            var arg0Owner: en.Hero = this.owner;
-            dir2 = arg0Owner.dir;
-            if (e == null) {
-                var7 = arg0Owner.dir;
-            } else {
-                var7 = ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1);
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.inter.HiddenBlock)) {
+                return true;
             }
-        } else {
-            return true;
-        }
-        return dir2 != var7;
-    });
+            var arg0Owner: en.Hero = this.owner;
+            var dir2: Int = arg0Owner.dir;
+            var var7: Int = (e == null ? arg0Owner.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner.cx + arg0Owner.xr) * 24.0 ? -1 : 1));
+            return dir2 != var7;
+        });
         th.filterByDistance(rcase * 2.0, null, null);
         th.filterUntargetables();
         th.removeBreakables();
@@ -107,8 +100,7 @@ class Blowgun extends tool.Cooldown.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var var88: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
-            ang = var88;
+            ang = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon2: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -121,8 +113,7 @@ class Blowgun extends tool.Cooldown.Weapon {
         b.shootFromWeapon(this);
         b.maxDist = rcase * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().props.color, Int), 0.8, null);
-        var bSpr: HSprite = b.spr;
-                bSpr.set(null, "blowdart");
+        b.spr.set(null, "blowdart");
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         var var186: Null<Float> = cast 2;
         if (var186 == null) {
@@ -131,17 +122,17 @@ class Blowgun extends tool.Cooldown.Weapon {
         b.removeAllLights(true);
         b.createLight(glowColor2, 1.2 * cast(var186, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
-        if (a.isSuccess()) {
-            var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
-            e.setAffectS(90, cast(this.itemInf.props.duration, Float), dotDmg, null);
-        }
-    };
+            if (a.isSuccess()) {
+                var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
+                e.setAffectS(90, cast(this.itemInf.props.duration, Float), dotDmg, null);
+            }
+        };
         b.beforeHit = (e, a) -> a.setTag(2, Std.is(e, en.Mob) && this.owner.isBehind(e) && (cast e : en.Mob).canBeBackStabbed());
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         this.owner._level.fx.sonicShoot(this.owner.get_headX() + Math.cos(ang) * 15.0, this.owner.get_headY() + Math.sin(ang) * 15.0, ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxInnerColor, Int));
         FlashLight.create(this.owner._level, this.get_shootX(), this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int), 48.0, 0.8, null, null);
-        super.playReleaseSfx(null, null, false, null, null);
+        super.playReleaseSfx(null, null, (null : Null<Bool>), null, null);
         if (!this.cd.fastCheck.exists(1522532352)) {
             var ratio: Float = this.getAnimRatioFromAng(ang);
             var setPlayRatio2: AnimManager = this.owner.spr.get_anim().play("blowgunAtkShoot", null, null).setPlayRatio(ratio);

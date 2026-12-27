@@ -108,13 +108,7 @@ class StunMace extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var var9: Bool;
-        if (e.affects[8].length <= 0) {
-            var9 = e.affects[15].length > 0 || e.affects[23].length > 0;
-        } else {
-            var9 = true;
-        }
-        atk.setTag(2, var9);
+        atk.setTag(2, e.affects[8].length > 0 || e.affects[15].length > 0 || e.affects[23].length > 0);
         tool.atk.AttackUtils.hit(atk, e);
         var var45: Float = 0.2 * this.owner.dir * e.getDiminishingFactor(52, 2, 10, null);
         e.bump(var45, 0.0, null);

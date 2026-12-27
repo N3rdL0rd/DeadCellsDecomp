@@ -1425,6 +1425,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function doBatWave(): Void {
+        var f: (Float, Float, Int) -> Void = this.createBatPack;
         var bg2: HSprite = this.bg;
         var var15: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
@@ -1436,11 +1437,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot: SpritePivot = bg2.pivot;
+            if (!pivot.isUndefined && !pivot.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX + realX2);
                 var15.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot2: SpritePivot = bg2.pivot;
+                if (!pivot2.isUndefined && pivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -1449,11 +1452,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var pivot3: SpritePivot = bg2.pivot;
+            if (!pivot3.isUndefined && !pivot3.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX);
                 var15.y = -Std.int(bg2.pivot.coordY);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var pivot4: SpritePivot = bg2.pivot;
+                if (!pivot4.isUndefined && pivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -1463,7 +1468,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = var15.y;
         var x: Float = bg2.rawTile.width;
         var bg3: HSprite = this.bg;
-        var var119: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
             bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1472,50 +1476,51 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realY3: Float = frameData3.realY;
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
-            var119 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
-                var119.x = -Std.int(bg3.pivot.coordX + realX3);
-                var119.y = -Std.int(bg3.pivot.coordY + realY3);
+            var15 = new h2d.col.IPoint();
+            var pivot5: SpritePivot = bg3.pivot;
+            if (!pivot5.isUndefined && !pivot5.usingFactor) {
+                var15.x = -Std.int(bg3.pivot.coordX + realX3);
+                var15.y = -Std.int(bg3.pivot.coordY + realY3);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
-                    var119.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
-                    var119.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
+                var pivot6: SpritePivot = bg3.pivot;
+                if (!pivot6.isUndefined && pivot6.usingFactor) {
+                    var15.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
+                    var15.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
             var rawTileWidth2: Float = bg3.rawTile.width;
             var rawTileHeight2: Float = bg3.rawTile.height;
-            var119 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
-                var119.x = -Std.int(bg3.pivot.coordX);
-                var119.y = -Std.int(bg3.pivot.coordY);
+            var15 = new h2d.col.IPoint();
+            var pivot7: SpritePivot = bg3.pivot;
+            if (!pivot7.isUndefined && !pivot7.usingFactor) {
+                var15.x = -Std.int(bg3.pivot.coordX);
+                var15.y = -Std.int(bg3.pivot.coordY);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
-                    var119.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
-                    var119.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
+                var pivot8: SpritePivot = bg3.pivot;
+                if (!pivot8.isUndefined && pivot8.usingFactor) {
+                    var15.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
+                    var15.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                 }
             }
         }
-        bg3.rawTile.dx = var119.x;
-        bg3.rawTile.dy = var119.y;
+        bg3.rawTile.dx = var15.x;
+        bg3.rawTile.dy = var15.y;
         var y: Float = bg3.rawTile.height;
         var count: Int = 1;
         if (this.gameOverVersion) {
             count = 3000;
-            this.createBatPack(x, y, Std.int((cast 3000) * 0.1));
+            this.createBatPack(x, y, Std.int(count * 0.1));
+            var n1: Int = Std.int(count * 0.3);
+            var n2: Int = Std.int(count * 0.6);
             this.delayer.addS(null, function(): Void {
-
-        this.createBatPack(x, y, Std.int(count * 0.3));
-    
-        }, 0.4);
+                f(x, y, n1);
+            }, 0.4);
             this.delayer.addS(null, function(): Void {
-
-        this.createBatPack(x, y, Std.int(count * 0.6));
-    
-        }, 0.8);
+                f(x, y, n2);
+            }, 0.8);
         } else {
-            count = 3 + Std.random(4);
-            this.createBatPack(x, y, count);
+            this.createBatPack(x, y, 3 + Std.random(4));
         }
     }
 

@@ -162,11 +162,11 @@ class Crypt extends level.LevelStruct {
                 var37.push(var42);
             }
         }
-        var r: RoomNode = null;
-        for (r_it in var37) {
-            r = r_it;
-            if (r.calcTypeDistance("Teleport", false) > 1) {
-                r.rType = "Teleport";
+        var r2: RoomNode = null;
+        for (r_it2 in var37) {
+            r2 = r_it2;
+            if (r2.calcTypeDistance("Teleport", false) > 1) {
+                r2.rType = "Teleport";
             }
         }
         var var61: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -176,13 +176,15 @@ class Crypt extends level.LevelStruct {
             }
         }
         var rooms: Array<RoomNode> = var61;
-        var var19: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null ? null : (a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
+        var var19: ((RoomNode, RoomNode) -> Int) = (function(a: RoomNode, b: RoomNode): Int {
+            return Reflect.compare(a.spawnDistance, b.spawnDistance);
+        });
         rooms.sort(var19);
-        for (r in rooms) {
-            if (r.calcTypeDistance("Teleport", true) <= 2) {
+        for (r3 in rooms) {
+            if (r3.calcTypeDistance("Teleport", true) <= 2) {
                 continue;
             }
-            super.createTeleportBefore(r, null);
+            super.createTeleportBefore(r3, null);
         }
     }
 
