@@ -41,6 +41,7 @@ Transcripts are written when a function finishes.
 | `--effort` | max | Sent as `reasoning_effort`. |
 | `--max-batch` / `--linger-secs` | 64 / 3 | A longer linger gives bigger batches and more latency. |
 | `--turns` / `--submits` / `--stall` | 30 / 10 / 4 | Per-function budgets; the last two count rounds. |
+| `--reads` | 200 | Source reads and searches per function. Turns that only read cost no `--turns`. |
 | `--variants` | 4 | Bodies a model may send in one round. |
 | `--retry` | off | Retry ledger entries that did not match. |
 | `--compare A B` | | Score image B against image A and exit. |
@@ -63,7 +64,7 @@ Transcripts are written when a function finishes.
   Accepted only if something newly matches (a submitted body must itself) and nothing regresses.
 - **No stale images.** The output is deleted before each build. A killed compiler is an
   infrastructure error, never a candidate's fault.
-- **The harness decides.** Only the matcher's verdict commits. Reads without a submission are capped.
+- **The harness decides.** Only the matcher's verdict commits.
 - **Outages pause the run.** On an exhausted quota or an unreachable server, requests wait (up to 24 h) and conversations are kept. A request that keeps failing while others succeed is dropped after 10 failures.
 - **Proof required.** Only `EQUIVALENT` counts as matched. Identical opcode text (`EXACT`) does not:
   it shows neither closure bodies nor register types. Such functions are queued last.

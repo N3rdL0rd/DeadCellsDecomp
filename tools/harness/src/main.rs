@@ -61,6 +61,9 @@ struct Args {
     retry: bool,
     #[arg(long, default_value_t = 30)]
     turns: usize,
+    /// Source reads and searches per function; a turn that only reads does not count toward --turns.
+    #[arg(long, default_value_t = 200)]
+    reads: usize,
     /// Submission rounds per function.
     #[arg(long, default_value_t = 10)]
     submits: usize,
@@ -145,7 +148,7 @@ async fn main() -> Result<()> {
     for id in 0..a.slots { builders.spawn(sched.clone().builder(id)); }
     builders.spawn(sched.clone().confirmer());
     let llm = Arc::new(llm::Llm::new(&a.base_url, a.api_key.clone(), a.model.clone(), a.effort.clone(), a.model_concurrency)?);
-    let limits = Arc::new(agent::Limits { turns: a.turns, submits: a.submits, variants: a.variants.max(1), stall: a.stall });
+    let limits = Arc::new(agent::Limits { turns: a.turns, reads: a.reads, submits: a.submits, variants: a.variants.max(1), stall: a.stall });
     let mut ledger = std::fs::OpenOptions::new().create(true).append(true).open(ledger_path)?;
 
     let mut agents = JoinSet::new();
