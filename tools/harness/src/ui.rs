@@ -5,7 +5,7 @@ use std::{
     collections::{BTreeMap, VecDeque},
     io::Write,
     path::Path,
-    sync::{atomic::{AtomicU64, AtomicUsize, Ordering::Relaxed}, LazyLock, Mutex, OnceLock},
+    sync::{atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering::Relaxed}, LazyLock, Mutex, OnceLock},
     time::{Duration, Instant},
 };
 
@@ -39,6 +39,8 @@ pub(crate) use log;
 /// Things happening right now or counted so far, for the status block only.
 pub struct Counters {
     pub retries: AtomicUsize,
+    /// Whether requests are waiting for the server or the quota to come back.
+    pub paused: AtomicBool,
     pub model_waiting: AtomicUsize,
     pub compiling: AtomicUsize,
     pub shared_waiting: AtomicUsize,
@@ -49,6 +51,7 @@ pub struct Counters {
 
 pub static COUNT: Counters = Counters {
     retries: AtomicUsize::new(0),
+    paused: AtomicBool::new(false),
     model_waiting: AtomicUsize::new(0),
     compiling: AtomicUsize::new(0),
     shared_waiting: AtomicUsize::new(0),
@@ -185,7 +188,8 @@ impl Status {
                 s.matched, percent(s.matched, s.finished), s.stalled, s.budget, s.gave_up, s.errors),
             format!("game code {}/{} matched ({:.2}%, +{} this run)",
                 s.game_matched, s.game_total, percent(s.game_matched, s.game_total), s.game_matched.saturating_sub(self.game_start)),
-            format!("model {busy}/{} busy, {} waiting, oldest {}, {} retries  |  {} agents",
+            format!("model {}{busy}/{} busy, {} waiting, oldest {}, {} retries  |  {} agents",
+                if COUNT.paused.load(Relaxed) { "PAUSED (server or quota)  " } else { "" },
                 s.model_limit, COUNT.model_waiting.load(Relaxed), oldest.map_or("-".to_string(), span),
                 COUNT.retries.load(Relaxed), s.agents),
             format!("builds {}/{} compiling, {} queued  |  confirm {} queued  |  shared edits {} building, {} waiting",

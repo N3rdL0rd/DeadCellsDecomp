@@ -64,6 +64,7 @@ Transcripts are written when a function finishes.
 - **No stale images.** The output is deleted before each build. A killed compiler is an
   infrastructure error, never a candidate's fault.
 - **The harness decides.** Only the matcher's verdict commits. Reads without a submission are capped.
+- **Outages pause the run.** On an exhausted quota or an unreachable server, requests wait (up to 24 h) and conversations are kept. A request that keeps failing while others succeed is dropped after 10 failures.
 - **Proof required.** Only `EQUIVALENT` counts as matched. Identical opcode text (`EXACT`) does not:
   it shows neither closure bodies nor register types. Such functions are queued last.
 - **Matcher.** `src/matcher.rs`, over `hlbc-equiv` from the `ng` branch. `Cargo.lock` pins the commit.
